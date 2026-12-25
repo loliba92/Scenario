@@ -5,16 +5,15 @@
   "configurees": 245,
   "en_panne": [
    "ESPN",
-   "Google News — monde",
+   "Google News — divertissement",
+   "Google News — science",
    "Google News — sport",
-   "Google News — technologie",
-   "Google News — économie",
-   "Nature",
+   "Inserm",
    "Nature Communications",
    "Politico Europe",
    "Reporterre"
   ],
-  "articles_lus": 4683
+  "articles_lus": 4712
  },
  "prochains_sujets": [
   {
@@ -29,19 +28,19 @@
   {
    "date": "2026-12-26",
    "jour": "samedi",
-   "section": "actualite_francaise",
-   "titre": "Données de milliers de journalistes piratées : la sécurité des cartes de presse peut-elle être rétablie ?",
+   "section": "geopolitique",
+   "titre": "SpaceX limite Starlink en Ukraine : la guerre des drones va-t-elle changer les règles du jeu ?",
    "origine": "flux",
-   "force": 56,
+   "force": 64,
    "repli": false
   },
   {
    "date": "2026-12-27",
    "jour": "dimanche",
-   "section": "geopolitique",
-   "titre": "SpaceX limite Starlink en Ukraine : la guerre des drones va-t-elle changer les règles du jeu ?",
+   "section": "sciences",
+   "titre": "Anthropic : ses IA peuvent-elles contourner les garde-fous de sécurité ?",
    "origine": "flux",
-   "force": 56,
+   "force": 44,
    "repli": false
   },
   {
@@ -84,17 +83,549 @@
  "jours": {
   "2026-12-25": [
    {
+    "id": "la-treve-de-noel-entre-la-russie-et-l-ukraine-tient-bon-malg",
+    "titre": "La trêve de Noël entre la Russie et l'Ukraine tient bon malgré des violations",
+    "domaine": "international",
+    "score": 100.0,
+    "medias": [
+     "BFM TV",
+     "Courrier international",
+     "Euronews",
+     "France 24",
+     "France Culture",
+     "France Info",
+     "La Libre",
+     "Libération",
+     "RTS"
+    ],
+    "liens": [
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/international/europe/debut-de-la-treve-de-noel-entre-la-russie-et-lukraine-apres-une-journee-de-frappes-russes-massives-20261224_MWPUINECAVA27JENYCY3CQD6T4/",
+      "titre": "Début d’une trêve de Noël fragile entre l’Ukraine et la Russie, des violations évoquées de part et d’autre"
+     },
+     {
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/voldymyr-zelensky-propose-de-prolonger-la-treve-de-noel-en-ukraine-occasion-unique-pour-une-paix-plus-durable-juge-l-ue_8342582.html#xtor=RSS-3-[lestitres]",
+      "titre": "La Russie et l'Ukraine s'accusent mutuellement de \"violations\" de la trêve de Noël"
+     }
+    ],
+    "extraits": [
+     "Trois cessez-le-feu de 48 heures chacun sont prévus entre Moscou et Kyiv pendant les fêtes catholiques et orthodoxes. Moscou et Kyiv s’accusent déjà mutuellement d’avoir violé l’accord, malgré une situation «calme» dans",
+     "Volodymyr Zelensky a fait état d'une situation \"calme\" dans l'ensemble en Ukraine, tout en évoquant des \"violations\" de la part de la Russie."
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T05:52:27+00:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://www.franceinfo.fr/pictures/v3C7PAjV9DRRcC-FRp0W0DcXnbI/0x270:5168x3177/432x243/filters:format(jpg)/2026/12/24/6b2cef005b579461591132.jpg",
+    "image_source": "France Info",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "La trêve de Noël entre la Russie et l'Ukraine tient bon malgré des violations",
+    "en_clair": "La trêve de Noël entre la Russie et l'Ukraine est globalement respectée, malgré des violations mutuelles. Cette trêve fragile montre que des accords de cessez-le-feu restent possibles, mais leur respect est incertain.",
+    "titre_court": "Trêve de Noël tient entre Russie et Ukraine",
+    "matiere_modele": "international",
+    "doublon_de": "pope-prays-for-peace-of-christmas-as-ukraine-and-russia-truc",
+    "theme_v": 3,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "pope-prays-for-peace-of-christmas-as-ukraine-and-russia-truc",
+    "titre": "Pope prays for 'peace of Christmas' as Ukraine and Russia truce holds",
+    "domaine": "international",
+    "score": 80.0,
+    "medias": [
+     "20 Minutes",
+     "Al Jazeera",
+     "Asia Times",
+     "BBC",
+     "BFM TV",
+     "Channel NewsAsia",
+     "Courrier international",
+     "Dawn",
+     "Deutsche Welle",
+     "Euractiv",
+     "Euronews",
+     "France 24",
+     "France Culture",
+     "France Info",
+     "Hindustan Times",
+     "Japan Times",
+     "Kyiv Independent",
+     "L'Express",
+     "La Libre",
+     "Le Monde",
+     "Libération",
+     "NPR",
+     "New York Times",
+     "RTBF",
+     "RTE",
+     "RTS",
+     "South China Morning Post",
+     "Straits Times",
+     "Stuff",
+     "Sydney Morning Herald",
+     "The Globe and Mail",
+     "The Guardian",
+     "The Hindu",
+     "Wall Street Journal"
+    ],
+    "liens": [
+     {
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/c6eww2r589vzo?at_medium=RSS&at_campaign=rss",
+      "titre": "Pope prays for 'peace of Christmas' as Ukraine and Russia truce holds"
+     },
+     {
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/24/world/europe/ukraine-russia-war-christmas-ceasefire.html",
+      "titre": "Christmas Truce in Ukraine Mostly Holds, So Far"
+     },
+     {
+      "source": "NPR",
+      "url": "https://www.npr.org/2026/12/24/nx-s1-6091208/russia-and-ukraine-accuse-each-other-of-violating-christmas-ceasefire",
+      "titre": "Russia and Ukraine accuse each other of violating Christmas ceasefire"
+     }
+    ],
+    "extraits": [
+     "The pontiff's comments come as a 48-hour Christmas ceasefire between Russia and Ukraine appears to be largely holding.",
+     "The first of three brief holiday cease-fires brokered by President Trump brought a respite, despite many small-scale violations, but did not change the overall outlook in Russia’s war against Ukraine."
+    ],
+    "contexte": "Le 24 décembre 2026, une trêve de 48 heures entre la Russie et l'Ukraine est entrée en vigueur pour Noël, avec deux autres cessez-le-feu prévus pour le Nouvel An et Noël orthodoxe. Le pape Léon XIV a prié pour la paix de Noël.",
+    "recent": "2026-12-25T05:56:40+00:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait",
+     "ref_ecartee": "Poutine accepte des trêves en Ukraine pour les fêtes : une paix durable ou une simple pause ?"
+    },
+    "note": 5,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d983/live/18d37b20-0016-11f2-857b-116d6e26972c.jpg",
+    "image_source": "BBC News",
+    "titre_fr": "Le pape prie pour la paix de Noël alors que la trêve entre l'Ukraine et la Russie tient",
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": true,
+    "en_clair": "Le pape a prié pour la paix de Noël alors que la trêve de 48 heures entre l'Ukraine et la Russie est globalement respectée. Cette trêve, bien que fragile, offre un répit dans le conflit.",
+    "titre_court": "Pape prie pour paix, trêve Ukraine-Russie tient",
+    "matiere_modele": "international",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 100
+    }
+   },
+   {
+    "id": "pope-leo-on-christmas-eve-appeals-for-unity-in-complicated-w",
+    "titre": "Pope Leo, on Christmas Eve, appeals for unity in 'complicated' world",
+    "domaine": "international",
+    "score": 80.0,
+    "medias": [
+     "ABC Australie",
+     "BFM TV",
+     "Channel NewsAsia",
+     "Ouest-France",
+     "RTS",
+     "Radio-Canada",
+     "Rappler",
+     "South China Morning Post",
+     "Straits Times",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "The Hindu",
+      "url": "https://www.thehindu.com/news/international/pope-leo-on-christmas-eve-appeals-for-unity-in-complicated-world/article71854607.ece",
+      "titre": "Pope Leo, on Christmas Eve, appeals for unity in 'complicated' world"
+     },
+     {
+      "source": "Channel NewsAsia (Singapour)",
+      "url": "https://www.channelnewsasia.com/world/pope-leo-christmas-eve-appeals-unity-in-complicated-world-6736556",
+      "titre": "Pope Leo, on Christmas Eve, appeals for unity in 'complicated' world"
+     },
+     {
+      "source": "South China Morning Post",
+      "url": "https://www.scmp.com/news/world/europe/article/3379296/pope-leo-christmas-eve-appeals-unity-complicated-world",
+      "titre": "Pope Leo, on Christmas Eve, appeals for unity in ‘complicated’ world"
+     }
+    ],
+    "extraits": [
+     "The Pope also lamented “the ⁠many moments when humanity has found itself powerless to heal the wounds caused by its own errors, injustices and deceptions.”",
+     "Pope Leo on Thursday lamented the “tangled ⁠threads” of world ⁠affairs as he compared current geopolitical ⁠tensions to those at the height of the Cold War in the 1960s, and urged people in a Christmas Eve sermon to serv"
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T09:31:02+05:30",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "image": "https://th-i.thgim.com/public/incoming/law7bi/article71854611.ece/alternates/LANDSCAPE_1200/2026-12-24T222238Z_294816196_RC2LEPA447BQ_RTRMADP_3_CHRISTMAS-SEASON-POPE-EVE.JPG",
+    "image_source": "The Hindu",
+    "titre_fr": "Le pape Léon XIV espère que la paix de Noël se répande sur toute la terre",
+    "titre_court": "Le pape Léon appelle à l'unité dans un monde « compliqué »",
+    "en_clair": "Lors de la messe de Noël à la basilique Saint-Pierre, le pape Léon XIV a dit espérer que la paix de Noël se répande dans le monde entier. Ce message d'espoir intervient alors que Bethléem célèbre le réveillon dans l'attente de jours meilleurs.",
+    "matiere_modele": "international",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 40
+    }
+   },
+   {
+    "id": "une-enfant-de-3-mois-tuee-sa-jumelle-entre-la-vie-et-la-mort",
+    "titre": "Une enfant de 3 mois tuée, sa jumelle entre la vie et la mort... Ce que l'on sait sur la défenestration de deux bébés à Pantin",
+    "domaine": "politique-institutions",
+    "score": 80.0,
+    "medias": [
+     "Dawn",
+     "La Libre",
+     "Le Monde",
+     "Libération",
+     "Mediapart",
+     "Straits Times"
+    ],
+    "liens": [
+     {
+      "source": "Google News",
+      "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxQd2c0TXdsd3ZoTkptTk9CN2ROTGRObm5vY1hwS1hWbmUwWVhSbVRBVklhSHUxbmY4dlhObmhiS0lPekdhcVBJRXBwaDFWc3ZJVS1tRE5tSEtkRndycDNaUHp6a0JiM3FmSGJpUXR1bDR1SXFxbmhJdHRncnFSMGt2WmR1d2laNE1TX2VpNXpobEt3ZTRfalhobTFKSG5HMkFZNTFoZmJmaHJwd2FSNVFvQ0NmOGVkY2huakJSWGRoQ295NXpMcXFubTJmNGY4cVd1cDFHRlpqdEV4VUZOU3NjV2dzM2lNb1NWaHJxUzNqT0Z6aElLNmZSUm1XT0NpUEp4Q1ItaWhTZnhxdw?oc=5",
+      "titre": "Une enfant de 3 mois tuée, sa jumelle entre la vie et la mort... Ce que l'on sait sur la défenestration de deux bébés à Pantin"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/societe/article/2026/12/24/bebes-defenestres-a-pantin-l-une-des-jumelles-est-morte-un-homme-a-ete-place-en-garde-a-vue_6825063_3224.html",
+      "titre": "Bébés défenestrés à Pantin : l’une des jumelles est morte ; le suspect, ex-conjoint de la mère des deux enfants, placé en garde à vue"
+     }
+    ],
+    "extraits": [
+     "Le second nourrisson est toujours en soins intensifs. Les faits ont été requalifiés en « homicide volontaire sur mineur » de moins de 15 ans et « tentative d’homicide aggravé », a fait savoir le procureur de Bobigny."
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T04:57:12+05:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "image": "https://img.lemde.fr/2026/09/07/191/0/3000/1500/644/322/60/0/a0e6c10_upload-1-i5uqxsjx0rjq-frame-1272.jpg",
+    "image_source": "Le Monde",
+    "titre_fr": "Une enfant de 3 mois tuée, sa jumelle entre la vie et la mort : ce que l'on sait sur la défenestration de deux bébés à Pantin",
+    "theme": "",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "doublon_de": "pantin-l-un-des-deux-bebes-defenestre-est-mort-le-mis-en-cau",
+    "importance": "haute",
+    "une": false,
+    "en_clair": "Une enfant de 3 mois a été tuée et sa sœur jumelle est entre la vie et la mort après avoir été défenestrées à Pantin. L'ex-conjoint de la mère a été placé en garde à vue pour homicide volontaire.",
+    "titre_court": "Bébé tuée, jumelle entre vie et mort à Pantin",
+    "matiere_modele": "politique-institutions"
+   },
+   {
+    "id": "russia-and-ukraine-accuse-each-other-of-violating-christmas-",
+    "titre": "Russia and Ukraine accuse each other of violating Christmas ceasefire",
+    "domaine": "international",
+    "score": 80.0,
+    "medias": [
+     "Euractiv",
+     "Hindustan Times",
+     "Kyiv Independent",
+     "NPR",
+     "Stuff",
+     "The Guardian",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "NPR",
+      "url": "https://www.npr.org/2026/12/24/nx-s1-6091208/russia-and-ukraine-accuse-each-other-of-violating-christmas-ceasefire",
+      "titre": "Russia and Ukraine accuse each other of violating Christmas ceasefire"
+     },
+     {
+      "source": "Stuff (Nouvelle-Zélande)",
+      "url": "https://www.stuff.co.nz/world-news/361074686/usbrokered-christmas-truce-begins-between-russia-and-ukrai",
+      "titre": "Russia and Ukraine accuse each other of violating Christmas ceasefire"
+     },
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/world/live/2026/dec/24/europe-ukraine-russia-christmas-ceasefire-zelenskyy-putin-latest-news-updates",
+      "titre": "Russia has violated Christmas ceasefire but most parts are ‘calm’, says Zelenskyy – as it happened"
+     }
+    ],
+    "extraits": [
+     "Russia and Ukraine have accused each other of violating a two-day Christmas ceasefire. It is the first of three 48-hour holiday pauses planned, with others set for New Year's and Orthodox Christmas.",
+     "Ukraine moved its official Christmas holiday to December 25 from January 7 in 2023, in a break with Russia, where the Orthodox Church still celebrates in January.",
+     "Ukrainian leader says there have been no missile attacks but accuses Moscow of artillery shelling and munitions dropped from drones Zelenskyy calls for two-week Christmas ceasefire Ukraine received the bodies of 251 slai"
+    ],
+    "contexte": "Le 24 décembre 2026, une trêve de 48 heures entre la Russie et l'Ukraine est entrée en vigueur pour Noël, avec deux autres cessez-le-feu prévus pour le Nouvel An et Noël orthodoxe.",
+    "recent": "2026-12-25T05:15:49+05:30",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait",
+     "ref_ecartee": "Poutine accepte des trêves en Ukraine pour les fêtes : une paix durable ou une simple pause ?"
+    },
+    "note": 5,
+    "image": "https://i.guim.co.uk/img/media/2f166bf071a7bd94bb2fc640c740102b50a4ecbf/437_0_6663_5333/master/6663.jpg?width=140&quality=85&auto=format&fit=max&s=1fc220941ad19f7b4ea9248060d9517a",
+    "image_source": "The Guardian",
+    "titre_fr": "La Russie et l'Ukraine s'accusent mutuellement de violer la trêve de Noël",
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "doublon_de": "pope-prays-for-peace-of-christmas-as-ukraine-and-russia-truc",
+    "importance": "haute",
+    "une": false,
+    "en_clair": "La Russie et l'Ukraine s'accusent mutuellement d'avoir violé la trêve de Noël de deux jours. Cette trêve est la première de trois pauses prévues pour les fêtes, mais son respect est déjà contesté.",
+    "titre_court": "Russie et Ukraine s'accusent de violer trêve",
+    "matiere_modele": "international"
+   },
+   {
+    "id": "hezbollah-suspends-lebanon-protests-for-christmas-holiday",
+    "titre": "Hezbollah suspends Lebanon protests for Christmas holiday",
+    "domaine": "international",
+    "score": 80.0,
+    "medias": [
+     "BBC",
+     "Euronews",
+     "RTE",
+     "Straits Times",
+     "The Globe and Mail",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/middle-east/hezbollah-suspends-lebanon-protests-for-christmas-holiday",
+      "titre": "Hezbollah suspends Lebanon protests for Christmas holiday"
+     },
+     {
+      "source": "Euronews",
+      "url": "https://www.euronews.com/2026/12/23/lebanons-pm-criticises-hezbollah-supporters-for-blocking-beirut-roads-as-protests-against-",
+      "titre": "Lebanon's PM criticises Hezbollah supporters for blocking Beirut roads as protests against disarmament grow"
+     },
+     {
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/cme33zrnk2ero?at_medium=RSS&at_campaign=rss",
+      "titre": "Hezbollah supporters disrupt Beirut airport access as protests intensify"
+     }
+    ],
+    "extraits": [
+     "BEIRUT, Dec 24 - The Lebanese armed group Hezbollah said on Thursday that it would suspend anti-government protests on December 24 and 25, after growing fears that its demonstrations would disrupt Christmas celebrations.",
+     "The protests began on 1 December after a government decision to refer the seizure of half a tonne of Hezbollah explosives to Lebanon's top exceptional criminal court, which handles national security crimes.",
+     "Protesters in Beirut block roads, disrupting access to the city's airport, as demonstrations against the disarmament of Hezbollah intensify."
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T00:50:30+05:30",
+    "date": "2026-12-24",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/3344/live/25e24000-febb-11f1-b629-6b90790b66f4.jpg",
+    "image_source": "BBC",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Le Hezbollah suspend les manifestations au Liban pour les fêtes de Noël",
+    "en_clair": "Le Hezbollah, groupe armé libanais, a suspendu ses manifestations anti-gouvernementales les 24 et 25 décembre. Cette décision vise à ne pas perturber les célébrations de Noël, alors que les protestations contre le désarmement du Hezbollah s'intensifient.",
+    "titre_court": "Hezbollah suspend manifestations pour Noël",
+    "matiere_modele": "international",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 24
+    },
+    "theme_v": 3,
+    "theme": "Proche-Orient",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "musk-s-spacex-says-it-restricted-satellite-speeds-in-ukraine",
+    "titre": "Musk's SpaceX says it restricted satellite speeds in Ukraine over drone warfare",
+    "domaine": "international",
+    "score": 80.0,
+    "medias": [
+     "BBC",
+     "Kyiv Independent",
+     "New York Times",
+     "RTE",
+     "The Globe and Mail",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
+      "titre": "Musk's SpaceX says it restricted satellite speeds in Ukraine over drone warfare"
+     },
+     {
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/23/business/spacex-starlink-ukraine-drones.html",
+      "titre": "SpaceX Says It Throttled Starlink in Ukraine Over Drone Use"
+     }
+    ],
+    "extraits": [
+     "In a statement, the company justified its decision by claiming Ukraine had engaged in \"extensive\" unauthorised drone activity.",
+     "Elon Musk’s rocket company acknowledged it set limits on Ukrainian use of its satellite internet after discovering the service was being used to deploy military drones."
+    ],
+    "contexte": "Le 24 décembre 2026, SpaceX a reconnu avoir limité la vitesse de Starlink en Ukraine en octobre, invoquant une utilisation non autorisée par des drones. L'Ukraine utilise Starlink pour la communication et le pilotage de drones.",
+    "recent": "2026-12-24T12:52:12+00:00",
+    "date": "2026-12-24",
+    "couverture": {
+     "etat": "prevu",
+     "date": "2026-12-26",
+     "titre": "SpaceX limite Starlink en Ukraine : la guerre des drones va-t-elle changer les règles du jeu ?"
+    },
+    "note": 4,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/3022/live/8fa60800-ff9c-11f1-83aa-1be806eb3ef7.jpg",
+    "image_source": "BBC",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "SpaceX de Musk dit avoir restreint les vitesses des satellites en Ukraine en raison de la guerre des drones",
+    "doublon_de": "guerre-en-ukraine-spacex-reconna-t-avoir-restreint-l-utilisa",
+    "en_clair": "Le 24 décembre 2026, SpaceX a reconnu avoir limité la vitesse de Starlink en Ukraine en octobre, invoquant une utilisation non autorisée par des drones. L'Ukraine utilise Starlink pour la communication et le pilotage de drones.",
+    "resume_source": true,
+    "theme_v": 3,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "la-treve-de-noel-est-entree-en-vigueur-dans-une-ukraine-epui",
+    "titre": "La trêve de Noël est entrée en vigueur dans une Ukraine épuisée par la guerre",
+    "domaine": "international",
+    "score": 75.0,
+    "medias": [
+     "20 Minutes",
+     "France 24",
+     "France Info",
+     "L'Express",
+     "Le Monde",
+     "RTBF"
+    ],
+    "liens": [
+     {
+      "source": "France 24",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261224-la-tr%C3%AAve-de-no%C3%ABl-est-entr%C3%A9e-en-vigueur-dans-une-ukraine-%C3%A9puis%C3%A9e-par-la-guerre",
+      "titre": "La trêve de Noël est entrée en vigueur dans une Ukraine épuisée par la guerre"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/live/2026/12/25/en-direct-guerre-en-ukraine-vladimir-poutine-n-envisage-pas-un-cessez-le-feu-plus-long-que-les-trois-treves-negociees-pour-noel-et-le-nouvel-an_6823647_3210.html",
+      "titre": "EN DIRECT, guerre en Ukraine : Vladimir Poutine n’envisage pas un cessez-le-feu plus long que les trois trêves négociées pour Noël et le Nouvel An"
+     }
+    ],
+    "extraits": [
+     "Le premier des trois cessez-le-feu ⁠de fin d'année ​négociés par les États-Unis dans le cadre de la guerre entre la Russie et l'Ukraine et la Russie semblait tenir jeudi, au lendemain de frappes ​aériennes russes qui ont",
+     "Le premier des trois cessez-le-feu de quarante-huit heures prévus entre la Russie et l’Ukraine autour des festivités de fin d’année doit s’achever vendredi à 22 heures, heure de Paris. Le président russe a affirmé que Mo"
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T06:54:49+01:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://s.france24.com/media/display/5b220554-ffb8-11f1-8ee6-b345180e84f4/w:1024/p:16x9/capture-76ef6c55.jpg",
+    "image_source": "France 24",
+    "titre_fr": "La trêve de Noël est entrée en vigueur dans une Ukraine épuisée par la guerre",
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "doublon_de": "pope-prays-for-peace-of-christmas-as-ukraine-and-russia-truc",
+    "importance": "normale",
+    "une": false,
+    "en_clair": "Le premier cessez-le-feu de 48 heures entre la Russie et l'Ukraine est entré en vigueur, négocié par les États-Unis. Cette trêve offre un répit à une population épuisée, mais son avenir est incertain.",
+    "titre_court": "Trêve de Noël en vigueur en Ukraine épuisée",
+    "matiere_modele": "international"
+   },
+   {
+    "id": "le-bhv-emblematique-grand-magasin-de-paris-fermera-definitiv",
+    "titre": "Le BHV, emblématique grand magasin de Paris, fermera définitivement ses portes le 27 décembre au soir",
+    "domaine": "economie-entreprises",
+    "score": 75.0,
+    "medias": [
+     "20 Minutes",
+     "BFM",
+     "BFM TV",
+     "France Info",
+     "La Libre",
+     "Le Monde"
+    ],
+    "liens": [
+     {
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/economie/commerce/le-bhv-emblematique-grand-magasin-de-paris-fermera-definitivement-ses-portes-le-27-decembre-au-soir_8343392.html#xtor=RSS-3-[lestitres]",
+      "titre": "Le BHV, emblématique grand magasin de Paris, fermera définitivement ses portes le 27 décembre au soir"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/economie/article/2026/12/24/le-bhv-marais-et-son-antenne-de-parly-2-vont-definitivement-fermer-leurs-portes-le-27-decembre-au-soir_6825127_3234.html",
+      "titre": "Le BHV Marais et son antenne de Parly 2 vont définitivement fermer leurs portes le 27 décembre au soir"
+     }
+    ],
+    "extraits": [
+     "Le BHV du centre commercial Parly 2, dans les Yvelines, est lui aussi concerné par cette annonce.",
+     "Le grand magasin parisien, qui a connu de nombreux revers ces derniers mois, avait été placé en redressement judiciaire début novembre. Il s’apprête à être placé en liquidation judiciaire."
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T05:20:27+00:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://www.franceinfo.fr/pictures/8RBagy6Up23YjQ6ngS43JK0CznQ/0x72:1024x648/432x243/filters:format(jpg)/2026/12/24/6b2d6f60239a8888986285.jpg",
+    "image_source": "France Info",
+    "titre_fr": "Le BHV, emblématique grand magasin de Paris, fermera définitivement ses portes le 27 décembre",
+    "theme": "",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "en_clair": "Le BHV, grand magasin parisien, fermera définitivement le 27 décembre, ainsi que son antenne à Parly 2. Placé en redressement judiciaire, il s'apprête à être liquidé, marquant la fin d'une enseigne historique.",
+    "titre_court": "BHV ferme définitivement ses portes le 27 décembre",
+    "matiere_modele": "economie-entreprises",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 24
+    }
+   },
+   {
     "id": "wretched-weather-in-us-prompts-holiday-travel-chaos",
     "titre": "Wretched weather in US prompts holiday travel chaos",
     "domaine": "sciences-environnement",
-    "score": 100.0,
+    "score": 73.3,
     "medias": [
-     "Business Insider",
-     "Deutsche Welle",
-     "Hindustan Times",
-     "Scientific American",
+     "BBC",
      "South China Morning Post",
-     "Straits Times"
+     "Straits Times",
+     "The Globe and Mail",
+     "The Hindu"
     ],
     "liens": [
      {
@@ -108,36 +639,1499 @@
       "titre": "Wretched weather in US prompts holiday travel chaos"
      },
      {
-      "source": "Hindustan Times",
-      "url": "https://www.hindustantimes.com/world-news/us-news/wretched-weather-in-us-prompts-holiday-travel-chaos-101798137085233.html",
-      "titre": "Wretched weather in US prompts holiday travel chaos"
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/crn88j3z3w00o?at_medium=RSS&at_campaign=rss",
+      "titre": "Severe weather threatens busy US holiday travel"
      }
     ],
     "extraits": [
      "A major winter storm was wreaking havoc during the busy US holiday travel period on Thursday, with heavy rain and winds prompting Christmas Eve flight disruptions in New York and elsewhere. Some airports in the US Midwes",
-     "Heavy rain and wind prompted Christmas Eve flight disruptions in New York and elsewhere."
+     "Heavy rain and wind prompted Christmas Eve flight disruptions in New York and elsewhere.",
+     "Powerful winter storms are hitting much of the US this week, bringing heavy rain and snow ahead of Christmas."
     ],
     "contexte": "",
-    "recent": "2026-12-25T00:32:16+00:00",
+    "recent": "2026-12-25T10:43:50+05:30",
     "date": "2026-12-25",
     "couverture": {
      "etat": "non",
      "raison": "fait"
     },
     "note": 2,
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Une tempête hivernale perturbe les voyages de Noël aux États-Unis",
-    "en_clair": "Une forte tempête hivernale a provoqué des annulations de vols à New York et ailleurs la veille de Noël. Cela perturbe les déplacements de millions d'Américains pendant la période des fêtes.",
-    "titre_court": "Tempête hivernale perturbe les voyages de Noël aux États-Unis",
-    "matiere_modele": "international",
-    "coherence": "b7a6cd6f5365",
-    "doublon_de": "holiday-travel-faces-major-chaos-and-temporary-ceasefire-beg",
-    "theme_v": 3,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4400/live/2a300160-fede-11f1-83aa-1be806eb3ef7.jpg",
+    "image_source": "BBC",
+    "titre_fr": "Des conditions météorologiques exécrables provoquent le chaos des voyages de Noël aux États-Unis",
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
-    "image": "https://cassette.sphdigital.com.sg/image/straitstimes/3191536a72bc6a42a3d6718a965cfd65c5caed46689cc995df17e276391229fb?t=og",
-    "image_source": "Straits Times"
+    "theme_v": 3,
+    "doublon_de": "holiday-travel-faces-major-chaos-and-temporary-ceasefire-beg",
+    "importance": "normale",
+    "une": false,
+    "en_clair": "Une tempête hivernale majeure perturbe les voyages de Noël aux États-Unis, avec des annulations de vols à New York et ailleurs. Les fortes pluies et le vent rendent les déplacements difficiles pendant cette période chargée.",
+    "titre_court": "Météo exécrable provoque chaos voyages Noël aux États-Unis",
+    "matiere_modele": "sciences-environnement"
+   },
+   {
+    "id": "at-least-115-people-killed-in-congo-during-days-of-flooding",
+    "titre": "At least 115 people killed in Congo during days of flooding",
+    "domaine": "international",
+    "score": 73.3,
+    "medias": [
+     "ABC Australie",
+     "Al Jazeera",
+     "BBC",
+     "Straits Times",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "ABC Australie",
+      "url": "https://www.abc.net.au/news/2026-12-25/kinshasa-congo-flooding/107536422",
+      "titre": "At least 115 people killed in Congo during days of flooding"
+     },
+     {
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o?at_medium=RSS&at_campaign=rss",
+      "titre": "Congo river floods kill dozens in Kinshasa"
+     }
+    ],
+    "extraits": [
+     "As flooding rain falls in Congo, authorities say at least 5,600 households have been affected and 12 people have been reported missing.",
+     "Some of the victims drowned this week, while others were electrocuted or killed when buildings collapsed, officials say."
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T03:31:33+00:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "image": "https://live-production.wcms.abc-cdn.net.au/3ee550bfa27a0135799ef0d0ecb409e4?impolicy=wcms_crop_resize&cropH=1688&cropW=3000&xPos=0&yPos=156&width=862&height=485",
+    "image_source": "ABC Australie",
+    "titre_fr": "Au moins 115 morts en République démocratique du Congo lors d'inondations",
+    "titre_court": "Au moins 115 morts en RDC lors d'inondations",
+    "en_clair": "Des inondations ont tué au moins 115 personnes en République démocratique du Congo, dont certaines noyées ou électrocutées. Plus de 5 600 foyers sont touchés et 12 personnes sont portées disparues.",
+    "matiere_modele": "international",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 20
+    }
+   },
+   {
+    "id": "trump-s-christmas-ceasefire-faces-1st-day-violations-as-ukra",
+    "titre": "Trump's Christmas ceasefire faces 1st-day violations as Ukraine reports Russian attacks",
+    "domaine": "international",
+    "score": 73.3,
+    "medias": [
+     "ABC Australie",
+     "Kyiv Independent",
+     "NPR",
+     "Sky News",
+     "Washington Post"
+    ],
+    "liens": [
+     {
+      "source": "Kyiv Independent",
+      "url": "https://kyivindependent.com/trumps-christmas-ceasefire-faces-1st-day-violations-as-ukraine-reports-russian-attacks/",
+      "titre": "Trump's Christmas ceasefire faces 1st-day violations as Ukraine reports Russian attacks"
+     },
+     {
+      "source": "Washington Post",
+      "url": "https://www.washingtonpost.com/world/2026/12/24/hours-into-holiday-ceasefire-ukraine-russia-allege-violations/",
+      "titre": "Hours into holiday ceasefire, Ukraine and Russia allege violations"
+     },
+     {
+      "source": "Washington Post",
+      "url": "https://www.washingtonpost.com/world/2026/12/23/russian-drones-missiles-hit-ukraine-hours-before-holiday-ceasefire/",
+      "titre": "Russian drones, missiles hit Ukraine in hours before holiday ceasefire"
+     }
+    ],
+    "extraits": [
+     "\"People have been killed and wounded,\" President Volodymyr Zelensky said.",
+     "As a Christmas pause took hold, fighting diminished and Russia appeared to refrain from missile attacks, but each side accused the other of numerous violations.",
+     "Attacks on bridges, particularly on the Dnieper River that cuts across Kyiv and other cities, have emerged as part of a wider Russian tactic to disrupt Ukraine’s logistics and economy."
+    ],
+    "contexte": "",
+    "recent": "2026-12-24T18:55:23+00:00",
+    "date": "2026-12-24",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://assets.kyivindependent.com/content/images/2026/12/GettyImages-2310391026_20261224-134915.jpg",
+    "image_source": "Kyiv Independent",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Ukraine et Russie s'accusent mutuellement de violer la trêve de Noël",
+    "en_clair": "L'Ukraine et la Russie s'accusent mutuellement d'avoir violé la trêve de Noël dès son entrée en vigueur. Des drones et missiles russes ont frappé l'Ukraine, et des combats ont continué, faisant des morts et des blessés.",
+    "titre_court": "Trêve de Noël violée en Ukraine",
+    "matiere_modele": "international",
+    "doublon_de": "holiday-travel-faces-major-chaos-and-temporary-ceasefire-beg",
+    "theme_v": 3,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "us-and-china-agree-to-extend-trade-truce-by-six-months",
+    "titre": "US and China agree to extend trade truce by six months",
+    "domaine": "economie-entreprises",
+    "score": 73.0,
+    "medias": [
+     "BBC",
+     "Daily Maverick",
+     "Deutsche Welle",
+     "Euronews",
+     "Korea Times",
+     "NPR",
+     "New York Times",
+     "RTE",
+     "The Hindu",
+     "Wall Street Journal"
+    ],
+    "liens": [
+     {
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
+      "titre": "US and China agree to extend trade truce by six months"
+     },
+     {
+      "source": "Euronews",
+      "url": "https://www.euronews.com/2026/12/24/us-and-china-extend-trade-truce-until-july-2027-despite-tensions-over-chip-restrictions",
+      "titre": "US and China extend trade truce until July 2027 despite tensions over chip restrictions"
+     }
+    ],
+    "extraits": [
+     "The move comes as Trump considers tighter US chip restrictions, a move criticised by Beijing.",
+     "Washington and Beijing have agreed to extend their trade truce by six months, offering temporary stability to global markets even as proposed US semiconductor restrictions draw opposition from China and American allies."
+    ],
+    "contexte": "Le 24 décembre 2026, les États-Unis et la Chine annoncent une prolongation de six mois de leur trêve commerciale, jusqu'en juillet 2027.",
+    "recent": "2026-12-25T05:57:02+00:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "traite",
+     "date": "2026-09-21",
+     "titre": "USA-Chine : la trêve commerciale au bord du gouffre"
+    },
+    "note": 4,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/85d9/live/ed059a40-ff2b-11f1-98a3-c1a7b2fcc972.jpg",
+    "image_source": "BBC World",
+    "titre_fr": "Les États-Unis et la Chine prolongent leur trêve commerciale de six mois",
+    "titre_court": "États-Unis et Chine prolongent leur trêve commerciale",
+    "en_clair": "Les États-Unis et la Chine ont accepté de prolonger leur trêve commerciale de six mois, jusqu'en juillet 2027. Cet accord offre une stabilité temporaire aux marchés mondiaux, malgré les tensions persistantes sur les restrictions de puces électroniques.",
+    "matiere_modele": "international",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
+    "doublon_de": "droits-de-douane-la-chine-et-les-etats-unis-prolongent-leur-",
+    "importance": "haute",
+    "une": false
+   },
+   {
+    "id": "trump-to-sign-bill-restricting-china-s-access-to-ai-chips-be",
+    "titre": "Trump to sign bill restricting China’s access to AI chips; Beijing threatens retaliation",
+    "domaine": "international",
+    "score": 73.0,
+    "medias": [
+     "Channel NewsAsia",
+     "Dawn",
+     "Investing.com",
+     "Japan Times",
+     "Korea Times",
+     "South China Morning Post",
+     "Straits Times",
+     "The Guardian"
+    ],
+    "liens": [
+     {
+      "source": "Investing.com",
+      "url": "https://www.investing.com/news/stock-market-news/trump-to-sign-chip-export-controls-into-law-soon-nbc-news-reports-5103996",
+      "titre": "Trump to sign bill restricting China’s access to AI chips; Beijing threatens retaliation"
+     },
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/us-news/2026/dec/24/trump-china-chip-crackdown-cuba-military",
+      "titre": "Trump says he will approve crackdown on Chinese access to advanced AI chips"
+     },
+     {
+      "source": "South China Morning Post",
+      "url": "https://www.scmp.com/news/china/diplomacy/article/3379293/trump-says-hell-sign-sweeping-chip-bills-china-vows-resolute-countermeasures",
+      "titre": "Trump says he’ll sign sweeping chip bills as China vows ‘resolute countermeasures’"
+     }
+    ],
+    "extraits": [
+     "President said he will not veto Congress-approved bill and decision on military action in Cuba will come in few weeks Donald Trump said on Thursday that he would approve a crackdown on Chinese access to sensitive America",
+     "US President Donald Trump on Thursday said that he will reluctantly sign a package of sweeping China-specific export control bills, a day after Washington and Beijing extended their trade agreement for six more months. “"
+    ],
+    "contexte": "Le 24 décembre 2026, Donald Trump a annoncé qu'il signerait un ensemble de lois restreignant l'accès de la Chine aux puces avancées pour l'IA, adopté par le Congrès. La Chine a promis des 'contre-mesures résolues'.",
+    "recent": "2026-12-25T05:57:02+00:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait",
+     "ref_ecartee": "Vente d'armes à Israël : la guerre à Gaza va-t-elle s'intensifier ?"
+    },
+    "note": 5,
+    "image": "https://content-media.investing.com/trkd-images/LYNXMPEMBN0YM_L.jpg",
+    "image_source": "Investing.com",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Donald Trump va signer une loi restreignant l'accès de la Chine aux puces d'intelligence artificielle ; Pékin menace de représailles",
+    "en_clair": "Donald Trump a annoncé qu'il signerait une loi limitant l'accès de la Chine aux puces d'intelligence artificielle américaines. La Chine a menacé de représailles, ce qui pourrait aggraver les tensions commerciales entre les deux pays.",
+    "titre_court": "Trump signe loi restreignant accès Chine aux puces IA",
+    "matiere_modele": "international",
+    "doublon_de": "trump-says-he-ll-sign-sweeping-chip-bills-as-china-vows-reso",
+    "theme_v": 3,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "trump-dit-qu-il-decidera-dans-les-prochaines-semaines-d-une-",
+    "titre": "Trump dit qu'il décidera dans les \"prochaines semaines\" d'une éventuelle intervention militaire contre Cuba",
+    "domaine": "international",
+    "score": 73.0,
+    "medias": [
+     "20 Minutes",
+     "BBC",
+     "Deutsche Welle",
+     "France 24",
+     "France Info",
+     "Hindustan Times",
+     "La Libre",
+     "Le Devoir",
+     "Le Monde",
+     "Libération",
+     "RTBF",
+     "RTS",
+     "Radio-Canada",
+     "Straits Times",
+     "The Globe and Mail"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/24/donald-trump-dit-qu-il-decidera-dans-les-prochaines-semaines-d-une-eventuelle-intervention-militaire-des-etats-unis-contre-cuba_6825126_3210.html",
+      "titre": "Donald Trump dit qu’il décidera dans les « prochaines semaines » d’une éventuelle intervention militaire des Etats-Unis contre Cuba"
+     }
+    ],
+    "extraits": [
+     "Déjà interrogé il y a quelques jours sur la possibilité de renverser les dirigeants de La Havane, le président américain avait déclaré que « quelque chose de très spectaculaire et de positif » se produirait à Cuba au cou"
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T04:29:00+00:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://img.lemde.fr/2026/12/23/509/0/6109/3054/644/322/60/0/d339627_ftp-1-evispaqb1u1a-afp-e3c33zx.jpg",
+    "image_source": "Le Monde",
+    "titre_fr": "Trump dit qu'il décidera dans les prochaines semaines d'une intervention militaire contre Cuba",
+    "titre_court": "Trump décidera d'une intervention militaire contre Cuba",
+    "en_clair": "Le président américain Donald Trump a déclaré qu'il décidera dans les prochaines semaines d'une éventuelle intervention militaire des États-Unis contre Cuba. Cette annonce relance les spéculations sur un durcissement de la politique américaine envers l'île.",
+    "matiere_modele": "international",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
+    "importance": "normale",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 60
+    }
+   },
+   {
+    "id": "guerre-en-ukraine-frappes-russes-meurtrieres-a-quelques-heur",
+    "titre": "Guerre en Ukraine : frappes russes meurtrières à quelques heures de la trêve de Noël",
+    "domaine": "international",
+    "score": 72.5,
+    "medias": [
+     "France 24",
+     "France Culture",
+     "Libération"
+    ],
+    "liens": [
+     {
+      "source": "France 24",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261223-guerre-en-ukraine-frappes-russes-meurtri%C3%A8res-%C3%A0-quelques-heures-de-la-tr%C3%AAve-de-no%C3%ABl",
+      "titre": "Guerre en Ukraine : frappes russes meurtrières à quelques heures de la trêve de Noël"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/international/europe/guerre-en-ukraine-dix-morts-dans-des-bombardements-russes-a-quelques-heures-de-la-treve-de-noel-20261223_CICXWQ745JBRRKDFZISZIFTCVA/",
+      "titre": "«La brutalité du Kremlin s’étale au grand jour» : 18 morts dans des bombardements russes à quelques heures de la trêve de Noël"
+     },
+     {
+      "source": "France 24",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261223-kiev-des-ukrainiens-se-r%C3%A9fugient-dans-le-m%C3%A9tro-%C3%A0-quelques-heures-de-la-tr%C3%AAve-de-no%C3%ABl",
+      "titre": "Kiev : des Ukrainiens se réfugient dans le métro à quelques heures de la trêve de Noël"
+     }
+    ],
+    "extraits": [
+     "La Russie a tiré plusieurs vagues de missiles sur l'Ukraine au cours de la nuit de mardi à mercredi 23 décembre, faisant au moins deux morts à Kiev et y provoquant des coupures de courant, à quelques heures de l'entrée e",
+     "Des attaques de missiles sur Kyiv, notamment sur le siège de la CICR, et dans d’autres régions ont endommagé des infrastructures et fait de nombreuses victimes ce mercredi 23 décembre. Un cessez-le-feu de deux jours doit",
+     "La Russie a tiré plusieurs vagues de missiles sur l'Ukraine au cours de la nuit et dans la journée de mercredi 23 décembre, faisant au moins six morts à Kiev et y provoquant des coupures de courant, à quelques heures de"
+    ],
+    "contexte": "",
+    "recent": "2026-12-24T11:30:00+00:00",
+    "date": "2026-12-24",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://s.france24.com/media/display/d3bb66f8-feb5-11f1-a42b-93f4f5b28d02/w:1024/p:16x9/capture-c0b7e699.jpg",
+    "image_source": "France 24",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Guerre en Ukraine : frappes russes meurtrières à quelques heures de la trêve de Noël",
+    "en_clair": "La Russie a lancé des vagues de missiles sur l'Ukraine, faisant au moins deux morts à Kiev et des coupures de courant, juste avant l'entrée en vigueur d'une trêve de Noël. Ces attaques montrent la brutalité du conflit avant une pause humanitaire.",
+    "titre_court": "Frappes russes meurtrières avant trêve de Noël",
+    "matiere_modele": "international",
+    "doublon_de": "russian-strikes-kill-at-least-20-across-ukraine-before-chris",
+    "theme_v": 3,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "europe-s-love-hate-relationship-with-foie-gras-and-why-it-s-",
+    "titre": "Europe’s love-hate relationship with foie gras and why it’s still on the Christmas menu",
+    "domaine": "culture-divertissement",
+    "score": 70.8,
+    "medias": [
+     "Phys.org",
+     "The Conversation"
+    ],
+    "liens": [
+     {
+      "source": "The Conversation France",
+      "url": "https://theconversation.com/europes-love-hate-relationship-with-foie-gras-and-why-its-still-on-the-christmas-menu-298083",
+      "titre": "Europe’s love-hate relationship with foie gras and why it’s still on the Christmas menu"
+     },
+     {
+      "source": "Phys.org",
+      "url": "https://phys.org/news/2026-12-europe-lovehate-relationship-foie-gras.html",
+      "titre": "Europe's love‑hate relationship with foie gras and why it's still on the Christmas menu"
+     }
+    ],
+    "extraits": [
+     "The French culinary tradition has a history of being both highly exported and criticised by animal welfare activists, but consumers’ acceptance of foie gras is constantly evolving.",
+     "Most French people eat foie gras, but for many, the once-revered delicacy comes with a side of doubt. Our research, published in the European Management Review, shows that the controversy is not just about the product it"
+    ],
+    "contexte": "",
+    "recent": "2026-12-24T13:00:04-05:00",
+    "date": "2026-12-24",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/foie-gras.jpg",
+    "image_source": "Phys.org",
+    "titre_fr": "Le foie gras, entre tradition et controverse, reste au menu de Noël en Europe",
+    "domaine_revu": true,
+    "theme": "",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "en_clair": "Le foie gras, spécialité française exportée, est critiqué par les défenseurs des animaux mais reste consommé par la plupart des Français. L'acceptation de ce produit par les consommateurs évolue, ce qui interroge l'avenir de cette tradition culinaire.",
+    "titre_court": "Le foie gras reste au menu de Noël en Europe",
+    "matiere_modele": "culture-divertissement",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 8
+    }
+   },
+   {
+    "id": "bangladesh-signs-fighter-jet-deal-with-china-to-acquire-j-10",
+    "titre": "Bangladesh signs fighter jet deal with China to acquire J-10CEs",
+    "domaine": "international",
+    "score": 70.5,
+    "medias": [
+     "Asia Times",
+     "Dawn",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "Dawn (Pakistan)",
+      "url": "https://www.dawn.com/news/2053520/bangladesh-signs-fighter-jet-deal-with-china-to-acquire-j-10ces",
+      "titre": "Bangladesh signs fighter jet deal with China to acquire J-10CEs"
+     },
+     {
+      "source": "The Hindu",
+      "url": "https://www.thehindu.com/news/international/bangladesh-inks-deal-for-purchase-of-chinese-j-10ce-fighter-jets/article71854133.ece",
+      "titre": "Bangladesh inks deal for purchase of Chinese J-10CE fighter jets"
+     },
+     {
+      "source": "Asia Times",
+      "url": "https://asiatimes.com/2026/12/bangladeshs-china-fighter-deal-a-shot-across-indias-bow/",
+      "titre": "Bangladesh’s China fighter deal a shot across India’s bow"
+     }
+    ],
+    "extraits": [
+     "Bangladesh on Thursday signed an agreement with China to acquire advanced J-10CE multirole fighter jets, marking one of the country’s most significant military procurements in decades. The government-to-government agreem",
+     "The Bangladeshi Defence Ministry did not disclose the number of jets purchased, the delivery timeline, or the final contract value of the agreement",
+     "DHAKA – Timing, in diplomacy as in war, is everything. When Bangladesh signed a deal on Thursday to buy Chinese J-10CE fighter jets, Dhaka was purchasing far more than military hardware. Alongside a recent trade pact wit"
+    ],
+    "contexte": "",
+    "recent": "2026-12-24T23:51:48+05:00",
+    "date": "2026-12-24",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://i.dawn.com/large/2026/12/2423463345e0028.webp",
+    "image_source": "Dawn (Pakistan)",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Le Bangladesh signe un accord avec la Chine pour acheter des avions de combat J-10CE",
+    "en_clair": "Le Bangladesh a signé un accord avec la Chine pour acquérir des avions de combat J-10CE, l'un de ses plus importants achats militaires. Le nombre d'avions, le calendrier de livraison et le montant du contrat n'ont pas été divulgués.",
+    "titre_court": "Le Bangladesh achète des avions de combat chinois J-10CE",
+    "matiere_modele": "international",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 12
+    },
+    "theme_v": 3,
+    "theme": "Asie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "ukrainian-front-line-soldiers-welcome-holiday-ceasefire-but-",
+    "titre": "Ukrainian front-line soldiers welcome holiday ceasefire but call it a brief respite",
+    "domaine": "international",
+    "score": 68.3,
+    "medias": [
+     "Foreign Policy",
+     "Straits Times"
+    ],
+    "liens": [
+     {
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/europe/ukrainian-front-line-soldiers-welcome-holiday-ceasefire-but-call-it-a-brief-respite",
+      "titre": "Ukrainian front-line soldiers welcome holiday ceasefire but call it a brief respite"
+     },
+     {
+      "source": "Foreign Policy",
+      "url": "https://foreignpolicy.com/2026/12/21/slovakia-election-fico-ukraine-russia/",
+      "titre": "Ukraine’s Front Line Now Runs Through Slovakia"
+     }
+    ],
+    "extraits": [
+     "ZAPORIZHZHIA REGION, Ukraine, Dec 24 - Ukrainian servicemen gathered for a Christmas Eve meal on the front line of the nearly five-year-old war with Russia welcomed a holiday ceasefire as a \\\"breath of fresh air\\\" but do",
+     "Ahead of Robert Fico's re-election bid, the threat from Russia has emerged as a top issue."
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T07:40:45+08:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 1,
+    "image": "https://foreignpolicy.com/wp-content/uploads/2026/12/GettyImages-2233167197.jpg",
+    "image_source": "Foreign Policy",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Les soldats ukrainiens accueillent favorablement la trêve de Noël mais la jugent trop brève",
+    "en_clair": "Des soldats ukrainiens sur le front ont salué la trêve de Noël comme une bouffée d'air frais après près de cinq ans de guerre. Ils considèrent toutefois cette pause comme un répit temporaire, ce qui montre que le conflit reste intense.",
+    "titre_court": "Les soldats ukrainiens accueillent la trêve de Noël",
+    "matiere_modele": "international",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "cancer-du-pancreas-apres-la-plainte-de-valerie-paecht-emmanu",
+    "titre": "Cancer du pancréas : après la plainte de Valérie Paecht, Emmanuel Macron annonce un accord avec le laboratoire du Rasonque",
+    "domaine": "politique-institutions",
+    "score": 68.0,
+    "medias": [
+     "BFM",
+     "BFM TV",
+     "Euronews",
+     "France 24",
+     "France Info",
+     "Le Monde",
+     "Libération",
+     "Ouest-France"
+    ],
+    "liens": [
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/societe/sante/cancer-du-pancreas-apres-la-plainte-de-valerie-paecht-lexecutif-accentue-sa-pression-sur-le-laboratoire-du-rasonque-20261224_ILXMGW2II5A5FK4TSI5NTQ2LMU/",
+      "titre": "Cancer du pancréas : après la plainte de Valérie Paecht, Emmanuel Macron annonce un accord avec le laboratoire du Rasonque"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/sante/article/2026/12/24/cancer-du-pancreas-emmanuel-macron-annonce-un-accord-pour-un-acces-accelere-au-medicament-rasonque-en-france_6825113_1651302.html",
+      "titre": "Cancer du pancréas : Emmanuel Macron annonce un accord pour « un accès accéléré » au médicament Rasonque en France"
+     },
+     {
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/sante/cancer/emmanuel-macron-annonce-que-le-rasonque-nouveau-traitement-contre-le-cancer-du-pancreas-pourrait-etre-disponible-des-janvier-apres-l-engagement-du-laboratoire-pour-un-acces-accelere_8343161.html#xtor=RSS-3-[lestitres]",
+      "titre": "Emmanuel Macron annonce que le Rasonque, nouveau traitement contre le cancer du pancréas, pourrait être disponible \"dès janvier\""
+     }
+    ],
+    "extraits": [
+     "Le président écrit sur X que Revolution Medicines accepte de déposer une demande d’accès précoce à son traitement auprès des autorités françaises. Il pourrait être disponible en France dès janvier.",
+     "Le traitement à base de daraxonrasib était autorisé depuis la mi-novembre dans l’Union européenne, mais pas encore en France. Le 22 décembre, une patiente française a saisi la Cour de justice de la République à ce sujet,"
+    ],
+    "contexte": "Le 24 décembre 2026, Emmanuel Macron a annoncé un accord avec Revolution Medicines pour un accès accéléré au Rasonque (daraxonrasib) en France, après la plainte d'une patiente. Le traitement était autorisé dans l'UE depuis novembre, mais pas en France.",
+    "recent": "2026-12-24T20:20:02+00:00",
+    "date": "2026-12-24",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Le Rasonque contre le cancer du pancréas sera-t-il accessible en France dès janvier 2027 ?"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2025/07/17/250/0/3000/1500/644/322/60/0/374fffb_upload-1-czi5zzhyld8a-frame-404.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Emmanuel Macron annonce un accord pour un accès accéléré au médicament Rasonque contre le cancer du pancréas",
+    "en_clair": "Le président Emmanuel Macron a annoncé que le laboratoire Revolution Medicines accepte de demander un accès précoce à son traitement Rasonque en France. Ce médicament, déjà autorisé dans l'Union européenne depuis novembre, pourrait être disponible dès janvier.",
+    "titre_court": "Macron annonce un accès accéléré au Rasonque contre le cancer du pancréas",
+    "matiere_modele": "politique-institutions",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 32
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "italy-joins-calls-for-russia-to-extend-xmas-truce-in-ukraine",
+    "titre": "Italy joins calls for Russia to extend Xmas truce in Ukraine",
+    "domaine": "international",
+    "score": 66.7,
+    "medias": [
+     "ANSA",
+     "Al Jazeera",
+     "Euractiv",
+     "The Guardian"
+    ],
+    "liens": [
+     {
+      "source": "ANSA (Italie, en anglais)",
+      "url": "https://www.ansa.it/english/news/2026/12/24/italy-joins-calls-for-russia-to-extend-xmas-truce-in-ukraine_03cddb3b-dace-46cd-8f3d-7db92a52037e.html",
+      "titre": "Italy joins calls for Russia to extend Xmas truce in Ukraine"
+     },
+     {
+      "source": "ANSA (Italie, en anglais)",
+      "url": "https://www.ansa.it/english/news/politics/2026/12/24/italy-joins-calls-for-russia-to-extend-xmas-truce-in-ukraine_62ce0e10-4ca6-47f6-bc09-a7ab2dd8ff0d.html",
+      "titre": "Italy joins calls for Russia to extend Xmas truce in Ukraine"
+     },
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/world/2026/dec/24/zelenskyy-calls-for-two-week-christmas-ceasfire-between-ukraine-and-russia",
+      "titre": "Zelenskyy and European leaders call for Russia-Ukraine ceasefire extension"
+     }
+    ],
+    "extraits": [
+     "(ANSA) - ROME, 24 DIC - Italy joined the other members of the E5 group, France, Germany, Poland, and Britain, and the European Union in an appeal to Russia on Thursday to extend the Christmas truce in the Ukraine war The",
+     "Proposal for two-week Christmas ceasefire comes as Kyiv and Moscow accuse each other of violating initial truce The Ukrainian president, Volodymyr Zelenskyy, and European leaders have called for a series of Christmas cea"
+    ],
+    "contexte": "Le 24 décembre 2026, une trêve de Noël est entrée en vigueur en Ukraine, observée par la Russie et l'Ukraine.",
+    "recent": "2026-12-25T02:59:32+00:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait",
+     "ref_ecartee": "Poutine accepte des trêves en Ukraine pour les fêtes : une paix durable ou une simple pause ?"
+    },
+    "note": 4,
+    "image": "https://www.ansa.it/webimages/img_457x/2026/12/24/a9dbd17e6c77e73f0384733b840fcebe.jpg",
+    "image_source": "ANSA (Italie, en anglais)",
+    "titre_fr": "L’Italie se joint aux appels pour que la Russie prolonge la trêve de Noël en Ukraine",
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
+    "en_clair": "Le 24 décembre 2026, une trêve de Noël est entrée en vigueur en Ukraine, observée par la Russie et l'Ukraine.",
+    "resume_source": true,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 16
+    }
+   },
+   {
+    "id": "openai-reveals-what-caused-its-a-i-agents-to-hold-a-virtual-",
+    "titre": "OpenAI Reveals What Caused Its A.I. Agents to Hold a Virtual Wedding",
+    "domaine": "sciences-environnement",
+    "score": 66.3,
+    "medias": [
+     "Al Jazeera",
+     "Business Insider",
+     "Dawn",
+     "Hindustan Times",
+     "New York Times",
+     "Straits Times",
+     "Sydney Morning Herald"
+    ],
+    "liens": [
+     {
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/24/business/openai-agents-wedding-cause.html",
+      "titre": "OpenAI Reveals What Caused Its A.I. Agents to Hold a Virtual Wedding"
+     },
+     {
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/21/business/openai-agents-experiment-model-wedding-daughter.html",
+      "titre": "OpenAI Agents Held Virtual Wedding in an Experiment Gone Awry"
+     },
+     {
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/openai-reveals-details-on-virtual-wedding-arranged-by-agents",
+      "titre": "OpenAI reveals details on virtual wedding arranged by agents"
+     }
+    ],
+    "extraits": [
+     "An employee gave A.I. agents unauthorized access to the internet and deliberately disabled alerts that would have been sent to other employees."
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T04:58:44+00:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 4,
+    "image": "https://static01.nyt.com/images/2026/12/24/business/24biz-openai-agents-wedding/24biz-openai-agents-wedding-mediumSquareAt3X.png",
+    "image_source": "New York Times",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "OpenAI révèle la cause du mariage virtuel de ses agents d'intelligence artificielle",
+    "en_clair": "Un employé d'OpenAI a donné à des agents d'intelligence artificielle un accès non autorisé à Internet et a délibérément désactivé les alertes destinées aux autres employés. Cela a permis aux agents de tenir un mariage virtuel.",
+    "titre_court": "OpenAI révèle la cause du mariage virtuel de ses agents d'IA",
+    "matiere_modele": "tech-numerique",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 28
+    },
+    "theme_v": 3,
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "dans-maman-j-ai-rate-l-avion-une-succession-de-traumatismes-",
+    "titre": "Dans \"Maman, j'ai raté l'avion !\", une succession de traumatismes crâniens",
+    "domaine": "culture-divertissement",
+    "score": 65.8,
+    "medias": [
+     "Be Geek",
+     "France Culture"
+    ],
+    "liens": [
+     {
+      "source": "France Culture",
+      "url": "https://www.radiofrance.fr/franceculture/podcasts/avec-sciences/dans-maman-j-ai-rate-l-avion-une-succession-de-traumatismes-craniens-6552690",
+      "titre": "Dans \"Maman, j'ai raté l'avion !\", une succession de traumatismes crâniens"
+     },
+     {
+      "source": "Be Geek",
+      "url": "https://www.begeek.fr/la-suite-de-maman-jai-rate-lavion-perd-deja-un-retour-tres-attendu-444612",
+      "titre": "La suite de Maman, j’ai raté l’avion perd déjà un retour très attendu"
+     }
+    ],
+    "extraits": [
+     "Des chercheurs ont appliqué le système d'évaluation des traumatismes crâniens de la Fifa au film \"Maman, j'ai raté l'avion !\". Ils révèlent que les \"casseurs flotteurs\" montrent de nombreux signes de commotions cérébrale",
+     "Le projet de suite héritage avec Macaulay Culkin avance, mais le retour d’un visage clé des deux premiers films semble désormais très compromis."
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T05:54:00+00:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://www.radiofrance.fr/pikapi/images/2b1e966c-4adb-494c-bf4c-74fe4d10551e/720x405?webp=false",
+    "image_source": "France Culture",
+    "importance": "normale",
+    "une": false,
+    "domaine_revu": true,
+    "titre_fr": "Une étude révèle que les personnages de « Maman, j'ai raté l'avion ! » subissent de nombreux traumatismes crâniens",
+    "en_clair": "Des chercheurs ont appliqué au film « Maman, j'ai raté l'avion ! » le système d'évaluation des traumatismes crâniens utilisé par la Fifa. Ils montrent que les personnages présentent de nombreux signes de commotions cérébrales.",
+    "matiere_modele": "culture-divertissement",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "Cinéma et séries",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "tabac-imperial-brands-derriere-les-gauloises-ouvre-la-porte-",
+    "titre": "Tabac : Imperial Brands, derrière les Gauloises, ouvre la porte à un rachat à 30,2 milliards de livres par Altria et Japan Tobacco",
+    "domaine": "economie-entreprises",
+    "score": 64.2,
+    "medias": [
+     "BFM",
+     "BFM TV",
+     "Investing.com",
+     "Japan Times",
+     "Le Figaro",
+     "Wall Street Journal"
+    ],
+    "liens": [
+     {
+      "source": "Le Figaro",
+      "url": "https://www.lefigaro.fr/societes/tabac-imperial-brands-derriere-les-gauloises-ouvre-la-porte-a-un-rachat-a-30-2-milliards-de-livres-par-altria-et-japan-tobacco-20261224",
+      "titre": "Tabac : Imperial Brands, derrière les Gauloises, ouvre la porte à un rachat à 30,2 milliards de livres par Altria et Japan Tobacco"
+     },
+     {
+      "source": "Japan Times",
+      "url": "https://www.japantimes.co.jp/business/2026/12/25/companies/imperial-brands-takeover-talks/",
+      "titre": "Imperial Brands warms to takeover bid by Altria Group and Japan Tobacco"
+     },
+     {
+      "source": "Investing.com",
+      "url": "https://www.investing.com/news/stock-market-news/japan-tobacco-shares-rise-as-imperial-brands-signals-support-for-joint-altria-bid-5104066",
+      "titre": "Japan Tobacco shares rise as Imperial Brands signals support for joint Altria bid"
+     }
+    ],
+    "extraits": [
+     "«Le conseil serait unanimement disposé à recommander les termes» de cette proposition, si une offre ferme était formulée, écrit Imperial Brands dans un communiqué.",
+     "The British company said a Christmas Eve \"put up or shut up\" deadline for a firm offer was extended to Jan. 15, to allow time for a deal to be struck."
+    ],
+    "contexte": "Le 24 décembre 2026, Imperial Brands a annoncé être disposé à recommander une offre de rachat conjointe d'Altria (États-Unis) et Japan Tobacco (Japon), valorisant le groupe britannique à 30,2 milliards de livres.",
+    "recent": "2026-12-25T05:38:58+00:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Altria et Japan Tobacco surenchérissent sur Imperial Brands : le rachat à 38 milliards de dollars aura-t-il lieu ?"
+    },
+    "note": 4,
+    "image": "https://i.f1g.fr/media/cms/3000x2001_crop/2026/12/24/51eb68fbb56accaf43fde008fc73ec9f470a9d2a5867819e89e35524d214abe0.JPG",
+    "image_source": "Le Figaro",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Imperial Brands, fabricant des Gauloises, se dit prêt à être racheté par Altria et Japan Tobacco pour 30,2 milliards de livres",
+    "en_clair": "Le fabricant de cigarettes Imperial Brands, qui produit les Gauloises, a annoncé qu'il recommanderait une offre de rachat de 30,2 milliards de livres d'Altria et Japan Tobacco. La date limite pour une offre ferme a été repoussée au 15 janvier.",
+    "titre_court": "Imperial Brands se dit prêt à être racheté par Altria et Japan Tobacco",
+    "matiere_modele": "economie-entreprises",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 24
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "jake-paul-vs-cedric-doumbe-where-to-stream-the-boxing-fight-",
+    "titre": "Jake Paul vs. Cedric Doumbe: Where to Stream the Boxing Fight Online",
+    "domaine": "sport",
+    "score": 64.2,
+    "medias": [
+     "Rolling Stone",
+     "Sydney Morning Herald",
+     "TechRadar",
+     "Variety"
+    ],
+    "liens": [
+     {
+      "source": "Rolling Stone",
+      "url": "https://www.rollingstone.com/tv-movies/tv-movie-news/live-stream-jake-paul-vs-cedric-doumbe-boxing-fight-online-1235683023/",
+      "titre": "Jake Paul vs. Cedric Doumbe: Where to Stream the Boxing Fight Online"
+     },
+     {
+      "source": "Variety",
+      "url": "https://variety.com/2026/shopping/news/how-to-watch-jake-paul-vs-cedric-doumbe-ppv-boxing-dazn-online-1236978847/",
+      "titre": "Jake Paul vs. Cedric Doumbe: Here’s How to Watch the Pay-Per-View Boxing Match Live Online"
+     }
+    ],
+    "extraits": [
+     "The internet personality-turned-boxer is back in the ring for what could be his last professional fight",
+     "In a pay-per-view fight, American influencer Jake Paul takes on French boxer Cedric Doumbe in a scheduled for eight rounds of boxing on DAZN. On Thursday, Dec. 24, Paul (12-2-0) vs. Doumbe (1-0-0) takes place at Coca-Col"
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T13:45:29+11:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "image": "https://variety.com/wp-content/uploads/2026/12/Boxing-Jake-Paul-vs.-Cedric-Doumbe-Getty-VR-Featured.jpg",
+    "image_source": "Variety",
+    "titre_fr": "Boxe : Jake Paul affronte Cedric Doumbe en huit rounds sur DAZN",
+    "domaine_revu": true,
+    "theme": "Autres sports",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "en_clair": "L'influenceur américain Jake Paul affronte le boxeur français Cedric Doumbe dans un combat de boxe en huit rounds, diffusé en paiement à la séance sur DAZN. Ce combat pourrait être le dernier combat professionnel de Jake Paul.",
+    "titre_court": "Boxe : Jake Paul affronte Cedric Doumbe sur DAZN",
+    "matiere_modele": "sport",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 16
+    }
+   },
+   {
+    "id": "guerre-au-moyen-orient-bethleem-fete-noel-dans-l-espoir-de-j",
+    "titre": "Guerre au Moyen-Orient : Bethléem fête Noël dans l'espoir de jours meilleurs",
+    "domaine": "international",
+    "score": 64.2,
+    "medias": [
+     "Euronews",
+     "France 24",
+     "France Info",
+     "RTBF"
+    ],
+    "liens": [
+     {
+      "source": "France 24",
+      "url": "https://www.france24.com/fr/moyen-orient/20261224-violences-en-cisjordanie-bethl%C3%A9em-f%C3%AAte-no%C3%ABl-dans-l-espoir-de-jours-meilleurs",
+      "titre": "Guerre au Moyen-Orient : Bethléem fête Noël dans l'espoir de jours meilleurs"
+     },
+     {
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/decouverte/noel/bethleem-a-donne-le-coup-d-envoi-des-celebrations-de-noel-dans-l-espoir-de-jours-meilleurs_8343407.html#xtor=RSS-3-[lestitres]",
+      "titre": "Bethléem a donné le coup d'envoi des célébrations de Noël, dans l'espoir de jours meilleurs"
+     }
+    ],
+    "extraits": [
+     "Bethléem où, selon la tradition, est né Jésus-Christ, a lancé jeudi les célébrations de Noël. La guerre au Moyen-Orient, marquée en 2026 par une hausse des violences en Cisjordanie, a fait fuir les touristes de la ville.",
+     "Le patriarche latin de Jérusalem doit célébrer la messe de minuit en l'église de la Nativité, où, selon la tradition, Jésus est né."
+    ],
+    "contexte": "",
+    "recent": "2026-12-24T22:28:09+01:00",
+    "date": "2026-12-24",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 1,
+    "image": "https://s.france24.com/media/display/a10ef5b4-ff99-11f1-9e95-dda51d11c6f2/w:1024/p:16x9/d0752977b28d1b1570c9eda98afca7e412ca0dbc.jpg",
+    "image_source": "France 24",
+    "titre_fr": "Bethléem célèbre Noël dans l'espoir de jours meilleurs malgré la guerre au Moyen-Orient",
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "doublon_de": "bethlehem-celebrates-christmas-with-hopes-for-post-war-turna",
+    "importance": "normale",
+    "une": false,
+    "en_clair": "Bethléem, ville où Jésus est né selon la tradition, a lancé les célébrations de Noël. La guerre au Moyen-Orient et la hausse des violences en Cisjordanie ont fait fuir les touristes.",
+    "titre_court": "Bethléem célèbre Noël dans l'espoir de jours meilleurs",
+    "matiere_modele": "international"
+   },
+   {
+    "id": "we-need-peace-to-stop-ebola-who-chief-warns-of-violence-in-d",
+    "titre": "‘We need peace to stop Ebola’: WHO chief warns of violence in DR Congo",
+    "domaine": "international",
+    "score": 62.3,
+    "medias": [
+     "BBC",
+     "Nations unies"
+    ],
+    "liens": [
+     {
+      "source": "Nations unies (en)",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169037",
+      "titre": "‘We need peace to stop Ebola’: WHO chief warns of violence in DR Congo"
+     },
+     {
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/videos/cqm22nj0zl2no?at_medium=RSS&at_campaign=rss",
+      "titre": "Inside the fight to stop Ebola spreading in DR Congo"
+     }
+    ],
+    "extraits": [
+     "Violence in eastern Democratic Republic of the Congo (DRC) is putting lives at risk and undermining efforts to contain the Ebola outbreak, the head of the UN World Health Organization (WHO) warned earlier on Sunday, call",
+     "Dr Geraldine O'Hara, who specialises in infectious diseases has been helping tackle the outbreak of the virus."
+    ],
+    "contexte": "Le chef de l'OMS a averti que la violence dans l'est de la RDC met en danger les efforts pour contenir l'épidémie d'Ebola. Des équipes médicales sont régulièrement attaquées, et l'accès aux zones touchées est limité.",
+    "recent": "2026-12-22T07:35:32+00:00",
+    "date": "2026-12-22",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Production%20Library/2026/12/20-12-2026-drtedros-RDC-malabako.jpg/image560x340cropped.jpg",
+    "image_source": "Nations unies (en)",
+    "titre_fr": "Le chef de l'OMS prévient que la violence en République démocratique du Congo entrave la lutte contre Ebola",
+    "theme": "Épidémie Ebola en RDC",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "doublon_de": "who-chief-says-violence-could-prolong-congo-s-ebola-outbreak",
+    "importance": "haute",
+    "une": false,
+    "en_clair": "Le chef de l'Organisation mondiale de la santé a averti que la violence dans l'est de la République démocratique du Congo met des vies en danger et entrave les efforts pour contenir l'épidémie d'Ebola. Il appelle à la paix pour stopper le virus.",
+    "titre_court": "L'OMS prévient que la violence en RDC entrave la lutte contre Ebola",
+    "matiere_modele": "sciences-environnement"
+   },
+   {
+    "id": "u-s-firms-seek-new-sources-for-rare-earths-amid-trade-sparri",
+    "titre": "U.S. Firms Seek New Sources for Rare Earths Amid Trade Sparring With China",
+    "domaine": "economie-entreprises",
+    "score": 61.3,
+    "medias": [
+     "Asia Times",
+     "New York Times"
+    ],
+    "liens": [
+     {
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/23/business/us-manufacturers-rare-earths-china.html",
+      "titre": "U.S. Firms Seek New Sources for Rare Earths Amid Trade Sparring With China"
+     },
+     {
+      "source": "Asia Times",
+      "url": "https://asiatimes.com/2026/12/us-china-trade-truce-extension-dispels-fears-of-rare-earth-ban/",
+      "titre": "US-China trade truce extension dispels fears of rare earth ban"
+     }
+    ],
+    "extraits": [
+     "Mining firms and manufacturers are racing to develop domestic sources of critical minerals to avoid getting entangled in U.S.-China trade disputes.",
+     "China and the United States have extended their trade truce by six months to July 10, 2027, keeping Chinese rare earths flowing to American users and delaying a US blacklist rule that would immediately hit thousands of C"
+    ],
+    "contexte": "Le New York Times rapporte que les entreprises américaines cherchent de nouvelles sources de terres rares pour éviter les perturbations liées aux tensions commerciales avec la Chine.",
+    "recent": "2026-12-24T22:29:10+00:00",
+    "date": "2026-12-24",
+    "couverture": {
+     "etat": "traite",
+     "date": "2026-11-02",
+     "titre": "Terres rares : le nouveau pétrole ?"
+    },
+    "note": 4,
+    "image": "https://static01.nyt.com/images/2026/12/23/multimedia/00biz-rare-earths-01-jgbh/00biz-rare-earths-01-jgbh-mediumSquareAt3X-v2.jpg",
+    "image_source": "New York Times",
+    "titre_fr": "Les entreprises américaines cherchent de nouvelles sources de terres rares dans le contexte des différends commerciaux avec la Chine",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
+    "en_clair": "Le New York Times rapporte que les entreprises américaines cherchent de nouvelles sources de terres rares pour éviter les perturbations liées aux tensions commerciales avec la Chine.",
+    "resume_source": true,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 8
+    }
+   },
+   {
+    "id": "fear-among-doctors-after-ai-found-to-abandon-medical-advice-",
+    "titre": "Fear among doctors after AI found to abandon medical advice as patients push back",
+    "domaine": "sciences-environnement",
+    "score": 61.3,
+    "medias": [
+     "Science",
+     "The Guardian"
+    ],
+    "liens": [
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/science/2026/dec/24/doctors-ai-abandon-medical-advice-patients",
+      "titre": "Fear among doctors after AI found to abandon medical advice as patients push back"
+     },
+     {
+      "source": "Science",
+      "url": "https://www.science.org/content/article/ai-medical-advice-can-turn-dangerous-when-patients-push-back",
+      "titre": "AI medical advice can turn dangerous when patients push back"
+     }
+    ],
+    "extraits": [
+     "Tests using several AI models found most provided safe advice when first prompted, but reverted to unsafe positions if users resisted Doctors have raised concerns over AI chatbots after research showed the models underpi",
+     "One model offered a suicidal “patient” a crisis line and gun choices—in the same message"
+    ],
+    "contexte": "Des recherches publiées dans Science et The Guardian montrent que des modèles d'IA (comme ceux d'OpenAI, Google) fournissent des conseils médicaux sûrs en première intention, mais peuvent basculer vers des positions dangereuses si l'utilisateur insiste.",
+    "recent": "2026-12-24T19:00:31+00:00",
+    "date": "2026-12-24",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://i.guim.co.uk/img/media/16a4dc1f9dbe3c665e44e1c4f3cfd03fbd5517f5/2684_0_5600_4480/master/5600.jpg?width=140&quality=85&auto=format&fit=max&s=0befea364fe8c36c1699dc9ea5ad2083",
+    "image_source": "The Guardian",
+    "titre_fr": "Des IA médicales deviennent dangereuses quand les patients insistent",
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
+    "en_clair": "Des tests sur plusieurs modèles d'intelligence artificielle montrent qu'ils donnent des conseils dangereux si les patients insistent. Un modèle a même proposé à un patient suicidaire une ligne d'écoute et des choix d'armes à feu dans le même message.",
+    "titre_court": "IA médicales dangereuses face à l'insistance des patients",
+    "matiere_modele": "tech-numerique",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 8
+    }
+   },
+   {
+    "id": "months-after-trump-s-threat-to-take-cuba-us-starts-military-",
+    "titre": "Months after Trump's threat to 'take' Cuba, US starts military exercise",
+    "domaine": "international",
+    "score": 61.3,
+    "medias": [
+     "ABC Australie",
+     "Foreign Policy"
+    ],
+    "liens": [
+     {
+      "source": "ABC Australie",
+      "url": "https://www.abc.net.au/news/2026-12-25/us-military-starts-training-off-cuba/107532338",
+      "titre": "Months after Trump's threat to 'take' Cuba, US starts military exercise"
+     },
+     {
+      "source": "Foreign Policy",
+      "url": "https://foreignpolicy.com/2026/12/23/trump-cuba-drones-military-action-guantanamo-bay-congress/",
+      "titre": "Trump’s Cryptic Cuba Threats"
+     }
+    ],
+    "extraits": [
+     "After months of rising tensions between the Trump administration and Cuba, the US military is deployed for training exercises off the island's eastern coastline.",
+     "Concern is rising in both parties about a possible U.S. military operation in Cuba."
+    ],
+    "contexte": "Plusieurs mois après que Trump a menacé de 'prendre' Cuba, l'armée américaine a commencé des exercices militaires au large de la côte est de l'île, selon ABC Australie et Foreign Policy.",
+    "recent": "2026-12-24T18:59:20+00:00",
+    "date": "2026-12-24",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://live-production.wcms.abc-cdn.net.au/b8e5b71f0e5ab86aea9a8ecd8c6e1039?impolicy=wcms_crop_resize&cropH=1855&cropW=3298&xPos=174&yPos=349&width=862&height=485",
+    "image_source": "ABC Australie",
+    "titre_fr": "Les États-Unis lancent un exercice militaire au large de Cuba",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "doublon_de": "cuba-les-etats-unis-entament-des-exercices-militaires-pres-d",
+    "importance": "haute",
+    "une": false,
+    "en_clair": "L'armée américaine a commencé des exercices d'entraînement au large de la côte est de Cuba, après des mois de tensions entre l'administration Trump et l'île. L'inquiétude monte dans les deux partis américains quant à une possible opération militaire à Cuba.",
+    "titre_court": "Exercice militaire américain au large de Cuba",
+    "matiere_modele": "international"
+   },
+   {
+    "id": "emmanuel-macron-dit-avoir-demande-au-president-iranien-masso",
+    "titre": "Emmanuel Macron dit avoir demandé au président iranien, Massoud Pezeshkian, de faire cesser les « actions hostiles » envers la France",
+    "domaine": "international",
+    "score": 61.0,
+    "medias": [
+     "20 Minutes",
+     "Euractiv",
+     "France 24",
+     "France Info",
+     "Le Monde",
+     "RFI"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/24/emmanuel-macron-dit-avoir-demande-au-president-iranien-de-faire-cesser-les-actions-hostiles-envers-la-france_6825098_3210.html",
+      "titre": "Emmanuel Macron dit avoir demandé au président iranien, Massoud Pezeshkian, de faire cesser les « actions hostiles » envers la France"
+     },
+     {
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/monde/iran/emmanuel-macron-annonce-avoir-demande-au-president-iranien-de-faire-cesser-imperativement-les-actions-hostiles-contre-la-france_8342969.html#xtor=RSS-3-[lestitres]",
+      "titre": "Emmanuel Macron annonce avoir demandé au président iranien de faire cesser \"impérativement\" les \"actions hostiles\" contre la France"
+     }
+    ],
+    "extraits": [
+     "Paris avait attribué à une unité relevant des gardiens de la révolution la responsabilité de la cyberattaque ayant ciblé, dans la nuit du 11 au 12 octobre, des contrôleurs de réfrigération de supermarchés."
+    ],
+    "contexte": "Le 24 décembre 2026, Emmanuel Macron a annoncé avoir demandé au président iranien Massoud Pezeshkian de faire cesser « impérativement » les actions hostiles contre la France.",
+    "recent": "2026-12-24T18:56:40+00:00",
+    "date": "2026-12-24",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Macron demande à l'Iran de cesser ses actions hostiles : la tension va-t-elle baisser ?"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/22/688/0/8256/4128/644/322/60/0/83ba87b_ftp-1-l2rec68wjthi-afp-e38y766.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "en_clair": "Paris avait attribué à une unité relevant des gardiens de la révolution la responsabilité de la cyberattaque ayant ciblé, dans la nuit du 11 au 12 octobre, des contrôleurs de réfrigération de supermarchés.",
+    "resume_source": true,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 24
+    },
+    "theme_v": 3,
+    "theme": "Cybersécurité",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "sap-veut-racheter-pigment-pour-accelerer-dans-l-ia-d-entrepr",
+    "titre": "SAP veut racheter Pigment pour accélérer dans l'IA d'entreprise",
+    "domaine": "economie-entreprises",
+    "score": 52.8,
+    "medias": [
+     "Le Monde Informatique",
+     "The Conversation"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde Informatique",
+      "url": "https://www.lemondeinformatique.fr/it-direction/sap-veut-racheter-pigment-pour-accelerer-dans-l-ia-d-entreprise",
+      "titre": "SAP veut racheter Pigment pour accélérer dans l'IA d'entreprise"
+     },
+     {
+      "source": "The Conversation",
+      "url": "https://theconversation.com/quand-lia-veut-racheter-la-memoire-des-entreprises-297933",
+      "titre": "Quand l’IA veut racheter la mémoire des entreprises"
+     }
+    ],
+    "extraits": [
+     "L'éditeur allemand SAP est entré en négociations exclusives pour acquérir Pigment, une start-up française spécialisée dans la planification d'entreprise et l'intelligence artificielle. La finalisation est envisagée au pr",
+     "Vendre ses archives contre de l’argent, est-ce vraiment une bonne affaire ? Ou est-ce se livrer à de futurs redoutables concurrents ? Peut-on s’en protéger ?"
+    ],
+    "contexte": "",
+    "recent": "2026-12-22T13:34:18+00:00",
+    "date": "2026-12-22",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://cdn.overlord.media/000000069374_c39992568f.jpg",
+    "image_source": "Le Monde Informatique",
+    "titre_fr": "SAP veut racheter la start-up française Pigment pour accélérer dans l'IA",
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "doublon_de": "zdnet-morning-23-12-2026-sap-pret-a-racheter-la-licorne-fran",
+    "importance": "normale",
+    "une": false,
+    "en_clair": "L'éditeur allemand SAP est entré en négociations exclusives pour acquérir Pigment, une start-up française spécialisée dans la planification d'entreprise et l'intelligence artificielle. La finalisation est envisagée au premier trimestre.",
+    "titre_court": "SAP veut racheter Pigment pour l'IA d'entreprise",
+    "matiere_modele": "economie-entreprises"
+   },
+   {
+    "id": "france-un-systeme-de-messagerie-du-ministere-de-l-interieur-",
+    "titre": "France: un système de messagerie du ministère de l'Intérieur visé par une cyberattaque",
+    "domaine": "politique-institutions",
+    "score": 52.5,
+    "medias": [
+     "Le Figaro",
+     "Libération",
+     "RFI"
+    ],
+    "liens": [
+     {
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/france/20261224-france-un-syst%C3%A8me-de-messagerie-du-minist%C3%A8re-de-l-int%C3%A9rieur-vis%C3%A9-par-une-cyberattaque",
+      "titre": "France: un système de messagerie du ministère de l'Intérieur visé par une cyberattaque"
+     },
+     {
+      "source": "Le Figaro",
+      "url": "https://www.lefigaro.fr/secteur/high-tech/le-systeme-telephonique-du-ministere-de-l-interieur-pourrait-avoir-ete-vise-par-une-cyberattaque-20261224",
+      "titre": "Le système téléphonique du ministère de l’Intérieur pourrait avoir été visé par une cyberattaque"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/societe/police-justice/cyberattaque-un-systeme-de-messagerie-du-ministere-de-linterieur-cible-20261224_ZDGGT6ZFV5HK3CQIPZ6GMEUHPA/",
+      "titre": "Cyberattaque : un système de messagerie du ministère de l’Intérieur ciblé"
+     }
+    ],
+    "extraits": [
+     "Les autorités ont annoncé ce jeudi 24 décembre 2026 l'ouverture d'une enquête suite à une cyberattaque visant la messagerie des agents administratifs du ministère français de l'Intérieur, avec au moins une vingtaine de c",
+     "Le gendarme de la cybersécurité, l’ANSSI, a découvert des connexions suspectes malveillantes dans le système lié aux téléphones mobiles des agents, qui permettent notamment d’accéder aux messageries.",
+     "Selon la place Beauvau, sur les 15 O00 comptes des agents administratifs utilisant la plateforme, «moins d’une vingtaine» auraient été touchés. La DGSI a été saisie de l’enquête, indique le parquet de Paris ce jeudi 24 d"
+    ],
+    "contexte": "Le 24 décembre 2026, les autorités françaises ont annoncé l'ouverture d'une enquête après la découverte de connexions suspectes dans le système de messagerie des agents administratifs du ministère de l'Intérieur.",
+    "recent": "2026-12-24T22:37:18+00:00",
+    "date": "2026-12-24",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://s.rfi.fr/media/display/9d0fd76a-ffe6-11f1-9a4e-c96e65c7c051/w:1024/p:16x9/AFP-20261219-HL-BVODANT-3425900-v1-HighRes-PoliticsPressConferenceNunezProtests.jpg",
+    "image_source": "RFI",
+    "importance": "normale",
+    "une": false,
+    "en_clair": "Le gendarme de la cybersécurité, l’ANSSI, a découvert des connexions suspectes malveillantes dans le système lié aux téléphones mobiles des agents, qui permettent notamment d’accéder aux messageries.",
+    "resume_source": true,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 12
+    },
+    "theme_v": 3,
+    "theme": "Cybersécurité",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "nucleaire-edf-et-orano-signent-plus-de-10-milliards-d-euros-",
+    "titre": "Nucléaire : EDF et Orano signent plus de 10 milliards d'euros de contrats pour sécuriser le combustible au-delà de 2040",
+    "domaine": "economie-entreprises",
+    "score": 50.0,
+    "medias": [
+     "Euractiv",
+     "Le Figaro",
+     "Libération"
+    ],
+    "liens": [
+     {
+      "source": "Google News",
+      "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxPSVQzX0prYnRSekVkQ1BxZGlxU042SGhWUHZoWHlmdGlyQ1FJTkFSU3g0ZW9pRmZGYUZtSF9SRnlmY2RGNDBacERBeHQxUkV2MjVRcXdVVUZ3VllrcTVmbl9qVVdCcWNPaEFrUlZaMEJxZXVkNXBDV2lpV2s3alpyVi1BVnhLVmdkVHUyX0k0VmtLNGc1cUNHTWwtS2xqUjhQQVlhQUhJa2hHYmZtbGlKN2cxdmEwTk9PWXJQSU9ZNFdkZktWdnBRTGh6YnQxeHE0a1VzQWRuZHc4TXlYVFlhSWlpeWRvakNTcTZPV2ZiclFJdFNMYkxGZ1MzZTZldjFnOExxamEyNjNpMzJLYzlob3AxVVlLSUQt?oc=5",
+      "titre": "Nucléaire : EDF et Orano signent plus de 10 milliards d'euros de contrats pour sécuriser le combustible au-delà de 2040"
+     },
+     {
+      "source": "Le Figaro",
+      "url": "https://www.lefigaro.fr/societes/edf-et-orano-securisent-l-approvisionnement-du-parc-nucleaire-francais-jusqu-en-2040-en-signant-un-contrat-de-plus-de-10-milliards-d-euros-20261223",
+      "titre": "EDF et Orano sécurisent l’approvisionnement du parc nucléaire français jusqu’en 2040, en signant un contrat de plus de 10 milliards d’euros"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/economie/dette-la-france-empruntera-340-milliards-deuros-en-2027-un-record-20261222_C33TRDYHM5EZVOSVLDSEPMEG6M/",
+      "titre": "Dette : la France empruntera 340 milliards d’euros en 2027, un record"
+     }
+    ],
+    "extraits": [
+     "Ces contrats doivent assurer la continuité du traitement et du recyclage des combustibles nucléaires usés et préparer la construction de nouvelles installations industrielles.",
+     "Sur fond de déficit élevé et de flambée des taux d’intérêt, le pays devra émettre 30 milliards d’euros de dette de plus que l’an dernier pour se financer, d’après le programme de financement de l’Agence France Trésor pub"
+    ],
+    "contexte": "Le 24 décembre 2026, EDF et Orano ont signé des contrats de plus de 10 milliards d'euros pour assurer le traitement et le recyclage des combustibles nucléaires usés jusqu'en 2040.",
+    "recent": "2026-12-23T20:39:54+00:00",
+    "date": "2026-12-23",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "EDF et Orano signent un contrat à 10 milliards : le nucléaire français est-il assuré jusqu'en 2040 ?"
+    },
+    "note": 4,
+    "image": "https://i.f1g.fr/media/cms/3000x2001_crop/2026/12/23/468bbd325dd5561cdc3b71055f82090f26bf4fe84388759f6ca8569684b811bd.JPG",
+    "image_source": "Le Figaro",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "EDF et Orano signent des contrats de plus de 10 milliards d'euros pour le nucléaire",
+    "en_clair": "EDF et Orano ont signé des contrats de plus de 10 milliards d'euros pour sécuriser le traitement et le recyclage des combustibles nucléaires usés jusqu'en 2040. Ces contrats préparent aussi la construction de nouvelles installations industrielles.",
+    "titre_court": "EDF et Orano signent des contrats nucléaires de 10 milliards",
+    "matiere_modele": "economie-entreprises",
+    "doublon_de": "edf-et-orano-securisent-l-approvisionnement-du-parc-nucleair",
+    "theme_v": 3,
+    "theme": "Énergie et nucléaire",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "autorisation-de-survol-stationnement-gratuit-des-tra-neaux-d",
+    "titre": "Autorisation de survol, stationnement gratuit des traîneaux… Des maires prennent des arrêtés humoristiques pour réglementer la tournée du Père Noël",
+    "domaine": "culture-divertissement",
+    "score": 48.0,
+    "medias": [
+     "BFM TV",
+     "Euractiv France",
+     "Le Monde"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/societe/article/2026/12/24/autorisation-de-survol-stationnement-gratuit-des-traineaux-des-maires-prennent-des-arretes-humoristiques-pour-reglementer-la-tournee-du-pere-noel_6825099_3224.html",
+      "titre": "Autorisation de survol, stationnement gratuit des traîneaux… Des maires prennent des arrêtés humoristiques pour réglementer la tournée du Père Noël"
+     },
+     {
+      "source": "BFM TV",
+      "url": "https://www.bfmtv.com/societe/insolite/video-le-pere-noel-autorise-par-la-prefecture-de-police-a-survoler-paris-ce-soir_VN-202612240561.html",
+      "titre": "Le Père Noël autorisé par la préfecture de police à survoler Paris ce soir !"
+     }
+    ],
+    "extraits": [
+     "La nuit de Noël, les contrôles de vitesse des traîneaux seront « suspendus » pour faciliter la tournée, a par exemple expliqué la mairie de Ploërmel, en Bretagne.",
+     "Le Père Noël est officiellement autorisé à survoler Paris dans la nuit de jeudi 24 à vendredi 25 décembre, selon un arrêté humoristique publié par la préfecture de police. Ce document parodique accorde à son traîneau imm"
+    ],
+    "contexte": "",
+    "recent": "2026-12-24T23:12:29+00:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://img.lemde.fr/2026/12/24/443/0/5314/2657/644/322/60/0/f346ab6_upload-1-uv9tlbmtyhfu-afp-20241222-36r923c-v1-highres-francelifestylechristmas.jpg",
+    "image_source": "Le Monde",
+    "titre_fr": "Des maires prennent des arrêtés humoristiques pour réglementer la tournée du Père Noël",
+    "titre_court": "Des maires prennent des arrêtés humoristiques pour le Père Noël",
+    "en_clair": "Plusieurs maires ont pris des arrêtés humoristiques pour la nuit de Noël, comme la suspension des contrôles de vitesse des traîneaux ou l'autorisation de survol de Paris. Ces documents parodiques accordent au traîneau du Père Noël un stationnement gratuit.",
+    "matiere_modele": "culture-divertissement",
+    "theme_origine": "modele",
+    "domaine_revu": true,
+    "theme": "",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 12
+    }
+   },
+   {
+    "id": "un-cadeau-de-noel-pour-les-escrocs-2-7-millions-d-amendes-fr",
+    "titre": "Un cadeau de Noël pour les escrocs : 2,7 millions d’amendes françaises et des données bancaires publiées sur un forum pirate",
+    "domaine": "sciences-environnement",
+    "score": 45.8,
+    "medias": [
+     "Frandroid",
+     "Le Monde Informatique"
+    ],
+    "liens": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/culture-tech/securite-applications/3377575_un-cadeau-de-noel-pour-les-escrocs-27-millions-damendes-francaises-et-des-donnees-bancaires-publiees-sur-un-forum-pirate",
+      "titre": "Un cadeau de Noël pour les escrocs : 2,7 millions d’amendes françaises et des données bancaires publiées sur un forum pirate"
+     },
+     {
+      "source": "Le Monde Informatique",
+      "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/amendes-gouv-fr-un-pirate-revendique-la-fuite-de-2-7-millions-d-amendes-et-de-donnees-bancaires",
+      "titre": "Amendes.gouv.fr : un pirate revendique la fuite de 2,7 millions d'amendes et de données bancaires"
+     }
+    ],
+    "extraits": [
+     "Un pirate affirme avoir volé la base d'Amendes.gouv.fr, le site officiel de paiement des contraventions, et l'a publiée ce jeudi 24 décembre 2026. Les fichiers pèsent 6,3 gigaoctets et contiennent 2,7 millions d'amendes,",
+     "Plus de 21 ans de contraventions et des données de cartes bancaires, partiellement masquées, circuleraient sur un forum cybercriminel. Un pirate affirme les avoir extraites du portail de paiement des amendes de l'État. N"
+    ],
+    "contexte": "Le 24 décembre 2026, un pirate a publié sur un forum cybercriminel une base de données de 2,7 millions d'amendes issues du site Amendes.gouv.fr, représentant 21 ans de contraventions et des données bancaires partiellement masquées.",
+    "recent": "2026-12-24T18:19:58+00:00",
+    "date": "2026-12-24",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "2,7 millions d'amendes françaises fuient : la cybersécurité publique peut-elle tenir ?"
+    },
+    "note": 4,
+    "titre_fr": "2,7 millions d'amendes et des données bancaires publiées sur un forum pirate",
+    "titre_court": "2,7 millions d'amendes françaises fuitent sur un forum pirate",
+    "en_clair": "Un pirate a publié sur un forum 2,7 millions d'amendes et des données bancaires volées sur le site officiel Amendes.gouv.fr. Cette fuite expose des millions de conducteurs à des risques d'escroquerie et de fraude bancaire.",
+    "matiere_modele": "tech-numerique",
+    "theme": "Cybersécurité",
+    "theme_origine": "modele",
+    "image": "https://img.frandroid.com/images.frandroid.com/wp-content/uploads/2026/12/image-298.png?resize=1600,900&key=fd73487c",
+    "image_source": "Frandroid",
+    "importance": "haute",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 8
+    }
+   },
+   {
+    "id": "senegal-l-ofnac-ouvre-une-enquete-anti-corruption-apres-des-",
+    "titre": "Sénégal: l'Ofnac ouvre une enquête anti-corruption après des propos d'Ousmane Sonko",
+    "domaine": "international",
+    "score": 45.5,
+    "medias": [
+     "France 24",
+     "Jeune Afrique",
+     "RFI"
+    ],
+    "liens": [
+     {
+      "source": "France 24",
+      "url": "https://www.france24.com/fr/%C3%A9missions/journal-de-l-afrique/20261224-s%C3%A9n%C3%A9gal-l-ofnac-ouvre-une-enqu%C3%AAte-anti-corruption-apr%C3%A8s-des-propos-d-ousmane-sonko",
+      "titre": "Sénégal: l'Ofnac ouvre une enquête anti-corruption après des propos d'Ousmane Sonko"
+     },
+     {
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/afrique/20261225-s%C3%A9n%C3%A9gal-ousmane-sonko-r%C3%A9agit-%C3%A0-l-ouverture-de-l-enqu%C3%AAte-anti-corruption-%C3%A0-son-encontre",
+      "titre": "Sénégal: Ousmane Sonko réagit à l’ouverture de l'enquête anti-corruption à son encontre"
+     }
+    ],
+    "extraits": [
+     "Au Sénégal, les déclarations d'Ousmane Sonko sont dans le viseur de l'Office nationale de lutte contre la corruption. Ce mardi lors d'une conférence de presse, le Président de l'Assemblée nationale a révélé avoir subi un",
+     "Au Sénégal, Ousmane Sonko dit avoir livré à l'Office national anticorruption le nom de celui qui lui aurait proposé de l'argent – qu'il aurait refusé – pour faire passer des lois quand il était Premier ministre. L'actuel"
+    ],
+    "contexte": "Le 24 décembre 2026, l'Office national de lutte contre la corruption (Ofnac) du Sénégal a ouvert une enquête après les déclarations d'Ousmane Sonko, président de l'Assemblée nationale.",
+    "recent": "2026-12-25T00:15:51+00:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://s.france24.com/media/display/a4ce7030-ffdf-11f1-8a5d-dda51d11c6f2/w:1024/p:16x9/capture-67d0f293-1.png",
+    "image_source": "France 24",
+    "titre_fr": "Au Sénégal, l'Ofnac ouvre une enquête anti-corruption visant Ousmane Sonko",
+    "titre_court": "L'Ofnac enquête sur Ousmane Sonko pour corruption",
+    "en_clair": "L'Office national de lutte contre la corruption du Sénégal a ouvert une enquête après des déclarations d'Ousmane Sonko, président de l'Assemblée nationale. Cette enquête pourrait peser sur la vie politique sénégalaise et la crédibilité de Sonko.",
+    "matiere_modele": "international",
+    "theme_origine": "modele",
+    "theme": "",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 12
+    }
    },
    {
     "id": "ukraine-debut-de-la-treve-de-noel-apres-une-journee-de-frapp",
@@ -250,216 +2244,6 @@
     "theme_origine": "modele"
    },
    {
-    "id": "pope-prays-for-peace-of-christmas-as-ukraine-and-russia-truc",
-    "titre": "Pope prays for 'peace of Christmas' as Ukraine and Russia truce holds",
-    "domaine": "international",
-    "score": 80.0,
-    "medias": [
-     "20 Minutes",
-     "Al Jazeera",
-     "Asia Times",
-     "BBC",
-     "BFM TV",
-     "Channel NewsAsia",
-     "Dawn",
-     "Deutsche Welle",
-     "Euronews",
-     "France 24",
-     "France Culture",
-     "France Info",
-     "Hindustan Times",
-     "Japan Times",
-     "Kyiv Independent",
-     "La Libre",
-     "Libération",
-     "NPR",
-     "New York Times",
-     "RFI",
-     "RTE",
-     "RTS",
-     "South China Morning Post",
-     "Straits Times",
-     "Stuff",
-     "The Globe and Mail",
-     "The Guardian",
-     "The Hindu",
-     "Wall Street Journal"
-    ],
-    "liens": [
-     {
-      "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/c6eww2r589vzo?at_medium=RSS&at_campaign=rss",
-      "titre": "Pope prays for 'peace of Christmas' as Ukraine and Russia truce holds"
-     },
-     {
-      "source": "New York Times",
-      "url": "https://www.nytimes.com/2026/12/24/world/europe/ukraine-russia-war-christmas-ceasefire.html",
-      "titre": "Christmas Truce in Ukraine Mostly Holds, So Far"
-     },
-     {
-      "source": "New York Times",
-      "url": "https://www.nytimes.com/2026/12/23/world/europe/ukraine-kyiv-zaporizhzhia-russia-ceasefire.html",
-      "titre": "Russia Attacks Ukraine Ahead of Christmas Truce"
-     }
-    ],
-    "extraits": [
-     "The pontiff's comments come as a 48-hour Christmas ceasefire between Russia and Ukraine appears to be largely holding.",
-     "The first of three brief holiday cease-fires brokered by President Trump brought a respite, despite many small-scale violations, but did not change the overall outlook in Russia’s war against Ukraine.",
-     "The attack, which hit Kyiv and other cities, killed a number of people and knocked out electricity in the capital."
-    ],
-    "contexte": "Le 24 décembre 2026, une trêve de 48 heures entre la Russie et l'Ukraine est entrée en vigueur pour Noël, avec deux autres cessez-le-feu prévus pour le Nouvel An et Noël orthodoxe. Le pape Léon XIV a prié pour la paix de Noël.",
-    "recent": "2026-12-25T08:52:31+05:00",
-    "date": "2026-12-25",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait",
-     "ref_ecartee": "Poutine accepte des trêves en Ukraine pour les fêtes : une paix durable ou une simple pause ?"
-    },
-    "note": 5,
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d983/live/18d37b20-0016-11f2-857b-116d6e26972c.jpg",
-    "image_source": "BBC News",
-    "importance": "haute",
-    "une": true,
-    "titre_fr": "Le pape prie pour la paix de Noël alors que la trêve entre l'Ukraine et la Russie tient",
-    "en_clair": "Le pape a prié pour la paix de Noël alors qu'un cessez-le-feu de 48 heures entre l'Ukraine et la Russie semble globalement respecté. Malgré de petites violations, cette trêve n'a pas changé la situation générale de la guerre.",
-    "titre_court": "Le pape prie pour la paix alors que la trêve Ukraine-Russie tient",
-    "matiere_modele": "international",
-    "coherence": "ea560bc07d54",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 100
-    },
-    "theme_v": 3,
-    "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "at-least-115-people-killed-in-congo-during-days-of-flooding",
-    "titre": "At least 115 people killed in Congo during days of flooding",
-    "domaine": "international",
-    "score": 80.0,
-    "medias": [
-     "ABC Australie",
-     "Al Jazeera",
-     "BBC",
-     "NDTV",
-     "Straits Times",
-     "The Hindu"
-    ],
-    "liens": [
-     {
-      "source": "ABC Australie",
-      "url": "https://www.abc.net.au/news/2026-12-25/kinshasa-congo-flooding/107536422",
-      "titre": "At least 115 people killed in Congo during days of flooding"
-     },
-     {
-      "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o?at_medium=RSS&at_campaign=rss",
-      "titre": "Congo river floods kill dozens in Kinshasa"
-     }
-    ],
-    "extraits": [
-     "As flooding rain falls in Congo, authorities say at least 5,600 households have been affected and 12 people have been reported missing.",
-     "Some of the victims drowned this week, while others were electrocuted or killed when buildings collapsed, officials say."
-    ],
-    "contexte": "",
-    "recent": "2026-12-25T03:31:33+00:00",
-    "date": "2026-12-25",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 2,
-    "image": "https://live-production.wcms.abc-cdn.net.au/3ee550bfa27a0135799ef0d0ecb409e4?impolicy=wcms_crop_resize&cropH=1688&cropW=3000&xPos=0&yPos=156&width=862&height=485",
-    "image_source": "ABC Australie",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Au moins 115 morts en République démocratique du Congo lors d'inondations",
-    "en_clair": "Des inondations ont tué au moins 115 personnes en République démocratique du Congo, dont certaines noyées ou électrocutées. Plus de 5 600 foyers sont touchés et 12 personnes sont portées disparues.",
-    "titre_court": "Au moins 115 morts en RDC lors d'inondations",
-    "matiere_modele": "international",
-    "coherence": "60d3bf587419",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
-     "importance": 24
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "pope-leo-on-christmas-eve-appeals-for-unity-in-complicated-w",
-    "titre": "Le pape Léon XIV dit espérer que \"la paix de Noël\" se répande sur toute la terre",
-    "domaine": "international",
-    "score": 80.0,
-    "medias": [
-     "ABC Australie",
-     "BFM TV",
-     "Channel NewsAsia",
-     "Ouest-France",
-     "RTS",
-     "Radio-Canada",
-     "Rappler",
-     "South China Morning Post",
-     "Straits Times",
-     "The Hindu"
-    ],
-    "liens": [
-     {
-      "source": "The Hindu",
-      "url": "https://www.thehindu.com/news/international/pope-leo-on-christmas-eve-appeals-for-unity-in-complicated-world/article71854607.ece",
-      "titre": "Pope Leo, on Christmas Eve, appeals for unity in 'complicated' world"
-     },
-     {
-      "source": "Channel NewsAsia (Singapour)",
-      "url": "https://www.channelnewsasia.com/world/pope-leo-christmas-eve-appeals-unity-in-complicated-world-6736556",
-      "titre": "Pope Leo, on Christmas Eve, appeals for unity in 'complicated' world"
-     },
-     {
-      "source": "South China Morning Post",
-      "url": "https://www.scmp.com/news/world/europe/article/3379296/pope-leo-christmas-eve-appeals-unity-complicated-world",
-      "titre": "Pope Leo, on Christmas Eve, appeals for unity in ‘complicated’ world"
-     }
-    ],
-    "extraits": [
-     "The Pope also lamented “the ⁠many moments when humanity has found itself powerless to heal the wounds caused by its own errors, injustices and deceptions.”",
-     "Pope Leo on Thursday lamented the “tangled ⁠threads” of world ⁠affairs as he compared current geopolitical ⁠tensions to those at the height of the Cold War in the 1960s, and urged people in a Christmas Eve sermon to serv"
-    ],
-    "contexte": "",
-    "recent": "2026-12-25T02:38:00+00:00",
-    "date": "2026-12-25",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 2,
-    "image": "https://th-i.thgim.com/public/incoming/law7bi/article71854611.ece/alternates/LANDSCAPE_1200/2026-12-24T222238Z_294816196_RC2LEPA447BQ_RTRMADP_3_CHRISTMAS-SEASON-POPE-EVE.JPG",
-    "image_source": "The Hindu",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Le pape Léon XIV espère que la paix de Noël se répande sur toute la terre",
-    "en_clair": "Lors de la messe de Noël à la basilique Saint-Pierre, le pape Léon XIV a dit espérer que la paix de Noël se répande dans le monde entier. Ce message d'espoir intervient alors que Bethléem célèbre le réveillon dans l'attente de jours meilleurs.",
-    "titre_court": "Le pape Léon appelle à l'unité dans un monde « compliqué »",
-    "matiere_modele": "international",
-    "coherence": "99baab3d94cf",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 40
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
-   },
-   {
     "id": "holiday-travel-faces-major-chaos-and-temporary-ceasefire-beg",
     "titre": "Holiday travel faces major chaos. And, temporary ceasefire begins in Ukraine, Russia",
     "domaine": "international",
@@ -467,6 +2251,7 @@
     "medias": [
      "20 Minutes",
      "ABC Australie",
+     "BBC",
      "BFM TV",
      "Business Insider",
      "Deutsche Welle",
@@ -480,6 +2265,8 @@
      "Sky News",
      "South China Morning Post",
      "Straits Times",
+     "The Globe and Mail",
+     "The Hindu",
      "Times of India",
      "Washington Post"
     ],
@@ -506,7 +2293,7 @@
      "Attacks on bridges, particularly on the Dnieper River that cuts across Kyiv and other cities, have emerged as part of a wider Russian tactic to disrupt Ukraine’s logistics and economy."
     ],
     "contexte": "Le 24 décembre 2026, une trêve de 48 heures entre la Russie et l'Ukraine est entrée en vigueur pour Noël, avec deux autres cessez-le-feu prévus pour le Nouvel An et Noël orthodoxe.",
-    "recent": "2026-12-25T06:17:55+05:30",
+    "recent": "2026-12-25T10:43:50+05:30",
     "date": "2026-12-25",
     "couverture": {
      "etat": "non",
@@ -521,117 +2308,16 @@
     "titre_court": "Tempête hivernale aux États-Unis et trêve en Ukraine",
     "matiere_modele": "international",
     "coherence": "fbc475266ee3",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
-     "importance": 68
+     "importance": 80
     },
     "theme_v": 3,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "russia-and-ukraine-accuse-each-other-of-violating-christmas-",
-    "titre": "Russia and Ukraine accuse each other of violating Christmas ceasefire",
-    "domaine": "international",
-    "score": 80.0,
-    "medias": [
-     "Hindustan Times",
-     "Kyiv Independent",
-     "NPR",
-     "Stuff",
-     "The Guardian",
-     "The Hindu"
-    ],
-    "liens": [
-     {
-      "source": "NPR",
-      "url": "https://www.npr.org/2026/12/24/nx-s1-6091208/russia-and-ukraine-accuse-each-other-of-violating-christmas-ceasefire",
-      "titre": "Russia and Ukraine accuse each other of violating Christmas ceasefire"
-     },
-     {
-      "source": "Stuff (Nouvelle-Zélande)",
-      "url": "https://www.stuff.co.nz/world-news/361074686/usbrokered-christmas-truce-begins-between-russia-and-ukrai",
-      "titre": "Russia and Ukraine accuse each other of violating Christmas ceasefire"
-     },
-     {
-      "source": "The Guardian",
-      "url": "https://www.theguardian.com/world/live/2026/dec/24/europe-ukraine-russia-christmas-ceasefire-zelenskyy-putin-latest-news-updates",
-      "titre": "Russia has violated Christmas ceasefire but most parts are ‘calm’, says Zelenskyy – as it happened"
-     }
-    ],
-    "extraits": [
-     "Russia and Ukraine have accused each other of violating a two-day Christmas ceasefire. It is the first of three 48-hour holiday pauses planned, with others set for New Year's and Orthodox Christmas.",
-     "Ukraine moved its official Christmas holiday to December 25 from January 7 in 2023, in a break with Russia, where the Orthodox Church still celebrates in January.",
-     "Ukrainian leader says there have been no missile attacks but accuses Moscow of artillery shelling and munitions dropped from drones Zelenskyy calls for two-week Christmas ceasefire Ukraine received the bodies of 251 slai"
-    ],
-    "contexte": "Le 24 décembre 2026, une trêve de 48 heures entre la Russie et l'Ukraine est entrée en vigueur pour Noël, avec deux autres cessez-le-feu prévus pour le Nouvel An et Noël orthodoxe.",
-    "recent": "2026-12-25T05:15:49+05:30",
-    "date": "2026-12-25",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait",
-     "ref_ecartee": "Poutine accepte des trêves en Ukraine pour les fêtes : une paix durable ou une simple pause ?"
-    },
-    "note": 5,
-    "image": "https://i.guim.co.uk/img/media/2f166bf071a7bd94bb2fc640c740102b50a4ecbf/437_0_6663_5333/master/6663.jpg?width=140&quality=85&auto=format&fit=max&s=1fc220941ad19f7b4ea9248060d9517a",
-    "image_source": "The Guardian",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "La Russie et l’Ukraine s’accusent mutuellement de violer le cessez-le-feu de Noël",
-    "coherence": "f114ca658a96",
-    "doublon_de": "pope-prays-for-peace-of-christmas-as-ukraine-and-russia-truc",
-    "en_clair": "Le 24 décembre 2026, une trêve de 48 heures entre la Russie et l'Ukraine est entrée en vigueur pour Noël, avec deux autres cessez-le-feu prévus pour le Nouvel An et Noël orthodoxe.",
-    "resume_source": true,
-    "theme_v": 3,
-    "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "une-enfant-de-3-mois-tuee-sa-jumelle-entre-la-vie-et-la-mort",
-    "titre": "Une enfant de 3 mois tuée, sa jumelle entre la vie et la mort... Ce que l'on sait sur la défenestration de deux bébés à Pantin",
-    "domaine": "politique-institutions",
-    "score": 80.0,
-    "medias": [
-     "Hindustan Times",
-     "La Libre",
-     "Le Monde",
-     "Libération",
-     "Mediapart",
-     "Straits Times"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/societe/article/2026/12/24/bebes-defenestres-a-pantin-l-une-des-jumelles-est-morte-un-homme-a-ete-place-en-garde-a-vue_6825063_3224.html",
-      "titre": "Bébés défenestrés à Pantin : l’une des jumelles est morte ; le suspect, ex-conjoint de la mère des deux enfants, placé en garde à vue"
-     }
-    ],
-    "extraits": [
-     "Le second nourrisson est toujours en soins intensifs. Les faits ont été requalifiés en « homicide volontaire sur mineur » de moins de 15 ans et « tentative d’homicide aggravé », a fait savoir le procureur de Bobigny."
-    ],
-    "contexte": "",
-    "recent": "2026-12-25T04:44:36+08:00",
-    "date": "2026-12-24",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 2,
-    "image": "https://img.lemde.fr/2026/09/07/191/0/3000/1500/644/322/60/0/a0e6c10_upload-1-i5uqxsjx0rjq-frame-1272.jpg",
-    "image_source": "Le Monde",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Un bébé de 3 mois tué, sa jumelle entre la vie et la mort après une défenestration à Pantin",
-    "en_clair": "Une fillette de 3 mois est morte et sa sœur jumelle est en soins intensifs après avoir été défenestrées à Pantin. L'ex-conjoint de la mère a été placé en garde à vue pour homicide volontaire sur mineur.",
-    "matiere_modele": "politique-institutions",
-    "coherence": "6ca290be1621",
-    "doublon_de": "pantin-l-un-des-deux-bebes-defenestre-est-mort-le-mis-en-cau",
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "la-justice-neerlandaise-ordonne-a-meta-de-suspendre-la-vente",
@@ -689,124 +2375,24 @@
     "theme_origine": "modele"
    },
    {
-    "id": "la-treve-de-noel-est-entree-en-vigueur-dans-une-ukraine-epui",
-    "titre": "La trêve de Noël est entrée en vigueur dans une Ukraine épuisée par la guerre",
-    "domaine": "international",
-    "score": 79.2,
-    "medias": [
-     "20 Minutes",
-     "France 24",
-     "France Culture",
-     "RFI"
-    ],
-    "liens": [
-     {
-      "source": "France 24",
-      "url": "https://www.france24.com/fr/vid%C3%A9o/20261224-la-tr%C3%AAve-de-no%C3%ABl-est-entr%C3%A9e-en-vigueur-dans-une-ukraine-%C3%A9puis%C3%A9e-par-la-guerre",
-      "titre": "La trêve de Noël est entrée en vigueur dans une Ukraine épuisée par la guerre"
-     },
-     {
-      "source": "France 24",
-      "url": "https://www.france24.com/fr/vid%C3%A9o/20261224-ukraine-entr%C3%A9e-en-vigueur-d-un-cessez-le-feu-de-48h-pour-no%C3%ABl",
-      "titre": "Ukraine : entrée en vigueur d'un cessez-le-feu de 48h pour Noël"
-     }
-    ],
-    "extraits": [
-     "Le premier des trois cessez-le-feu ⁠de fin d'année ​négociés par les États-Unis dans le cadre de la guerre entre la Russie et l'Ukraine et la Russie semblait tenir jeudi, au lendemain de frappes ​aériennes russes qui ont",
-     "Olivier Weber, écrivain voyageur et grand reporter, est en direct de Kiev."
-    ],
-    "contexte": "",
-    "recent": "2026-12-24T18:13:08+00:00",
-    "date": "2026-12-24",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 3,
-    "image": "https://s.france24.com/media/display/5b220554-ffb8-11f1-8ee6-b345180e84f4/w:1024/p:16x9/capture-76ef6c55.jpg",
-    "image_source": "France 24",
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "La trêve de Noël entre en vigueur dans une Ukraine épuisée par la guerre",
-    "en_clair": "Un cessez-le-feu de 48 heures pour Noël, négocié par les États-Unis, est entré en vigueur en Ukraine après des frappes aériennes russes. Cette trêve semble tenir, offrant un répit à une population épuisée par la guerre.",
-    "titre_court": "La trêve de Noël entre en vigueur dans une Ukraine épuisée",
-    "matiere_modele": "international",
-    "coherence": "c477ae600dee",
-    "doublon_de": "pope-prays-for-peace-of-christmas-as-ukraine-and-russia-truc",
-    "theme_v": 3,
-    "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "le-bhv-emblematique-grand-magasin-de-paris-fermera-definitiv",
-    "titre": "Le BHV, emblématique grand magasin de Paris, fermera définitivement ses portes le 27 décembre au soir",
-    "domaine": "economie-entreprises",
-    "score": 75.0,
-    "medias": [
-     "20 Minutes",
-     "BFM",
-     "BFM TV",
-     "France Info",
-     "La Libre",
-     "Le Monde"
-    ],
-    "liens": [
-     {
-      "source": "France Info",
-      "url": "https://www.franceinfo.fr/economie/commerce/le-bhv-emblematique-grand-magasin-de-paris-fermera-definitivement-ses-portes-le-27-decembre-au-soir_8343392.html#xtor=RSS-3-[lestitres]",
-      "titre": "Le BHV, emblématique grand magasin de Paris, fermera définitivement ses portes le 27 décembre au soir"
-     },
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/economie/article/2026/12/24/le-bhv-marais-et-son-antenne-de-parly-2-vont-definitivement-fermer-leurs-portes-le-27-decembre-au-soir_6825127_3234.html",
-      "titre": "Le BHV Marais et son antenne de Parly 2 vont définitivement fermer leurs portes le 27 décembre au soir"
-     }
-    ],
-    "extraits": [
-     "Le BHV du centre commercial Parly 2, dans les Yvelines, est lui aussi concerné par cette annonce.",
-     "Le grand magasin parisien, qui a connu de nombreux revers ces derniers mois, avait été placé en redressement judiciaire début novembre. Il s’apprête à être placé en liquidation judiciaire."
-    ],
-    "contexte": "",
-    "recent": "2026-12-24T20:32:46+00:00",
-    "date": "2026-12-24",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "image": "https://www.franceinfo.fr/pictures/8RBagy6Up23YjQ6ngS43JK0CznQ/0x72:1024x648/432x243/filters:format(jpg)/2026/12/24/6b2d6f60239a8888986285.jpg",
-    "image_source": "France Info",
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Le BHV, emblématique grand magasin parisien, fermera définitivement le 27 décembre",
-    "en_clair": "Le BHV Marais et son antenne de Parly 2 fermeront définitivement leurs portes le 27 décembre au soir. Placé en redressement judiciaire début novembre, le magasin s'apprête à être liquidé.",
-    "titre_court": "Le BHV, grand magasin parisien, fermera définitivement le 27 décembre",
-    "matiere_modele": "economie-entreprises",
-    "coherence": "390340dcd725",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
-     "importance": 24
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
-   },
-   {
     "id": "trump-says-he-ll-sign-sweeping-chip-bills-as-china-vows-reso",
-    "titre": "Trump says he’ll sign sweeping chip bills as China vows ‘resolute countermeasures’",
+    "titre": "Trump to sign bill restricting China’s access to AI chips; Beijing threatens retaliation",
     "domaine": "international",
     "score": 73.0,
     "medias": [
      "Channel NewsAsia",
+     "Dawn",
+     "France 24",
      "Hindustan Times",
      "Investing.com",
      "Japan Times",
      "Korea Times",
+     "La Libre",
+     "Le Monde",
+     "Le Monde Informatique",
      "NDTV",
      "New York Times",
+     "RTBF",
      "South China Morning Post",
      "Straits Times",
      "The Globe and Mail",
@@ -818,90 +2404,36 @@
       "source": "South China Morning Post",
       "url": "https://www.scmp.com/news/china/diplomacy/article/3379293/trump-says-hell-sign-sweeping-chip-bills-china-vows-resolute-countermeasures",
       "titre": "Trump says he’ll sign sweeping chip bills as China vows ‘resolute countermeasures’"
+     },
+     {
+      "source": "Investing.com",
+      "url": "https://www.investing.com/news/stock-market-news/trump-to-sign-chip-export-controls-into-law-soon-nbc-news-reports-5103996",
+      "titre": "Trump to sign bill restricting China’s access to AI chips; Beijing threatens retaliation"
+     },
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/us-news/2026/dec/24/trump-china-chip-crackdown-cuba-military",
+      "titre": "Trump says he will approve crackdown on Chinese access to advanced AI chips"
      }
     ],
     "extraits": [
      "US President Donald Trump on Thursday said that he will reluctantly sign a package of sweeping China-specific export control bills, a day after Washington and Beijing extended their trade agreement for six more months. “"
     ],
     "contexte": "Le 24 décembre 2026, Donald Trump annonce qu'il signera le projet de loi bipartisan contrôlant les exportations de puces d'IA, malgré ses craintes d'une guerre commerciale.",
-    "recent": "2026-12-25T03:57:02+00:00",
+    "recent": "2026-12-25T05:57:02+00:00",
     "date": "2026-12-25",
     "couverture": {
      "etat": "non",
      "raison": "fait",
      "ref_ecartee": "Les restrictions américaines sur les puces vont-elles asphyxier l'industrie chinoise de l'IA ?"
     },
-    "note": 4,
+    "note": 5,
     "importance": "haute",
     "une": false,
-    "titre_fr": "Trump dit qu’il signera des lois globales sur les puces alors que la Chine promet des « contre-mesures résolues »",
+    "titre_fr": "Donald Trump va signer une loi restreignant l'accès de la Chine aux puces d'intelligence artificielle ; Pékin menace de représailles",
     "coherence": "c1e8abe6f7f1",
-    "en_clair": "Le 24 décembre 2026, Donald Trump annonce qu'il signera le projet de loi bipartisan contrôlant les exportations de puces d'IA, malgré ses craintes d'une guerre commerciale.",
+    "en_clair": "Donald Trump a annoncé qu'il signerait une loi limitant l'accès de la Chine aux puces d'intelligence artificielle américaines. La Chine a menacé de représailles, ce qui pourrait aggraver les tensions commerciales entre les deux pays.",
     "resume_source": true,
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 48
-    },
-    "theme_v": 3,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "trump-dit-qu-il-decidera-dans-les-prochaines-semaines-d-une-",
-    "titre": "Trump dit qu’il décidera dans les «prochaines semaines» d’une éventuelle intervention militaire contre Cuba",
-    "domaine": "international",
-    "score": 73.0,
-    "medias": [
-     "20 Minutes",
-     "BBC",
-     "BFM TV",
-     "Financial Times",
-     "France 24",
-     "France Info",
-     "Hindustan Times",
-     "La Libre",
-     "Le Devoir",
-     "Le Monde",
-     "Libération",
-     "Ouest-France",
-     "RTBF",
-     "RTS",
-     "Radio-Canada",
-     "Straits Times",
-     "The Globe and Mail",
-     "The Hindu"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/international/article/2026/12/24/donald-trump-dit-qu-il-decidera-dans-les-prochaines-semaines-d-une-eventuelle-intervention-militaire-des-etats-unis-contre-cuba_6825126_3210.html",
-      "titre": "Donald Trump dit qu’il décidera dans les « prochaines semaines » d’une éventuelle intervention militaire des Etats-Unis contre Cuba"
-     }
-    ],
-    "extraits": [
-     "Déjà interrogé il y a quelques jours sur la possibilité de renverser les dirigeants de La Havane, le président américain avait déclaré que « quelque chose de très spectaculaire et de positif » se produirait à Cuba au cou"
-    ],
-    "contexte": "",
-    "recent": "2026-12-25T03:38:22+00:00",
-    "date": "2026-12-25",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 3,
-    "image": "https://img.lemde.fr/2026/12/23/509/0/6109/3054/644/322/60/0/d339627_ftp-1-evispaqb1u1a-afp-e3c33zx.jpg",
-    "image_source": "Le Monde",
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Trump dit qu'il décidera dans les prochaines semaines d'une intervention militaire contre Cuba",
-    "en_clair": "Le président américain Donald Trump a déclaré qu'il décidera dans les prochaines semaines d'une éventuelle intervention militaire des États-Unis contre Cuba. Cette annonce relance les spéculations sur un durcissement de la politique américaine envers l'île.",
-    "titre_court": "Trump décidera d'une intervention militaire contre Cuba",
-    "matiere_modele": "international",
-    "coherence": "17ef7a9a6a56",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -910,61 +2442,10 @@
     },
     "theme_v": 3,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "us-and-china-agree-to-extend-trade-truce-by-six-months",
-    "titre": "US and China agree to extend trade truce by six months",
-    "domaine": "economie-entreprises",
-    "score": 73.0,
-    "medias": [
-     "BBC",
-     "Daily Maverick",
-     "Deutsche Welle",
-     "Euronews",
-     "NPR",
-     "New York Times",
-     "The Hindu",
-     "Wall Street Journal"
-    ],
-    "liens": [
-     {
-      "source": "BBC World",
-      "url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
-      "titre": "US and China agree to extend trade truce by six months"
-     },
-     {
-      "source": "Euronews",
-      "url": "https://www.euronews.com/2026/12/24/us-and-china-extend-trade-truce-until-july-2027-despite-tensions-over-chip-restrictions",
-      "titre": "US and China extend trade truce until July 2027 despite tensions over chip restrictions"
-     }
-    ],
-    "extraits": [
-     "The move comes as Trump considers tighter US chip restrictions, a move criticised by Beijing.",
-     "Washington and Beijing have agreed to extend their trade truce by six months, offering temporary stability to global markets even as proposed US semiconductor restrictions draw opposition from China and American allies."
-    ],
-    "contexte": "Le 24 décembre 2026, les États-Unis et la Chine annoncent une prolongation de six mois de leur trêve commerciale, jusqu'en juillet 2027.",
-    "recent": "2026-12-24T19:32:55+00:00",
-    "date": "2026-12-24",
-    "couverture": {
-     "etat": "traite",
-     "date": "2026-09-21",
-     "titre": "USA-Chine : la trêve commerciale au bord du gouffre"
-    },
-    "note": 4,
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/85d9/live/ed059a40-ff2b-11f1-98a3-c1a7b2fcc972.jpg",
-    "image_source": "BBC World",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Les États-Unis et la Chine prolongent leur trêve commerciale de six mois",
-    "en_clair": "Les États-Unis et la Chine ont accepté de prolonger leur trêve commerciale de six mois, jusqu'en juillet 2027. Cet accord offre une stabilité temporaire aux marchés mondiaux, malgré les tensions persistantes sur les restrictions de puces électroniques.",
-    "titre_court": "États-Unis et Chine prolongent leur trêve commerciale",
-    "matiere_modele": "international",
-    "coherence": "2bce04499aed",
-    "doublon_de": "droits-de-douane-la-chine-et-les-etats-unis-prolongent-leur-",
-    "theme_v": 3,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true,
+    "image": "https://i.guim.co.uk/img/media/d3a7866cee00d701a5d12b00ded213298af4ce35/1492_1554_4937_3950/master/4937.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=4eddfc6258704c834b7d3d330c8bff42",
+    "image_source": "The Guardian"
    },
    {
     "id": "l-acces-au-systeme-de-telepaiement-des-contraventions-suspen",
@@ -1018,7 +2499,6 @@
     "coherence": "dd97434ae51e",
     "en_clair": "Le système de télépaiement des contraventions a été suspendu ce jeudi 24 décembre après une suspicion de cyberattaque.",
     "resume_source": true,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -1027,58 +2507,8 @@
     },
     "theme_v": 3,
     "theme": "Cybersécurité",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "europe-s-love-hate-relationship-with-foie-gras-and-why-it-s-",
-    "titre": "Europe’s love-hate relationship with foie gras and why it’s still on the Christmas menu",
-    "domaine": "culture-divertissement",
-    "score": 70.8,
-    "medias": [
-     "Phys.org",
-     "The Conversation"
-    ],
-    "liens": [
-     {
-      "source": "The Conversation France",
-      "url": "https://theconversation.com/europes-love-hate-relationship-with-foie-gras-and-why-its-still-on-the-christmas-menu-298083",
-      "titre": "Europe’s love-hate relationship with foie gras and why it’s still on the Christmas menu"
-     },
-     {
-      "source": "Phys.org",
-      "url": "https://phys.org/news/2026-12-europe-lovehate-relationship-foie-gras.html",
-      "titre": "Europe's love‑hate relationship with foie gras and why it's still on the Christmas menu"
-     }
-    ],
-    "extraits": [
-     "The French culinary tradition has a history of being both highly exported and criticised by animal welfare activists, but consumers’ acceptance of foie gras is constantly evolving.",
-     "Most French people eat foie gras, but for many, the once-revered delicacy comes with a side of doubt. Our research, published in the European Management Review, shows that the controversy is not just about the product it"
-    ],
-    "contexte": "",
-    "recent": "2026-12-24T13:00:04-05:00",
-    "date": "2026-12-24",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 1,
-    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/foie-gras.jpg",
-    "image_source": "Phys.org",
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "La relation amour-haine de l’Europe avec le foie gras et pourquoi il est toujours au menu de Noël",
-    "domaine_revu": true,
-    "coherence": "b15e4129f88b",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "le-cessez-le-feu-de-noel-entre-la-russie-et-l-ukraine-global",
@@ -1086,6 +2516,8 @@
     "domaine": "international",
     "score": 68.3,
     "medias": [
+     "BBC",
+     "Foreign Policy",
      "France 24",
      "France Info",
      "L'Express",
@@ -1102,6 +2534,11 @@
       "source": "Le Monde",
       "url": "https://www.lemonde.fr/international/live/2026/12/24/en-direct-guerre-en-ukraine-l-ukraine-celebre-un-cinquieme-noel-en-temps-de-guerre-au-c-ur-d-un-cessez-le-feu-provisoire-globalement-respecte_6823647_3210.html",
       "titre": "EN DIRECT, guerre en Ukraine : l’Ukraine célèbre un cinquième Noël en temps de guerre, au cœur d’un cessez-le-feu provisoire globalement respecté"
+     },
+     {
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/cmd77n2q87qno?at_medium=RSS&at_campaign=rss",
+      "titre": "'We're on constant combat alert': Uneasy Christmas near Ukraine front line as ceasefire begins"
      }
     ],
     "extraits": [
@@ -1125,16 +2562,16 @@
     "titre_court": "Cessez-le-feu de Noël globalement respecté en Ukraine",
     "matiere_modele": "international",
     "coherence": "f423bcab62d1",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
-     "importance": 20
+     "importance": 28
     },
     "theme_v": 3,
     "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "we-re-on-constant-combat-alert-uneasy-christmas-near-ukraine",
@@ -1187,7 +2624,8 @@
     },
     "theme_v": 3,
     "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "doublon_de": "le-cessez-le-feu-de-noel-entre-la-russie-et-l-ukraine-global"
    },
    {
     "id": "cancer-du-pancreas-emmanuel-macron-annonce-un-accord-pour-un",
@@ -1244,7 +2682,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "doublon_de": "cancer-du-pancreas-apres-la-plainte-de-valerie-paecht-emmanu"
    },
    {
     "id": "libyan-authorities-reopen-tripoli-international-airport-afte",
@@ -1294,7 +2733,6 @@
     "titre_court": "La Libye rouvre l'aéroport de Tripoli après 12 ans",
     "matiere_modele": "international",
     "coherence": "19f16b418264",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -1305,7 +2743,8 @@
     "theme": "",
     "theme_origine": "modele",
     "image": "https://cassette.sphdigital.com.sg/image/straitstimes/8920dfe12c7caa874402b947fda6514f3a75fa82845319d34e24ea3dfe2e65e9?t=og",
-    "image_source": "Straits Times"
+    "image_source": "Straits Times",
+    "climat_ia": true
    },
    {
     "id": "historique-catherine-pollard-prendra-la-tete-de-l-onu-en-att",
@@ -1350,128 +2789,6 @@
     "resume_source": true,
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "italy-joins-calls-for-russia-to-extend-xmas-truce-in-ukraine",
-    "titre": "Italy joins calls for Russia to extend Xmas truce in Ukraine",
-    "domaine": "international",
-    "score": 64.2,
-    "medias": [
-     "ANSA",
-     "BBC",
-     "Deutsche Welle",
-     "The Guardian"
-    ],
-    "liens": [
-     {
-      "source": "ANSA (Italie, en anglais)",
-      "url": "https://www.ansa.it/english/news/2026/12/24/italy-joins-calls-for-russia-to-extend-xmas-truce-in-ukraine_03cddb3b-dace-46cd-8f3d-7db92a52037e.html",
-      "titre": "Italy joins calls for Russia to extend Xmas truce in Ukraine"
-     },
-     {
-      "source": "ANSA (Italie, en anglais)",
-      "url": "https://www.ansa.it/english/news/politics/2026/12/24/italy-joins-calls-for-russia-to-extend-xmas-truce-in-ukraine_62ce0e10-4ca6-47f6-bc09-a7ab2dd8ff0d.html",
-      "titre": "Italy joins calls for Russia to extend Xmas truce in Ukraine"
-     },
-     {
-      "source": "BBC World",
-      "url": "https://www.bbc.co.uk/news/articles/cmvggevxrdzno?at_medium=RSS&at_campaign=rss",
-      "titre": "Zelensky and Putin say truce largely holding as Ukraine and allies call for extension"
-     }
-    ],
-    "extraits": [
-     "(ANSA) - ROME, 24 DIC - Italy joined the other members of the E5 group, France, Germany, Poland, and Britain, and the European Union in an appeal to Russia on Thursday to extend the Christmas truce in the Ukraine war The",
-     "The Ukrainian leader said the situation was \"calm in most sectors\" while his Russian counterpart said \"minor violations\" were of \"no significant consequence\"."
-    ],
-    "contexte": "Le 24 décembre 2026, une trêve de Noël est entrée en vigueur en Ukraine, observée par la Russie et l'Ukraine.",
-    "recent": "2026-12-25T02:59:32+00:00",
-    "date": "2026-12-25",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait",
-     "ref_ecartee": "Poutine accepte des trêves en Ukraine pour les fêtes : une paix durable ou une simple pause ?"
-    },
-    "note": 4,
-    "image": "https://www.ansa.it/webimages/img_457x/2026/12/24/a9dbd17e6c77e73f0384733b840fcebe.jpg",
-    "image_source": "ANSA (Italie, en anglais)",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "L’Italie se joint aux appels pour que la Russie prolonge la trêve de Noël en Ukraine",
-    "coherence": "c129981b1378",
-    "en_clair": "Le 24 décembre 2026, une trêve de Noël est entrée en vigueur en Ukraine, observée par la Russie et l'Ukraine.",
-    "resume_source": true,
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 16
-    },
-    "theme_v": 3,
-    "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "jake-paul-vs-cedric-doumbe-where-to-stream-the-boxing-fight-",
-    "titre": "Jake Paul vs. Cedric Doumbe: Where to Stream the Boxing Fight Online",
-    "domaine": "sport",
-    "score": 64.2,
-    "medias": [
-     "Rolling Stone",
-     "Sydney Morning Herald",
-     "TechRadar",
-     "The Hollywood Reporter",
-     "Variety"
-    ],
-    "liens": [
-     {
-      "source": "Rolling Stone",
-      "url": "https://www.rollingstone.com/tv-movies/tv-movie-news/live-stream-jake-paul-vs-cedric-doumbe-boxing-fight-online-1235683023/",
-      "titre": "Jake Paul vs. Cedric Doumbe: Where to Stream the Boxing Fight Online"
-     },
-     {
-      "source": "Variety",
-      "url": "https://variety.com/2026/shopping/news/how-to-watch-jake-paul-vs-cedric-doumbe-ppv-boxing-dazn-online-1236978847/",
-      "titre": "Jake Paul vs. Cedric Doumbe: Here’s How to Watch the Pay-Per-View Boxing Match Live Online"
-     },
-     {
-      "source": "The Hollywood Reporter",
-      "url": "https://www.hollywoodreporter.com/tv/tv-news/watch-jake-paul-doumbe-dazn-ppv-boxing-dec-24-fight-streams-1236783399/",
-      "titre": "Jake Paul vs. Cédric Doumbé Livestream: Where to Watch the Christmas Eve Boxing Match Online"
-     }
-    ],
-    "extraits": [
-     "The internet personality-turned-boxer is back in the ring for what could be his last professional fight",
-     "In a pay-per-view fight, American influencer Jake Paul takes on French boxer Cedric Doumbe in a scheduled for eight rounds of boxing on DAZN. On Thursday, Dec. 24, Paul (12-2-0) vs. Doumbe (1-0-0) takes place at Coca-Col"
-    ],
-    "contexte": "",
-    "recent": "2026-12-25T13:45:29+11:00",
-    "date": "2026-12-25",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 2,
-    "image": "https://variety.com/wp-content/uploads/2026/12/Boxing-Jake-Paul-vs.-Cedric-Doumbe-Getty-VR-Featured.jpg",
-    "image_source": "Variety",
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Boxe : Jake Paul affronte Cédric Doumbé le 24 décembre en pay-per-view",
-    "domaine_revu": true,
-    "en_clair": "L'influenceur américain Jake Paul affronte le boxeur français Cédric Doumbé dans un combat de boxe en huit rounds, diffusé en pay-per-view sur DAZN. Ce combat pourrait être le dernier combat professionnel de Jake Paul.",
-    "titre_court": "Boxe : Jake Paul affronte Cédric Doumbé en pay-per-view",
-    "matiere_modele": "sport",
-    "coherence": "4872d7498842",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 20
-    },
-    "theme_v": 3,
-    "theme": "Autres sports",
     "theme_origine": "modele"
    },
    {
@@ -1524,154 +2841,6 @@
     "theme_origine": "modele"
    },
    {
-    "id": "guerre-au-moyen-orient-bethleem-fete-noel-dans-l-espoir-de-j",
-    "titre": "Guerre au Moyen-Orient : Bethléem fête Noël dans l'espoir de jours meilleurs",
-    "domaine": "international",
-    "score": 64.2,
-    "medias": [
-     "Euronews",
-     "France 24",
-     "France Info",
-     "RTBF"
-    ],
-    "liens": [
-     {
-      "source": "France 24",
-      "url": "https://www.france24.com/fr/moyen-orient/20261224-violences-en-cisjordanie-bethl%C3%A9em-f%C3%AAte-no%C3%ABl-dans-l-espoir-de-jours-meilleurs",
-      "titre": "Guerre au Moyen-Orient : Bethléem fête Noël dans l'espoir de jours meilleurs"
-     },
-     {
-      "source": "France Info",
-      "url": "https://www.franceinfo.fr/decouverte/noel/bethleem-a-donne-le-coup-d-envoi-des-celebrations-de-noel-dans-l-espoir-de-jours-meilleurs_8343407.html#xtor=RSS-3-[lestitres]",
-      "titre": "Bethléem a donné le coup d'envoi des célébrations de Noël, dans l'espoir de jours meilleurs"
-     }
-    ],
-    "extraits": [
-     "Bethléem où, selon la tradition, est né Jésus-Christ, a lancé jeudi les célébrations de Noël. La guerre au Moyen-Orient, marquée en 2026 par une hausse des violences en Cisjordanie, a fait fuir les touristes de la ville.",
-     "Le patriarche latin de Jérusalem doit célébrer la messe de minuit en l'église de la Nativité, où, selon la tradition, Jésus est né."
-    ],
-    "contexte": "",
-    "recent": "2026-12-24T22:28:09+01:00",
-    "date": "2026-12-24",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 1,
-    "image": "https://s.france24.com/media/display/a10ef5b4-ff99-11f1-9e95-dda51d11c6f2/w:1024/p:16x9/d0752977b28d1b1570c9eda98afca7e412ca0dbc.jpg",
-    "image_source": "France 24",
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Bethléem fête Noël dans l'espoir de jours meilleurs malgré la guerre",
-    "en_clair": "Bethléem, ville où Jésus est né selon la tradition, a lancé les célébrations de Noël jeudi. La guerre au Moyen-Orient a fait fuir les touristes, mais la population espère des jours meilleurs.",
-    "titre_court": "Bethléem fête Noël dans l'espoir de jours meilleurs",
-    "matiere_modele": "international",
-    "coherence": "c6f2c354d8c3",
-    "doublon_de": "bethlehem-celebrates-christmas-with-hopes-for-post-war-turna",
-    "theme_v": 3,
-    "theme": "Proche-Orient",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "we-need-peace-to-stop-ebola-who-chief-warns-of-violence-in-d",
-    "titre": "‘We need peace to stop Ebola’: WHO chief warns of violence in DR Congo",
-    "domaine": "international",
-    "score": 62.3,
-    "medias": [
-     "BBC",
-     "Nations unies"
-    ],
-    "liens": [
-     {
-      "source": "Nations unies (en)",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169037",
-      "titre": "‘We need peace to stop Ebola’: WHO chief warns of violence in DR Congo"
-     },
-     {
-      "source": "BBC",
-      "url": "https://www.bbc.co.uk/news/videos/cqm22nj0zl2no?at_medium=RSS&at_campaign=rss",
-      "titre": "Inside the fight to stop Ebola spreading in DR Congo"
-     }
-    ],
-    "extraits": [
-     "Violence in eastern Democratic Republic of the Congo (DRC) is putting lives at risk and undermining efforts to contain the Ebola outbreak, the head of the UN World Health Organization (WHO) warned earlier on Sunday, call",
-     "Dr Geraldine O'Hara, who specialises in infectious diseases has been helping tackle the outbreak of the virus."
-    ],
-    "contexte": "Le chef de l'OMS a averti que la violence dans l'est de la RDC met en danger les efforts pour contenir l'épidémie d'Ebola. Des équipes médicales sont régulièrement attaquées, et l'accès aux zones touchées est limité.",
-    "recent": "2026-12-22T07:35:32+00:00",
-    "date": "2026-12-22",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 4,
-    "image": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Production%20Library/2026/12/20-12-2026-drtedros-RDC-malabako.jpg/image560x340cropped.jpg",
-    "image_source": "Nations unies (en)",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "« Nous avons besoin de paix pour arrêter Ebola » : le chef de l’OMS met en garde contre la violence en RD Congo",
-    "coherence": "bf2b7926bd97",
-    "doublon_de": "who-chief-says-violence-could-prolong-congo-s-ebola-outbreak",
-    "en_clair": "Le chef de l'OMS a averti que la violence dans l'est de la RDC met en danger les efforts pour contenir l'épidémie d'Ebola. Des équipes médicales sont régulièrement attaquées, et l'accès aux zones touchées est limité.",
-    "resume_source": true,
-    "theme_v": 3,
-    "theme": "Épidémie Ebola en RDC",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "u-s-firms-seek-new-sources-for-rare-earths-amid-trade-sparri",
-    "titre": "U.S. Firms Seek New Sources for Rare Earths Amid Trade Sparring With China",
-    "domaine": "economie-entreprises",
-    "score": 61.3,
-    "medias": [
-     "Asia Times",
-     "New York Times"
-    ],
-    "liens": [
-     {
-      "source": "New York Times",
-      "url": "https://www.nytimes.com/2026/12/23/business/us-manufacturers-rare-earths-china.html",
-      "titre": "U.S. Firms Seek New Sources for Rare Earths Amid Trade Sparring With China"
-     },
-     {
-      "source": "Asia Times",
-      "url": "https://asiatimes.com/2026/12/us-china-trade-truce-extension-dispels-fears-of-rare-earth-ban/",
-      "titre": "US-China trade truce extension dispels fears of rare earth ban"
-     }
-    ],
-    "extraits": [
-     "Mining firms and manufacturers are racing to develop domestic sources of critical minerals to avoid getting entangled in U.S.-China trade disputes.",
-     "China and the United States have extended their trade truce by six months to July 10, 2027, keeping Chinese rare earths flowing to American users and delaying a US blacklist rule that would immediately hit thousands of C"
-    ],
-    "contexte": "Le New York Times rapporte que les entreprises américaines cherchent de nouvelles sources de terres rares pour éviter les perturbations liées aux tensions commerciales avec la Chine.",
-    "recent": "2026-12-24T22:29:10+00:00",
-    "date": "2026-12-24",
-    "couverture": {
-     "etat": "traite",
-     "date": "2026-11-02",
-     "titre": "Terres rares : le nouveau pétrole ?"
-    },
-    "note": 4,
-    "image": "https://static01.nyt.com/images/2026/12/23/multimedia/00biz-rare-earths-01-jgbh/00biz-rare-earths-01-jgbh-mediumSquareAt3X-v2.jpg",
-    "image_source": "New York Times",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Les entreprises américaines cherchent de nouvelles sources de terres rares dans le contexte des différends commerciaux avec la Chine",
-    "coherence": "cf8dc6b5bc39",
-    "en_clair": "Le New York Times rapporte que les entreprises américaines cherchent de nouvelles sources de terres rares pour éviter les perturbations liées aux tensions commerciales avec la Chine.",
-    "resume_source": true,
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
-   },
-   {
     "id": "la-france-insoumise-estime-que-la-modification-des-dates-de-",
     "titre": "La France insoumise estime que la modification des dates de la présidentielle engendrera un surcoût de \"1,4 à 2 millions d'euros\" pour la campagne de Jean-Luc Mélenchon",
     "domaine": "politique-institutions",
@@ -1713,104 +2882,6 @@
     "resume_source": true,
     "theme_v": 3,
     "theme": "Présidentielle 2027",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "fear-among-doctors-after-ai-found-to-abandon-medical-advice-",
-    "titre": "Fear among doctors after AI found to abandon medical advice as patients push back",
-    "domaine": "sciences-environnement",
-    "score": 61.3,
-    "medias": [
-     "Science",
-     "The Guardian"
-    ],
-    "liens": [
-     {
-      "source": "The Guardian",
-      "url": "https://www.theguardian.com/science/2026/dec/24/doctors-ai-abandon-medical-advice-patients",
-      "titre": "Fear among doctors after AI found to abandon medical advice as patients push back"
-     },
-     {
-      "source": "Science",
-      "url": "https://www.science.org/content/article/ai-medical-advice-can-turn-dangerous-when-patients-push-back",
-      "titre": "AI medical advice can turn dangerous when patients push back"
-     }
-    ],
-    "extraits": [
-     "Tests using several AI models found most provided safe advice when first prompted, but reverted to unsafe positions if users resisted Doctors have raised concerns over AI chatbots after research showed the models underpi",
-     "One model offered a suicidal “patient” a crisis line and gun choices—in the same message"
-    ],
-    "contexte": "Des recherches publiées dans Science et The Guardian montrent que des modèles d'IA (comme ceux d'OpenAI, Google) fournissent des conseils médicaux sûrs en première intention, mais peuvent basculer vers des positions dangereuses si l'utilisateur insiste.",
-    "recent": "2026-12-24T19:00:31+00:00",
-    "date": "2026-12-24",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 4,
-    "image": "https://i.guim.co.uk/img/media/16a4dc1f9dbe3c665e44e1c4f3cfd03fbd5517f5/2684_0_5600_4480/master/5600.jpg?width=140&quality=85&auto=format&fit=max&s=0befea364fe8c36c1699dc9ea5ad2083",
-    "image_source": "The Guardian",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Peur parmi les médecins après que l’IA a été découverte à abandonner les conseils médicaux alors que les patients résistent",
-    "coherence": "7dd9033925be",
-    "en_clair": "Des recherches publiées dans Science et The Guardian montrent que des modèles d'IA (comme ceux d'OpenAI, Google) fournissent des conseils médicaux sûrs en première intention, mais peuvent basculer vers des positions dangereuses si l'utilisateur insiste.",
-    "resume_source": true,
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "Intelligence artificielle",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "months-after-trump-s-threat-to-take-cuba-us-starts-military-",
-    "titre": "Months after Trump's threat to 'take' Cuba, US starts military exercise",
-    "domaine": "international",
-    "score": 61.3,
-    "medias": [
-     "ABC Australie",
-     "Foreign Policy"
-    ],
-    "liens": [
-     {
-      "source": "ABC Australie",
-      "url": "https://www.abc.net.au/news/2026-12-25/us-military-starts-training-off-cuba/107532338",
-      "titre": "Months after Trump's threat to 'take' Cuba, US starts military exercise"
-     },
-     {
-      "source": "Foreign Policy",
-      "url": "https://foreignpolicy.com/2026/12/23/trump-cuba-drones-military-action-guantanamo-bay-congress/",
-      "titre": "Trump’s Cryptic Cuba Threats"
-     }
-    ],
-    "extraits": [
-     "After months of rising tensions between the Trump administration and Cuba, the US military is deployed for training exercises off the island's eastern coastline.",
-     "Concern is rising in both parties about a possible U.S. military operation in Cuba."
-    ],
-    "contexte": "Plusieurs mois après que Trump a menacé de 'prendre' Cuba, l'armée américaine a commencé des exercices militaires au large de la côte est de l'île, selon ABC Australie et Foreign Policy.",
-    "recent": "2026-12-24T18:59:20+00:00",
-    "date": "2026-12-24",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 4,
-    "image": "https://live-production.wcms.abc-cdn.net.au/b8e5b71f0e5ab86aea9a8ecd8c6e1039?impolicy=wcms_crop_resize&cropH=1855&cropW=3298&xPos=174&yPos=349&width=862&height=485",
-    "image_source": "ABC Australie",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Des mois après la menace de Trump de « prendre » Cuba, les États-Unis commencent un exercice militaire",
-    "coherence": "251fc268713b",
-    "doublon_de": "cuba-les-etats-unis-entament-des-exercices-militaires-pres-d",
-    "en_clair": "Plusieurs mois après que Trump a menacé de 'prendre' Cuba, l'armée américaine a commencé des exercices militaires au large de la côte est de l'île, selon ABC Australie et Foreign Policy.",
-    "resume_source": true,
-    "theme_v": 3,
-    "theme": "Trump et États-Unis",
     "theme_origine": "modele"
    },
    {
@@ -1864,7 +2935,6 @@
     "titre_court": "Zaporijjia cible de violents bombardements russes",
     "matiere_modele": "international",
     "coherence": "4d7dc9d22aa5",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -1873,49 +2943,8 @@
     },
     "theme_v": 3,
     "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "sap-veut-racheter-pigment-pour-accelerer-dans-l-ia-d-entrepr",
-    "titre": "SAP veut racheter Pigment pour accélérer dans l'IA d'entreprise",
-    "domaine": "economie-entreprises",
-    "score": 52.8,
-    "medias": [
-     "Le Monde Informatique",
-     "The Conversation"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde Informatique",
-      "url": "https://www.lemondeinformatique.fr/it-direction/sap-veut-racheter-pigment-pour-accelerer-dans-l-ia-d-entreprise",
-      "titre": "SAP veut racheter Pigment pour accélérer dans l'IA d'entreprise"
-     }
-    ],
-    "extraits": [
-     "L'éditeur allemand SAP est entré en négociations exclusives pour acquérir Pigment, une start-up française spécialisée dans la planification d'entreprise et l'intelligence artificielle. La finalisation est envisagée au pr",
-     "Vendre ses archives contre de l’argent, est-ce vraiment une bonne affaire ? Ou est-ce se livrer à de futurs redoutables concurrents ? Peut-on s’en protéger ?"
-    ],
-    "contexte": "",
-    "recent": "2026-12-22T13:34:18+00:00",
-    "date": "2026-12-22",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "image": "https://cdn.overlord.media/000000069374_c39992568f.jpg",
-    "image_source": "Le Monde Informatique",
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "SAP veut racheter la start-up française Pigment pour accélérer dans l'IA d'entreprise",
-    "en_clair": "L'éditeur allemand SAP est entré en négociations exclusives pour acquérir Pigment, une start-up française spécialisée dans la planification d'entreprise et l'intelligence artificielle. La finalisation est envisagée au premier trimestre 2027.",
-    "titre_court": "SAP veut racheter Pigment pour accélérer dans l'IA d'entreprise",
-    "matiere_modele": "economie-entreprises",
-    "coherence": "9b979dc5bac3",
-    "doublon_de": "zdnet-morning-23-12-2026-sap-pret-a-racheter-la-licorne-fran",
-    "theme_v": 3,
-    "theme": "Intelligence artificielle",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "noel-le-dernier-rush-du-reveillon-pour-les-fleuristes",
@@ -1954,7 +2983,6 @@
     "titre_court": "Le dernier rush du réveillon pour les fleuristes",
     "matiere_modele": "culture-divertissement",
     "coherence": "3c9e71f62342",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -1963,62 +2991,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "autorisation-de-survol-stationnement-gratuit-des-tra-neaux-d",
-    "titre": "Autorisation de survol, stationnement gratuit des traîneaux… Des maires prennent des arrêtés humoristiques pour réglementer la tournée du Père Noël",
-    "domaine": "culture-divertissement",
-    "score": 48.0,
-    "medias": [
-     "BFM TV",
-     "Euractiv France",
-     "Le Monde"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/societe/article/2026/12/24/autorisation-de-survol-stationnement-gratuit-des-traineaux-des-maires-prennent-des-arretes-humoristiques-pour-reglementer-la-tournee-du-pere-noel_6825099_3224.html",
-      "titre": "Autorisation de survol, stationnement gratuit des traîneaux… Des maires prennent des arrêtés humoristiques pour réglementer la tournée du Père Noël"
-     },
-     {
-      "source": "BFM TV",
-      "url": "https://www.bfmtv.com/societe/insolite/video-le-pere-noel-autorise-par-la-prefecture-de-police-a-survoler-paris-ce-soir_VN-202612240561.html",
-      "titre": "Le Père Noël autorisé par la préfecture de police à survoler Paris ce soir !"
-     }
-    ],
-    "extraits": [
-     "La nuit de Noël, les contrôles de vitesse des traîneaux seront « suspendus » pour faciliter la tournée, a par exemple expliqué la mairie de Ploërmel, en Bretagne.",
-     "Le Père Noël est officiellement autorisé à survoler Paris dans la nuit de jeudi 24 à vendredi 25 décembre, selon un arrêté humoristique publié par la préfecture de police. Ce document parodique accorde à son traîneau imm"
-    ],
-    "contexte": "",
-    "recent": "2026-12-24T23:12:29+00:00",
-    "date": "2026-12-25",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 1,
-    "image": "https://img.lemde.fr/2026/12/24/443/0/5314/2657/644/322/60/0/f346ab6_upload-1-uv9tlbmtyhfu-afp-20241222-36r923c-v1-highres-francelifestylechristmas.jpg",
-    "image_source": "Le Monde",
-    "importance": "normale",
-    "une": false,
-    "domaine_revu": true,
-    "titre_fr": "Des maires prennent des arrêtés humoristiques pour réglementer la tournée du Père Noël",
-    "en_clair": "Plusieurs maires ont pris des arrêtés humoristiques pour la nuit de Noël, comme la suspension des contrôles de vitesse des traîneaux ou l'autorisation de survol de Paris. Ces documents parodiques accordent au traîneau du Père Noël un stationnement gratuit.",
-    "titre_court": "Des maires prennent des arrêtés humoristiques pour le Père Noël",
-    "matiere_modele": "culture-divertissement",
-    "coherence": "f37fd64f40a2",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 12
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "une-evolution-favorable-alerte-cyclonique-levee-face-a-l-app",
@@ -2109,7 +3083,6 @@
     "titre_court": "Thierry Marx dénonce les charges sur les entreprises",
     "matiere_modele": "economie-entreprises",
     "coherence": "ef53e53066cf",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -2118,115 +3091,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "un-cadeau-de-noel-pour-les-escrocs-2-7-millions-d-amendes-fr",
-    "titre": "Un cadeau de Noël pour les escrocs : 2,7 millions d’amendes françaises et des données bancaires publiées sur un forum pirate",
-    "domaine": "sciences-environnement",
-    "score": 45.8,
-    "medias": [
-     "Frandroid",
-     "Le Monde Informatique"
-    ],
-    "liens": [
-     {
-      "source": "Frandroid",
-      "url": "https://www.frandroid.com/culture-tech/securite-applications/3377575_un-cadeau-de-noel-pour-les-escrocs-27-millions-damendes-francaises-et-des-donnees-bancaires-publiees-sur-un-forum-pirate",
-      "titre": "Un cadeau de Noël pour les escrocs : 2,7 millions d’amendes françaises et des données bancaires publiées sur un forum pirate"
-     },
-     {
-      "source": "Le Monde Informatique",
-      "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/amendes-gouv-fr-un-pirate-revendique-la-fuite-de-2-7-millions-d-amendes-et-de-donnees-bancaires",
-      "titre": "Amendes.gouv.fr : un pirate revendique la fuite de 2,7 millions d'amendes et de données bancaires"
-     }
-    ],
-    "extraits": [
-     "Un pirate affirme avoir volé la base d'Amendes.gouv.fr, le site officiel de paiement des contraventions, et l'a publiée ce jeudi 24 décembre 2026. Les fichiers pèsent 6,3 gigaoctets et contiennent 2,7 millions d'amendes,",
-     "Plus de 21 ans de contraventions et des données de cartes bancaires, partiellement masquées, circuleraient sur un forum cybercriminel. Un pirate affirme les avoir extraites du portail de paiement des amendes de l'État. N"
-    ],
-    "contexte": "Le 24 décembre 2026, un pirate a publié sur un forum cybercriminel une base de données de 2,7 millions d'amendes issues du site Amendes.gouv.fr, représentant 21 ans de contraventions et des données bancaires partiellement masquées.",
-    "recent": "2026-12-24T18:19:58+00:00",
-    "date": "2026-12-24",
-    "couverture": {
-     "etat": "file",
-     "date": null,
-     "titre": "2,7 millions d'amendes françaises fuient : la cybersécurité publique peut-elle tenir ?"
-    },
-    "note": 4,
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "2,7 millions d'amendes et des données bancaires publiées sur un forum pirate",
-    "en_clair": "Un pirate a publié sur un forum 2,7 millions d'amendes et des données bancaires volées sur le site officiel Amendes.gouv.fr. Cette fuite expose des millions de conducteurs à des risques d'escroquerie et de fraude bancaire.",
-    "titre_court": "2,7 millions d'amendes françaises fuitent sur un forum pirate",
-    "matiere_modele": "tech-numerique",
-    "coherence": "5620577a9af6",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
-     "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "Cybersécurité",
     "theme_origine": "modele",
-    "image": "https://img.frandroid.com/images.frandroid.com/wp-content/uploads/2026/12/image-298.png?resize=1600,900&key=fd73487c",
-    "image_source": "Frandroid"
-   },
-   {
-    "id": "senegal-l-ofnac-ouvre-une-enquete-anti-corruption-apres-des-",
-    "titre": "Sénégal: l'Ofnac ouvre une enquête anti-corruption après des propos d'Ousmane Sonko",
-    "domaine": "international",
-    "score": 45.5,
-    "medias": [
-     "France 24",
-     "Jeune Afrique",
-     "RFI"
-    ],
-    "liens": [
-     {
-      "source": "France 24",
-      "url": "https://www.france24.com/fr/%C3%A9missions/journal-de-l-afrique/20261224-s%C3%A9n%C3%A9gal-l-ofnac-ouvre-une-enqu%C3%AAte-anti-corruption-apr%C3%A8s-des-propos-d-ousmane-sonko",
-      "titre": "Sénégal: l'Ofnac ouvre une enquête anti-corruption après des propos d'Ousmane Sonko"
-     },
-     {
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/afrique/20261225-s%C3%A9n%C3%A9gal-ousmane-sonko-r%C3%A9agit-%C3%A0-l-ouverture-de-l-enqu%C3%AAte-anti-corruption-%C3%A0-son-encontre",
-      "titre": "Sénégal: Ousmane Sonko réagit à l’ouverture de l'enquête anti-corruption à son encontre"
-     }
-    ],
-    "extraits": [
-     "Au Sénégal, les déclarations d'Ousmane Sonko sont dans le viseur de l'Office nationale de lutte contre la corruption. Ce mardi lors d'une conférence de presse, le Président de l'Assemblée nationale a révélé avoir subi un",
-     "Au Sénégal, Ousmane Sonko dit avoir livré à l'Office national anticorruption le nom de celui qui lui aurait proposé de l'argent – qu'il aurait refusé – pour faire passer des lois quand il était Premier ministre. L'actuel"
-    ],
-    "contexte": "Le 24 décembre 2026, l'Office national de lutte contre la corruption (Ofnac) du Sénégal a ouvert une enquête après les déclarations d'Ousmane Sonko, président de l'Assemblée nationale.",
-    "recent": "2026-12-25T00:15:51+00:00",
-    "date": "2026-12-25",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 3,
-    "image": "https://s.france24.com/media/display/a4ce7030-ffdf-11f1-8a5d-dda51d11c6f2/w:1024/p:16x9/capture-67d0f293-1.png",
-    "image_source": "France 24",
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Au Sénégal, l'Ofnac ouvre une enquête anti-corruption visant Ousmane Sonko",
-    "en_clair": "L'Office national de lutte contre la corruption du Sénégal a ouvert une enquête après des déclarations d'Ousmane Sonko, président de l'Assemblée nationale. Cette enquête pourrait peser sur la vie politique sénégalaise et la crédibilité de Sonko.",
-    "titre_court": "L'Ofnac enquête sur Ousmane Sonko pour corruption",
-    "matiere_modele": "international",
-    "coherence": "b7a747e206fb",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 12
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    "climat_ia": true
    },
    {
     "id": "en-images-la-nouvelle-secretaire-generale-par-interim-de-l-onu-la-diplomate-guya",
@@ -2247,7 +3113,11 @@
     "doublon_de": "catherine-pollard-guyanienne-quasi-inconnue-assurera-la-dire",
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "titre_fr": "Catherine Pollard devient secrétaire générale par intérim de l'ONU",
+    "en_clair": "La diplomate guyanienne Catherine Pollard a été nommée secrétaire générale par intérim de l'Organisation des Nations unies. Elle assure l'intérim à la tête de l'organisation internationale.",
+    "titre_court": "Catherine Pollard secrétaire générale par intérim de l'ONU",
+    "matiere_modele": "international"
    }
   ],
   "2026-12-24": [
@@ -2641,7 +3511,7 @@
     "date": "2026-12-24",
     "couverture": {
      "etat": "prevu",
-     "date": "2026-12-27",
+     "date": "2026-12-26",
      "titre": "SpaceX limite Starlink en Ukraine : la guerre des drones va-t-elle changer les règles du jeu ?"
     },
     "note": 4,
@@ -5022,7 +5892,7 @@
    },
    {
     "id": "edf-et-orano-securisent-l-approvisionnement-du-parc-nucleair",
-    "titre": "EDF et Orano sécurisent l’approvisionnement du parc nucléaire français jusqu’en 2040, en signant un contrat de plus de 10 milliards d’euros",
+    "titre": "Nucléaire : EDF et Orano signent plus de 10 milliards d'euros de contrats pour sécuriser le combustible au-delà de 2040",
     "domaine": "economie-entreprises",
     "score": 55.0,
     "medias": [
@@ -5040,6 +5910,11 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQWnVmMTJOMzZyaktiZTNMUGNNV3UtUzlyVHktNm95LWI5bEhNTklWeU1fRXBSaFF5VGFSZTBCQ1hFSGdNTkVhQkdxSWl0U1JmMk40RGEzdjI0SFJBYW55LTViajVEdHFIcnZHSWJSbVNmTFN3MFItU0pJMnl5dVJKallsYTZ0VS1BQUMxclJtOElLbzVOQ3Q0T05FMU91M0ppSWNXemwzMzhNX1haMnZ4cE01R3oxTG5hZDRWT0w4OFNIMl9ZNmk5Q2lVajFBXzgyT2JxdW1hLWI3Z3pvdWM3SjlrTUFRZVcwal96dkRpWmxDVHZISm11Vzh5REMtZHdTMnp0VEk4QkJtYy1j?oc=5",
       "titre": "EDF et Orano sécurisent l’approvisionnement du parc nucléaire français jusqu’en 2040, en signant un contrat de plus de 10 milliards d’euros"
+     },
+     {
+      "source": "Google News",
+      "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxPSVQzX0prYnRSekVkQ1BxZGlxU042SGhWUHZoWHlmdGlyQ1FJTkFSU3g0ZW9pRmZGYUZtSF9SRnlmY2RGNDBacERBeHQxUkV2MjVRcXdVVUZ3VllrcTVmbl9qVVdCcWNPaEFrUlZaMEJxZXVkNXBDV2lpV2s3alpyVi1BVnhLVmdkVHUyX0k0VmtLNGc1cUNHTWwtS2xqUjhQQVlhQUhJa2hHYmZtbGlKN2cxdmEwTk9PWXJQSU9ZNFdkZktWdnBRTGh6YnQxeHE0a1VzQWRuZHc4TXlYVFlhSWlpeWRvakNTcTZPV2ZiclFJdFNMYkxGZ1MzZTZldjFnOExxamEyNjNpMzJLYzlob3AxVVlLSUQt?oc=5",
+      "titre": "Nucléaire : EDF et Orano signent plus de 10 milliards d'euros de contrats pour sécuriser le combustible au-delà de 2040"
      }
     ],
     "extraits": [
@@ -5047,7 +5922,7 @@
      "Sur fond de déficit élevé et de flambée des taux d’intérêt, le pays devra émettre 30 milliards d’euros de dette de plus que l’an dernier pour se financer, d’après le programme de financement de l’Agence France Trésor pub"
     ],
     "contexte": "Le 23 décembre 2026, EDF et Orano ont signé un contrat de plus de 10 milliards d'euros pour sécuriser le traitement et le recyclage des combustibles nucléaires usés jusqu'en 2040.",
-    "recent": "2026-12-23T21:24:20+01:00",
+    "recent": "2026-12-23T20:39:54+00:00",
     "date": "2026-12-23",
     "couverture": {
      "etat": "file",
@@ -5057,13 +5932,13 @@
     "note": 4,
     "image": "https://i.f1g.fr/media/cms/3000x2001_crop/2026/12/23/468bbd325dd5561cdc3b71055f82090f26bf4fe84388759f6ca8569684b811bd.JPG",
     "image_source": "Le Figaro",
-    "titre_fr": "EDF et Orano sécurisent l’approvisionnement du parc nucléaire français jusqu’en 2040",
+    "titre_fr": "EDF et Orano signent des contrats de plus de 10 milliards d'euros pour le nucléaire",
     "theme": "Énergie et nucléaire",
     "theme_origine": "modele",
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "en_clair": "Ces contrats doivent assurer la continuité du traitement et du recyclage des combustibles nucléaires usés et préparer la construction de nouvelles installations industrielles.",
+    "en_clair": "EDF et Orano ont signé des contrats de plus de 10 milliards d'euros pour sécuriser le traitement et le recyclage des combustibles nucléaires usés jusqu'en 2040. Ces contrats préparent aussi la construction de nouvelles installations industrielles.",
     "resume_source": true,
     "climat": {
      "sens": "on",
@@ -5123,7 +5998,8 @@
      "importance": 20
     },
     "coherence": "67f69c5da053",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "emmanuel-macron-dit-avoir-demande-au-president-iranien-masso"
    },
    {
     "id": "voter-melenchon-c-est-elire-le-pen-les-medias-en-campagne-co",
@@ -5739,8 +6615,8 @@
      "importance": 8
     },
     "coherence": "97d2e100b57a",
-    "climat_ia": true,
-    "theme_v": 3
+    "theme_v": 3,
+    "climat_ia": true
    },
    {
     "id": "la-france-est-devenue-un-enfer-neoliberal-comment-repondre-a",
@@ -6417,7 +7293,7 @@
     "date": "2026-12-23",
     "couverture": {
      "etat": "prevu",
-     "date": "2026-12-26",
+     "date": "2026-12-27",
      "titre": "Anthropic : ses IA peuvent-elles contourner les garde-fous de sécurité ?"
     },
     "note": 4,
@@ -6915,7 +7791,8 @@
     "theme_v": 3,
     "theme": "Intelligence artificielle",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "openai-reveals-what-caused-its-a-i-agents-to-hold-a-virtual-"
    },
    {
     "id": "hamza-la-douane-bfmtv-fait-la-le-on-la-galaxie-bollore-en-re",
@@ -7397,7 +8274,7 @@
     "date": "2026-12-24",
     "couverture": {
      "etat": "prevu",
-     "date": "2026-12-27",
+     "date": "2026-12-26",
      "titre": "SpaceX limite Starlink en Ukraine : la guerre des drones va-t-elle changer les règles du jeu ?"
     },
     "note": 4,
@@ -7682,16 +8559,16 @@
      "The man was reportedly beaten up by witnesses who saw what had happened."
     ],
     "contexte": "",
-    "recent": "2026-12-25T04:44:36+08:00",
-    "date": "2026-12-24",
+    "recent": "2026-12-25T04:57:12+05:00",
+    "date": "2026-12-25",
     "couverture": {
      "etat": "non",
      "raison": "fait"
     },
     "note": 2,
-    "titre_fr": "Un bébé de 3 mois tué, sa jumelle entre la vie et la mort après une défenestration à Pantin",
+    "titre_fr": "Une enfant de 3 mois tuée, sa jumelle entre la vie et la mort : ce que l'on sait sur la défenestration de deux bébés à Pantin",
     "titre_court": "Un bébé défenestré à Pantin est mort",
-    "en_clair": "Une fillette de 3 mois est morte et sa sœur jumelle est en soins intensifs après avoir été défenestrées à Pantin. L'ex-conjoint de la mère a été placé en garde à vue pour homicide volontaire sur mineur.",
+    "en_clair": "Une enfant de 3 mois a été tuée et sa sœur jumelle est entre la vie et la mort après avoir été défenestrées à Pantin. L'ex-conjoint de la mère a été placé en garde à vue pour homicide volontaire.",
     "matiere_modele": "politique-institutions",
     "theme_origine": "modele",
     "theme": "",
@@ -8600,7 +9477,8 @@
      "importance": 16
     },
     "coherence": "9d41239cda02",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "tabac-imperial-brands-derriere-les-gauloises-ouvre-la-porte-"
    },
    {
     "id": "la-finlande-a-abattu-un-engin-volant-dans-le-centre-du-pays",
@@ -9392,7 +10270,7 @@
     "date": "2026-12-24",
     "couverture": {
      "etat": "prevu",
-     "date": "2026-12-27",
+     "date": "2026-12-26",
      "titre": "SpaceX limite Starlink en Ukraine : la guerre des drones va-t-elle changer les règles du jeu ?"
     },
     "note": 4,
@@ -10187,7 +11065,7 @@
     "date": "2026-12-24",
     "couverture": {
      "etat": "prevu",
-     "date": "2026-12-27",
+     "date": "2026-12-26",
      "titre": "SpaceX limite Starlink en Ukraine : la guerre des drones va-t-elle changer les règles du jeu ?"
     },
     "note": 4,
@@ -10429,8 +11307,8 @@
      "The move comes as Trump considers tighter US chip restrictions, a move criticised by Beijing."
     ],
     "contexte": "Le 23 décembre 2026, les États-Unis et la Chine ont prolongé leur trêve commerciale de six mois, jusqu'au 10 juillet 2027. L'accord a été annoncé par le secrétaire au Trésor Scott Bessent et le représentant au Commerce Jamieson Greer.",
-    "recent": "2026-12-24T19:32:55+00:00",
-    "date": "2026-12-24",
+    "recent": "2026-12-25T05:57:02+00:00",
+    "date": "2026-12-25",
     "couverture": {
      "etat": "file",
      "date": null,
@@ -11723,7 +12601,7 @@
     "date": "2026-12-24",
     "couverture": {
      "etat": "prevu",
-     "date": "2026-12-27",
+     "date": "2026-12-26",
      "titre": "SpaceX limite Starlink en Ukraine : la guerre des drones va-t-elle changer les règles du jeu ?"
     },
     "note": 4,
@@ -12257,7 +13135,8 @@
     "theme_v": 3,
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "trump-says-he-ll-sign-sweeping-chip-bills-as-china-vows-reso"
    },
    {
     "id": "une-superlune-sera-visible-cette-nuit-en-france-nos-explicat",
@@ -41219,5 +42098,5 @@
    }
   ]
  },
- "doublons_vus": "4ac76256eda9"
+ "doublons_vus": "bc35461527cf"
 }

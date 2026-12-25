@@ -587,7 +587,7 @@
   "2026-12-24": {
    "score": 32,
    "etiquette": "Prudence",
-   "nb": 95,
+   "nb": 91,
    "cote": "off",
    "facteurs": [
     {
@@ -595,7 +595,7 @@
      "titre": "Kiev frappée par la Russie avant une trêve de Noël",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 8
+     "part": 9
     },
     {
      "id": "au-pakistan-un-attentat-suicide-fait-au-moins-27-morts-dans-",
@@ -606,7 +606,7 @@
     },
     {
      "id": "pantin-l-un-des-deux-bebes-defenestre-est-mort-le-mis-en-cau",
-     "titre": "Un bébé de 3 mois tué, sa jumelle entre la vie et la mort après une défenestration à Pantin",
+     "titre": "Une enfant de 3 mois tuée, sa jumelle entre la vie et la mort : ce que l'on sait sur la défenestration de deux bébés à Pantin",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 5
@@ -616,20 +616,20 @@
     "off": [
      "Kiev frappée par la Russie avant une trêve de Noël",
      "Au Pakistan, un attentat-suicide dans le Nord-Est fait au moins 27 morts",
-     "Un bébé de 3 mois tué, sa jumelle entre la vie et la mort après une défenestration à Pantin"
+     "Une enfant de 3 mois tuée, sa jumelle entre la vie et la mort : ce que l'on sait sur la défenestration de deux bébés à Pantin"
     ],
     "on": [
      "Les prix du pétrole chutent après que Trump a exclu une action militaire immédiate contre l'Iran",
-     "EDF et Orano sécurisent l’approvisionnement du parc nucléaire français jusqu’en 2040",
+     "EDF et Orano signent des contrats de plus de 10 milliards d'euros pour le nucléaire",
      "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet"
     ]
    },
    "variation": -3
   },
   "2026-12-25": {
-   "score": 25,
+   "score": 27,
    "etiquette": "Prudence",
-   "nb": 97,
+   "nb": 96,
    "cote": "off",
    "facteurs": [
     {
@@ -637,7 +637,7 @@
      "titre": "Kiev frappée par la Russie avant une trêve de Noël",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 6
+     "part": 5
     },
     {
      "id": "serbie-apres-les-explosions-moscou-et-les-occidentaux-en-riv",
@@ -647,8 +647,8 @@
      "part": 4
     },
     {
-     "id": "trump-dit-qu-il-decidera-dans-les-prochaines-semaines-d-une-",
-     "titre": "Trump dit qu'il décidera dans les prochaines semaines d'une intervention militaire contre Cuba",
+     "id": "trump-says-he-ll-sign-sweeping-chip-bills-as-china-vows-reso",
+     "titre": "Donald Trump va signer une loi restreignant l'accès de la Chine aux puces d'intelligence artificielle ; Pékin menace de représailles",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 4
@@ -658,15 +658,15 @@
     "off": [
      "Kiev frappée par la Russie avant une trêve de Noël",
      "Serbie : les habitants de Barić s’organisent après l’explosion dévastatrice",
-     "Trump dit qu'il décidera dans les prochaines semaines d'une intervention militaire contre Cuba"
+     "Donald Trump va signer une loi restreignant l'accès de la Chine aux puces d'intelligence artificielle ; Pékin menace de représailles"
     ],
     "on": [
      "Les prix du pétrole chutent après que Trump a exclu une action militaire immédiate contre l'Iran",
-     "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet",
-     "La diplomate guyanienne Catherine Pollard nommée secrétaire générale par intérim de l'ONU"
+     "Emmanuel Macron annonce un accord pour un accès accéléré au médicament Rasonque contre le cancer du pancréas",
+     "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet"
     ]
    },
-   "variation": -7
+   "variation": -5
   }
  }
 }

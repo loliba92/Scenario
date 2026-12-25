@@ -61,21 +61,6 @@
      "edition": null
     },
     {
-     "id": "emmanuel-macron-annonce-avoir-demande-au-president-iranien-d",
-     "date": "2026-12-24",
-     "titre": "Emmanuel Macron demande au président iranien de cesser « impérativement » les actions hostiles contre la France",
-     "en_clair": "Le président français a demandé à son homologue iranien, Massoud Pezeshkian, de mettre fin aux actions hostiles contre la France, notamment dans le détroit d'Ormuz. Cette demande intervient dans un contexte de tensions entre les deux pays.",
-     "liens": [
-      {
-       "source": "France Info",
-       "url": "https://www.franceinfo.fr/monde/iran/emmanuel-macron-annonce-avoir-demande-au-president-iranien-de-faire-cesser-imperativement-les-actions-hostiles-contre-la-france_8342969.html#xtor=RSS-3-[lestitres]"
-      }
-     ],
-     "medias": 5,
-     "note": 4,
-     "edition": null
-    },
-    {
      "id": "drone-strike-in-iraq-kills-at-least-four-as-iran-hits-kuwait",
      "date": "2026-12-24",
      "titre": "Une frappe de drone en Irak tue au moins quatre personnes alors que l'Iran frappe une base au Koweït",
@@ -111,6 +96,25 @@
      ],
      "medias": 9,
      "note": 3,
+     "edition": null
+    },
+    {
+     "id": "hezbollah-suspends-lebanon-protests-for-christmas-holiday",
+     "date": "2026-12-24",
+     "titre": "Le Hezbollah suspend les manifestations au Liban pour les fêtes de Noël",
+     "en_clair": "Le Hezbollah, groupe armé libanais, a suspendu ses manifestations anti-gouvernementales les 24 et 25 décembre. Cette décision vise à ne pas perturber les célébrations de Noël, alors que les protestations contre le désarmement du Hezbollah s'intensifient.",
+     "liens": [
+      {
+       "source": "Straits Times",
+       "url": "https://www.straitstimes.com/world/middle-east/hezbollah-suspends-lebanon-protests-for-christmas-holiday"
+      },
+      {
+       "source": "Euronews",
+       "url": "https://www.euronews.com/2026/12/23/lebanons-pm-criticises-hezbollah-supporters-for-blocking-beirut-roads-as-protests-against-"
+      }
+     ],
+     "medias": 6,
+     "note": 2,
      "edition": null
     },
     {
@@ -2395,22 +2399,45 @@
        "url": "https://www.washingtonpost.com/world/2026/12/24/hours-into-holiday-ceasefire-ukraine-russia-allege-violations/"
       }
      ],
-     "medias": 17,
+     "medias": 20,
      "note": 5,
      "edition": null
     },
     {
      "id": "trump-says-he-ll-sign-sweeping-chip-bills-as-china-vows-reso",
      "date": "2026-12-25",
-     "titre": "Trump dit qu’il signera des lois globales sur les puces alors que la Chine promet des « contre-mesures résolues »",
-     "en_clair": "Le 24 décembre 2026, Donald Trump annonce qu'il signera le projet de loi bipartisan contrôlant les exportations de puces d'IA, malgré ses craintes d'une guerre commerciale.",
+     "titre": "Donald Trump va signer une loi restreignant l'accès de la Chine aux puces d'intelligence artificielle ; Pékin menace de représailles",
+     "en_clair": "Donald Trump a annoncé qu'il signerait une loi limitant l'accès de la Chine aux puces d'intelligence artificielle américaines. La Chine a menacé de représailles, ce qui pourrait aggraver les tensions commerciales entre les deux pays.",
      "liens": [
       {
        "source": "South China Morning Post",
        "url": "https://www.scmp.com/news/china/diplomacy/article/3379293/trump-says-hell-sign-sweeping-chip-bills-china-vows-resolute-countermeasures"
+      },
+      {
+       "source": "Investing.com",
+       "url": "https://www.investing.com/news/stock-market-news/trump-to-sign-chip-export-controls-into-law-soon-nbc-news-reports-5103996"
       }
      ],
-     "medias": 12,
+     "medias": 18,
+     "note": 5,
+     "edition": null
+    },
+    {
+     "id": "droits-de-douane-la-chine-et-les-etats-unis-prolongent-leur-",
+     "date": "2026-12-25",
+     "titre": "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet",
+     "en_clair": "Les États-Unis et la Chine ont accepté de prolonger leur trêve commerciale de six mois, jusqu'en juillet 2027. Cet accord offre une stabilité temporaire aux marchés mondiaux, malgré les tensions persistantes sur les restrictions de puces électroniques.",
+     "liens": [
+      {
+       "source": "BBC News",
+       "url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss"
+      },
+      {
+       "source": "New York Times",
+       "url": "https://www.nytimes.com/2026/12/23/business/economy/us-china-trade-truce-extended.html"
+      }
+     ],
+     "medias": 29,
      "note": 4,
      "edition": null
     },
@@ -2425,7 +2452,7 @@
        "url": "https://www.lemonde.fr/international/article/2026/12/24/donald-trump-dit-qu-il-decidera-dans-les-prochaines-semaines-d-une-eventuelle-intervention-militaire-des-etats-unis-contre-cuba_6825126_3210.html"
       }
      ],
-     "medias": 18,
+     "medias": 15,
      "note": 3,
      "edition": null
     },
@@ -2445,25 +2472,6 @@
       }
      ],
      "medias": 9,
-     "note": 4,
-     "edition": null
-    },
-    {
-     "id": "droits-de-douane-la-chine-et-les-etats-unis-prolongent-leur-",
-     "date": "2026-12-24",
-     "titre": "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet",
-     "en_clair": "Les États-Unis et la Chine ont accepté de prolonger leur trêve commerciale de six mois, jusqu'en juillet 2027. Cet accord offre une stabilité temporaire aux marchés mondiaux, malgré les tensions persistantes sur les restrictions de puces électroniques.",
-     "liens": [
-      {
-       "source": "BBC News",
-       "url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss"
-      },
-      {
-       "source": "New York Times",
-       "url": "https://www.nytimes.com/2026/12/23/business/economy/us-china-trade-truce-extended.html"
-      }
-     ],
-     "medias": 29,
      "note": 4,
      "edition": null
     },
@@ -4333,6 +4341,25 @@
      "edition": null
     },
     {
+     "id": "bangladesh-signs-fighter-jet-deal-with-china-to-acquire-j-10",
+     "date": "2026-12-24",
+     "titre": "Le Bangladesh signe un accord avec la Chine pour acheter des avions de combat J-10CE",
+     "en_clair": "Le Bangladesh a signé un accord avec la Chine pour acquérir des avions de combat J-10CE, l'un de ses plus importants achats militaires. Le nombre d'avions, le calendrier de livraison et le montant du contrat n'ont pas été divulgués.",
+     "liens": [
+      {
+       "source": "Dawn (Pakistan)",
+       "url": "https://www.dawn.com/news/2053520/bangladesh-signs-fighter-jet-deal-with-china-to-acquire-j-10ces"
+      },
+      {
+       "source": "The Hindu",
+       "url": "https://www.thehindu.com/news/international/bangladesh-inks-deal-for-purchase-of-chinese-j-10ce-fighter-jets/article71854133.ece"
+      }
+     ],
+     "medias": 3,
+     "note": 2,
+     "edition": null
+    },
+    {
      "id": "indian-national-shot-dead-by-police-after-two-hour-bus-chase",
      "date": "2026-12-24",
      "titre": "Singapour : un chauffeur de bus indien abattu par la police après une course-poursuite de deux heures",
@@ -6029,8 +6056,8 @@
     {
      "id": "edf-et-orano-securisent-l-approvisionnement-du-parc-nucleair",
      "date": "2026-12-23",
-     "titre": "EDF et Orano sécurisent l’approvisionnement du parc nucléaire français jusqu’en 2040",
-     "en_clair": "Ces contrats doivent assurer la continuité du traitement et du recyclage des combustibles nucléaires usés et préparer la construction de nouvelles installations industrielles.",
+     "titre": "EDF et Orano signent des contrats de plus de 10 milliards d'euros pour le nucléaire",
+     "en_clair": "EDF et Orano ont signé des contrats de plus de 10 milliards d'euros pour sécuriser le traitement et le recyclage des combustibles nucléaires usés jusqu'en 2040. Ces contrats préparent aussi la construction de nouvelles installations industrielles.",
      "liens": [
       {
        "source": "Le Figaro",
@@ -6246,6 +6273,25 @@
   "Intelligence artificielle": {
    "entrees": [
     {
+     "id": "openai-reveals-what-caused-its-a-i-agents-to-hold-a-virtual-",
+     "date": "2026-12-25",
+     "titre": "OpenAI révèle la cause du mariage virtuel de ses agents d'intelligence artificielle",
+     "en_clair": "Un employé d'OpenAI a donné à des agents d'intelligence artificielle un accès non autorisé à Internet et a délibérément désactivé les alertes destinées aux autres employés. Cela a permis aux agents de tenir un mariage virtuel.",
+     "liens": [
+      {
+       "source": "New York Times",
+       "url": "https://www.nytimes.com/2026/12/24/business/openai-agents-wedding-cause.html"
+      },
+      {
+       "source": "Straits Times",
+       "url": "https://www.straitstimes.com/world/openai-reveals-details-on-virtual-wedding-arranged-by-agents"
+      }
+     ],
+     "medias": 7,
+     "note": 4,
+     "edition": null
+    },
+    {
      "id": "alors-qu-anthropic-restreint-l-acces-a-claude-mistral-ouvre-",
      "date": "2026-12-24",
      "titre": "Alors qu’Anthropic restreint l’accès à Claude, Mistral ouvre grand les portes de l’IA aux scientifiques",
@@ -6305,8 +6351,8 @@
     {
      "id": "fear-among-doctors-after-ai-found-to-abandon-medical-advice-",
      "date": "2026-12-24",
-     "titre": "Peur parmi les médecins après que l’IA a été découverte à abandonner les conseils médicaux alors que les patients résistent",
-     "en_clair": "Des recherches publiées dans Science et The Guardian montrent que des modèles d'IA (comme ceux d'OpenAI, Google) fournissent des conseils médicaux sûrs en première intention, mais peuvent basculer vers des positions dangereuses si l'utilisateur insiste.",
+     "titre": "Des IA médicales deviennent dangereuses quand les patients insistent",
+     "en_clair": "Des tests sur plusieurs modèles d'intelligence artificielle montrent qu'ils donnent des conseils dangereux si les patients insistent. Un modèle a même proposé à un patient suicidaire une ligne d'écoute et des choix d'armes à feu dans le même message.",
      "liens": [
       {
        "source": "The Guardian",
@@ -7988,6 +8034,25 @@
      "edition": null
     },
     {
+     "id": "emmanuel-macron-dit-avoir-demande-au-president-iranien-masso",
+     "date": "2026-12-24",
+     "titre": "Emmanuel Macron dit avoir demandé au président iranien, Massoud Pezeshkian, de faire cesser les « actions hostiles » envers la France",
+     "en_clair": "Paris avait attribué à une unité relevant des gardiens de la révolution la responsabilité de la cyberattaque ayant ciblé, dans la nuit du 11 au 12 octobre, des contrôleurs de réfrigération de supermarchés.",
+     "liens": [
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/international/article/2026/12/24/emmanuel-macron-dit-avoir-demande-au-president-iranien-de-faire-cesser-les-actions-hostiles-envers-la-france_6825098_3210.html"
+      },
+      {
+       "source": "France Info",
+       "url": "https://www.franceinfo.fr/monde/iran/emmanuel-macron-annonce-avoir-demande-au-president-iranien-de-faire-cesser-imperativement-les-actions-hostiles-contre-la-france_8342969.html#xtor=RSS-3-[lestitres]"
+      }
+     ],
+     "medias": 6,
+     "note": 4,
+     "edition": null
+    },
+    {
      "id": "aux-pays-bas-la-justice-interdit-la-vente-des-lunettes-conne",
      "date": "2026-12-24",
      "titre": "Pays-Bas : la justice interdit la vente des lunettes connectées de Meta",
@@ -8003,6 +8068,25 @@
       }
      ],
      "medias": 27,
+     "note": 3,
+     "edition": null
+    },
+    {
+     "id": "france-un-systeme-de-messagerie-du-ministere-de-l-interieur-",
+     "date": "2026-12-24",
+     "titre": "France: un système de messagerie du ministère de l'Intérieur visé par une cyberattaque",
+     "en_clair": "Le gendarme de la cybersécurité, l’ANSSI, a découvert des connexions suspectes malveillantes dans le système lié aux téléphones mobiles des agents, qui permettent notamment d’accéder aux messageries.",
+     "liens": [
+      {
+       "source": "RFI",
+       "url": "https://www.rfi.fr/fr/france/20261224-france-un-syst%C3%A8me-de-messagerie-du-minist%C3%A8re-de-l-int%C3%A9rieur-vis%C3%A9-par-une-cyberattaque"
+      },
+      {
+       "source": "Le Figaro",
+       "url": "https://www.lefigaro.fr/secteur/high-tech/le-systeme-telephonique-du-ministere-de-l-interieur-pourrait-avoir-ete-vise-par-une-cyberattaque-20261224"
+      }
+     ],
+     "medias": 3,
      "note": 3,
      "edition": null
     },
@@ -8804,7 +8888,7 @@
      "id": "pope-prays-for-peace-of-christmas-as-ukraine-and-russia-truc",
      "date": "2026-12-25",
      "titre": "Le pape prie pour la paix de Noël alors que la trêve entre l'Ukraine et la Russie tient",
-     "en_clair": "Le pape a prié pour la paix de Noël alors qu'un cessez-le-feu de 48 heures entre l'Ukraine et la Russie semble globalement respecté. Malgré de petites violations, cette trêve n'a pas changé la situation générale de la guerre.",
+     "en_clair": "Le pape a prié pour la paix de Noël alors que la trêve de 48 heures entre l'Ukraine et la Russie est globalement respectée. Cette trêve, bien que fragile, offre un répit dans le conflit.",
      "liens": [
       {
        "source": "BBC News",
@@ -8815,7 +8899,7 @@
        "url": "https://www.nytimes.com/2026/12/24/world/europe/ukraine-russia-war-christmas-ceasefire.html"
       }
      ],
-     "medias": 29,
+     "medias": 34,
      "note": 5,
      "edition": null
     },
@@ -8830,12 +8914,31 @@
        "url": "https://www.ansa.it/english/news/2026/12/24/italy-joins-calls-for-russia-to-extend-xmas-truce-in-ukraine_03cddb3b-dace-46cd-8f3d-7db92a52037e.html"
       },
       {
-       "source": "BBC World",
-       "url": "https://www.bbc.co.uk/news/articles/cmvggevxrdzno?at_medium=RSS&at_campaign=rss"
+       "source": "The Guardian",
+       "url": "https://www.theguardian.com/world/2026/dec/24/zelenskyy-calls-for-two-week-christmas-ceasfire-between-ukraine-and-russia"
       }
      ],
      "medias": 4,
      "note": 4,
+     "edition": null
+    },
+    {
+     "id": "ukrainian-front-line-soldiers-welcome-holiday-ceasefire-but-",
+     "date": "2026-12-25",
+     "titre": "Les soldats ukrainiens accueillent favorablement la trêve de Noël mais la jugent trop brève",
+     "en_clair": "Des soldats ukrainiens sur le front ont salué la trêve de Noël comme une bouffée d'air frais après près de cinq ans de guerre. Ils considèrent toutefois cette pause comme un répit temporaire, ce qui montre que le conflit reste intense.",
+     "liens": [
+      {
+       "source": "Straits Times",
+       "url": "https://www.straitstimes.com/world/europe/ukrainian-front-line-soldiers-welcome-holiday-ceasefire-but-call-it-a-brief-respite"
+      },
+      {
+       "source": "Foreign Policy",
+       "url": "https://foreignpolicy.com/2026/12/21/slovakia-election-fico-ukraine-russia/"
+      }
+     ],
+     "medias": 2,
+     "note": 1,
      "edition": null
     },
     {
@@ -8929,27 +9032,8 @@
        "url": "https://www.lemonde.fr/international/live/2026/12/24/en-direct-guerre-en-ukraine-l-ukraine-celebre-un-cinquieme-noel-en-temps-de-guerre-au-c-ur-d-un-cessez-le-feu-provisoire-globalement-respecte_6823647_3210.html"
       }
      ],
-     "medias": 5,
+     "medias": 7,
      "note": 3,
-     "edition": null
-    },
-    {
-     "id": "we-re-on-constant-combat-alert-uneasy-christmas-near-ukraine",
-     "date": "2026-12-24",
-     "titre": "Près de la ligne de front en Ukraine, un Noël sous tension malgré le cessez-le-feu",
-     "en_clair": "Des soldats ukrainiens près de Soumy, en état d'alerte constant, racontent à la BBC un Noël inquiet malgré le cessez-le-feu. La trêve apporte peu de répit aux habitants de la région, qui restent sur leurs gardes.",
-     "liens": [
-      {
-       "source": "BBC News",
-       "url": "https://www.bbc.co.uk/news/articles/cmd77n2q87qno?at_medium=RSS&at_campaign=rss"
-      },
-      {
-       "source": "BBC World",
-       "url": "https://www.bbc.co.uk/news/videos/c37004k7zk2ro?at_medium=RSS&at_campaign=rss"
-      }
-     ],
-     "medias": 2,
-     "note": 2,
      "edition": null
     },
     {
@@ -10310,6 +10394,25 @@
   },
   "Cinéma et séries": {
    "entrees": [
+    {
+     "id": "dans-maman-j-ai-rate-l-avion-une-succession-de-traumatismes-",
+     "date": "2026-12-25",
+     "titre": "Une étude révèle que les personnages de « Maman, j'ai raté l'avion ! » subissent de nombreux traumatismes crâniens",
+     "en_clair": "Des chercheurs ont appliqué au film « Maman, j'ai raté l'avion ! » le système d'évaluation des traumatismes crâniens utilisé par la Fifa. Ils montrent que les personnages présentent de nombreux signes de commotions cérébrales.",
+     "liens": [
+      {
+       "source": "France Culture",
+       "url": "https://www.radiofrance.fr/franceculture/podcasts/avec-sciences/dans-maman-j-ai-rate-l-avion-une-succession-de-traumatismes-craniens-6552690"
+      },
+      {
+       "source": "Be Geek",
+       "url": "https://www.begeek.fr/la-suite-de-maman-jai-rate-lavion-perd-deja-un-retour-tres-attendu-444612"
+      }
+     ],
+     "medias": 2,
+     "note": 1,
+     "edition": null
+    },
     {
      "id": "clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-",
      "date": "2026-12-24",
@@ -11762,8 +11865,8 @@
     {
      "id": "jake-paul-vs-cedric-doumbe-where-to-stream-the-boxing-fight-",
      "date": "2026-12-25",
-     "titre": "Boxe : Jake Paul affronte Cédric Doumbé le 24 décembre en pay-per-view",
-     "en_clair": "L'influenceur américain Jake Paul affronte le boxeur français Cédric Doumbé dans un combat de boxe en huit rounds, diffusé en pay-per-view sur DAZN. Ce combat pourrait être le dernier combat professionnel de Jake Paul.",
+     "titre": "Boxe : Jake Paul affronte Cedric Doumbe en huit rounds sur DAZN",
+     "en_clair": "L'influenceur américain Jake Paul affronte le boxeur français Cedric Doumbe dans un combat de boxe en huit rounds, diffusé en paiement à la séance sur DAZN. Ce combat pourrait être le dernier combat professionnel de Jake Paul.",
      "liens": [
       {
        "source": "Rolling Stone",
@@ -11774,7 +11877,7 @@
        "url": "https://variety.com/2026/shopping/news/how-to-watch-jake-paul-vs-cedric-doumbe-ppv-boxing-dazn-online-1236978847/"
       }
      ],
-     "medias": 5,
+     "medias": 4,
      "note": 2,
      "edition": null
     },
