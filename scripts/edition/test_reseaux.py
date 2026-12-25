@@ -455,8 +455,8 @@ class RisqueTest(unittest.TestCase):
 
     def test_le_point_suit_le_sens_et_la_force_du_modele(self):
         import climat
-        self.assertEqual([climat.position_risque(self.avec("off", f)) for f in (1, 2, 3)], [40, 27, 12])
-        self.assertEqual([climat.position_risque(self.avec("on", f)) for f in (1, 2, 3)], [60, 73, 88])
+        self.assertEqual([climat.position_risque(self.avec("off", f)) for f in (1, 2, 3)], [50, 30, 10])
+        self.assertEqual([climat.position_risque(self.avec("on", f)) for f in (1, 2, 3)], [50, 70, 90])
 
     def test_ni_bande_ni_risk_on_sur_les_reseaux(self):
         it = self.avec("on", 3)
@@ -480,8 +480,8 @@ class ForceClimatTest(unittest.TestCase):
         self.assertEqual((cache["b"]["sens"], cache["b"]["force"]), ("off", 2))       # le sens de la page n'a pas bougé
         fiches = [a, b]
         climat.classer(fiches, cache)
-        self.assertEqual(climat.position_risque(a), 88)
-        self.assertEqual(climat.position_risque(b), 27)
+        self.assertEqual(climat.position_risque(a), 90)
+        self.assertEqual(climat.position_risque(b), 30)
 
     def test_la_force_n_est_demandee_qu_une_fois(self):
         import climat

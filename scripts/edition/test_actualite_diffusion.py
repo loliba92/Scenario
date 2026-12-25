@@ -409,7 +409,7 @@ class EtiquetteClimatTest(unittest.TestCase):
 
     def test_etiquette_risk_off_avec_les_mots_trouves(self):
         h = d.a.carte(item("a", 3, climat={"sens": "off", "portee": 2, "facteur": "attaque, sanction"}), self.J)
-        self.assertIn('<span class="nw-rk rk-off" title="Mots-clés : attaque, sanction">risk off</span>', h)
+        self.assertIn('<span class="nw-rk rk-off" title="Mots-clés : attaque, sanction"><span aria-hidden="true">🌧️</span> 3/10</span>', h)
 
     def test_etiquette_risk_on(self):
         self.assertIn('class="nw-rk rk-on"', d.a.carte(item("b", 3, climat={"sens": "on", "portee": 1, "facteur": "accord"}), self.J))

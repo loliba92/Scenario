@@ -6,8 +6,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import climat_page as p  # noqa: E402
 import ondes  # noqa: E402
 
-HISTO = {"jours": {f"2026-12-{n}": {"score": 20 + n} for n in range(18, 25)}}
-PAR_JOUR = {f"2026-12-{n}": {"france": {"g": n - 20}, "international": {"g": -3}} for n in range(18, 25)}
+HISTO = {"jours": {f"2026-12-{n}": {"score": 20 + n, "sur": 10} for n in range(18, 25)}}
+PAR_JOUR = {f"2026-12-{n}": {"france": {"s": n}, "international": {"s": 31}} for n in range(18, 25)}
 
 
 class OndesTest(unittest.TestCase):
@@ -17,7 +17,7 @@ class OndesTest(unittest.TestCase):
 
     def test_le_site_montre_le_graphique_du_carrousel(self):
         h = p.sept_jours({"genere_le": "2026-12-24"}, HISTO)
-        for attendu in ("7 jours d’actu", 'class="cl-ondes"', "Toute l’actu", "auj.", "France\u00a0: vendredi −2°", "<b>−3°</b>"):
+        for attendu in ('class="cl-ondes"', "Toute l’actu", "auj.", "France\u00a0: vendredi 2", "<b>3</b>"):
             self.assertIn(attendu, h)
 
     def test_trop_peu_de_mesures_pas_de_graphique(self):

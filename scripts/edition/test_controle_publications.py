@@ -23,7 +23,7 @@ class Regles(unittest.TestCase):
                                       "Emmanuel Macron demande au président iranien de faire cesser les actions hostiles"))
         posts = [post(a, quand="2026-12-24T10:00:00Z", ident="1"), post(a + " non autorisé", ident="2"), post(a, "threads", ident="3")]
         self.assertEqual([(x["id"], y["id"]) for x, y in c.doublons(posts)], [("1", "2")])
-        meteo = [post("La météo de l’actu, jeudi 24 décembre\u00a0: −1° dans le monde"), post("La météo de l’actu, jeudi 24 décembre")]
+        meteo = [post("La météo de l’actu, jeudi 24 décembre\u00a0: 3,4/10 dans le monde"), post("La météo de l’actu, jeudi 24 décembre")]
         self.assertEqual(c.doublons(meteo), [])
 
     def test_ce_que_buffer_dit_d_anormal(self):

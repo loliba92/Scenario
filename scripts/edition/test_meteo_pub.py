@@ -20,15 +20,17 @@ class ContenuTest(unittest.TestCase):
 
     def test_une_page_par_zone_qui_a_ses_nouvelles(self):
         titres = [{"id": str(n), "sens": "off", "titre": f"Nouvelle {n}"} for n in range(3)]
-        zone = {"g": -2, "i": "x", "t": "Tempête", "s": 10, "v": 3}
+        zone = {"g": 1, "i": "x", "t": "Tempête", "s": 10, "v": 1}
         c = {"jour": "jeudi 24 décembre", "score": 40, "tuiles": [{"nom": "France", **zone, "titres": titres}, {"nom": "Monde", **zone, "titres": titres[:1]}]}
         pages = m.pages(c)
         self.assertEqual(len(pages), 2)      # Monde, une seule nouvelle sans photo : pas de page
-        self.assertIn("+3° depuis hier", pages[1])
+        self.assertIn("+1 depuis hier", pages[1])
         self.assertEqual(m.fiche(c, "2026-12-24", len(pages))["images"], 2)
+        self.assertIn("France 1/10, Monde 1/10", m.fiche(c, "2026-12-24", 2)["texte"])
+        self.assertIn(m.REGLE, m.fiche(c, "2026-12-24", 2)["texte"])          # la note est toujours expliquée
 
     def test_les_domaines_restants_tiennent_sur_une_page(self):
-        zone = {"g": -2, "i": "x", "t": "Tempête", "s": 10, "v": 3, "titres": []}
+        zone = {"g": 1, "i": "x", "t": "Tempête", "s": 10, "v": 0, "titres": []}
         photo = "data:image/jpeg;base64,x"
         autres = [{"id": f"{d}{n}", "sens": None, "domaine": d, "titre": f"{d} {n}", "source": d, **({"photo": photo} if n else {})}
                   for d in ("Culture", "Tech", "Sport") for n in range(3)]
@@ -40,13 +42,13 @@ class ContenuTest(unittest.TestCase):
         self.assertEqual(m.credits(c), "Culture, Tech, Sport")
 
     def test_la_semaine_a_la_meme_echelle_pour_les_trois_zones(self):
-        histo = {"jours": {f"2026-12-{n}": {"score": 40} for n in range(18, 25)}}
-        par_jour = {f"2026-12-{n}": {"france": {"g": n - 20}, "international": {"g": -3}} for n in range(18, 25)}
+        histo = {"jours": {f"2026-12-{n}": {"score": 40, "sur": 10} for n in range(18, 25)}}
+        par_jour = {f"2026-12-{n}": {"france": {"s": n}, "international": {"s": 31}} for n in range(18, 25)}
         zones = ondes.zones("2026-12-24", histo, par_jour)
         self.assertEqual([z["nom"] for z in zones], ["Toute l'actualité", "France", "Monde"])
-        self.assertEqual(zones[1]["points"][-1], ("jeudi", 4))
+        self.assertEqual(zones[1]["points"][-1], ("jeudi", 24))
         self.assertTrue(ondes.complete(zones))
-        self.assertIn("−3°", m.semaine(zones))
+        self.assertIn(">3<span", m.semaine(zones))
         self.assertFalse(ondes.complete(ondes.zones("2026-12-24", {}, {})))
 
     def test_l_onde_passe_par_les_mesures_sans_rien_inventer(self):

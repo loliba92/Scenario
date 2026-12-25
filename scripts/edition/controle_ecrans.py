@@ -34,9 +34,9 @@ def repetitions(titres: list[str]) -> list[tuple[str, str]]:
     return [(x, y) for n, x in enumerate(titres) for y in titres[n + 1:] if len(mots(x) & mots(y)) >= COMMUNS]
 
 
-def _degres(h: str, motif: str) -> int | None:
+def _note(h: str, motif: str) -> int | None:
     m = re.search(motif, h, re.S)
-    return int(m.group(1).replace("−", "-")) if m else None
+    return int(m.group(1)) if m else None
 
 
 def controler(accueil: str, fil: str, climat: str) -> list[str]:
@@ -71,26 +71,29 @@ def controler(accueil: str, fil: str, climat: str) -> list[str]:
         ecarts.append("On rembobine : l'ordre diffère de celui de l'accueil")
     for jour in sorted({x[1] for x in lecteur}, reverse=True):
         ecarts += [f"On rembobine, {jour}, même histoire deux fois : « {x[:50]} » et « {y[:50]} »" for x, y in repetitions([x[3] for x in lecteur if x[1] == jour])]
-    # 4. La même température partout.
+    # 4. La même note partout.
     donnees = re.search(r'<script type="application/json" id="climat-jours">(.*?)</script>', fil, re.S)
     jours = json.loads(donnees[1]) if donnees else {}
     dernier = jours[max(jours)] if jours else {}
-    temperatures = {"accueil": _degres(accueil, r'class="mh-gen">.*?<b>([−-]?\d+)°'), "Climat": _degres(climat, r'class="cl-jours"><div><b>([−-]?\d+)°'),
-                    "On rembobine": int((dernier["s"] * 0.45 - 10 + 0.5) // 1) if dernier else None}
-    connues = {k: v for k, v in temperatures.items() if v is not None}
+    notes = {"accueil": _note(accueil, r'class="mh-gen">.*?<b>(\d+)<'), "Météo": _note(climat, r'class="cl-jours"><div><b>(\d+)<'),
+             "On rembobine": (dernier["s"] + 5) // 10 if dernier else None}
+    connues = {k: v for k, v in notes.items() if v is not None}
     if len(set(connues.values())) > 1:
-        ecarts.append("Température différente selon l'écran : " + ", ".join(f"{k} {v}°" for k, v in connues.items()))
-    par_domaine = {texte(n): int(g.replace("−", "-")) for n, g in re.findall(r'<a class="mh-t"[^>]*><strong>(.*?)</strong>.*?<b>([−-]?\d+)°', accueil, re.S)}
+        ecarts.append("Note du jour différente selon l'écran : " + ", ".join(f"{k} {v}" for k, v in connues.items()))
+    if cartes and dernier and notes["Météo"] is not None and notes["accueil"] is None:
+        ecarts.append("Accueil : la note du jour est introuvable")
+    par_domaine = {texte(n): (i, int(g)) for n, i, g in re.findall(
+        r'<a class="mh-t"[^>]*><strong>(.*?)</strong><span class="mh-i"[^>]*>(.*?)</span><b>(\d+)<', accueil, re.S)}
     for d in dernier.get("d") or []:
-        if len(d) > 2 and d[0] in par_domaine and par_domaine[d[0]] != d[2]:
-            ecarts.append(f"Température « {d[0]} » : {par_domaine[d[0]]}° à l'accueil, {d[2]}° dans On rembobine")
-    # Le temps correspond au degré affiché, sur l'accueil et dans « On rembobine ».
-    temps = [(i, int(g.replace("−", "-"))) for i, g in re.findall(r'<span class="mh-i"[^>]*>(.*?)</span><b>([−-]?\d+)°', accueil)] + [(d[1], d[2]) for d in dernier.get("d") or [] if len(d) > 2]
-    ecarts += sorted({f"Le temps ne correspond pas à la température : {i} pour {g}°" for i, g in temps
-                      if i != ("⛈️" if g < 0 else "🌧️" if g < 9 else "⛅" if g < 18 else "🌤️" if g < 27 else "☀️")})
+        if len(d) > 2 and d[0] in par_domaine and par_domaine[d[0]][1] != d[2]:
+            ecarts.append(f"Note « {d[0]} » : {par_domaine[d[0]][1]} à l'accueil, {d[2]} dans On rembobine")
+    # Le temps correspond à la note affichée, sur l'accueil et dans « On rembobine ».
+    temps = list(par_domaine.values()) + [(d[1], d[2]) for d in dernier.get("d") or [] if len(d) > 2]
+    ecarts += sorted({f"Le temps ne correspond pas à la note : {i} pour {g}/10" for i, g in temps
+                      if i != ("⛈️" if g < 3 else "🌧️" if g < 5 else "⛅" if g < 6 else "🌤️" if g < 8 else "☀️")})
     # 5. La première actualité de l'accueil figure dans la météo du jour, si elle compte dans le score.
     premiere = next((c for c in re.findall(r"<article .*?</article>", modele, re.S) if tete and f'data-id="{tete[0]}"' in c), "")
-    if re.search(r'class="nw-rk rk-(?:on|off)"', premiere):
+    if re.search(r'class="nw-rk rk-(?:on|off|n)"', premiere):
         titre = texte(re.search(r'<h3 class="nw-titre">(.*?)</h3>', premiere, re.S)[1])
         serre = lambda t: re.sub(r"\W", "", t)
         if serre(titre) not in {serre(f[0]) for f in dernier.get("f") or []}:
