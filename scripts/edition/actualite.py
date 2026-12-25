@@ -1099,9 +1099,12 @@ def relire_coherence(donnees: dict, appel=None, appel_explication=None, appel_ve
 # ---------------------------------------------------------------- doublons
 
 def prompt_doublons(lot: list[dict]) -> str:
-    lignes = "\n".join(f"- {it['id']} | {it.get('titre_fr') or it['titre']}" for it in lot)
+    # Le début du résumé aussi : deux titres peuvent cacher la même affaire (« Cyberattaque : le système Hesperis suspendu » et « Le ministère
+    # visé par deux piratages », montrés tous les deux le 25 décembre 2026).
+    resume = lambda it: re.sub(r"\s+", " ", it.get("en_clair") or "")[:180]
+    lignes = "\n".join(" | ".join(filter(None, (f"- {it['id']}", it.get("titre_fr") or it["titre"], resume(it)))) for it in lot)
     return (
-        "Voici des titres d'actualité des derniers jours. Regroupe ceux qui parlent du MÊME ÉVÉNEMENT, même si les mots des titres diffèrent "
+        "Voici des titres d'actualité des derniers jours, avec le début de leur résumé. Regroupe ceux qui parlent du MÊME ÉVÉNEMENT, même si les mots des titres diffèrent "
         "et même si l'un le raconte sous un autre angle (le fait, son analyse, le portrait de ses acteurs, ses premières réactions). "
         "Exemples de doublons : « La Fed relève ses taux » et « La Réserve fédérale américaine relève ses taux d'intérêt » ; "
         "« Un candidat d'extrême droite élu en Saxe-Anhalt » et « L'AfD au pouvoir : les nouveaux visages de l'extrême droite en Saxe-Anhalt ». "
@@ -1113,6 +1116,16 @@ def prompt_doublons(lot: list[dict]) -> str:
         "Au moindre doute entre deux événements différents, ne regroupe pas.\n\n"
         'Réponds par un JSON : {"groupes": [["id1", "id2"], ["id3", "id4", "id5"]]} avec seulement les groupes d\'au moins deux fiches, '
         "les id recopiés à l'identique ; {\"groupes\": []} s'il n'y a aucun doublon.\n\nTITRES :\n" + lignes)
+
+
+def _se_recoupent(x: dict, y: dict) -> bool:
+    """Garde sur les groupes du modèle : deux mots en commun dans les titres, ou un seul et quatre avec les résumés. Les mots sont comparés
+    par leurs six premières lettres : « défenestrés » et « défenestrée » sont le même mot (deux fiches sur Pantin, 25 décembre 2026)."""
+    mots = lambda texte: {m[:6] for m in norm(texte).split() if len(m) >= 4 and m not in MOTS_VIDES}
+    titre = lambda it: it.get("titre_fr") or it["titre"]
+    entier = lambda it: f"{titre(it)} {it.get('en_clair') or ''}"
+    communs = len(mots(titre(x)) & mots(titre(y)))
+    return communs >= 2 or communs == 1 and len(mots(entier(x)) & mots(entier(y))) >= 4
 
 
 def regrouper_doublons(donnees: dict, appel=None, journal=print) -> int:
@@ -1157,9 +1170,8 @@ def regrouper_doublons(donnees: dict, appel=None, journal=print) -> int:
         membres = membres[:5]
         if len(membres) < 2:
             continue
-        mots = lambda it: {m for m in norm(it.get("titre_fr") or it["titre"]).split() if len(m) >= 4}
         # garde : deux mots en commun. Un seul (« Anthropic », « Niño ») réunissait deux nouvelles différentes (23 décembre 2026).
-        membres = [it for it in membres if it is membres[0] or any(len(mots(it) & mots(o)) >= 2 for o in membres if o is not it)]
+        membres = [it for it in membres if it is membres[0] or any(_se_recoupent(it, o) for o in membres if o is not it)]
         if len(membres) < 2:
             continue
         gardee = max(membres, key=lambda it: (len(it.get("medias") or []), it.get("recent") or ""))

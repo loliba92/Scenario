@@ -1225,6 +1225,15 @@ class DoublonsTest(unittest.TestCase):
         self.assertEqual(a.regrouper_doublons(d, appel=lambda p: {"groupes": [["a", "b"]]}, journal=lambda *_: None), 0)
         self.assertNotIn("doublon_de", a2)
 
+    def test_les_doublons_se_jugent_aussi_sur_le_resume(self):
+        self.assertIn("- x | Titre | Le résumé dit", a.prompt_doublons([{"id": "x", "titre": "Titre", "en_clair": "Le résumé\ndit tout. " + "z" * 400}]))
+        pantin = {"titre": "Bébés défenestrés à Pantin : la garde à vue prolongée"}
+        self.assertTrue(a._se_recoupent(pantin, {"titre": "Infanticide à Pantin : une des jumelles défenestrée est morte"}))
+        x = {"titre": "Cyberattaque : Hesperis suspendu au ministère", "en_clair": "La messagerie des téléphones professionnels des agents est coupée, la DGSI enquête."}
+        y = {"titre": "Deux piratages visent un ministère", "en_clair": "La DGSI enquête sur des connexions au système des téléphones professionnels."}
+        self.assertTrue(a._se_recoupent(x, y))
+        self.assertFalse(a._se_recoupent({"titre": "Anthropic lève 10 milliards"}, {"titre": "Anthropic ouvre un bureau à Paris"}))
+
     def test_la_fiche_la_plus_reprise_est_gardee_et_devient_la_une(self):
         petit = self.fiche("p", "La Fed relève ses taux directeurs", ["m"] * 3)
         gros = self.fiche("g", "La Fed relève ses taux directeurs, Trump proteste", ["m"] * 12)

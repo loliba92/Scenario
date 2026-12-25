@@ -33,6 +33,19 @@ class EnvoiTest(unittest.TestCase):
         return {"guid": guid, "titre": "Titre", "lien": "https://lesscenarios.fr/x", "texte": "Phrase. " * 100,
                 "categorie": "Économie", "quand": quand, "image": b.SITE + image}
 
+    def test_une_repetition_reconnue_apres_coup_quitte_la_file(self):
+        envoi = lambda h, etat="x": {"quand": f"2026-12-25T{h}:00:00Z", "reseaux": {"threads": etat}}
+        envois = {"reseaux-a": envoi("13"), "reseaux-b": envoi("20"), "reseaux-a#2026-12-25-18h0": envoi("17"), "reseaux-c": envoi("21"),
+                  "reseaux-d": envoi("22"), "meteo": envoi("19")}
+        fiches = {k: {"id": k} for k in "abcd"}
+        affaires = {"a": "a", "b": "a", "c": "c", "d": "c"}
+        a_midi = dt.datetime(2026, 12, 25, 12, tzinfo=dt.timezone.utc)
+        self.assertEqual(b.devenues_doublons(envois, fiches, affaires, a_midi), ["reseaux-b", "reseaux-d"])
+        self.assertEqual(b.devenues_doublons(envois, fiches, affaires, a_midi.replace(hour=21)), ["reseaux-d"])      # déjà partie : on n'y touche plus
+        self.assertEqual(b.devenues_doublons(envois, fiches, {}, a_midi), [])
+        envois["reseaux-c"]["reseaux"]["threads"] = "retirée"
+        self.assertEqual(b.devenues_doublons(envois, fiches, affaires, a_midi), ["reseaux-b"])      # la première a été retirée : l'autre peut partir
+
     def test_une_heure_chacune_et_jamais_deux_fois(self):
         etat, faux = {"depuis": self.MATIN.isoformat()}, FauxBuffer()
         liste = [self.entree("a", self.MATIN), self.entree("b", self.MATIN)]
