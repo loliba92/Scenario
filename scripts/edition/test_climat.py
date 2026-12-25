@@ -90,6 +90,10 @@ class ScoreTest(unittest.TestCase):
         fiches = [fiche(i, sens="off") for i in range(4)] + [fiche(8, sens="on", doublon_de="f0"), fiche(9, sens="on", incoherent="x")]
         self.assertIsNone(c.calculer(fiches))
 
+    def test_l_histogramme_compte_chaque_nouvelle_une_fois(self):
+        r = c.calculer([fiche(i, sens="off") for i in range(4)] + [fiche(i + 10, sens="on") for i in range(3)] + [fiche(20, sens="neutre")])
+        self.assertEqual((sum(r["temps"]), sum(r["temps"][:2]), sum(r["temps"][3:])), (r["nb"], r["inquietent"], r["rassurent"]))
+
     def test_un_ancien_jugement_sans_sens_ne_compte_pas(self):
         ancien = fiche(1)
         ancien["climat"] = {"effet": -2}

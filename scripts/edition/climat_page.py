@@ -395,6 +395,10 @@ CSS_DOMAINES = '''<style>
 .md-detail a{color:inherit;text-decoration:none}.md-leg{font-weight:700;margin:10px 0 2px}.md-off{color:#6f9dff}.md-on{color:var(--gold)}
 .md-raisons{margin:10px 0 12px;font-size:.95rem;line-height:1.4}.md-regle{margin:8px 0 6px;font-size:.85rem;color:var(--paper-dim)}.md-ech{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;list-style:none;margin:0 0 10px;padding:0;text-align:center}
 .md-ech li{display:flex;flex-direction:column;padding:5px 0;border:1px solid transparent;border-radius:10px;opacity:.6}.md-ech li.ici{opacity:1;border-color:var(--gold)}.md-ech span{font-size:1.25rem;line-height:1.3}.md-ech b{font-size:.72rem}.md-ech small{font-size:.64rem;white-space:nowrap;color:var(--paper-dim)}
+/* histogramme : la légende sert d'axe, la barre du temps du jour est dorée */
+.md-histo li{opacity:1;padding-top:0}.md-histo li>span,.md-histo li>b,.md-histo li>small{opacity:.75}.md-histo li.ici>span,.md-histo li.ici>b,.md-histo li.ici>small{opacity:1}
+.md-hb{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:118px;padding-top:22px;margin-bottom:6px;box-sizing:border-box;border-bottom:1px solid rgba(128,128,128,.45);font-style:normal}.md-hb[hidden]{display:none}
+.md-hb em{font:600 .85rem/18px inherit;font-style:normal;font-size:.85rem;font-weight:600;margin-top:-18px}.md-hb u{display:block;width:min(56%,64px);border-radius:4px 4px 0 0;background:#7d8696;text-decoration:none;transition:height .25s}.md-histo li.ici .md-hb u{background:var(--gold)}
 /* la météo se voit dès l'ouverture de la page (demande du propriétaire, 23 décembre 2026) */
 main#contenu .actu-hero{padding:16px 0 12px}main#contenu .actu-hero h1{margin:0 0 4px;font-size:1.7rem}main#contenu .actu-hero .actu-maj{margin:0}#domaines{padding-top:14px}
 @media(max-width:639px){#domaines .md-touche{margin:10px 0 0;font-size:.85rem}.md-jours{margin:8px 0}.md-jours button{padding:3px 0}.md-gen{margin:0}.md-gen b{font-size:2.6rem}.md-carte{gap:8px}
@@ -431,7 +435,12 @@ JS_DOMAINES = '''<script>
       s.setAttribute('role', 'img'); s.setAttribute('aria-label', f[3]);
       a.href = 'actualite.html#n-' + f[0]; l.appendChild(s); l.appendChild(a); r.appendChild(l);
     });
-    Array.prototype.forEach.call(document.querySelectorAll('#md-ech li'), function (c) { c.className = G && c.getAttribute('data-i') === G.i ? 'ici' : ''; });
+    var T = (G && G.n) || [], haut = Math.max.apply(null, T.concat(1));
+    Array.prototype.forEach.call(document.querySelectorAll('#md-ech li'), function (c, n) {
+      c.className = G && c.getAttribute('data-i') === G.i ? 'ici' : '';
+      var h = c.querySelector('.md-hb'); h.hidden = !T.length; h.querySelector('em').textContent = T[n]; h.querySelector('u').style.height = 100 * T[n] / haut + '%';
+      c.title = T.length ? T[n] + ' nouvelle' + (T[n] > 1 ? 's' : '') : '';
+    });
     J.forEach(function (d) {
       var b = el('button', d === j ? 'ici' : ''), q = new Date(d + 'T12:00'); b.type = 'button';
       b.appendChild(el('b', '', q.getDate())); b.appendChild(el('span', '', q.toLocaleDateString('fr-FR', { weekday: 'short' })));
@@ -475,7 +484,7 @@ def generales(histo: dict | None, jours: list[str], donnees: dict | None = None)
             continue
         ico, titre, _ = climat.meteo(x["score"])
         var = x.get("variation")
-        out[j] = {"g": climat.note(x["score"]), "i": ico, "t": titre, "p": climat.raison(x),
+        out[j] = {"g": climat.note(x["score"]), "i": ico, "t": titre, "p": climat.raison(x), "n": x.get("temps"),
                   "f": [[f["id"], f["titre"], *temps(f)] for f in x.get("facteurs", []) if f["sens"] in ("off", "on")], "v": climat.ecart_net(x["score"], None if var is None else x["score"] - var)}
     return out
 
@@ -483,10 +492,12 @@ def generales(histo: dict | None, jours: list[str], donnees: dict | None = None)
 ECHELLE = tuple(zip((m[2] for m in climat.METEO), ("0 à 2", "3 et 4", "5", "6 et 7", "8 à 10")))         # le mot de chaque temps et ses notes
 
 
-def echelle(icone: str = "") -> str:
-    """La légende, en une ligne : ce que disent le temps et la note. La case du jour est encadrée (`icone`, ou rendre() du script de la page)."""
-    cases = "".join(f'<li data-i="{m[1]}"{" class=" + chr(34) + "ici" + chr(34) if m[1] == icone else ""}><span aria-hidden="true">{climat.icone(m[1])}</span><b>{nom}</b><small>{plage}</small></li>' for m, (nom, plage) in zip(climat.METEO, ECHELLE))
-    return f'<ol class="md-ech" id="md-ech">{cases}</ol>'
+def echelle(icone: str = "", barres: bool = False) -> str:
+    """La légende, en une ligne : ce que disent le temps et la note. La case du jour est encadrée (`icone`, ou rendre() du script de la page).
+    `barres` : sur la page Météo, elle sert d'axe à l'histogramme, une barre par temps (demande du propriétaire, 25 décembre 2026)."""
+    barre = '<i class="md-hb"><em></em><u></u></i>' if barres else ""
+    cases = "".join(f'<li data-i="{m[1]}"{" class=" + chr(34) + "ici" + chr(34) if m[1] == icone else ""}>{barre}<span aria-hidden="true">{climat.icone(m[1])}</span><b>{nom}</b><small>{plage}</small></li>' for m, (nom, plage) in zip(climat.METEO, ECHELLE))
+    return f'<ol class="md-ech{" md-histo" if barres else ""}" id="md-ech">{cases}</ol>'
 
 
 def meteo_domaines(donnees: dict, histo: dict | None = None) -> str:
@@ -496,8 +507,8 @@ def meteo_domaines(donnees: dict, histo: dict | None = None) -> str:
     brut = json.dumps(d, ensure_ascii=False).replace("</", "<\\/")
     return (CSS_DOMAINES + '<section class="actu-bloc" id="domaines" aria-labelledby="t-md"><div class="wrap">'
             '<h2 class="actu-label" id="t-md">Aujourd’hui</h2><p class="md-gen" id="md-gen"></p><ul class="cl-liste md-raisons" id="md-raisons"></ul>'
-            '<p class="md-regle">Les nouvelles du jour, notées sur 10. Sous 5, elles inquiètent\u00a0; au-dessus, elles rassurent.</p>'
-            + echelle() +
+            '<p class="md-regle">Nombre de nouvelles par temps. Sous 5, elles inquiètent\u00a0; au-dessus, elles rassurent.</p>'
+            + echelle(barres=True) +
             '<p class="actu-regle md-touche">Touchez un domaine pour voir ses actualités.</p>'
             '<div class="md-jours" id="md-jours"></div><div class="md-carte" id="md-carte"></div><div class="md-detail" id="md-detail"></div>'
             f'<script type="application/json" id="md-donnees" data-domaines="{e(json.dumps(DOMAINES_METEO, ensure_ascii=False))}" '
