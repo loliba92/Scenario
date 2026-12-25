@@ -638,7 +638,8 @@ def prompt_explications(lot: list[dict], retours: dict | None = None, prudent: b
         "- \"titre\" : un titre français clair et factuel, 110 caractères au plus ;\n"
         "- \"titre_court\" : le même titre en plus court, 75 caractères au plus : une vraie phrase française avec ses articles et son verbe (« Le pape prie pour la paix », jamais « Pape prie pour paix »), qui fait quoi, sans point final. "
         "Une alerte levée s'écrit par sa fin (« Fin de l'alerte cyclonique en Polynésie », jamais « Alerte cyclonique levée ») : le lecteur doit comprendre dès le premier mot. "
-        "Il est lu seul, sans aucun autre texte : garde toujours le nom de la personne, du pays, de l'entreprise ou de la chose concernée ;\n" + forme +
+        "Il est lu seul, sans aucun autre texte : on sait toujours de qui ou de quoi il parle. Un nom célèbre en France est gardé (Trump, Orange) ; "
+        "un nom peu connu est remplacé par sa fonction et son pays (« le président de l'Assemblée du Sénégal », « un investisseur néo-zélandais ») ;\n" + forme +
         "- \"matiere\" : la rubrique du sujet, UNE valeur parmi : international, politique-institutions, economie-entreprises, "
         "sciences-environnement, tech-numerique, culture-divertissement, sport.\n\n"
         "Règles strictes :\n"
@@ -651,6 +652,9 @@ def prompt_explications(lot: list[dict], retours: dict | None = None, prudent: b
         "- Phrases simples, une idée par phrase, pas de jargon, pas de sigle épelé, pas de formule creuse.\n"
         "- Le titre se comprend seul, sans connaître le sujet : il dit QUI fait QUOI. Un nom de produit, de service ou de société peu connu "
         "est suivi de sa nature (« Gemini Agent, l'assistant de Google ») ; pas de surnom ni d'argot de presse.\n"
+        "- Titre et titre court : jamais un sigle, un organisme étranger ou une personne peu connue en France sans dire de qui ou de quoi il s'agit. "
+        "Remplace-les par leur fonction, avec le pays, si les sources la donnent (« Sénégal : le président de l'Assemblée visé par une enquête anticorruption », "
+        "jamais « L'Ofnac enquête sur Ousmane Sonko »). Les noms connus de tous (ONU, SNCF, Trump, Macron) restent tels quels.\n"
         "- Si les titres et extraits ne disent pas de quel fait il s'agit (titre d'éditorial, formule, citation, avis d'un journal), "
         "renvoie titre, titre_court et en_clair vides. N'écris jamais « selon un journal » ni « publie un article intitulé ».\n"
         "- Un titre n'est pas une question dont la réponse figure déjà dans les sources : donne la réponse.\n"
@@ -678,7 +682,7 @@ def prompt_verification(lot: list[dict]) -> str:
         "jugement ou une comparaison n'y figure pas, ou si le sens est déformé, ou si l'explication parle d'un autre événement "
         "que celui du premier titre. Nommer le sport d'un sujet sportif, ou expliquer un terme de ce sport, n'est pas un fait ajouté ; "
         "réponds ok=false si un titre de sport ne dit pas de quel sport il s'agit. Réponds aussi ok=false si le titre ne se comprend pas seul pour un lecteur non spécialiste "
-        "(nom de produit ou de société inconnu sans précision, jargon, intitulé d'émission daté). "
+        "(nom de produit ou de société inconnu sans précision, sigle ou organisme étranger, personne peu connue en France citée sans sa fonction, jargon, intitulé d'émission daté). "
         "Lis enfin le titre court SEUL, sans rien d'autre : ok=false si on ne sait pas de quel sujet il parle "
         "(« Une attaque à repousser selon un journal »). Au moindre doute : ok=false.\n\n"
         "Réponds par un JSON : {\"items\": [{\"id\": \"...\", \"ok\": true, \"probleme\": \"\"}]} "
