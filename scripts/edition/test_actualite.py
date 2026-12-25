@@ -764,6 +764,13 @@ class HautDePageTest(unittest.TestCase):
                                                   self.un("c", "2026-12-08", dom="international"), self.un("vieux", "2026-12-05", note=5)))
         self.assertEqual((avec_veille, sorted(i["id"] for i in top)), (True, ["a", "b", "c"]))      # avant-hier et plus : jamais
 
+    def test_deux_cartes_du_jour_ne_racontent_pas_la_meme_histoire(self):
+        titres = ["Le pape prie pour la paix de Noël alors que la trêve entre l'Ukraine et la Russie tient", "Trump décidera d'une intervention militaire contre Cuba",
+                  "Le pape Léon XIV espère que la paix de Noël se répande sur toute la terre",
+                  "Un séisme fait 61 morts et une centaine de blessés en Chine", "Serbie : une explosion dans une usine fait onze morts et 1 600 blessés"]
+        fiches = [{"id": str(n), "titre": t, "titre_fr": t} for n, t in enumerate(titres)]
+        self.assertEqual([it["id"] for it in a.sans_repetition(fiches)], ["0", "1", "3", "4"])
+
     def test_semaine_glissante_sans_celles_du_jour(self):
         jour = [self.un(f"j{n}", "2026-12-09", dom=DOMS[n % 8]) for n in range(9)]
         semaine = [self.un("s3", "2026-12-06", note=5), self.un("s2", "2026-12-04", note=4), self.un("s1", "2026-12-03", note=3),

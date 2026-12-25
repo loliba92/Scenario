@@ -312,7 +312,7 @@ def par_theme(donnees: dict) -> str:
 MIN_TUILES = 3              # l'accueil ne montre la météo qu'à partir de trois domaines
 
 
-DOMAINES_METEO = (("france", "France"), ("international", "International"), ("politique-institutions", "Politique"),
+DOMAINES_METEO = (("france", "France"), ("international", "Monde"), ("politique-institutions", "Politique"),
                   ("economie-entreprises", "Économie"), ("sciences-environnement", "Sciences"), ("tech-numerique", "Tech"),
                   ("culture-divertissement", "Culture"), ("sport", "Sport"))
 AUTRES_AFFICHES = 3          # après France et International : les trois domaines qui pèsent le plus ce jour-là (ils changent d'un jour à l'autre)
