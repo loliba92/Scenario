@@ -2476,6 +2476,12 @@ def carte_maison_lecteur(d: dict) -> str:
             f'<button type="button" class="nw-part" data-url="{e(d["chemin"])}" data-titre="{e(titre)}" aria-label="Partager : {e(titre)}">{ICONE_PARTAGE}<span class="nw-part-t">Partager</span></button></div></article>')
 
 
+def legende_fil() -> str:
+    """Ce que disent les icônes des photos, sous le menu et toujours visible quand on fait défiler (demande du propriétaire, 25 décembre 2026)."""
+    cases = "".join(f'<li><span aria-hidden="true">{climat.icone(m[1])}</span>{m[2]}</li>' for m in climat.METEO)
+    return f'<div class="fil-leg"><div class="wrap"><ul aria-label="Ce que disent les icônes">{cases}</ul></div></div>'
+
+
 def rendre_fil(donnees: dict, histo_climat: dict | None = None) -> str:
     aujourdhui = date_iso(donnees["genere_le"])
     histo = histo_climat if histo_climat is not None else climat.charger()
@@ -2484,6 +2490,7 @@ def rendre_fil(donnees: dict, histo_climat: dict | None = None) -> str:
     for it in semaine_affichee(donnees)[0]:            # même ordre que l'accueil et « On rembobine »
         par_jour.setdefault(date_de(it) or donnees["genere_le"], []).append(it)
     h = ['<main id="contenu" class="fil">',
+         legende_fil(),
          '<section class="hero actu-hero"><div class="wrap">',
          f'<p class="actu-label"><time datetime="{e(donnees["genere_le"])}">{e(jour_complet(aujourdhui).replace(f" {aujourdhui.year}", ""))}</time> · '
          f'{e(f"{int(sources.get("articles_lus") or 0):,}".replace(",", "\u00a0"))}\u00a0articles lus</p>',
@@ -2567,6 +2574,12 @@ JS_FIL = """<script>
 
 
 CSS_FIL = """
+  .fil-leg{ position:sticky; top:0; z-index:20; background:var(--ink); border-bottom:1px solid var(--hairline,rgba(255,255,255,.1)); }
+  .fil-leg ul{ max-width:760px; display:flex; justify-content:space-between; gap:4px; margin:0; padding:7px 0; list-style:none; }
+  .fil-leg li{ display:flex; align-items:center; gap:7px; margin:0; font:500 .82rem/1.2 Inter,system-ui,sans-serif; color:var(--paper); white-space:nowrap; }
+  .fil-leg li span{ font-size:1.15rem; line-height:1.2; }
+  .fl{ scroll-margin-top:64px; }
+  @media (max-width:699px){ .fil-leg li{ flex-direction:column; gap:2px; font-size:.72rem; } }
   .fil .fl.fl-maison{ border:1.5px solid var(--gold); border-radius:14px; padding:12px; margin:14px 0; background:rgba(207,157,76,.07); }
   .fil .fl-maison .fl-a{ padding:0; }
   .fil .fl-sign{ margin:0 0 8px; color:var(--gold); font:600 .72rem/1.2 Inter,system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
