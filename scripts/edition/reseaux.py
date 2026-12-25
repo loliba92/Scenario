@@ -338,7 +338,7 @@ def des_24h(donnees: dict) -> list[dict]:
     """Toutes les fiches complètes des dernières 24 heures : une nouvelle majeure peut manquer dans la tête de la page (25 décembre 2026 : la loi
     américaine sur les puces, note 5 et dix-huit médias, n'était jamais partie)."""
     import climat
-    return [it for it in climat.dernieres_24h(donnees) if it.get("titre_fr") and it.get("en_clair") and not it.get("doublon_de") and not a.hors_reseaux(it)]
+    return [it for it in climat.dernieres_24h(donnees) if it.get("titre_fr") and it.get("en_clair") and not it.get("doublon_de") and not a.sans_sujet(it)]
 
 
 def candidates(donnees: dict, etat: dict) -> list[dict]:

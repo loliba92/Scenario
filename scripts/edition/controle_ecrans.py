@@ -101,7 +101,9 @@ def controler(accueil: str, fil: str, climat: str) -> list[str]:
     if re.search(r'class="nw-rk rk-(?:on|off|n)"', premiere):
         titre = texte(re.search(r'<h3 class="nw-titre">(.*?)</h3>', premiere, re.S)[1])
         serre = lambda t: re.sub(r"\W", "", t)
-        if serre(titre) not in {serre(f[0]) for f in dernier.get("f") or []}:
+        from reseaux import meme_affaire
+        hier = jours[sorted(jours)[-2]].get("f") or [] if len(jours) > 1 else []      # déjà citée la veille : elle laisse sa place (climat.calculer)
+        if serre(titre) not in {serre(f[0]) for f in dernier.get("f") or []} and not any(meme_affaire(titre, f[0]) for f in hier):
             ecarts.append(f"Météo du jour : la première actualité de l'accueil n'y est pas (« {titre[:60]} »)")
     return ecarts
 

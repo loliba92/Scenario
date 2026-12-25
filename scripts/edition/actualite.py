@@ -735,7 +735,11 @@ def _titre_fidele(nouveau: str, it: dict) -> bool:
     connu = norm(" ".join([it["titre_fr"], it.get("titre_court") or "", it["en_clair"], textes_sources(it)]))
     chiffres = set(re.findall(r"\d+", nouveau)) - set(re.findall(r"\d+", connu))
     noms = [norm(m) for m in re.findall(r"(?<=[\s'’«(-])[A-ZÀ-Ý][\w-]+", nouveau)]
-    return not chiffres and all(n[:5] in connu for n in noms)
+    mots = lambda texte: re.findall(r"[A-Za-zÀ-ÿ]+", texte)
+    ecrits = {m[1:] for m in mots(" ".join([it["titre_fr"], it.get("titre_court") or "", it["en_clair"], textes_sources(it)]))}
+    sigles = {fin.lower() for fin in ecrits if fin != fin.lower()}
+    casse = all(m[1:] in ecrits for m in mots(nouveau) if m[1:].lower() in sigles)      # « SpaceX » ne devient pas « Spacex »
+    return not chiffres and casse and all(n[:5] in connu for n in noms)
 
 
 def relire_titres(donnees: dict, appel=None, journal=print) -> int:
@@ -1459,6 +1463,10 @@ def controle_fixe(donnees: dict, journal=print) -> dict[str, int]:
     bilan = {"liens": 0, "photos": 0, "a_verifier": 0}
     for items in donnees["jours"].values():
         for it in items:
+            if not it.get("incoherent") and not it.get("doublon_de") and it.get("sans_fait"):      # demande du propriétaire, 25 décembre 2026
+                journal(f"Écartée, ne rapporte aucun fait : {(it.get('titre_fr') or it['titre'])[:90]}")
+                ecarter_fiche(it, "ne rapporte aucun fait")
+                continue
             if not it.get("incoherent") and not it.get("doublon_de") and sans_sujet(it):
                 journal(f"Écartée, sujet absent du titre : {(it.get('titre_fr') or it['titre'])[:90]}")
                 ecarter_fiche(it, "le titre ne dit pas de quoi il s'agit")
@@ -2208,11 +2216,6 @@ BULLETIN = re.compile(r"^.{0,40}\b(?:morning|matin(?:ale)?|briefing|brief|newsle
 
 def avis_de_presse(titre: str) -> bool:
     return bool(AVIS_DE_PRESSE.search(titre or "") or BULLETIN.search(titre or ""))
-
-
-def hors_reseaux(it: dict) -> bool:
-    """Une fiche qui ne raconte pas un fait (rétrospective, portrait, généralité) reste sur le site, mais ne part jamais sur les réseaux."""
-    return sans_sujet(it) or bool(it.get("sans_fait"))
 
 
 def sans_sujet(it: dict) -> bool:
