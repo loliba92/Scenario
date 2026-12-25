@@ -63,7 +63,7 @@ MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août
 
 # Les 7 matières officielles du site (themes/*.html, archives.html) : slug -> libellé court affiché.
 DOMAINES = {
-    "international": "International",
+    "international": "Monde",
     "politique-institutions": "Politique",
     "economie-entreprises": "Économie",
     "sciences-environnement": "Sciences",
@@ -74,6 +74,16 @@ DOMAINES = {
 }
 ORDRE_DOMAINES = list(DOMAINES)
 PICTO_AUTRE = '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 12.5h8M8 16h5"/>'
+
+
+def nom_domaine(it: dict) -> str:
+    """Le nom écrit sur une carte : les mêmes que ceux de la météo (Monde, France, Économie…). Une nouvelle internationale qui concerne
+    la France s'appelle « France », selon la même règle que la météo (demande du propriétaire, 25 décembre 2026)."""
+    if it["domaine"] == "international":
+        from climat_page import concerne_france
+        if concerne_france(it):
+            return "France"
+    return DOMAINES[it["domaine"]]
 
 
 def picto(dom: str) -> str:
@@ -627,6 +637,7 @@ def prompt_explications(lot: list[dict], retours: dict | None = None, prudent: b
         "Pour chaque sujet ci-dessous, tu reçois des titres de presse (parfois en anglais) et, souvent, des extraits d'articles. Tu renvoies :\n"
         "- \"titre\" : un titre français clair et factuel, 110 caractères au plus ;\n"
         "- \"titre_court\" : le même titre en plus court, 75 caractères au plus : une vraie phrase française avec ses articles et son verbe (« Le pape prie pour la paix », jamais « Pape prie pour paix »), qui fait quoi, sans point final. "
+        "Une alerte levée s'écrit par sa fin (« Fin de l'alerte cyclonique en Polynésie », jamais « Alerte cyclonique levée ») : le lecteur doit comprendre dès le premier mot. "
         "Il est lu seul, sans aucun autre texte : garde toujours le nom de la personne, du pays, de l'entreprise ou de la chose concernée ;\n" + forme +
         "- \"matiere\" : la rubrique du sujet, UNE valeur parmi : international, politique-institutions, economie-entreprises, "
         "sciences-environnement, tech-numerique, culture-divertissement, sport.\n\n"
@@ -1891,7 +1902,7 @@ def carte(item: dict, aujourdhui: dt.date, une: bool = False, jour: str = "", ra
          fig, '<div class="nw-meta">', (f'<span class="nw-rang"><span class="visually-hidden">n°</span>{rang}</span>' if rang else ""),
          '<span class="nw-new">Nouveau</span>',
          (f'<span class="nw-suite" title="Affaire déjà montrée les jours précédents : {suite}e jour">Suite<span class="nw-suite-j">\u00a0· {suite}e\u00a0jour</span></span>' if suite >= 2 else ""),
-         f'<span class="nw-tag">{picto(dom)}{e(DOMAINES[dom])}</span>', etiquette_climat(item)]
+         f'<span class="nw-tag">{picto(dom)}{e(nom_domaine(item))}</span>', etiquette_climat(item)]
     if jour and date and date_longue(date) and date != jour:        # dans la liste, la date n'est rappelée que si elle diffère de celle du groupe
         h.append(f'<time class="nw-date" datetime="{e(date)}">{e(date_sans_annee(date))}</time>')
     h.append(icone_importance(imp))
@@ -2380,6 +2391,15 @@ def edition_de(it: dict) -> str:
     c = it.get("couverture") or {}
     d = c.get("date") or ""
     return f"archives/{d}.html" if c.get("etat") in ("traite", "deja") and re.match(r"^\d{4}-\d{2}-\d{2}$", d) else ""
+
+
+def titre_sans_piege(titre: str) -> str:
+    """« Alerte cyclonique levée en Polynésie face à Zita » se lit comme une alerte : la bonne nouvelle passe en premier
+    (« Fin de l'alerte cyclonique en Polynésie »)."""
+    m = re.match(r"(Alerte|Vigilance)((?: [\w-]+){0,2}) levée\b(.*)", titre or "")
+    if not m:
+        return titre
+    return f"Fin de {'l’alerte' if m[1] == 'Alerte' else 'la vigilance'}{m[2]}{re.sub(r' (?:face à|malgré|après) .*', '', m[3])}"
 
 
 def carte_fil(it: dict, aujourdhui: dt.date, grande: bool = False) -> str:
@@ -3952,6 +3972,10 @@ def main(argv=None) -> int:
     rattacher_scenarios(donnees)
     toujours_un_resume(donnees)
     if not args.dry_run:
+        for it in (it for liste in donnees["jours"].values() for it in liste):
+            for cle in ("titre_fr", "titre_court"):
+                if it.get(cle):
+                    it[cle] = titre_sans_piege(it[cle])
         appel_climat = None
         if not args.sans_modele and os.environ.get("OPENROUTER_API_KEY"):
             appel_climat = _appel_modele(climat.MODELE, os.environ["OPENROUTER_API_KEY"])

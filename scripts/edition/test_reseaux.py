@@ -381,7 +381,7 @@ class LieuTest(unittest.TestCase):
     def test_image_internationale_precisee_les_autres_non(self):
         it = item("x", "Serbie : explosion dans une usine")
         self.assertEqual(r.donnees_image(it)["tag"], "Serbie")
-        self.assertEqual(r.donnees_image(it)["rubrique"], "International")
+        self.assertEqual(r.donnees_image(it)["rubrique"], "Monde")
         it["domaine"] = "sport"
         self.assertEqual((r.donnees_image(it)["tag"], r.donnees_image(it)["rubrique"]), ("", "Sport"))
 

@@ -18,6 +18,22 @@ class ContenuTest(unittest.TestCase):
                                           ["d", "Grève des transports à Lyon"]], "on": []}, {}, vus)
         self.assertEqual([t["id"] for t in france + politique], ["a", "d"])
 
+    def test_rien_de_ce_que_les_reseaux_ont_deja_montre(self):
+        import json, tempfile
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "meteo.json"
+            f.write_text(json.dumps({"date": "2026-12-24", "titres": ["Emprunt record de 340 milliards en 2027"],
+                                     "precedentes": [{"id": "", "titre": "Ancienne nouvelle", "jour": "2026-12-20"}]}), encoding="utf-8")
+            etat = {"p": {"id": "p", "titre": "Le BHV ferme ses portes", "jour": "2026-12-25"}, "v": {"id": "v", "titre": "Vieux sujet", "jour": "2026-12-20"}}
+            with mock.patch.object(m.reseaux, "METEO_JSON", f), mock.patch.object(m.reseaux, "charger_etat", lambda: etat), \
+                    mock.patch.object(m.reseaux, "retenues", lambda *a: []):
+                vus = m.deja_publiees({"genere_le": "2026-12-25", "jours": {}})
+                self.assertEqual(m.reseaux.nouvelles_meteo("2026-12-23", sauf="2026-12-24"), [])     # refaire le soir même ne s'exclut pas
+        self.assertEqual([v["titre"] for v in vus], ["Emprunt record de 340 milliards en 2027", "Le BHV ferme ses portes"])
+        zone = {"off": [["a", "La France va emprunter un montant record de 340 milliards d'euros"], ["p", "Autre titre du BHV"], ["n", "Grève des transports à Lyon"]], "on": []}
+        self.assertEqual([t["id"] for t in m._nouvelles(zone, {}, vus)], ["n"])
+
     def test_une_page_par_zone_qui_a_ses_nouvelles(self):
         titres = [{"id": str(n), "sens": "off", "titre": f"Nouvelle {n}"} for n in range(3)]
         zone = {"g": 1, "i": "x", "t": "Tempête", "s": 10, "v": 1}

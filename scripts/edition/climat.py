@@ -202,7 +202,7 @@ def prompt_ia(lot: list[dict]) -> str:
     return ("Pour chaque sujet d'actualité ci-dessous, dis si la nouvelle est plutôt rassurante et favorable (\"on\" : appétit pour le risque ; "
             "détente, accord, croissance, bonne nouvelle) ou plutôt inquiétante (\"off\" : prudence ; conflit, tension, crise, violence, deuil, "
             "mauvaise nouvelle économique). Une seule réponse, \"on\" ou \"off\". Juge l'effet de la nouvelle sur le public, jamais un parti ou une personne ; "
-            "une frappe ou une attaque inquiète toujours, quel que soit le camp qui la mène.\n"
+            "une frappe ou une attaque inquiète toujours, quel que soit le camp qui la mène ; un produit, une technologie ou une découverte n'inquiète pas, sauf accident, victime ou interdiction.\n"
             "Donne aussi la \"force\" : 1 = neutre, partagé ou sans effet (nomination, rencontre, annonce, résultat scientifique, et tout ce qui te fait hésiter), "
             "2 = net, 3 = fort (guerre, attentat, catastrophe, crise grave ; ou paix, accord majeur, fin d'une crise).\n\n"
             "Sujets :\n" + blocs +
