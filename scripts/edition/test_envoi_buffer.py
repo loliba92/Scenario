@@ -74,12 +74,12 @@ class EnvoiTest(unittest.TestCase):
             self.assertEqual(b.reseaux_de(fiche, jeudi), b.RESEAUX)
         self.assertEqual(b.reseaux_de({"id": "meteo-x", "creneau": "soir"}, vendredi), ("threads",))
 
-    def test_le_scenario_part_a_midi_et_les_actualites_sur_threads(self):
+    def test_le_scenario_part_a_9_h_et_les_actualites_sur_threads(self):
         etat, faux = {"depuis": self.MATIN.isoformat()}, FauxBuffer()
         liste = [self.entree("reseaux-a", self.MATIN), {**self.entree("reseaux-b", self.MATIN), "categorie": b.EDITION}]
         fiches = {"a": {"creneau": "matin", "rang": 0}, "b": {"creneau": "edition"}}
         self.assertEqual(b.envoyer(etat, liste, faux, self.MATIN, fiches), 4)
-        self.assertEqual(etat["envois"]["reseaux-b"]["quand"], "2026-12-24T11:00:00Z")          # midi à Paris
+        self.assertEqual(etat["envois"]["reseaux-b"]["quand"], "2026-12-24T08:00:00Z")          # 9 h à Paris
         self.assertEqual(etat["envois"]["reseaux-a"]["reseaux"], {"threads": "threads-1"})
         self.assertEqual(b.envoyer(etat, liste, faux, self.MATIN, fiches), 0)
 
