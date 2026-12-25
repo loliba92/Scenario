@@ -87,13 +87,14 @@ class ScoreTest(unittest.TestCase):
         on = [fiche(i + 20, sens="on", medias=4) for i in range(4)]
         r = c.calculer(off + on)
         self.assertEqual(r["cote"], "off")                                          # score bas : on montre les « off »
-        self.assertEqual([f["id"] for f in r["facteurs"]], ["f0", "f1", "f2"])
-        self.assertTrue(all(f["sens"] == "off" for f in r["facteurs"]))
+        self.assertEqual([f["id"] for f in r["facteurs"]], ["f0", "f1", "f20"])        # deux dans le sens du résultat, le plus lourd en face
+        self.assertEqual([f["id"] for f in c.calculer(off)["facteurs"]], ["f0", "f1", "f2"])      # rien en face : trois
+        self.assertIn("f23", [f["id"] for f in c.calculer(off + on, une="f23")["facteurs"]])      # la première de l'accueil est toujours citée
 
     def test_appetit_montre_les_on_les_plus_lourds(self):
         on = [fiche(i, sens="on", medias=m) for i, m in enumerate((25, 20, 15, 12))]
         r = c.calculer(on + [fiche(30, sens="off", medias=2)])
-        self.assertEqual((r["cote"], [f["id"] for f in r["facteurs"]]), ("on", ["f0", "f1", "f2"]))
+        self.assertEqual((r["cote"], [f["id"] for f in r["facteurs"]]), ("on", ["f0", "f1", "f30"]))
 
     def test_neutre_montre_les_plus_lourds_de_chaque_cote(self):
         fiches = [fiche(i, sens="off", medias=10) for i in range(3)] + [fiche(i + 10, sens="on", medias=10) for i in range(3)]

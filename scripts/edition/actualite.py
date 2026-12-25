@@ -107,6 +107,7 @@ RAISONS_NON = {
 
 # ---------------------------------------------------------------- données
 
+@functools.lru_cache(maxsize=20000)               # le même titre est comparé des centaines de fois par passage
 def norm(texte: str) -> str:
     """Texte sans accent, en minuscules, mots séparés par une espace : pour comparer deux titres."""
     t = unicodedata.normalize("NFD", texte or "").lower()
@@ -1963,8 +1964,8 @@ def actualites_uniques(donnees: dict) -> list[dict]:
     sortie: list[dict] = []
     for it in sorted(out, key=lambda x: (-(x.get("note") or 0), -len(x.get("medias") or []))):
         titre = it.get("titre") or ""
-        jumeau = next((o for o in sortie if len(norm(titre)) >= 30 and len(norm(o.get("titre") or "")) >= 30 and proche(titre, o.get("titre") or "")
-                       and abs((date_iso(date_de(it, donnees["genere_le"])) - date_iso(date_de(o, donnees["genere_le"]))).days) <= 2), None)
+        jumeau = next((o for o in sortie if abs((date_iso(date_de(it, donnees["genere_le"])) - date_iso(date_de(o, donnees["genere_le"]))).days) <= 2
+                       and len(norm(titre)) >= 30 and len(norm(o.get("titre") or "")) >= 30 and proche(titre, o.get("titre") or "")), None)
         if jumeau is not None:
             jumeau["note"] = max(jumeau.get("note") or 0, it.get("note") or 0) or jumeau.get("note")
             continue
@@ -2104,6 +2105,24 @@ def _ecart_jours(donnees: dict, it: dict) -> int | None:
         return None
 
 
+# Mots de bilan : ils rapprochent deux catastrophes sans rapport (« un séisme fait 61 morts », « une explosion fait onze morts »).
+MOTS_BILAN = {"fait", "font", "mort", "morts", "blesse", "blesses", "victime", "victimes", "disparus", "etats", "unis", "etatsunis"}
+MOTS_PROCHES = 3                 # mots porteurs communs à partir desquels deux titres racontent la même histoire (même seuil que reseaux.meme_sujet)
+
+
+def sans_repetition(classees: list[dict]) -> list[dict]:
+    """Deux cartes du bloc du jour ne racontent jamais la même histoire : la mieux classée reste, l'autre cède sa place à la suivante et demeure
+    dans le fil. Les deux fiches ne sont pas fusionnées, elles peuvent dire des faits différents (25 décembre 2026 : la prière du pape, montrée en 1re
+    et en 3e place). Mesuré sur 50 passages de décembre : 8 répétitions sur 8 écartées, aucune carte à tort une fois les mots de bilan retirés."""
+    gardees: list[tuple[dict, set[str]]] = []
+    for it in classees:
+        titre = re.sub(r"(?<=\w)-(?=[A-ZÀ-Ý])", "", it.get("titre_fr") or it.get("titre") or "")      # « Seine-Saint-Denis » : un mot, pas trois
+        mots = _mots_titre({"titre": titre}) - MOTS_BILAN
+        if all(len(mots & deja) < MOTS_PROCHES for _, deja in gardees):
+            gardees.append((it, mots))
+    return [it for it, _ in gardees]
+
+
 def les_du_jour(donnees: dict, nb: int = NB_TOP) -> tuple[list[dict], bool]:
     """Les `nb` actualités les plus importantes d'aujourd'hui, de la plus à la moins importante (les nouveautés pèsent plus : voir
     FACTEUR_AGE), et si le bloc a dû
@@ -2119,7 +2138,31 @@ def les_du_jour(donnees: dict, nb: int = NB_TOP) -> tuple[list[dict], bool]:
         jour += [it for it in pool if _ecart_jours(donnees, it) == 1 and it not in jour]
     if len(jour) < MIN_SEMAINE:
         return [], False
-    return _classees(jour, donnees["genere_le"], ages)[:nb], avec_veille
+    return sans_repetition(_classees(jour, donnees["genere_le"], ages))[:nb], avec_veille
+
+
+def tete_du_jour(donnees: dict, nb: int = NB_TOP) -> list[dict]:
+    """Les `nb` premières actualités du jour, dans l'ordre où TOUS les écrans les montrent : accueil, fil, « On rembobine », réseaux.
+    Sans article ni édition, pas de carte ; une suite n'est pas une nouveauté, sauf si elle est très importante."""
+    rangs = _rangs_suite(donnees)
+    return [it for it in les_du_jour(donnees, max(nb, NB_TOP))[0] if (it.get("liens") or edition_de(it))
+            and (not est_suite(it, rangs) or (it.get("note") or 0) >= NOTE_SUIVI_ACCUEIL)][:nb]
+
+
+def semaine_affichee(donnees: dict) -> tuple[list[dict], set[str], set[str]]:
+    """L'ordre unique du fil et de « On rembobine » (25 décembre 2026 : la 2e actualité de l'accueil manquait dans « On rembobine », chaque écran
+    faisant son propre tri) : la tête du jour, le reste des « 9 du jour », puis les autres par importance. Renvoie (fiches, identifiants de la
+    tête, identifiants des répétitions) : dans une même journée, une fiche qui redit l'histoire d'une fiche mieux classée passe en dernier."""
+    tete = tete_du_jour(donnees)
+    premiers = tete + [it for it in les_du_jour(donnees)[0] if it not in tete]
+    rang = {it["id"]: n for n, it in enumerate(premiers)}
+    ordre = sorted(la_semaine(donnees), key=lambda it: rang.get(it["id"], len(rang)))
+    par_jour: dict[str, list[dict]] = {}
+    for it in ordre:
+        par_jour.setdefault(date_de(it) or donnees["genere_le"], []).append(it)
+    uniques = {it["id"] for items in par_jour.values() for it in sans_repetition(items)}
+    redites = {it["id"] for it in ordre} - uniques
+    return sorted(ordre, key=lambda it: it["id"] in redites), {it["id"] for it in tete}, redites
 
 
 def de_la_semaine(donnees: dict, nb: int = NB_TOP, exclure: set | None = None) -> list[dict]:
@@ -2394,7 +2437,7 @@ def rendre_fil(donnees: dict, histo_climat: dict | None = None) -> str:
     histo = histo_climat if histo_climat is not None else climat.charger()
     sources = donnees.get("sources") or {}
     par_jour: dict[str, list[dict]] = {}
-    for it in la_semaine(donnees):                     # déjà classées de la plus à la moins importante
+    for it in semaine_affichee(donnees)[0]:            # même ordre que l'accueil et « On rembobine »
         par_jour.setdefault(date_de(it) or donnees["genere_le"], []).append(it)
     h = ['<main id="contenu" class="fil">',
          '<section class="hero actu-hero"><div class="wrap">',
@@ -2432,13 +2475,14 @@ def source_rembobine(donnees: dict) -> str:
     passage_de = {it["id"]: j for j, items in donnees["jours"].items() for it in items}
     rangs = _rangs_suite(donnees)
     par_jour, retenues = {}, []
-    for it in la_semaine(donnees):                      # déjà classées par importance : le lecteur n'en lit pas plus de 20 par jour
+    ordre, tete, redites = semaine_affichee(donnees)     # même ordre que l'accueil et le fil, sans les redites ; le lecteur n'en lit pas plus de 20 par jour
+    for it in ordre:
         j = date_de(it)
-        if it.get("en_clair") and par_jour.get(j, 0) < REMBOBINE_PAR_JOUR:
+        if it["id"] not in redites and it.get("en_clair") and par_jour.get(j, 0) < REMBOBINE_PAR_JOUR:
             par_jour[j] = par_jour.get(j, 0) + 1
             retenues.append(it)
     cartes = "".join(carte(it, aujourdhui, jour=JOUR_LISTE, passage=passage_de.get(it["id"], ""), dernier=donnees["genere_le"],
-                           ancre=False, suite=jour_de_suite(it, rangs)) for it in retenues)
+                           ancre=False, suite=jour_de_suite(it, rangs)).replace("<article ", '<article data-tete="1" ' if it["id"] in tete else "<article ", 1) for it in retenues)
     return f'<template id="liste-semaine">{cartes}</template>' if cartes else ""
 
 
@@ -2679,6 +2723,7 @@ JS_LECTEUR = """<script>
       parJour[d] = (parJour[d] || 0) + 1; prises.push(c); r.push(c);
     }
     function lettres(t) { return String(t || '').toLowerCase().replace(/[^a-z0-9à-ÿ]/g, ''); }
+    tout.forEach(function (c) { if (c.hasAttribute('data-tete')) prendre(c, true); });      // les actualités de tête de l'accueil sont toujours montrées
     tout.forEach(function (c) {                                  // 0. ce que cite la météo du jour est toujours montré
       var d = c.getAttribute('data-date') || '', t = c.querySelector('.nw-titre');
       var cite = t && ((CLIMAT[d] || {}).f || []).some(function (f) { return lettres(f[0]) === lettres(t.textContent); });
@@ -2696,12 +2741,11 @@ JS_LECTEUR = """<script>
       var aa = age(a[0].getAttribute('data-date') || ''), ab = age(b[0].getAttribute('data-date') || '');
       return aa !== ab ? aa - ab : poids(b[0]) - poids(a[0]) || a[1] - b[1];
     }).slice(0, MAX).map(function (x) { return x[0]; });
-    // Lecture par date, du plus récent au plus ancien ; dans un même jour, les plus importantes d'abord.
+    // Lecture par date, du plus récent au plus ancien ; dans un même jour, l'ordre de l'accueil.
     return r.map(function (c, k) { return [c, k]; }).sort(function (a, b) {
       var da = a[0].getAttribute('data-date') || '', db = b[0].getAttribute('data-date') || '';
       if (da !== db) return da < db ? 1 : -1;
-      var ia = parseInt(a[0].getAttribute('data-imp') || '1', 10), ib = parseInt(b[0].getAttribute('data-imp') || '1', 10);
-      return ia !== ib ? ib - ia : poids(b[0]) - poids(a[0]) || a[1] - b[1];
+      return tout.indexOf(a[0]) - tout.indexOf(b[0]);          // l'ordre de la page, le même que l'accueil et le fil
     }).map(function (x) { return x[0]; });
   }
   // Carte « Climat du jour » en tête de chaque journée (score, risk off / risk on, moteurs), si le climat de ce jour est connu.
@@ -2740,6 +2784,7 @@ JS_LECTEUR = """<script>
   }
   function carteJour(d) {
     var k = CLIMAT[d], s = Math.max(0, Math.min(100, k.s)), off = s < 40, on = s > 60, v = k.v;
+    var mixte = (k.f || []).some(function (f) { return f[1] === 'on'; }) && (k.f || []).some(function (f) { return f[1] === 'off'; });
     var n = cartes.filter(function (c) { return !estJour(c) && c.getAttribute('data-date') === d; }).length;
     var m = METEO.filter(function (x) { return s < x[0]; })[0];
     var tend = (v === null || v === undefined || v === 0) ? '<span class="jc-var">Stable <i>sur 24 h</i></span>'
@@ -2757,8 +2802,8 @@ JS_LECTEUR = """<script>
       '<g class="jc-aig" style="transform:rotate(-90deg)"><line x1="110" y1="110" x2="110" y2="36" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="110" cy="110" r="7" fill="#fff"/></g></svg>' +
       '<p class="jc-bornes"><span class="lr-off' + (s < 50 ? ' actif' : '') + '">Risk off</span><span class="lr-on' + (s < 50 ? '' : ' actif') + '">Risk on</span></p></div></div>' +
       (k.d && k.d.length ? '<div class="jc-doms">' + k.d.map(function (x, n) {
-        return '<button type="button" class="jc-dom" aria-pressed="false" data-n="' + n + '"' + (x.length < 2 ? ' disabled title="Trop peu de nouvelles"' : '') + '><span>' + esc(x[0]) + '</span><b>' + (x.length < 2 ? '–' : '<i aria-hidden="true">' + x[1] + '</i> ' + x[2] + '°') + '</b>' + (x.length < 2 || x[6] === null || x[6] === undefined ? '' : '<em class="' + (x[6] > 0 ? 'jc-haut-t' : x[6] < 0 ? 'jc-bas-t' : '') + '">' + (x[6] > 0 ? '▲ +' + x[6] + '°' : x[6] < 0 ? '▼ −' + (-x[6]) + '°' : '= stable') + '</em>') + '</button>'; }).join('') + '</div><div class="jc-dom-detail" hidden></div>' : '') +
-      (k.f && k.f.length ? '<div class="jc-un"><p class="actu-label jc-l2' + (off ? ' jc-c-off">Vers risk off' : on ? ' jc-c-on">Vers risk on' : '">Ce qui fait la météo') + '</p><ol class="jc-fac">' + k.f.map(function (f) {
+        return '<button type="button" class="jc-dom" aria-pressed="false" data-n="' + n + '"' + (x.length < 2 ? ' disabled title="Trop peu de nouvelles"' : '') + '><span>' + esc(x[0]) + '</span><b>' + (x.length < 2 ? '–' : '<i aria-hidden="true">' + x[1] + '</i> ' + String(x[2]).replace('-', '−') + '°') + '</b>' + (x.length < 2 || x[6] === null || x[6] === undefined ? '' : '<em class="' + (x[6] > 0 ? 'jc-haut-t' : x[6] < 0 ? 'jc-bas-t' : '') + '">' + (x[6] > 0 ? '▲ +' + x[6] + '°' : x[6] < 0 ? '▼ −' + (-x[6]) + '°' : '= stable') + '</em>') + '</button>'; }).join('') + '</div><div class="jc-dom-detail" hidden></div>' : '') +
+      (k.f && k.f.length ? '<div class="jc-un"><p class="actu-label jc-l2' + (mixte ? '">Ce qui fait la météo' : off ? ' jc-c-off">Vers risk off' : on ? ' jc-c-on">Vers risk on' : '">Ce qui fait la météo') + '</p><ol class="jc-fac">' + k.f.map(function (f) {
         return moteur(f[0], f[1]); }).join('') + '</ol></div>' : '') +
       ((k.off && k.off.length) || (k.on && k.on.length) ? '<div class="jc-deux">' + colonne('off', 'Vers risk off', k.off) + colonne('on', 'Vers risk on', k.on) + '</div>' : '') +
       '<p class="jc-pied"><span><b>' + n + '</b> actualité' + (n > 1 ? 's' : '') + ' ce jour</span><a href="climat.html">Le climat en détail</a></p>';
@@ -2778,7 +2823,7 @@ JS_LECTEUR = """<script>
       });
     });
     var aig = el.querySelector('.jc-aig'), arc = el.querySelector('.jc-arc'), num = el.querySelector('.jc-temp b');
-    function poser(x) { aig.style.transform = 'rotate(' + (-90 + x * 1.8) + 'deg)'; arc.setAttribute('stroke-dashoffset', String(100 - x)); num.textContent = String(Math.round(x * 0.45 - 10)); }
+    function poser(x) { aig.style.transform = 'rotate(' + (-90 + x * 1.8) + 'deg)'; arc.setAttribute('stroke-dashoffset', String(100 - x)); num.textContent = String(Math.round(x * 0.45 - 10)).replace('-', '−'); }
     if (lent || !window.requestAnimationFrame) poser(s);
     else {
       var t0 = null, duree = 900;
@@ -3841,6 +3886,17 @@ def etape_sans_bloquer(nom: str, etape, *args):
         return None
 
 
+def controler_ecrans(donnees: dict, ecrire: bool) -> None:
+    """Dernière étape : les pages écrites se contredisent-elles ? Chaque écart devient une alerte du tableau de bord."""
+    import controle_ecrans
+    ecarts = etape_sans_bloquer("Contrôle des écrans", controle_ecrans.des_fichiers) or []
+    for x in ecarts:
+        print(f"ATTENTION : {x}")
+    ALERTES.extend(alertes_pipeline.alerte("Cohérence des écrans", x) for x in ecarts)
+    if ecrire:
+        alertes_pipeline.ecrire(ALERTES + decryptage_publication.alertes_du_jour(donnees["genere_le"][:10]))
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--dry-run", action="store_true", help="affiche le bilan sans rien écrire")
@@ -3921,6 +3977,8 @@ def main(argv=None) -> int:
         print("Écrit : feed-actualite.xml, encadré « L'actualité » de l'accueil")
     except Exception as err:        # noqa: BLE001
         print(f"Diffusion (flux, accueil) ignorée : {type(err).__name__}: {err}")
+        ALERTES.append(alertes_pipeline.alerte("Accueil et flux", err))
+    controler_ecrans(donnees, ecrire=not args.sans_modele)
     return 0
 
 

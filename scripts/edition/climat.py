@@ -296,9 +296,9 @@ def classer(fiches: list[dict], cache: dict | None = None, corrections: dict | N
     return n
 
 
-def calculer(fiches: list[dict]) -> dict | None:
+def calculer(fiches: list[dict], une: str | None = None) -> dict | None:
     """Score : moyenne pondérée des actualités (« off » = 0, « on » = 1, poids = importance de 0 à 100 × force de 1 à 3), hors culture
-    et sport ; None s'il y en a trop peu."""
+    et sport ; None s'il y en a trop peu. `une` : l'actualité de tête de l'accueil, toujours citée parmi les moteurs si elle compte dans le score."""
     pesees = []
     for it in fiches:
         c = it.get("climat")
@@ -323,10 +323,18 @@ def calculer(fiches: list[dict]) -> dict | None:
         choisis = [x for x in pesees if x[1]["sens"] == "off"][:2] + [x for x in pesees if x[1]["sens"] == "on"][:2]
         choisis.sort(key=lambda x: (-(_force(x[1].get("force")) or 1), -x[2]))
     else:
-        choisis = [x for x in pesees if x[1]["sens"] == cote][:3]
+        # Deux moteurs dans le sens du résultat et le plus lourd en face : la météo dit aussi ce qui la retient (25 décembre 2026 : la prière du
+        # pape, première à l'accueil, n'apparaissait nulle part). Rien en face : trois dans le même sens.
+        en_face = sorted((x for x in pesees if x[1]["sens"] != cote), key=lambda x: -x[2])[:1]
+        choisis = [x for x in pesees if x[1]["sens"] == cote][:3 - len(en_face)] + en_face
+    tete = next((x for x in pesees if x[0]["id"] == une), None)
+    if tete and tete not in choisis:                  # elle prend la place du dernier moteur de son sens
+        rang = max((n for n, x in enumerate(choisis) if x[1]["sens"] == tete[1]["sens"]), default=len(choisis) - 1)
+        choisis[rang] = tete
     facteurs = [{"id": it["id"], "titre": it.get("titre_fr") or it["titre"], "sens": c["sens"], "facteur": c.get("facteur", ""),
                  "part": round(100 * p / total)} for it, c, p in choisis]
     # Les deux côtés (les trois plus lourds de chacun), montrés côte à côte sur ordinateur.
+    pesees = choisis + [x for x in pesees if x not in choisis]      # sur ordinateur, les moteurs cités sur téléphone viennent en premier
     cotes = {k: [it.get("titre_fr") or it["titre"] for it, c, _ in pesees if c["sens"] == k][:3] for k in ("off", "on")}
     return {"score": score, "etiquette": etiquette(score), "nb": len(pesees), "cote": cote, "facteurs": facteurs, "cotes": cotes}
 
@@ -381,6 +389,15 @@ def _fenetre(donnees: dict, jour: str) -> list[dict]:
     return list(par_id.values())
 
 
+def _une(donnees: dict) -> str | None:
+    """Identifiant de la première actualité de l'accueil."""
+    try:
+        import actualite                  # actualite importe ce module : import au moment de l'appel
+        return next((it["id"] for it in actualite.tete_du_jour(donnees, 1)), None)
+    except Exception:       # noqa: BLE001 — la météo ne dépend jamais de ce choix
+        return None
+
+
 def mettre_a_jour(donnees: dict, journal=print, ecrire: bool = True, chemin: Path | None = None, appel=None, chemin_ia: Path | None = None) -> dict | None:
     """Classe toutes les actualités (modèle, mots-clés en secours), puis recalcule le score de chaque jour en mémoire avec la même méthode
     (courbe cohérente) et l'ajoute à l'historique (data/climat.json). Renvoie le score du jour ; ne lève jamais."""
@@ -407,7 +424,7 @@ def mettre_a_jour(donnees: dict, journal=print, ecrire: bool = True, chemin: Pat
             classer([it for it in donnees["jours"][j] if not it.get("incoherent") and not it.get("doublon_de")], cache, corrections)
         du_jour = None
         for j in sorted(donnees["jours"]):
-            res = calculer(_fenetre(donnees, j))
+            res = calculer(_fenetre(donnees, j), _une(donnees) if j == jour else None)
             if res is None:
                 if j == jour:
                     journal("Climat des nouvelles : trop peu d'actualités pour un score")

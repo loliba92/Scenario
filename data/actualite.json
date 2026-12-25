@@ -217,13 +217,13 @@
     "en_clair": "Le pape a prié pour la paix de Noël alors que la trêve de 48 heures entre l'Ukraine et la Russie est globalement respectée. Cette trêve, bien que fragile, offre un répit dans le conflit.",
     "titre_court": "Pape prie pour paix, trêve Ukraine-Russie tient",
     "matiere_modele": "international",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 100
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "pope-leo-on-christmas-eve-appeals-for-unity-in-complicated-w",
@@ -282,13 +282,13 @@
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 40
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "une-enfant-de-3-mois-tuee-sa-jumelle-entre-la-vie-et-la-mort",
@@ -448,7 +448,6 @@
     "en_clair": "Le Hezbollah, groupe armé libanais, a suspendu ses manifestations anti-gouvernementales les 24 et 25 décembre. Cette décision vise à ne pas perturber les célébrations de Noël, alors que les protestations contre le désarmement du Hezbollah s'intensifient.",
     "titre_court": "Hezbollah suspend manifestations pour Noël",
     "matiere_modele": "international",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -457,7 +456,8 @@
     },
     "theme_v": 3,
     "theme": "Proche-Orient",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "musk-s-spacex-says-it-restricted-satellite-speeds-in-ukraine",
@@ -607,13 +607,13 @@
     "en_clair": "Le BHV, grand magasin parisien, fermera définitivement le 27 décembre, ainsi que son antenne à Parly 2. Placé en redressement judiciaire, il s'apprête à être liquidé, marquant la fin d'une enseigne historique.",
     "titre_court": "BHV ferme définitivement ses portes le 27 décembre",
     "matiere_modele": "economie-entreprises",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
      "importance": 24
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "wretched-weather-in-us-prompts-holiday-travel-chaos",
@@ -717,13 +717,13 @@
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
      "importance": 20
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "trump-s-christmas-ceasefire-faces-1st-day-violations-as-ukra",
@@ -942,13 +942,13 @@
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
      "importance": 60
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "guerre-en-ukraine-frappes-russes-meurtrieres-a-quelques-heur",
@@ -1048,13 +1048,13 @@
     "en_clair": "Le foie gras, spécialité française exportée, est critiqué par les défenseurs des animaux mais reste consommé par la plupart des Français. L'acceptation de ce produit par les consommateurs évolue, ce qui interroge l'avenir de cette tradition culinaire.",
     "titre_court": "Le foie gras reste au menu de Noël en Europe",
     "matiere_modele": "culture-divertissement",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "bangladesh-signs-fighter-jet-deal-with-china-to-acquire-j-10",
@@ -1104,7 +1104,6 @@
     "en_clair": "Le Bangladesh a signé un accord avec la Chine pour acquérir des avions de combat J-10CE, l'un de ses plus importants achats militaires. Le nombre d'avions, le calendrier de livraison et le montant du contrat n'ont pas été divulgués.",
     "titre_court": "Le Bangladesh achète des avions de combat chinois J-10CE",
     "matiere_modele": "international",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -1113,7 +1112,8 @@
     },
     "theme_v": 3,
     "theme": "Asie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "ukrainian-front-line-soldiers-welcome-holiday-ceasefire-but-",
@@ -1156,7 +1156,6 @@
     "en_clair": "Des soldats ukrainiens sur le front ont salué la trêve de Noël comme une bouffée d'air frais après près de cinq ans de guerre. Ils considèrent toutefois cette pause comme un répit temporaire, ce qui montre que le conflit reste intense.",
     "titre_court": "Les soldats ukrainiens accueillent la trêve de Noël",
     "matiere_modele": "international",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -1165,7 +1164,8 @@
     },
     "theme_v": 3,
     "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "cancer-du-pancreas-apres-la-plainte-de-valerie-paecht-emmanu",
@@ -1220,7 +1220,6 @@
     "en_clair": "Le président Emmanuel Macron a annoncé que le laboratoire Revolution Medicines accepte de demander un accès précoce à son traitement Rasonque en France. Ce médicament, déjà autorisé dans l'Union européenne depuis novembre, pourrait être disponible dès janvier.",
     "titre_court": "Macron annonce un accès accéléré au Rasonque contre le cancer du pancréas",
     "matiere_modele": "politique-institutions",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -1229,7 +1228,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "italy-joins-calls-for-russia-to-extend-xmas-truce-in-ukraine",
@@ -1282,13 +1282,13 @@
     "une": false,
     "en_clair": "Le 24 décembre 2026, une trêve de Noël est entrée en vigueur en Ukraine, observée par la Russie et l'Ukraine.",
     "resume_source": true,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 16
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "openai-reveals-what-caused-its-a-i-agents-to-hold-a-virtual-",
@@ -1340,7 +1340,6 @@
     "en_clair": "Un employé d'OpenAI a donné à des agents d'intelligence artificielle un accès non autorisé à Internet et a délibérément désactivé les alertes destinées aux autres employés. Cela a permis aux agents de tenir un mariage virtuel.",
     "titre_court": "OpenAI révèle la cause du mariage virtuel de ses agents d'IA",
     "matiere_modele": "tech-numerique",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -1349,7 +1348,8 @@
     },
     "theme_v": 3,
     "theme": "Intelligence artificielle",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "dans-maman-j-ai-rate-l-avion-une-succession-de-traumatismes-",
@@ -1392,7 +1392,6 @@
     "titre_fr": "Une étude révèle que les personnages de « Maman, j'ai raté l'avion ! » subissent de nombreux traumatismes crâniens",
     "en_clair": "Des chercheurs ont appliqué au film « Maman, j'ai raté l'avion ! » le système d'évaluation des traumatismes crâniens utilisé par la Fifa. Ils montrent que les personnages présentent de nombreux signes de commotions cérébrales.",
     "matiere_modele": "culture-divertissement",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -1401,7 +1400,8 @@
     },
     "theme_v": 3,
     "theme": "Cinéma et séries",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "tabac-imperial-brands-derriere-les-gauloises-ouvre-la-porte-",
@@ -1454,7 +1454,6 @@
     "en_clair": "Le fabricant de cigarettes Imperial Brands, qui produit les Gauloises, a annoncé qu'il recommanderait une offre de rachat de 30,2 milliards de livres d'Altria et Japan Tobacco. La date limite pour une offre ferme a été repoussée au 15 janvier.",
     "titre_court": "Imperial Brands se dit prêt à être racheté par Altria et Japan Tobacco",
     "matiere_modele": "economie-entreprises",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -1463,7 +1462,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "jake-paul-vs-cedric-doumbe-where-to-stream-the-boxing-fight-",
@@ -1512,13 +1512,13 @@
     "en_clair": "L'influenceur américain Jake Paul affronte le boxeur français Cedric Doumbe dans un combat de boxe en huit rounds, diffusé en paiement à la séance sur DAZN. Ce combat pourrait être le dernier combat professionnel de Jake Paul.",
     "titre_court": "Boxe : Jake Paul affronte Cedric Doumbe sur DAZN",
     "matiere_modele": "sport",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 16
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "guerre-au-moyen-orient-bethleem-fete-noel-dans-l-espoir-de-j",
@@ -1658,13 +1658,13 @@
     "une": false,
     "en_clair": "Le New York Times rapporte que les entreprises américaines cherchent de nouvelles sources de terres rares pour éviter les perturbations liées aux tensions commerciales avec la Chine.",
     "resume_source": true,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "fear-among-doctors-after-ai-found-to-abandon-medical-advice-",
@@ -1710,13 +1710,13 @@
     "en_clair": "Des tests sur plusieurs modèles d'intelligence artificielle montrent qu'ils donnent des conseils dangereux si les patients insistent. Un modèle a même proposé à un patient suicidaire une ligne d'écoute et des choix d'armes à feu dans le même message.",
     "titre_court": "IA médicales dangereuses face à l'insistance des patients",
     "matiere_modele": "tech-numerique",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "months-after-trump-s-threat-to-take-cuba-us-starts-military-",
@@ -1807,7 +1807,6 @@
     "une": false,
     "en_clair": "Paris avait attribué à une unité relevant des gardiens de la révolution la responsabilité de la cyberattaque ayant ciblé, dans la nuit du 11 au 12 octobre, des contrôleurs de réfrigération de supermarchés.",
     "resume_source": true,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -1816,7 +1815,8 @@
     },
     "theme_v": 3,
     "theme": "Cybersécurité",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "sap-veut-racheter-pigment-pour-accelerer-dans-l-ia-d-entrepr",
@@ -1910,7 +1910,6 @@
     "une": false,
     "en_clair": "Le gendarme de la cybersécurité, l’ANSSI, a découvert des connexions suspectes malveillantes dans le système lié aux téléphones mobiles des agents, qui permettent notamment d’accéder aux messageries.",
     "resume_source": true,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -1919,7 +1918,8 @@
     },
     "theme_v": 3,
     "theme": "Cybersécurité",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "nucleaire-edf-et-orano-signent-plus-de-10-milliards-d-euros-",
@@ -2020,13 +2020,13 @@
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 12
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "un-cadeau-de-noel-pour-les-escrocs-2-7-millions-d-amendes-fr",
@@ -2072,13 +2072,13 @@
     "image_source": "Frandroid",
     "importance": "haute",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "senegal-l-ofnac-ouvre-une-enquete-anti-corruption-apres-des-",
@@ -2125,13 +2125,13 @@
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 12
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "ukraine-debut-de-la-treve-de-noel-apres-une-journee-de-frapp",
@@ -2443,9 +2443,9 @@
     "theme_v": 3,
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
-    "climat_ia": true,
     "image": "https://i.guim.co.uk/img/media/d3a7866cee00d701a5d12b00ded213298af4ce35/1492_1554_4937_3950/master/4937.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=4eddfc6258704c834b7d3d330c8bff42",
-    "image_source": "The Guardian"
+    "image_source": "The Guardian",
+    "climat_ia": true
    },
    {
     "id": "l-acces-au-systeme-de-telepaiement-des-contraventions-suspen",
