@@ -38,6 +38,9 @@ MATIERE_ICONS = {
     "sport": '<path d="M8 4h8v5a4 4 0 0 1-8 0Z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8.5 20h7M10 17h4"/>',
 }
 
+# Codes de la file de sujets parfois écrits dans l'édition à la place de la matière : sans cette table, l'édition manquait à sa page (25 décembre 2026).
+ANCIENS_CODES = {"geopolitique": "international", "economie": "economie-entreprises", "actualite_francaise": "politique-institutions",
+                 "politique": "politique-institutions", "sciences": "sciences-environnement", "culture": "culture-divertissement", "tech": "tech-numerique"}
 MATIERE_SHORT = {"economie-entreprises": "Économie", "politique-institutions": "Politique", "international": "International", "sciences-environnement": "Sciences", "tech-numerique": "Tech", "culture-divertissement": "Culture", "sport": "Sport"}
 
 # Anciens slugs de domaine encore produits par certains briefs (« culture », « economie-mondiale », « sciences ») :
@@ -694,6 +697,14 @@ ARCHIVES_TABLE_CSS = """
   .cards .col-domain a{ color:var(--paper-dim); text-decoration:none; }
   .cards .col-eval{ order:4; display:block !important; border:0 !important; padding:0 !important; }
   .cards .col-france{ order:5; display:block !important; border:0 !important; padding:0 !important; }
+  /* 25 décembre 2026 : la carte dit le scénario le plus probable (« 50 % · Des correctifs… »), pas « Stable » ; l'effet pour la France est écrit. */
+  .cards .col-eval{ flex:1 0 100%; text-align:left !important; }
+  .cards .eval-badge, .cards tr .eval-badge{ display:block; padding:0 0 0 10px; background:none !important; border:0 !important; border-left:3px solid var(--k) !important; border-radius:0;
+    font-family:inherit; font-size:0.86rem; font-weight:400; line-height:1.45; white-space:normal; color:var(--paper-dim) !important; }
+  .cards .eval-favorable{ --k:var(--favorable); } .cards .eval-stable{ --k:var(--stable); } .cards .eval-degrade{ --k:var(--degrade); }
+  .cards .eval-label{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .cards .eval-pct{ margin-right:7px; font-size:0.95rem; font-weight:600; color:var(--paper); }
+  .cards .france-scale{ font-size:0.78rem; color:var(--paper-dim); }
   .cards .col-reads{ display:none !important; }
 
   /* Dernière édition : grande carte avec photo, comme sur les pages matières */
@@ -978,7 +989,7 @@ def render_france_scale(css_class, label):
         f'<span class="seg {c}{" active" if c == css_class else ""}"></span>'
         for c in FRANCE_SCALE_SEGMENTS
     )
-    return f'<span class="france-scale" title="{label}" aria-label="Impact France : {label}">{segs}</span>'
+    return f'<span class="france-scale" title="{label}">Pour la France\u00a0: {label.lower()}</span>'
 
 
 def label_esperance(value):
@@ -1237,7 +1248,7 @@ def parse_article(file_path, suivi_mapping=None):
         "france_label": france_label,
         "france_css_class": france_css_class,
         "france_group": france_group,
-        "domain": domain,
+        "domain": ANCIENS_CODES.get(domain, domain),
         "revised_on": revised_on,
         "suivi_slug": suivi_path.stem if suivi_path else None,
         "suivi_title": suivi_title,
@@ -1266,6 +1277,11 @@ def get_scenario_label(kind):
     return labels.get(kind, kind)
 
 
+def insecables(t):
+    """Jamais de « : » ou de « ? » seul en début de ligne."""
+    return re.sub(r" (?=[:;?!»])", "\u00a0", t)
+
+
 def render_table_row(article, featured=False):
     """Rend une ligne du tableau avec 5 colonnes: Date | Titre | Domaine | Notre scénario | Impact France."""
     domain_label = MATIERE_SHORT.get(article["domain"], DOMAIN_LABELS.get(article["domain"], article["domain"]))  # mêmes libellés que les pastilles (10 oct. 2026)
@@ -1289,7 +1305,7 @@ def render_table_row(article, featured=False):
             tooltip_attr = f' title="{tooltip}" aria-label="{tooltip}"'
         eval_html = f'''<span class="eval-badge eval-{kind}" data-kind="{kind}"{tooltip_attr}>
       <span class="eval-label">{scenario_label}</span>
-      <span class="eval-pct">{pct}%</span>
+      <span class="eval-pct">{pct}\u00a0%</span>{f'<span class="eval-titre">{html.escape(title)}</span>' if title else ''}
     </span>'''
     else:
         eval_html = '<span class="eval-badge badge-na">Non évalué</span>'
@@ -1337,7 +1353,7 @@ def render_table_row(article, featured=False):
       <td class="col-date" data-label="Date">{format_date_display(article["iso_date"])}</td>
       <td class="col-title">
         <span class="title-row">
-          <a href="archives/{article["iso_date"]}.html"{question_attr}>{html.escape(article["suivi_title"] or article["title"])}</a>
+          <a href="archives/{article["iso_date"]}.html"{question_attr}>{insecables(html.escape(article["suivi_title"] or article["title"]))}</a>
           {revised_badge}
         </span>{question_html}
       </td>

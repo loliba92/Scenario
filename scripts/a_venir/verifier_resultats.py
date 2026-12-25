@@ -125,7 +125,7 @@ def main():
     jour = date.fromisoformat(a.date) if a.date else g.aujourdhui()
     rv = g.charger()
     journal = json.loads(JOURNAL.read_text(encoding="utf-8")) if JOURNAL.exists() else {}
-    cands = candidats(rv, journal, jour)
+    cands = [] if g.EN_PAUSE else candidats(rv, journal, jour)      # signaux retirés du site : aucune recherche payante
     cle = os.environ.get("OPENROUTER_API_KEY")
     if cands and not a.dry_run and not cle:
         print("ERREUR : OPENROUTER_API_KEY absent.", file=sys.stderr)

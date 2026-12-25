@@ -7,7 +7,7 @@
  * l'adresse de ce fichier, ce qui fonctionne aussi bien depuis la racine
  * que depuis archives/, hebdo/ ou en/.
  *
- * 4 onglets directs en français (Accueil, Actualité, Éditions, Signaux) + « Plus » (5 éléments ; 4 onglets + « Plus » en anglais)
+ * 4 onglets directs en français (Accueil, Actualité, Éditions, Météo) + « Plus » (5 éléments ; 4 onglets + « Plus » en anglais)
  * qui ouvre un petit panneau (Revue de presse, Newsletter, Contact, Nous suivre, Soutenir).
  * Sur mobile, le menu du haut est masqué pour éviter un double menu ;
  * sur ordinateur, rien ne change.
@@ -80,6 +80,7 @@
   var src = script ? script.getAttribute("src") || "" : "";
   var root = src.replace(/assets\/bottom-nav\.js.*$/, "");
 
+  var SIGNAUX = false;   // signaux en pause (25 décembre 2026) : la météo prend leur place dans la barre
   var LANG = (document.documentElement.lang || "fr").slice(0, 2) === "en" ? "en" : "fr";
   var T = LANG === "en"
     ? { nav: "Main navigation", home: "Home", archives: "Archives", search: "Search", glossary: "Glossary", project: "The project",
@@ -87,7 +88,7 @@
         revised: "Updated topic", spotify: "Listen on Spotify", private: "Private access", close: "Close" }
     : { nav: "Navigation principale", home: "Accueil", archives: "Éditions", search: "Recherche", glossary: "Glossaire", project: "Le projet",
         more: "Plus", press: "Revue de presse", newsletter: "Newsletter", contact: "Contact", follow: "Nous suivre", support: "Soutenir",
-        revised: "Sujet révisé", spotify: "Écouter sur Spotify", private: "Accès privé", close: "Fermer", themes: "Matières", upcoming: "Signaux", news: "Actualité", climate: "Météo de l'actu" };
+        revised: "Sujet révisé", spotify: "Écouter sur Spotify", private: "Accès privé", close: "Fermer", themes: "Matières", upcoming: "Signaux", news: "Actualité", climate: "Météo" };
 
   function svg(paths) {
     return '<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" ' +
@@ -131,20 +132,21 @@
   else if (inArchives || /\/(hebdo|themes|suivi)\//.test(path)) active = "archives";
   else if (file === "recherche.html") active = "archives";  // la recherche se lance depuis « Éditions »
   else if (file === "a-venir.html" && LANG === "fr") active = "upcoming";
-  else if (file === "actualite.html" && LANG === "fr") active = "news";
+  else if ((file === "actualite.html" || /\/decryptages(\/|$)/.test(path)) && LANG === "fr") active = "news";
+  else if (file === "climat.html" && LANG === "fr" && !SIGNAUX) active = "climate";
   else if (LANG === "fr" && (file === "le-projet.html" || file === "glossaire.html" || file === "climat.html")) active = "more";
   else if (file === "le-projet.html") active = "project";
   else if (file === "glossaire.html") active = "glossary";
   else if (file === "newsletter.html" || file === "contact.html" || file === "sources.html") active = "more";
 
-  // Français : 5 éléments (Accueil, Actualité, Éditions, Signaux, Plus) ; Glossaire et Le projet passent dans « Plus ».
+  // Français : 5 éléments (Accueil, Actualité, Éditions, Météo, Plus) ; Glossaire et Le projet passent dans « Plus ».
   // Anglais : pas de page « À venir », on garde les 4 onglets d'origine.
   var tabs = LANG === "fr"
     ? [
         { id: "home", href: root + "index.html", label: T.home },
         { id: "news", href: root + "actualite.html", label: T.news },
         { id: "archives", href: root + "archives.html", label: T.archives },
-        { id: "upcoming", href: root + "a-venir.html", label: T.upcoming }
+        SIGNAUX ? { id: "upcoming", href: root + "a-venir.html", label: T.upcoming } : { id: "climate", href: root + "climat.html", label: T.climate }
       ]
     : [
         { id: "home", href: root + "index.html", label: T.home },
@@ -153,7 +155,7 @@
         { id: "project", href: root + "le-projet.html", label: T.project }
       ];
   var more = [
-    LANG === "fr" ? { id: "climate", href: root + "climat.html", label: T.climate } : null,
+    LANG === "fr" && SIGNAUX ? { id: "climate", href: root + "climat.html", label: T.climate } : null,
     LANG === "fr" ? { id: "glossary", href: root + "glossaire.html", label: T.glossary } : null,
     LANG === "fr" ? { id: "project", href: root + "le-projet.html", label: T.project } : null,
     { id: "press", href: root + "sources.html", label: T.press },
@@ -167,6 +169,7 @@
   ].filter(Boolean);
 
   var css =
+    (SIGNAUX ? "" : "nav.topnav a[href$='a-venir.html']{display:none!important}") +   // éditions passées : leur fichier ne change pas
     "#bottom-nav,#bottom-nav-sheet,#bottom-nav-backdrop{display:none}" +
     // Menu du haut sur ordinateur : texte seul, sans icônes, pour que toutes les entrées tiennent sur une ligne.
     "@media (min-width:721px){nav.topnav a svg{display:none!important}}" +

@@ -29,6 +29,9 @@ ICONES = {
     "Culture": '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9l5 3-5 3z"/><path d="M7 5v14M17 5v14" opacity=".35"/>',
 }
 MAX_PASSES = 12
+# Signaux retirés du site pour l'instant (propriétaire, 25 décembre 2026) : page « en construction », rien sur l'accueil ni dans les menus,
+# aucune recherche payante. Les données restent. Pour les remettre : False ici, puis `add_a_venir_nav.py` et SIGNAUX dans assets/bottom-nav.js.
+EN_PAUSE = True
 TITRE = "Les signaux à surveiller — Scénario"
 DESCRIPTION = ("Les signaux à surveiller relevés dans nos éditions, du plus proche au plus lointain, "
                "avec les scénarios concernés.")
@@ -438,14 +441,22 @@ def contenu(rendez_vous, jour, racine=RACINE):
     return h + "</div></section>" + JS_FILTRES
 
 
+def contenu_pause():
+    return ('<section class="hero contact-hero"><div class="wrap"><p class="eyebrow">En construction</p><h1>Les signaux reviennent bientôt</h1>'
+            '<p class="dek">Nous retravaillons cette page. En attendant, retrouvez <a href="actualite.html">l\'actualité du jour</a> '
+            'et <a href="archives.html">nos scénarios</a>.</p></div></section>\n')
+
+
 def css():
     return (RACINE / "scripts" / "a_venir" / "a-venir.css").read_text(encoding="utf-8")
 
 
 def page(rendez_vous, jour, racine=RACINE):
     gabarit = (RACINE / "scripts" / "a_venir" / "gabarit.html").read_text(encoding="utf-8")
+    if EN_PAUSE:
+        gabarit = re.sub(r'<meta name="robots"[^>]*>\n?', "", gabarit).replace("</title>", '</title>\n<meta name="robots" content="noindex,follow">', 1)
     return (gabarit.replace("{{TITRE}}", esc(TITRE)).replace("{{DESCRIPTION}}", esc(DESCRIPTION))
-            .replace("{{CSS}}", css()).replace("{{HERO_ET_CONTENU}}", contenu(rendez_vous, jour, racine)))
+            .replace("{{CSS}}", css()).replace("{{HERO_ET_CONTENU}}", contenu_pause() if EN_PAUSE else contenu(rendez_vous, jour, racine)))
 
 
 def main():

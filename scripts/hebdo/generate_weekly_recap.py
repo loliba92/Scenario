@@ -709,7 +709,6 @@ NAV_HEBDO = """<nav class="topnav">
     <a href="../actualite.html">Actualité</a>
     <a href="../climat.html">Climat</a>
     <a href="../archives.html">Éditions</a>
-    <a href="../a-venir.html">Signaux</a>
     <a href="../glossaire.html">Glossaire</a>
     <a href="../sources.html">Revue de presse</a>
     <a href="../le-projet.html">Le projet</a>

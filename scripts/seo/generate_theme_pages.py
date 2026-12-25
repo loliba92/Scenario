@@ -74,6 +74,8 @@ TITLE_RE = re.compile(r'<a href="archives/(\d{4}-\d{2}-\d{2}(?:-[a-z0-9-]+)?)\.h
 QUESTION_RE = re.compile(r'title="([^"]*)"')
 KIND_RE = re.compile(r'<span class="eval-badge[^"]*" data-kind="([a-z]+)"')
 LABEL_RE = re.compile(r'<span class="eval-label">([^<]+)</span>')
+PCT_RE = re.compile(r'<span class="eval-pct">([^<]+)</span>')
+TITRE_RE = re.compile(r'<span class="eval-titre">([^<]+)</span>')
 FRANCE_RE = re.compile(r'<span class="france-scale" title="([^"]*)"')
 
 
@@ -89,6 +91,7 @@ def parse_entries():
         kind = KIND_RE.search(block)
         label = LABEL_RE.search(block)
         france = FRANCE_RE.search(block)
+        pct, titre = PCT_RE.search(block), TITRE_RE.search(block)
         display_date = f"{iso_date[8:10]}.{iso_date[5:7]}.{iso_date[0:4]}"
         entries.append({
             "iso_date": iso_date,
@@ -99,6 +102,7 @@ def parse_entries():
             "question": html.unescape(question.group(1)) if question else "",
             "kind": kind.group(1) if kind else "",
             "label": html.unescape(label.group(1)) if label else "",
+            "scenario": f"<b>{pct.group(1)}</b> {titre.group(1)}" if pct and titre else "",      # déjà échappé dans archives.html
             "france": html.unescape(france.group(1)) if france else "",
             "domain_slug": domain_slug,
         })
@@ -170,14 +174,9 @@ THEME_LIST_CSS = """
   .theme-card-title{ font-family:"Fraunces", serif; font-weight:600; font-size:1rem; line-height:1.3; color:var(--paper); margin:3px 0 8px; }
   .theme-card:hover .theme-card-title{ text-decoration:underline; text-decoration-color:var(--gold); }
   .theme-tags{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
-  .theme-badge{
-    font-family:"JetBrains Mono", monospace; font-size:0.64rem; text-transform:uppercase; letter-spacing:0.05em;
-    padding:2px 8px; border-radius:100px; border:1px solid var(--hairline); color:var(--paper-dim);
-  }
-  .theme-badge::before{ content:""; display:inline-block; width:6px; height:6px; border-radius:50%; margin-right:6px; background:currentColor; vertical-align:middle; }
-  .theme-badge.favorable{ color:var(--favorable); border-color:var(--favorable); }
-  .theme-badge.stable{ color:var(--stable); border-color:var(--stable); }
-  .theme-badge.degrade{ color:var(--degrade); border-color:var(--degrade); }
+  .theme-badge{ flex:1 0 100%; padding-left:10px; border-left:3px solid var(--hairline); font-size:0.86rem; line-height:1.45; color:var(--paper-dim); }
+  .theme-badge b{ margin-right:5px; font-size:0.95rem; font-weight:600; color:var(--paper); }
+  .theme-badge.favorable{ border-color:var(--favorable); } .theme-badge.stable{ border-color:var(--stable); } .theme-badge.degrade{ border-color:var(--degrade); }
   .theme-france{ font-size:0.72rem; color:var(--paper-dim); }
   .theme-section-title{ font-family:"JetBrains Mono", monospace; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--paper-dim); margin:0 0 14px; }
   @media (max-width: 480px){
@@ -216,9 +215,9 @@ def render_page(domain, entries, style_block, masthead_nav, follow_footer, tail_
     def badges(e):
         out = []
         if e["kind"] in ("favorable", "stable", "degrade") and e["label"]:
-            out.append(f'<span class="theme-badge {e["kind"]}" title="Notre scénario">{html.escape(e["label"])}</span>')
+            out.append(f'<span class="theme-badge {e["kind"]}" title="Le scénario le plus probable">{e.get("scenario") or html.escape(e["label"])}</span>')
         if e["france"]:
-            out.append(f'<span class="theme-france">France : {html.escape(e["france"].lower())}</span>')
+            out.append(f'<span class="theme-france">Pour la France : {html.escape(e["france"].lower())}</span>')
         return "".join(out)
 
     featured_html = ""

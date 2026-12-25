@@ -1400,7 +1400,7 @@ def build_duo(bloc_actualite, bloc_signaux):
     Chaque encadré garde ses repères : ses scripts le remplacent sur place (actualite_diffusion.py, a_venir/accueil.py)."""
     gauche = bloc_actualite or "<!-- actualite:start -->\n<!-- actualite:end -->"
     droite = bloc_signaux or "<!-- a-venir:start -->\n<!-- a-venir:end -->"
-    return f'''<section class="home-duo" aria-label="L'actualité et le calendrier des signaux">
+    return f'''<section class="home-duo" aria-label="L'actualité">
   <div class="wrap home-duo-grille">
 <div class="home-duo-col">
 {gauche}

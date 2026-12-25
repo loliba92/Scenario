@@ -18,8 +18,8 @@
 :root{--ink:#10151c;--surface:#1a212b;--line:#2c3644;--paper:#ece7da;--dim:#a9a89c;--gold:#cf9d4c}
 *{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font:17px/1.65 Inter,system-ui,sans-serif}
 main{max-width:720px;margin:0 auto;padding:22px 20px 40px}a{color:var(--paper)}
-.marque{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:22px}
-.marque b{font:600 22px Fraunces,serif}.marque b a{text-decoration:none}.marque span{color:var(--gold)}.marque>a{font-size:14px;color:var(--dim)}
+.marque{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:22px}
+.marque b{font:600 22px Fraunces,serif}.marque b a{display:flex;align-items:center;text-decoration:none}.marque b img{width:30px;height:30px;margin-right:8px;border-radius:0}.marque span{color:var(--gold)}.marque nav a{margin-left:18px;font-size:14px;color:var(--dim);text-decoration:none}.marque nav a:hover{color:var(--gold)}
 .sur{color:var(--gold);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
 h1{font:600 clamp(28px,6vw,40px)/1.18 Fraunces,serif;margin:0 0 10px}.meta{color:var(--dim);font-size:14px;margin:0 0 18px}
 figure{margin:0 0 20px}img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block}figcaption{color:var(--dim);font-size:12px;margin-top:6px}
@@ -35,7 +35,7 @@ footer a{display:inline-block;padding:4px 0}
 </head>
 <body>
 <main>
-<header class="marque"><b><a href="/">Scéna<span>rio</span></a></b><a href="../actualite.html">← L'actualité</a></header>
+<header class="marque"><b><a href="/"><img src="../assets/logo.svg" alt="" width="30" height="30">Scéna<span>rio</span></a></b><nav class="topnav" aria-label="Menu"><a href="../actualite.html">L'actualité</a><a href="../climat.html">Météo</a><a href="../archives.html">Éditions</a><a href="../le-projet.html">Le projet</a></nav></header>
 <article>
 <p class="sur">Décryptage · International</p>
 <h1>Guerre en Ukraine : pourquoi SpaceX bride Starlink</h1>
@@ -51,5 +51,6 @@ footer a{display:inline-block;padding:4px 0}
 <footer><a href="./">Tous les décryptages</a><a href="../actualite.html">L'actualité</a><a href="../glossaire.html">Glossaire</a><a href="../le-projet.html">Le projet</a><a href="../mentions-legales.html">Mentions légales</a></footer>
 </main>
 <script data-goatcounter="https://scenario.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script defer src="../assets/bottom-nav.js"></script>
 </body>
 </html>
