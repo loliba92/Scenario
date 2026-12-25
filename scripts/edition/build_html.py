@@ -1047,7 +1047,7 @@ def extract_problematique(text):
     """La question centrale de l'édition, en une phrase courte pour l'accueil. Trop longue, elle perd d'abord sa mise en contexte
     (« Après l'abandon de…, »), puis s'arrête à la dernière articulation qui suit le verbe de la question ; sinon elle reste entière."""
     m = re.search(r'<p class="question-text">(.*?)</p>', text, re.S)
-    q = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", m.group(1))).strip() if m else ""
+    q = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", m.group(1)))).strip() if m else ""
     if len(q) > PROBLEMATIQUE_MAX and _VERBE_INVERSE.search(re.split(r"(?<=[.!?]) ", q)[-1]):
         q = re.split(r"(?<=[.!?]) ", q)[-1]               # plusieurs phrases : la question est la dernière
     if len(q) > PROBLEMATIQUE_MAX and re.match(r"(?:Après|Avec|D['’]ici|Face|Depuis) ", q):

@@ -170,6 +170,7 @@ class TestAccueilAssemble(unittest.TestCase):
                          "Le rejet par Donald Trump de toute régulation mondiale de l'IA au G20 de Miami peut-il conduire à une fragmentation "
                          "entre États-Unis, Chine et Europe ?", "jamais coupée au milieu d'une énumération")
         self.assertIsNone(b.extract_problematique(""))
+        self.assertEqual(q("Le budget sera-t-il voté&nbsp;?"), "Le budget sera-t-il voté ?")
 
     def test_style_present(self):
         self.assertIn("<style", self.page)
