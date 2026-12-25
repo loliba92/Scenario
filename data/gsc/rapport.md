@@ -7,7 +7,7 @@ Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-25 au 2026-12-22 
 ## Chiffres (28 jours)
 
 - 2 clics, 296 impressions, taux de clic 0,7 %, position moyenne 15,9.
-- Pages indexées : 44 sur 49 inspectées ; éditions inconnues de Google : 5 (dont 2 de plus de 7 jours).
+- Pages indexées : 43 sur 49 inspectées ; éditions inconnues de Google : 6 (dont 2 de plus de 7 jours).
 - Requêtes : 23 (dont 7 avec le nom du site).
 - Tendance (14 jours, jusqu'au 2026-12-22) : impressions 154 contre 142, clics 1 contre 1.
 
@@ -26,7 +26,7 @@ Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-25 au 2026-12-22 
 ## Ce qui fonctionne
 
 - 29 pages principales indexées : `/`, `/archives.html`, `/actualite.html`, `/guide-pedagogique.html`, `/le-projet.html`, `/sources.html`.
-- 15 éditions indexées par Google.
+- 14 éditions indexées par Google.
 - Plan du site `/sitemap.xml` lu par Google sans erreur (228 adresses envoyées).
 - Plan du site `/sitemap-news.xml` lu par Google sans erreur (4 adresses envoyées).
 
@@ -139,6 +139,7 @@ Prochain contrôle : 2026-12-14.
 - `/le-projet.html` : ok
 - `/sources.html` : ok
 - `/glossaire.html` : ok
+- `/archives/2026-12-25.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 0 j
 - `/archives/2026-12-24.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 1 j
 - `/archives/2026-12-23.html` : ok, publiée il y a 2 j
 - `/archives/2026-12-22.html` : ok, publiée il y a 3 j
@@ -158,7 +159,6 @@ Prochain contrôle : 2026-12-14.
 - `/archives/2026-12-08.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 17 j
 - `/archives/2026-12-07.html` : ok, publiée il y a 18 j
 - `/archives/2026-12-06.html` : ok, publiée il y a 19 j
-- `/archives/2026-12-05.html` : ok, publiée il y a 20 j
 - `/dossiers/asie.html` : ok
 - `/dossiers/autres-sports.html` : ok
 - `/dossiers/budget-de-la-france.html` : ok
