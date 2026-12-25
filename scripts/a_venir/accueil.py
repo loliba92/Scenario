@@ -50,6 +50,8 @@ def carte(r, jour):
 
 def bloc(jour=None, racine=RACINE):
     """Bloc HTML, ou "" au moindre problème ou s'il n'y a aucun rendez-vous à venir."""
+    if g.EN_PAUSE:
+        return ""
     try:
         jour = jour or g.aujourdhui()
         prochains = g.a_venir(g.charger(racine), jour)[:NB]

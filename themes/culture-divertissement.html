@@ -452,14 +452,9 @@
   .theme-card-title{ font-family:"Fraunces", serif; font-weight:600; font-size:1rem; line-height:1.3; color:var(--paper); margin:3px 0 8px; }
   .theme-card:hover .theme-card-title{ text-decoration:underline; text-decoration-color:var(--gold); }
   .theme-tags{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
-  .theme-badge{
-    font-family:"JetBrains Mono", monospace; font-size:0.64rem; text-transform:uppercase; letter-spacing:0.05em;
-    padding:2px 8px; border-radius:100px; border:1px solid var(--hairline); color:var(--paper-dim);
-  }
-  .theme-badge::before{ content:""; display:inline-block; width:6px; height:6px; border-radius:50%; margin-right:6px; background:currentColor; vertical-align:middle; }
-  .theme-badge.favorable{ color:var(--favorable); border-color:var(--favorable); }
-  .theme-badge.stable{ color:var(--stable); border-color:var(--stable); }
-  .theme-badge.degrade{ color:var(--degrade); border-color:var(--degrade); }
+  .theme-badge{ flex:1 0 100%; padding-left:10px; border-left:3px solid var(--hairline); font-size:0.86rem; line-height:1.45; color:var(--paper-dim); }
+  .theme-badge b{ margin-right:5px; font-size:0.95rem; font-weight:600; color:var(--paper); }
+  .theme-badge.favorable{ border-color:var(--favorable); } .theme-badge.stable{ border-color:var(--stable); } .theme-badge.degrade{ border-color:var(--degrade); }
   .theme-france{ font-size:0.72rem; color:var(--paper-dim); }
   .theme-section-title{ font-family:"JetBrains Mono", monospace; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--paper-dim); margin:0 0 14px; }
   @media (max-width: 480px){
@@ -499,7 +494,6 @@
 <a href="../actualite.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.5" width="16" height="15" rx="2"/><path d="M8 9h8M8 12.5h8M8 16h5"/></svg> Actualité</a>
 <a href="../climat.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.2"/></svg> Météo</a>
     <a href="../archives.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.5" width="16" height="4" rx="1"/><path d="M5 8.5v9.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5"/><line x1="10" y1="13" x2="14" y2="13"/></svg> Éditions</a>
-<a href="../a-venir.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg> Signaux</a>
     <a href="../glossaire.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5c-1.6-1.2-3.7-1.7-6-1.7v13c2.3 0 4.4.5 6 1.7 1.6-1.2 3.7-1.7 6-1.7v-13c-2.3 0-4.4.5-6 1.7Z"/><line x1="12" y1="6.5" x2="12" y2="19.5"/></svg> Glossaire</a>
     <a href="../sources.html"><svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="14"><rect height="14" rx="1.5" width="13" x="3.5" y="5.5"></rect><path d="M16.5 8.5h2.5a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-13"></path><line x1="7" x2="13" y1="9.5" y2="9.5"></line><line x1="7" x2="13" y1="13" y2="13"></line><line x1="7" x2="11" y1="16.5" y2="16.5"></line></svg> Revue de presse</a>
     <a href="../le-projet.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5-8 4.5-8-4.5Z"/><path d="m4 12 8 4.5 8-4.5"/><path d="m4 16.5 8 4.5 8-4.5"/></svg> Le projet</a>
@@ -513,9 +507,9 @@
     <h1>Culture & divertissement</h1>
     <p class="dek">25 éditions sur ce thème, chacune avec trois scénarios chiffrés.</p>
     <ul class="theme-chips" aria-label="Changer de thème">
-      <li><a class="theme-chip" href="economie-entreprises.html">Économie &amp; entreprises<span class="n">20</span></a></li>
+      <li><a class="theme-chip" href="economie-entreprises.html">Économie &amp; entreprises<span class="n">29</span></a></li>
       <li><a class="theme-chip" href="politique-institutions.html">Politique &amp; institutions<span class="n">26</span></a></li>
-      <li><a class="theme-chip" href="international.html">International<span class="n">18</span></a></li>
+      <li><a class="theme-chip" href="international.html">International<span class="n">31</span></a></li>
       <li><a class="theme-chip" href="sciences-environnement.html">Sciences &amp; environnement<span class="n">27</span></a></li>
       <li><a class="theme-chip" href="tech-numerique.html">Tech &amp; numérique<span class="n">4</span></a></li>
       <li><a class="theme-chip" href="culture-divertissement.html" aria-current="page">Culture &amp; divertissement<span class="n">25</span></a></li>
@@ -529,9 +523,9 @@
     <a class="theme-featured" href="../archives/2026-12-12.html">
     <img class="theme-featured-img" src="../assets/social/theme-wide/2026-12-12.jpg" alt="" width="720" height="405" onerror="this.remove()">
     <span class="kicker">Dernière édition · 12.12.2026</span>
-    <h2>Budget culture 2027 : le spectacle vivant au bord de la rupture ?</h2>
+    <h2>Budget culture 2027 : le spectacle vivant au bord de la rupture ?</h2>
     <p class="q">Budget culture 2027 : le spectacle vivant peut-il survivre à une baisse de 4 % des crédits à la création ?</p>
-    <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : assez défavorable</span></div>
+    <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> Les arriérés arrivent au compte-gouttes mais la création 2027 est rabotée</span><span class="theme-france">Pour la France : assez défavorable</span></div>
     <span class="go">Lire l'édition →</span>
     </a>
     <h2 class="theme-section-title">Les éditions précédentes</h2>
@@ -540,120 +534,120 @@
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-12-05.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">05.12.2026</div>
-          <div class="theme-card-title">Simon Abkarian peut-il succéder à Ariane Mnouchkine au Théâtre du Soleil ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : assez favorable</span></div>
+          <div class="theme-card-title">Simon Abkarian peut-il succéder à Ariane Mnouchkine au Théâtre du Soleil ?</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> Une continuité respectueuse préserve l&#x27;héritage sans rupture</span><span class="theme-france">Pour la France : assez favorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-11-28.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-11-28.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">28.11.2026</div>
-          <div class="theme-card-title">Cinéma français : peut-il rivaliser avec les plateformes ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : plutôt défavorable</span></div>
+          <div class="theme-card-title">Cinéma français : peut-il rivaliser avec les plateformes ?</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> Spécialisation des salles dans l&#x27;événementiel et domination du streaming au quotidien</span><span class="theme-france">Pour la France : plutôt défavorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-11-21.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-11-21.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">21.11.2026</div>
-          <div class="theme-card-title">L&#x27;IA dans l&#x27;édition : les maisons d&#x27;édition françaises peuvent-elles se protéger ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : assez favorable</span></div>
+          <div class="theme-card-title">L&#x27;IA dans l&#x27;édition : les maisons d&#x27;édition françaises peuvent-elles se protéger ?</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> Le secteur s&#x27;adapte au cas par cas sans crise ouverte</span><span class="theme-france">Pour la France : assez favorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-11-14.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-11-14.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">14.11.2026</div>
-          <div class="theme-card-title">The Weeknd : 1,3 milliard de dollars de tournée, un record masculin</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : assez favorable</span></div>
+          <div class="theme-card-title">The Weeknd : 1,3 milliard de dollars de tournée, un record masculin</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>55 %</b> La scène et le streaming coexistent sans que le direct ne devienne la norme générale</span><span class="theme-france">Pour la France : assez favorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-11-07.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-11-07.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">07.11.2026</div>
-          <div class="theme-card-title">Netflix : le nouveau cinéma mondial ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : assez défavorable</span></div>
+          <div class="theme-card-title">Netflix : le nouveau cinéma mondial ?</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>55 %</b> Netflix maintient un modèle hybride réservé aux films d&#x27;exception</span><span class="theme-france">Pour la France : assez défavorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-10-31.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-10-31.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">31.10.2026</div>
-          <div class="theme-card-title">Art numérique : l&#x27;original pourrait-il redevenir le luxe ultime ?</div>
-          <div class="theme-tags"><span class="theme-badge favorable" title="Notre scénario">Favorable</span><span class="theme-france">France : assez favorable</span></div>
+          <div class="theme-card-title">Art numérique : l&#x27;original pourrait-il redevenir le luxe ultime ?</div>
+          <div class="theme-tags"><span class="theme-badge favorable" title="Le scénario le plus probable"><b>40 %</b> La copie numérique parfaite démultiplie la valeur et l&#x27;attrait de l&#x27;original</span><span class="theme-france">Pour la France : assez favorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-10-24.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-10-24.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">24.10.2026</div>
-          <div class="theme-card-title">Spotify peut-il tuer l&#x27;album ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : plutôt défavorable</span></div>
+          <div class="theme-card-title">Spotify peut-il tuer l&#x27;album ?</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>40 %</b> Une industrie coupée en deux entre têtes d&#x27;affiche et nouveaux talents</span><span class="theme-france">Pour la France : plutôt défavorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-10-17.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-10-17.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">17.10.2026</div>
-          <div class="theme-card-title">Le jeu vidéo peut-il devenir le premier art mondial ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : assez favorable</span></div>
+          <div class="theme-card-title">Le jeu vidéo peut-il devenir le premier art mondial ?</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> Croissance économique dominante sans rupture institutionnelle majeure</span><span class="theme-france">Pour la France : assez favorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-10-10.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-10-10.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">10.10.2026</div>
-          <div class="theme-card-title">Art : de l&#x27;œuvre à l&#x27;expérience</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : assez favorable</span></div>
+          <div class="theme-card-title">Art : de l&#x27;œuvre à l&#x27;expérience</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> L&#x27;alliance durable entre l&#x27;œuvre physique et la médiation immersive</span><span class="theme-france">Pour la France : assez favorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-10-03.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-10-03.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">03.10.2026</div>
-          <div class="theme-card-title">La viralité organique est-elle une illusion algorithmique ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : assez favorable</span></div>
+          <div class="theme-card-title">La viralité organique est-elle une illusion algorithmique ?</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> La détection automatisée coexiste avec les surprises du public</span><span class="theme-france">Pour la France : assez favorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-09-26.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-09-26.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">26.09.2026</div>
-          <div class="theme-card-title">La Chine peut-elle créer la prochaine pop culture mondiale ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : assez défavorable</span></div>
+          <div class="theme-card-title">La Chine peut-elle créer la prochaine pop culture mondiale ?</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> La Chine domine son marché intérieur mais reste confinée à son espace régional</span><span class="theme-france">Pour la France : assez défavorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-09-19.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-09-19.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">19.09.2026</div>
-          <div class="theme-card-title">Sheeran-Macklemore : la neutralité impossible</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : assez défavorable</span></div>
+          <div class="theme-card-title">Sheeran-Macklemore : la neutralité impossible</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> La tournée continue sans première partie, la polémique s&#x27;essouffle sans trancher</span><span class="theme-france">Pour la France : assez défavorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-09-12.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-09-12.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">12.09.2026</div>
-          <div class="theme-card-title">Hollywood : le modèle des suites touche-t-il sa limite ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : assez favorable</span></div>
+          <div class="theme-card-title">Hollywood : le modèle des suites touche-t-il sa limite ?</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>48 %</b> Les studios continuent de miser sur les suites malgré les échecs</span><span class="theme-france">Pour la France : assez favorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-09-05.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-09-05.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">05.09.2026</div>
-          <div class="theme-card-title">Marché de l&#x27;art : records en haut, fermetures en bas</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : assez défavorable</span></div>
+          <div class="theme-card-title">Marché de l&#x27;art : records en haut, fermetures en bas</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>55 %</b> Le haut et le bas du marché continuent de diverger</span><span class="theme-france">Pour la France : assez défavorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-08-29.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-08-29.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">29.08.2026</div>
-          <div class="theme-card-title">Cinéma mondial : peut-il survivre au streaming ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : assez favorable</span></div>
+          <div class="theme-card-title">Cinéma mondial : peut-il survivre au streaming ?</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> L&#x27;accord des 45 jours se maintient, sans plus</span><span class="theme-france">Pour la France : assez favorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-08-22.html">
@@ -661,71 +655,71 @@
         <div class="theme-card-body">
           <div class="theme-card-date">22.08.2026</div>
           <div class="theme-card-title">Hollywood décroche en Chine</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : assez favorable</span></div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> La porte reste entrouverte</span><span class="theme-france">Pour la France : assez favorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-08-15.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-08-15.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">15.08.2026</div>
-          <div class="theme-card-title">Traduction littéraire : le métier en sursis ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : neutre</span></div>
+          <div class="theme-card-title">Traduction littéraire : le métier en sursis ?</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> Harlequin reste un cas isolé</span><span class="theme-france">Pour la France : neutre</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-08-09.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-08-09.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">09.08.2026</div>
-          <div class="theme-card-title">Musique IA : la note grimpe à 9 milliards</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : assez favorable</span></div>
+          <div class="theme-card-title">Musique IA : la note grimpe à 9 milliards</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>55 %</b> ⚖️ Le bras de fer s&#x27;installe dans la durée</span><span class="theme-france">Pour la France : assez favorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-08-08.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-08-08.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">08.08.2026</div>
-          <div class="theme-card-title">Le cinéma reprend des couleurs, où en est-on ?</div>
-          <div class="theme-tags"><span class="theme-badge favorable" title="Notre scénario">Favorable</span><span class="theme-france">France : assez favorable</span></div>
+          <div class="theme-card-title">Le cinéma reprend des couleurs, où en est-on ?</div>
+          <div class="theme-tags"><span class="theme-badge favorable" title="Le scénario le plus probable"><b>58 %</b> 🎬 Le rebond tient jusqu&#x27;à la fin de l&#x27;année</span><span class="theme-france">Pour la France : assez favorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-08-02.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-08-02.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">02.08.2026</div>
-          <div class="theme-card-title">Streaming : payer plus, avoir moins ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : neutre</span></div>
+          <div class="theme-card-title">Streaming : payer plus, avoir moins ?</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> ⚖️ Les gros gagnent, les petits trinquent</span><span class="theme-france">Pour la France : neutre</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-08-01.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-08-01.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">01.08.2026</div>
-          <div class="theme-card-title">Musique : l&#x27;IA a-t-elle déjà gagné ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : neutre</span></div>
+          <div class="theme-card-title">Musique : l&#x27;IA a-t-elle déjà gagné ?</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> ⚖️ Ni loi ni chaos, un flou qui dure</span><span class="theme-france">Pour la France : neutre</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-07-26.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-07-26.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">26.07.2026</div>
-          <div class="theme-card-title">HBO Max, CNN, Batman : la mégafusion tient-elle encore ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : assez défavorable</span></div>
+          <div class="theme-card-title">HBO Max, CNN, Batman : la mégafusion tient-elle encore ?</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> ⏳ Le procès traîne, le deal est gelé</span><span class="theme-france">Pour la France : assez défavorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-07-25.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-07-25.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">25.07.2026</div>
-          <div class="theme-card-title">Ubisoft, le géant français du jeu vidéo, va-t-il finir racheté ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : neutre</span></div>
+          <div class="theme-card-title">Ubisoft, le géant français du jeu vidéo, va-t-il finir racheté ?</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> 🧩 La vente à la découpe continue</span><span class="theme-france">Pour la France : neutre</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-07-18.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-07-18.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">18.07.2026</div>
-          <div class="theme-card-title">Spider-Man contre Avengers : où en est-on ?</div>
-          <div class="theme-tags"><span class="theme-badge favorable" title="Notre scénario">Favorable</span><span class="theme-france">France : assez favorable</span></div>
+          <div class="theme-card-title">Spider-Man contre Avengers : où en est-on ?</div>
+          <div class="theme-tags"><span class="theme-badge favorable" title="Le scénario le plus probable"><b>72 %</b> 🍿 Le doublé parfait</span><span class="theme-france">Pour la France : assez favorable</span></div>
         </div>
       </a></li>
     </ul>

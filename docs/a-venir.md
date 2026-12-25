@@ -1,5 +1,7 @@
 # Page « À venir » : rendez-vous, résultats et contrôles qualité
 
+**En pause depuis le 25 décembre 2026** (décision du propriétaire) : plus de signaux sur l'accueil ni dans les menus, page « en construction » non indexée, aucune recherche payante ; les données restent. Pour les remettre : `EN_PAUSE = False` dans `generate_a_venir.py`, `SIGNAUX = true` dans `assets/bottom-nav.js`, `python3 scripts/seo/add_a_venir_nav.py`, puis le plan du site et `llms.txt`.
+
 Page `a-venir.html` + frise de l'accueil. Données : `data/a-venir.json`. Génération : `scripts/a_venir/generate_a_venir.py` (page) et `accueil.py` (frise), rejouées chaque matin par `.github/workflows/signaux.yml`.
 
 ## Un rendez-vous

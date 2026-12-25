@@ -452,14 +452,9 @@
   .theme-card-title{ font-family:"Fraunces", serif; font-weight:600; font-size:1rem; line-height:1.3; color:var(--paper); margin:3px 0 8px; }
   .theme-card:hover .theme-card-title{ text-decoration:underline; text-decoration-color:var(--gold); }
   .theme-tags{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
-  .theme-badge{
-    font-family:"JetBrains Mono", monospace; font-size:0.64rem; text-transform:uppercase; letter-spacing:0.05em;
-    padding:2px 8px; border-radius:100px; border:1px solid var(--hairline); color:var(--paper-dim);
-  }
-  .theme-badge::before{ content:""; display:inline-block; width:6px; height:6px; border-radius:50%; margin-right:6px; background:currentColor; vertical-align:middle; }
-  .theme-badge.favorable{ color:var(--favorable); border-color:var(--favorable); }
-  .theme-badge.stable{ color:var(--stable); border-color:var(--stable); }
-  .theme-badge.degrade{ color:var(--degrade); border-color:var(--degrade); }
+  .theme-badge{ flex:1 0 100%; padding-left:10px; border-left:3px solid var(--hairline); font-size:0.86rem; line-height:1.45; color:var(--paper-dim); }
+  .theme-badge b{ margin-right:5px; font-size:0.95rem; font-weight:600; color:var(--paper); }
+  .theme-badge.favorable{ border-color:var(--favorable); } .theme-badge.stable{ border-color:var(--stable); } .theme-badge.degrade{ border-color:var(--degrade); }
   .theme-france{ font-size:0.72rem; color:var(--paper-dim); }
   .theme-section-title{ font-family:"JetBrains Mono", monospace; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--paper-dim); margin:0 0 14px; }
   @media (max-width: 480px){
@@ -499,7 +494,6 @@
 <a href="../actualite.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.5" width="16" height="15" rx="2"/><path d="M8 9h8M8 12.5h8M8 16h5"/></svg> Actualité</a>
 <a href="../climat.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.2"/></svg> Météo</a>
     <a href="../archives.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.5" width="16" height="4" rx="1"/><path d="M5 8.5v9.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5"/><line x1="10" y1="13" x2="14" y2="13"/></svg> Éditions</a>
-<a href="../a-venir.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg> Signaux</a>
     <a href="../glossaire.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5c-1.6-1.2-3.7-1.7-6-1.7v13c2.3 0 4.4.5 6 1.7 1.6-1.2 3.7-1.7 6-1.7v-13c-2.3 0-4.4.5-6 1.7Z"/><line x1="12" y1="6.5" x2="12" y2="19.5"/></svg> Glossaire</a>
     <a href="../sources.html"><svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="14"><rect height="14" rx="1.5" width="13" x="3.5" y="5.5"></rect><path d="M16.5 8.5h2.5a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-13"></path><line x1="7" x2="13" y1="9.5" y2="9.5"></line><line x1="7" x2="13" y1="13" y2="13"></line><line x1="7" x2="11" y1="16.5" y2="16.5"></line></svg> Revue de presse</a>
     <a href="../le-projet.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5-8 4.5-8-4.5Z"/><path d="m4 12 8 4.5 8-4.5"/><path d="m4 16.5 8 4.5 8-4.5"/></svg> Le projet</a>
@@ -513,9 +507,9 @@
     <h1>Sciences & environnement</h1>
     <p class="dek">27 éditions sur ce thème, chacune avec trois scénarios chiffrés.</p>
     <ul class="theme-chips" aria-label="Changer de thème">
-      <li><a class="theme-chip" href="economie-entreprises.html">Économie &amp; entreprises<span class="n">20</span></a></li>
+      <li><a class="theme-chip" href="economie-entreprises.html">Économie &amp; entreprises<span class="n">29</span></a></li>
       <li><a class="theme-chip" href="politique-institutions.html">Politique &amp; institutions<span class="n">26</span></a></li>
-      <li><a class="theme-chip" href="international.html">International<span class="n">18</span></a></li>
+      <li><a class="theme-chip" href="international.html">International<span class="n">31</span></a></li>
       <li><a class="theme-chip" href="sciences-environnement.html" aria-current="page">Sciences &amp; environnement<span class="n">27</span></a></li>
       <li><a class="theme-chip" href="tech-numerique.html">Tech &amp; numérique<span class="n">4</span></a></li>
       <li><a class="theme-chip" href="culture-divertissement.html">Culture &amp; divertissement<span class="n">25</span></a></li>
@@ -529,9 +523,9 @@
     <a class="theme-featured" href="../archives/2026-12-25.html">
     <img class="theme-featured-img" src="../assets/social/theme-wide/2026-12-25.jpg" alt="" width="720" height="405" onerror="this.remove()">
     <span class="kicker">Dernière édition · 25.12.2026</span>
-    <h2>Carte de presse : la sécurité des journalistes peut-elle être rétablie ?</h2>
+    <h2>Carte de presse : la sécurité des journalistes peut-elle être rétablie ?</h2>
     <p class="q">La cyberattaque contre la CCIJP va-t-elle conduire à une refonte du système de délivrance des cartes de presse et à une meilleure protection des données, ou les fuites vont-elles se multiplier ?</p>
-    <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : assez défavorable</span></div>
+    <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> Des correctifs techniques sont posés sans régler le manque de moyens</span><span class="theme-france">Pour la France : assez défavorable</span></div>
     <span class="go">Lire l'édition →</span>
     </a>
     <h2 class="theme-section-title">Les éditions précédentes</h2>
@@ -540,16 +534,16 @@
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-12-23.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">23.12.2026</div>
-          <div class="theme-card-title">SpaceX : Starship réussit un nouveau vol d&#x27;essai</div>
-          <div class="theme-tags"><span class="theme-badge favorable" title="Notre scénario">Favorable</span><span class="theme-france">France : assez défavorable</span></div>
+          <div class="theme-card-title">SpaceX : Starship réussit un nouveau vol d&#x27;essai</div>
+          <div class="theme-tags"><span class="theme-badge favorable" title="Le scénario le plus probable"><b>50 %</b> SpaceX fiabilise la réutilisation totale et domine le marché spatial dès 2027</span><span class="theme-france">Pour la France : assez défavorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-12-18.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-12-18.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">18.12.2026</div>
-          <div class="theme-card-title">IA : la régulation se fragmente-t-elle après le G20 de Miami ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : assez défavorable</span></div>
+          <div class="theme-card-title">IA : la régulation se fragmente-t-elle après le G20 de Miami ?</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> Trois blocs réglementaires distincts s&#x27;installent durablement</span><span class="theme-france">Pour la France : assez défavorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-12-11.html">
@@ -557,159 +551,159 @@
         <div class="theme-card-body">
           <div class="theme-card-date">11.12.2026</div>
           <div class="theme-card-title">Cyberattaques contre les systèmes de chômage américains</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : assez défavorable</span></div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> Rétablissement progressif et persistance de faiblesses techniques</span><span class="theme-france">Pour la France : assez défavorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-12-04.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-12-04.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">04.12.2026</div>
-          <div class="theme-card-title">Panneaux solaires organiques : le défi du silicium</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : assez favorable</span></div>
+          <div class="theme-card-title">Panneaux solaires organiques : le défi du silicium</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>55 %</b> L&#x27;organique s&#x27;installe durablement dans des marchés de niche</span><span class="theme-france">Pour la France : assez favorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-12-01.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-12-01.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">01.12.2026</div>
-          <div class="theme-card-title">Fusion nucléaire : la promesse enfin tenue ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : assez défavorable</span></div>
+          <div class="theme-card-title">Fusion nucléaire : la promesse enfin tenue ?</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> Les verrous techniques retardent l&#x27;électricité commerciale au-delà de 2040</span><span class="theme-france">Pour la France : assez défavorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-11-27.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-11-27.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">27.11.2026</div>
-          <div class="theme-card-title">Atomes froids dans l&#x27;espace : la physique quantique change-t-elle de lieu ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : assez favorable</span></div>
+          <div class="theme-card-title">Atomes froids dans l&#x27;espace : la physique quantique change-t-elle de lieu ?</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> La recherche fondamentale progresse sans débouché commercial rapide</span><span class="theme-france">Pour la France : assez favorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-11-20.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-11-20.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">20.11.2026</div>
-          <div class="theme-card-title">Euclid : la première carte de l&#x27;Univers peut-elle percer l&#x27;énergie noire ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : assez favorable</span></div>
+          <div class="theme-card-title">Euclid : la première carte de l&#x27;Univers peut-elle percer l&#x27;énergie noire ?</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>55 %</b> Le modèle standard sort conforté avec une précision d&#x27;observation inédite</span><span class="theme-france">Pour la France : assez favorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-11-13.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-11-13.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">13.11.2026</div>
-          <div class="theme-card-title">CERN : la désintégration rare qui divise les physiciens</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : assez défavorable</span></div>
+          <div class="theme-card-title">CERN : la désintégration rare qui divise les physiciens</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>55 %</b> Le signal se confirme, sans rien révéler de nouveau</span><span class="theme-france">Pour la France : assez défavorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-11-06.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-11-06.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">06.11.2026</div>
-          <div class="theme-card-title">Robotique : les robots vont-ils vraiment entrer dans notre quotidien ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : assez défavorable</span></div>
+          <div class="theme-card-title">Robotique : les robots vont-ils vraiment entrer dans notre quotidien ?</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>55 %</b> Technologie réservée à une niche coûteuse et domination des appareils spécialisés</span><span class="theme-france">Pour la France : assez défavorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-10-30.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-10-30.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">30.10.2026</div>
-          <div class="theme-card-title">IA et emploi : transformer ou détruire le travail ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : plutôt défavorable</span></div>
+          <div class="theme-card-title">IA et emploi : transformer ou détruire le travail ?</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> Des suppressions de postes ciblées apparaissent dans le numérique et le conseil</span><span class="theme-france">Pour la France : plutôt défavorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-10-23.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-10-23.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">23.10.2026</div>
-          <div class="theme-card-title">Eau : la prochaine ressource stratégique ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : assez défavorable</span></div>
+          <div class="theme-card-title">Eau : la prochaine ressource stratégique ?</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> Une guerre froide de l&#x27;or bleu sans affrontement militaire direct</span><span class="theme-france">Pour la France : assez défavorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-10-16.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-10-16.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">16.10.2026</div>
-          <div class="theme-card-title">Énergie sombre : l&#x27;IA du CEA cartographie 100 millions de galaxies</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : assez favorable</span></div>
+          <div class="theme-card-title">Énergie sombre : l&#x27;IA du CEA cartographie 100 millions de galaxies</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> La méthode est utile, mais le doute persiste</span><span class="theme-france">Pour la France : assez favorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-10-13.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-10-13.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">13.10.2026</div>
-          <div class="theme-card-title">IA : risque d&#x27;extinction ou peur exagérée ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : plutôt défavorable</span></div>
+          <div class="theme-card-title">IA : risque d&#x27;extinction ou peur exagérée ?</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> Des incidents réels, mais les humains gardent la main</span><span class="theme-france">Pour la France : plutôt défavorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-10-09.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-10-09.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">09.10.2026</div>
-          <div class="theme-card-title">Cancer : vaccins et nouveaux traitements, quel espoir ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : plutôt défavorable</span></div>
+          <div class="theme-card-title">Cancer : vaccins et nouveaux traitements, quel espoir ?</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> Succès limité aux niches spécialisées et résistance des cancers fréquents</span><span class="theme-france">Pour la France : plutôt défavorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-10-02.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-10-02.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">02.10.2026</div>
-          <div class="theme-card-title">Dépistage du cancer du sein : le modèle va-t-il basculer ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : plutôt défavorable</span></div>
+          <div class="theme-card-title">Dépistage du cancer du sein : le modèle va-t-il basculer ?</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> Coexistence prolongée du modèle classique et d&#x27;outils numériques d&#x27;aide</span><span class="theme-france">Pour la France : plutôt défavorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-09-29.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-09-29.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">29.09.2026</div>
-          <div class="theme-card-title">Lune : la course à l&#x27;eau glacée</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : assez favorable</span></div>
+          <div class="theme-card-title">Lune : la course à l&#x27;eau glacée</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> L&#x27;extraction reste un laboratoire scientifique coûteux sans débouché commercial</span><span class="theme-france">Pour la France : assez favorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-09-25.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-09-25.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">25.09.2026</div>
-          <div class="theme-card-title">Ozempic, Wegovy, Mounjaro : prix, efficacité et avenir des GLP-1</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : assez défavorable</span></div>
+          <div class="theme-card-title">Ozempic, Wegovy, Mounjaro : prix, efficacité et avenir des GLP-1</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> Maintien de prix élevés et fracture sanitaire entre patients aisés et modestes</span><span class="theme-france">Pour la France : assez défavorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-09-18.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-09-18.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">18.09.2026</div>
-          <div class="theme-card-title">Neuropathies : la recherche avance, les traitements stagnent</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : assez défavorable</span></div>
+          <div class="theme-card-title">Neuropathies : la recherche avance, les traitements stagnent</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>55 %</b> La recherche progresse, les soins restent symptomatiques</span><span class="theme-france">Pour la France : assez défavorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-09-15.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-09-15.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">15.09.2026</div>
-          <div class="theme-card-title">Fusion nucléaire : la promesse enfin tenue ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : assez défavorable</span></div>
+          <div class="theme-card-title">Fusion nucléaire : la promesse enfin tenue ?</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> Les jalons avancent, mais avec des retards habituels</span><span class="theme-france">Pour la France : assez défavorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-09-04.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-09-04.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">04.09.2026</div>
-          <div class="theme-card-title">Lune : Washington et Pékin relancent la course</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : assez favorable</span></div>
+          <div class="theme-card-title">Lune : Washington et Pékin relancent la course</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> Les essais avancent, le calendrier recule une fois de plus</span><span class="theme-france">Pour la France : assez favorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-09-02.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-09-02.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">02.09.2026</div>
-          <div class="theme-card-title">Pesticides interdits : l&#x27;Anses peut-elle dire non ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : assez défavorable</span></div>
+          <div class="theme-card-title">Pesticides interdits : l&#x27;Anses peut-elle dire non ?</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> L&#x27;Anses accorde la dérogation, mais seulement pour les filières prévues</span><span class="theme-france">Pour la France : assez défavorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-08-28.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-08-28.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">28.08.2026</div>
-          <div class="theme-card-title">Climat 2030 : la France peut-elle encore tenir parole ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : assez défavorable</span></div>
+          <div class="theme-card-title">Climat 2030 : la France peut-elle encore tenir parole ?</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> La rallonge s&#x27;effrite en chemin</span><span class="theme-france">Pour la France : assez défavorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-08-21.html">
@@ -717,31 +711,31 @@
         <div class="theme-card-body">
           <div class="theme-card-date">21.08.2026</div>
           <div class="theme-card-title">Le Grand Filtre</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : assez favorable</span></div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> Le mystère reste entier</span><span class="theme-france">Pour la France : assez favorable</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-08-14.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-08-14.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">14.08.2026</div>
-          <div class="theme-card-title">Canicules à répétition : qui paie l&#x27;addition ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : neutre</span></div>
+          <div class="theme-card-title">Canicules à répétition : qui paie l&#x27;addition ?</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> ⚖️ Le rattrapage à moitié</span><span class="theme-france">Pour la France : neutre</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-08-05.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-08-05.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">05.08.2026</div>
-          <div class="theme-card-title">EPR2 : le nucléaire français à l&#x27;heure de vérité</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : neutre</span></div>
+          <div class="theme-card-title">EPR2 : le nucléaire français à l&#x27;heure de vérité</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> ⏳ La décision glisse, le programme survit</span><span class="theme-france">Pour la France : neutre</span></div>
         </div>
       </a></li>
       <li><a class="theme-card" href="../archives/2026-07-31.html">
         <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-07-31.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <div class="theme-card-body">
           <div class="theme-card-date">31.07.2026</div>
-          <div class="theme-card-title">Méga-feux : la France est-elle prête pour la suite ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Notre scénario">Stable</span><span class="theme-france">France : plutôt défavorable</span></div>
+          <div class="theme-card-title">Méga-feux : la France est-elle prête pour la suite ?</div>
+          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>47 %</b> 🚒 On répare, mais sans plan d&#x27;ensemble</span><span class="theme-france">Pour la France : plutôt défavorable</span></div>
         </div>
       </a></li>
     </ul>

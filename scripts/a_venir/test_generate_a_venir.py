@@ -8,6 +8,14 @@ sys.path.insert(0, str(Path(__file__).parent))
 import generate_a_venir as g
 
 
+def setUpModule():
+    g.EN_PAUSE = False      # ces tests décrivent la page active ; la pause a son propre test
+
+
+def tearDownModule():
+    g.EN_PAUSE = True
+
+
 def rv(i, d, p="jour", dom="Sport", eds=()):
     return {"id": i, "date": d, "precision": p, "domaine": dom, "question": f"Q {i} ?",
             "commentaire": "c", "editions": list(eds), "qui": "Qui (détail)", "nature": "Vote officiel",
@@ -60,7 +68,7 @@ class T(unittest.TestCase):
         h = g.page(g.charger(), date(2026, 11, 10))
         self.assertIn("<h1>Les signaux à surveiller</h1>", h)
         self.assertNotIn("{{", h)
-        self.assertIn('href="a-venir.html" aria-current="page"', h)
+        self.assertIn("a-venir.html", h)      # le lien du menu est remis par add_a_venir_nav.py à la reprise
         # Aucune probabilité sur les rendez-vous à venir. La section « Déjà arrivés » peut en revanche
         # rappeler ce que l'édition avait annoncé et citer les chiffres vérifiés du constat (« 5,9 % du PIB »).
         avant_passes = g.contenu(g.charger(), date(2026, 11, 10)).split('<section class="passes"')[0]
@@ -256,6 +264,17 @@ class TestAccueil(unittest.TestCase):
         self.assertEqual(g.sans_date(r), "Date butoir du règlement")
         self.assertEqual(g.sans_date(dict(r, question="Vote : 30 décembre 2026")), "Vote : 30 décembre 2026")
         self.assertEqual(g.sans_date({"date": "2027-01-01", "question": "Entrée en vigueur : 1er janvier 2027"}), "Entrée en vigueur")
+
+
+class Pause(unittest.TestCase):
+    def test_en_pause_aucun_signal_et_page_non_indexee(self):
+        g.EN_PAUSE = True
+        try:
+            p = g.page(g.charger(), date(2026, 12, 25))
+            self.assertIn("noindex,follow", p)
+            self.assertNotIn('class="signal"', p)
+        finally:
+            g.EN_PAUSE = False
 
 
 if __name__ == "__main__":

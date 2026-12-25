@@ -26,13 +26,14 @@ SITE = "https://lesscenarios.fr/"
 PARIS = ZoneInfo("Europe/Paris")
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 AGENT = "Scenario/1.0 (lesscenarios.fr)"
+ENTETE = """<header class="marque"><b><a href="/"><img src="../assets/logo.svg" alt="" width="30" height="30">Scéna<span>rio</span></a></b><nav class="topnav" aria-label="Menu"><a href="../actualite.html">L'actualité</a><a href="../climat.html">Météo</a><a href="../archives.html">Éditions</a><a href="../le-projet.html">Le projet</a></nav></header>"""
 
 
 CSS = """:root{--ink:#10151c;--surface:#1a212b;--line:#2c3644;--paper:#ece7da;--dim:#a9a89c;--gold:#cf9d4c}
 *{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font:17px/1.65 Inter,system-ui,sans-serif}
 main{max-width:720px;margin:0 auto;padding:22px 20px 40px}a{color:var(--paper)}
-.marque{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:22px}
-.marque b{font:600 22px Fraunces,serif}.marque b a{text-decoration:none}.marque span{color:var(--gold)}.marque>a{font-size:14px;color:var(--dim)}
+.marque{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:22px}
+.marque b{font:600 22px Fraunces,serif}.marque b a{display:flex;align-items:center;text-decoration:none}.marque b img{width:30px;height:30px;margin-right:8px;border-radius:0}.marque span{color:var(--gold)}.marque nav a{margin-left:18px;font-size:14px;color:var(--dim);text-decoration:none}.marque nav a:hover{color:var(--gold)}
 .sur{color:var(--gold);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
 h1{font:600 clamp(28px,6vw,40px)/1.18 Fraunces,serif;margin:0 0 10px}.meta{color:var(--dim);font-size:14px;margin:0 0 18px}
 figure{margin:0 0 20px}img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block}figcaption{color:var(--dim);font-size:12px;margin-top:6px}
@@ -44,6 +45,15 @@ dt{color:var(--gold);font-weight:600;font-size:15px}dd{margin:4px 0 0;font-size:
 @media(max-width:520px){dl{grid-template-columns:1fr}}
 ul{padding-left:20px;margin:8px 0}li{margin:0 0 10px}li time{color:var(--dim);font-size:14px;display:block}
 footer a{display:inline-block;padding:4px 0}
+"""
+# La liste : des cartes avec photo ; en nombre impair, la plus récente prend toute la largeur (jamais de carte isolée).
+CSS_LISTE = """main{max-width:920px}.intro{color:var(--dim);font-size:18px;margin:0 0 24px}
+.liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px}.liste li{margin:0}
+.liste a{display:flex;flex-direction:column;height:100%;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none}.liste a:hover{border-color:var(--gold)}
+.liste img{border-radius:0}.liste .t{padding:16px 18px 18px}.liste .sur{margin:0 0 6px;font-size:12px}.liste time{display:inline;color:var(--dim);font-size:12px;font-weight:400;letter-spacing:0;text-transform:none}
+.liste h2{margin:0 0 8px;font-size:21px}.liste .c{margin:0;color:var(--dim);font-size:15px;line-height:1.55;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+@media(min-width:721px){.liste li:first-child:nth-last-child(odd){grid-column:1/-1}.liste li:first-child:nth-last-child(odd) a{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.liste{grid-template-columns:1fr}}
 """
 
 
@@ -185,7 +195,7 @@ def page(fiche: dict, precedents: list[dict] = ()) -> str:
 </head>
 <body>
 <main>
-<header class="marque"><b><a href="/">Scéna<span>rio</span></a></b><a href="../actualite.html">← L'actualité</a></header>
+{ENTETE}
 <article>
 <p class="sur">Décryptage · {e(fiche['domaine'])}</p>
 <h1>{e(a['titre'])}</h1>
@@ -201,6 +211,7 @@ def page(fiche: dict, precedents: list[dict] = ()) -> str:
 <footer><a href="./">Tous les décryptages</a><a href="../actualite.html">L'actualité</a><a href="../glossaire.html">Glossaire</a><a href="../le-projet.html">Le projet</a><a href="../mentions-legales.html">Mentions légales</a></footer>
 </main>
 <script data-goatcounter="https://scenario.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script defer src="../assets/bottom-nav.js"></script>
 </body>
 </html>
 """
@@ -209,8 +220,9 @@ def page(fiche: dict, precedents: list[dict] = ()) -> str:
 def page_liste(articles: list[dict]) -> str:
     """decryptages/ : tous les articles, du plus récent au plus ancien (sans elle, un article sorti du fil n'aurait plus de lien)."""
     url, description = SITE + "decryptages/", "L’actualité expliquée simplement : des articles courts, recoupés dans plusieurs médias, avec les mots pour comprendre."
-    lignes = "".join(f'<li><a href="{e(a["nom"])}.html">{e(a["titre"])}</a><time datetime="{e(a["jour"])}">{e(jour_long(a["jour"]))}'
-                     f'{" · " + e(a["domaine"]) if a.get("domaine") else ""}</time></li>' for a in reversed(articles))
+    lignes = "".join(f'<li><a href="{e(a["nom"])}.html"><img src="../{e(a["image"])}" alt="" width="1200" height="675" loading="lazy"><div class="t">'
+                     f'<p class="sur">{e(a["domaine"]) + " · " if a.get("domaine") else ""}<time datetime="{e(a["jour"])}">{e(jour_long(a["jour"]))}</time></p>'
+                     f'<h2>{e(a["titre"])}</h2><p class="c">{e(a["chapeau"])}</p></div></a></li>' for a in reversed(articles))
     return f"""<!doctype html>
 <html lang="fr">
 <head>
@@ -226,17 +238,18 @@ def page_liste(articles: list[dict]) -> str:
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-{CSS}</style>
+{CSS}{CSS_LISTE}</style>
 </head>
 <body>
 <main>
-<header class="marque"><b><a href="/">Scéna<span>rio</span></a></b><a href="../actualite.html">← L'actualité</a></header>
+{ENTETE}
 <h1>Décryptages</h1>
-<p>{description}</p>
-<ul>{lignes}</ul>
+<p class="intro">Un sujet important, repris depuis le début.</p>
+<ul class="liste">{lignes}</ul>
 <footer><a href="../actualite.html">L'actualité</a><a href="../glossaire.html">Glossaire</a><a href="../le-projet.html">Le projet</a><a href="../mentions-legales.html">Mentions légales</a></footer>
 </main>
 <script data-goatcounter="https://scenario.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script defer src="../assets/bottom-nav.js"></script>
 </body>
 </html>
 """
