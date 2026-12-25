@@ -19,7 +19,7 @@ class ScoreTest(unittest.TestCase):
         for s in range(101):
             attendu = "⛈️" if c.note(s) < 3 else "🌧️" if c.note(s) < 5 else "⛅" if c.note(s) == 5 else "🌤️" if c.note(s) < 8 else "☀️"
             self.assertEqual(c.meteo(s)[0], attendu, s)
-            self.assertEqual(c.etiquette(s), "Inquiétant" if c.note(s) < 5 else "Partagé" if c.note(s) == 5 else "Rassurant", s)
+            self.assertEqual(c.etiquette(s), "Inquiétant" if c.note(s) < 5 else "Mitigé" if c.note(s) == 5 else "Rassurant", s)
 
     def test_la_note_d_une_nouvelle_suit_le_sens_et_la_force(self):
         avis = [(s, f) for s, f in (("off", 3), ("off", 2), ("off", None), ("off", 1), ("on", 1), ("on", 2), ("on", 3))]

@@ -37,7 +37,7 @@ def methode() -> str:
         '<h2 class="actu-label" id="t-me">Méthode</h2>'
         '<dl class="cl-met">'
         '<dt>Périmètre</dt><dd>Les actualités des dernières 24 heures, sans la culture ni le sport.</dd>'
-        '<dt>Une nouvelle</dt><dd>Un modèle de langage lui donne sa note\u00a0: 1 très inquiétante, 3 inquiétante, 5 neutre ou partagée, 7 rassurante, 9 très rassurante.</dd>'
+        '<dt>Une nouvelle</dt><dd>Un modèle de langage lui donne sa note\u00a0: 1 très inquiétante, 3 inquiétante, 5 neutre ou mitigée, 7 rassurante, 9 très rassurante.</dd>'
         f'<dt>Un jour, un domaine</dt><dd>La moyenne de ses nouvelles. Les plus reprises par les médias comptent davantage (jusqu’à {climat.PLAFOND_MEDIAS} médias).</dd>'
         f'<dt>Prudence</dt><dd>Moins de {MIN_PAR_THEME} nouvelles\u00a0: pas de note. Moins d’un point d’écart\u00a0: rien à conclure.</dd>'
         '</dl>'
@@ -468,7 +468,7 @@ def generales(histo: dict | None, jours: list[str]) -> dict:
     return out
 
 
-ECHELLE = (("Alarmant", "0 à 2"), ("Inquiétant", "3 et 4"), ("Partagé", "5"), ("Rassurant", "6 et 7"), ("Excellent", "8 à 10"))
+ECHELLE = (("Alarmant", "0 à 2"), ("Inquiétant", "3 et 4"), ("Mitigé", "5"), ("Rassurant", "6 et 7"), ("Excellent", "8 à 10"))
 
 
 def echelle() -> str:

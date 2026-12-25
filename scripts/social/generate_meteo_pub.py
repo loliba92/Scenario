@@ -258,7 +258,7 @@ h1{font:900 64px/1.08 Fraunces,serif;letter-spacing:-.5px;text-shadow:0 3px 24px
                 f'{picto(rang_du_temps(x["s"]), 124)}'
                 f'<span style="font:900 150px/1 Fraunces,serif;letter-spacing:-5px;white-space:nowrap">{x["g"]}<span style="font:600 42px Inter;letter-spacing:0;opacity:.8">/10</span></span></div>'
                 + f'<div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:16px;margin:20px 0 20px">{"".join(carte({**t, "sens": None} if neutre else t) for t in x["titres"][:MAX_PAR_PAGE])}</div>'
-                + pied('<span>5/10 = partagé</span>' if neutre else '<span style="font:600 27px Inter"><span style="color:#7fb2ff">▼</span> inquiète &nbsp; <span style="color:#ffd36b">▲</span> rassure &nbsp;·&nbsp; 5/10 = partagé</span>').replace('class="pied"', 'class="pied" style="margin-top:0"'))
+                + pied('<span>5/10 = mitigé</span>' if neutre else '<span style="font:600 27px Inter"><span style="color:#7fb2ff">▼</span> inquiète &nbsp; <span style="color:#ffd36b">▲</span> rassure &nbsp;·&nbsp; 5/10 = mitigé</span>').replace('class="pied"', 'class="pied" style="margin-top:0"'))
 
     communes = page_commune(c)
 
