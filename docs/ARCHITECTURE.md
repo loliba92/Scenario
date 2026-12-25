@@ -573,6 +573,9 @@ prompt de la routine** (nouvel item ajouté chaque jour : titre, lien, date,
 description au format teaser) — voir `docs/routine-prompt.md`, étape technique
 7. Ce même flux alimente désormais la **newsletter** (Buttondown, RSS-to-email,
 plan payant) en plus d'Instagram.
+   Depuis le 25 décembre 2026, le corps de l'email (champ `<description>`) est écrit par `scripts/edition/lettre.py` : le scénario du jour,
+   la question posée, les faits, les trois scénarios avec leur probabilité, puis au plus cinq actualités importantes des dernières 24 heures,
+   jamais reprises d'une des trois lettres précédentes. Rien à régler chez Buttondown.
 
 **[EN COURS le 11 août] Image visible dans la newsletter Buttondown —
 deux tentatives, aucune concluante pour l'instant.** Constat de
