@@ -367,9 +367,7 @@ class AffichageTest(unittest.TestCase):
         self.assertNotIn("/10", h)                              # la note du jour ouvre la page : elle n'est pas répétée ici
 
     def test_la_raison_de_la_note_ne_la_contredit_jamais(self):
-        self.assertEqual(c.raison({"score": 37, "nb": 95, "inquietent": 52, "rassurent": 21}), "Sur 95 nouvelles, 52 inquiètent et 21 rassurent.")
-        self.assertEqual(c.raison({"score": 70, "nb": 9, "inquietent": 1, "rassurent": 6}), "Sur 9 nouvelles, 6 rassurent et 1 inquiète.")
-        self.assertEqual(c.raison({"score": 37, "nb": 9, "inquietent": 3, "rassurent": 6}), c.meteo(37)[2])
+        self.assertEqual(c.raison({"score": 37, "nb": 95, "inquietent": 52, "rassurent": 21}), "95 nouvelles")
         self.assertEqual(c.raison({"score": 37}), c.meteo(37)[2])
 
     def test_une_frappe_ne_rassure_jamais(self):

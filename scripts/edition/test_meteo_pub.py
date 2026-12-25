@@ -37,7 +37,7 @@ class ContenuTest(unittest.TestCase):
     def test_une_page_par_zone_qui_a_ses_nouvelles(self):
         titres = [{"id": str(n), "sens": "off", "titre": f"Nouvelle {n}"} for n in range(3)]
         zone = {"g": 1, "i": "x", "t": "Tempête", "s": 10, "v": 1}
-        c = {"jour": "jeudi 24 décembre", "score": 40, "raison": "Sur 9 nouvelles, 6 inquiètent et 2 rassurent.", "tuiles": [{"nom": "France", **zone, "titres": titres}, {"nom": "Monde", **zone, "titres": titres[:1]}]}
+        c = {"jour": "jeudi 24 décembre", "score": 40, "raison": "9 nouvelles", "tuiles": [{"nom": "France", **zone, "titres": titres}, {"nom": "Monde", **zone, "titres": titres[:1]}]}
         pages = m.pages(c)
         self.assertEqual(len(pages), 3)      # Monde, une seule nouvelle sans photo : pas de page ; la légende vient en deuxième
         for nom in ("Alarmant", "Inquiétant", "Mitigé", "Rassurant", "Excellent", "6 et 7"):
@@ -61,7 +61,7 @@ class ContenuTest(unittest.TestCase):
         photo = "data:image/jpeg;base64,x"
         autres = [{"id": f"{d}{n}", "sens": None, "domaine": d, "titre": f"{d} {n}", "source": d, **({"photo": photo} if n else {})}
                   for d in ("Culture", "Tech", "Sport") for n in range(3)]
-        c = {"jour": "jeudi 24 décembre", "score": 40, "raison": "Sur 9 nouvelles, 6 inquiètent et 2 rassurent.", "tuiles": [{"nom": "France", **zone}, {"nom": "Monde", **zone}], "autres": autres}
+        c = {"jour": "jeudi 24 décembre", "score": 40, "raison": "9 nouvelles", "tuiles": [{"nom": "France", **zone}, {"nom": "Monde", **zone}], "autres": autres}
         self.assertEqual([t["titre"] for t in m.page_commune(c)], ["Culture 1", "Culture 2", "Tech 1", "Sport 1"])      # quatre, toutes illustrées
         pages = m.pages(c)
         self.assertEqual(len(pages), 3)
