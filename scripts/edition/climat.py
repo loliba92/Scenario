@@ -277,6 +277,14 @@ def position_risque(it: dict) -> int | None:
     return None if n is None else n * 10
 
 
+# « L'armée frappe un bateau » : le fait est violent, même si le modèle s'est trompé (25 décembre 2026 : une frappe classée parmi ce qui rassure).
+FAIT_VIOLENT = re.compile(r"(?<![a-z])(?:(?:frappe|bombarde)(?:nt)?|(?:a|ont) (?:frappe|bombarde)) (?:l'|(?:un|une|des|du|de|le|la|les|\d+)(?![a-z]))")
+
+
+def fait_violent(it: dict) -> bool:
+    return bool(FAIT_VIOLENT.search(_norm(it.get("titre_fr") or it.get("titre") or "")))
+
+
 def classer(fiches: list[dict], cache: dict | None = None, corrections: dict | None = None) -> int:
     """Pose `climat` ({sens, importance, facteur}) sur chaque fiche. Priorité : correction manuelle, puis avis du modèle (`cache`), puis mots-clés
     en secours. Une correction « neutre » retire le sujet du calcul. Renvoie le nombre de fiches classées."""
@@ -293,6 +301,8 @@ def classer(fiches: list[dict], cache: dict | None = None, corrections: dict | N
             r = {"sens": cache[it["id"]]["sens"], "facteur": "avis du modèle"}
             if _force(cache[it["id"]].get("force")):
                 r["force"] = cache[it["id"]]["force"]
+            if r["sens"] == "on" and fait_violent(it):
+                r = {**r, "sens": "off", "facteur": "fait violent"}
         else:
             r = _sens_mots_cles(it)
         if r:
@@ -477,11 +487,12 @@ def _jour_court(iso: str) -> str:
 
 # Le temps est l'image de la note affichée : 0 à 2 tempête, 3 et 4 averses, 5 variable, 6 et 7 soleil voilé, 8 à 10 grand soleil.
 # Même découpage dans « On rembobine » (actualite.py, METEO du lecteur).
-METEO = [(25, "⛈️", "Tempête sur l’actualité", "Les nouvelles sont très inquiétantes."),
-         (45, "🌧️", "Averses sur l’actualité", "Les nouvelles inquiètent plus qu’elles ne rassurent."),
-         (55, "⛅", "Temps variable", "Les nouvelles sont mitigées, entre inquiétude et espoir."),
-         (75, "🌤️", "Soleil voilé sur l’actualité", "Les nouvelles rassurent plus qu’elles n’inquiètent."),
-         (101, "☀️", "Grand soleil", "Les nouvelles sont très rassurantes.")]
+# Un seul mot par temps, partout (demande du propriétaire, 25 décembre 2026 : la légende disait « Mitigé », les cases « Temps variable »).
+METEO = [(25, "⛈️", "Alarmant", "Les nouvelles sont très inquiétantes."),
+         (45, "🌧️", "Inquiétant", "Les nouvelles inquiètent plus qu’elles ne rassurent."),
+         (55, "⛅", "Mitigé", "Les nouvelles sont mitigées, entre inquiétude et espoir."),
+         (75, "🌤️", "Rassurant", "Les nouvelles rassurent plus qu’elles n’inquiètent."),
+         (101, "☀️", "Excellent", "Les nouvelles sont très rassurantes.")]
 
 
 # Photo de fond de chaque temps (assets/meteo, photos Pexels libres de droits) : fichier et photographe, dans l'ordre de METEO.

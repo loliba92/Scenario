@@ -72,10 +72,11 @@ def dessin(semaine: list[dict], *, largeur: int = 1080, hauteur: int = 720, gauc
         teinte = ",".join(str(round(a + (b - a) * t)) for a, b in zip(rvb("#6fb1ff"), rvb("#ff8a5c")))
         voile += f'<path d="{trace([a + (b - a) * q for a, b, q in zip(*trame, part)])}" stroke="rgb({teinte})"/>'
     ondes = "".join(f'<path d="{trace(o)}" stroke="{c}" stroke-width="{T(ep)}"/>' for o, c, ep in ((france, COURBES[1][0], 5), (monde, COURBES[2][0], 5), (tout, COURBES[0][0], 9)))
-    # Le repère « 5 » est à 4,5, là où la note affichée devient 5 (25 décembre 2026 : une France à 5 était tracée sous la ligne).
-    seuil = climat.SEUIL_INQUIET
-    milieu = (f'<path d="M{x(0)} {y(seuil):.0f}H{x(6)}" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="2 12"/>'
-            f'<text x="{x(0) - 30}" y="{y(seuil) + E(9):.0f}" text-anchor="end" font-size="{E(26)}" fill="#b9c4d4">5</text>') if bas <= seuil <= haut else ""
+    # Le repère « 5 » est une bande, de 4,5 à 5,5 : tout point noté 5 est dedans, tout autre point est dehors (25 décembre 2026 : avec une
+    # simple ligne, un 5 pouvait se trouver nettement au-dessus ou au-dessous).
+    b1, b2 = max(climat.SEUIL_INQUIET, bas), min(climat.SEUIL_RASSURE, haut)
+    milieu = (f'<rect x="{x(0) - 14}" y="{y(b2):.0f}" width="{x(6) - x(0) + 28}" height="{y(b1) - y(b2):.0f}" rx="12" fill="#fff" fill-opacity=".09"/>'
+              f'<text x="{x(0) - 30}" y="{(y(b1) + y(b2)) / 2 + E(9):.0f}" text-anchor="end" font-size="{E(26)}" fill="#b9c4d4">5</text>') if b2 > b1 else ""
     bouts = sorted([y(o[-1]), nom, c] for o, (c, _, nom) in zip((tout, france, monde), COURBES))
     fins = "".join(f'<circle cx="{x(6)}" cy="{o:.0f}" r="{T(11)}" fill="{c}" stroke="{fond}" stroke-width="{T(4)}"/>' for o, _, c in bouts)
     for a, o in zip(bouts, bouts[1:]):                  # deux noms ne se chevauchent jamais
@@ -87,6 +88,8 @@ def dessin(semaine: list[dict], *, largeur: int = 1080, hauteur: int = 720, gauc
     marques = {}
     for g, n, c, dessus in ((*sommet, True), (*creux, False), (*chaud, COURBES[0][0], True), (*froid, COURBES[0][0], True)):
         if climat.note(g) not in {climat.note(vu) for vu, _ in marques}:          # une même note n'est écrite qu'une fois
+            if dessus and g < climat.SEUIL_INQUIET and milieu and y(g) - 26 - E(44) < y(b1):      # un 4 ne s'écrit pas dans la bande du 5
+                dessus = False
             marques[(g, n)] = (c, dessus)
     reperes = "".join(f'<circle cx="{x(n)}" cy="{y(g):.0f}" r="{T(10)}" fill="{fond}" stroke="{c}" stroke-width="{T(5)}"/>'
                       + (f'<text x="{x(n) - 22}" y="{y(g) + E(14):.0f}" text-anchor="end"' if n == 0 else f'<text x="{x(n)}" y="{y(g) + (-26 if dessus else 12 + E(44)):.0f}"')

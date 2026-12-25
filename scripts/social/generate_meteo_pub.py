@@ -226,15 +226,13 @@ h1{font:900 64px/1.08 Fraunces,serif;letter-spacing:-.5px;text-shadow:0 3px 24px
                 f'<div style="font:700 44px Inter">{e(x["nom"])}</div>'
                 f'<div style="display:flex;align-items:center;justify-content:space-between;height:170px">'
                 f'<span style="font:900 160px/1 Fraunces,serif;letter-spacing:-6px;white-space:nowrap;margin-left:-4px">{x["g"]}<span style="font:600 44px Inter;letter-spacing:0;opacity:.8">/10</span></span>'
-                f'{picto(rang_du_temps(x["s"]), 130)}</div>'
-                f'<div data-fit style="font:600 36px Inter;white-space:nowrap;overflow:hidden">{e(x["t"])}</div></div>')
+                f'{picto(rang_du_temps(x["s"]), 130)}</div></div>')
 
     colonnes = "".join(
         f'<div style="flex:1;min-width:0;padding:22px 26px 20px;{"border-left:2px solid #e3e8ef;" if n else ""}">'
         f'<div data-fit style="font:700 32px Inter;white-space:nowrap;overflow:hidden">{e(x["nom"])}</div>'
         f'<div style="display:flex;align-items:center;gap:14px;margin-top:4px">{picto(rang_du_temps(x["s"]), 66, "#8fa3b8", "#2f7fd6")}'
-        f'<span style="font:900 80px/1.15 Fraunces,serif;white-space:nowrap;color:{_couleur(x["s"])}">{x["g"]}<span style="font:600 26px Inter;color:#5b6b7d">/10</span></span></div>'
-        f'<div data-fit style="font:600 25px Inter;color:#5b6b7d;white-space:nowrap;overflow:hidden">{e(x["t"])}</div></div>'
+        f'<span style="font:900 80px/1.15 Fraunces,serif;white-space:nowrap;color:{_couleur(x["s"])}">{x["g"]}<span style="font:600 26px Inter;color:#5b6b7d">/10</span></span></div></div>'
         for n, x in enumerate(c["tuiles"][2:5]))
     domaines = f'<div style="display:flex;margin-top:20px;background:#fff;color:#16202e;border-radius:32px">{colonnes}</div>' if colonnes else ""
     echelle = (f'<div style="display:flex;align-items:center;gap:20px;margin:24px 0 26px;font:600 24px Inter;color:#b9c4d4;white-space:nowrap">'
@@ -263,19 +261,19 @@ h1{font:900 64px/1.08 Fraunces,serif;letter-spacing:-.5px;text-shadow:0 3px 24px
     def tendance(x):
         if not x.get("v"):                      # moins d'un point d'écart : rien à conclure
             return ""
-        return f' · {"+" if x["v"] > 0 else "−"}{abs(x["v"])} depuis hier'
+        return f'{"+" if x["v"] > 0 else "−"}{abs(x["v"])} depuis hier'
 
     def zone(x):
         """Une page : la note sur un bandeau uni, puis les nouvelles, toutes au même format, chacune avec sa photo."""
-        neutre = x["nom"] == "Politique"          # jamais « rassure » ou « inquiète » sur une nouvelle politique, comme dans le Reel : Scénario ne prend pas parti
+        sous = " · ".join(filter(None, (x["t"], tendance(x))))
         return (tete + marque
-                + f'<div style="display:flex;align-items:center;gap:30px;margin-top:20px;padding:24px 34px;border-radius:32px;background:{_couleur(x["s"])}">'
+                + f'<div style="display:flex;align-items:center;gap:30px;min-height:190px;margin-top:20px;padding:24px 34px;border-radius:32px;background:{_couleur(x["s"])}">'
                 f'<div style="flex:1;min-width:0"><h1 data-fit style="font-size:72px;line-height:1.35;white-space:nowrap;overflow:hidden;text-shadow:none">{e(x["nom"])}</h1>'
-                f'<div style="margin-top:10px;font:600 36px Inter;white-space:nowrap">{e(x["t"])}{e(tendance(x))}</div></div>'
+                + (f'<div style="margin-top:10px;font:600 36px Inter;white-space:nowrap">{e(sous)}</div>' if sous else "") + '</div>'
                 f'{picto(rang_du_temps(x["s"]), 124)}'
                 f'<span style="font:900 150px/1 Fraunces,serif;letter-spacing:-5px;white-space:nowrap">{x["g"]}<span style="font:600 42px Inter;letter-spacing:0;opacity:.8">/10</span></span></div>'
-                + f'<div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:16px;margin:20px 0 20px">{"".join(carte({**t, "sens": None} if neutre else t) for t in x["titres"][:MAX_PAR_PAGE])}</div>'
-                + pied('<span>5/10 = mitigé</span>' if neutre else '<span style="font:600 27px Inter"><span style="color:#7fb2ff">▼</span> inquiète &nbsp; <span style="color:#ffd36b">▲</span> rassure &nbsp;·&nbsp; 5/10 = mitigé</span>').replace('class="pied"', 'class="pied" style="margin-top:0"'))
+                + f'<div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:16px;margin:20px 0 20px">{"".join(carte(t) for t in x["titres"][:MAX_PAR_PAGE])}</div>'
+                + pied('<span style="font:600 27px Inter"><span style="color:#7fb2ff">▼</span> inquiète &nbsp; <span style="color:#ffd36b">▲</span> rassure</span>').replace('class="pied"', 'class="pied" style="margin-top:0"'))
 
     communes = page_commune(c)
 
@@ -289,7 +287,8 @@ h1{font:900 64px/1.08 Fraunces,serif;letter-spacing:-.5px;text-shadow:0 3px 24px
                 + pied('<span></span>').replace('class="pied"', 'class="pied" style="margin-top:0"'))
 
     zones = [zone(x) for x in c["tuiles"] if len(x["titres"]) >= MIN_PAR_PAGE] + ([autres()] if communes else [])
-    zones.append(tete + marque + legende_meteo() + pied("<span></span>").replace('class="pied"', 'class="pied" style="margin-top:0"'))
+    # La légende vient en deuxième, avant les cartes notées (demande du propriétaire, 25 décembre 2026).
+    zones.insert(0, tete + marque + legende_meteo() + pied("<span></span>").replace('class="pied"', 'class="pied" style="margin-top:0"'))
     return [un, *zones] + ([tete + marque + semaine(c["semaine"]) + pied("<span>Rien n’est écrit à l’avance.</span>").replace('class="pied"', 'class="pied" style="margin-top:0"')]
                            if ondes.complete(c.get("semaine")) else [])
 

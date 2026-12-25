@@ -276,7 +276,7 @@ def par_theme(donnees: dict) -> str:
         dedans = (f'<span class="th-ico" aria-hidden="true">{climat.icone(ico)}</span><strong>{e(l["theme"])}</strong>'
                   f'<b>{climat.note_html(l["score"])}</b>{_tendance(l["tendance"])}<span class="th-nb">{_nb_actus(l)}</span>')
         chemin = f'dossiers/{themes.slug(l["theme"])}.html'
-        aria = f'{l["theme"]} : {climat.note(l["score"])} sur 10, {titre.replace(" sur l’actualité", "").lower()}'
+        aria = f'{l["theme"]} : {climat.note(l["score"])} sur 10, {titre.lower()}'
         cartes.append(f'<li><a class="th-c" href="{e(chemin)}" aria-label="{e(aria)}">{dedans}</a></li>' if (a.ROOT / chemin).exists()
                       else f'<li><span class="th-c">{dedans}</span></li>')
     return ('<section class="actu-bloc" id="themes" aria-labelledby="t-th"><div class="wrap">'
@@ -362,7 +362,7 @@ def donnees_domaines(donnees: dict, nouvelles: int = 3) -> dict:
             its.sort(key=lambda it: -_poids(it))
             s = climat.moyenne(its)
             ico, titre, _phrase = climat.meteo(s)
-            jour[cle] = {"s": s, "g": climat.note(s), "i": ico, "t": titre.replace(" sur l’actualité", ""), "n": len(its), "p": sum(map(_poids, its)),
+            jour[cle] = {"s": s, "g": climat.note(s), "i": ico, "t": titre, "n": len(its), "p": sum(map(_poids, its)),
                          **{c: [[it["id"], climat.titre_lisible(it)]
                                 for it in its if climat.cote_de(it) == c][:nouvelles] for c in ("off", "on")}}
         if jour:
@@ -478,7 +478,7 @@ def generales(histo: dict | None, jours: list[str]) -> dict:
     return out
 
 
-ECHELLE = (("Alarmant", "0 à 2"), ("Inquiétant", "3 et 4"), ("Mitigé", "5"), ("Rassurant", "6 et 7"), ("Excellent", "8 à 10"))
+ECHELLE = tuple(zip((m[2] for m in climat.METEO), ("0 à 2", "3 et 4", "5", "6 et 7", "8 à 10")))         # le mot de chaque temps et ses notes
 
 
 def echelle(icone: str = "") -> str:

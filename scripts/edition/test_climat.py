@@ -368,6 +368,15 @@ class AffichageTest(unittest.TestCase):
         self.assertEqual(c.raison({"score": 37, "nb": 9, "inquietent": 3, "rassurent": 6}), c.meteo(37)[2])
         self.assertEqual(c.raison({"score": 37}), c.meteo(37)[2])
 
+    def test_une_frappe_ne_rassure_jamais(self):
+        def cote(titre):
+            it = {"id": "x", "titre_fr": titre, "medias": ["a"], "domaine": "international"}
+            c.classer([it], {"x": {"empreinte": c._empreinte(it), "v": c.VERSION_AVIS, "sens": "on", "force": 2}})
+            return c.cote_de(it)
+        self.assertEqual(cote("L'armée américaine frappe un bateau de drogue dans le Pacifique, trois survivants"), "off")
+        self.assertEqual(cote("Trump écarte un plan d'attaque immédiat contre l'Iran"), "on")
+        self.assertEqual(cote("Fin des frappes sur Kiev"), "on")
+
     def test_mitige_et_rassurant_ne_se_confondent_pas(self):
         self.assertIn('class="brume"', c.icone(c.meteo(60)[0]))
         self.assertEqual([c.icone(m[1]) for m in c.METEO if m[1] != "🌤️"], ["⛈️", "🌧️", "⛅", "☀️"])
