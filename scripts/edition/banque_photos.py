@@ -42,7 +42,8 @@ def sujet_de(titre: str, banque: dict) -> str | None:
         if s.get("sauf") and re.search(s["sauf"], titre, re.I):
             continue
         places = [m.start() for mot in s["mots"] for m in [re.search(rf"(?<!\w){re.escape(mot)}(?!\w)", titre)] if m]
-        if places:
+        # Un thème cité tard dans le titre n'est que le décor : une rue d'Ukraine ne dit rien de SpaceX ni de la prière du pape (25 décembre 2026).
+        if places and (s["type"] != "theme" or min(places) <= len(titre) / 3):
             trouves.append((RANGS[s["type"]], min(places), nom))
     return min(trouves)[2] if trouves else None
 

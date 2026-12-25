@@ -65,10 +65,11 @@ def choisir(c: dict, items: dict) -> list[tuple[dict, dict]]:
 def photos(cartes: list, items: dict) -> list:
     """Ajoute à chaque carte sa meilleure photo ; une carte sans photo utilisable est retirée."""
     with tempfile.TemporaryDirectory() as d, ThreadPoolExecutor(6) as fils:
+        prises: set = set()                   # une photo ne sert qu'une fois par vidéo
         def une(n):
             t = cartes[n][1]
             it = copy.deepcopy(items[t["id"]])
-            f = reseaux.meilleure_photo(it, Path(d) / f"{n}.photo")
+            f = reseaux.meilleure_photo(it, Path(d) / f"{n}.photo", prises=prises)
             if f:
                 t["photo"], t["source"] = g._data(f, "image/jpeg"), it.get("image_source") or t["source"]
         list(fils.map(une, range(len(cartes))))
@@ -146,7 +147,7 @@ def texte(c: dict, cartes: list, items: dict) -> str:
     lignes = "\n".join(f"• {titre(t, items[t['id']])}" for _, t in cartes)
     sources = ", ".join(dict.fromkeys(t["source"] for _, t in cartes))
     return g.fr(f"La météo de l'actu, {c['jour']} : {zones['Monde']['g']}/10 dans le monde, {zones['France']['g']}/10 en France\n\n"
-                f"{g.REGLE}\n\n{lignes}\n\nPhotos : {sources}").replace("'", "’")
+                f"{c['raison']}\n\n{g.REGLE}\n\n{lignes}\n\nPhotos : {sources}").replace("'", "’")
 
 
 def _images(lot: tuple) -> None:

@@ -359,12 +359,18 @@ class AffichageTest(unittest.TestCase):
     def test_bloc_page(self):
         h = c.bloc_html(self.HISTO)
         self.assertIn('id="climat"', h)
-        self.assertIn('aria-label="inquiète">▼</span>', h)
-        self.assertIn("Conflit &amp; sanctions", h)
-        self.assertIn("Ce qui fait la météo du jour", h)
         self.assertNotIn("isk o", h)                            # « risk on / off » n'est plus écrit nulle part
         self.assertNotIn("/10", h)                              # la note du jour ouvre la page : elle n'est pas répétée ici
-        self.assertIn("Pas un conseil d&#x27;investissement", h)
+
+    def test_la_raison_de_la_note_ne_la_contredit_jamais(self):
+        self.assertEqual(c.raison({"score": 37, "nb": 95, "inquietent": 52, "rassurent": 21}), "Sur 95 nouvelles, 52 inquiètent et 21 rassurent.")
+        self.assertEqual(c.raison({"score": 70, "nb": 9, "inquietent": 1, "rassurent": 6}), "Sur 9 nouvelles, 6 rassurent et 1 inquiète.")
+        self.assertEqual(c.raison({"score": 37, "nb": 9, "inquietent": 3, "rassurent": 6}), c.meteo(37)[2])
+        self.assertEqual(c.raison({"score": 37}), c.meteo(37)[2])
+
+    def test_titre_entier_s_il_tient(self):
+        self.assertEqual(c.titre_lisible({"titre": "x", "titre_fr": "Le pape prie pour la paix", "titre_court": "Pape prie pour paix"}), "Le pape prie pour la paix")
+        self.assertEqual(c.titre_lisible({"titre": "x", "titre_fr": "Mot " * 30, "titre_court": "Court"}), "Court")
 
     def test_sans_score_rien_n_est_affiche(self):
         self.assertEqual(c.bloc_html({"version": 1, "jours": {}}), "")

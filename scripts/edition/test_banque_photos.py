@@ -26,6 +26,11 @@ class BanqueTest(unittest.TestCase):
             self.assertIsNone(choisir(exclues={"t1.jpg", "t2.jpg"}))
             self.assertIsNone(b.choisir("L’ONU se réunit", self.BANQUE, d / "u.json", d))      # fichier absent : photo du média
 
+    def test_un_theme_cite_en_fin_de_titre_n_est_que_le_decor(self):
+        banque = {"Ukraine": {"type": "theme", "mots": ["Ukraine"], "photos": [{}, {}, {}]}}
+        self.assertEqual(b.sujet_de("L’Ukraine et ses alliés demandent une trêve plus longue", banque), "Ukraine")
+        self.assertIsNone(b.sujet_de("SpaceX reconnaît avoir limité Starlink en Ukraine", banque))
+
     def test_la_banque_du_depot_est_complete(self):
         banque = json.loads(b.BANQUE.read_text(encoding="utf-8"))
         for nom, s in banque.items():

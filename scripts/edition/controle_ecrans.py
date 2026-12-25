@@ -63,7 +63,7 @@ def controler(accueil: str, fil: str, climat: str) -> list[str]:
     # 3. « On rembobine » les contient toutes, dans le même ordre, sans répétition un même jour.
     modele = (re.search(r'<template id="liste-semaine">(.*?)</template>', fil, re.S) or [None, ""])[1]
     lecteur = [(re.search(r'data-id="([^"]*)"', c)[1], re.search(r'data-date="([^"]*)"', c)[1], "data-tete=" in c[:60], texte(re.search(r'<h3 class="nw-titre">(.*?)</h3>', c, re.S)[1]))
-               for c in re.findall(r"<article .*?</article>", modele, re.S)]
+               for c in re.findall(r"<article .*?</article>", modele, re.S) if "data-maison" not in c]
     for i in tete:
         if not any(x[0] == i and x[2] for x in lecteur):
             ecarts.append(f"On rembobine : il manque une actualité de l'accueil ({i[:60]})")
@@ -71,6 +71,11 @@ def controler(accueil: str, fil: str, climat: str) -> list[str]:
         ecarts.append("On rembobine : l'ordre diffère de celui de l'accueil")
     for jour in sorted({x[1] for x in lecteur}, reverse=True):
         ecarts += [f"On rembobine, {jour}, même histoire deux fois : « {x[:50]} » et « {y[:50]} »" for x, y in repetitions([x[3] for x in lecteur if x[1] == jour])]
+    # Nos articles des jours montrés y sont aussi (25 décembre 2026 : ils n'étaient que dans le fil).
+    montres = {x[1] for x in lecteur}
+    for nom, jour in re.findall(r'<article class="fl fl-maison" id="n-dc-([^"]+)" data-date="([^"]+)"', fil):
+        if jour in montres and f'data-id="dc-{nom}"' not in modele:
+            ecarts.append(f"On rembobine : il manque notre article « {nom[:60]} »")
     # 4. La même note partout.
     donnees = re.search(r'<script type="application/json" id="climat-jours">(.*?)</script>', fil, re.S)
     jours = json.loads(donnees[1]) if donnees else {}

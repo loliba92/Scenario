@@ -377,10 +377,15 @@ def retenable(g):
 # points de « diversité de pays » : sans ces places, il restait dehors.
 PLACES_FRANCE = 20
 SCORE_MIN_FRANCE = 45
-PARLE_DE_FRANCE = re.compile(r"\b(?:France|[Ff]rançais(?:e|es)?|Paris(?:ien\w*)?|Macron|Matignon|Élysée|Assemblée nationale|Lecornu|Marseille|Lyon|Toulouse|"
+DEPARTEMENTS = ("Seine-Saint-Denis|Hauts-de-Seine|Val-de-Marne|Val-d.Oise|Seine-et-Marne|Yvelines|Essonne|Île-de-France|Hauts-de-France|Pas-de-Calais|Bouches-du-Rhône|"
+                "Haute-Garonne|Gironde|Loire-Atlantique|Ille-et-Vilaine|Finistère|Morbihan|Côtes-d.Armor|Seine-Maritime|Alpes-Maritimes|Hérault|Isère|Haute-Savoie|"
+                "Bas-Rhin|Haut-Rhin|Meurthe-et-Moselle|Puy-de-Dôme|Pyrénées-Atlantiques|Pyrénées-Orientales|Dordogne|Vendée|Maine-et-Loire|Indre-et-Loire|"
+                "Occitanie|Normandie|Nouvelle-Aquitaine|Auvergne|Alsace|Polynésie française|Wallis-et-Futuna|Saint-Pierre-et-Miquelon")
+PARLE_DE_FRANCE = re.compile(rf"\b(?:{DEPARTEMENTS}|\w+\.gouv\.fr|"
+                    r"France|[Ff]rançais(?:e|es)?|Paris(?:ien\w*)?|Macron|Matignon|Élysée|Lecornu|Marseille|Lyon|Toulouse|"
                     r"Nantes|Lille|Bordeaux|Strasbourg|Corse|Bretagne|Mayotte|Guadeloupe|Martinique|Guyane|La Réunion|Nouvelle-Calédonie|SNCF|EDF|"
                     r"Le Pen|Mélenchon|Bardella|LFI|Bercy|[Pp]résidentielle 2027|Glucksmann|Retailleau|Attal|Édouard Philippe|Darmanin|Wauquiez|"
-                    r"Ruffin|Zemmour|Bayrou|Hollande|Sarkozy|Lisnard|Barrot|préfecture|préfet)\b")
+                    r"Ruffin|Zemmour|Bayrou|Hollande|Sarkozy|Lisnard|Barrot)\b")
 
 
 def concerne_la_france(groupe):
