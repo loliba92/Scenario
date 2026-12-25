@@ -416,7 +416,8 @@ def meilleure_photo(it: dict, dest: Path, telecharger=None, lire=None, seule=une
             lire = lambda u: ""                              # noqa: E731
     hommage = est_hommage(it)                                # décès : une seule personne sur la photo, sinon pas de photo
     retenue = telecharger(photo_grande(photo_de(it)), dest)
-    if retenue and hommage and not seule(dest):
+    from point_focal import texte_incruste                    # jamais une photo avec le titre ou le logo d'un média dessus
+    if retenue and (texte_incruste(dest) or hommage and not seule(dest)):
         retenue = None
         dest.unlink(missing_ok=True)
     note = note_photo(dest) if retenue else 99.0
@@ -430,7 +431,7 @@ def meilleure_photo(it: dict, dest: Path, telecharger=None, lire=None, seule=une
         if not a.image_valable(url) or not telecharger(photo_grande(url), essai):
             continue
         n = note_photo(essai) * (3 if "overlay" in url else 1)
-        if n < note * 0.8 and (not hommage or seule(essai)):   # il faut un vrai gain pour changer de photo
+        if n < note * 0.8 and not texte_incruste(essai) and (not hommage or seule(essai)):   # il faut un vrai gain pour changer de photo
             essai.replace(dest)
             retenue, note = dest, n
             it["image"], it["image_source"] = url, lien.get("source") or ""

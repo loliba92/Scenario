@@ -43,6 +43,8 @@ jobs:
 
       - name: Fabriquer la vidéo
         if: inputs.fabrique == ''
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}      # contrôle des photos (titre ou logo d'un média posé dessus)
         run: |
           pip install beautifulsoup4 pillow numpy "opencv-python-headless<4.12" playwright
           python3 -m playwright install --with-deps chromium

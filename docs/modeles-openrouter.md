@@ -214,6 +214,8 @@ dans `scripts/edition/actualite.py` ; la recherche tourne à chaque passage (env
 
 ## Photo d'un décès : une seule personne (23 décembre 2026)
 
+Gemini (`google/gemini-3.7-flash`, `point_focal.texte_incruste`, demande du propriétaire du 25 décembre 2026) regarde chaque photo de média avant sa publication sur les réseaux (actualités, carrousel, Reel) : titre, bandeau ou logo ajouté = photo écartée, celle d’un autre article du même sujet la remplace. DeepSeek ne lit pas les images.
+
 Gemini (`google/gemini-3.7-flash`, `point_focal.nombre_de_personnes`) compte les personnes sur les photos des seuls décès publiés
 sur les réseaux (la détection locale manque les profils). Quelques appels par décès.
 
