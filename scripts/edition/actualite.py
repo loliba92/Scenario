@@ -863,7 +863,7 @@ def prompt_classement(lot: list[dict]) -> str:
         "Range chaque nouvelle dans UNE zone et UN domaine, toujours les deux. Juge le fait lui-même, pas le décor ni le média qui en parle.\n\n"
         "\"zone\" :\n"
         "- \"france\" : le fait se passe en France (outre-mer compris), ou il touche directement des Français, une entreprise française, "
-        "l'État français ou la politique française ;\n"
+        "l'État français ou la politique française. Un groupe étranger reste \"monde\", même s'il possède une marque connue en France ;\n"
         "- \"monde\" : tout le reste, y compris une étude ou une technologie sans lien avec la France.\n\n"
         "\"domaine\", le premier qui convient :\n"
         "- \"politique-institutions\" : guerre, armée, attentat, diplomatie, gouvernement, élection, loi, dirigeants, manifestation politique ;\n"
