@@ -123,6 +123,38 @@ class Automatique(unittest.TestCase):
         self.assertIn("refusé", texte)
         self.assertEqual((reglage["dernier_essai"], reglage["erreurs"], reglage["actif"]), ("2026-12-24", [], True))
 
+    def test_apres_un_refus_le_passage_suivant_essaie_un_autre_sujet(self):
+        essais = []
+        sujets = [{"id": str(i), "titre": titre, "date": "2026-12-24", "importance_note": 5, "domaine_slug": "tech", "source": "A, B, C",
+                   "liens": [f"https://{m}.fr/{i}" for m in "abc"]} for i, titre in enumerate((
+                       "Trêve hivernale fragile", "Puces électroniques interdites", "Médicament pancréas autorisé", "Budget sénatorial rejeté", "Tarif ferroviaire augmenté"))]
+        (self.racine / "actualites.json").write_text(json.dumps(sujets), encoding="utf-8")
+        self.reglage.write_text('{"actif": true}', encoding="utf-8")
+        with mock.patch.multiple(d, REGLAGE=self.reglage, ACTUALITES=self.racine / "actualites.json", choisir=lambda liste, *_: liste[0],
+                                 classer=lambda liste, *_: liste[::-1], lire_sources=lambda liens: [{"url": u, "texte": "t"} for u in liens],
+                                 depense_du_jour=lambda *_: 0.3, produire=lambda s, *_: essais.append(s["id"]) or {"statut": "refusé", "motif": "x"}), \
+                mock.patch.object(p, "index", lambda *_: []):
+            for _ in range(3):
+                dernier = d.automatique("k", QUAND)
+        self.assertEqual(essais, ["4", "3", "2", "1"])          # deux par passage, quatre par jour, jamais deux fois le même
+        self.assertEqual(dernier, "rien à faire à ce passage")
+
+    def test_les_autres_medias_du_sujet_sont_lus(self):
+        import actualite, veille_flux
+        arts = [{"source": f"M{i}", "media": f"M{i}", "titre": "Un médicament autorisé en France", "lien": f"https://m{i}.fr/1"} for i in range(15)]
+        lire = veille_flux.a_lire(arts + [dict(arts[0], lien="https://m0.fr/2"), dict(arts[1], media="X", lien="http://x.fr/1")])
+        self.assertEqual((len(lire), lire[0]), (12, "https://m0.fr/1"))
+        fiche = actualite.construire_item({"id": "a", "titre_brut": arts[0]["titre"], "articles": arts[:3], "a_lire": lire, "medias": []}, [], [], "2026-12-25")
+        self.assertEqual((len(fiche["liens"]), len(fiche["a_lire"])), (3, 12))
+        self.assertEqual(len(d.liens_du_sujet({"id": "a", "titre": "x", "liens": [l["url"] for l in fiche["liens"]], "a_lire": lire}, [])), 12)
+
+    def test_classement_des_sujets(self):
+        liste = [{"titre": t} for t in "abcd"]
+        with mock.patch.object(d, "demander", lambda *a, **k: {"numeros": [2, 9, 2, "x", 0]}):
+            self.assertEqual([x["titre"] for x in d.classer(liste, "k", [])], ["c", "a", "b", "d"])
+        with mock.patch.object(d, "demander", side_effect=OSError):
+            self.assertEqual(d.classer(liste, "k", []), liste)
+
     def test_budget_du_jour(self):
         for depense, attendu in ((1.2, "1.20 $ déjà dépensés"), (None, "dépense du jour inconnue")):
             texte, reglage = self.lancer(depense_du_jour=lambda *_, x=depense: x)

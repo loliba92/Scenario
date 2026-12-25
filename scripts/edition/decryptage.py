@@ -44,7 +44,8 @@ ACTUALITES = ROOT / "data" / "actualites.json"
 REGLAGE = ROOT / "data" / "decryptage.json"      # {"actif": true} : l'interrupteur de la publication automatique
 HEURE_MIN = 11                                 # pas avant 11 h (Paris) : le passage de 13 h a plus de sources du jour
 DEPENSE_MAX = 0.80                               # $ déjà dépensés dans la journée, toutes tâches confondues : au-delà, pas d'article (budget : 1 € par jour)
-SUJETS_PAR_JOUR = 2                            # essais au plus (un seul article publié), pour borner le coût
+SUJETS_PAR_PASSAGE = 2                         # essais au plus à chaque passage (un seul article publié par jour), pour borner le coût
+SUJETS_PAR_JOUR = 4                            # après un refus, les passages suivants de la journée essaient d'autres sujets
 SPECULATION = re.compile(r"\b(?:pourrai(?:t|ent)|devrai(?:t|ent)|risque(?:nt)? de|laisse présager|interroge(?:nt)? sur|reste à savoir)\b", re.I)
 BROUILLONS = ROOT / "data" / "decryptages" / "brouillons"
 
@@ -274,12 +275,12 @@ mots_du_titre = publication.mots_du_titre
 
 def liens_du_sujet(sujet: dict, items: list[dict]) -> list[str]:
     """Les liens du sujet, plus ceux des fiches du même événement (elles partagent au moins un article source), un par média d'abord."""
-    miens = list(sujet.get("liens") or [])
+    miens = list(sujet.get("liens") or []) + list(sujet.get("a_lire") or [])
     for x in items:
         meme = set(x.get("liens") or []) & set(sujet.get("liens") or []) or (
             x.get("date") == sujet.get("date") and len(mots_du_titre(x) & mots_du_titre(sujet)) >= 3)
         if x["id"] != sujet["id"] and meme:
-            miens += x.get("liens") or []
+            miens += (x.get("liens") or []) + (x.get("a_lire") or [])
     uniques = list(dict.fromkeys(miens))
     premiers = list({media(u): u for u in reversed(uniques)}.values())[::-1]
     return premiers + [u for u in uniques if u not in premiers]
@@ -315,6 +316,24 @@ def choisir(liste: list[dict], cle: str, journal: list) -> dict:
                  "techniques) et qui le concerne le plus. Réponds en JSON {\"numero\": n}.\n\n" + lignes, RELEVEUR, cle, journal=journal)
     n = r.get("numero")
     return liste[n] if isinstance(n, int) and 0 <= n < len(liste) else liste[0]
+
+
+def classer(liste: list[dict], cle: str, journal: list) -> list[dict]:
+    """Les sujets à lire d'abord : ceux qui s'expliquent. Constat du 25 décembre 2026 : seuls les huit premiers sujets étaient ouverts, tous sur
+    la même trêve ou une déclaration, et un nouveau médicament ou une loi sur les puces n'étaient jamais proposés."""
+    if len(liste) < 3:
+        return liste
+    lignes = "\n".join(f"{i}. {x['titre']} — {x.get('resume', '')[:120]}" for i, x in enumerate(liste))
+    try:
+        r = demander("Voici des actualités. Classe les 8 qui méritent le plus un article d'EXPLICATION pour un lecteur français : une règle, une loi, un "
+                     "médicament, une technologie, un mécanisme économique ou institutionnel que l'on comprend mal. Écarte les cérémonies, la météo, les "
+                     "déclarations sans mesure concrète, les bilans d'accident ou de combat et les titres qui mêlent deux sujets. Une seule actualité par "
+                     "affaire. Réponds en JSON {\"numeros\": [n, …]}, le meilleur d'abord.\n\n" + lignes, RELEVEUR, cle, journal=journal)
+        rangs = [n for n in dict.fromkeys(r.get("numeros") or []) if isinstance(n, int) and 0 <= n < len(liste)]
+    except Exception as err:  # noqa: BLE001 — sans classement, l'ordre d'importance suffit
+        print(f"classement indisponible ({type(err).__name__})", file=sys.stderr)
+        rangs = []
+    return [liste[n] for n in rangs] + [x for i, x in enumerate(liste) if i not in rangs]
 
 
 RELEVES = (
@@ -586,13 +605,16 @@ def automatique(cle: str, maintenant: dt.datetime | None = None) -> str:
     if not reglage.get("actif"):
         return "inactif"
     publies = publication.index()
-    if maintenant.hour < HEURE_MIN or reglage.get("dernier_essai") == jour or any(p["jour"] == jour for p in publies):
+    tentes = list(reglage.get("tentes") or []) if reglage.get("dernier_essai") == jour else []      # déjà refusés aujourd'hui
+    if maintenant.hour < HEURE_MIN or len(tentes) >= SUJETS_PAR_JOUR or any(p["jour"] == jour for p in publies):
         return "rien à faire à ce passage"
     depense = depense_du_jour(cle)
     if depense is None or depense > DEPENSE_MAX:      # dépense inconnue : on s'abstient aussi ; le passage suivant réessaiera
         return "pas d'article : " + ("dépense du jour inconnue" if depense is None else f"{depense:.2f} $ déjà dépensés aujourd'hui (limite {DEPENSE_MAX:.2f} $)")
     items = json.loads(ACTUALITES.read_text(encoding="utf-8"))
-    liste = [x for x in candidats(items, set(), jour) if not deja_traite(x, publies)]
+    bilan, erreurs, couts = [], [], []
+    ecartes = publies + [{"sujet": x["id"], "sujet_titre": x["titre"]} for x in tentes]
+    liste = classer([x for x in candidats(items, set(), jour) if not deja_traite(x, ecartes)], cle, couts)
     # Lire d'abord (gratuit) : seuls les sujets que l'on peut vraiment recouper sont proposés au modèle.
     lisibles: list[tuple[dict, list[dict]]] = []
     for sujet in liste:
@@ -602,16 +624,16 @@ def automatique(cle: str, maintenant: dt.datetime | None = None) -> str:
             sources = lire_sources(liens_du_sujet(sujet, items))
             if assez_de_medias(sources):
                 lisibles.append((sujet, sources))
-    lisibles.sort(key=lambda x: -len({media(s["url"]) for s in x[1]}))
-    lisibles = lisibles[:4]                       # les mieux recoupés : ce sont eux qui donnent assez de faits confirmés
-    bilan, erreurs, couts = [], [], []
-    for _ in range(SUJETS_PAR_JOUR):
+    lisibles.sort(key=lambda x: -min(len({media(s["url"]) for s in x[1]}), 4))
+    lisibles = lisibles[:4]                       # les mieux recoupés (quatre médias suffisent), puis l'ordre du classement
+    for _ in range(min(SUJETS_PAR_PASSAGE, SUJETS_PAR_JOUR - len(tentes))):
         if not lisibles:
             break
         try:
             sujet = choisir([x for x, _ in lisibles], cle, couts)
             sources = next(t for x, t in lisibles if x is sujet)
             lisibles = [(x, t) for x, t in lisibles if x is not sujet]
+            tentes.append({"id": sujet["id"], "titre": sujet["titre"]})
             fiche = produire(sujet, cle, sources, couts)
             if fiche["statut"] == "brouillon":
                 bilan.append(f"publié : {publication.publier(fiche, sujet)['chemin']}")
@@ -621,7 +643,7 @@ def automatique(cle: str, maintenant: dt.datetime | None = None) -> str:
             bilan.append(f"refusé ({fiche.get('motif')}) : {sujet['titre']}")
         except Exception as err:  # noqa: BLE001 — une panne sur un sujet n'empêche pas d'essayer l'autre
             erreurs.append(f"{type(err).__name__} : {err}"[:160])
-    reglage.update(dernier_essai=jour, bilan=bilan or ([] if erreurs else ["aucun sujet recoupable"]), erreurs=erreurs,
+    reglage.update(dernier_essai=jour, tentes=tentes, bilan=bilan or ([] if erreurs else ["aucun sujet recoupable"]), erreurs=erreurs,
                    cout=round(sum(float(c.get("cout") or 0) for c in couts), 4))
     REGLAGE.write_text(json.dumps(reglage, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return " | ".join(reglage["bilan"] + erreurs)

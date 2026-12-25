@@ -435,6 +435,7 @@ def construire_item(cand: dict, prochains: list[dict], archives: list[dict] | No
         "score": round(float((cand.get("score") or {}).get("total") or 0), 1),
         "medias": list(cand.get("medias") or []),
         "liens": liens[:MAX_LIENS],
+        "a_lire": list(cand.get("a_lire") or []),          # pour le Décryptage seulement, jamais montré
         "extraits": extraits[:3],
         "contexte": coupe_phrase(re.sub(r"\s+", " ", str((cand.get("dossier") or {}).get("contexte") or "")).strip(), RESUME_MAX),
         "recent": cand.get("date_la_plus_recente") or "",
@@ -1306,6 +1307,8 @@ def absorber(gardee: dict, it: dict) -> None:
     gardee["medias"] = sorted(set(gardee.get("medias") or []) | set(it.get("medias") or []))
     vus = {l.get("url") for l in gardee.get("liens") or []}
     gardee["liens"] = ((gardee.get("liens") or []) + [l for l in it.get("liens") or [] if l.get("url") not in vus])[:MAX_LIENS]
+    if gardee.get("a_lire") or it.get("a_lire"):
+        gardee["a_lire"] = list(dict.fromkeys((gardee.get("a_lire") or []) + (it.get("a_lire") or [])))[:20]
     gardee["note"] = max(gardee.get("note") or 0, it.get("note") or 0) or gardee.get("note")
     _rafraichir_date(gardee, it)
     it["doublon_de"] = gardee["id"]
@@ -2641,6 +2644,8 @@ def export_plat(donnees: dict) -> list[dict]:
                 "scenario_existe": existe, "scenario_url": f"archives/{c['date']}.html" if existe else None,
                 "scenario_statut": STATUTS[c["etat"]], "scenario_date": None if ancien else c.get("date"),
             }
+            if it.get("a_lire") and j == donnees["genere_le"]:
+                entree["a_lire"] = it["a_lire"]
             if ancien:
                 entree["scenario_precedent_url"] = f"archives/{c['date']}.html"
             if it.get("trajectoire_impactee"):

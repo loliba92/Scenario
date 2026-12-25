@@ -417,6 +417,16 @@ def identifiant(titre):
 
 # ---------------------------------------------------------------- sortie JSON
 
+def a_lire(articles, maximum=12):
+    """Une adresse par média, douze au plus : matière du Décryptage. Certains médias refusent les lecteurs automatiques ; avec les trois seuls
+    liens montrés au public, un sujet couvert par dix médias restait illisible (25 décembre 2026)."""
+    par_media = {}
+    for a in articles:
+        if (a.get("lien") or "").startswith("https://"):
+            par_media.setdefault(a.get("media") or a.get("source"), a["lien"])
+    return list(par_media.values())[:maximum]
+
+
 def candidats_json(groupes, nb_articles, pannes, nb_sources, aujourdhui, deja_traites=()):
     """Document `data/veille-candidats.json` (schéma décrit dans docs/veille-flux.md)."""
     return {
@@ -441,6 +451,7 @@ def candidats_json(groupes, nb_articles, pannes, nb_sources, aujourdhui, deja_tr
                           "date": a["date"].isoformat() if a["date"] else None, "resume": a["resume"],
                           **({"image": a["image"]} if a.get("image") else {})}
                          for a in g["articles"][:8]],
+            "a_lire": a_lire(g["articles"]),
             "dossier": g.get("dossier"),
         } for g in groupes],
         "deja_traites": [{"titre_brut": g["titre"], "edition_existante": g["deja_traite"]}
