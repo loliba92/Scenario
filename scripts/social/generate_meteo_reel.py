@@ -33,7 +33,6 @@ TEMPS = .48                       # un battement de la musique, en secondes
 MUSIQUE = ROOT / "assets" / "social" / "musique-reel.mp3"      # commence pile sur un battement
 CARTE, FIN = 8, 6                 # durée d'une carte et de la fin, en battements (3,8 s : le temps de lire)
 SENS = {"off": ("#2f7fe0", "Ce qui inquiète"), "on": ("#e8792b", "Ce qui rassure")}
-NEUTRE = ("#5b6b7d", "À retenir")      # politique : jamais « rassure » ou « inquiète », Scénario ne prend pas parti
 
 
 def e(texte) -> str:
@@ -78,7 +77,7 @@ def photos(cartes: list, items: dict) -> list:
 
 def carte(x: dict, t: dict, it: dict) -> str:
     from PIL import Image
-    couleur, libelle = NEUTRE if x["nom"] == "Politique" else SENS["off" if t["sens"] == "off" else "on"]
+    couleur, libelle = SENS["off" if t["sens"] == "off" else "on"]
     im = Image.open(io.BytesIO(base64.b64decode(t["photo"].split(",")[1]))).convert("RGB")
     px, _ = point_focal.visage(im) or point_focal.point_auto(im)
     domaine = x["nom"] not in ("Monde", "France")

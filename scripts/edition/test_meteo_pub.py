@@ -23,10 +23,10 @@ class ContenuTest(unittest.TestCase):
         zone = {"g": 1, "i": "x", "t": "Tempête", "s": 10, "v": 1}
         c = {"jour": "jeudi 24 décembre", "score": 40, "raison": "Sur 9 nouvelles, 6 inquiètent et 2 rassurent.", "tuiles": [{"nom": "France", **zone, "titres": titres}, {"nom": "Monde", **zone, "titres": titres[:1]}]}
         pages = m.pages(c)
-        self.assertEqual(len(pages), 3)      # Monde, une seule nouvelle sans photo : pas de page ; la légende ferme
+        self.assertEqual(len(pages), 3)      # Monde, une seule nouvelle sans photo : pas de page ; la légende vient en deuxième
         for nom in ("Alarmant", "Inquiétant", "Mitigé", "Rassurant", "Excellent", "6 et 7"):
-            self.assertIn(nom, pages[-1])
-        self.assertIn("+1 depuis hier", pages[1])
+            self.assertIn(nom, pages[1])
+        self.assertIn("+1 depuis hier", pages[2])
         self.assertEqual(m.fiche(c, "2026-12-24", len(pages))["images"], 3)
         self.assertIn("France 1/10, Monde 1/10", m.fiche(c, "2026-12-24", 2)["texte"])
         self.assertIn(m.REGLE, m.fiche(c, "2026-12-24", 2)["texte"])          # la note est toujours expliquée
@@ -40,7 +40,7 @@ class ContenuTest(unittest.TestCase):
         self.assertEqual([t["titre"] for t in m.page_commune(c)], ["Culture 1", "Culture 2", "Tech 1", "Sport 1"])      # quatre, toutes illustrées
         pages = m.pages(c)
         self.assertEqual(len(pages), 3)
-        self.assertIn("Culture · Tech · Sport", pages[1])
+        self.assertIn("Culture · Tech · Sport", pages[2])
         self.assertEqual(m.credits(c), "Culture, Tech, Sport")
 
     def test_la_semaine_a_la_meme_echelle_pour_les_trois_zones(self):

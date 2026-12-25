@@ -401,13 +401,13 @@ class RenduTest(unittest.TestCase):
         a._rafraichir_date(vieux, dict(neuf, recent="2026-12-25T08:00:00+00:00"))
         self.assertNotIn("titre_court", vieux)
 
-    def test_importance_et_risque_poses_sur_la_photo(self):
+    def test_le_temps_seul_est_pose_sur_la_photo(self):
         it = dict(self.donnees()["jours"]["2026-12-06"][0], note=5, domaine="economie-entreprises", climat={"sens": "off"})
         carte = a.carte_fil(it, a.dt.date(2026, 12, 6))
         rep = carte[carte.index('class="fl-rep'):carte.index("</figure>")]   # dans la figure : aucune ligne de plus
-        self.assertIn("imp-3", rep)
-        self.assertIn("3/10", rep)
-        self.assertNotIn("/10", a.carte_fil(dict(it, domaine="sport"), a.dt.date(2026, 12, 6)).split('class="fl-rep')[1].split("</figure>")[0])
+        self.assertIn('<span aria-hidden="true">🌧️</span><span class="visually-hidden">Inquiétant, 3 sur 10</span>', rep)
+        self.assertNotIn("/10", rep)
+        self.assertNotIn("fl-rep", a.carte_fil(dict(it, domaine="sport"), a.dt.date(2026, 12, 6)))
 
     def test_drapeaux_et_blocs(self):
         page = a.rendre_page(self.donnees())

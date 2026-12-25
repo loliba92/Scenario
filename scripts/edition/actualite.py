@@ -2411,14 +2411,14 @@ def carte_fil(it: dict, aujourdhui: dt.date, grande: bool = False) -> str:
 
 
 def repere_fil(fig: str, it: dict) -> str:
-    """Importance (barres) et note sur 10 posées en bas de la photo : aucune hauteur ajoutée à la carte."""
-    n = niveau_importance(it)
-    barres = "".join(f'<rect x="{1 + 4 * i}" y="{9 - 3 * i}" width="2.6" height="{3 + 3 * i}" rx=".6"{"" if i < n else " class=\"vide\""}/>'
-                     for i in range(3))
-    sens = (it.get("climat") or {}).get("sens") if it.get("domaine") not in climat.SANS_BANDE else None
-    rk = f'<span class="fl-rk rk-{climat.cote_de(it)}">{note_climat(it)}</span>' if sens in ("on", "off") else ""
-    tags = (f'<span class="fl-rep imp-{n}" title="Importance : {NIVEAUX[n].lower()}"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">{barres}</svg>'
-            f'<span class="visually-hidden">Importance : {NIVEAUX[n].lower()}{", " if rk else ""}</span>{rk}</span>')
+    """Le temps de la nouvelle, seul, en bas de la photo (demande du propriétaire, 25 décembre 2026 : barres, icône et note y étaient illisibles).
+    Rien en culture et en sport."""
+    if it.get("domaine") in climat.SANS_BANDE or (it.get("climat") or {}).get("sens") not in ("on", "off"):
+        return fig
+    n = climat.note_de(it)
+    ico, mot, _ = climat.meteo(n * 10)
+    tags = (f'<span class="fl-rep" title="{mot}, {n} sur 10"><span aria-hidden="true">{climat.icone(ico)}</span>'
+            f'<span class="visually-hidden">{mot}, {n} sur 10</span></span>')
     return fig[:-len("</figure>")] + tags + "</figure>" if fig.endswith("</figure>") else fig + tags
 
 
@@ -2566,13 +2566,10 @@ CSS_FIL = """
   .fl .nw-repli .dm-ic{ width:34px; height:34px; }
   .fl .nw-fig img + figcaption, .fl .nw-fig:has(img) .nw-repli{ display:none; }
   .fl-txt{ grid-area:txt; min-width:0; }
-  .fl-rep{ position:absolute; left:6px; bottom:6px; z-index:1; display:inline-flex; align-items:center; gap:4px; padding:2px 5px; border-radius:5px;
-    background:rgba(10,9,7,.72); color:#e9e4d8; font-family:"JetBrains Mono",monospace; font-size:.52rem; letter-spacing:.04em; text-transform:uppercase; line-height:1.3; }
+  .fl-rep{ position:absolute; left:6px; bottom:6px; z-index:1; display:inline-flex; align-items:center; padding:3px 6px; border-radius:7px;
+    background:rgba(10,9,7,.72); font-size:1.05rem; line-height:1.2; }
   .fl-rep .visually-hidden{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
-  .fl-rep svg{ width:10px; height:10px; fill:currentColor; flex:none; } .fl-rep svg .vide{ opacity:.3; }
-  .fl-rep.imp-3 svg{ color:var(--gold); }
-  .fl-rk.rk-on{ color:var(--gold); }
-  .fl-grande .fl-rep{ left:10px; bottom:10px; font-size:.6rem; padding:3px 7px; } .fl-grande .fl-rep svg{ width:12px; height:12px; }
+  .fl-grande .fl-rep{ left:10px; bottom:10px; font-size:1.35rem; padding:4px 8px; }
   .fl-t{ margin:0 0 8px; font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:1.08rem; line-height:1.3; color:var(--paper); }
   .fl-src{ margin:0; font-size:.82rem; color:var(--paper-dim); }
   .fl-src b{ color:var(--paper); font-weight:600; }
@@ -2795,11 +2792,11 @@ JS_LECTEUR = """<script>
   function couleur(p) { var bleu = [47, 111, 224], dore = [230, 176, 74]; return 'rgb(' + bleu.map(function (b, k) { return Math.round(b + (dore[k] - b) * p / 100); }).join(',') + ')'; }
   // La note du jour (0 à 10) et son temps : bleu quand les nouvelles inquiètent, doré quand elles rassurent. Cadran animé, note qui défile.
   // Photo de fond (assets/meteo, photos Pexels libres de droits) : [fichier, photographe].
-  var METEO = [[25, '⛈️', 'Tempête sur l’actualité', 'Les nouvelles sont très inquiétantes.', 'tempete', 'Salem Raju'],
-               [45, '🌧️', 'Averses sur l’actualité', 'Les nouvelles inquiètent plus qu’elles ne rassurent.', 'pluie', 'Onur Kara'],
-               [55, '⛅', 'Temps variable', 'Les nouvelles sont mitigées, entre inquiétude et espoir.', 'partage', 'Devyn Breslin'],
-               [75, '🌤️', 'Soleil voilé sur l’actualité', 'Les nouvelles rassurent plus qu’elles n’inquiètent.', 'eclaircies', 'Bejan Adrian'],
-               [101, '☀️', 'Grand soleil', 'Les nouvelles sont très rassurantes.', 'soleil', 'Lisa Simpson']];
+  var METEO = [[25, '⛈️', 'Alarmant', 'Les nouvelles sont très inquiétantes.', 'tempete', 'Salem Raju'],
+               [45, '🌧️', 'Inquiétant', 'Les nouvelles inquiètent plus qu’elles ne rassurent.', 'pluie', 'Onur Kara'],
+               [55, '⛅', 'Mitigé', 'Les nouvelles sont mitigées, entre inquiétude et espoir.', 'partage', 'Devyn Breslin'],
+               [75, '🌤️', 'Rassurant', 'Les nouvelles rassurent plus qu’elles n’inquiètent.', 'eclaircies', 'Bejan Adrian'],
+               [101, '☀️', 'Excellent', 'Les nouvelles sont très rassurantes.', 'soleil', 'Lisa Simpson']];
   function icone(i) { return i === '🌤️' ? '__BRUME__' : i; }          // comme climat.icone
   function note(n) { return Math.round(n); }          // jamais de virgule : la note montrée est entière
   function meteoDe(sc) { var x = Math.max(0, Math.min(100, sc)); return METEO.filter(function (m) { return x < m[0]; })[0]; }
