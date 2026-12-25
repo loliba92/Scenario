@@ -85,14 +85,15 @@ def lire_buffer(cle: str, maintenant: dt.datetime) -> list[dict]:
         return rep["data"]
     org = demander("query { account { organizations { id } } }")["account"]["organizations"][0]["id"]
     minuit = maintenant.astimezone(PARIS).replace(hour=0, minute=0, second=0, microsecond=0)
-    posts = []
-    for n in range(JOURS_COMPARES):                      # un jour à la fois : cent publications au plus par réponse
-        debut = minuit - dt.timedelta(days=n)
-        iso = [(debut + dt.timedelta(days=k)).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") for k in (0, 1)]
+    def lire(debut, jours):
+        iso = [(debut + dt.timedelta(days=k)).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") for k in (0, jours)]
         rep = demander("query P($input: PostsInput!) { posts(first: 100, input: $input) { edges { node { id channelService status dueAt sentAt text "
                        "error { message } } } } }", {"input": {"organizationId": org, "filter": {"dueAt": {"start": iso[0], "end": iso[1]}}}})
-        posts += [x["node"] for x in rep["posts"]["edges"] or []]
-    return posts
+        return [x["node"] for x in rep["posts"]["edges"] or []]
+    posts = lire(minuit - dt.timedelta(days=JOURS_COMPARES - 1), JOURS_COMPARES)      # un seul appel : chacun compte dans le quota de Buffer
+    if len(posts) < 100:
+        return posts
+    return [p for n in range(JOURS_COMPARES) for p in lire(minuit - dt.timedelta(days=n), 1)]      # cent publications au plus par réponse
 
 
 def doublons(posts: list[dict]) -> list[tuple[dict, dict]]:

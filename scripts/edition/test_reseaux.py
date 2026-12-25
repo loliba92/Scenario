@@ -70,7 +70,7 @@ class FluxTest(unittest.TestCase):
     def test_sans_photo_l_actualite_n_est_pas_diffusee_et_laisse_sa_place(self):
         self.donnees["jours"]["2026-12-12"] = [item("sans", image=""), item("a"), item("b"), item("c"), item("d")]
         ids = [it["id"] for _, it, _ in r.generer_images(self.donnees, self.faux, {}, "soir")]
-        self.assertEqual(ids, ["a", "b", "c"])                 # « sans » est écartée, les places vont aux suivantes
+        self.assertEqual(ids, ["a", "b", "c", "d"])                 # « sans » est écartée, les places vont aux suivantes
         self.assertFalse((r.DOSSIER / "2026-12-12-sans.jpg").exists())
 
     def test_une_image_deja_ecrite_n_est_pas_refaite(self):
@@ -95,16 +95,16 @@ class FluxTest(unittest.TestCase):
     def test_places_par_creneau_et_note_minimale(self):
         self.donnees["jours"]["2026-12-12"] = [item("loto", n=1), item("a"), item("b"), item("c"), item("d")]
         ids = [it["id"] for _, it, _ in r.generer_images(self.donnees, self.faux, {}, "soir")]
-        self.assertEqual(ids, ["a", "b", "c"])                 # le Loto (note 1) est écarté, puis 3 au plus
+        self.assertEqual(ids, ["a", "b", "c", "d"])                 # le Loto (note 1) est écarté, puis 4 au plus
         self.donnees["jours"]["2026-12-12"] = [item(c) for c in "abcde"]
         ids = [it["id"] for _, it, _ in r.generer_images(self.donnees, self.faux, {}, "matin")]
-        self.assertEqual(ids, ["a", "b", "c"])                 # le matin aussi : 3
+        self.assertEqual(ids, ["a", "b", "c", "d"])            # le matin aussi : 4
 
     def test_celles_deja_prises_au_creneau_comptent(self):
         self.donnees["jours"]["2026-12-12"] = [item(c) for c in "abcde"]
         etat = {"2026-12-12-a.jpg": {"id": "a", "jour": "2026-12-12", "vu": "2026-12-12T07:00:00+00:00", "creneau": "matin"}}
         ids = [it["id"] for _, it, _ in r.generer_images(self.donnees, self.faux, etat, "matin")]
-        self.assertEqual(ids, ["b", "c"])                      # 3 places au matin, une déjà prise
+        self.assertEqual(ids, ["b", "c", "d"])                 # 4 places au matin, une déjà prise
 
     def test_creneaux_de_paris(self):
         utc = lambda h: dt.datetime(2026, 12, 12, h, 5, tzinfo=dt.timezone.utc)
@@ -241,13 +241,13 @@ class FluxTest(unittest.TestCase):
         self.assertIsNone(r.ajouter_edition({}, "2026-12-14", self.faux, self._feed_edition("2026-12-13")))
         self.assertIsNone(r.ajouter_edition({}, "2026-12-13", self.faux, self.tmp / "absent.xml"))
 
-    def test_une_actualite_annonce_les_actualites_de_scenario_pas_l_edition(self):
+    def test_aucune_reclame_sous_une_actualite(self):
         imgs = r.generer_images(self.donnees, self.faux)
         etat = r.mettre_a_jour_etat({}, imgs, dt.datetime(2026, 12, 12, 8, tzinfo=dt.timezone.utc))
         r.ajouter_edition(etat, "2026-12-13", self.faux, self._feed_edition(), quand=self.t8)
         xml = r.rendre_flux(etat, {})
-        self.assertEqual(sum(xml.count(m) for m in r.MENTIONS_ACTUALITES), 2)          # les 2 actualités, pas l'édition
-        self.assertEqual(len(set(m for m in r.MENTIONS_ACTUALITES if m in xml)), 2)          # deux phrases différentes à la suite
+        self.assertNotIn("Chaque jour, ", xml)
+        self.assertNotIn("Toute l’actualité", xml)
 
 
     def _publie(self, jour, titre, i="x"):
@@ -300,7 +300,7 @@ class FluxTest(unittest.TestCase):
         self.assertIn("<category>Le podcast</category>", xml)
         self.assertIn("<link>https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ</link>", xml)
         self.assertEqual(xml.count("open.spotify.com"), 1)          # le lien n'est dit qu'une fois : Make ajoute « Lire : lien » sur Facebook
-        self.assertFalse(any(m in xml for m in r.MENTIONS_ACTUALITES))
+        self.assertNotIn("Toute l’actualité", xml)
         self.assertNotIn("<item>", r.rendre_flux(etat, {}, "2026-12-16"))          # le flux ne garde que les entrées du jour
 
     def test_annonce_rembobine_une_fois_le_jour_prevu_sans_prendre_de_place(self):
@@ -316,7 +316,7 @@ class FluxTest(unittest.TestCase):
         xml = r.rendre_flux(etat, {}, "2026-12-19")
         self.assertIn("<link>https://lesscenarios.fr/actualite.html?rembobine=1</link>", xml)
         self.assertIn("<category>Nouveauté</category>", xml)
-        self.assertFalse(any(m in xml for m in r.MENTIONS_ACTUALITES))
+        self.assertNotIn("Toute l’actualité", xml)
         self.assertEqual(r.places(etat, "2026-12-19", "matin"), r.NB_PAR_CRENEAU["matin"])
 
     def test_meteo_du_soir_en_carrousel_sauf_le_dimanche(self):
@@ -359,7 +359,6 @@ class FluxTest(unittest.TestCase):
         self.assertIn("<category>Carrousel</category>", xml)
         self.assertIn("On rembobine\u00a0: les 8 actus de la semaine", xml)
         self.assertNotIn("Lien en bio", xml)
-        self.assertEqual(sum(xml.count(m) for m in r.MENTIONS_ACTUALITES), 1)       # la phrase tournante va à l'actualité seulement
 
     def test_pub_spotify_ne_prend_la_place_d_aucune_actualite(self):
         etat = {}
@@ -677,6 +676,9 @@ class TitresEtPrioriteTest(unittest.TestCase):
         self.assertTrue(r.incontestable(i("Trêve commerciale entre Pékin et Washington", 4, 8)))
         self.assertFalse(r.incontestable(i("Le roi de Malaisie ordonne aux ministres de rester", 4, 4)))
         self.assertTrue(r.incontestable(i("La France emprunte un montant record", 4, 3)))
+        self.assertTrue(r.importante(i("Le roi de Malaisie ordonne aux ministres de rester", 4, 5)))          # Threads : cinq médias
+        self.assertFalse(r.importante(i("Le roi de Malaisie ordonne aux ministres de rester", 4, 4)))
+        self.assertFalse(r.importante(i("Une enquête anticorruption ouverte au Sénégal", 3, 15)))
         self.assertFalse(r.incontestable(i("Une enquête anticorruption ouverte au Sénégal", 3, 15)))
         self.assertGreater(r.parle_au_public(i("La France rouvre son consulat à Benghazi", 4, 3)), r.parle_au_public(i("Un remaniement en Malaisie", 4, 9)))
 
@@ -844,7 +846,18 @@ class MatiereEditionTest(unittest.TestCase):
 
 
 
-class SansSpotifyTest(unittest.TestCase):
-    def test_plus_de_mention_spotify_sous_les_actualites(self):
-        import reseaux as _r
-        self.assertFalse(any("Spotify" in m for m in _r.MENTIONS_ACTUALITES))
+class TexteUtileTest(unittest.TestCase):
+    def test_la_premiere_phrase_ne_repete_pas_le_titre(self):
+        titre = "La Fédération française des producteurs de lait accuse les États-Unis de vouloir « rayer » la France aux mille fromages"
+        suite = "Son président demande à la Commission européenne de surtaxer les produits américains en riposte."
+        self.assertEqual(r.sans_redite(titre, "La Fédération française des producteurs de lait accuse les États-Unis de vouloir « rayer » la France « aux mille fromages ». " + suite), suite)
+        utile = "Le ministère de l'Intérieur a suspendu Hesperis, le système de messagerie des téléphones professionnels de ses agents. Une enquête est ouverte."
+        self.assertEqual(r.sans_redite("Cyberattaque au ministère de l'Intérieur", utile), utile)
+        self.assertEqual(r.sans_redite("Les prix du pétrole chutent", "Les prix du pétrole chutent."), "Les prix du pétrole chutent.")
+
+    def test_etiquette_precise_du_scenario(self):
+        from unittest import mock
+        with mock.patch.object(r, "matiere_edition", lambda j: "Sciences"):
+            contenu = {"enjeu_en_clair": {"lead": "Le piratage des données de milliers de journalistes."}}
+            self.assertEqual(r.etiquette_edition({"jour": "x", "titre": "Carte de presse"}, contenu), "Cybersécurité")
+            self.assertEqual(r.etiquette_edition({"jour": "x", "titre": "Atomes froids"}, {}), "Sciences")
