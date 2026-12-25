@@ -183,8 +183,19 @@ def semaine(zones: list[dict]) -> str:
                          f'<div style="display:flex;align-items:center;gap:14px;font:600 32px Inter;white-space:nowrap;margin-top:8px">'
                          f'<i style="flex:none;width:34px;height:10px;border-radius:5px;background:{c}"></i>{nom}</div></div>' for z, (c, nom, _) in zip(zones, ondes.COURBES))
     return (f'<h1 style="margin:28px 0 44px;font-size:104px">7 jours <em>d’actu</em></h1>'
-            f'<p style="margin:-22px 0 30px;font:600 32px/1.35 Inter;color:#b9c4d4">{REGLE}</p><div style="display:flex">{aujourdhui}</div>'
+            f'<div style="display:flex">{aujourdhui}</div>'
             f'<div style="flex:1;min-height:0;display:flex;align-items:flex-end;margin:0 -56px 24px">{ondes.dessin(zones, hauteur=640)}</div>')
+
+
+def legende_meteo() -> str:
+    """La carte de la légende : les cinq temps, leur nom et leurs notes, mêmes mots que sur le site (demande du propriétaire, 25 décembre 2026)."""
+    lignes = "".join(
+        f'<div style="flex:1;display:flex;align-items:center;gap:36px;padding:0 40px;border-radius:32px;background:{COULEURS[n]}">{picto(n, 124)}'
+        f'<span style="flex:1;font:700 58px Inter">{nom}</span><span style="font:900 80px/1 Fraunces,serif;white-space:nowrap">{plage}</span></div>'
+        for n, (nom, plage) in reversed(list(enumerate(climat_page.ECHELLE))))
+    return (f'<h1 style="margin:26px 0 0;font-size:92px;line-height:1.15">Lire <em>la météo</em></h1>'
+            f'<p style="margin:14px 0 0;font:600 34px/1.4 Inter;color:#b9c4d4">{REGLE}</p>'
+            f'<div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:16px;margin:28px 0 24px">{lignes}</div>')
 
 
 def pages(c: dict) -> list[str]:
@@ -278,6 +289,7 @@ h1{font:900 64px/1.08 Fraunces,serif;letter-spacing:-.5px;text-shadow:0 3px 24px
                 + pied('<span></span>').replace('class="pied"', 'class="pied" style="margin-top:0"'))
 
     zones = [zone(x) for x in c["tuiles"] if len(x["titres"]) >= MIN_PAR_PAGE] + ([autres()] if communes else [])
+    zones.append(tete + marque + legende_meteo() + pied("<span></span>").replace('class="pied"', 'class="pied" style="margin-top:0"'))
     return [un, *zones] + ([tete + marque + semaine(c["semaine"]) + pied("<span>Rien n’est écrit à l’avance.</span>").replace('class="pied"', 'class="pied" style="margin-top:0"')]
                            if ondes.complete(c.get("semaine")) else [])
 

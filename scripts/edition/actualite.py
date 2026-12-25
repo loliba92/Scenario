@@ -1852,7 +1852,7 @@ def pied_carte(item: dict, uniques: list[dict], aujourdhui: dt.date, avec_age: b
 def note_climat(it: dict) -> str:
     """« 🌧️ 3/10 » : le temps et la note d'une nouvelle."""
     n = climat.note_de(it)
-    return f'<span aria-hidden="true">{climat.meteo(n * 10)[0]}</span> {n}/10'
+    return f'<span aria-hidden="true">{climat.icone(climat.meteo(n * 10)[0])}</span> {n}/10'
 
 
 def etiquette_climat(item: dict) -> str:
@@ -2428,7 +2428,7 @@ def entete_jour(jour: str, histo: dict) -> str:
     meteo = ""
     if k and k.get("score") is not None:
         ico, titre, _ = climat.meteo(k["score"])
-        meteo = f'<a class="fl-meteo" href="climat.html"><span aria-hidden="true">{ico}</span> {e(titre)}</a>'
+        meteo = f'<a class="fl-meteo" href="climat.html"><span aria-hidden="true">{climat.icone(ico)}</span> {e(titre)}</a>'
     return f'<h2 class="fl-jour"><span class="fl-jour-d">{e(jour_long(d)[0].upper() + jour_long(d)[1:])}</span>{meteo}</h2>'
 
 
@@ -2798,8 +2798,9 @@ JS_LECTEUR = """<script>
   var METEO = [[25, '⛈️', 'Tempête sur l’actualité', 'Les nouvelles sont très inquiétantes.', 'tempete', 'Salem Raju'],
                [45, '🌧️', 'Averses sur l’actualité', 'Les nouvelles inquiètent plus qu’elles ne rassurent.', 'pluie', 'Onur Kara'],
                [55, '⛅', 'Temps variable', 'Les nouvelles sont mitigées, entre inquiétude et espoir.', 'partage', 'Devyn Breslin'],
-               [75, '🌤️', 'Éclaircies sur l’actualité', 'Les nouvelles rassurent plus qu’elles n’inquiètent.', 'eclaircies', 'Bejan Adrian'],
+               [75, '🌤️', 'Soleil voilé sur l’actualité', 'Les nouvelles rassurent plus qu’elles n’inquiètent.', 'eclaircies', 'Bejan Adrian'],
                [101, '☀️', 'Grand soleil', 'Les nouvelles sont très rassurantes.', 'soleil', 'Lisa Simpson']];
+  function icone(i) { return i === '🌤️' ? '__BRUME__' : i; }          // comme climat.icone
   function note(n) { return Math.round(n); }          // jamais de virgule : la note montrée est entière
   function meteoDe(sc) { var x = Math.max(0, Math.min(100, sc)); return METEO.filter(function (m) { return x < m[0]; })[0]; }
   function moteur(titre, sens) {
@@ -2820,7 +2821,7 @@ JS_LECTEUR = """<script>
     var el = document.createElement('div'); el.className = 'lect-jc jc-' + m[4];
     el.innerHTML = '<figure class="jc-fond" aria-hidden="true"><img src="assets/meteo/' + m[4] + '.jpg" alt="" decoding="async"><figcaption>Photo&nbsp;: ' + m[5] + ' / Pexels</figcaption></figure>' +
       '<p class="actu-label">Météo du jour</p>' +
-      '<div class="jc-haut"><div class="jc-g"><div class="jc-meteo"><span class="jc-ico" aria-hidden="true">' + m[1] + '</span><p class="jc-temp"><b>0</b>__SUR_10__</p><div class="jc-txt"><h2 class="jc-titre">' + m[2] + '</h2><p class="jc-phrase">' + esc(k.p || m[3]) + '</p></div></div>' +
+      '<div class="jc-haut"><div class="jc-g"><div class="jc-meteo"><span class="jc-ico" aria-hidden="true">' + icone(m[1]) + '</span><p class="jc-temp"><b>0</b>__SUR_10__</p><div class="jc-txt"><h2 class="jc-titre">' + m[2] + '</h2><p class="jc-phrase">' + esc(k.p || m[3]) + '</p></div></div>' +
       (tend ? '<p class="jc-ligne">' + tend + '</p>' : '') + '</div>' +
       '<div class="jc-cadran" role="img" aria-label="' + note(s / 10) + ' sur 10">' +
       '<svg viewBox="0 0 220 124" aria-hidden="true"><defs><linearGradient id="jc-g" x1="0" x2="1"><stop offset="0" stop-color="#2f6fe0"/><stop offset=".5" stop-color="#8b93a3"/><stop offset="1" stop-color="#e6b04a"/></linearGradient></defs>' +
@@ -2829,7 +2830,7 @@ JS_LECTEUR = """<script>
       '<g class="jc-aig" style="transform:rotate(-90deg)"><line x1="110" y1="110" x2="110" y2="36" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="110" cy="110" r="7" fill="#fff"/></g></svg>' +
       '<p class="jc-bornes"><span class="lr-off' + (s < 50 ? ' actif' : '') + '">Inquiète</span><span class="lr-on' + (s < 50 ? '' : ' actif') + '">Rassure</span></p></div></div>' +
       (k.d && k.d.length ? '<div class="jc-doms">' + k.d.map(function (x, n) {
-        return '<button type="button" class="jc-dom" aria-pressed="false" data-n="' + n + '"' + (x.length < 2 ? ' disabled title="Trop peu de nouvelles"' : '') + '><span>' + esc(x[0]) + '</span><b>' + (x.length < 2 ? '–' : '<i aria-hidden="true">' + x[1] + '</i> ' + note(x[2]) + '__SUR_10__') + '</b>' + (x.length < 2 || !x[6] ? '' : '<em class="' + (x[6] > 0 ? 'jc-haut-t' : x[6] < 0 ? 'jc-bas-t' : '') + '">' + (x[6] > 0 ? '▲ +' : '▼ −') + note(Math.abs(x[6])) + '</em>') + '</button>'; }).join('') + '</div><div class="jc-dom-detail" hidden></div>' : '') +
+        return '<button type="button" class="jc-dom" aria-pressed="false" data-n="' + n + '"' + (x.length < 2 ? ' disabled title="Trop peu de nouvelles"' : '') + '><span>' + esc(x[0]) + '</span><b>' + (x.length < 2 ? '–' : '<i aria-hidden="true">' + icone(x[1]) + '</i> ' + note(x[2]) + '__SUR_10__') + '</b>' + (x.length < 2 || !x[6] ? '' : '<em class="' + (x[6] > 0 ? 'jc-haut-t' : x[6] < 0 ? 'jc-bas-t' : '') + '">' + (x[6] > 0 ? '▲ +' : '▼ −') + note(Math.abs(x[6])) + '</em>') + '</button>'; }).join('') + '</div><div class="jc-dom-detail" hidden></div>' : '') +
       (k.f && k.f.length ? '<div class="jc-un"><p class="actu-label jc-l2' + (mixte ? '">Ce qui fait la météo' : off ? ' jc-c-off">Ce qui inquiète' : on ? ' jc-c-on">Ce qui rassure' : '">Ce qui fait la météo') + '</p><ol class="jc-fac">' + k.f.map(function (f) {
         return moteur(f[0], f[1]); }).join('') + '</ol></div>' : '') +
       ((k.off && k.off.length) || (k.on && k.on.length) ? '<div class="jc-deux">' + colonne('off', 'Ce qui inquiète', k.off) + colonne('on', 'Ce qui rassure', k.on) + '</div>' : '') +
@@ -2921,7 +2922,7 @@ JS_LECTEUR = """<script>
       return '<li class="' + (d === iso ? 'ici' : '') + '"><button type="button" class="lect-jour" data-jour="' + d + '"' + (d === iso ? ' aria-current="date"' : '') + (ok ? '' : ' disabled') +
         ' aria-label="' + (ok ? 'Aller au ' : 'Aucune actualité importante le ') + jourTexte(d, { weekday: 'long', day: 'numeric', month: 'long' }) +
         (CLIMAT[d] ? ', ' + meteoDe(CLIMAT[d].s)[2].toLowerCase() : '') + '">' +
-        (CLIMAT[d] ? '<span class="pt pt-meteo" aria-hidden="true">' + meteoDe(CLIMAT[d].s)[1] + '</span>' : '<span class="pt"></span>') + '<b>' + (+d.slice(8)) + '</b><i>' +
+        (CLIMAT[d] ? '<span class="pt pt-meteo" aria-hidden="true">' + icone(meteoDe(CLIMAT[d].s)[1]) + '</span>' : '<span class="pt"></span>') + '<b>' + (+d.slice(8)) + '</b><i>' +
         jourTexte(d, { weekday: 'short' }).replace('.', '') + '</i></button></li>';
     }).join('');
     el.innerHTML = '<p class="lect-rew">' + (iso ? '<span class="lect-quand"><strong>' + jourTexte(iso, { weekday: 'long', day: 'numeric', month: 'long' }) +
@@ -3072,7 +3073,7 @@ JS_LECTEUR = """<script>
     }
   });
 })();
-</script>""".replace("__SUR_10__", climat.SUR_10)
+</script>""".replace("__SUR_10__", climat.SUR_10).replace("__BRUME__", climat.BRUME)
 
 JS_FILTRE = """<script>
 (function () {
