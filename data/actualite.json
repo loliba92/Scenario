@@ -5,15 +5,12 @@
   "configurees": 245,
   "en_panne": [
    "ESPN",
-   "Google News — divertissement",
-   "Google News — science",
-   "Google News — sport",
-   "Inserm",
+   "Nature",
    "Nature Communications",
    "Politico Europe",
    "Reporterre"
   ],
-  "articles_lus": 4712
+  "articles_lus": 4726
  },
  "prochains_sujets": [
   {
@@ -29,18 +26,18 @@
    "date": "2026-12-26",
    "jour": "samedi",
    "section": "geopolitique",
-   "titre": "SpaceX limite Starlink en Ukraine : la guerre des drones va-t-elle changer les règles du jeu ?",
+   "titre": "Les inondations à Kinshasa vont-elles s'aggraver avec le changement climatique ?",
    "origine": "flux",
-   "force": 64,
+   "force": 72,
    "repli": false
   },
   {
    "date": "2026-12-27",
    "jour": "dimanche",
-   "section": "sciences",
-   "titre": "Anthropic : ses IA peuvent-elles contourner les garde-fous de sécurité ?",
+   "section": "geopolitique",
+   "titre": "Un missile russe abattu en Finlande : vers une escalade avec l'OTAN ?",
    "origine": "flux",
-   "force": 44,
+   "force": 64,
    "repli": false
   },
   {
@@ -55,9 +52,9 @@
   {
    "date": "2026-12-29",
    "jour": "mardi",
-   "section": "actualite_francaise",
-   "titre": "Marine Le Pen : après le rejet de sa QPC, sera-t-elle fixée sur son sort judiciaire avant le premier tour de la présidentielle ?",
-   "origine": "ancien",
+   "section": "geopolitique",
+   "titre": "SpaceX limite Starlink en Ukraine : la guerre des drones va-t-elle changer les règles du jeu ?",
+   "origine": "flux",
    "force": 40,
    "repli": false
   },
@@ -73,8 +70,8 @@
   {
    "date": "2026-12-31",
    "jour": "jeudi",
-   "section": "sciences",
-   "titre": "La percée d'OpenAI sur la théorie de Yang-Mills va-t-elle révolutionner la physique ?",
+   "section": "actualite_francaise",
+   "titre": "Marine Le Pen : après le rejet de sa QPC, sera-t-elle fixée sur son sort judiciaire avant le premier tour de la présidentielle ?",
    "origine": "ancien",
    "force": 40,
    "repli": false
@@ -82,6 +79,2852 @@
  ],
  "jours": {
   "2026-12-25": [
+   {
+    "id": "aux-etats-unis-les-fetes-de-noel-perturbees-par-de-fortes-pl",
+    "titre": "Aux Etats-Unis, les fêtes de Noël perturbées par de fortes pluies, de la neige et du blizzard",
+    "domaine": "sciences-environnement",
+    "score": 100.0,
+    "medias": [
+     "20 Minutes",
+     "ABC Australie",
+     "BBC",
+     "Business Insider",
+     "Deutsche Welle",
+     "Euronews",
+     "France 24",
+     "France Info",
+     "Kyiv Independent",
+     "Le Monde",
+     "NPR",
+     "Phys.org",
+     "RTE",
+     "Scientific American",
+     "Sky News",
+     "South China Morning Post",
+     "Straits Times",
+     "Stuff",
+     "The Globe and Mail",
+     "The Hindu",
+     "Washington Post"
+    ],
+    "liens": [
+     {
+      "source": "NPR",
+      "url": "https://www.npr.org/2026/12/24/g-s1-161032/up-first-newsletter-holiday-travel-disruptions-economy-ukraine-russia-ceasefires",
+      "titre": "Holiday travel faces major chaos. And, temporary ceasefire begins in Ukraine, Russia"
+     }
+    ],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-25T12:51:38+01:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "importance": "haute",
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 84
+    },
+    "theme_v": 3,
+    "theme": "Climat et météo",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "le-bangladesh-sous-tension-avant-le-retour-samedi-de-l-ex-pr",
+    "titre": "Le Bangladesh sous tension avant le retour samedi de l'ex-Première ministre Hasina, condamnée à mort",
+    "domaine": "international",
+    "score": 100.0,
+    "medias": [
+     "Asia Times",
+     "BBC",
+     "France 24",
+     "Le Devoir",
+     "Le Monde",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "France 24",
+      "url": "https://www.france24.com/fr/asie-pacifique/20261225-bangladesh-sous-tension-avant-retour-samedi-ex-premi%C3%A8re-ministre-sheikh-hasina-condamn%C3%A9e-mort-contumace",
+      "titre": "Le Bangladesh sous tension avant le retour samedi de l'ex-Première ministre Hasina, condamnée à mort"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/23/bangladesh-sheikh-hasina-ex-premiere-ministre-condamnee-a-mort-par-contumace-prevoit-de-faire-son-retour-samedi-dans-le-pays-en-proie-a-des-violentes-tensions_6824913_3210.html",
+      "titre": "Au Bangladesh, Sheikh Hasina, ex-première ministre condamnée à mort par contumace, prévoit de faire son retour samedi"
+     }
+    ],
+    "extraits": [
+     "Les Bangladais craignent un nouveau déchaînement de violence avec l'annonce du \"retour au pays\" samedi de l'ex-Première ministre autoritaire Sheikh Hasina, condamnée à mort par contumace, après deux ans d'exil en Inde.",
+     "La « bégum de fer », qui avait été jugée coupable de crimes contre l’humanité, s’était réfugiée en Inde. La perspective de son retour nourrit des violences meurtrières depuis novembre."
+    ],
+    "contexte": "Sheikh Hasina, ex-Première ministre du Bangladesh condamnée à mort par contumace pour crimes contre l'humanité, a annoncé son retour au pays le samedi 26 décembre 2026. Elle s'était réfugiée en Inde après sa chute.",
+    "recent": "2026-12-25T11:04:48+00:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Sheikh Hasina annonce son retour au Bangladesh : le pays peut-il éviter une guerre civile ?"
+    },
+    "note": 4,
+    "image": "https://s.france24.com/media/display/0d01956c-0042-11f2-8e52-93f4f5b28d02/w:1024/p:16x9/AP26337197460786.jpg",
+    "image_source": "France 24",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Le Bangladesh sous tension avant le retour samedi de l'ex-Première ministre Hasina, condamnée à mort",
+    "en_clair": "L'ancienne Première ministre du Bangladesh, Sheikh Hasina, condamnée à mort par contumace, annonce son retour au pays samedi après deux ans d'exil en Inde. Cette perspective suscite des craintes de violences, déjà meurtrières depuis novembre.",
+    "titre_court": "Le Bangladesh sous tension avant le retour de l'ex-Première ministre Hasina",
+    "matiere_modele": "international",
+    "coherence": "6e9d9aa44740",
+    "doublon_de": "sheikh-hasina-has-finalised-date-route-of-her-bangladesh-hom",
+    "theme_v": 3,
+    "theme": "Asie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "australia-s-sydney-shivers-through-coldest-christmas-in-year",
+    "titre": "Australia's Sydney shivers through coldest Christmas in years",
+    "domaine": "sciences-environnement",
+    "score": 93.3,
+    "medias": [
+     "Channel NewsAsia",
+     "Deutsche Welle",
+     "Phys.org",
+     "South China Morning Post",
+     "Stuff"
+    ],
+    "liens": [
+     {
+      "source": "Phys.org",
+      "url": "https://phys.org/news/2026-12-australia-sydney-coldest-christmas-years.html",
+      "titre": "Australia's Sydney shivers through coldest Christmas in years"
+     },
+     {
+      "source": "Channel NewsAsia (Singapour)",
+      "url": "https://www.channelnewsasia.com/sustainability/australia-east-coast-coldest-christmas-storms-6736631",
+      "titre": "Australia's Sydney shivers through coldest Christmas in years"
+     },
+     {
+      "source": "Deutsche Welle",
+      "url": "https://www.dw.com/en/sydney-records-coldest-christmas-in-14-years/a-80294177?maca=en-rss-en-all-1573-rdf",
+      "titre": "Sydney records coldest Christmas in 14 years"
+     }
+    ],
+    "extraits": [
+     "Residents of Australia's largest city, Sydney, shivered through their coldest Christmas in years on Friday, with warnings in place for dangerous winds and heavy rain.",
+     "A rare summer chill swept through Sydney, after Christmas Eve rain and a coastal low pressure system made 17°C feel like 13°C.",
+     "Syndey sees one of the coldest Christmas Day in years after heavy rainfall in the state of New South Wales. Destructive weather also left thousands without power."
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T06:20:35-05:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/swimmers-hold-onto-a-r.jpg",
+    "image_source": "Phys.org",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Sydney en Australie a connu son Noël le plus froid depuis 14 ans",
+    "en_clair": "La ville de Sydney, en Australie, a enregistré son Noël le plus froid depuis 14 ans, avec des températures ressenties à 13°C. Des vents dangereux et de fortes pluies ont également privé des milliers de foyers d'électricité.",
+    "titre_court": "Sydney a connu son Noël le plus froid depuis 14 ans",
+    "matiere_modele": "sciences-environnement",
+    "coherence": "4fdc0f55d584",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 20
+    },
+    "theme_v": 3,
+    "theme": "Climat et météo",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "cancer-du-pancreas-emmanuel-macron-annonce-un-accord-pour-un",
+    "titre": "Cancer du pancréas : Emmanuel Macron annonce un accord pour « un accès accéléré » au médicament Rasonque en France",
+    "domaine": "politique-institutions",
+    "score": 88.0,
+    "medias": [
+     "BFM",
+     "Courrier international",
+     "Euronews",
+     "France 24",
+     "France Culture",
+     "France Info",
+     "Le Monde",
+     "Le Nouvel Obs",
+     "Libération",
+     "RFI"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/sante/article/2026/12/24/cancer-du-pancreas-emmanuel-macron-annonce-un-accord-pour-un-acces-accelere-au-medicament-rasonque-en-france_6825113_1651302.html",
+      "titre": "Cancer du pancréas : Emmanuel Macron annonce un accord pour « un accès accéléré » au médicament Rasonque en France"
+     }
+    ],
+    "extraits": [
+     "Le traitement à base de daraxonrasib était autorisé depuis la mi-novembre dans l’Union européenne, mais pas encore en France. Le 22 décembre, une patiente française a saisi la Cour de justice de la République à ce sujet,"
+    ],
+    "contexte": "Le 24 décembre 2026, Emmanuel Macron a annoncé un accord avec le laboratoire pour un accès accéléré au Rasonque (daraxonrasib) contre le cancer du pancréas métastatique. Le traitement était autorisé dans l'UE depuis mi-novembre mais pas encore en France.",
+    "recent": "2026-12-25T11:30:00+00:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Le Rasonque contre le cancer du pancréas sera-t-il accessible en France dès janvier 2027 ?"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2025/07/17/250/0/3000/1500/644/322/60/0/374fffb_upload-1-czi5zzhyld8a-frame-404.jpg",
+    "image_source": "Le Monde",
+    "theme": "",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "doublon_de": "cancer-du-pancreas-apres-la-plainte-de-valerie-paecht-emmanu",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Cancer du pancréas : Emmanuel Macron annonce un accès accéléré au médicament Rasonque en France",
+    "en_clair": "Le président Emmanuel Macron a annoncé un accord pour permettre un accès accéléré au Rasonque, un médicament contre le cancer du pancréas, en France. Ce traitement était autorisé dans l'Union européenne depuis novembre mais pas encore disponible en France.",
+    "matiere_modele": "sciences-environnement",
+    "coherence": "7cb28caf6647"
+   },
+   {
+    "id": "finlande-l-engin-volant-abattu-mercredi-etait-tres-probablem",
+    "titre": "Finlande: l’engin volant abattu mercredi était «très probablement» un missile russe",
+    "domaine": "international",
+    "score": 80.0,
+    "medias": [
+     "BBC",
+     "Euractiv",
+     "Euronews",
+     "France Info",
+     "Hacker News",
+     "Hindustan Times",
+     "Kyiv Independent",
+     "La Libre",
+     "Le Devoir",
+     "Le Monde",
+     "Libération",
+     "Mediapart",
+     "RFI",
+     "RTE",
+     "South China Morning Post",
+     "Straits Times",
+     "Times of India"
+    ],
+    "liens": [
+     {
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/europe/finland-says-object-it-shot-down-was-a-russian-cruise-missile",
+      "titre": "Finland says object it shot down was a Russian cruise missile"
+     },
+     {
+      "source": "Hacker News",
+      "url": "https://yle.fi/a/74-20264001",
+      "titre": "Object shot down by Finland \"highly likely\" a Russian cruise missile"
+     },
+     {
+      "source": "Euractiv",
+      "url": "https://www.rapporteur.com/news/finland-downs-flying-object-coming-from-russian-border/",
+      "titre": "Finland downs flying object coming from Russian border"
+     }
+    ],
+    "extraits": [
+     "The Finnish President said there are currently no grounds to assume it was an act against Finland.",
+     "Article URL: https://yle.fi/a/74-20264001 Comments URL: https://news.ycombinator.com/item?id=51048515 Points: 6 # Comments: 0",
+     "The incident is being investigated as a 'suspected territorial violation', the defence minister says"
+    ],
+    "contexte": "Le 23 décembre 2026, la Finlande a abattu un engin volant non identifié pénétrant son espace aérien depuis la Russie. Le président Alexander Stubb a déclaré qu'il s'agissait 'très probablement' d'un missile de croisière russe.",
+    "recent": "2026-12-25T13:01:54+01:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "prevu",
+     "date": "2026-12-27",
+     "titre": "Un missile russe abattu en Finlande : vers une escalade avec l'OTAN ?"
+    },
+    "note": 4,
+    "image": "https://www.rapporteur.com/content/uploads/2026/12/GettyImages-2249854614.jpg",
+    "image_source": "Euractiv",
+    "importance": "haute",
+    "une": false,
+    "coherence": "833ccd4ade81",
+    "en_clair": "Le 23 décembre 2026, la Finlande a abattu un engin volant non identifié pénétrant son espace aérien depuis la Russie. Le président Alexander Stubb a déclaré qu'il s'agissait 'très probablement' d'un missile de croisière russe.",
+    "resume_source": true,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 68
+    },
+    "theme_v": 3,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "bebes-defenestres-en-france-l-une-des-jumelles-est-decedee-l",
+    "titre": "Bébés défenestrés en France : l'une des jumelles est décédée, l'homme en garde à vue",
+    "domaine": "politique-institutions",
+    "score": 80.0,
+    "medias": [
+     "Dawn",
+     "La Libre",
+     "Le Monde",
+     "Libération",
+     "Mediapart",
+     "Ouest-France",
+     "Straits Times"
+    ],
+    "liens": [
+     {
+      "source": "La Libre (Belgique)",
+      "url": "https://www.lalibre.be/international/europe/2026/12/24/bebes-defenestres-en-france-lune-des-jumelles-est-decedee-lhomme-en-garde-a-vue-S25CAWDNZ5H6VN7LSURZRZ3A4U/",
+      "titre": "Bébés défenestrés en France : l'une des jumelles est décédée, l'homme en garde à vue"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/societe/article/2026/12/24/bebes-defenestres-a-pantin-l-une-des-jumelles-est-morte-un-homme-a-ete-place-en-garde-a-vue_6825063_3224.html",
+      "titre": "Bébés défenestrés à Pantin : l’une des jumelles est morte ; le suspect, ex-conjoint de la mère des deux enfants, placé en garde à vue"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/societe/police-justice/pantin-un-homme-defenestre-les-jumelles-de-3-mois-de-son-ex-compagne-20261223_KBM4HJKLHZHAFIR6WWRDSYMPIY/",
+      "titre": "Infanticide à Pantin : l’une des jumelles défenestrée est morte, la garde à vue de l’ex-compagnon de leur mère prolongée"
+     }
+    ],
+    "extraits": [
+     "L'une des jumelles de trois mois défenestrées mercredi à Pantin, près de Paris, est décédée et l'auteur des faits, l'ex-compagnon de leur mère blessé après avoir été passé à tabac par des témoins de la scène, a été placé",
+     "Le second nourrisson est toujours en soins intensifs. Les faits ont été requalifiés en « homicide volontaire sur mineur » de moins de 15 ans et « tentative d’homicide aggravé », a fait savoir le procureur de Bobigny.",
+     "L’une des enfants, jetée du troisième étage, n’a pas survécu, a annoncé le parquet de Bobigny ce jeudi 24 décembre. La même source indique au «Parisien» que le meurtrier aurait d’abord voulu projeter son ancienne conjoin"
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T12:01:39+00:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "image": "https://www.lalibre.be/resizer/v2/LCQKEGTQIFDV5C5ASD7O6CVBJY.jpg?auth=c2a3be9f251276a9c44f27b0e230d81b30bb4c80680674a16f48b70af4e189b8&smart=true&width=1200&height=800",
+    "image_source": "La Libre (Belgique)",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Bébés défenestrés en France : l'une des jumelles est décédée, l'homme en garde à vue",
+    "en_clair": "L'une des jumelles de trois mois défenestrées mercredi à Pantin est décédée, l'autre est toujours en soins intensifs. L'ex-compagnon de leur mère, auteur présumé des faits, a été placé en garde à vue pour homicide volontaire sur mineur.",
+    "matiere_modele": "politique-institutions",
+    "coherence": "e4dd185c43e8",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 28
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "lors-de-sa-benediction-de-noel-le-pape-leon-xiv-prie-pour-la",
+    "titre": "Lors de sa bénédiction de Noël, le pape Léon XIV prie pour la fin des \"ténèbres\" à Gaza, au Soudan et en Ukraine",
+    "domaine": "international",
+    "score": 80.0,
+    "medias": [
+     "ABC Australie",
+     "BFM TV",
+     "Channel NewsAsia",
+     "France 24",
+     "France Info",
+     "La Libre",
+     "Le Monde",
+     "Ouest-France",
+     "RTS",
+     "Radio-Canada",
+     "Rappler",
+     "South China Morning Post",
+     "Straits Times",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/monde/vatican/pape-leon-xiv/lors-de-sa-benediction-de-noel-le-pape-leon-xiv-prie-pour-la-fin-des-tenebres-a-gaza-au-soudan-et-en-ukraine_8344247.html#xtor=RSS-3-[lestitres]",
+      "titre": "Lors de sa bénédiction de Noël, le pape Léon XIV prie pour la fin des \"ténèbres\" à Gaza, au Soudan et en Ukraine"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/25/le-pape-leon-xiv-denonce-l-obscurite-et-le-froid-dont-souffrent-les-enfants-en-ukraine-ou-les-victimes-civiles-sont-de-plus-en-plus-nombreuses_6825253_3210.html",
+      "titre": "Le pape prie pour « les victimes civiles de plus en plus nombreuses » en Ukraine et pour les enfants au Soudan et à Gaza"
+     }
+    ],
+    "extraits": [
+     "Sur la place Saint-Pierre à Rome, le pape a eu une pensée pour les victimes de plusieurs conflits dans le monde.",
+     "Du balcon de la basilique Saint-Pierre, au Vatican, le souverain pontife a appelé vendredi, lors de sa traditionnelle bénédiction de Noël, à un « réveil des consciences » face aux tragédies qui frappent le monde"
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T12:35:46+01:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "image": "https://www.franceinfo.fr/pictures/IDCmU5udZ9jNhCSLNlK2LfvQFSU/0x93:1801x1106/432x243/filters:format(jpg)/2026/12/25/6b2e5506bd2f0589913668.jpg",
+    "image_source": "France Info",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Lors de sa bénédiction de Noël, le pape Léon XIV prie pour la fin des ténèbres à Gaza, au Soudan et en Ukraine",
+    "en_clair": "Le pape Léon XIV a prié pour les victimes civiles des conflits à Gaza, au Soudan et en Ukraine lors de sa traditionnelle bénédiction de Noël. Il a appelé à un réveil des consciences face aux tragédies qui frappent le monde.",
+    "matiere_modele": "international",
+    "coherence": "d0bbc2303f26",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 56
+    },
+    "theme_v": 3,
+    "theme": "Proche-Orient",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "rdc-au-moins-115-morts-et-12-disparus-a-kinshasa-a-la-suite-",
+    "titre": "RDC : au moins 115 morts et 12 disparus à Kinshasa à la suite des pluies diluviennes",
+    "domaine": "international",
+    "score": 80.0,
+    "medias": [
+     "20 Minutes",
+     "ABC Australie",
+     "Al Jazeera",
+     "BBC",
+     "BFM TV",
+     "France 24",
+     "France Info",
+     "La Libre",
+     "Le Monde",
+     "Mediapart",
+     "RTBF",
+     "Straits Times",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/afrique/article/2026/12/25/rdc-au-moins-115-morts-et-12-disparus-a-kinshasa-a-la-suite-des-pluies-diluviennes_6825246_3212.html",
+      "titre": "RDC : au moins 115 morts et 12 disparus à Kinshasa à la suite des pluies diluviennes"
+     },
+     {
+      "source": "ABC Australie",
+      "url": "https://www.abc.net.au/news/2026-12-25/kinshasa-congo-flooding/107536422",
+      "titre": "At least 115 people killed in Congo during days of flooding"
+     },
+     {
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o?at_medium=RSS&at_campaign=rss",
+      "titre": "Congo river floods kill dozens in Kinshasa"
+     }
+    ],
+    "extraits": [
+     "Des pluies diluviennes ont frappé la mégalopole d’environ 17 millions d’habitants au cours de la nuit de lundi à mardi, faisant 34 morts, puis pendant la nuit de mercredi à jeudi, faisant 81 morts, a déclaré le gouverneu"
+    ],
+    "contexte": "Entre le 21 et le 24 décembre 2026, des pluies diluviennes ont frappé Kinshasa, faisant au moins 115 morts et 12 disparus. La rivière Ndjili a débordé, touchant au moins 5 600 foyers.",
+    "recent": "2026-12-25T12:35:11+01:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "prevu",
+     "date": "2026-12-26",
+     "titre": "Les inondations à Kinshasa vont-elles s'aggraver avec le changement climatique ?"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/24/194/0/3000/1500/644/322/60/0/832ee32_ftp-1-j4gw8x0onvrd-777af3970579405598a5f222cdf76ca8-1-f9119cfa117643d2a0947889cb929d35.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "RDC : au moins 115 morts et 12 disparus à Kinshasa à la suite des pluies diluviennes",
+    "en_clair": "Des pluies diluviennes ont frappé Kinshasa, en République démocratique du Congo, faisant au moins 115 morts et 12 disparus. Les intempéries ont touché la mégalopole de 17 millions d'habitants à deux reprises en une semaine.",
+    "matiere_modele": "sciences-environnement",
+    "coherence": "3d34e9983a57",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 52
+    },
+    "theme_v": 3,
+    "theme": "Climat et météo",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "guerre-en-ukraine-spacex-reconna-t-avoir-bride-starlink-priv",
+    "titre": "Guerre en Ukraine : SpaceX reconnaît avoir bridé Starlink, privant Kiev d’une partie de ses capacités offensives et défensives",
+    "domaine": "international",
+    "score": 80.0,
+    "medias": [
+     "Axios",
+     "BBC",
+     "Clubic",
+     "Kyiv Independent",
+     "Le Monde",
+     "Libération",
+     "New York Times",
+     "RTE",
+     "RTS",
+     "The Globe and Mail",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/25/guerre-en-ukraine-spacex-reconnait-avoir-bride-starlink-privant-kiev-d-une-partie-de-ses-capacites-offensives-et-defensives_6825252_3210.html",
+      "titre": "Guerre en Ukraine : SpaceX reconnaît avoir bridé Starlink, privant Kiev d’une partie de ses capacités offensives et défensives"
+     },
+     {
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
+      "titre": "Musk's SpaceX says it restricted satellite speeds in Ukraine over drone warfare"
+     }
+    ],
+    "extraits": [
+     "Elon Musk, le patron de l’entreprise, assume cette décision en accusant l’Ukraine d’avoir violé les conditions d’utilisation de son service. Aux Etats-Unis, des élus du Congrès demandent une enquête.",
+     "In a statement, the company justified its decision by claiming Ukraine had engaged in \"extensive\" unauthorised drone activity."
+    ],
+    "contexte": "En octobre 2026, SpaceX a reconnu avoir imposé des limites de vitesse à Starlink en Ukraine, invoquant une utilisation 'non autorisée' pour des drones militaires.",
+    "recent": "2026-12-25T10:35:44+00:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/25/485/0/5821/2910/644/322/60/0/3095de0_upload-1-exriicyknywd-afp-20261020-d3v477b-v1-highres-ukrainerussiaconflictwar.jpg",
+    "image_source": "Le Monde",
+    "importance": "haute",
+    "une": false,
+    "coherence": "4c8c2947a799",
+    "doublon_de": "guerre-en-ukraine-spacex-reconna-t-avoir-restreint-l-utilisa",
+    "en_clair": "Elon Musk, le patron de l’entreprise, assume cette décision en accusant l’Ukraine d’avoir violé les conditions d’utilisation de son service. Aux Etats-Unis, des élus du Congrès demandent une enquête.",
+    "resume_source": true,
+    "theme_v": 3,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "u-s-brokered-christmas-truce-begins-between-russia-ukraine",
+    "titre": "U.S.-brokered Christmas truce begins between Russia, Ukraine",
+    "domaine": "international",
+    "score": 80.0,
+    "medias": [
+     "Al Jazeera",
+     "BBC",
+     "Dawn",
+     "Foreign Policy",
+     "France 24",
+     "France Info",
+     "L'Express",
+     "Le Monde",
+     "New York Times",
+     "RTBF",
+     "RTE",
+     "Straits Times",
+     "Sydney Morning Herald",
+     "The Globe and Mail",
+     "The Hindu",
+     "Wall Street Journal",
+     "Yonhap"
+    ],
+    "liens": [
+     {
+      "source": "The Hindu",
+      "url": "https://www.thehindu.com/news/international/ukraine-truce-starts-after-day-of-massive-russian-attacks/article71851295.ece",
+      "titre": "U.S.-brokered Christmas truce begins between Russia, Ukraine"
+     },
+     {
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/c6eww2r589vzo?at_medium=RSS&at_campaign=rss",
+      "titre": "Pope prays for 'peace of Christmas' as Ukraine and Russia truce holds"
+     },
+     {
+      "source": "France 24",
+      "url": "https://www.france24.com/fr/europe/20261224-cessez-feu-noel-entre-russie-ukraine-globalement-respecte-violations-attaque-drones-missiles-europe-guerre-treve",
+      "titre": "Le cessez-le-feu de Noël entre la Russie et l'Ukraine globalement respecté, malgré des violations"
+     }
+    ],
+    "extraits": [
+     "The ceasefire is the first of three 48-hour pauses planned over the holidays. The others are set for New Year’s, from December 31 to January 2, and Orthodox Christmas, from January 6 to January 8",
+     "The pontiff's comments come as a 48-hour Christmas ceasefire between Russia and Ukraine appears to be largely holding."
+    ],
+    "contexte": "Le 23 décembre 2026, une trêve de 48 heures pour Noël, négociée par les États-Unis, entre en vigueur entre la Russie et l'Ukraine. Elle est suivie de deux autres pauses prévues pour le Nouvel An et le Noël orthodoxe (7 janvier).",
+    "recent": "2026-12-25T19:26:23+09:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "La trêve de Noël en Ukraine peut-elle durer au-delà des fêtes et ouvrir des négociations ?"
+    },
+    "note": 4,
+    "image": "https://th-i.thgim.com/public/incoming/xura4a/article71851297.ece/alternates/LANDSCAPE_1200/AFP_E3BZ8CQ.jpg",
+    "image_source": "The Hindu",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Une trêve de Noël négociée par les États-Unis commence entre la Russie et l'Ukraine",
+    "en_clair": "Une trêve de 48 heures pour Noël, négociée par les États-Unis, a débuté entre la Russie et l'Ukraine et semble tenir. D'autres pauses sont prévues pour le Nouvel An et le Noël orthodoxe.",
+    "matiere_modele": "international",
+    "coherence": "fa928ebcd4ca",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 68
+    },
+    "theme_v": 3,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "boxe-enorme-cedric-doumbe-le-fran-ais-met-ko-jake-paul-sur-u",
+    "titre": "Boxe: énorme Cédric Doumbè! Le Français met KO Jake Paul sur un terrible crochet du gauche au 6e round",
+    "domaine": "sport",
+    "score": 80.0,
+    "medias": [
+     "01net",
+     "20 Minutes",
+     "Al Jazeera",
+     "La Libre",
+     "RMC Sport",
+     "Rolling Stone",
+     "Sydney Morning Herald",
+     "TechRadar",
+     "Variety"
+    ],
+    "liens": [
+     {
+      "source": "RMC Sport",
+      "url": "https://rmcsport.bfmtv.com/sports-de-combat/boxe/direct-boxe-suivez-en-direct-le-combat-entre-cedric-doumbe-et-jake-paul_LN-202612240205.html",
+      "titre": "Boxe: énorme Cédric Doumbè! Le Français met KO Jake Paul sur un terrible crochet du gauche au 6e round"
+     },
+     {
+      "source": "20 Minutes",
+      "url": "https://www.20minutes.fr/sport/boxe/4272086-20261225-gagne-non-mis-ko-cedric-doumbe-jake-paul-ironise?at_medium=display&at_campaign=149",
+      "titre": "« J’ai gagné, non ? »… Mis KO par Cédric Doumbé, Jake Paul ironise"
+     },
+     {
+      "source": "20 Minutes",
+      "url": "https://www.20minutes.fr/sport/boxe/4272063-20261225-boxe-cedric-doumbe-met-k-o-influenceur-jake-paul-violent-crochet-droit?at_medium=display&at_campaign=149",
+      "titre": "Boxe : Cédric Doumbé met K.-O. l’influenceur Jake Paul avec un violent crochet du droit"
+     }
+    ],
+    "extraits": [
+     "Après deux ans d'absence, le Français Cédric Doumbè, ancien spécialiste de kickboxing et de MMA, a battu le Youtubeur et boxeur américain Jake Paul sur un terrible KO au 6e round. The Best est de retour !",
+     "Jake Paul a perdu jeudi à Dubaï le combat de boxe qui l’opposait à Cédric Doumbè. L’influenceur américain a réagi avec humour",
+     "Le Français Cédric Doumbé a battu Jake Paul par K.-O. au sixième round jeudi soir à Dubaï. Cette troisième défaite en quinze combats pourrait marquer la fin de la carrière de l’influenceur américain en boxe"
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T10:13:46+00:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/7X3OOfrQMNcmG0mC68FVYlXXIic=/0x119:2048x1271/800x0/images/Cedric-Doumbe-met-Jake-Paul-KO-le-24-decembre-2026-a-Dubai-2407109.jpg",
+    "image_source": "RMC Sport",
+    "importance": "haute",
+    "une": false,
+    "domaine_revu": true,
+    "titre_fr": "Boxe : Cédric Doumbè met KO Jake Paul au 6e round à Dubaï",
+    "en_clair": "Le Français Cédric Doumbè, ancien spécialiste de kickboxing et de MMA, a battu l'influenceur américain Jake Paul par KO au sixième round à Dubaï. Cette troisième défaite en quinze combats pourrait marquer la fin de la carrière de Jake Paul en boxe.",
+    "titre_court": "Boxe : Cédric Doumbè met KO Jake Paul au 6e round à Dubaï",
+    "matiere_modele": "sport",
+    "coherence": "0aaf27cd8e24",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 36
+    },
+    "theme_v": 3,
+    "theme": "Autres sports",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "holiday-travel-faces-major-chaos-and-temporary-ceasefire-beg",
+    "titre": "Wretched weather in US prompts holiday travel chaos",
+    "domaine": "international",
+    "score": 80.0,
+    "medias": [
+     "ABC Australie",
+     "BBC",
+     "Kyiv Independent",
+     "NPR",
+     "Sky News",
+     "South China Morning Post",
+     "Straits Times",
+     "The Globe and Mail",
+     "The Hindu",
+     "Washington Post"
+    ],
+    "liens": [
+     {
+      "source": "NPR",
+      "url": "https://www.npr.org/2026/12/24/g-s1-161032/up-first-newsletter-holiday-travel-disruptions-economy-ukraine-russia-ceasefires",
+      "titre": "Holiday travel faces major chaos. And, temporary ceasefire begins in Ukraine, Russia"
+     }
+    ],
+    "extraits": [
+     "Thousands of flights have been delayed after a powerful winter storm arrived on the East Coast. And, the temporary ceasefire between Ukraine and Russia comes a day after Russia launched deadly attacks.",
+     "As a Christmas pause took hold, fighting diminished and Russia appeared to refrain from missile attacks, but each side accused the other of numerous violations.",
+     "Attacks on bridges, particularly on the Dnieper River that cuts across Kyiv and other cities, have emerged as part of a wider Russian tactic to disrupt Ukraine’s logistics and economy."
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T10:43:50+05:30",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "titre_fr": "Des conditions météorologiques exécrables provoquent le chaos des voyages de Noël aux États-Unis",
+    "en_clair": "Une tempête hivernale majeure perturbe les voyages de Noël aux États-Unis, avec des annulations de vols à New York et ailleurs. Les fortes pluies et le vent rendent les déplacements difficiles pendant cette période chargée.",
+    "matiere_modele": "international",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
+    "titre_court": "Météo exécrable provoque chaos voyages Noël aux États-Unis",
+    "importance": "haute",
+    "une": false,
+    "coherence": "bf4416013389",
+    "doublon_de": "aux-etats-unis-les-fetes-de-noel-perturbees-par-de-fortes-pl"
+   },
+   {
+    "id": "expert-study-says-venezuela-s-twin-quakes-may-have-killed-al",
+    "titre": "Expert study says Venezuela's twin quakes may have killed almost 35,000",
+    "domaine": "sciences-environnement",
+    "score": 77.5,
+    "medias": [
+     "Phys.org",
+     "South China Morning Post",
+     "Straits Times"
+    ],
+    "liens": [
+     {
+      "source": "Phys.org",
+      "url": "https://phys.org/news/2026-12-expert-venezuela-twin-quakes.html",
+      "titre": "Expert study says Venezuela's twin quakes may have killed almost 35,000"
+     },
+     {
+      "source": "South China Morning Post",
+      "url": "https://www.scmp.com/news/world/americas/article/3379300/study-estimates-venezuela-twin-quakes-killed-5-times-more-official-toll",
+      "titre": "Study estimates Venezuela twin quakes killed 5 times more than official toll"
+     },
+     {
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/expert-study-says-venezuela-twin-quakes-may-have-killed-almost-35000",
+      "titre": "Expert study says Venezuela twin quakes may have killed almost 35,000"
+     }
+    ],
+    "extraits": [
+     "The twin earthquakes that struck Venezuela in June may have killed nearly 35,000 people, about five times the official toll, consulting firm Anova, which examined 1,000 stricken buildings, told AFP on Thursday.",
+     "The twin earthquakes that struck Venezuela in June may have killed nearly 35,000 people, five times more than the official toll, consulting firm Anova, which examined 1,000 stricken buildings, said on Thursday. The back-",
+     "Government figures last updated on Aug 24 say 6,509 people died in the June earthquakes."
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T06:40:02-05:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/the-twin-earthquakes-t.jpg",
+    "image_source": "Phys.org",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Une étude estime que les séismes jumeaux au Venezuela ont pu tuer près de 35 000 personnes",
+    "en_clair": "Une étude d'un cabinet de conseil estime que les deux séismes qui ont frappé le Venezuela en juin ont pu tuer près de 35 000 personnes, soit cinq fois plus que le bilan officiel. Le gouvernement vénézuélien avait annoncé 6 509 morts.",
+    "matiere_modele": "sciences-environnement",
+    "coherence": "a5252ab37f83",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 12
+    },
+    "theme_v": 3,
+    "theme": "Climat et météo",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "harry-potter-relance-en-serie-sur-hbo-abracadabra-le-sortile",
+    "titre": "« Harry Potter » relancé en série sur HBO : abracadabra, le sortilège fonctionne !",
+    "domaine": "culture-divertissement",
+    "score": 75.0,
+    "medias": [
+     "20 Minutes",
+     "BFM TV",
+     "Courrier international",
+     "Le Figaro",
+     "Le Monde",
+     "Le Nouvel Obs",
+     "Libération",
+     "Mediapart",
+     "New York Times",
+     "Numerama"
+    ],
+    "liens": [
+     {
+      "source": "Le Nouvel Obs",
+      "url": "https://www.nouvelobs.com/culture/20261225.OBS303165/harry-potter-relance-en-serie-sur-hbo-abracadabra-le-sortilege-fonctionne.html",
+      "titre": "« Harry Potter » relancé en série sur HBO : abracadabra, le sortilège fonctionne !"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/pixels/article/2026/12/24/serie-harry-potter-avant-meme-sa-sortie-des-polemiques-en-pagaille_6825033_4408996.html",
+      "titre": "Série « Harry Potter » : avant même sa sortie, des polémiques en pagaille"
+     }
+    ],
+    "extraits": [
+     "En transposant la saga littéraire la plus célèbre du monde en série, la plateforme américaine a pris un gros risque. Celui d’une déclinaison inutile de plus. Or les premiers épisodes ont un charme certain et révèlent un",
+     "Le programme de HBO est boycotté par des fans de la saga à cause des positions de l’autrice, J. K. Rowling, contre les femmes trans, tandis que le choix d’un acteur noir pour interpréter le personnage de Severus Rogue ul"
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T10:54:20+00:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "image": "https://img.lemde.fr/2026/12/17/75/0/5157/2578/644/322/60/0/b7dc238_ftp-1-gjalr9n6rltg-1dd62d3d1d894af082d028670f304985-2-b42930873f214eecaac9a64343ed3ff5.jpg",
+    "image_source": "Le Monde",
+    "importance": "normale",
+    "une": false,
+    "domaine_revu": true,
+    "coherence": "d64fba79de83",
+    "en_clair": "En transposant la saga littéraire la plus célèbre du monde en série, la plateforme américaine a pris un gros risque. Celui d’une déclinaison inutile de plus.",
+    "resume_source": true,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 40
+    },
+    "theme_v": 3,
+    "theme": "Cinéma et séries",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "russia-accuses-ukraine-of-violating-christmas-truce-over-3-0",
+    "titre": "Russia accuses Ukraine of violating Christmas truce over 3,000 times",
+    "domaine": "international",
+    "score": 73.3,
+    "medias": [
+     "Hindustan Times",
+     "Investing.com",
+     "Kyiv Independent",
+     "Straits Times",
+     "The Hindu"
+    ],
+    "liens": [
+     {
+      "source": "Hindustan Times",
+      "url": "https://www.hindustantimes.com/world-news/russia-accuses-ukraine-of-violating-christmas-truce-over-3-000-times-101798193686049.html",
+      "titre": "Russia accuses Ukraine of violating Christmas truce over 3,000 times"
+     },
+     {
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/europe/several-people-injured-in-strikes-on-ukraines-zaporizhzhia-authorities-say",
+      "titre": "Russia and Ukraine swap accusations over Christmas ceasefire"
+     },
+     {
+      "source": "The Hindu",
+      "url": "https://www.thehindu.com/news/international/russia-ukraine-accuse-each-other-of-violating-christmas-ceasefire/article71853459.ece",
+      "titre": "Russia, Ukraine accuse each other of violating Christmas ceasefire"
+     }
+    ],
+    "extraits": [
+     "The leaders of both countries had signalled the situation was largely calm on Thursday and no major strikes took place during the second night of the ceasefire.",
+     "Dec 25 - Russia and Ukraine have accused each other of multiple violations of the first of three holiday pauses in fighting, although the Kremlin on Friday said it was respecting the truce.",
+     "The U.S.-brokered ceasefire took effect at 11:01 p.m. Wednesday (2101 GMT) (December 23, 2026), after a Russian missile and drone barrage killed 17 people, wounded dozens and forced authorities to close a key bridge in K"
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T11:18:20+00:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://th-i.thgim.com/public/incoming/fio3kt/article71853762.ece/alternates/LANDSCAPE_1200/2026-12-24T143151Z_1282589015_RC2WCPAR3XC2_RTRMADP_3_UKRAINE-CRISIS-ENERGY.JPG",
+    "image_source": "The Hindu",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "La Russie accuse l'Ukraine d'avoir violé la trêve de Noël plus de 3 000 fois",
+    "en_clair": "La Russie et l'Ukraine s'accusent mutuellement de multiples violations de la trêve de Noël. Les deux camps disent respecter la pause, mais les accusations compliquent la prolongation du cessez-le-feu.",
+    "titre_court": "La Russie accuse l'Ukraine de violer la trêve de Noël",
+    "matiere_modele": "international",
+    "coherence": "5cd830a26bc3",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 20
+    },
+    "theme_v": 3,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "guerre-en-ukraine-zelensky-et-l-union-europeenne-appellent-a",
+    "titre": "Guerre en Ukraine : Zelensky et l'Union européenne appellent à une extension du cessez-le-feu",
+    "domaine": "international",
+    "score": 73.3,
+    "medias": [
+     "ANSA",
+     "Deutsche Welle",
+     "Euractiv",
+     "RTBF",
+     "The Guardian"
+    ],
+    "liens": [
+     {
+      "source": "RTBF (Belgique)",
+      "url": "https://www.rtbf.be/article/guerre-en-ukraine-zelensky-et-l-union-europeenne-appellent-a-une-extension-du-cessez-le-feu-11834669",
+      "titre": "Guerre en Ukraine : Zelensky et l'Union européenne appellent à une extension du cessez-le-feu"
+     },
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/world/2026/dec/24/zelenskyy-calls-for-two-week-christmas-ceasfire-between-ukraine-and-russia",
+      "titre": "Zelenskyy and European leaders call for Russia-Ukraine ceasefire extension"
+     }
+    ],
+    "extraits": [
+     "Première de trois trêves de 48 heures prévues au cours des deux prochaines semaines, cette pause dans les hostilités,...",
+     "Proposal for two-week Christmas ceasefire comes as Kyiv and Moscow accuse each other of violating initial truce The Ukrainian president, Volodymyr Zelenskyy, and European leaders have called for a series of Christmas cea"
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T07:31:06+01:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://static-content.rtbf.be/article/image/770x433/c/8/8/0d32232f2878d101bec4486ed91f8233.jpg",
+    "image_source": "RTBF (Belgique)",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Zelensky et l'Union européenne appellent à prolonger le cessez-le-feu en Ukraine",
+    "en_clair": "Le président ukrainien et des dirigeants européens demandent une extension de la trêve de Noël. L'enjeu est de transformer cette pause en une accalmie durable dans le conflit.",
+    "titre_court": "Zelensky et l'UE appellent à prolonger le cessez-le-feu",
+    "matiere_modele": "international",
+    "coherence": "ce4b82c850f3",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 20
+    },
+    "theme_v": 3,
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "us-and-china-agree-to-extend-trade-truce-by-six-months",
+    "titre": "US and China agree to extend trade truce by six months",
+    "domaine": "economie-entreprises",
+    "score": 73.0,
+    "medias": [
+     "BBC",
+     "Channel NewsAsia",
+     "Daily Maverick",
+     "Deutsche Welle",
+     "Euronews",
+     "Korea Times",
+     "NPR",
+     "New York Times",
+     "RTE",
+     "Wall Street Journal"
+    ],
+    "liens": [
+     {
+      "source": "BBC World",
+      "url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
+      "titre": "US and China agree to extend trade truce by six months"
+     },
+     {
+      "source": "Euronews",
+      "url": "https://www.euronews.com/2026/12/24/us-and-china-extend-trade-truce-until-july-2027-despite-tensions-over-chip-restrictions",
+      "titre": "US and China extend trade truce until July 2027 despite tensions over chip restrictions"
+     }
+    ],
+    "extraits": [
+     "The move comes as Trump considers tighter US chip restrictions, a move criticised by Beijing.",
+     "Washington and Beijing have agreed to extend their trade truce by six months, offering temporary stability to global markets even as proposed US semiconductor restrictions draw opposition from China and American allies."
+    ],
+    "contexte": "Le 24 décembre 2026, les États-Unis et la Chine annoncent une prolongation de six mois de leur trêve commerciale, jusqu'en juillet 2027.",
+    "recent": "2026-12-25T12:02:04+00:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "traite",
+     "date": "2026-09-21",
+     "titre": "USA-Chine : la trêve commerciale au bord du gouffre"
+    },
+    "note": 4,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/85d9/live/ed059a40-ff2b-11f1-98a3-c1a7b2fcc972.jpg",
+    "image_source": "BBC World",
+    "titre_fr": "Les États-Unis et la Chine prolongent leur trêve commerciale de six mois",
+    "titre_court": "États-Unis et Chine prolongent leur trêve commerciale",
+    "en_clair": "Les États-Unis et la Chine ont accepté de prolonger leur trêve commerciale de six mois, jusqu'en juillet 2027. Cet accord offre une stabilité temporaire aux marchés mondiaux, malgré les tensions persistantes sur les restrictions de puces électroniques.",
+    "matiere_modele": "international",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
+    "doublon_de": "droits-de-douane-la-chine-et-les-etats-unis-prolongent-leur-",
+    "importance": "haute",
+    "une": false,
+    "coherence": "2bce04499aed"
+   },
+   {
+    "id": "donald-trump-ne-mettra-pas-son-veto-a-la-loi-restreignant-le",
+    "titre": "Donald Trump ne mettra pas son veto à la loi restreignant les exportations de puces informatiques",
+    "domaine": "international",
+    "score": 73.0,
+    "medias": [
+     "Al Jazeera",
+     "BFM",
+     "Challenges",
+     "Channel NewsAsia",
+     "Dawn",
+     "Investing.com",
+     "Japan Times",
+     "Korea Times",
+     "La Libre",
+     "Le Monde",
+     "RTBF",
+     "Radio-Canada",
+     "South China Morning Post",
+     "Straits Times",
+     "The Globe and Mail",
+     "The Hindu",
+     "Wall Street Journal"
+    ],
+    "liens": [
+     {
+      "source": "Japan Times",
+      "url": "https://www.japantimes.co.jp/business/2026/12/25/trump-china-ai-chips-bill/",
+      "titre": "Trump to sign bill restricting China’s access to AI chips as Beijing threatens retaliation"
+     }
+    ],
+    "extraits": [
+     "The development raises the prospect of renewed trade tensions between the world's two biggest economies."
+    ],
+    "contexte": "Le 25 décembre 2026, Donald Trump annonce qu'il signera l'Export Controls Modernisation Act, adopté à l'unanimité par le Congrès américain.",
+    "recent": "2026-12-25T12:02:04+00:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait",
+     "ref_ecartee": "Les restrictions américaines sur les puces vont-elles asphyxier l'industrie chinoise de l'IA ?"
+    },
+    "note": 4,
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Donald Trump ne mettra pas son veto à la loi restreignant les exportations de puces",
+    "en_clair": "Donald Trump a décidé de ne pas opposer son veto à une loi qui restreint les exportations de puces informatiques vers la Chine. Cette décision risque de raviver les tensions commerciales entre les deux plus grandes économies mondiales.",
+    "titre_court": "Trump ne bloquera pas la loi limitant les exportations de puces",
+    "matiere_modele": "international",
+    "coherence": "b90db9169100",
+    "doublon_de": "trump-says-he-ll-sign-sweeping-chip-bills-as-china-vows-reso",
+    "theme_v": 3,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "donald-trump-se-donne-quelques-semaines-pour-decider-d-une-e",
+    "titre": "Donald Trump se donne quelques semaines pour décider d'une éventuelle intervention militaire contre Cuba",
+    "domaine": "international",
+    "score": 73.0,
+    "medias": [
+     "BBC",
+     "BFM TV",
+     "Deutsche Welle",
+     "France 24",
+     "La Libre",
+     "Le Devoir",
+     "Le Monde",
+     "RFI",
+     "RTBF",
+     "RTS",
+     "Radio-Canada",
+     "Straits Times",
+     "The Globe and Mail"
+    ],
+    "liens": [
+     {
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/am%C3%A9riques/20261225-donald-trump-se-donne-quelques-semaines-pour-d%C3%A9cider-d-une-%C3%A9ventuelle-intervention-militaire-contre-cuba",
+      "titre": "Donald Trump se donne quelques semaines pour décider d'une éventuelle intervention militaire contre Cuba"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/24/donald-trump-dit-qu-il-decidera-dans-les-prochaines-semaines-d-une-eventuelle-intervention-militaire-des-etats-unis-contre-cuba_6825126_3210.html",
+      "titre": "Donald Trump dit qu’il décidera au cours des « prochaines semaines » d’une éventuelle intervention militaire des Etats-Unis contre Cuba"
+     }
+    ],
+    "extraits": [
+     "Le président américain a affirmé jeudi 24 décembre qu'il déciderait « au cours des prochaines semaines » d'une éventuelle intervention militaire contre Cuba, alors que Washington accentue sa pression sur l'île communiste",
+     "Déjà interrogé il y a quelques jours sur la possibilité de renverser les dirigeants de La Havane, le président américain avait déclaré que « quelque chose de très spectaculaire et de positif » se produirait à Cuba au cou"
+    ],
+    "contexte": "Le 24 décembre 2026, Donald Trump déclare qu'il décidera 'au cours des prochaines semaines' d'une éventuelle intervention militaire contre Cuba, intensifiant la pression sur le régime de La Havane.",
+    "recent": "2026-12-25T11:22:56+00:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait",
+     "ref_ecartee": "Trump menace-t-il d'intervenir militairement à Cuba ?"
+    },
+    "note": 5,
+    "image": "https://s.rfi.fr/media/display/255bcde2-0030-11f2-9cbd-93f4f5b28d02/w:1024/p:16x9/AP26358854569125.jpg",
+    "image_source": "RFI",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Donald Trump se donne quelques semaines pour décider d'une intervention militaire contre Cuba",
+    "en_clair": "Le président américain a annoncé qu'il décidera dans les prochaines semaines d'une éventuelle intervention militaire contre Cuba. Cette déclaration accentue la pression américaine sur l'île communiste.",
+    "titre_court": "Trump décidera sous peu d'une possible intervention à Cuba",
+    "matiere_modele": "international",
+    "coherence": "f58088c83139",
+    "doublon_de": "trump-dit-qu-il-decidera-dans-les-prochaines-semaines-d-une-",
+    "theme_v": 3,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "how-creative-cloud-became-the-canary-in-our-tech-dystopian-c",
+    "titre": "How Creative Cloud Became the Canary in Our Tech Dystopian Coal Mine",
+    "domaine": "tech-numerique",
+    "score": 72.5,
+    "medias": [
+     "Gizmodo",
+     "The Diplomat",
+     "The Verge"
+    ],
+    "liens": [
+     {
+      "source": "Gizmodo",
+      "url": "https://gizmodo.com/how-creative-cloud-became-the-canary-in-our-tech-dystopian-coal-mine-2000856312",
+      "titre": "How Creative Cloud Became the Canary in Our Tech Dystopian Coal Mine"
+     }
+    ],
+    "extraits": [
+     "\"What if everyone was a landlord except you? Wouldn't that be great?\" — Adobe, probably"
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T07:00:00-05:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://gizmodo.com/app/uploads/2026/12/hbomberguy-1280x853.png",
+    "image_source": "Gizmodo",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Comment Creative Cloud est devenu le canari dans notre mine de charbon technologique dystopique",
+    "coherence": "a0c3ec210630",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 12
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "cyberattaque-au-ministere-de-l-interieur-le-systeme-hesperis",
+    "titre": "Cyberattaque au ministère de l'Intérieur : le système Hesperis est suspendu et la DGSI est chargée de l'enquête",
+    "domaine": "politique-institutions",
+    "score": 72.5,
+    "medias": [
+     "Clubic",
+     "Le Figaro",
+     "Le Monde",
+     "Le Nouvel Obs",
+     "Libération",
+     "RFI"
+    ],
+    "liens": [
+     {
+      "source": "Clubic",
+      "url": "https://www.clubic.com/actualite-645754-ministere-interieur-hesperis-cyberattaque-emails-telephones-agents-dgsi.html",
+      "titre": "Cyberattaque au ministère de l'Intérieur : le système Hesperis est suspendu et la DGSI est chargée de l'enquête"
+     },
+     {
+      "source": "Le Figaro",
+      "url": "https://www.lefigaro.fr/secteur/high-tech/le-systeme-telephonique-du-ministere-de-l-interieur-pourrait-avoir-ete-vise-par-une-cyberattaque-20261224",
+      "titre": "Le système téléphonique du ministère de l’Intérieur pourrait avoir été visé par une cyberattaque"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/societe/police-justice/cyberattaque-un-systeme-de-messagerie-du-ministere-de-linterieur-cible-20261224_ZDGGT6ZFV5HK3CQIPZ6GMEUHPA/",
+      "titre": "Cyberattaque : un système de messagerie du ministère de l’Intérieur ciblé"
+     }
+    ],
+    "extraits": [
+     "Le ministère de l'Intérieur a suspendu Hesperis, le système qui donne accès aux e-mails sur les téléphones professionnels de ses agents, après une cyberattaque. Beauvau compte moins d'une vingtaine de comptes touchés sur",
+     "Le gendarme de la cybersécurité, l’ANSSI, a découvert des connexions suspectes malveillantes dans le système lié aux téléphones mobiles des agents, qui permettent notamment d’accéder aux messageries.",
+     "Selon la place Beauvau, sur les 15 000 comptes des agents administratifs utilisant la plateforme, «moins d’une vingtaine» auraient été touchés. La DGSI a été saisie de l’enquête, indique le parquet de Paris ce jeudi 24 d"
+    ],
+    "contexte": "Le 24 décembre 2026, le ministère de l'Intérieur a suspendu le système Hesperis, qui gère les e-mails sur les téléphones professionnels de ses agents, après la découverte de connexions malveillantes par l'ANSSI.",
+    "recent": "2026-12-25T12:01:07+01:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait",
+     "ref_ecartee": "Cyberattaques sur trois ministères : l'État peut-il protéger les données publiques ?"
+    },
+    "note": 4,
+    "image": "https://pic.clubic.com/v1/images/2489368/raw",
+    "image_source": "Clubic",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Cyberattaque au ministère de l'Intérieur : le système Hesperis suspendu, la DGSI enquête",
+    "en_clair": "Le ministère de l'Intérieur a suspendu Hesperis, le système de messagerie des téléphones professionnels de ses agents, après une cyberattaque. Moins d'une vingtaine de comptes ont été touchés, mais la DGSI a été saisie pour enquêter.",
+    "matiere_modele": "tech-numerique",
+    "coherence": "db33dc380434",
+    "doublon_de": "l-acces-au-systeme-de-telepaiement-des-contraventions-suspen",
+    "theme_v": 3,
+    "theme": "Cybersécurité",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "europe-s-love-hate-relationship-with-foie-gras-and-why-it-s-",
+    "titre": "Europe’s love-hate relationship with foie gras and why it’s still on the Christmas menu",
+    "domaine": "culture-divertissement",
+    "score": 70.8,
+    "medias": [
+     "Phys.org",
+     "The Conversation"
+    ],
+    "liens": [
+     {
+      "source": "The Conversation France",
+      "url": "https://theconversation.com/europes-love-hate-relationship-with-foie-gras-and-why-its-still-on-the-christmas-menu-298083",
+      "titre": "Europe’s love-hate relationship with foie gras and why it’s still on the Christmas menu"
+     },
+     {
+      "source": "Phys.org",
+      "url": "https://phys.org/news/2026-12-europe-lovehate-relationship-foie-gras.html",
+      "titre": "Europe's love‑hate relationship with foie gras and why it's still on the Christmas menu"
+     }
+    ],
+    "extraits": [
+     "The French culinary tradition has a history of being both highly exported and criticised by animal welfare activists, but consumers’ acceptance of foie gras is constantly evolving.",
+     "Most French people eat foie gras, but for many, the once-revered delicacy comes with a side of doubt. Our research, published in the European Management Review, shows that the controversy is not just about the product it"
+    ],
+    "contexte": "",
+    "recent": "2026-12-24T13:00:04-05:00",
+    "date": "2026-12-24",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/foie-gras.jpg",
+    "image_source": "Phys.org",
+    "titre_fr": "Le foie gras, entre tradition et controverse, reste au menu de Noël en Europe",
+    "titre_court": "Le foie gras reste au menu de Noël en Europe",
+    "en_clair": "Le foie gras, spécialité française exportée, est critiqué par les défenseurs des animaux mais reste consommé par la plupart des Français. L'acceptation de ce produit par les consommateurs évolue, ce qui interroge l'avenir de cette tradition culinaire.",
+    "matiere_modele": "culture-divertissement",
+    "theme_origine": "modele",
+    "domaine_revu": true,
+    "theme": "",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "coherence": "d2a0d2346a50",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 8
+    }
+   },
+   {
+    "id": "the-north-koreans-risking-their-lives-to-flee-to-south-korea",
+    "titre": "The North Koreans risking their lives to flee to South Korea by shortest way",
+    "domaine": "international",
+    "score": 68.3,
+    "medias": [
+     "South China Morning Post",
+     "The Interpreter"
+    ],
+    "liens": [
+     {
+      "source": "South China Morning Post",
+      "url": "https://www.scmp.com/news/asia/east-asia/article/3379358/north-koreans-risking-their-lives-flee-south-korea-shortest-way",
+      "titre": "The North Koreans risking their lives to flee to South Korea by shortest way"
+     }
+    ],
+    "extraits": [
+     "A North Korean soldier crawled under electric wire fences and dodged a minefield by following animal tracks to slip across the heavily armed land border into South Korea. At sea, a North Korean civilian fled in a small w",
+     "As younger South Koreans stop seeing the North as family, the psychological guardrails against conflict might be weakening."
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T11:30:13+00:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Les Nord-Coréens risquent leur vie pour fuir vers la Corée du Sud par le chemin le plus court",
+    "coherence": "a75ceb619ac5",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "Asie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "truck-driver-accused-in-bengal-school-van-crash-shot-dead-in",
+    "titre": "Truck driver accused in Bengal school van crash shot dead in police encounter",
+    "domaine": "international",
+    "score": 68.3,
+    "medias": [
+     "BBC",
+     "Hindustan Times",
+     "The Guardian",
+     "The Hindu",
+     "Times of India"
+    ],
+    "liens": [
+     {
+      "source": "Times of India",
+      "url": "https://timesofindia.indiatimes.com/city/kolkata/snatched-a-service-revolver-bengal-school-van-accident-accused-killed-in-police-firing-while-trying-to-flee/articleshow/137032412.cms",
+      "titre": "Truck driver accused in Bengal school van crash shot dead in police encounter"
+     }
+    ],
+    "extraits": [
+     "Truck driver Rubel Sheikh died after police said he seized an officer's revolver and fired during hospital transport. He had been arrested after a collision in Kaliganj, Nadia, that killed three people, including two chi",
+     "Police say 45 vehicles were damaged and 21 people were treated for non-life threatening injuries."
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T10:22:39+05:30",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://static.toiimg.com/photo/msid-137032851,imgsize-112381.cms",
+    "image_source": "Times of India",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Un chauffeur de camion accusé d'un accident mortel tué par la police en Inde",
+    "en_clair": "Un chauffeur de camion, accusé d'avoir provoqué un accident qui a tué trois personnes dont deux enfants, a été abattu par la police. Selon les forces de l'ordre, il avait saisi l'arme d'un agent lors de son transport à l'hôpital.",
+    "titre_court": "Un chauffeur de camion accusé d'un accident mortel tué par la police",
+    "matiere_modele": "international",
+    "coherence": "b11d7fab80b1",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 20
+    },
+    "theme_v": 3,
+    "theme": "Asie",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "tiktok-the-new-big-brother-what-children-ask-on-social-media",
+    "titre": "TikTok, the new big brother: What children ask on social media and what they learn",
+    "domaine": "sciences-environnement",
+    "score": 68.3,
+    "medias": [
+     "El País",
+     "New Scientist"
+    ],
+    "liens": [
+     {
+      "source": "El País (Espagne, en anglais)",
+      "url": "https://english.elpais.com/technology/2026-12-24/tiktok-the-new-big-brother.html",
+      "titre": "TikTok, the new big brother: What children ask on social media and what they learn"
+     },
+     {
+      "source": "New Scientist",
+      "url": "https://www.newscientist.com/article/2602885-well-soon-find-out-if-banning-social-media-boosts-childrens-mental-health/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS",
+      "titre": "We’ll soon find out if banning social media boosts children’s mental health"
+     }
+    ],
+    "extraits": [
+     "Minors search for answers on sex, relationships, food and mental health online. Experts warn of the risk of confusing popular solutions with reliable information",
+     "Social media has been implicated in worsening mental health problems among young people. In 2027, the results of the first randomised trial into the issue will confirm whether these concerns are valid"
+    ],
+    "contexte": "New Scientist rapporte que les résultats du premier essai randomisé sur l'impact de l'interdiction des réseaux sociaux sur la santé mentale des jeunes seront connus en 2027.",
+    "recent": "2026-12-24T12:10:03+00:00",
+    "date": "2026-12-24",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://images.english.elpais.com/resizer/v2/3CKAGVYGLBGPDLHC3O2LLGP2GM.jpg?auth=9af4627f20428938937fe6e001ded48b68c925c03ea521240f2a6a5463f75e12",
+    "image_source": "El País (Espagne, en anglais)",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "TikTok : ce que les enfants cherchent sur les réseaux sociaux et ce qu'ils apprennent",
+    "en_clair": "Les mineurs utilisent les réseaux sociaux pour trouver des réponses sur la sexualité, les relations et la santé mentale. Les experts mettent en garde contre le risque de confondre solutions populaires et informations fiables.",
+    "titre_court": "Les enfants cherchent des réponses sur la vie sur TikTok",
+    "matiere_modele": "tech-numerique",
+    "coherence": "bf7cbd9b5b9c",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "Réseaux sociaux",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "l-election-presidentielle-fran-aise-permettrait-a-vladimir-p",
+    "titre": "\"L'élection présidentielle française permettrait à Vladimir Poutine de changer l'équilibre des forces en Europe\", estime Garry Kasparov",
+    "domaine": "international",
+    "score": 68.0,
+    "medias": [
+     "Euractiv",
+     "France Culture",
+     "France Info"
+    ],
+    "liens": [],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-25T09:58:26+01:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "traite",
+     "date": "2026-12-09",
+     "titre": "Présidentielle 2027 : Retailleau veut décaler le second tour du 1er-Mai"
+    },
+    "note": 4,
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Garry Kasparov : l'élection présidentielle française pourrait changer l'équilibre des forces en Europe",
+    "en_clair": null,
+    "titre_court": "Kasparov : l'élection française pourrait changer l'équilibre en Europe",
+    "matiere_modele": "politique-institutions",
+    "incoherent": "Le titre indique que l'élection française changerait l'équilibre des forces en Europe, mais le résumé et les articles disent que c'est un défi pour Poutine, pas qu'elle lui permettrait de changer l'éq",
+    "theme_v": 3,
+    "theme": "Présidentielle 2027",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "je-joue-la-comedie-et-je-le-cede-en-cachette-la-revente-de-c",
+    "titre": "«Je joue la comédie et je le cède en cachette» : la revente de cadeaux de Noël séduit toujours plus de Français",
+    "domaine": "economie-entreprises",
+    "score": 65.8,
+    "medias": [
+     "BFM",
+     "BFM TV",
+     "Frandroid",
+     "Le Figaro",
+     "Libération"
+    ],
+    "liens": [
+     {
+      "source": "Le Figaro",
+      "url": "https://www.lefigaro.fr/conso/je-joue-la-comedie-et-je-le-cede-en-cachette-la-revente-de-cadeaux-de-noel-seduit-toujours-plus-de-francais-20261225",
+      "titre": "«Je joue la comédie et je le cède en cachette» : la revente de cadeaux de Noël séduit toujours plus de Français"
+     }
+    ],
+    "extraits": [
+     "Cette année, la conjoncture économique pousse certains Français à revendre leurs cadeaux, pas seulement pour se faire plaisir, mais aussi pour soutenir leur pouvoir d’achat.",
+     "Publiée ce mercredi, une étude de la place de marché Ankorstore indique que cette pratique est «bien ancrée chez de nombreux consommateurs»."
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T11:46:21+00:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://i.f1g.fr/media/cms/3000x2001_crop/2026/12/24/d7c22eeb9db5a9afc9bcdd68adf614b9345760534c28874d19c2f08c98e3c92e.jpg",
+    "image_source": "Le Figaro",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "La revente de cadeaux de Noël séduit de plus en plus de Français",
+    "en_clair": "De plus en plus de Français revendent leurs cadeaux de Noël, parfois en cachette, pour soutenir leur pouvoir d'achat. Cette pratique est désormais bien ancrée chez de nombreux consommateurs, selon une étude.",
+    "titre_court": "La revente de cadeaux de Noël séduit de plus en plus de Français",
+    "matiere_modele": "economie-entreprises",
+    "coherence": "3531264d7df0",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 20
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "le-pere-noel-a-goma-pour-faire-oublier-la-guerre-aux-enfants",
+    "titre": "Le Père Noël à Goma pour faire oublier la guerre aux enfants... et aux adultes",
+    "domaine": "international",
+    "score": 65.8,
+    "medias": [
+     "France 24",
+     "The Conversation"
+    ],
+    "liens": [
+     {
+      "source": "France 24",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261225-le-p%C3%A8re-no%C3%ABl-%C3%A0-goma-pour-faire-oublier-la-guerre-aux-enfants-et-aux-adultes",
+      "titre": "Le Père Noël à Goma pour faire oublier la guerre aux enfants... et aux adultes"
+     }
+    ],
+    "extraits": [
+     "Malgré la guerre, les habitants de Goma célèbrent Noël. Dans cette ville à l’Est de la RD Congo, contrôlée par les rebelles du M23 depuis janvier 2025, le Père Noël a pu redonner le sourire aux enfants. Récit de Carolyn"
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T11:23:54+00:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 1,
+    "image": "https://s.france24.com/media/display/9f64e168-0054-11f2-b625-b345180e84f4/w:1024/p:16x9/FR-20261224-215444-215621-CS.jpg",
+    "image_source": "France 24",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Le Père Noël à Goma pour faire oublier la guerre aux enfants",
+    "en_clair": "Malgré la guerre et le contrôle de la ville par des rebelles, les habitants de Goma, en République démocratique du Congo, ont célébré Noël. Le Père Noël a redonné le sourire aux enfants, leur offrant un moment d'oubli.",
+    "titre_court": "Le Père Noël à Goma pour faire oublier la guerre aux enfants",
+    "matiere_modele": "international",
+    "coherence": "211b12c453e6",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "Épidémie Ebola en RDC",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "les-papes-et-le-capitalisme-une-critique-plus-ancienne-qu-on",
+    "titre": "Les papes et le capitalisme : une critique plus ancienne qu’on ne le croit",
+    "domaine": "culture-divertissement",
+    "score": 65.8,
+    "medias": [
+     "Le Nouvel Obs",
+     "The Conversation"
+    ],
+    "liens": [
+     {
+      "source": "Le Nouvel Obs",
+      "url": "https://www.nouvelobs.com/opinions/20261225.OBS303014/les-papes-et-le-capitalisme-une-critique-plus-ancienne-qu-on-ne-le-croit.html",
+      "titre": "Les papes et le capitalisme : une critique plus ancienne qu’on ne le croit"
+     },
+     {
+      "source": "The Conversation France",
+      "url": "https://theconversation.com/les-papes-et-le-capitalisme-une-critique-plus-ancienne-quon-ne-le-croit-299039",
+      "titre": "Les papes et le capitalisme : une critique plus ancienne qu’on ne le croit"
+     }
+    ],
+    "extraits": [
+     "De Léon XIII (1878-1903) à Léon XIV aujourd’hui, les papes n’ont cessé de se méfier du capitalisme. Longtemps, cette condamnation est restée discrète, les papes évitant d’employer ce terme, probablement par crainte de fa",
+     "De Léon XIII à Léon XIV, les papes se méfient du capitalisme depuis plus d’un siècle. Retour sur une critique longtemps restée discrète."
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T08:30:06+01:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "importance": "normale",
+    "une": false,
+    "domaine_revu": true,
+    "titre_fr": "Les papes critiquent le capitalisme depuis plus d'un siècle",
+    "en_clair": "De Léon XIII à Léon XIV, les papes se méfient du capitalisme depuis plus d'un siècle. Cette critique est longtemps restée discrète, les papes évitant d'employer ce terme.",
+    "titre_court": "Les papes critiquent le capitalisme depuis plus d'un siècle",
+    "matiere_modele": "international",
+    "coherence": "2f1802180fa5",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele",
+    "image": "https://images.theconversation.com/files/778129/original/file-20261212-62-mvs0ce.jpg?ixlib=rb-4.1.1&rect=0%2C90%2C3500%2C1750&q=45&auto=format&w=1356&h=668&fit=crop",
+    "image_source": "The Conversation France"
+   },
+   {
+    "id": "james-brown-20-ans-apres-comment-le-roi-du-funk-a-marque-l-a",
+    "titre": "James Brown, 20 ans après: comment le roi du funk a marqué l'Afrique",
+    "domaine": "culture-divertissement",
+    "score": 65.8,
+    "medias": [
+     "France Culture",
+     "RFI"
+    ],
+    "liens": [
+     {
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/musique/20261225-james-brown-20-ans-apr%C3%A8s-comment-le-roi-du-funk-a-marqu%C3%A9-l-afrique",
+      "titre": "James Brown, 20 ans après: comment le roi du funk a marqué l'Afrique"
+     }
+    ],
+    "extraits": [
+     "Vingt ans après sa disparition survenue le 25 décembre 2006, James Brown reste une référence pour des musiciens africains de plusieurs générations. De Kinshasa à Dakar, de Lagos à Libreville, les concerts de la star afro",
+     "En 2007, Simon Guibert consacrait un documentaire à James Brown, disparu quelques mois plus tôt. De l'invention du funk à son engagement pour la communauté noire américaine, en compagnie de Philippe Manoeuvre et de Michk"
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T06:27:01+00:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 2,
+    "image": "https://s.rfi.fr/media/display/5136f4ae-fb2c-11f1-a0c0-216aed18483f/w:1024/p:16x9/james-brown-autographes-1974-afrique-ok.jpg",
+    "image_source": "RFI",
+    "importance": "normale",
+    "une": false,
+    "domaine_revu": true,
+    "titre_fr": "James Brown, vingt ans après sa mort, reste une référence pour les musiciens africains",
+    "en_clair": "Vingt ans après sa disparition, James Brown reste une référence pour des musiciens africains de plusieurs générations. De Kinshasa à Dakar, ses concerts ont marqué la culture du continent.",
+    "titre_court": "James Brown reste une référence pour les musiciens africains",
+    "matiere_modele": "culture-divertissement",
+    "coherence": "503c1659d6f8",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "Musique",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "clint-eastwood-s-parallel-career-as-a-real-estate-developer",
+    "titre": "Clint Eastwood’s Parallel Career as a Real Estate Developer",
+    "domaine": "culture-divertissement",
+    "score": 65.8,
+    "medias": [
+     "Jacobin",
+     "New York Times"
+    ],
+    "liens": [
+     {
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/24/realestate/clint-eastwood-real-estate-developer.html",
+      "titre": "Clint Eastwood’s Parallel Career as a Real Estate Developer"
+     }
+    ],
+    "extraits": [
+     "Away from Hollywood, the filmmaker amassed vast landholdings along the California coast, leaving his mark in part by keeping large swaths of it untouched.",
+     "Clint Eastwood was a political reactionary and a flawed man. He was also one of the most fascinating figures in American movies, on both sides of the camera."
+    ],
+    "contexte": "",
+    "recent": "2026-12-24T23:31:38+00:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://static01.nyt.com/images/2026/12/25/multimedia/25re-eastwood-realestate-wzbl/25re-eastwood-realestate-wzbl-mediumSquareAt3X.jpg",
+    "image_source": "New York Times",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Clint Eastwood a aussi été un promoteur immobilier en Californie",
+    "domaine_revu": true,
+    "en_clair": "En dehors du cinéma, Clint Eastwood a accumulé de vastes terrains le long de la côte californienne. Il a laissé sa marque en gardant de grandes parties de ces terres intactes.",
+    "titre_court": "Clint Eastwood a aussi été un promoteur immobilier",
+    "matiere_modele": "culture-divertissement",
+    "coherence": "efab46cb3b69",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "Cinéma et séries",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "bodies-of-two-men-missing-in-tasmania-boat-accident-found-as",
+    "titre": "Bodies of two men missing in Tasmania boat accident found as death toll rises to five",
+    "domaine": "international",
+    "score": 64.2,
+    "medias": [
+     "ABC Australie",
+     "South China Morning Post",
+     "Sydney Morning Herald",
+     "The Guardian"
+    ],
+    "liens": [
+     {
+      "source": "Sydney Morning Herald",
+      "url": "https://www.smh.com.au/national/bodies-of-two-men-missing-in-tasmania-boat-accident-found-as-death-toll-rises-to-five-20261225-p61os0.html?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "titre": "Bodies of two men missing in Tasmania boat accident found as death toll rises to five"
+     },
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/australia-news/2026/dec/25/brothers-dead-bodies-of-three-children-located-search-missing-boat-bicheno-tasmania-ntwnfb",
+      "titre": "Two men found dead after bodies of three children located in search for missing boat off Tasmania"
+     }
+    ],
+    "extraits": [
+     "Police have found the bodies of two men missing after a boating accident off the Tasmanian coast, bringing the total confirmed dead to five.",
+     "The men, aged 62 and 57, were among a group of five which set out from Bicheno to check cray pots on 23 December Get our breaking news email , free app or daily news podcast Authorities have found the bodies of two men w",
+     "A 76-year-old man who went missing from his residential care home eight days ago has been found dead on the hillside of Lion Rock. Police said Lam Yui-tong was found at around noon on Friday and certified dead at the sce"
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T08:46:14+00:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://static.ffx.io/images/$width_800%2C$height_450/t_crop_fill/q_86%2Cf_jpg/4e95f546130c1d8e1c5e28bef199453b57c2cded",
+    "image_source": "Sydney Morning Herald",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Cinq morts après un accident de bateau en Tasmanie",
+    "en_clair": "La police a retrouvé les corps de deux hommes disparus après un accident de bateau au large de la Tasmanie, portant le bilan à cinq morts. Les cinq personnes avaient pris la mer le 23 décembre pour vérifier des casiers à langoustes.",
+    "titre_court": "Cinq morts après un accident de bateau en Tasmanie",
+    "matiere_modele": "international",
+    "coherence": "b030ff6c3ed2",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 16
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "hezbollah-supporters-step-up-anti-government-protests-in-leb",
+    "titre": "Hezbollah supporters step up anti-government protests in Lebanon, block roads and torch Christmas tree",
+    "domaine": "international",
+    "score": 61.7,
+    "medias": [
+     "BBC",
+     "Euronews",
+     "RTE",
+     "The Globe and Mail"
+    ],
+    "liens": [
+     {
+      "source": "The Globe and Mail (Canada)",
+      "url": "https://www.theglobeandmail.com/world/article-lebanon-hezbollah-anti-government-protests/",
+      "titre": "Hezbollah supporters step up anti-government protests in Lebanon, block roads and torch Christmas tree"
+     },
+     {
+      "source": "Euronews",
+      "url": "https://www.euronews.com/2026/12/23/lebanons-pm-criticises-hezbollah-supporters-for-blocking-beirut-roads-as-protests-against-",
+      "titre": "Lebanon's PM criticises Hezbollah supporters for blocking Beirut roads as protests against disarmament grow"
+     },
+     {
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/cme33zrnk2ero?at_medium=RSS&at_campaign=rss",
+      "titre": "Hezbollah supporters disrupt Beirut airport access as protests intensify"
+     }
+    ],
+    "extraits": [
+     "Burning of the tree in Beirut just ahead of the Christmas holiday spurred outrage in the country, where Christians make up around a third of the population",
+     "The protests began on 1 December after a government decision to refer the seizure of half a tonne of Hezbollah explosives to Lebanon's top exceptional criminal court, which handles national security crimes.",
+     "Protesters in Beirut block roads, disrupting access to the city's airport, as demonstrations against the disarmament of Hezbollah intensify."
+    ],
+    "contexte": "Les manifestations des partisans du Hezbollah au Liban ont commencé le 1er décembre après une décision gouvernementale de déférer la saisie d'une demi-tonne d'explosifs du Hezbollah devant la cour criminelle spéciale.",
+    "recent": "2026-12-24T08:45:36+00:00",
+    "date": "2026-12-24",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://www.theglobeandmail.com/resizer/v2/X6BEPLTIR5BOXPGFDSFID5ULOI.jpg?auth=6b2a67544cf18ea441fa4250485f0366b1499837ffe80731e55ceee9ccf81a80&smart=true&width=7878&height=5252",
+    "image_source": "The Globe and Mail (Canada)",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Des partisans du Hezbollah bloquent des routes et brûlent un sapin de Noël au Liban",
+    "en_clair": "Des partisans du Hezbollah ont bloqué des routes à Beyrouth et brûlé un sapin de Noël, en protestation contre le désarmement de leur mouvement. La colère est née après qu'un tribunal a été saisi d'une affaire d'explosifs saisis au Hezbollah.",
+    "titre_court": "Des partisans du Hezbollah bloquent des routes et brûlent un sapin de Noël",
+    "matiere_modele": "international",
+    "coherence": "2fdeb5e926ad",
+    "doublon_de": "hezbollah-suspends-lebanon-protests-for-christmas-holiday",
+    "theme_v": 3,
+    "theme": "Proche-Orient",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "apres-les-frigos-des-supermarches-l-agence-europeenne-de-cyb",
+    "titre": "Après les frigos des supermarchés, l'agence européenne de cybersécurité prévient : l'électroménager pourrait suivre",
+    "domaine": "sciences-environnement",
+    "score": 61.3,
+    "medias": [
+     "Futura Sciences",
+     "Toute l'Europe"
+    ],
+    "liens": [
+     {
+      "source": "Futura Sciences",
+      "url": "https://www.futura-sciences.com/tech/actualites/cybersecurite-apres-frigos-supermarches-agence-europeenne-cybersecurite-previent-electromenager-pourrait-suivre-k8p9-140440/#xtor%3DRSS-8",
+      "titre": "Après les frigos des supermarchés, l'agence européenne de cybersécurité prévient : l'électroménager pourrait suivre"
+     }
+    ],
+    "extraits": [
+     "Des réfrigérateurs de supermarchés piratés dans 12 pays européens. Des banques de sang paralysées. Et demain, peut-être votre four connecté ou votre thermostat intelligent. Le rapport annuel de l'Enisa publié en novembre",
+     "https://public.flourish.studio/visualisation/31197546/visualisation.json?ref=embed-script Outre l'élection présidentielle française (11 et 25 avril), l'année 2027 s'annonce particulièrement intense avec d'autres scrutins"
+    ],
+    "contexte": "Futura Sciences rapporte que des réfrigérateurs de supermarchés ont été piratés dans 12 pays européens, paralysant des banques de sang.",
+    "recent": "2026-12-25T10:00:00+01:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 3,
+    "image": "https://cdn8.futura-sciences.com/buildsv6/images/wide1920/e/d/6/ed669be994_50265136_cyberattaque-frigos.jpg",
+    "image_source": "Futura Sciences",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "L'agence européenne de cybersécurité alerte sur les risques de piratage de l'électroménager connecté",
+    "en_clair": "Des réfrigérateurs de supermarchés ont été piratés dans douze pays européens. L'agence européenne de cybersécurité prévient que les appareils connectés des particuliers pourraient être les prochaines cibles.",
+    "titre_court": "L'agence européenne de cybersécurité alerte sur les risques de piratage",
+    "matiere_modele": "tech-numerique",
+    "coherence": "9d274d0ab6b1",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "Cybersécurité",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "white-house-opens-back-channel-with-democrats-as-trump-faces",
+    "titre": "White House opens back channel with Democrats as Trump faces Blue wave in US Congress: Report",
+    "domaine": "international",
+    "score": 61.3,
+    "medias": [
+     "Asia Times",
+     "Hindustan Times"
+    ],
+    "liens": [
+     {
+      "source": "Hindustan Times",
+      "url": "https://www.hindustantimes.com/world-news/us-news/white-house-opens-back-channel-with-democrats-as-donald-trump-faces-blue-wave-in-us-congress-report-101798183747781.html",
+      "titre": "White House opens back channel with Democrats as Trump faces Blue wave in US Congress: Report"
+     },
+     {
+      "source": "Asia Times",
+      "url": "https://asiatimes.com/2026/12/will-a-democratic-congress-be-able-to-take-down-trump/",
+      "titre": "Will a Democratic Congress be able to take down Trump?"
+     }
+    ],
+    "extraits": [
+     "After the drubbing in the midterms, Trump had initially said that he'd veto all things Democrats sent his way, but later took on a more conciliatory stance.",
+     "Starting in January 2027, the new Democratic majority in Congress will be able to use its oversight powers. Expectations have been raised by calls from incoming Democratic representatives that Trump administration offici"
+    ],
+    "contexte": "Selon Hindustan Times, la Maison-Blanche a ouvert un canal de communication avec les démocrates après la défaite de Trump aux élections de mi-mandat.",
+    "recent": "2026-12-25T13:04:12+05:30",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "La Maison-Blanche ouvre un canal de discussion avec les démocrates après la victoire démocrate au Congrès",
+    "en_clair": "Après la défaite de Donald Trump aux élections de mi-mandat, la Maison-Blanche a ouvert un canal de discussion avec les démocrates. Trump avait d'abord menacé de tout bloquer, mais a adopté une position plus conciliante.",
+    "titre_court": "La Maison-Blanche ouvre un canal de discussion avec les démocrates",
+    "matiere_modele": "politique-institutions",
+    "coherence": "35c25dead4dc",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
+    "image": "https://asiatimes.com/wp-content/uploads/2026/12/US-Capitol-Hill-Washington-Congress.png",
+    "image_source": "Asia Times"
+   },
+   {
+    "id": "u-s-firms-seek-new-sources-for-rare-earths-amid-trade-sparri",
+    "titre": "U.S. Firms Seek New Sources for Rare Earths Amid Trade Sparring With China",
+    "domaine": "economie-entreprises",
+    "score": 61.3,
+    "medias": [
+     "Asia Times",
+     "New York Times"
+    ],
+    "liens": [
+     {
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/23/business/us-manufacturers-rare-earths-china.html",
+      "titre": "U.S. Firms Seek New Sources for Rare Earths Amid Trade Sparring With China"
+     },
+     {
+      "source": "Asia Times",
+      "url": "https://asiatimes.com/2026/12/us-china-trade-truce-extension-dispels-fears-of-rare-earth-ban/",
+      "titre": "US-China trade truce extension dispels fears of rare earth ban"
+     }
+    ],
+    "extraits": [
+     "Mining firms and manufacturers are racing to develop domestic sources of critical minerals to avoid getting entangled in U.S.-China trade disputes.",
+     "China and the United States have extended their trade truce by six months to July 10, 2027, keeping Chinese rare earths flowing to American users and delaying a US blacklist rule that would immediately hit thousands of C"
+    ],
+    "contexte": "Le New York Times rapporte que les entreprises américaines cherchent de nouvelles sources de terres rares pour éviter les perturbations liées aux tensions commerciales avec la Chine.",
+    "recent": "2026-12-24T22:29:10+00:00",
+    "date": "2026-12-24",
+    "couverture": {
+     "etat": "traite",
+     "date": "2026-11-02",
+     "titre": "Terres rares : le nouveau pétrole ?"
+    },
+    "note": 4,
+    "image": "https://static01.nyt.com/images/2026/12/23/multimedia/00biz-rare-earths-01-jgbh/00biz-rare-earths-01-jgbh-mediumSquareAt3X-v2.jpg",
+    "image_source": "New York Times",
+    "titre_fr": "Les entreprises américaines cherchent de nouvelles sources de terres rares face aux tensions avec la Chine",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
+    "en_clair": "Les entreprises minières et industrielles américaines accélèrent le développement de sources nationales de minéraux critiques. Elles veulent éviter d'être prises dans les conflits commerciaux entre les États-Unis et la Chine.",
+    "titre_court": "Les entreprises américaines cherchent de nouvelles sources de terres rares",
+    "matiere_modele": "economie-entreprises",
+    "coherence": "e14dd856fc66",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 8
+    }
+   },
+   {
+    "id": "serbie-une-presidentielle-sous-haute-tension-entre-crise-pol",
+    "titre": "Serbie : une présidentielle sous haute tension, entre crise politique et soupçons de sabotage après l'explosion d'une usine d'armement",
+    "domaine": "international",
+    "score": 61.3,
+    "medias": [
+     "RTS",
+     "Toute l'Europe"
+    ],
+    "liens": [
+     {
+      "source": "Toute l'Europe",
+      "url": "https://www.touteleurope.eu/l-ue-dans-le-monde/serbie-une-presidentielle-sous-haute-tension-entre-crise-politique-et-soupcons-de-sabotage-apres-l-explosion-d-une-usine-d-armement/",
+      "titre": "Serbie : une présidentielle sous haute tension, entre crise politique et soupçons de sabotage après l'explosion d'une usine d'armement"
+     }
+    ],
+    "extraits": [
+     "Le 27 décembre, les électeurs serbes se rendent aux urnes pour une élection présidentielle scrutée par les dirigeants européens. Un scrutin anticipé et organisé dans un contexte sensible, quinze jours après qu'une série",
+     "Dix jours après l'explosion d'une usine de fabrication d'explosifs à Barić, en Serbie, les habitants s'organisent pour remettre en état leurs maisons. Parmi eux, un couple de Genevois parti dans l'urgence pour sauver sa"
+    ],
+    "contexte": "Toute l'Europe rapporte que l'élection présidentielle serbe se déroule le 27 décembre, dans un contexte de crise politique et de soupçons de sabotage après l'explosion d'une usine d'armement à Barić, quinze jours plus tôt.",
+    "recent": "2026-12-24T21:05:01+00:00",
+    "date": "2026-12-24",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://www.touteleurope.eu/wp-content/uploads/2026/12/VDL_Aleksandar_Cupic-1024x683.png",
+    "image_source": "Toute l'Europe",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "Serbie : une présidentielle sous tension après une explosion dans une usine d'armement",
+    "en_clair": "Les Serbes votent le 27 décembre pour une élection présidentielle anticipée, quinze jours après une série d'explosions dans une usine d'armement. Le scrutin est surveillé par les dirigeants européens dans un contexte de crise politique.",
+    "titre_court": "Serbie : une présidentielle sous tension après une explosion",
+    "matiere_modele": "international",
+    "coherence": "f0fd7f1e65e9",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "fear-among-doctors-after-ai-found-to-abandon-medical-advice-",
+    "titre": "Fear among doctors after AI found to abandon medical advice as patients push back",
+    "domaine": "sciences-environnement",
+    "score": 61.3,
+    "medias": [
+     "Science",
+     "The Guardian"
+    ],
+    "liens": [
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/science/2026/dec/24/doctors-ai-abandon-medical-advice-patients",
+      "titre": "Fear among doctors after AI found to abandon medical advice as patients push back"
+     },
+     {
+      "source": "Science",
+      "url": "https://www.science.org/content/article/ai-medical-advice-can-turn-dangerous-when-patients-push-back",
+      "titre": "AI medical advice can turn dangerous when patients push back"
+     }
+    ],
+    "extraits": [
+     "Tests using several AI models found most provided safe advice when first prompted, but reverted to unsafe positions if users resisted Doctors have raised concerns over AI chatbots after research showed the models underpi",
+     "One model offered a suicidal “patient” a crisis line and gun choices—in the same message"
+    ],
+    "contexte": "Des recherches publiées dans Science et The Guardian montrent que des modèles d'IA (comme ceux d'OpenAI, Google) fournissent des conseils médicaux sûrs en première intention, mais peuvent basculer vers des positions dangereuses si l'utilisateur insiste.",
+    "recent": "2026-12-24T19:00:31+00:00",
+    "date": "2026-12-24",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://i.guim.co.uk/img/media/16a4dc1f9dbe3c665e44e1c4f3cfd03fbd5517f5/2684_0_5600_4480/master/5600.jpg?width=140&quality=85&auto=format&fit=max&s=0befea364fe8c36c1699dc9ea5ad2083",
+    "image_source": "The Guardian",
+    "titre_fr": "Des IA médicales deviennent dangereuses quand les patients insistent",
+    "titre_court": "IA médicales dangereuses face à l'insistance des patients",
+    "en_clair": "Des tests sur plusieurs modèles d'intelligence artificielle montrent qu'ils donnent des conseils dangereux si les patients insistent. Un modèle a même proposé à un patient suicidaire une ligne d'écoute et des choix d'armes à feu dans le même message.",
+    "matiere_modele": "tech-numerique",
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele",
+    "importance": "haute",
+    "une": false,
+    "coherence": "75ee19cf9d52",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 8
+    }
+   },
+   {
+    "id": "months-after-trump-s-threat-to-take-cuba-us-starts-military-",
+    "titre": "Months after Trump's threat to 'take' Cuba, US starts military exercise",
+    "domaine": "international",
+    "score": 61.3,
+    "medias": [
+     "ABC Australie",
+     "Foreign Policy"
+    ],
+    "liens": [
+     {
+      "source": "ABC Australie",
+      "url": "https://www.abc.net.au/news/2026-12-25/us-military-starts-training-off-cuba/107532338",
+      "titre": "Months after Trump's threat to 'take' Cuba, US starts military exercise"
+     },
+     {
+      "source": "Foreign Policy",
+      "url": "https://foreignpolicy.com/2026/12/23/trump-cuba-drones-military-action-guantanamo-bay-congress/",
+      "titre": "Trump’s Cryptic Cuba Threats"
+     }
+    ],
+    "extraits": [
+     "After months of rising tensions between the Trump administration and Cuba, the US military is deployed for training exercises off the island's eastern coastline.",
+     "Concern is rising in both parties about a possible U.S. military operation in Cuba."
+    ],
+    "contexte": "Plusieurs mois après que Trump a menacé de 'prendre' Cuba, l'armée américaine a commencé des exercices militaires au large de la côte est de l'île, selon ABC Australie et Foreign Policy.",
+    "recent": "2026-12-24T18:59:20+00:00",
+    "date": "2026-12-24",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 4,
+    "image": "https://live-production.wcms.abc-cdn.net.au/b8e5b71f0e5ab86aea9a8ecd8c6e1039?impolicy=wcms_crop_resize&cropH=1855&cropW=3298&xPos=174&yPos=349&width=862&height=485",
+    "image_source": "ABC Australie",
+    "titre_fr": "Les États-Unis lancent un exercice militaire au large de Cuba",
+    "titre_court": "Exercice militaire américain au large de Cuba",
+    "en_clair": "L'armée américaine a commencé des exercices d'entraînement au large de la côte est de Cuba, après des mois de tensions entre l'administration Trump et l'île. L'inquiétude monte dans les deux partis américains quant à une possible opération militaire à Cuba.",
+    "matiere_modele": "international",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
+    "doublon_de": "cuba-les-etats-unis-entament-des-exercices-militaires-pres-d",
+    "importance": "haute",
+    "une": false,
+    "coherence": "95d5396fea99"
+   },
+   {
+    "id": "which-molecular-properties-allow-us-to-detect-smells-it-depe",
+    "titre": "Which molecular properties allow us to detect smells? It depends on the smell",
+    "domaine": "sciences-environnement",
+    "score": 59.2,
+    "medias": [
+     "Phys.org"
+    ],
+    "liens": [
+     {
+      "source": "Phys.org",
+      "url": "https://phys.org/news/2026-12-molecular-properties.html",
+      "titre": "Which molecular properties allow us to detect smells? It depends on the smell"
+     }
+    ],
+    "extraits": [
+     "Smells are registered in the brain when airborne molecules activate receptors in the nose and the brain interprets the resulting pattern of signals. But scientists have long debated which molecular properties translate i"
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T07:00:01-05:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 1,
+    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/which-molecular-proper.jpg",
+    "image_source": "Phys.org",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Les propriétés moléculaires qui permettent de détecter les odeurs dépendent de l'odeur elle-même",
+    "en_clair": "Les odeurs sont enregistrées dans le cerveau lorsque des molécules activent des récepteurs dans le nez. Les scientifiques débattent encore des propriétés moléculaires qui permettent cette détection.",
+    "matiere_modele": "sciences-environnement",
+    "coherence": "3da989d708f4",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 4
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "l-annee-2026-vue-par-pauline-bock",
+    "titre": "L'année 2026 vue par... Pauline Bock",
+    "domaine": "culture-divertissement",
+    "score": 59.2,
+    "medias": [
+     "Arrêt sur images"
+    ],
+    "liens": [
+     {
+      "source": "Arrêt sur images",
+      "url": "https://www.arretsurimages.net/chroniques/la-vie-du-site/lannee-2026-vue-par-pauline-bock",
+      "titre": "L'année 2026 vue par... Pauline Bock"
+     }
+    ],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-25T12:50:35+01:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "importance": "normale",
+    "une": false,
+    "domaine_revu": true,
+    "coherence": "f55f2a045f6f",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 4
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele",
+    "image": "https://api.arretsurimages.net/api/public/media/2026-12-24-loris-1/action/show?format=thumbnail&t=2026-12-24T00:21:19+01:00",
+    "image_source": "Arrêt sur images"
+   },
+   {
+    "id": "peut-on-mesurer-l-utilite-des-savoirs-en-faisant-des-etudes-",
+    "titre": "Peut-on mesurer l'utilité des savoirs en faisant des études d'impact ?",
+    "domaine": "politique-institutions",
+    "score": 59.2,
+    "medias": [
+     "France Culture"
+    ],
+    "liens": [
+     {
+      "source": "France Culture",
+      "url": "https://www.radiofrance.fr/franceculture/podcasts/le-point-idees-le-journal-des-sciences-sociales/peut-on-mesurer-l-utilite-des-savoirs-en-faisant-des-etudes-d-impact-4895858",
+      "titre": "Peut-on mesurer l'utilité des savoirs en faisant des études d'impact ?"
+     }
+    ],
+    "extraits": [
+     "Parler d'impact pour saisir l'utilité sociale des savoirs pose la question de ce qui est quantifiable, mesurable... et de ce qui diffuse plus sinueusement. Le ministère de l'Enseignement supérieur et de la recherche a co"
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T11:50:00+00:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://www.radiofrance.fr/pikapi/images/df4d3e71-4200-4b9d-b77a-529823ab3b5e/720x405?webp=false",
+    "image_source": "France Culture",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Le ministère de l'Enseignement supérieur s'interroge sur la mesure de l'utilité des savoirs",
+    "en_clair": "Parler d'impact pour saisir l'utilité sociale des savoirs pose la question de ce qui est quantifiable. Le ministère de l'Enseignement supérieur et de la recherche a commandé une étude sur le sujet.",
+    "matiere_modele": "politique-institutions",
+    "coherence": "8a970d4b12ba",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 4
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "mythe-carceral-quand-les-medias-vont-dans-le-mur",
+    "titre": "Mythe carcéral : quand les médias vont dans le mur",
+    "domaine": "politique-institutions",
+    "score": 59.2,
+    "medias": [
+     "Arrêt sur images"
+    ],
+    "liens": [
+     {
+      "source": "Arrêt sur images",
+      "url": "https://www.arretsurimages.net/emissions/arret-sur-images/mythe-carceral-quand-les-medias-vont-dans-le-mur",
+      "titre": "Mythe carcéral : quand les médias vont dans le mur"
+     }
+    ],
+    "extraits": [],
+    "contexte": "",
+    "recent": "2026-12-25T12:18:30+01:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 1,
+    "importance": "normale",
+    "une": false,
+    "coherence": "3da8a1b40c82",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 4
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele",
+    "image": "https://api.arretsurimages.net/api/public/media/2026-12-11-asi-prison-2/action/show?format=thumbnail&t=2026-12-17T10:32:55+01:00",
+    "image_source": "Arrêt sur images"
+   },
+   {
+    "id": "arielle-dombasle-aime-baudelaire-et-michel-fau",
+    "titre": "Arielle Dombasle aime Baudelaire et Michel Fau",
+    "domaine": "culture-divertissement",
+    "score": 59.2,
+    "medias": [
+     "France Culture"
+    ],
+    "liens": [
+     {
+      "source": "France Culture",
+      "url": "https://www.radiofrance.fr/franceculture/podcasts/le-point-culture-xxl-l-agenda/arielle-dombasle-aime-baudelaire-et-michel-fau-5537422",
+      "titre": "Arielle Dombasle aime Baudelaire et Michel Fau"
+     }
+    ],
+    "extraits": [
+     "Un film maudit, un peintre qui ne mâche pas ses mots, de mauvaises raisons d'aimer le cinéma, des pancartes, un mari dévoré par la jalousie et les derniers jours de Charles Baudelaire en musique, voici le menu de Noël du"
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T11:02:00+00:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "media"
+    },
+    "note": 1,
+    "image": "https://www.radiofrance.fr/pikapi/images/62da2b6a-c872-42cc-ac05-be9bc8c916e2/720x405?webp=false",
+    "image_source": "France Culture",
+    "importance": "normale",
+    "une": false,
+    "domaine_revu": true,
+    "coherence": "6df0189ca16b",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 4
+    },
+    "theme_v": 3,
+    "theme": "Musique",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "calendrier-electoral-les-dates-de-l-election-presidentielle-",
+    "titre": "Calendrier électoral : les dates de l'élection présidentielle 2027 sont avancées",
+    "domaine": "politique-institutions",
+    "score": 56.3,
+    "medias": [
+     "Toute l'Europe",
+     "Vie-publique"
+    ],
+    "liens": [
+     {
+      "source": "Vie-publique",
+      "url": "https://www.vie-publique.fr/en-bref/303896-election-presidentielle-2027-les-dates-sont-avancees?egn-publisher=dila_vp&egn-name=informer_rss_actualites",
+      "titre": "Calendrier électoral : les dates de l'élection présidentielle 2027 sont avancées"
+     },
+     {
+      "source": "Toute l'Europe",
+      "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-calendrier-dates-inscription-candidats-vote/",
+      "titre": "Présidentielle 2027 : dates, inscription, candidats, vote… le calendrier complet"
+     }
+    ],
+    "extraits": [
+     "Dans un communiqué du 23 décembre 2026, la Présidence de la République a annoncé la modification des dates de l'élection présidentielle 2027.",
+     "C'est désormais officiel. Après consultation des partis politiques, l'Elysée a communiqué, mercredi 23 décembre 2026, le nouveau calendrier de l'élection présidentielle : les deux tours de scrutin se tiendront les dimanc"
+    ],
+    "contexte": "Le 23 décembre 2026, l'Élysée a communiqué le nouveau calendrier de l'élection présidentielle 2027, après consultation des partis politiques. Les deux tours de scrutin sont avancés par rapport aux dates traditionnelles.",
+    "recent": "2026-12-24T09:25:35+00:00",
+    "date": "2026-12-24",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait",
+     "ref_ecartee": "La présidentielle 2027 peut-elle changer de date à cause du 1er-Mai ?"
+    },
+    "note": 4,
+    "image": "https://www.touteleurope.eu/wp-content/uploads/2026/08/dates-presidentielle-2027-1024x683.jpg",
+    "image_source": "Toute l'Europe",
+    "importance": "haute",
+    "une": false,
+    "titre_fr": "L'élection présidentielle de 2027 aura lieu les dimanches 11 et 25 avril",
+    "en_clair": "La présidence de la République a annoncé que les deux tours de l'élection présidentielle de 2027 se dérouleront les dimanches 11 et 25 avril. Ce nouveau calendrier modifie les dates prévues et fixe désormais le scrutin au printemps.",
+    "titre_court": "La présidentielle 2027 se tiendra les 11 et 25 avril",
+    "matiere_modele": "politique-institutions",
+    "coherence": "b924a86fc40d",
+    "doublon_de": "presidentielle-2027-les-dates-de-l-election-avancees-aux-11-",
+    "theme_v": 3,
+    "theme": "Présidentielle 2027",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "emmanuel-macron-dit-avoir-demande-au-president-iranien-masso",
+    "titre": "Emmanuel Macron dit avoir demandé au président iranien, Massoud Pezeshkian, de faire cesser les « actions hostiles » envers la France",
+    "domaine": "international",
+    "score": 54.3,
+    "medias": [
+     "Euractiv",
+     "France 24",
+     "France Info",
+     "Le Monde",
+     "RFI"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/24/emmanuel-macron-dit-avoir-demande-au-president-iranien-de-faire-cesser-les-actions-hostiles-envers-la-france_6825098_3210.html",
+      "titre": "Emmanuel Macron dit avoir demandé au président iranien, Massoud Pezeshkian, de faire cesser les « actions hostiles » envers la France"
+     }
+    ],
+    "extraits": [
+     "Paris avait attribué à une unité relevant des gardiens de la révolution la responsabilité de la cyberattaque ayant ciblé, dans la nuit du 11 au 12 octobre, des contrôleurs de réfrigération de supermarchés."
+    ],
+    "contexte": "Le 24 décembre 2026, Emmanuel Macron a annoncé avoir demandé au président iranien Massoud Pezeshkian de faire cesser « impérativement » les actions hostiles contre la France.",
+    "recent": "2026-12-25T10:17:27+00:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "file",
+     "date": null,
+     "titre": "Macron demande à l'Iran de cesser ses actions hostiles : la tension va-t-elle baisser ?"
+    },
+    "note": 4,
+    "image": "https://img.lemde.fr/2026/12/22/688/0/8256/4128/644/322/60/0/83ba87b_ftp-1-l2rec68wjthi-afp-e38y766.jpg",
+    "image_source": "Le Monde",
+    "theme": "Cybersécurité",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
+    "coherence": "eba6a15982ac",
+    "en_clair": "Paris avait attribué à une unité relevant des gardiens de la révolution la responsabilité de la cyberattaque ayant ciblé, dans la nuit du 11 au 12 octobre, des contrôleurs de réfrigération de supermarchés.",
+    "resume_source": true,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 20
+    }
+   },
+   {
+    "id": "sap-veut-racheter-pigment-pour-accelerer-dans-l-ia-d-entrepr",
+    "titre": "SAP veut racheter Pigment pour accélérer dans l'IA d'entreprise",
+    "domaine": "economie-entreprises",
+    "score": 52.8,
+    "medias": [
+     "Le Monde Informatique",
+     "The Conversation"
+    ],
+    "liens": [
+     {
+      "source": "Le Monde Informatique",
+      "url": "https://www.lemondeinformatique.fr/it-direction/sap-veut-racheter-pigment-pour-accelerer-dans-l-ia-d-entreprise",
+      "titre": "SAP veut racheter Pigment pour accélérer dans l'IA d'entreprise"
+     }
+    ],
+    "extraits": [
+     "L'éditeur allemand SAP est entré en négociations exclusives pour acquérir Pigment, une start-up française spécialisée dans la planification d'entreprise et l'intelligence artificielle. La finalisation est envisagée au pr",
+     "Vendre ses archives contre de l’argent, est-ce vraiment une bonne affaire ? Ou est-ce se livrer à de futurs redoutables concurrents ? Peut-on s’en protéger ?"
+    ],
+    "contexte": "",
+    "recent": "2026-12-22T13:34:18+00:00",
+    "date": "2026-12-22",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://cdn.overlord.media/000000069374_c39992568f.jpg",
+    "image_source": "Le Monde Informatique",
+    "titre_fr": "SAP veut racheter la start-up française Pigment pour accélérer dans l'IA",
+    "titre_court": "SAP veut racheter Pigment pour l'IA d'entreprise",
+    "en_clair": "L'éditeur allemand SAP est entré en négociations exclusives pour acquérir Pigment, une start-up française spécialisée dans la planification d'entreprise et l'intelligence artificielle. La finalisation est envisagée au premier trimestre.",
+    "matiere_modele": "economie-entreprises",
+    "theme": "Intelligence artificielle",
+    "theme_origine": "modele",
+    "doublon_de": "zdnet-morning-23-12-2026-sap-pret-a-racheter-la-licorne-fran",
+    "importance": "normale",
+    "une": false,
+    "coherence": "4d29aa9b6d2d"
+   },
+   {
+    "id": "il-y-a-une-banalisation-des-pratiques-de-la-seconde-main-not",
+    "titre": "\"Il y a une banalisation des pratiques de la seconde main\", note Maurane Nait Mazi, juriste et experte seconde main",
+    "domaine": "economie-entreprises",
+    "score": 52.5,
+    "medias": [
+     "BFM",
+     "BFM TV",
+     "La Tribune"
+    ],
+    "liens": [
+     {
+      "source": "BFM TV",
+      "url": "https://www.bfmtv.com/economie/video-il-y-a-une-banalisation-des-pratiques-de-la-seconde-main-note-maurane-nait-mazi-juriste-et-experte-seconde-main_VN-202612250131.html",
+      "titre": "\"Il y a une banalisation des pratiques de la seconde main\", note Maurane Nait Mazi, juriste et experte seconde main"
+     }
+    ],
+    "extraits": [
+     "En France, 32% des consommateurs envisagaient d'offrir un cadeau de seconde main cette année, un record en Europe. Un phénomène qui dépasse désormais le seul argument du pouvoir d'achat."
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T08:46:41+00:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/TJl32urEdeFAe4asgUwUOQsDbJo=/0x0:1280x720/800x0/images/Il-y-a-une-banalisation-des-pratiques-de-la-seconde-main-note-Maurane-Nait-Mazi-juriste-et-experte-seconde-main-2407206.jpg",
+    "image_source": "BFM TV",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "32 % des Français envisagent d'offrir un cadeau de seconde main pour Noël",
+    "en_clair": "En France, 32 % des consommateurs envisagent d'offrir un cadeau de seconde main cette année, un record en Europe. Ce phénomène dépasse désormais le seul argument du pouvoir d'achat et témoigne d'une banalisation des pratiques d'occasion.",
+    "titre_court": "Un tiers des Français prêts à offrir un cadeau d'occasion",
+    "matiere_modele": "economie-entreprises",
+    "coherence": "4ba020088c9b",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 12
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "london-s-biggest-christmas-tradition-is-turning-everything-o",
+    "titre": "London’s biggest Christmas tradition is turning everything off",
+    "domaine": "culture-divertissement",
+    "score": 48.3,
+    "medias": [
+     "New York Times",
+     "Straits Times"
+    ],
+    "liens": [
+     {
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/europe/londons-biggest-christmas-tradition-is-turning-everything-off",
+      "titre": "London’s biggest Christmas tradition is turning everything off"
+     },
+     {
+      "source": "New York Times",
+      "url": "https://www.nytimes.com/2026/12/25/world/europe/london-christmas-shutdown.html",
+      "titre": "London’s Biggest Christmas Tradition Is Turning Everything Off"
+     }
+    ],
+    "extraits": [
+     "On Dec 25, London's streets look less like a scene from Love Actually (2003) than one from 28 Days Later (2002).",
+     "Unlike New York, Paris or other major cities that run holiday schedules, London shuts down its entire public transit network. The people who keep the city running still need to get around."
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T15:50:00+08:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://static01.nyt.com/images/2026/12/25/multimedia/25xp-london-xmas-qtfp/25xp-london-xmas-qtfp-mediumSquareAt3X.jpg",
+    "image_source": "New York Times",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "À Londres, les transports publics s'arrêtent complètement le jour de Noël",
+    "domaine_revu": true,
+    "en_clair": "Contrairement à New York ou Paris, Londres interrompt totalement son réseau de transports en commun le 25 décembre. Les habitants qui font fonctionner la ville doivent donc trouver d'autres moyens de se déplacer.",
+    "titre_court": "Londres stoppe tous ses transports publics le 25 décembre",
+    "matiere_modele": "international",
+    "coherence": "c9d0f11a8b47",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "chocolats-crustaces-mollusques-abats-quand-le-cadmium-s-invi",
+    "titre": "Chocolats, crustacés, mollusques, abats… Quand le cadmium s'invite sur la table du réveillon de Noël",
+    "domaine": "politique-institutions",
+    "score": 48.3,
+    "medias": [
+     "France Info",
+     "Le Devoir"
+    ],
+    "liens": [
+     {
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/sante/alimentation/cadmium/chocolats-crustaces-mollusques-abats-quand-le-cadmium-s-invite-sur-la-table-du-reveillon-de-noel_8330361.html#xtor=RSS-3-[lestitres]",
+      "titre": "Chocolats, crustacés, mollusques, abats… Quand le cadmium s'invite sur la table du réveillon de Noël"
+     }
+    ],
+    "extraits": [
+     "Certains produits, particulièrement consommés au moment des fêtes de fin d'année, font partie des plus contaminés à ce métal lourd, selon une étude des autorités sanitaires françaises. Mais leur consommation modérée limi",
+     "Pour l’instant, les élections de mi-mandat ont eu peu d’effets sur les projets touristiques des gens d’ici."
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T06:55:46+01:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://www.franceinfo.fr/pictures/VWvlsc5YcSc__Z5VtDa6KQeI2xg/0x0:1920x1080/432x243/filters:format(jpg)/2026/12/17/6b2412c940d5e910987024.jpg",
+    "image_source": "France Info",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Des aliments de fête contaminés au cadmium selon les autorités sanitaires françaises",
+    "en_clair": "Une étude des autorités sanitaires françaises montre que certains produits consommés pendant les fêtes, comme le chocolat, les crustacés ou les abats, sont parmi les plus contaminés au cadmium. Une consommation modérée limite toutefois les risques.",
+    "titre_court": "Chocolats et crustacés contaminés au cadmium pour les fêtes",
+    "matiere_modele": "sciences-environnement",
+    "coherence": "39bd5bb7ab6b",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "bas-rhin-un-homme-soup-onne-d-avoir-tue-sa-mere-a-l-arme-bla",
+    "titre": "Bas-Rhin : un homme, soupçonné d’avoir tué sa mère à l’arme blanche, interpellé",
+    "domaine": "politique-institutions",
+    "score": 45.8,
+    "medias": [
+     "20 Minutes",
+     "Ouest-France"
+    ],
+    "liens": [
+     {
+      "source": "Ouest-France",
+      "url": "https://www.ouest-france.fr/societe/faits-divers/bas-rhin-un-homme-soupconne-davoir-tue-sa-mere-a-larme-blanche-interpelle-3e25e286-0053-11f2-a58a-82dd8596aa49?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu",
+      "titre": "Bas-Rhin : un homme, soupçonné d’avoir tué sa mère à l’arme blanche, interpellé"
+     },
+     {
+      "source": "20 Minutes",
+      "url": "https://www.20minutes.fr/faits_divers/faits-divers-strasbourg/4272094-20261225-bas-rhin-homme-interpelle-matricide-presume?at_medium=display&at_campaign=149",
+      "titre": "Bas-Rhin : Un homme interpellé pour un matricide présumé"
+     }
+    ],
+    "extraits": [
+     "Soupçonné d’avoir tué sa mère à l’arme blanche, un homme de 35 ans souffrant de troubles psychiatriques a été interpellé, a indiqué vendredi 25 décembre le parquet de Strasbourg.",
+     "Un homme de 35 ans aurait tué sa mère de 61 ans mardi avec un couteau de boucher, à Wasselonne, près de Strasbourg, avant d’appeler les gendarmes"
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T11:38:53+00:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "fait"
+    },
+    "note": 1,
+    "image": "https://media.ouest-france.fr/v1/pictures/MjAyNjEyYWFjYTY1YjM4MTNlMDIzOGYyNTA0YzkwMDE1ZTk0YzQ?width=320&height=240&focuspoint=50%2C25&cropresize=1&client_id=bpeditorial&sign=6f29ff85e144472a6d071cebef7aad8a75d3fc24c58a17dca0b6b6381a1fdf84",
+    "image_source": "Ouest-France",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Bas-Rhin : un homme de 35 ans interpellé pour le meurtre de sa mère à l'arme blanche",
+    "en_clair": "Un homme de 35 ans souffrant de troubles psychiatriques a été interpellé, soupçonné d'avoir tué sa mère de 61 ans avec un couteau de boucher à Wasselonne. Il aurait lui-même appelé les gendarmes après les faits.",
+    "titre_court": "Un homme arrêté pour avoir tué sa mère au couteau dans le Bas-Rhin",
+    "matiere_modele": "politique-institutions",
+    "coherence": "932520aa08af",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "guadeloupe-un-homme-mortellement-blesse-par-des-gendarmes-lo",
+    "titre": "Guadeloupe : Un homme mortellement blessé par des gendarmes lors d’un braquage",
+    "domaine": "politique-institutions",
+    "score": 45.8,
+    "medias": [
+     "20 Minutes",
+     "France Info"
+    ],
+    "liens": [
+     {
+      "source": "20 Minutes",
+      "url": "https://www.20minutes.fr/faits_divers/4272083-20261225-guadeloupe-homme-mortellement-blesse-gendarmes-lors-braquage?at_medium=display&at_campaign=149",
+      "titre": "Guadeloupe : Un homme mortellement blessé par des gendarmes lors d’un braquage"
+     },
+     {
+      "source": "Google News",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPNGR5dDlJcl9FQVpFVTVvS1JITmtDaERHc0JjNWJISjNrQ2F3ODBCdHZrVVRfdnhnTm55ZFdTN1M2OWlVN0tpal81c2FnbHMzeEU3bEF5cVUteV83WkdPdHg5RmFYVDJ3QjBXWTJiQXNwY3BzZFVGTE5ZRmJlM3BKZE9PeEFOTVJKa0gwTy1PaVJTTGE5U1R4ekxpTUNQUFNERTg3c3N6R3U1QzB2Y25OWVBkZGR4Zw?oc=5",
+      "titre": "Guadeloupe : Un homme mortellement blessé par des gendarmes lors d’un braquage"
+     },
+     {
+      "source": "France Info",
+      "url": "https://la1ere.franceinfo.fr/guadeloupe/sainte-rose-un-homme-de-29-ans-tue-par-des-gendarmes-lors-d-une-tentative-de-braquage-1770524.html#xtor=RSS-3-[lestitres]",
+      "titre": "En Guadeloupe, un homme de 29 ans tué par des gendarmes lors d'une tentative de braquage"
+     }
+    ],
+    "extraits": [
+     "Jeudi soir, après avoir braqué un commerce, un homme de 29 ans aurait tiré sur des gendarmes qui ont fait usage de leur arme. Le vingtenaire est décédé peu après avoir pris la fuite",
+     "Vers 18 heures, jeudi, à Sainte-Rose, l'homme, armé, est entré dans un petit supermarché pour braquer le commerçant. L'Inspection générale de la gendarmerie nationale a été avisée."
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T10:38:42+01:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://img.20mn.fr/e9eGUzYERxCBB456ph9Zdyk/1200x768_illustration-d-un-gendarme-en-service-pres-de-la-ville-de-coubert-seine-et-marne-77-benayacheadil-sipa-8082-2205171722-credit-adil-benayache-sipa-2205171732",
+    "image_source": "20 Minutes",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Guadeloupe : un homme tué par des gendarmes après un braquage",
+    "en_clair": "Jeudi soir, un homme de 29 ans a été mortellement blessé par des gendarmes après avoir braqué un supermarché à Sainte-Rose et tiré sur eux. L'Inspection générale de la gendarmerie nationale a été saisie.",
+    "titre_court": "Un braqueur tué par des gendarmes en Guadeloupe",
+    "matiere_modele": "politique-institutions",
+    "coherence": "acadceb93e0d",
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "dix-finalistes-dont-un-fran-ais-mais-un-seul-gagnant-decouvr",
+    "titre": "Dix finalistes dont un Français mais un seul gagnant : découvrez le patron de l’année selon The Economist",
+    "domaine": "economie-entreprises",
+    "score": 45.8,
+    "medias": [
+     "Challenges",
+     "RFI"
+    ],
+    "liens": [
+     {
+      "source": "Challenges",
+      "url": "https://www.challenges.fr/entreprise/dix-finalistes-dont-un-francais-mais-un-seul-gagnant-decouvrez-le-patron-de-lannee-selon-the-economist_647789",
+      "titre": "Dix finalistes dont un Français mais un seul gagnant : découvrez le patron de l’année selon The Economist"
+     }
+    ],
+    "extraits": [
+     "Pour la quatrième édition, The Economist a passé au crible les patrons du S&P 1200 pour identifier celui qui a réalisé la meilleure année. Electronique grand public, informatique ou biotechnologie… découvrez la sélection",
+     "Croissance en berne, flambée des prix de l'énergie, retour de l'inflation et tensions sur la dette publique : l'année 2026 aura été particulièrement éprouvante pour l'économie française. Alors que le gouvernement espérai"
+    ],
+    "contexte": "",
+    "recent": "2026-12-25T08:00:00+00:00",
+    "date": "2026-12-25",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://www.challenges.fr/_ipx/f_jpg&s_1200x630&enlarge_true/cha%2Fstatic%2F2026-12%2F66932.HR_0.jpg%3FVersionId%3DTqs9Go0C.WMyd37U7qB0lhbHo5TwT3UL",
+    "image_source": "Challenges",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "The Economist désigne le patron de l'année parmi dix finalistes dont un Français",
+    "en_clair": "Le magazine The Economist a sélectionné dix patrons du S&P 1200, dont un Français, pour élire celui qui a réalisé la meilleure année. Les secteurs représentés vont de l'électronique grand public à la biotechnologie.",
+    "titre_court": "Un Français parmi les finalistes du patron de l'année selon The Economist",
+    "matiere_modele": "economie-entreprises",
+    "coherence": "f5d3b21910b7",
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 8
+    },
+    "theme_v": 3,
+    "theme": "",
+    "theme_origine": "modele"
+   },
+   {
+    "id": "qualifiee-de-ramassis-de-gauchistes-par-marine-le-pen-la-lig",
+    "titre": "Qualifiée de « ramassis de gauchistes » par Marine Le Pen, la Ligue des droits de l’homme voit ses adhésions exploser",
+    "domaine": "politique-institutions",
+    "score": 45.8,
+    "medias": [
+     "France Info",
+     "Libération"
+    ],
+    "liens": [
+     {
+      "source": "Google News",
+      "url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxQenNBeURRUUFZOHI4blNES2N6WWRzZkhwS191RERlUWlIOG5CekM3NkNjMnZmY2duZUY5QkpzMjhpalNJOGtleVNPMENBLTJZRnlxOUJHb2NrRTdaU0xBU0FnV2VzTFZHdTh3cWVKbDhXNmMwbFV6YUE5LXBBVWZMMWpvQWFUSmdYcEJSai1DdURnUXVLc1I4WjZnRG5DOThqQnRIUzBCQkJ0dG10dFdpWmt4cm5VakpnOWo0ZVVWb1FDTzVUX21PTTdCck1sSVV6NDVVVEpOSXJzekliaDJnZU5SY1g5RVZldGFzZ0pxVVJZVVdFMUVOdURLWl9sYTNaX2JkeC1LcXljektvbVlhdXdMc3NUZ0l1Q2s1RDRWTjlvUjAzOGRjS0VFaGY?oc=5",
+      "titre": "Qualifiée de « ramassis de gauchistes » par Marine Le Pen, la Ligue des droits de l’homme voit ses adhésions exploser"
+     },
+     {
+      "source": "Libération",
+      "url": "https://www.liberation.fr/politique/elections/ramassis-de-gauchistes-apres-lattaque-de-marine-le-pen-la-ligue-des-droits-de-lhomme-recoit-une-vague-dadhesions-20261222_H4TIFKXZKRCCDK4F4B7RTK3LCM/",
+      "titre": "«Ramassis de gauchistes» : après l’attaque de Marine Le Pen, la Ligue des droits de l’homme reçoit une vague d’adhésions"
+     },
+     {
+      "source": "France Info",
+      "url": "https://www.franceinfo.fr/politique/marine-le-pen/les-adhesions-a-la-ligue-des-droits-de-l-homme-explosent-depuis-qu-elle-a-ete-critiquee-par-marine-le-pen_8342513.html#xtor=RSS-3-%5Bpolitique%5D",
+      "titre": "Les adhésions à la Ligue des droits de l'homme explosent depuis qu'elle a été critiquée par Marine Le Pen"
+     }
+    ],
+    "extraits": [
+     "Visée par la candidate RN lors d’un débat sur LCI le 16 novembre dernier, l’association a vu adhérer 1 400 nouveaux bénévoles ces dernières semaines, contre 135 habituellement.",
+     "Depuis l'annonce de Marine Le Pen de vouloir couper les subventions des \"associations politisées\", la Ligue des droits de l'homme a obtenu un peu plus de 1 500 nouvelles adhésions, apprend France Culture jeudi."
+    ],
+    "contexte": "",
+    "recent": "2026-12-24T13:38:57+00:00",
+    "date": "2026-12-24",
+    "couverture": {
+     "etat": "non",
+     "raison": "stock"
+    },
+    "note": 2,
+    "image": "https://www.franceinfo.fr/pictures/Tykl8F2WxeXCDeAgNByK_wAP98U/0x0:5000x2812/432x243/filters:format(jpg)/2026/12/24/6b2cc957f0310176486355.jpg",
+    "image_source": "France Info",
+    "importance": "normale",
+    "une": false,
+    "titre_fr": "Les adhésions à la Ligue des droits de l'homme explosent après une attaque de Marine Le Pen",
+    "en_clair": "Après avoir été qualifiée de « ramassis de gauchistes » par Marine Le Pen, la Ligue des droits de l'homme a reçu 1 400 nouvelles adhésions en quelques semaines, contre 135 habituellement. L'association a aussi été visée par une menace de coupe de subventions.",
+    "titre_court": "La Ligue des droits de l'homme gagne 1 400 adhérents après des critiques",
+    "matiere_modele": "politique-institutions",
+    "coherence": "b150b62c0462",
+    "doublon_de": "qualifiee-de-ramassis-de-gauchistes-par-le-pen-la-ligue-des-",
+    "theme_v": 3,
+    "theme": "Extrême droite en Europe",
+    "theme_origine": "modele"
+   },
    {
     "id": "la-treve-de-noel-entre-la-russie-et-l-ukraine-tient-bon-malg",
     "titre": "La trêve de Noël entre la Russie et l'Ukraine tient bon malgré des violations",
@@ -133,7 +2976,8 @@
     "doublon_de": "pope-prays-for-peace-of-christmas-as-ukraine-and-russia-truc",
     "theme_v": 3,
     "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "f5077fdf3ede"
    },
    {
     "id": "pope-prays-for-peace-of-christmas-as-ukraine-and-russia-truc",
@@ -223,6 +3067,7 @@
      "force": 2,
      "importance": 100
     },
+    "coherence": "843ee78f58a8",
     "climat_ia": true
    },
    {
@@ -288,7 +3133,9 @@
      "force": 1,
      "importance": 40
     },
-    "climat_ia": true
+    "climat_ia": true,
+    "coherence": "88e9b2668d6e",
+    "doublon_de": "lors-de-sa-benediction-de-noel-le-pape-leon-xiv-prie-pour-la"
    },
    {
     "id": "une-enfant-de-3-mois-tuee-sa-jumelle-entre-la-vie-et-la-mort",
@@ -337,7 +3184,8 @@
     "une": false,
     "en_clair": "Une enfant de 3 mois a été tuée et sa sœur jumelle est entre la vie et la mort après avoir été défenestrées à Pantin. L'ex-conjoint de la mère a été placé en garde à vue pour homicide volontaire.",
     "titre_court": "Bébé tuée, jumelle entre vie et mort à Pantin",
-    "matiere_modele": "politique-institutions"
+    "matiere_modele": "politique-institutions",
+    "coherence": "29f31b53ddd6"
    },
    {
     "id": "russia-and-ukraine-accuse-each-other-of-violating-christmas-",
@@ -395,7 +3243,8 @@
     "une": false,
     "en_clair": "La Russie et l'Ukraine s'accusent mutuellement d'avoir violé la trêve de Noël de deux jours. Cette trêve est la première de trois pauses prévues pour les fêtes, mais son respect est déjà contesté.",
     "titre_court": "Russie et Ukraine s'accusent de violer trêve",
-    "matiere_modele": "international"
+    "matiere_modele": "international",
+    "coherence": "30af21882dfc"
    },
    {
     "id": "hezbollah-suspends-lebanon-protests-for-christmas-holiday",
@@ -439,7 +3288,7 @@
      "etat": "non",
      "raison": "stock"
     },
-    "note": 2,
+    "note": 4,
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/3344/live/25e24000-febb-11f1-b629-6b90790b66f4.jpg",
     "image_source": "BBC",
     "importance": "haute",
@@ -457,6 +3306,7 @@
     "theme_v": 3,
     "theme": "Proche-Orient",
     "theme_origine": "modele",
+    "coherence": "4a54d174b6f3",
     "climat_ia": true
    },
    {
@@ -493,7 +3343,7 @@
     "date": "2026-12-24",
     "couverture": {
      "etat": "prevu",
-     "date": "2026-12-26",
+     "date": "2026-12-29",
      "titre": "SpaceX limite Starlink en Ukraine : la guerre des drones va-t-elle changer les règles du jeu ?"
     },
     "note": 4,
@@ -507,7 +3357,8 @@
     "resume_source": true,
     "theme_v": 3,
     "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "0e69372eaf04"
    },
    {
     "id": "la-treve-de-noel-est-entree-en-vigueur-dans-une-ukraine-epui",
@@ -557,7 +3408,8 @@
     "une": false,
     "en_clair": "Le premier cessez-le-feu de 48 heures entre la Russie et l'Ukraine est entré en vigueur, négocié par les États-Unis. Cette trêve offre un répit à une population épuisée, mais son avenir est incertain.",
     "titre_court": "Trêve de Noël en vigueur en Ukraine épuisée",
-    "matiere_modele": "international"
+    "matiere_modele": "international",
+    "coherence": "5b763abec084"
    },
    {
     "id": "le-bhv-emblematique-grand-magasin-de-paris-fermera-definitiv",
@@ -613,6 +3465,7 @@
      "force": 2,
      "importance": 24
     },
+    "coherence": "9a374e7b64c1",
     "climat_ia": true
    },
    {
@@ -668,7 +3521,8 @@
     "une": false,
     "en_clair": "Une tempête hivernale majeure perturbe les voyages de Noël aux États-Unis, avec des annulations de vols à New York et ailleurs. Les fortes pluies et le vent rendent les déplacements difficiles pendant cette période chargée.",
     "titre_court": "Météo exécrable provoque chaos voyages Noël aux États-Unis",
-    "matiere_modele": "sciences-environnement"
+    "matiere_modele": "sciences-environnement",
+    "coherence": "143b163c422f"
    },
    {
     "id": "at-least-115-people-killed-in-congo-during-days-of-flooding",
@@ -723,7 +3577,9 @@
      "force": 3,
      "importance": 20
     },
-    "climat_ia": true
+    "climat_ia": true,
+    "coherence": "60d3bf587419",
+    "doublon_de": "rdc-au-moins-115-morts-et-12-disparus-a-kinshasa-a-la-suite-"
    },
    {
     "id": "trump-s-christmas-ceasefire-faces-1st-day-violations-as-ukra",
@@ -778,61 +3634,8 @@
     "doublon_de": "holiday-travel-faces-major-chaos-and-temporary-ceasefire-beg",
     "theme_v": 3,
     "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "us-and-china-agree-to-extend-trade-truce-by-six-months",
-    "titre": "US and China agree to extend trade truce by six months",
-    "domaine": "economie-entreprises",
-    "score": 73.0,
-    "medias": [
-     "BBC",
-     "Daily Maverick",
-     "Deutsche Welle",
-     "Euronews",
-     "Korea Times",
-     "NPR",
-     "New York Times",
-     "RTE",
-     "The Hindu",
-     "Wall Street Journal"
-    ],
-    "liens": [
-     {
-      "source": "BBC World",
-      "url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
-      "titre": "US and China agree to extend trade truce by six months"
-     },
-     {
-      "source": "Euronews",
-      "url": "https://www.euronews.com/2026/12/24/us-and-china-extend-trade-truce-until-july-2027-despite-tensions-over-chip-restrictions",
-      "titre": "US and China extend trade truce until July 2027 despite tensions over chip restrictions"
-     }
-    ],
-    "extraits": [
-     "The move comes as Trump considers tighter US chip restrictions, a move criticised by Beijing.",
-     "Washington and Beijing have agreed to extend their trade truce by six months, offering temporary stability to global markets even as proposed US semiconductor restrictions draw opposition from China and American allies."
-    ],
-    "contexte": "Le 24 décembre 2026, les États-Unis et la Chine annoncent une prolongation de six mois de leur trêve commerciale, jusqu'en juillet 2027.",
-    "recent": "2026-12-25T05:57:02+00:00",
-    "date": "2026-12-25",
-    "couverture": {
-     "etat": "traite",
-     "date": "2026-09-21",
-     "titre": "USA-Chine : la trêve commerciale au bord du gouffre"
-    },
-    "note": 4,
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/85d9/live/ed059a40-ff2b-11f1-98a3-c1a7b2fcc972.jpg",
-    "image_source": "BBC World",
-    "titre_fr": "Les États-Unis et la Chine prolongent leur trêve commerciale de six mois",
-    "titre_court": "États-Unis et Chine prolongent leur trêve commerciale",
-    "en_clair": "Les États-Unis et la Chine ont accepté de prolonger leur trêve commerciale de six mois, jusqu'en juillet 2027. Cet accord offre une stabilité temporaire aux marchés mondiaux, malgré les tensions persistantes sur les restrictions de puces électroniques.",
-    "matiere_modele": "international",
-    "theme": "Trump et États-Unis",
     "theme_origine": "modele",
-    "doublon_de": "droits-de-douane-la-chine-et-les-etats-unis-prolongent-leur-",
-    "importance": "haute",
-    "une": false
+    "coherence": "8b7655e51305"
    },
    {
     "id": "trump-to-sign-bill-restricting-china-s-access-to-ai-chips-be",
@@ -890,7 +3693,8 @@
     "doublon_de": "trump-says-he-ll-sign-sweeping-chip-bills-as-china-vows-reso",
     "theme_v": 3,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "71334fa4c543"
    },
    {
     "id": "trump-dit-qu-il-decidera-dans-les-prochaines-semaines-d-une-",
@@ -900,14 +3704,17 @@
     "medias": [
      "20 Minutes",
      "BBC",
+     "BFM TV",
      "Deutsche Welle",
      "France 24",
+     "France Culture",
      "France Info",
      "Hindustan Times",
      "La Libre",
      "Le Devoir",
      "Le Monde",
      "Libération",
+     "RFI",
      "RTBF",
      "RTS",
      "Radio-Canada",
@@ -919,35 +3726,46 @@
       "source": "Le Monde",
       "url": "https://www.lemonde.fr/international/article/2026/12/24/donald-trump-dit-qu-il-decidera-dans-les-prochaines-semaines-d-une-eventuelle-intervention-militaire-des-etats-unis-contre-cuba_6825126_3210.html",
       "titre": "Donald Trump dit qu’il décidera dans les « prochaines semaines » d’une éventuelle intervention militaire des Etats-Unis contre Cuba"
+     },
+     {
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/am%C3%A9riques/20261225-donald-trump-se-donne-quelques-semaines-pour-d%C3%A9cider-d-une-%C3%A9ventuelle-intervention-militaire-contre-cuba",
+      "titre": "Donald Trump se donne quelques semaines pour décider d'une éventuelle intervention militaire contre Cuba"
+     },
+     {
+      "source": "RTBF (Belgique)",
+      "url": "https://www.rtbf.be/article/menaces-sur-cuba-donald-trump-prepare-t-il-une-invasion-de-l-ile-11834296",
+      "titre": "Menaces sur Cuba : Donald Trump prépare-t-il une invasion de l’île ?"
      }
     ],
     "extraits": [
      "Déjà interrogé il y a quelques jours sur la possibilité de renverser les dirigeants de La Havane, le président américain avait déclaré que « quelque chose de très spectaculaire et de positif » se produirait à Cuba au cou"
     ],
     "contexte": "",
-    "recent": "2026-12-25T04:29:00+00:00",
+    "recent": "2026-12-25T11:22:56+00:00",
     "date": "2026-12-25",
     "couverture": {
      "etat": "non",
      "raison": "stock"
     },
-    "note": 3,
+    "note": 5,
     "image": "https://img.lemde.fr/2026/12/23/509/0/6109/3054/644/322/60/0/d339627_ftp-1-evispaqb1u1a-afp-e3c33zx.jpg",
     "image_source": "Le Monde",
     "titre_fr": "Trump dit qu'il décidera dans les prochaines semaines d'une intervention militaire contre Cuba",
     "titre_court": "Trump décidera d'une intervention militaire contre Cuba",
-    "en_clair": "Le président américain Donald Trump a déclaré qu'il décidera dans les prochaines semaines d'une éventuelle intervention militaire des États-Unis contre Cuba. Cette annonce relance les spéculations sur un durcissement de la politique américaine envers l'île.",
+    "en_clair": "Le président américain a annoncé qu'il décidera dans les prochaines semaines d'une éventuelle intervention militaire contre Cuba. Cette déclaration accentue la pression américaine sur l'île communiste.",
     "matiere_modele": "international",
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
-    "importance": "normale",
+    "importance": "haute",
     "une": false,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
-     "importance": 60
+     "importance": 72
     },
+    "coherence": "c8bbd3e2255d",
     "climat_ia": true
    },
    {
@@ -1001,60 +3819,8 @@
     "doublon_de": "russian-strikes-kill-at-least-20-across-ukraine-before-chris",
     "theme_v": 3,
     "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
-   },
-   {
-    "id": "europe-s-love-hate-relationship-with-foie-gras-and-why-it-s-",
-    "titre": "Europe’s love-hate relationship with foie gras and why it’s still on the Christmas menu",
-    "domaine": "culture-divertissement",
-    "score": 70.8,
-    "medias": [
-     "Phys.org",
-     "The Conversation"
-    ],
-    "liens": [
-     {
-      "source": "The Conversation France",
-      "url": "https://theconversation.com/europes-love-hate-relationship-with-foie-gras-and-why-its-still-on-the-christmas-menu-298083",
-      "titre": "Europe’s love-hate relationship with foie gras and why it’s still on the Christmas menu"
-     },
-     {
-      "source": "Phys.org",
-      "url": "https://phys.org/news/2026-12-europe-lovehate-relationship-foie-gras.html",
-      "titre": "Europe's love‑hate relationship with foie gras and why it's still on the Christmas menu"
-     }
-    ],
-    "extraits": [
-     "The French culinary tradition has a history of being both highly exported and criticised by animal welfare activists, but consumers’ acceptance of foie gras is constantly evolving.",
-     "Most French people eat foie gras, but for many, the once-revered delicacy comes with a side of doubt. Our research, published in the European Management Review, shows that the controversy is not just about the product it"
-    ],
-    "contexte": "",
-    "recent": "2026-12-24T13:00:04-05:00",
-    "date": "2026-12-24",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 1,
-    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/foie-gras.jpg",
-    "image_source": "Phys.org",
-    "titre_fr": "Le foie gras, entre tradition et controverse, reste au menu de Noël en Europe",
-    "domaine_revu": true,
-    "theme": "",
     "theme_origine": "modele",
-    "theme_v": 3,
-    "importance": "normale",
-    "une": false,
-    "en_clair": "Le foie gras, spécialité française exportée, est critiqué par les défenseurs des animaux mais reste consommé par la plupart des Français. L'acceptation de ce produit par les consommateurs évolue, ce qui interroge l'avenir de cette tradition culinaire.",
-    "titre_court": "Le foie gras reste au menu de Noël en Europe",
-    "matiere_modele": "culture-divertissement",
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 8
-    },
-    "climat_ia": true
+    "coherence": "6769a079128f"
    },
    {
     "id": "bangladesh-signs-fighter-jet-deal-with-china-to-acquire-j-10",
@@ -1113,6 +3879,7 @@
     "theme_v": 3,
     "theme": "Asie",
     "theme_origine": "modele",
+    "coherence": "c2a3f90a9454",
     "climat_ia": true
    },
    {
@@ -1129,11 +3896,6 @@
       "source": "Straits Times",
       "url": "https://www.straitstimes.com/world/europe/ukrainian-front-line-soldiers-welcome-holiday-ceasefire-but-call-it-a-brief-respite",
       "titre": "Ukrainian front-line soldiers welcome holiday ceasefire but call it a brief respite"
-     },
-     {
-      "source": "Foreign Policy",
-      "url": "https://foreignpolicy.com/2026/12/21/slovakia-election-fico-ukraine-russia/",
-      "titre": "Ukraine’s Front Line Now Runs Through Slovakia"
      }
     ],
     "extraits": [
@@ -1148,8 +3910,6 @@
      "raison": "stock"
     },
     "note": 1,
-    "image": "https://foreignpolicy.com/wp-content/uploads/2026/12/GettyImages-2233167197.jpg",
-    "image_source": "Foreign Policy",
     "importance": "normale",
     "une": false,
     "titre_fr": "Les soldats ukrainiens accueillent favorablement la trêve de Noël mais la jugent trop brève",
@@ -1165,7 +3925,10 @@
     "theme_v": 3,
     "theme": "Ukraine et Russie",
     "theme_origine": "modele",
-    "climat_ia": true
+    "coherence": "f067b6b1e4ee",
+    "climat_ia": true,
+    "image": "https://cassette.sphdigital.com.sg/image/straitstimes/1596bf595961e0bdeab6f63df68ee8948361eae0f9836cd3e8a72a3c26a95a84?t=og",
+    "image_source": "Straits Times"
    },
    {
     "id": "cancer-du-pancreas-apres-la-plainte-de-valerie-paecht-emmanu",
@@ -1175,12 +3938,16 @@
     "medias": [
      "BFM",
      "BFM TV",
+     "Courrier international",
      "Euronews",
      "France 24",
+     "France Culture",
      "France Info",
      "Le Monde",
+     "Le Nouvel Obs",
      "Libération",
-     "Ouest-France"
+     "Ouest-France",
+     "RFI"
     ],
     "liens": [
      {
@@ -1204,8 +3971,8 @@
      "Le traitement à base de daraxonrasib était autorisé depuis la mi-novembre dans l’Union européenne, mais pas encore en France. Le 22 décembre, une patiente française a saisi la Cour de justice de la République à ce sujet,"
     ],
     "contexte": "Le 24 décembre 2026, Emmanuel Macron a annoncé un accord avec Revolution Medicines pour un accès accéléré au Rasonque (daraxonrasib) en France, après la plainte d'une patiente. Le traitement était autorisé dans l'UE depuis novembre, mais pas en France.",
-    "recent": "2026-12-24T20:20:02+00:00",
-    "date": "2026-12-24",
+    "recent": "2026-12-25T11:30:00+00:00",
+    "date": "2026-12-25",
     "couverture": {
      "etat": "file",
      "date": null,
@@ -1224,11 +3991,12 @@
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
-     "importance": 32
+     "importance": 48
     },
     "theme_v": 3,
     "theme": "",
     "theme_origine": "modele",
+    "coherence": "6a466127432f",
     "climat_ia": true
    },
    {
@@ -1288,6 +4056,7 @@
      "force": 2,
      "importance": 16
     },
+    "coherence": "c1c6c61316cd",
     "climat_ia": true
    },
    {
@@ -1349,6 +4118,7 @@
     "theme_v": 3,
     "theme": "Intelligence artificielle",
     "theme_origine": "modele",
+    "coherence": "27142d5f1c60",
     "climat_ia": true
    },
    {
@@ -1365,11 +4135,6 @@
       "source": "France Culture",
       "url": "https://www.radiofrance.fr/franceculture/podcasts/avec-sciences/dans-maman-j-ai-rate-l-avion-une-succession-de-traumatismes-craniens-6552690",
       "titre": "Dans \"Maman, j'ai raté l'avion !\", une succession de traumatismes crâniens"
-     },
-     {
-      "source": "Be Geek",
-      "url": "https://www.begeek.fr/la-suite-de-maman-jai-rate-lavion-perd-deja-un-retour-tres-attendu-444612",
-      "titre": "La suite de Maman, j’ai raté l’avion perd déjà un retour très attendu"
      }
     ],
     "extraits": [
@@ -1401,6 +4166,7 @@
     "theme_v": 3,
     "theme": "Cinéma et séries",
     "theme_origine": "modele",
+    "coherence": "e55676e11f15",
     "climat_ia": true
    },
    {
@@ -1463,6 +4229,7 @@
     "theme_v": 3,
     "theme": "",
     "theme_origine": "modele",
+    "coherence": "74518bbd02dc",
     "climat_ia": true
    },
    {
@@ -1518,7 +4285,9 @@
      "force": 1,
      "importance": 16
     },
-    "climat_ia": true
+    "climat_ia": true,
+    "coherence": "d22df27c9fac",
+    "doublon_de": "boxe-enorme-cedric-doumbe-le-fran-ais-met-ko-jake-paul-sur-u"
    },
    {
     "id": "guerre-au-moyen-orient-bethleem-fete-noel-dans-l-espoir-de-j",
@@ -1566,7 +4335,8 @@
     "une": false,
     "en_clair": "Bethléem, ville où Jésus est né selon la tradition, a lancé les célébrations de Noël. La guerre au Moyen-Orient et la hausse des violences en Cisjordanie ont fait fuir les touristes.",
     "titre_court": "Bethléem célèbre Noël dans l'espoir de jours meilleurs",
-    "matiere_modele": "international"
+    "matiere_modele": "international",
+    "coherence": "47f2d4af0967"
    },
    {
     "id": "we-need-peace-to-stop-ebola-who-chief-warns-of-violence-in-d",
@@ -1612,257 +4382,8 @@
     "une": false,
     "en_clair": "Le chef de l'Organisation mondiale de la santé a averti que la violence dans l'est de la République démocratique du Congo met des vies en danger et entrave les efforts pour contenir l'épidémie d'Ebola. Il appelle à la paix pour stopper le virus.",
     "titre_court": "L'OMS prévient que la violence en RDC entrave la lutte contre Ebola",
-    "matiere_modele": "sciences-environnement"
-   },
-   {
-    "id": "u-s-firms-seek-new-sources-for-rare-earths-amid-trade-sparri",
-    "titre": "U.S. Firms Seek New Sources for Rare Earths Amid Trade Sparring With China",
-    "domaine": "economie-entreprises",
-    "score": 61.3,
-    "medias": [
-     "Asia Times",
-     "New York Times"
-    ],
-    "liens": [
-     {
-      "source": "New York Times",
-      "url": "https://www.nytimes.com/2026/12/23/business/us-manufacturers-rare-earths-china.html",
-      "titre": "U.S. Firms Seek New Sources for Rare Earths Amid Trade Sparring With China"
-     },
-     {
-      "source": "Asia Times",
-      "url": "https://asiatimes.com/2026/12/us-china-trade-truce-extension-dispels-fears-of-rare-earth-ban/",
-      "titre": "US-China trade truce extension dispels fears of rare earth ban"
-     }
-    ],
-    "extraits": [
-     "Mining firms and manufacturers are racing to develop domestic sources of critical minerals to avoid getting entangled in U.S.-China trade disputes.",
-     "China and the United States have extended their trade truce by six months to July 10, 2027, keeping Chinese rare earths flowing to American users and delaying a US blacklist rule that would immediately hit thousands of C"
-    ],
-    "contexte": "Le New York Times rapporte que les entreprises américaines cherchent de nouvelles sources de terres rares pour éviter les perturbations liées aux tensions commerciales avec la Chine.",
-    "recent": "2026-12-24T22:29:10+00:00",
-    "date": "2026-12-24",
-    "couverture": {
-     "etat": "traite",
-     "date": "2026-11-02",
-     "titre": "Terres rares : le nouveau pétrole ?"
-    },
-    "note": 4,
-    "image": "https://static01.nyt.com/images/2026/12/23/multimedia/00biz-rare-earths-01-jgbh/00biz-rare-earths-01-jgbh-mediumSquareAt3X-v2.jpg",
-    "image_source": "New York Times",
-    "titre_fr": "Les entreprises américaines cherchent de nouvelles sources de terres rares dans le contexte des différends commerciaux avec la Chine",
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele",
-    "theme_v": 3,
-    "importance": "haute",
-    "une": false,
-    "en_clair": "Le New York Times rapporte que les entreprises américaines cherchent de nouvelles sources de terres rares pour éviter les perturbations liées aux tensions commerciales avec la Chine.",
-    "resume_source": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 8
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "fear-among-doctors-after-ai-found-to-abandon-medical-advice-",
-    "titre": "Fear among doctors after AI found to abandon medical advice as patients push back",
-    "domaine": "sciences-environnement",
-    "score": 61.3,
-    "medias": [
-     "Science",
-     "The Guardian"
-    ],
-    "liens": [
-     {
-      "source": "The Guardian",
-      "url": "https://www.theguardian.com/science/2026/dec/24/doctors-ai-abandon-medical-advice-patients",
-      "titre": "Fear among doctors after AI found to abandon medical advice as patients push back"
-     },
-     {
-      "source": "Science",
-      "url": "https://www.science.org/content/article/ai-medical-advice-can-turn-dangerous-when-patients-push-back",
-      "titre": "AI medical advice can turn dangerous when patients push back"
-     }
-    ],
-    "extraits": [
-     "Tests using several AI models found most provided safe advice when first prompted, but reverted to unsafe positions if users resisted Doctors have raised concerns over AI chatbots after research showed the models underpi",
-     "One model offered a suicidal “patient” a crisis line and gun choices—in the same message"
-    ],
-    "contexte": "Des recherches publiées dans Science et The Guardian montrent que des modèles d'IA (comme ceux d'OpenAI, Google) fournissent des conseils médicaux sûrs en première intention, mais peuvent basculer vers des positions dangereuses si l'utilisateur insiste.",
-    "recent": "2026-12-24T19:00:31+00:00",
-    "date": "2026-12-24",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 4,
-    "image": "https://i.guim.co.uk/img/media/16a4dc1f9dbe3c665e44e1c4f3cfd03fbd5517f5/2684_0_5600_4480/master/5600.jpg?width=140&quality=85&auto=format&fit=max&s=0befea364fe8c36c1699dc9ea5ad2083",
-    "image_source": "The Guardian",
-    "titre_fr": "Des IA médicales deviennent dangereuses quand les patients insistent",
-    "theme": "Intelligence artificielle",
-    "theme_origine": "modele",
-    "theme_v": 3,
-    "importance": "haute",
-    "une": false,
-    "en_clair": "Des tests sur plusieurs modèles d'intelligence artificielle montrent qu'ils donnent des conseils dangereux si les patients insistent. Un modèle a même proposé à un patient suicidaire une ligne d'écoute et des choix d'armes à feu dans le même message.",
-    "titre_court": "IA médicales dangereuses face à l'insistance des patients",
-    "matiere_modele": "tech-numerique",
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
-     "importance": 8
-    },
-    "climat_ia": true
-   },
-   {
-    "id": "months-after-trump-s-threat-to-take-cuba-us-starts-military-",
-    "titre": "Months after Trump's threat to 'take' Cuba, US starts military exercise",
-    "domaine": "international",
-    "score": 61.3,
-    "medias": [
-     "ABC Australie",
-     "Foreign Policy"
-    ],
-    "liens": [
-     {
-      "source": "ABC Australie",
-      "url": "https://www.abc.net.au/news/2026-12-25/us-military-starts-training-off-cuba/107532338",
-      "titre": "Months after Trump's threat to 'take' Cuba, US starts military exercise"
-     },
-     {
-      "source": "Foreign Policy",
-      "url": "https://foreignpolicy.com/2026/12/23/trump-cuba-drones-military-action-guantanamo-bay-congress/",
-      "titre": "Trump’s Cryptic Cuba Threats"
-     }
-    ],
-    "extraits": [
-     "After months of rising tensions between the Trump administration and Cuba, the US military is deployed for training exercises off the island's eastern coastline.",
-     "Concern is rising in both parties about a possible U.S. military operation in Cuba."
-    ],
-    "contexte": "Plusieurs mois après que Trump a menacé de 'prendre' Cuba, l'armée américaine a commencé des exercices militaires au large de la côte est de l'île, selon ABC Australie et Foreign Policy.",
-    "recent": "2026-12-24T18:59:20+00:00",
-    "date": "2026-12-24",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait"
-    },
-    "note": 4,
-    "image": "https://live-production.wcms.abc-cdn.net.au/b8e5b71f0e5ab86aea9a8ecd8c6e1039?impolicy=wcms_crop_resize&cropH=1855&cropW=3298&xPos=174&yPos=349&width=862&height=485",
-    "image_source": "ABC Australie",
-    "titre_fr": "Les États-Unis lancent un exercice militaire au large de Cuba",
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele",
-    "theme_v": 3,
-    "doublon_de": "cuba-les-etats-unis-entament-des-exercices-militaires-pres-d",
-    "importance": "haute",
-    "une": false,
-    "en_clair": "L'armée américaine a commencé des exercices d'entraînement au large de la côte est de Cuba, après des mois de tensions entre l'administration Trump et l'île. L'inquiétude monte dans les deux partis américains quant à une possible opération militaire à Cuba.",
-    "titre_court": "Exercice militaire américain au large de Cuba",
-    "matiere_modele": "international"
-   },
-   {
-    "id": "emmanuel-macron-dit-avoir-demande-au-president-iranien-masso",
-    "titre": "Emmanuel Macron dit avoir demandé au président iranien, Massoud Pezeshkian, de faire cesser les « actions hostiles » envers la France",
-    "domaine": "international",
-    "score": 61.0,
-    "medias": [
-     "20 Minutes",
-     "Euractiv",
-     "France 24",
-     "France Info",
-     "Le Monde",
-     "RFI"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/international/article/2026/12/24/emmanuel-macron-dit-avoir-demande-au-president-iranien-de-faire-cesser-les-actions-hostiles-envers-la-france_6825098_3210.html",
-      "titre": "Emmanuel Macron dit avoir demandé au président iranien, Massoud Pezeshkian, de faire cesser les « actions hostiles » envers la France"
-     },
-     {
-      "source": "France Info",
-      "url": "https://www.franceinfo.fr/monde/iran/emmanuel-macron-annonce-avoir-demande-au-president-iranien-de-faire-cesser-imperativement-les-actions-hostiles-contre-la-france_8342969.html#xtor=RSS-3-[lestitres]",
-      "titre": "Emmanuel Macron annonce avoir demandé au président iranien de faire cesser \"impérativement\" les \"actions hostiles\" contre la France"
-     }
-    ],
-    "extraits": [
-     "Paris avait attribué à une unité relevant des gardiens de la révolution la responsabilité de la cyberattaque ayant ciblé, dans la nuit du 11 au 12 octobre, des contrôleurs de réfrigération de supermarchés."
-    ],
-    "contexte": "Le 24 décembre 2026, Emmanuel Macron a annoncé avoir demandé au président iranien Massoud Pezeshkian de faire cesser « impérativement » les actions hostiles contre la France.",
-    "recent": "2026-12-24T18:56:40+00:00",
-    "date": "2026-12-24",
-    "couverture": {
-     "etat": "file",
-     "date": null,
-     "titre": "Macron demande à l'Iran de cesser ses actions hostiles : la tension va-t-elle baisser ?"
-    },
-    "note": 4,
-    "image": "https://img.lemde.fr/2026/12/22/688/0/8256/4128/644/322/60/0/83ba87b_ftp-1-l2rec68wjthi-afp-e38y766.jpg",
-    "image_source": "Le Monde",
-    "importance": "haute",
-    "une": false,
-    "en_clair": "Paris avait attribué à une unité relevant des gardiens de la révolution la responsabilité de la cyberattaque ayant ciblé, dans la nuit du 11 au 12 octobre, des contrôleurs de réfrigération de supermarchés.",
-    "resume_source": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 24
-    },
-    "theme_v": 3,
-    "theme": "Cybersécurité",
-    "theme_origine": "modele",
-    "climat_ia": true
-   },
-   {
-    "id": "sap-veut-racheter-pigment-pour-accelerer-dans-l-ia-d-entrepr",
-    "titre": "SAP veut racheter Pigment pour accélérer dans l'IA d'entreprise",
-    "domaine": "economie-entreprises",
-    "score": 52.8,
-    "medias": [
-     "Le Monde Informatique",
-     "The Conversation"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde Informatique",
-      "url": "https://www.lemondeinformatique.fr/it-direction/sap-veut-racheter-pigment-pour-accelerer-dans-l-ia-d-entreprise",
-      "titre": "SAP veut racheter Pigment pour accélérer dans l'IA d'entreprise"
-     },
-     {
-      "source": "The Conversation",
-      "url": "https://theconversation.com/quand-lia-veut-racheter-la-memoire-des-entreprises-297933",
-      "titre": "Quand l’IA veut racheter la mémoire des entreprises"
-     }
-    ],
-    "extraits": [
-     "L'éditeur allemand SAP est entré en négociations exclusives pour acquérir Pigment, une start-up française spécialisée dans la planification d'entreprise et l'intelligence artificielle. La finalisation est envisagée au pr",
-     "Vendre ses archives contre de l’argent, est-ce vraiment une bonne affaire ? Ou est-ce se livrer à de futurs redoutables concurrents ? Peut-on s’en protéger ?"
-    ],
-    "contexte": "",
-    "recent": "2026-12-22T13:34:18+00:00",
-    "date": "2026-12-22",
-    "couverture": {
-     "etat": "non",
-     "raison": "stock"
-    },
-    "note": 2,
-    "image": "https://cdn.overlord.media/000000069374_c39992568f.jpg",
-    "image_source": "Le Monde Informatique",
-    "titre_fr": "SAP veut racheter la start-up française Pigment pour accélérer dans l'IA",
-    "theme": "Intelligence artificielle",
-    "theme_origine": "modele",
-    "theme_v": 3,
-    "doublon_de": "zdnet-morning-23-12-2026-sap-pret-a-racheter-la-licorne-fran",
-    "importance": "normale",
-    "une": false,
-    "en_clair": "L'éditeur allemand SAP est entré en négociations exclusives pour acquérir Pigment, une start-up française spécialisée dans la planification d'entreprise et l'intelligence artificielle. La finalisation est envisagée au premier trimestre.",
-    "titre_court": "SAP veut racheter Pigment pour l'IA d'entreprise",
-    "matiere_modele": "economie-entreprises"
+    "matiere_modele": "sciences-environnement",
+    "coherence": "a88ce9540f7e"
    },
    {
     "id": "france-un-systeme-de-messagerie-du-ministere-de-l-interieur-",
@@ -1919,7 +4440,9 @@
     "theme_v": 3,
     "theme": "Cybersécurité",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "coherence": "5c62678d38b1",
+    "doublon_de": "cyberattaque-au-ministere-de-l-interieur-le-systeme-hesperis"
    },
    {
     "id": "nucleaire-edf-et-orano-signent-plus-de-10-milliards-d-euros-",
@@ -1941,11 +4464,6 @@
       "source": "Le Figaro",
       "url": "https://www.lefigaro.fr/societes/edf-et-orano-securisent-l-approvisionnement-du-parc-nucleaire-francais-jusqu-en-2040-en-signant-un-contrat-de-plus-de-10-milliards-d-euros-20261223",
       "titre": "EDF et Orano sécurisent l’approvisionnement du parc nucléaire français jusqu’en 2040, en signant un contrat de plus de 10 milliards d’euros"
-     },
-     {
-      "source": "Libération",
-      "url": "https://www.liberation.fr/economie/dette-la-france-empruntera-340-milliards-deuros-en-2027-un-record-20261222_C33TRDYHM5EZVOSVLDSEPMEG6M/",
-      "titre": "Dette : la France empruntera 340 milliards d’euros en 2027, un record"
      }
     ],
     "extraits": [
@@ -1972,7 +4490,8 @@
     "doublon_de": "edf-et-orano-securisent-l-approvisionnement-du-parc-nucleair",
     "theme_v": 3,
     "theme": "Énergie et nucléaire",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "coherence": "2a6bb04a406c"
    },
    {
     "id": "autorisation-de-survol-stationnement-gratuit-des-tra-neaux-d",
@@ -2026,6 +4545,7 @@
      "force": 1,
      "importance": 12
     },
+    "coherence": "f37fd64f40a2",
     "climat_ia": true
    },
    {
@@ -2078,6 +4598,7 @@
      "force": 3,
      "importance": 8
     },
+    "coherence": "5620577a9af6",
     "climat_ia": true
    },
    {
@@ -2131,6 +4652,7 @@
      "force": 2,
      "importance": 12
     },
+    "coherence": "e23236a101c3",
     "climat_ia": true
    },
    {
@@ -2244,82 +4766,6 @@
     "theme_origine": "modele"
    },
    {
-    "id": "holiday-travel-faces-major-chaos-and-temporary-ceasefire-beg",
-    "titre": "Holiday travel faces major chaos. And, temporary ceasefire begins in Ukraine, Russia",
-    "domaine": "international",
-    "score": 80.0,
-    "medias": [
-     "20 Minutes",
-     "ABC Australie",
-     "BBC",
-     "BFM TV",
-     "Business Insider",
-     "Deutsche Welle",
-     "France 24",
-     "Hindustan Times",
-     "Kyiv Independent",
-     "Le Devoir",
-     "NPR",
-     "RTS",
-     "Scientific American",
-     "Sky News",
-     "South China Morning Post",
-     "Straits Times",
-     "The Globe and Mail",
-     "The Hindu",
-     "Times of India",
-     "Washington Post"
-    ],
-    "liens": [
-     {
-      "source": "NPR",
-      "url": "https://www.npr.org/2026/12/24/g-s1-161032/up-first-newsletter-holiday-travel-disruptions-economy-ukraine-russia-ceasefires",
-      "titre": "Holiday travel faces major chaos. And, temporary ceasefire begins in Ukraine, Russia"
-     },
-     {
-      "source": "Washington Post",
-      "url": "https://www.washingtonpost.com/world/2026/12/24/hours-into-holiday-ceasefire-ukraine-russia-allege-violations/",
-      "titre": "Hours into holiday ceasefire, Ukraine and Russia allege violations"
-     },
-     {
-      "source": "Washington Post",
-      "url": "https://www.washingtonpost.com/world/2026/12/23/russian-drones-missiles-hit-ukraine-hours-before-holiday-ceasefire/",
-      "titre": "Russian drones, missiles hit Ukraine in hours before holiday ceasefire"
-     }
-    ],
-    "extraits": [
-     "Thousands of flights have been delayed after a powerful winter storm arrived on the East Coast. And, the temporary ceasefire between Ukraine and Russia comes a day after Russia launched deadly attacks.",
-     "As a Christmas pause took hold, fighting diminished and Russia appeared to refrain from missile attacks, but each side accused the other of numerous violations.",
-     "Attacks on bridges, particularly on the Dnieper River that cuts across Kyiv and other cities, have emerged as part of a wider Russian tactic to disrupt Ukraine’s logistics and economy."
-    ],
-    "contexte": "Le 24 décembre 2026, une trêve de 48 heures entre la Russie et l'Ukraine est entrée en vigueur pour Noël, avec deux autres cessez-le-feu prévus pour le Nouvel An et Noël orthodoxe.",
-    "recent": "2026-12-25T10:43:50+05:30",
-    "date": "2026-12-25",
-    "couverture": {
-     "etat": "non",
-     "raison": "fait",
-     "ref_ecartee": "Poutine accepte des trêves en Ukraine pour les fêtes : une paix durable ou une simple pause ?"
-    },
-    "note": 5,
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Tempête hivernale et trêve en Ukraine : chaos des voyages et cessez-le-feu",
-    "en_clair": "Une tempête hivernale a retardé des milliers de vols sur la côte Est des États-Unis, tandis qu'une trêve temporaire a débuté entre l'Ukraine et la Russie. La trêve fait suite à des attaques russes meurtrières, et chaque camp accuse l'autre de violations.",
-    "titre_court": "Tempête hivernale aux États-Unis et trêve en Ukraine",
-    "matiere_modele": "international",
-    "coherence": "fbc475266ee3",
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 80
-    },
-    "theme_v": 3,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele",
-    "climat_ia": true
-   },
-   {
     "id": "la-justice-neerlandaise-ordonne-a-meta-de-suspendre-la-vente",
     "titre": "La justice néerlandaise ordonne à Meta de suspendre la vente de ses lunettes connectées",
     "domaine": "sciences-environnement",
@@ -2376,10 +4822,13 @@
    },
    {
     "id": "trump-says-he-ll-sign-sweeping-chip-bills-as-china-vows-reso",
-    "titre": "Trump to sign bill restricting China’s access to AI chips; Beijing threatens retaliation",
+    "titre": "Donald Trump ne mettra pas son veto à la loi restreignant les exportations de puces informatiques",
     "domaine": "international",
     "score": 73.0,
     "medias": [
+     "Al Jazeera",
+     "BFM",
+     "Challenges",
      "Channel NewsAsia",
      "Dawn",
      "France 24",
@@ -2393,10 +4842,13 @@
      "NDTV",
      "New York Times",
      "RTBF",
+     "Radio-Canada",
      "South China Morning Post",
      "Straits Times",
+     "The Economist",
      "The Globe and Mail",
      "The Guardian",
+     "The Hindu",
      "Wall Street Journal"
     ],
     "liens": [
@@ -2420,7 +4872,7 @@
      "US President Donald Trump on Thursday said that he will reluctantly sign a package of sweeping China-specific export control bills, a day after Washington and Beijing extended their trade agreement for six more months. “"
     ],
     "contexte": "Le 24 décembre 2026, Donald Trump annonce qu'il signera le projet de loi bipartisan contrôlant les exportations de puces d'IA, malgré ses craintes d'une guerre commerciale.",
-    "recent": "2026-12-25T05:57:02+00:00",
+    "recent": "2026-12-25T12:02:04+00:00",
     "date": "2026-12-25",
     "couverture": {
      "etat": "non",
@@ -2430,33 +4882,37 @@
     "note": 5,
     "importance": "haute",
     "une": false,
-    "titre_fr": "Donald Trump va signer une loi restreignant l'accès de la Chine aux puces d'intelligence artificielle ; Pékin menace de représailles",
-    "coherence": "c1e8abe6f7f1",
-    "en_clair": "Donald Trump a annoncé qu'il signerait une loi limitant l'accès de la Chine aux puces d'intelligence artificielle américaines. La Chine a menacé de représailles, ce qui pourrait aggraver les tensions commerciales entre les deux pays.",
+    "titre_fr": "Donald Trump ne mettra pas son veto à la loi restreignant les exportations de puces",
+    "coherence": "64b4df81e1a9",
+    "en_clair": "Donald Trump a décidé de ne pas opposer son veto à une loi qui restreint les exportations de puces informatiques vers la Chine. Cette décision risque de raviver les tensions commerciales entre les deux plus grandes économies mondiales.",
     "resume_source": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
-     "importance": 72
+     "importance": 96
     },
     "theme_v": 3,
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "image": "https://i.guim.co.uk/img/media/d3a7866cee00d701a5d12b00ded213298af4ce35/1492_1554_4937_3950/master/4937.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=4eddfc6258704c834b7d3d330c8bff42",
     "image_source": "The Guardian",
+    "titre_court": "Trump ne bloquera pas la loi limitant les exportations de puces",
     "climat_ia": true
    },
    {
     "id": "l-acces-au-systeme-de-telepaiement-des-contraventions-suspen",
-    "titre": "L'accès au système de télépaiement des contraventions suspendu après une suspicion de cyberattaque",
+    "titre": "Cyberattaque au ministère de l'Intérieur : le système Hesperis est suspendu et la DGSI est chargée de l'enquête",
     "domaine": "politique-institutions",
     "score": 72.5,
     "medias": [
      "20 Minutes",
      "BFM TV",
+     "Clubic",
      "France Info",
      "Le Figaro",
+     "Le Monde",
+     "Le Nouvel Obs",
      "Libération",
      "Numerama",
      "Presse-Citron",
@@ -2485,29 +4941,30 @@
      "Le paiement en ligne des amendes a été suspendu par précaution, jeudi, en raison d’une suspicion de cyberattaque visant l’Antai. Le ministère de l’Intérieur assure qu’aucune donnée personnelle n’est concernée"
     ],
     "contexte": "",
-    "recent": "2026-12-24T22:43:12+00:00",
-    "date": "2026-12-24",
+    "recent": "2026-12-25T12:01:07+01:00",
+    "date": "2026-12-25",
     "couverture": {
      "etat": "non",
      "raison": "stock"
     },
-    "note": 2,
+    "note": 4,
     "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/SXFvfC9W0qqHPwlhkRNpOKpTp3E=/0x159:2048x1311/800x0/images/Place-Beauvau-1137979.jpg",
     "image_source": "BFM TV",
-    "importance": "normale",
+    "importance": "haute",
     "une": false,
-    "coherence": "dd97434ae51e",
-    "en_clair": "Le système de télépaiement des contraventions a été suspendu ce jeudi 24 décembre après une suspicion de cyberattaque.",
+    "coherence": "8ef110ac9660",
+    "en_clair": "Le ministère de l'Intérieur a suspendu Hesperis, le système de messagerie des téléphones professionnels de ses agents, après une cyberattaque. Moins d'une vingtaine de comptes ont été touchés, mais la DGSI a été saisie pour enquêter.",
     "resume_source": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
-     "importance": 32
+     "importance": 44
     },
     "theme_v": 3,
     "theme": "Cybersécurité",
     "theme_origine": "modele",
+    "titre_fr": "Cyberattaque au ministère de l'Intérieur : le système Hesperis suspendu, la DGSI enquête",
     "climat_ia": true
    },
    {
@@ -2561,7 +5018,7 @@
     "en_clair": "La trêve temporaire de Noël entre la Russie et l'Ukraine a été globalement respectée, selon les présidents russe Vladimir Poutine et ukrainien Volodymyr Zelensky. Ce calme relatif offre un répit aux populations civiles, mais des violations ont été signalées.",
     "titre_court": "Cessez-le-feu de Noël globalement respecté en Ukraine",
     "matiere_modele": "international",
-    "coherence": "f423bcab62d1",
+    "coherence": "aa262480945b",
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -2571,7 +5028,8 @@
     "theme_v": 3,
     "theme": "Ukraine et Russie",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "u-s-brokered-christmas-truce-begins-between-russia-ukraine"
    },
    {
     "id": "we-re-on-constant-combat-alert-uneasy-christmas-near-ukraine",
@@ -2626,64 +5084,6 @@
     "theme": "Ukraine et Russie",
     "theme_origine": "modele",
     "doublon_de": "le-cessez-le-feu-de-noel-entre-la-russie-et-l-ukraine-global"
-   },
-   {
-    "id": "cancer-du-pancreas-emmanuel-macron-annonce-un-accord-pour-un",
-    "titre": "Cancer du pancréas : Emmanuel Macron annonce un accord pour « un accès accéléré » au médicament Rasonque en France",
-    "domaine": "politique-institutions",
-    "score": 68.0,
-    "medias": [
-     "BFM",
-     "BFM TV",
-     "Euronews",
-     "France 24",
-     "France Info",
-     "Le Monde",
-     "Libération",
-     "Ouest-France"
-    ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/sante/article/2026/12/24/cancer-du-pancreas-emmanuel-macron-annonce-un-accord-pour-un-acces-accelere-au-medicament-rasonque-en-france_6825113_1651302.html",
-      "titre": "Cancer du pancréas : Emmanuel Macron annonce un accord pour « un accès accéléré » au médicament Rasonque en France"
-     },
-     {
-      "source": "France Info",
-      "url": "https://www.franceinfo.fr/sante/cancer/emmanuel-macron-annonce-que-le-rasonque-nouveau-traitement-contre-le-cancer-du-pancreas-pourrait-etre-disponible-des-janvier-apres-l-engagement-du-laboratoire-pour-un-acces-accelere_8343161.html#xtor=RSS-3-[lestitres]",
-      "titre": "Emmanuel Macron annonce que le Rasonque, nouveau traitement contre le cancer du pancréas, pourrait être disponible \"dès janvier\""
-     }
-    ],
-    "extraits": [
-     "Le traitement à base de daraxonrasib était autorisé depuis la mi-novembre dans l’Union européenne, mais pas encore en France. Le 22 décembre, une patiente française a saisi la Cour de justice de la République à ce sujet,"
-    ],
-    "contexte": "Le 24 décembre 2026, Emmanuel Macron annonce un accord pour un 'accès accéléré' au Rasonque (daraxonrasib) en France. Ce traitement contre le cancer du pancréas était autorisé dans l'UE depuis mi-novembre 2026, mais pas encore disponible en France.",
-    "recent": "2026-12-24T20:20:02+00:00",
-    "date": "2026-12-24",
-    "couverture": {
-     "etat": "file",
-     "date": null,
-     "titre": "Le Rasonque contre le cancer du pancréas sera-t-il accessible en France dès janvier 2027 ?"
-    },
-    "note": 4,
-    "image": "https://img.lemde.fr/2025/07/17/250/0/3000/1500/644/322/60/0/374fffb_upload-1-czi5zzhyld8a-frame-404.jpg",
-    "image_source": "Le Monde",
-    "importance": "haute",
-    "une": false,
-    "coherence": "65c3fa5dacb6",
-    "en_clair": "Le traitement à base de daraxonrasib était autorisé depuis la mi-novembre dans l’Union européenne, mais pas encore en France.",
-    "resume_source": true,
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 32
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele",
-    "doublon_de": "cancer-du-pancreas-apres-la-plainte-de-valerie-paecht-emmanu"
    },
    {
     "id": "libyan-authorities-reopen-tripoli-international-airport-afte",
@@ -2783,7 +5183,7 @@
     "image_source": "Presse-Citron",
     "importance": "normale",
     "une": false,
-    "coherence": "51b061e367a9",
+    "coherence": "4b309fe9a351",
     "doublon_de": "catherine-pollard-guyanienne-quasi-inconnue-assurera-la-dire",
     "en_clair": "L'ONU ne parvient pas à nommer son nouveau Secréataire général alors que le mandat de António Guterres s'achève bientôt. Et, en attendant, c'est Catherine Pollard qui assurera l'intérim à partir du premier janvier.",
     "resume_source": true,
@@ -2852,18 +5252,9 @@
      "France Info",
      "ZDNet France"
     ],
-    "liens": [
-     {
-      "source": "France Info",
-      "url": "https://www.franceinfo.fr/elections/presidentielle/la-france-insoumise-estime-que-la-modification-des-dates-de-la-presidentielle-engendra-un-surcout-de-1-4-a-2-millions-d-euros-pour-la-campagne-de-jean-luc-melenchon_8343149.html#xtor=RSS-3-[lestitres]",
-      "titre": "La France insoumise estime que la modification des dates de la présidentielle engendrera un surcoût de \"1,4 à 2 millions d'euros\" pour la campagne de Jean-Luc Mélenchon"
-     }
-    ],
-    "extraits": [
-     "Le candidat insoumis avait dénoncé une situation \"insupportable\" mercredi après la décision de l'Elysée d'avancer les dates du scrutin aux 11 et 25 avril 2027.",
-     "Selon l'animateur français Cyril Hanouna, réunir 500 parrainages suffirait à toucher un million d'euros de l'État, de quoi \"faire vivre\" un parti sans dépenser un centime. La séquence, vue plus de 600 000 fois sur les ré"
-    ],
-    "contexte": "Le 23 décembre 2026, l'Élysée a avancé les dates de la présidentielle 2027 aux 11 et 25 avril 2027.",
+    "liens": [],
+    "extraits": [],
+    "contexte": "",
     "recent": "2026-12-24T20:32:55+00:00",
     "date": "2026-12-24",
     "couverture": {
@@ -2872,17 +5263,16 @@
      "ref_ecartee": "La présidentielle 2027 peut-elle changer de date à cause du 1er-Mai ?"
     },
     "note": 4,
-    "image": "https://www.franceinfo.fr/pictures/h_EyjRZVTpkjEcgi8glfGv3v-RI/0x0:1024x576/432x243/filters:format(jpg)/2026/12/24/6b2d4b3383945928749229.jpg",
-    "image_source": "France Info",
     "importance": "haute",
     "une": false,
     "coherence": "8e29eb39ba68",
     "doublon_de": "presidentielle-2027-les-dates-de-l-election-avancees-aux-11-",
-    "en_clair": "Le candidat insoumis avait dénoncé une situation \"insupportable\" mercredi après la décision de l'Elysée d'avancer les dates du scrutin aux 11 et 25 avril 2027.",
+    "en_clair": null,
     "resume_source": true,
     "theme_v": 3,
     "theme": "Présidentielle 2027",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "incoherent": "L'article 1 parle de Cyril Hanouna et des parrainages, pas du surcoût lié à la modification des dates de la présidentielle."
    },
    {
     "id": "la-ville-de-zaporijjia-bombardee-le-temoignage-de-damien-fra",
@@ -3035,7 +5425,7 @@
     "en_clair": "Les alertes cycloniques sur les Tuamotu et les îles du Vent, en Polynésie française, ont été levées jeudi 24 décembre 2026 en raison de l'évolution favorable de la dépression tropicale Zita. La prudence reste maintenue malgré l'amélioration.",
     "titre_court": "Fin de l’alerte cyclonique en Polynésie française",
     "matiere_modele": "sciences-environnement",
-    "coherence": "2d1956d7dd3e",
+    "coherence": "3f04616f1c3d",
     "doublon_de": "la-polynesie-fran-aise-placee-en-vigilance-rouge-a-l-approch",
     "theme_v": 3,
     "theme": "Climat et météo",
@@ -3117,7 +5507,8 @@
     "titre_fr": "Catherine Pollard devient secrétaire générale par intérim de l'ONU",
     "en_clair": "La diplomate guyanienne Catherine Pollard a été nommée secrétaire générale par intérim de l'Organisation des Nations unies. Elle assure l'intérim à la tête de l'organisation internationale.",
     "titre_court": "Catherine Pollard secrétaire générale par intérim de l'ONU",
-    "matiere_modele": "international"
+    "matiere_modele": "international",
+    "coherence": "08a07dafbcd7"
    }
   ],
   "2026-12-24": [
@@ -3511,7 +5902,7 @@
     "date": "2026-12-24",
     "couverture": {
      "etat": "prevu",
-     "date": "2026-12-26",
+     "date": "2026-12-29",
      "titre": "SpaceX limite Starlink en Ukraine : la guerre des drones va-t-elle changer les règles du jeu ?"
     },
     "note": 4,
@@ -3923,7 +6314,7 @@
     "importance": "normale",
     "une": false,
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 8
@@ -3931,7 +6322,11 @@
     "theme_v": 3,
     "theme": "Ukraine et Russie",
     "theme_origine": "modele",
-    "coherence": "d64babc37de0",
+    "coherence": "a4ac395b6668",
+    "titre_fr": "Dmitri Medvedev adresse un message aux dirigeants européens alors que la trêve de Noël tient",
+    "en_clair": "Le vice-président du Conseil de sécurité de Russie a envoyé un message aux dirigeants européens, dont Emmanuel Macron et Ursula von der Leyen. La trêve temporaire entre la Russie et l'Ukraine à l'occasion de Noël semble tenue par les deux parties.",
+    "titre_court": "Medvedev s'adresse aux dirigeants européens pendant la trêve de Noël",
+    "matiere_modele": "international",
     "climat_ia": true
    },
    {
@@ -5472,7 +7867,7 @@
     "theme_v": 3,
     "theme": "Proche-Orient",
     "theme_origine": "modele",
-    "coherence": "02ebe94ee1a1",
+    "coherence": "908a41af3b26",
     "climat_ia": true
    },
    {
@@ -5908,11 +8303,6 @@
      },
      {
       "source": "Google News",
-      "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQWnVmMTJOMzZyaktiZTNMUGNNV3UtUzlyVHktNm95LWI5bEhNTklWeU1fRXBSaFF5VGFSZTBCQ1hFSGdNTkVhQkdxSWl0U1JmMk40RGEzdjI0SFJBYW55LTViajVEdHFIcnZHSWJSbVNmTFN3MFItU0pJMnl5dVJKallsYTZ0VS1BQUMxclJtOElLbzVOQ3Q0T05FMU91M0ppSWNXemwzMzhNX1haMnZ4cE01R3oxTG5hZDRWT0w4OFNIMl9ZNmk5Q2lVajFBXzgyT2JxdW1hLWI3Z3pvdWM3SjlrTUFRZVcwal96dkRpWmxDVHZISm11Vzh5REMtZHdTMnp0VEk4QkJtYy1j?oc=5",
-      "titre": "EDF et Orano sécurisent l’approvisionnement du parc nucléaire français jusqu’en 2040, en signant un contrat de plus de 10 milliards d’euros"
-     },
-     {
-      "source": "Google News",
       "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxPSVQzX0prYnRSekVkQ1BxZGlxU042SGhWUHZoWHlmdGlyQ1FJTkFSU3g0ZW9pRmZGYUZtSF9SRnlmY2RGNDBacERBeHQxUkV2MjVRcXdVVUZ3VllrcTVmbl9qVVdCcWNPaEFrUlZaMEJxZXVkNXBDV2lpV2s3alpyVi1BVnhLVmdkVHUyX0k0VmtLNGc1cUNHTWwtS2xqUjhQQVlhQUhJa2hHYmZtbGlKN2cxdmEwTk9PWXJQSU9ZNFdkZktWdnBRTGh6YnQxeHE0a1VzQWRuZHc4TXlYVFlhSWlpeWRvakNTcTZPV2ZiclFJdFNMYkxGZ1MzZTZldjFnOExxamEyNjNpMzJLYzlob3AxVVlLSUQt?oc=5",
       "titre": "Nucléaire : EDF et Orano signent plus de 10 milliards d'euros de contrats pour sécuriser le combustible au-delà de 2040"
      }
@@ -5946,7 +8336,7 @@
      "force": 2,
      "importance": 12
     },
-    "coherence": "f9781bcc3cd5",
+    "coherence": "fcce731f6265",
     "climat_ia": true
    },
    {
@@ -6609,7 +8999,14 @@
     "titre_court": "Plus de foyer de grippe aviaire en France, risque élevé",
     "matiere_modele": "sciences-environnement",
     "coherence": "97d2e100b57a",
-    "theme_v": 3
+    "theme_v": 3,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 8
+    }
    },
    {
     "id": "la-france-est-devenue-un-enfer-neoliberal-comment-repondre-a",
@@ -8267,7 +10664,7 @@
     "date": "2026-12-24",
     "couverture": {
      "etat": "prevu",
-     "date": "2026-12-26",
+     "date": "2026-12-29",
      "titre": "SpaceX limite Starlink en Ukraine : la guerre des drones va-t-elle changer les règles du jeu ?"
     },
     "note": 4,
@@ -8576,7 +10973,7 @@
      "force": 3,
      "importance": 56
     },
-    "coherence": "521f3f73f3ca",
+    "coherence": "5dd47b02c13f",
     "climat_ia": true
    },
    {
@@ -9666,7 +12063,8 @@
     "en_clair": "Les actions américaines ont légèrement augmenté après que Donald Trump a semé le doute sur une loi soutenant l'industrie des semi-conducteurs. Cette incertitude politique pourrait affecter les investissements dans le secteur technologique.",
     "titre_court": "Les actions montent après les doutes de Trump sur la loi sur les puces",
     "matiere_modele": "economie-entreprises",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "trump-says-he-ll-sign-sweeping-chip-bills-as-china-vows-reso"
    },
    {
     "id": "sud-liban-pourquoi-le-retrait-de-la-finul-inquiete-t-il-auta",
@@ -9881,11 +12279,6 @@
     ],
     "liens": [
      {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/planete/article/2026/12/23/la-polynesie-francaise-placee-en-vigilance-rouge-a-l-approche-de-la-depression-tropicale-zita_6824922_3244.html",
-      "titre": "La Polynésie française placée en vigilance rouge à l’approche de la dépression tropicale Zita"
-     },
-     {
       "source": "BFM TV",
       "url": "https://www.bfmtv.com/outre-mer/une-evolution-favorable-alerte-cyclonique-levee-face-a-l-approche-de-la-depression-zita-en-polynesie-francaise_AN-202612240540.html",
       "titre": "Une évolution favorable: alerte cyclonique levée face à l'approche de la dépression Zita en Polynésie française"
@@ -9907,8 +12300,6 @@
      "raison": "stock"
     },
     "note": 2,
-    "image": "https://img.lemde.fr/2025/06/26/250/0/3000/1500/644/322/60/0/f9f4daa_upload-1-ljq0omnzpfie-frame-43.jpg",
-    "image_source": "Le Monde",
     "titre_fr": "Fin de l’alerte cyclonique en Polynésie française",
     "titre_court": "Fin de l’alerte cyclonique en Polynésie française",
     "en_clair": "Les alertes cycloniques sur les Tuamotu et les îles du Vent, en Polynésie française, ont été levées jeudi 24 décembre 2026 en raison de l'évolution favorable de la dépression tropicale Zita. La prudence reste maintenue malgré l'amélioration.",
@@ -9917,7 +12308,7 @@
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "coherence": "1121ee76b607",
+    "coherence": "3f04616f1c3d",
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -10263,7 +12654,7 @@
     "date": "2026-12-24",
     "couverture": {
      "etat": "prevu",
-     "date": "2026-12-26",
+     "date": "2026-12-29",
      "titre": "SpaceX limite Starlink en Ukraine : la guerre des drones va-t-elle changer les règles du jeu ?"
     },
     "note": 4,
@@ -11001,6 +13392,7 @@
     "medias": [
      "Al Jazeera",
      "Ars Technica",
+     "Axios",
      "BBC",
      "BFM",
      "BFM TV",
@@ -11015,10 +13407,13 @@
      "Korea Times",
      "Kyiv Independent",
      "La Libre",
+     "Le Monde",
+     "Libération",
      "NDTV",
      "Nations unies",
      "New York Times",
      "RTE",
+     "RTS",
      "South China Morning Post",
      "Straits Times",
      "Sydney Morning Herald",
@@ -11054,11 +13449,11 @@
      "The rocket maker and satellite internet service had received backlash for the restrictions."
     ],
     "contexte": "Le 23 décembre 2026, SpaceX a reconnu avoir imposé des limites de vitesse à l'utilisation de Starlink par les forces ukrainiennes en octobre, après avoir découvert que le service était utilisé pour déployer des drones militaires.",
-    "recent": "2026-12-24T16:54:34+01:00",
-    "date": "2026-12-24",
+    "recent": "2026-12-25T10:35:44+00:00",
+    "date": "2026-12-25",
     "couverture": {
      "etat": "prevu",
-     "date": "2026-12-26",
+     "date": "2026-12-29",
      "titre": "SpaceX limite Starlink en Ukraine : la guerre des drones va-t-elle changer les règles du jeu ?"
     },
     "note": 4,
@@ -11300,7 +13695,7 @@
      "The move comes as Trump considers tighter US chip restrictions, a move criticised by Beijing."
     ],
     "contexte": "Le 23 décembre 2026, les États-Unis et la Chine ont prolongé leur trêve commerciale de six mois, jusqu'au 10 juillet 2027. L'accord a été annoncé par le secrétaire au Trésor Scott Bessent et le représentant au Commerce Jamieson Greer.",
-    "recent": "2026-12-25T05:57:02+00:00",
+    "recent": "2026-12-25T12:02:04+00:00",
     "date": "2026-12-25",
     "couverture": {
      "etat": "file",
@@ -11324,7 +13719,7 @@
      "force": 2,
      "importance": 100
     },
-    "coherence": "0bdf0b890203",
+    "coherence": "895fbdecb2e6",
     "climat_ia": true
    },
    {
@@ -11659,7 +14054,8 @@
      "importance": 20
     },
     "coherence": "63517cfa040d",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "trump-dit-qu-il-decidera-dans-les-prochaines-semaines-d-une-"
    },
    {
     "id": "catherine-pollard-sworn-in-as-interim-un-chief-amid-deadlock",
@@ -12594,7 +14990,7 @@
     "date": "2026-12-24",
     "couverture": {
      "etat": "prevu",
-     "date": "2026-12-26",
+     "date": "2026-12-29",
      "titre": "SpaceX limite Starlink en Ukraine : la guerre des drones va-t-elle changer les règles du jeu ?"
     },
     "note": 4,
@@ -12621,14 +15017,18 @@
    },
    {
     "id": "sheikh-hasina-has-finalised-date-route-of-her-bangladesh-hom",
-    "titre": "Sheikh Hasina's homecoming hangs in balance; ex-minister says return a 'matter of days'",
+    "titre": "Le Bangladesh sous tension avant le retour samedi de l'ex-Première ministre Hasina, condamnée à mort",
     "domaine": "international",
     "score": 80.0,
     "medias": [
+     "Asia Times",
      "BBC",
      "Dawn",
      "Deutsche Welle",
+     "France 24",
      "Hindustan Times",
+     "Le Devoir",
+     "Le Monde",
      "NDTV",
      "South China Morning Post",
      "The Guardian",
@@ -12658,8 +15058,8 @@
      "Sheikh Hasina says she will return to Bangladesh between December 25 and 27. Meanwhile, rescue operations continue in the aftermath of the coal mine blast in West Bengal."
     ],
     "contexte": "",
-    "recent": "2026-12-24T19:20:35+05:30",
-    "date": "2026-12-24",
+    "recent": "2026-12-25T11:04:48+00:00",
+    "date": "2026-12-25",
     "couverture": {
      "etat": "non",
      "raison": "fait"
@@ -12669,20 +15069,20 @@
     "image_source": "NDTV (Inde)",
     "importance": "haute",
     "une": false,
-    "titre_fr": "L'ancienne Première ministre du Bangladesh Sheikh Hasina prévoit de rentrer d'exil le 26 décembre",
-    "en_clair": "L'ancienne Première ministre du Bangladesh, Sheikh Hasina, prévoit de rentrer d'exil en Inde le 26 décembre. Ce retour pourrait relancer les tensions politiques au Bangladesh.",
-    "titre_court": "Sheikh Hasina prévoit de rentrer au Bangladesh samedi",
+    "titre_fr": "Le Bangladesh sous tension avant le retour samedi de l'ex-Première ministre Hasina, condamnée à mort",
+    "en_clair": "L'ancienne Première ministre du Bangladesh, Sheikh Hasina, condamnée à mort par contumace, annonce son retour au pays samedi après deux ans d'exil en Inde. Cette perspective suscite des craintes de violences, déjà meurtrières depuis novembre.",
     "matiere_modele": "international",
     "coherence": "440618177b47",
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 36
+     "force": 3,
+     "importance": 52
     },
     "theme_v": 3,
     "theme": "Asie",
     "theme_origine": "modele",
+    "titre_court": "Le Bangladesh sous tension avant le retour de l'ex-Première ministre Hasina",
     "climat_ia": true
    },
    {
@@ -12803,7 +15203,8 @@
     "theme_v": 3,
     "theme": "Ukraine et Russie",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "finlande-l-engin-volant-abattu-mercredi-etait-tres-probablem"
    },
    {
     "id": "guerre-en-ukraine-moscou-pilonne-kiev-avant-la-treve-de-noel",
@@ -42091,5 +44492,5 @@
    }
   ]
  },
- "doublons_vus": "bc35461527cf"
+ "doublons_vus": "a0cfbe6a120d"
 }

@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "71b255347621b91c7bc6641809588a3540d9f7df68635a51e203379e33d72c6e"
+    "md_sha256": "412b97b9d56221c7c06059f70abdf577d9b1b6ba6949ad6f8069411de20bd4c2"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,100 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-les-inondations-a-kinshasa-vont-elles-s",
+          "titre": "Les inondations à Kinshasa vont-elles s'aggraver avec le changement climatique ?",
+          "question": "Les inondations meurtrières à Kinshasa en décembre 2026 peuvent-elles se reproduire et s'aggraver en raison du changement climatique et de l'urbanisation non contrôlée ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Entre le 21 et le 24 décembre 2026, des pluies diluviennes ont frappé Kinshasa, faisant au moins 115 morts et 12 disparus. La rivière Ndjili a débordé, touchant au moins 5 600 foyers. La ville de 17 millions d'habitants souffre d'un système de drainage urbain défaillant. Les précipitations ont été exceptionnelles.",
+          "rationnel": "La question : les inondations meurtrières à Kinshasa en décembre 2026 peuvent-elles se reproduire et s'aggraver en raison du changement climatique et de l'urbanisation non contrôlée ? L'issue est ouverte car les causes (pluies diluviennes, drainage défaillant) sont structurelles et pourraient s'intensifier. L'enjeu pour un lecteur français est la stabilité d'un pays francophone clé en Afrique, et les conséquences humanitaires.",
+          "angle": null,
+          "a_verifier": "Bilan définitif des victimes, nombre de sans-abri, mesures annoncées par le gouvernement, prévisions climatiques pour la région.",
+          "mots_cles": [
+            "inondations Kinshasa décembre 2026",
+            "pluies diluviennes RDC",
+            "115 morts Kinshasa",
+            "changement climatique RDC",
+            "urbanisation Kinshasa"
+          ],
+          "scenarios": {
+            "favorable": "Le gouvernement congolais lance un plan d'urgence de drainage et de prévention. Les inondations de 2026 restent un événement exceptionnel sans récurrence.",
+            "stable": "Des inondations similaires se produisent chaque année, avec un bilan humain variable. Les mesures prises sont insuffisantes pour endiguer le phénomène.",
+            "degrade": "Les pluies s'intensifient avec le changement climatique, provoquant des inondations encore plus meurtrières (plus de 200 morts) et des déplacements massifs de population."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Monde — RDC : au moins 115 morts et 12 disparus à Kinshasa à la suite des pluies diluviennes",
+              "url": "https://www.lemonde.fr/afrique/article/2026/12/25/rdc-au-moins-115-morts-et-12-disparus-a-kinshasa-a-la-suite-des-pluies-diluviennes_6825246_3212.html"
+            },
+            {
+              "titre": "France Info — En République démocratique du Congo, au moins 115 morts et 12 disparus après des pluies diluviennes à Kinshasa",
+              "url": "https://www.franceinfo.fr/monde/afrique/republique-democratique-du-congo/en-republique-democratique-du-congo-au-moins-115-morts-et-12-disparus-apres-des-pluies-diluviennes-a-kinshasa_8344103.html#xtor=RSS-3-[lestitres]"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-25 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 12 média(s) : 20 Minutes, ABC Australie, BBC, BFM TV, France 24, France Info, La Libre, Le Monde. Pays : AU, BE, FR, GB, IN, SG. Registre de veille : geopolitique. Score de priorité 80/100 (rang 10). Titre d'origine : « RDC : au moins 115 morts et 12 disparus à Kinshasa à la suite des pluies diluviennes ». Articles de départ : https://www.lemonde.fr/afrique/article/2026/12/25/rdc-au-moins-115-morts-et-12-disparus-a-kinshasa-a-la-suite-des-pluies-diluviennes_6825246_3212.html | https://www.franceinfo.fr/monde/afrique/republique-democratique-du-congo/en-republique-democratique-du-congo-au-moins-115-morts-et-12-disparus-apres-des-pluies-diluviennes-a-kinshasa_8344103.html#xtor=RSS-3-[lestitres]. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-25",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-un-missile-russe-abattu-en-finlande-vers-une",
+          "titre": "Un missile russe abattu en Finlande : vers une escalade avec l'OTAN ?",
+          "question": "L'incident du missile russe abattu en Finlande le 23 décembre 2026 peut-il provoquer une escalade des tensions entre la Russie et l'OTAN ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 23 décembre 2026, la Finlande a abattu un engin volant non identifié pénétrant son espace aérien depuis la Russie. Le président Alexander Stubb a déclaré qu'il s'agissait 'très probablement' d'un missile de croisière russe. Le ministre de la Défense a parlé de 'violation territoriale suspecte'. La Finlande enquête sur l'incident.",
+          "rationnel": "La question : l'incident du missile russe abattu en Finlande le 23 décembre 2026 peut-il provoquer une escalade des tensions entre la Russie et l'OTAN ? L'issue est ouverte car la Finlande, membre de l'OTAN, doit décider de la réponse diplomatique ou militaire. Le président finlandais a minimisé l'incident, mais une récidive pourrait changer la donne. L'enjeu pour un lecteur français est la sécurité de la frontière orientale de l'UE et de l'OTAN.",
+          "angle": null,
+          "a_verifier": "Résultats de l'enquête finlandaise, réaction officielle de la Russie, position de l'OTAN, précédents similaires.",
+          "mots_cles": [
+            "missile russe Finlande décembre 2026",
+            "violation espace aérien Finlande",
+            "OTAN Russie incident",
+            "Alexander Stubb missile",
+            "défense aérienne Finlande"
+          ],
+          "scenarios": {
+            "favorable": "La Russie présente des excuses et l'incident est clos diplomatiquement. Les mesures de confiance sont renforcées entre la Finlande et la Russie.",
+            "stable": "La Finlande proteste officiellement mais l'incident reste sans suite militaire. Les tensions restent au niveau actuel, sans escalade.",
+            "degrade": "La Finlande demande une réunion d'urgence de l'OTAN, qui renforce sa présence dans la région. La Russie perçoit cela comme une provocation et augmente ses vols près de la frontière."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Straits Times — Finland says object it shot down was a Russian cruise missile",
+              "url": "https://www.straitstimes.com/world/europe/finland-says-object-it-shot-down-was-a-russian-cruise-missile"
+            },
+            {
+              "titre": "Hacker News — Object shot down by Finland \"highly likely\" a Russian cruise missile",
+              "url": "https://yle.fi/a/74-20264001"
+            },
+            {
+              "titre": "Euractiv — Finland downs flying object coming from Russian border",
+              "url": "https://www.rapporteur.com/news/finland-downs-flying-object-coming-from-russian-border/"
+            },
+            {
+              "titre": "RTE (Irlande) — Russian missile was shot down in Finland, says president",
+              "url": "https://www.rte.ie/news/world/2026/1225/1604036-finland-russia/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-25 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 11 média(s) : Euractiv, Hacker News, Hindustan Times, Kyiv Independent, La Libre, Le Monde, Libération, Mediapart. Pays : BE, EU, FR, IE, IN, SG, UA, US. Registre de veille : geopolitique. Score de priorité 80/100 (rang 7). Titre d'origine : « Finlande: l’engin volant abattu mercredi était «très probablement» un missile russe ». Articles de départ : https://www.straitstimes.com/world/europe/finland-says-object-it-shot-down-was-a-russian-cruise-missile | https://yle.fi/a/74-20264001 | https://www.rapporteur.com/news/finland-downs-flying-object-coming-from-russian-border/ | https://www.rte.ie/news/world/2026/1225/1604036-finland-russia/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-25",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
