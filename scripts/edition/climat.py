@@ -361,14 +361,10 @@ def calculer(fiches: list[dict], une: str | None = None) -> dict | None:
 
 
 def raison(jour: dict) -> str:
-    """Pourquoi cette note, en une phrase tirée des nouvelles du jour (demande du propriétaire, 25 décembre 2026). La phrase du temps la remplace
-    si le compte manque, ou s'il dirait le contraire de la note (peu de nouvelles inquiétantes, mais très reprises)."""
-    off, on, score = jour.get("inquietent"), jour.get("rassurent"), jour["score"]
-    if not off or not on or (score < SEUIL_INQUIET and off <= on) or (score >= SEUIL_RASSURE and on <= off):
-        return meteo(score)[2]
-    accord = lambda n, verbe: f"{n} {verbe}{'nt' if n > 1 else ''}"
-    un, deux = (accord(off, "inquiète"), accord(on, "rassure")) if off >= on else (accord(on, "rassure"), accord(off, "inquiète"))
-    return f"Sur {jour['nb']} nouvelles, {un} et {deux}."
+    """Sous la note : combien de nouvelles la font, rien de plus (demande du propriétaire, 25 décembre 2026 ; l'histogramme montre le détail).
+    La phrase du temps la remplace si le compte manque."""
+    nb = jour.get("nb")
+    return f"{nb} nouvelle{'s' if nb > 1 else ''}" if nb else meteo(jour["score"])[2]
 
 
 def titre_lisible(it: dict) -> str:
