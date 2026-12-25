@@ -395,6 +395,8 @@ CSS_DOMAINES = '''<style>
 .md-detail a{color:inherit;text-decoration:none}.md-leg{font-weight:700;margin:10px 0 2px}.md-off{color:#6f9dff}.md-on{color:var(--gold)}
 .md-raisons{margin:10px 0 12px;font-size:.95rem;line-height:1.4}.md-regle{margin:8px 0 6px;font-size:.85rem;color:var(--paper-dim)}.md-ech{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;list-style:none;margin:0 0 10px;padding:0;text-align:center}
 .md-ech li{display:flex;flex-direction:column;padding:5px 0;border:1px solid transparent;border-radius:10px;opacity:.6}.md-ech li.ici{opacity:1;border-color:var(--gold)}.md-ech span{font-size:1.25rem;line-height:1.3}.md-ech b{font-size:.72rem}.md-ech small{font-size:.64rem;white-space:nowrap;color:var(--paper-dim)}
+/* les jours restent en haut pendant la lecture (demande du propriétaire, 25 décembre 2026) */
+#domaines .md-jours{position:sticky;top:0;z-index:20;margin:4px 0;padding:8px 0;background:var(--ink,#0f141b)}
 /* histogramme du jour : même famille que les ondes des sept jours ; la légende sert d'axe */
 .md-relief{display:block;width:100%;overflow:visible}.md-relief text{font-family:Inter,sans-serif;text-anchor:middle;fill:var(--paper)}.md-relief .md-rn{font:600 1.3rem "Fraunces",Georgia,serif}.md-relief .md-rx{font-size:.75rem;fill:var(--paper-dim)}.md-relief .md-rx.ici{fill:var(--gold);font-weight:700;font-size:.95rem}
 .md-t{fill:none;stroke-linecap:round;animation:md-t .3s ease-out backwards}@keyframes md-t{from{opacity:0;transform:translateY(8px)}}@media(prefers-reduced-motion:reduce){.md-t{animation:none}}
