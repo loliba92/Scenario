@@ -104,9 +104,9 @@ def construire_prompt(ed: dict, remarques: list[str] | None = None, refuses: lis
                  + (" Déjà refusés dans tes essais précédents, n'y reviens pas : " + ", ".join(refuses) + "." if refuses else ""))
     favori = ("favorable", "stable", "dégradé")[probas.index(max(probas))] if probas else "stable"
     rep = ed.get("reponse")
-    bloc_reponse = (f" Juste après les trois scénarios, donne la réponse de l'édition, dans un court paragraphe qui commence par « Alors, notre réponse ? » : "
-                    f"« {rep['mot'].capitalize()}, {fraction_parlee(rep['pct'])}. » (ces mots exacts), puis une phrase pour la raison et une phrase pour ce qui nous "
-                    "donnerait tort. C'est un pronostic sur les faits, jamais une opinion.") if rep else ""
+    bloc_annonce = (f" Puis donne tout de suite la réponse de l'édition, dans ces mots exacts : « Notre réponse : {rep['mot']}, {fraction_parlee(rep['pct'])}. »") if rep else ""
+    bloc_reponse = (" Juste après les trois scénarios, un court paragraphe qui commence par « En clair, » : la raison principale de notre réponse, puis ce qui nous "
+                    "donnerait tort, sans redire la probabilité. C'est un pronostic sur les faits, jamais une opinion.") if rep else ""
     suite = ("\n\nTa version précédente a été refusée pour ces raisons, corrige-les :\n- " + "\n- ".join(remarques)) if remarques else ""
     if remarques and precedent:   # 23 octobre 2026 : réécrire de zéro faisait osciller la longueur (768 → 1109 mots) et ramenait les termes refusés
         suite += ("\n\nVOICI TA VERSION PRÉCÉDENTE. Ne la réécris pas : reprends-la telle quelle et ne modifie que ce qu'il faut pour corriger les raisons ci-dessus "
@@ -139,10 +139,10 @@ RÈGLES ABSOLUES
 - Ne dis jamais « selon l'article », ne parle ni de toi ni de l'intelligence artificielle. Pas de « bonjour » ni de « bienvenue » ni d'au revoir : le script ajoute l'accueil avant ton texte et la fermeture après. Ton texte commence par la MISE EN SITUATION (voir STRUCTURE).
 
 STRUCTURE (entre {MOTS_MIN} et {MOTS_MAX} mots, soit 3 à 7 minutes ; vise environ 850 mots : l'épisode idéal dure 6 à 8 minutes, la mise en situation et la phrase finale comptent dans ce total)
-1. La mise en situation, puis la question du jour. D'abord UNE ou DEUX phrases très courtes qui placent l'auditeur dans une scène de sa vie liée au sujet, à la deuxième personne (« Imaginez… », « Vous… »), concrète et sans chiffre ni nom propre, pour qu'il se sente concerné avant de réfléchir (par exemple, pour la pénurie de médecins : « Imaginez : vous êtes malade, vous appelez votre médecin, et personne ne peut vous recevoir. » ; pour la hausse des prix : « Vous remplissez votre caddie, et à la caisse, la note vous surprend. »). La scène est présentée comme imaginée, jamais comme un fait réel, et ne dit rien de faux sur le sujet. Ensuite, la question du jour, en une ou deux phrases. Ton chaleureux, humain, jamais dramatique.
+1. La mise en situation, puis la question du jour. D'abord UNE ou DEUX phrases très courtes qui placent l'auditeur dans une scène de sa vie liée au sujet, à la deuxième personne (« Imaginez… », « Vous… »), concrète et sans chiffre ni nom propre, pour qu'il se sente concerné avant de réfléchir (par exemple, pour la pénurie de médecins : « Imaginez : vous êtes malade, vous appelez votre médecin, et personne ne peut vous recevoir. » ; pour la hausse des prix : « Vous remplissez votre caddie, et à la caisse, la note vous surprend. »). La scène est présentée comme imaginée, jamais comme un fait réel, et ne dit rien de faux sur le sujet. Ensuite, la question du jour, en une ou deux phrases.{bloc_annonce} Ton chaleureux, humain, jamais dramatique.
 2. Ce que l'on sait : les faits qui posent la question, avec un ou deux exemples concrets.
 3. Le fond du problème : à quoi cherche-t-on à répondre, et pourquoi la réponse n'est pas évidente.
-4. Les trois scénarios, un par un : le plus optimiste (favorable), l'intermédiaire (stable), le plus sombre (dégradé), chacun avec sa probabilité, en deux ou trois phrases courtes ; dis clairement que le plus probable est le scénario {favori}. Pour chacun : l'idée centrale, puis ce que cela change concrètement pour les gens (un vol retardé, une coupure de courant…), jamais le mécanisme technique ni un nom de technologie.{bloc_reponse}
+4. Les trois scénarios, un par un : le plus optimiste (favorable), l'intermédiaire (stable), le plus sombre (dégradé), chacun avec sa probabilité, en deux ou trois phrases courtes (35 mots environ) ; dis clairement que le plus probable est le scénario {favori}. Pour chacun : l'idée centrale, puis ce que cela change concrètement pour les gens (un vol retardé, une coupure de courant…), jamais le mécanisme technique ni un nom de technologie.{bloc_reponse}
 5. L'impact pour la France, en deux ou trois phrases.
 6. Ce qu'on surveillera pour savoir lequel se réalise.
 7. La dernière phrase, seule dans un court paragraphe, qui enchaîne directement sur la fermeture : UNE seule phrase simple, dite d'un seul souffle (une virgule au plus), qui commence par « La prochaine fois que vous… » ou « Quand vous… » et ramène le sujet à un geste de la vie de l'auditeur, avec chaleur. Pas de tournure double comme « Dans votre quotidien, la prochaine fois que… ». Elle ne tranche pas et ne donne aucun chiffre : rien n'est écrit à l'avance. Elle ne dit ni « merci » ni « à demain » : le script ajoute la fermeture.
@@ -315,7 +315,7 @@ def controle_reponse(texte: str, reponse: dict | None) -> list[str]:
         return []
     bas = re.sub(r"\s+", " ", texte.lower().replace("’", "'"))
     attendu = f"{reponse['mot']}, {fraction_parlee(reponse['pct'])}"
-    return [] if "notre réponse" in bas and attendu in bas else [f"après les trois scénarios, dis la réponse de l'édition : « Alors, notre réponse ? {attendu.capitalize()}. »"]
+    return [] if "notre réponse" in bas and attendu in bas else [f"juste après la question du jour, dis la réponse de l'édition : « Notre réponse : {attendu}. »"]
 
 
 def phrases_brutes(texte: str) -> list[str]:

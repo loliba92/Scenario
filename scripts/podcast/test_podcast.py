@@ -37,9 +37,9 @@ class PodcastTest(unittest.TestCase):
         for sc, p in zip(ed["scenarios"], (55, 25, 20)):
             sc["probabilite"] = p
         prompt = tn.construire_prompt(ed)
-        self.assertIn("« Non, trois chances sur quatre. »", prompt)
+        self.assertIn("« Notre réponse : non, trois chances sur quatre. »", prompt)
         self.assertIn("le plus probable est le scénario favorable", prompt)
-        self.assertEqual(tn.controle_reponse("Alors, notre réponse ? Non, trois chances sur quatre.", ed["reponse"]), [])
+        self.assertEqual(tn.controle_reponse("Notre réponse : non, trois chances sur quatre.", ed["reponse"]), [])
         self.assertTrue(tn.controle_reponse("Tout reste ouvert.", ed["reponse"]))
         self.assertEqual(tn.controle_reponse("Tout reste ouvert.", None), [])
 

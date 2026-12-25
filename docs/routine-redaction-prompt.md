@@ -226,14 +226,14 @@ ta propre rédaction :
   « Concrètement, » dit ce qui se passerait, pour qui, et ce que le
   lecteur peut en retenir. Un scénario du type « les scientifiques
   s'accordent » sans conséquence compréhensible est incomplet.
-- **Les `indicators` et `indicateurs_touches` mesurent l'enjeu, pas la
+- **Les `indicators` mesurent l'enjeu, pas la
   taille de l'étude** (ajouté le 16 octobre 2026). Éviter « nombre de
   galaxies analysées » ou « surface du ciel couverte », qui décrivent
   l'outil et n'aident pas à juger. Choisir ce que le lecteur comprend :
   un écart entre deux mesures, un délai, un coût, un nombre de personnes
   concernées. Un indicateur qualitatif lisible (« Accord entre les deux
   mesures : confirmé / débattu / de nouveau en désaccord ») est accepté
-  dans `indicateurs_touches` quand aucun chiffre honnête n'existe ;
+  dans `indicators` quand aucun chiffre honnête n'existe ;
   `indicators` (bandeau du haut) reste toujours chiffré.
 - **Public 15-35 ans en priorité, sans exclure personne** : phrases
   directes, comparaisons concrètes, vocabulaire simple, une idée par
@@ -313,7 +313,7 @@ ta propre rédaction :
   négociations reprennent, sans accord ») ; idiomes tronqués ; personnification
   d'un objet abstrait. Test : un lecteur qui ne lit QUE ce titre peut-il
   dire en une phrase ce qui se passe concrètement ?
-- **Lisibilité des `why`, de `stakes_branches`, de `essentiel_box` et de
+- **Lisibilité des `why`, de `essentiel_box` et de
   `comprendre_text`** :
   - une idée par phrase, jamais de phrase à tiroirs (déclencheur + option A
     + option B + conséquences empilés avec tirets/parenthèses) ;
@@ -322,24 +322,15 @@ ta propre rédaction :
   - une seule citation directe par scénario, jamais répétée entre le
     contexte et une carte ;
   - `<strong>` sur un seul fait clé par phrase.
-- **Scénarios courts (25 décembre 2026, demande de l'éditeur : « c'est super long »)** : deux paragraphes par carte. Le 1ᵉʳ : 2 phrases, 45 mots
-  au plus. Le 2ᵉ : 1 ou 2 phrases, 35 mots au plus. Au-delà de 60 mots dans un paragraphe, la réponse est refusée. Aucun pourcentage dans `why`.
-- **1ᵉʳ paragraphe `why` = qu'est-ce qui se passe concrètement dans ce
-  scénario, rien d'autre.** **2ᵉ paragraphe `why` = pourquoi ce scénario est plus ou
-  moins probable que les autres, avec un argument neuf**, ne redit jamais les faits déjà
-  donnés dans le premier.
-- **Conditionnel obligatoire, mais seulement sur la phrase qui tranche**
-  (charte éditoriale, 21 septembre 2026) : la dernière phrase du 2ᵉ
-  paragraphe `why` — celle qui projette ce scénario dans le futur —
-  jamais une affirmation catégorique (« cette crise transformera... »),
-  toujours une formulation conditionnelle (« pourrait », « deviendrait
-  plus probable si », « glisserait vers »). Le reste du paragraphe (le
-  mécanisme, l'argument de comparaison) reste narratif et direct, sans
-  conditionnel systématique — sinon le texte devient lourd, à l'opposé
-  du style recherché. Varier la formulation d'une carte à l'autre,
-  jamais la même tournure répétée deux fois dans la même édition.
-- **`stakes_branches` : une phrase déclarative courte par branche**, jamais
-  une question, jamais une phrase à rallonge.
+- **Scénarios courts (25 décembre 2026, demande de l'éditeur)** : environ 40 mots chacun, en trois éléments qui ne se répètent pas.
+  - `h3` : ce qui se passe, 10 mots au plus.
+  - `why` : UN seul paragraphe de 20 à 28 mots, en deux phrases : comment on y arrive, puis pourquoi c'est plus ou moins probable. Le
+    « pourquoi » est obligatoire, c'est un fait. Ne pas redire le titre. Aucun pourcentage.
+  - `france_line` : la conséquence concrète en France, 12 mots au plus, sans dire si c'est favorable ou non.
+  Exemple : « L'Europe tient, mais paie plus cher » / « Stocks et importations évitent la rupture. La production ralentit par endroits, car aucune
+  usine de remplacement n'est prête. » / « Cadences maintenues, marges réduites. »
+- **Dates** : avant de répondre, relire chaque date. Rien ne se produit avant la parution ni après l'échéance de la question ; deux passages ne se
+  contredisent jamais (une usine ne peut pas ouvrir « d'ici fin 2027 » si rien ne produit « avant 2028 »).
 
 ## Structure attendue, champ par champ
 
@@ -369,23 +360,22 @@ du brief. Terme technique → `.lex-ref` comme décrit plus haut.
 
 **Longueur minimale, contrainte dure — jamais une indication approximative :
 le total de `dek` + tous les `why` des 3 cartes + toutes les `definition`
-du lexique doit représenter au moins 750 mots** (même méthode de
+du lexique doit représenter au moins 650 mots** (même méthode de
 comptage que le site : texte visible de ces blocs uniquement, balises
 HTML retirées, espaces comme séparateurs). Une réponse sous ce seuil est
 rejetée automatiquement, rien n'est publié.
 
-**Vise 900 à 1050 mots, jamais 750 pile** : une rédaction qui vise
+**Vise 800 à 900 mots, jamais 650 pile** : une rédaction qui vise
 exactement le minimum tombe presque toujours en dessous une fois les
 balises retirées et les espaces normalisés. Le minimum se calcule ainsi :
 - `dek` : 6 paragraphes (pas 4), **chacun au moins 90 mots, idéalement
   100 à 130** — bases pour comprendre les acteurs, situation actuelle,
   causes de fond, pourquoi l'issue est incertaine, pourquoi 3 scénarios,
   un fait récent daté si le brief en fournit un.
-- Chaque `why` de chaque carte (6 paragraphes au total, 2 par carte),
-  **45 mots au plus pour le 1ᵉʳ, 35 pour le 2ᵉ**. La longueur se gagne dans
+- Un seul `why` par carte, **28 mots au plus**. La longueur se gagne dans
   `dek`, jamais dans les scénarios.
 - Arithmétique de vérification avant de renvoyer ta réponse : 6 × ~110
-  (dek) + 6 × ~35 (why) + lexique (~100) ≈ 970 mots. Si ton brouillon
+  (dek) + 3 × ~25 (why) + lexique (~100) ≈ 835 mots. Si ton brouillon
   interne est nettement en dessous, développe-le avant de répondre —
   ne renvoie jamais un brouillon dont tu sais qu'il est trop court.
 - Ne jamais atteindre le volume en délayant une même idée sur plusieurs
@@ -404,10 +394,6 @@ pourquoi cela ne change rien au quotidien et quel est alors l'enjeu ?**
 Aucun terme technique non expliqué, aucun sigle. Il ne répète pas le
 premier paragraphe du `dek` : il le prépare. Ne jamais y affirmer plus
 que le brief (`a_ne_pas_affirmer` reste valable).
-
-### `stakes_branches` (objet à 3 clés : `favorable`, `stable`, `degrade`)
-Une phrase déclarative courte par branche, dans cet ordre, pour
-`.stakes-branches`.
 
 ### `comprendre_box` (liste — le nombre suit `brief.encarts_decides.comprendre_box`, décidé selon `sujet.complexite`, jamais recompté ici)
 Pour chaque élément décidé dans `brief.encarts_decides.comprendre_box` :
@@ -463,31 +449,15 @@ Pour chaque clé :
   "pct": 40,
   "gauge_word": "Probable",
   "h3": "Titre littéral, jamais une image",
-  "why": ["<p>1er paragraphe : ce qui se passe concrètement</p>", "<p>2e paragraphe : comparaison aux 2 autres scénarios</p>"],
-  "indicateurs_touches": [{"field_name": "...", "evo_current": "...", "evo_arrow": "up|down|flat", "evo_prev": "..."}],
+  "why": ["un seul paragraphe, 20 à 28 mots"],
   "france_line": "...",
   "france_impact": "favorable|degrade"
 }
 ```
-**`indicateurs_touches` : les MÊMES N KPI que `indicators` ci-dessus, dans
-CHACUNE des 3 cartes — jamais un sous-ensemble.** `field_name` peut être
-une version abrégée du `label` correspondant dans `indicators` (ex. « Taux
-d'emprunt de la France à 10 ans (OAT) » en tête devient « Taux d'emprunt à
-10 ans (OAT) » dans les cartes — légitime, pas besoin d'une reprise mot
-pour mot), mais chaque KPI doit apparaître dans les 3 cartes, jamais
-seulement 1 ou 2 d'entre elles. C'est le même tableau de bord qui évolue
-selon le scénario, pas 3 tableaux de bord différents. Pour chaque KPI,
-`evo_current`/`evo_arrow`/`evo_prev` disent ce que deviendrait CE KPI
-précis SI ce scénario se réalisait (jamais sa valeur actuelle recopiée
-telle quelle dans les 3 cartes — les 3 valeurs doivent normalement
-différer). Erreur réelle du 15 septembre 2026 : chaque carte n'évaluait
-qu'un seul des 2 KPI au lieu des deux, jamais détecté avant ajout d'une
-vérification dédiée.
-
 **`pct` : reprendre exactement `scenarios_prospectifs.*.probabilite_suggeree` quand le brief contient `pronostic`.** Ces chiffres sont
-déjà pesés ; ne pas les ramener vers 50. Le `h3` et le 1er paragraphe de `why` disent le fait observable du scénario (jamais « statu
-quo » ni « compromis partiel »). Le 2e paragraphe de `why` du favori donne `pronostic.raison` ; celui des deux autres dit pourquoi ils
-sont moins probables (`pronostic.second`) sans noyer la réponse.
+déjà pesés ; ne pas les ramener vers 50. Le `h3` et la 1re phrase de `why` disent le fait observable du scénario (jamais « statu
+quo » ni « compromis partiel »). La 2e phrase de `why` du favori donne `pronostic.raison` ; celle des deux autres dit pourquoi ils
+sont moins probables (`pronostic.second`).
 **Pas de remplissage dans `why`** : jamais « Dans ce premier scénario prospectif », « cette issue est créditée d'une probabilité de »,
 « nous évaluons cette hypothèse à ». Le pourcentage est déjà affiché sur la carte : ne pas le répéter, ni celui des deux autres.
 Commencer directement par ce qui se passe, avec qui, quand. Chaque phrase apporte un fait ou une raison nouvelle.
@@ -499,8 +469,7 @@ jugé indépendamment de la nature du scénario (voir règle France Impact
 plus bas).
 
 ### `essentiel_box` (liste de 4 chaînes, dans cet ordre)
-1. Problématique (reformulation courte de `question_text`, pas un
-   copier-coller).
+1. Problématique : la même question que `question_text`, avec les mêmes mots clés (jamais une question voisine).
 2. Contexte : le fait chiffré clé qui motive la question, sujet toujours
    nommé précisément.
 3. Conclusion : l'issue la plus probable avec son %, en langage concret
@@ -546,7 +515,7 @@ la phrase suivante — le lecteur doit comprendre d'emblée d'où vient ce chiff
   - Amélioration maximale : cite les autres scénarios pour donner du contexte et
     montrer qu'il y a de l'incertitude.
 
-**Règles concrètes :**
+**Règles concrètes** (quand le brief contient `pronostic`, « Notre réponse : non, à 70 % » suffit : ne pas ajouter les autres scénarios) :
 1. Ne jamais dire juste « 65 % » sans contextualiser immédiatement.
 2. Précise toujours que c'est une évaluation scénaristique : « notre scénario », « le
    scénario le plus probable », « nous évaluons », jamais une prédiction certaine.
@@ -646,12 +615,11 @@ reprend la substance de `question_text`.
   "section_title": "string",
   "dek": ["string", "..."],
   "enjeu_en_clair": {"lead": "string", "text": "string"},
-  "stakes_branches": {"favorable": "string", "stable": "string", "degrade": "string"},
   "comprendre_box": [{"lead": "string", "text": "string", "apres_dek_index": 0}],
   "list_box": null,
   "indicators": [{"label": "string", "value": "string", "delta": "string"}],
   "cards": {
-    "favorable": {"pct": 0, "gauge_word": "string", "h3": "string", "why": ["string"], "indicateurs_touches": [{"field_name": "string", "evo_current": "string", "evo_arrow": "up", "evo_prev": "string"}], "france_line": "string", "france_impact": "favorable"},
+    "favorable": {"pct": 0, "gauge_word": "string", "h3": "string", "why": ["string"], "france_line": "string", "france_impact": "favorable"},
     "stable": {},
     "degrade": {}
   },
@@ -680,10 +648,10 @@ relire ces trois points sur TA PROPRE réponse (pas le prompt) :
    `comprendre_box`, ce point ne s'applique pas — mais s'il y en a au
    moins 1, `apres_dek_index` est obligatoire sur CHACUN, sans
    exception.
-2. **Le total dek + why + lexique atteint-il vraiment 900 à 1050 mots ?**
+2. **Le total dek + why + lexique atteint-il vraiment 800 à 900 mots ?**
    Ne pas se fier à une impression — reprendre l'arithmétique de
-   vérification plus haut (6×110 + 6×35 + lexique ≈ 970) sur TA PROPRE
-   réponse, paragraphe par paragraphe. Une réponse qui tombe à 700-750
+   vérification plus haut (6×110 + 3×25 + lexique ≈ 835) sur TA PROPRE
+   réponse, paragraphe par paragraphe. Une réponse qui tombe à 600-650
    mots malgré cette consigne est un échec déjà observé plusieurs fois :
    viser franchement au-dessus du minimum, jamais juste au-dessus.
 

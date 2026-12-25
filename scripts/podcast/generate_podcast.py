@@ -95,7 +95,7 @@ def lire_edition(path: Path) -> dict:
                 f"{_txt(li.select_one('.field-name'))} : {_txt(li.select_one('.evo-current'))} (avant : {_txt(li.select_one('.evo-prev'))})"
                 for li in card.select(".field li") if li.select_one(".field-name")
             ],
-            "france": _txt(card.select_one(".france-line")).replace("Concrètement en France", "").strip(),
+            "france": _txt(card.select_one(".france-line")).replace("Concrètement en France", "").removeprefix("En France").strip(),
         })
     if not ed["titre"] or len(ed["scenarios"]) < 2 or not ed["faits"]:
         raise PodcastError(f"édition illisible : {path}")
@@ -119,7 +119,7 @@ def texte_source(ed: dict) -> str:
         parts.append(f"NOTRE RÉPONSE : {ed['reponse']['mot']}, à {ed['reponse']['pct']} %")
     for s in ed["scenarios"]:
         parts += [f"SCÉNARIO {s['type'].upper()} — {s['probabilite']} % de probabilité — {s['titre']}",
-                  *s["analyse"], "Indicateurs : " + " ; ".join(s["indicateurs"]), f"En France : {s['france']}"]
+                  *s["analyse"], *(["Indicateurs : " + " ; ".join(s["indicateurs"])] if s["indicateurs"] else []), f"En France : {s['france']}"]
     return "\n".join(parts)
 
 

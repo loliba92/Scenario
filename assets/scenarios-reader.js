@@ -48,6 +48,33 @@
   var cards = Array.prototype.slice.call(section.querySelectorAll(".cards > article.card"));
   if (cards.length < 2) return;
 
+  /* ---------- Scénarios courts (25 décembre 2026) : environ 40 mots chacun, donc les trois se lisent d'un coup,
+     sans onglet ni bouton. Côte à côte sur ordinateur, l'un sous l'autre sur téléphone. ---------- */
+  if (!section.querySelector(".card .field") && !section.querySelector(".card .why + .why")) {
+    section.classList.add("sr-trio");
+    var trio = document.createElement("style");
+    trio.textContent = [
+      "@media screen{",
+      ".sr-trio .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}",
+      ".sr-trio .card{--on:#2a4a6e;--c:var(--stable,#7c9bb8);display:flex;flex-direction:column;gap:0;padding:0;border:0;border-radius:8px;overflow:hidden;background:rgba(236,231,218,.05)}",
+      ".sr-trio .card[data-kind=favorable]{--on:#2b5a44;--c:var(--favorable,#6aa584)}",
+      ".sr-trio .card[data-kind=degrade]{--on:#85402a;--c:var(--degrade,#c47257)}",
+      ".sr-trio .card-head{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:8px 12px;width:auto;flex:0 0 auto;text-align:left;background:var(--on);border-bottom:3px solid var(--c);padding:16px 18px}",
+      ".sr-trio .kind-tag{color:#fff;font-weight:500;font-size:.78rem}.sr-trio .kind-tag::before{display:none}",
+      ".sr-trio .gauge{width:auto;height:auto;margin:0}.sr-trio .gauge svg{display:none}",
+      ".sr-trio .gauge-num{position:static;color:#fff;font-size:1.5rem;line-height:1}",
+      ".sr-trio .card-head h3{grid-column:1/-1;display:block;min-height:0;text-align:left;color:#fff;font-size:1.2rem;line-height:1.3;text-wrap:balance}",
+      ".sr-trio .card-body{gap:14px;padding:16px 18px 18px;flex:1 1 auto}",
+      ".sr-trio .card .why{margin:0;font-size:1.05rem;line-height:1.6;color:var(--paper,#e6e1d4)}",
+      ".sr-trio .france-line{margin-top:auto;background:none;border:0;border-top:1px solid rgba(236,231,218,.16);border-radius:0;padding:12px 0 0;font-size:.95rem;line-height:1.5;color:var(--paper-dim,#b4b2a6)}",
+      ".sr-trio .france-line .field-label{display:block;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}",
+      "@media (max-width:820px){.sr-trio .cards{grid-template-columns:1fr;gap:14px}}",
+      "}"
+    ].join("\n");
+    document.head.appendChild(trio);
+    return;
+  }
+
   var EN = isEn;
   var T = EN
     ? { tabs: "The three scenarios", more: "Read the full analysis", less: "Hide the analysis", next: "Next scenario: ", first: "Back to the first scenario", prob: "probability" }
@@ -124,8 +151,6 @@
     ".scenarios.sr-on .card-head{background:var(--on);margin:-30px -32px 26px;padding:20px 32px 20px;border-bottom:3px solid var(--c)}",
     ".scenarios.sr-on .card-head h3{margin:0;color:#fff}",
     ".sr-more{font-family:inherit;font-size:var(--sr-m)}",
-    ".scenarios.sr-on .card.sr-court .why:first-child{color:var(--paper,#e6e1d4)}",
-    ".scenarios.sr-on .card.sr-court .why + .why{margin-top:14px;padding-top:0;border-top:0}",
     "@media (max-width:820px){",
     ".sr-tabs{position:sticky;top:var(--sr-top,0px);z-index:20;background:var(--ink,#10151c);margin-inline:-16px;padding-inline:16px;border-bottom:1px solid rgba(236,231,218,.12)}",
     ".sr-tab{padding:9px 8px 9px;border-radius:0}",
@@ -206,10 +231,7 @@
       body.appendChild(main);
       body.appendChild(aside);
       var firstWhy = main.querySelector(".why");
-      /* scénario court : tout est visible d'emblée, sans bouton */
-      var mots = Array.prototype.reduce.call(main.querySelectorAll(".why"), function (n, p) { return n + txt(p).split(/\s+/).length; }, 0);
-      if (mots <= 120) card.classList.add("sr-open", "sr-court");
-      else if (firstWhy) {
+      if (firstWhy) {
         splitLead(firstWhy);
         var more = document.createElement("button");
         more.type = "button"; more.className = "sr-more"; more.textContent = T.more; more.setAttribute("aria-expanded", "false");

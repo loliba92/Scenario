@@ -37,6 +37,7 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
+import coherence
 import pronostic
 import build_html
 import pedagogie
@@ -56,9 +57,9 @@ REDACTION_PROMPT_PATH = REPO_ROOT / "docs" / "routine-redaction-prompt.md"
 # Seuils de longueur par essai (21 novembre 2026 : un texte de 997 mots, refusé trois fois de suite, empêchait tout
 # l'aperçu). Décision de l'éditeur : 1000 mots au 1er essai, 900 au 2e, 800 au 3e. La consigne donnée au modèle
 # reste de viser plus haut ; seul le REFUS est assoupli.
-# 25 décembre 2026 : scénarios raccourcis (deux petits paragraphes par carte), les seuils baissent d'autant.
-MIN_WORDS_PAR_ESSAI = (750, 700, 650)
-MAX_WORDS_WHY = 60          # par paragraphe de scénario
+# 25 décembre 2026 : scénarios de 40 mots (titre, un paragraphe, une ligne France), les seuils baissent d'autant.
+MIN_WORDS_PAR_ESSAI = (650, 600, 550)
+MAX_WORDS_CARTE = {"h3": 14, "why": 38, "france_line": 18}   # refus au-delà ; la consigne demande 10, 28 et 12
 MIN_WORDS = MIN_WORDS_PAR_ESSAI[0]
 MIN_WORDS_FINAL = MIN_WORDS_PAR_ESSAI[-1]  # seuil du contrôle final du HTML : le plus tolérant, sinon un texte accepté au 3e essai serait refusé après coup
 
@@ -549,18 +550,18 @@ def build_retry_reinforcement(errors):
             f"**PROBLÈME PRINCIPAL, non négociable : {length_errors[0]}**\n\n"
             "Ce n'est pas un ajustement à la marge — la réponse précédente était "
             "nettement trop courte, et une réponse encore plus courte serait un "
-            "nouvel échec. Vise 900 à 1050 mots au total pour dek + why + lexique, "
-            "PAS 750 pile — une cible pile sur le minimum retombe presque toujours "
+            "nouvel échec. Vise 800 à 900 mots au total pour dek + why + lexique, "
+            "PAS 650 pile — une cible pile sur le minimum retombe presque toujours "
             "en dessous une fois comptée. Pour corriger, développe réellement le "
             "contenu, jamais en délayant les phrases existantes avec des mots creux :\n"
             "- `dek` : exactement 6 paragraphes complets, **chacun au moins 90 mots, "
             "idéalement 100 à 130**, couvrant chacun un aspect distinct du sujet "
             "(acteurs, chiffres, causes de fond, calendrier, enjeu, contexte "
             "international).\n"
-            "- Chaque carte (`favorable`/`stable`/`degrade`) : 2 paragraphes "
-            "`why` courts, **45 mots au plus pour le premier, 35 pour le second** ; développer `dek`, pas les scénarios.\n"
+            "- Chaque carte (`favorable`/`stable`/`degrade`) : un seul "
+            "paragraphe `why`, **28 mots au plus** ; développer `dek`, pas les scénarios.\n"
             "- Arithmétique de vérification avant de répondre : 6 × ~110 (dek) + "
-            "6 × ~35 (why) + lexique (~100) ≈ 970 mots — si ton brouillon "
+            "3 × ~25 (why) + lexique (~100) ≈ 835 mots — si ton brouillon "
             "interne est nettement en dessous, ajoute du contenu avant de renvoyer, "
             "ne renvoie jamais un brouillon dont tu sais qu'il est trop court.\n"
             "- Utilise systématiquement TOUS les faits chiffrés du brief, pas "
@@ -1171,7 +1172,7 @@ def apply_apres_dek_index_fallback(content):
 # ---------------------------------------------------------------------------
 def validate_content_schema(content, brief, min_words=MIN_WORDS):
     errors = []
-    required = ["h1", "question_text", "section_title", "dek", "stakes_branches",
+    required = ["h1", "question_text", "section_title", "dek",
                 "indicators", "cards", "essentiel_box", "delta_france",
                 "phrase_a_retenir", "phrase_a_retenir_stat", "lexique",
                 "sources_html", "meta"]
@@ -1216,8 +1217,6 @@ def validate_content_schema(content, brief, min_words=MIN_WORDS):
             )
 
     for kind in ("favorable", "stable", "degrade"):
-        if kind not in content["stakes_branches"]:
-            errors.append(f"stakes_branches.{kind} manquant")
         if kind not in content["cards"]:
             errors.append(f"cards.{kind} manquant")
 
@@ -1243,38 +1242,19 @@ def validate_content_schema(content, brief, min_words=MIN_WORDS):
             nette = f"{r['mot']}, à {r['pct']} %" if r else ""
             if "Notre réponse" not in conclusion or nette not in conclusion.replace("\u00a0", " ").replace("&nbsp;", " ") or "donnerait tort" not in conclusion:
                 errors.append(f"essentiel_box[2] : commencer par « Notre réponse : {nette} » et finir par une phrase « Ce qui nous donnerait tort : »")
-        # Retour utilisateur du 15 septembre 2026 : les 3 cartes ne
-        # reprenaient chacune QU'UN SEUL des 2 KPI de .indicator-strip
-        # (jamais détecté avant, faute de vérifier autre chose que "non
-        # vide" sur indicateurs_touches) — la règle de docs/routine-prompt.md
-        # § Cohérence des KPI ("2 KPI fixes... réutilisés identiques dans
-        # les 3 cartes") n'était donc jamais réellement vérifiée. Vérifie
-        # le NOMBRE seulement, jamais une correspondance exacte de libellé :
-        # field_name est légitimement une version abrégée de indicators[].label
-        # (ex. édition du 13 septembre, déjà publiée avant automatisation :
-        # "Taux d'emprunt de la France à 10 ans (OAT)" en tête devient "Taux
-        # d'emprunt à 10 ans (OAT)" dans les cartes) — imposer une égalité
-        # stricte casserait ce cas légitime, déjà vérifié sur du contenu réel.
-        n_expected_kpi = len(content.get("indicators") or [])
         for kind in ("favorable", "stable", "degrade"):
             card = content["cards"][kind]
-            for f in ("pct", "gauge_word", "h3", "why", "indicateurs_touches", "france_line", "france_impact"):
+            for f in ("pct", "gauge_word", "h3", "why", "france_line", "france_impact"):
                 if f not in card or card[f] in (None, "", []):
                     errors.append(f"cards.{kind}.{f} manquant ou vide")
             if card.get("france_impact") not in ("favorable", "degrade"):
                 errors.append(f"cards.{kind}.france_impact doit être 'favorable' ou 'degrade' (reçu : {card.get('france_impact')!r})")
-            if len(card.get("why", [])) < 2:
-                errors.append(f"cards.{kind}.why : {len(card.get('why', []))} paragraphes (2 attendus)")
-            for i, w in enumerate(card.get("why") or []):
-                n = len(re.sub(r"<[^>]+>", " ", str(w)).split())
-                if n > MAX_WORDS_WHY:
-                    errors.append(f"cards.{kind}.why[{i}] : {n} mots, trop long (45 au premier paragraphe, 35 au second) — garder l'essentiel")
-            touches = card.get("indicateurs_touches")
-            if n_expected_kpi and isinstance(touches, list) and len(touches) != n_expected_kpi:
-                errors.append(
-                    f"cards.{kind}.indicateurs_touches : {len(touches)} KPI évalué(s), "
-                    f"{n_expected_kpi} attendus (les mêmes que .indicator-strip, dans chacune des 3 cartes)"
-                )
+            if len(card.get("why") or []) != 1:
+                errors.append(f"cards.{kind}.why : {len(card.get('why') or [])} paragraphes (un seul attendu)")
+            for champ, maxi in MAX_WORDS_CARTE.items():
+                n = len(re.sub(r"<[^>]+>", " ", " ".join(card.get(champ) or []) if champ == "why" else str(card.get(champ) or "")).split())
+                if n > maxi:
+                    errors.append(f"cards.{kind}.{champ} : {n} mots, trop long (maximum {maxi}) — garder l'essentiel")
     elif not errors:
         for kind in ("favorable", "stable", "degrade"):
             if not isinstance(content["cards"].get(kind), dict):
@@ -1530,7 +1510,7 @@ def validate_assembled_html(html_text, content, min_words=MIN_WORDS_FINAL):
     # Structure obligatoire du gabarit
     required_selectors = [
         (".article-image-overlay .question-text", 1), (".indicator-strip", 1), (".cards", 1),
-        (".card", 3), (".lexique", 1), ("footer", 1), (".stakes-box", 1),
+        (".card", 3), (".lexique", 1), ("footer", 1),
         (".essentiel-box", 1), (".sources-list", 1), (".retenir-box", 1),
     ]
     for sel, expected_count in required_selectors:
@@ -1818,6 +1798,16 @@ def main():
             errors = []
         else:
             raise GenerationError(f"validation du contenu échouée après {1 + MAX_RETRIES} essai(s), rien n'est produit")
+
+    if not args.dry_run:      # 25 décembre 2026 : dates et faits qui se contredisent d'un passage à l'autre
+        relu, journal, cout = coherence.relire(content, brief, api_key)
+        usage_total["cost"] = (usage_total.get("cost") or 0) + cout
+        avant, apres = (validate_content_schema(x, brief, MIN_WORDS_FINAL) for x in (content, relu))
+        if len(apres) <= len(avant):      # une correction ne doit jamais casser le format
+            content = relu
+        else:
+            journal.append("corrections abandonnées : elles cassaient le format")
+        print("[coherence] " + ("\n[coherence] ".join(journal) or "rien à corriger"), file=sys.stderr)
 
     # Génération des métadonnées SEO optimisées (Phase 1 automatisation)
     # Appelé après validation du contenu, avant build_html.assemble_index_html()

@@ -111,6 +111,8 @@ def nettoyer(content):
     """Retire l'entrée en matière creuse des cartes ; minuscule après « Le plus probable : »."""
     for k in CLES:
         c = (content.get("cards") or {}).get(k)
+        if isinstance(c, dict) and isinstance(c.get("pct"), (int, float)):      # le mot-repère suit toujours le chiffre
+            c["gauge_word"] = "Peu probable" if c["pct"] <= 25 else "Probable" if c["pct"] <= 50 else "Assez probable" if c["pct"] <= 75 else "Très probable"
         if isinstance(c, dict) and isinstance(c.get("why"), list):
             c["why"] = [CREUX.sub(lambda m: m.group(1) + m.group(2).upper(), w) if isinstance(w, str) else w for w in c["why"]]
     if isinstance(content.get("essentiel_box"), list):
