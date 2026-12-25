@@ -614,7 +614,7 @@ def build_hero(content, date_str, photo=None, graphique_dc_chart=None, theme_lin
       <div class="article-image-overlay wrap">
         <p class="eyebrow">{jour.capitalize()}, {content.get('eyebrow_suffix', '')}</p>
         <h1>{fr_typo(content['h1'])}</h1>
-        <p class="question-text">{content['question_text']}</p>{_reponse_html(content)}
+        <p class="question-text">{fr_typo(content['question_text'])}</p>{_reponse_html(content)}
         <p class="pubdate">Publié le {date_longue}</p>
       </div>
     </div>
@@ -666,7 +666,7 @@ def _carte_courte(kind, label, data):
     </svg>
     <div class="gauge-num">{data['pct']}%</div>
   </div>
-  <h3>{data['h3']}</h3>
+  <h3>{fr_typo(data['h3'])}</h3>
   </div>
   <div class="card-body">
   <p class="why">{why}</p>
@@ -702,7 +702,7 @@ def _card_html(kind, label, data):
     <div class="gauge-num">{data['pct']}%</div>
   </div>
   <div class="gauge-word">{data['gauge_word']}</div>
-  <h3>{data['h3']}</h3>
+  <h3>{fr_typo(data['h3'])}</h3>
   </div>
   <div class="card-body">
   {why_html}
@@ -755,7 +755,7 @@ def build_scenarios(content):
     return f"""<section class="scenarios" id="scenarios">
   <div class="wrap">
     <p class="section-label">Favorable, stable ou dégradé</p>
-    <h2 class="section-title">{content['section_title']}</h2>
+    <h2 class="section-title">{fr_typo(content['section_title'])}</h2>
 {enjeux}
     <div class="cards">
 

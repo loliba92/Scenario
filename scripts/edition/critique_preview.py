@@ -122,7 +122,11 @@ plusieurs scénarios en un seul chiffre de synthèse (ex. "X% de risque de \
 crise" en cumulant deux scénarios), vérifie que CHAQUE scénario additionné \
 correspond vraiment au mot utilisé pour les regrouper (ex. un scénario \
 d'adaptation/normalisation progressive ne devrait pas être compté comme \
-une "crise" sans nuance).
+une "crise" sans nuance). `reponse_nette` (« non, à 75 % ») est voulue : c'est \
+la somme des scénarios qui donnent la même réponse à la question. Ne la \
+signale que si son total est faux ou si un scénario ajouté répond le \
+contraire. Les scénarios d'un seul paragraphe (40 mots) sont voulus aussi : \
+ne demande ni de les allonger, ni d'y ajouter des indicateurs.
 
 6. **Graphique historique (`graphique_dc_chart`), si présent.** Le dernier \
 point de la série doit porter la même valeur/date que le chiffre déjà cité \
