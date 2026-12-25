@@ -221,6 +221,23 @@ def retirer(etat: dict, guids: list[str], buffer, maintenant: dt.datetime, rempl
     return n
 
 
+def devenues_doublons(envois: dict, fiches: dict, principale: dict, maintenant: dt.datetime) -> list[str]:
+    """Les publications programmées dont le site a reconnu, depuis, qu'elles racontent une affaire déjà sortie ou prévue plus tôt
+    (25 décembre 2026 : la file d'attente n'était jamais relue). Les reprises de la vitrine (« #… ») et les cartes à part ne comptent pas."""
+    prises, doublons = set(), []
+    for guid, envoi in sorted(envois.items(), key=lambda x: x[1]["quand"]):
+        if "#" in guid or all(r == "retirée" for r in envoi["reseaux"].values()):
+            continue
+        ident = (fiches.get(guid.removeprefix("reseaux-")) or {}).get("id") or ""
+        affaire = principale.get(ident)
+        if not affaire:
+            continue
+        if affaire in prises and dt.datetime.fromisoformat(envoi["quand"].replace("Z", "+00:00")) - maintenant >= MARGE:
+            doublons.append(guid)
+        prises.add(affaire)
+    return doublons
+
+
 def vitrine(envois: dict, liste: list[dict], fiches: dict, maintenant: dt.datetime) -> list[dict]:
     """Les actualités du jour pour Instagram et Facebook : à chaque heure de VITRINE, la plus importante de celles déjà envoyées à Threads.
     Jamais deux fois la même, jamais deux sur le même sujet, jamais celui du scénario ; sans nouvelle indiscutable, rien ne part."""
@@ -362,6 +379,15 @@ def suivre(etat: dict, posts: list[dict], maintenant: dt.datetime) -> None:
     etat["suivi"] = suivi
 
 
+def affaires_du_site() -> dict:
+    """Pour chaque actualité du site, celle qui représente la même affaire ; {} si le fichier manque (rien n'est alors retiré)."""
+    from reseaux import fiche_principale
+    try:
+        return fiche_principale(json.loads((ROOT / "data" / "actualite.json").read_text(encoding="utf-8")))
+    except (OSError, ValueError):
+        return {}
+
+
 def main() -> int:
     etat = json.loads(ETAT.read_text(encoding="utf-8")) if ETAT.exists() else {"actif": False}
     cle = os.environ.get("BUFFER_API_KEY", "").strip()
@@ -375,7 +401,11 @@ def main() -> int:
                 if option in sys.argv:
                     guids = sys.argv[sys.argv.index(option) + 1].split()
                     print(f"Buffer : {retirer(etat, guids, buffer, maintenant, option == '--remplacer')} publication(s) retirée(s)")
-            print(f"Buffer : {envoyer(etat, entrees(FLUX.read_text(encoding='utf-8')), buffer, maintenant, json.loads(FICHES.read_text(encoding='utf-8')))} envoi(s) programmé(s)")
+            fiches = json.loads(FICHES.read_text(encoding="utf-8"))
+            repetees = devenues_doublons(etat.get("envois", {}), fiches, affaires_du_site(), maintenant)
+            if repetees:
+                print(f"Buffer : {retirer(etat, repetees, buffer, maintenant)} répétition(s) retirée(s) : {', '.join(repetees)[:200]}")
+            print(f"Buffer : {envoyer(etat, entrees(FLUX.read_text(encoding='utf-8')), buffer, maintenant, fiches)} envoi(s) programmé(s)")
             minuit = maintenant.astimezone(PARIS).replace(hour=0, minute=0, second=0)
             suivre(etat, buffer.publications(buffer.canaux()[0], minuit), maintenant)
             if buffer.reste is not None:
