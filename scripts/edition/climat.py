@@ -475,12 +475,12 @@ def _jour_court(iso: str) -> str:
     return f"{int(iso[8:10])} {MOIS[int(iso[5:7]) - 1]}"
 
 
-# Le temps est l'image de la note affichée : 0 à 2 tempête, 3 et 4 averses, 5 variable, 6 et 7 éclaircies, 8 à 10 grand soleil.
+# Le temps est l'image de la note affichée : 0 à 2 tempête, 3 et 4 averses, 5 variable, 6 et 7 soleil voilé, 8 à 10 grand soleil.
 # Même découpage dans « On rembobine » (actualite.py, METEO du lecteur).
 METEO = [(25, "⛈️", "Tempête sur l’actualité", "Les nouvelles sont très inquiétantes."),
          (45, "🌧️", "Averses sur l’actualité", "Les nouvelles inquiètent plus qu’elles ne rassurent."),
          (55, "⛅", "Temps variable", "Les nouvelles sont mitigées, entre inquiétude et espoir."),
-         (75, "🌤️", "Éclaircies sur l’actualité", "Les nouvelles rassurent plus qu’elles n’inquiètent."),
+         (75, "🌤️", "Soleil voilé sur l’actualité", "Les nouvelles rassurent plus qu’elles n’inquiètent."),
          (101, "☀️", "Grand soleil", "Les nouvelles sont très rassurantes.")]
 
 
@@ -495,6 +495,18 @@ def photo_meteo(score: int) -> tuple[str, str]:
     k = next(i for i, m in enumerate(METEO) if s < m[0])
     fichier, auteur = PHOTOS_METEO[k]
     return f"assets/meteo/{fichier}.jpg", auteur
+
+
+# « Rassurant » : un soleil dans la brume, dessiné ici car aucun émoji ne le montre (demande du propriétaire, 25 décembre 2026 : 🌤️ et ⛅ se
+# confondaient). Dans les données et les contrôles, ce temps garde son émoji 🌤️ ; seul l'affichage passe par `icone`.
+BRUME = ('<svg class="brume" viewBox="0 0 24 24" width="1.2em" height="1.2em" style="display:inline-block;vertical-align:-.22em;overflow:visible" aria-hidden="true" focusable="false">'
+         '<g stroke="#ffb82e" stroke-width="2" stroke-linecap="round"><path d="M12 1v2.2M4.2 4.2l1.6 1.6M19.8 4.2l-1.6 1.6M1 12h2.2M20.8 12H23"/></g>'
+         '<path d="M5.9 14a6.3 6.3 0 1 1 12.2 0z" fill="#ffb82e"/><g stroke="#c9d3df" stroke-width="2.1" stroke-linecap="round"><path d="M3 17h18M6 20.4h12M9.5 23.6h5"/></g></svg>')
+
+
+def icone(ico: str) -> str:
+    """L'icône d'un temps telle qu'elle s'affiche."""
+    return BRUME if ico == "🌤️" else ico
 
 
 SUR_10 = '<i style="font:500 max(.4em,.66rem) Inter,sans-serif;letter-spacing:0;opacity:.65">/10</i>'        # petit rappel de l'échelle, après chaque note

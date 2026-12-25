@@ -368,6 +368,10 @@ class AffichageTest(unittest.TestCase):
         self.assertEqual(c.raison({"score": 37, "nb": 9, "inquietent": 3, "rassurent": 6}), c.meteo(37)[2])
         self.assertEqual(c.raison({"score": 37}), c.meteo(37)[2])
 
+    def test_mitige_et_rassurant_ne_se_confondent_pas(self):
+        self.assertIn('class="brume"', c.icone(c.meteo(60)[0]))
+        self.assertEqual([c.icone(m[1]) for m in c.METEO if m[1] != "🌤️"], ["⛈️", "🌧️", "⛅", "☀️"])
+
     def test_titre_entier_s_il_tient(self):
         self.assertEqual(c.titre_lisible({"titre": "x", "titre_fr": "Le pape prie pour la paix", "titre_court": "Pape prie pour paix"}), "Le pape prie pour la paix")
         self.assertEqual(c.titre_lisible({"titre": "x", "titre_fr": "Mot " * 30, "titre_court": "Court"}), "Court")
