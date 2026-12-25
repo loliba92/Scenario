@@ -775,7 +775,7 @@ def texte_edition(ed: dict) -> str:
     enjeu = sans_balises((contenu.get("enjeu_en_clair") or {}).get("lead")) or ed["question"]
     liste = "\n".join(f"{s['pct']}{NBSP}%{NBSP}: {s['titre']}" for s in suites)
     return (f"{enjeu}\n\nTrois suites possibles{NBSP}:\n{liste}\n\nLaquelle de ces trois suites vous paraît la plus probable{NBSP}?\n\n"
-            "Estimations de Scénario, texte assisté par IA.")
+            "Estimations de Scénario.")
 
 
 def ajouter_edition(etat: dict, jour: str, generer=None, feed: Path = FEED_EDITION, quand: dt.datetime | None = None) -> Path | None:
