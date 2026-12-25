@@ -584,7 +584,7 @@ def bloc_accueil(donnees: dict, histo: dict | None = None) -> str:
     if d:
         ico, titre, _ = climat.meteo(d[1]["score"])
         general = (f'<p class="mh-gen"><span aria-hidden="true">{climat.icone(ico)}</span><b>{climat.note_html(d[1]["score"])}</b>'
-                   f'<span>{e(titre)}<small>{e(climat.raison(d[1]))}</small></span></p>\n')
+                   f'<span>{e(titre)}<small>{e(climat.raison(d[1]))}{" aujourd’hui" if d[1].get("nb") else ""}</small></span></p>\n')
     def tuile(c: str) -> str:
         x = jour[c]
         return (f'<li><a class="mh-t" style="--ph:url({_ciel(x["i"])})" href="climat.html?domaine={c}#domaines"><strong>{e(noms[c])}</strong><span class="mh-i" aria-hidden="true">{climat.icone(x["i"])}</span>'

@@ -31,6 +31,12 @@ class ControleEcransTest(unittest.TestCase):
                               ("Note du jour différente", (accueil(A, B, note="4"), fil(A, B), CLIMAT))):
             self.assertTrue(any(attendu in x for x in c.controler(*args)), attendu)
 
+    def test_la_tete_deja_citee_hier_peut_manquer_a_la_meteo(self):
+        note = lambda f: f.replace('<h3 class="nw-titre">', '<i class="nw-rk rk-on"></i><h3 class="nw-titre">')
+        hier = lambda t: note(fil(A, B)).replace('{"2026-12-25"', '{"2026-12-24": {"s": 27, "f": [["' + t + '", "on", ""]]}, "2026-12-25"')
+        self.assertTrue(any("n'y est pas" in x for x in c.controler(accueil(A, B), hier("Un séisme au Japon"), CLIMAT)))
+        self.assertEqual(c.controler(accueil(A, B), hier(A[1]), CLIMAT), [])
+
     def test_un_lieu_compose_ne_fait_pas_une_repetition(self):
         self.assertEqual(c.repetitions(["Seine-Saint-Denis : trois structures dissoutes", "Un homme retrouvé en Seine-Saint-Denis"]), [])
 

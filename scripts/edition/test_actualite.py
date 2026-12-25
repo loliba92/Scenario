@@ -1244,9 +1244,13 @@ class DoublonsTest(unittest.TestCase):
         self.assertEqual(a.relire_titres(d, appel, lambda *_: None), 1)
         self.assertEqual(x["titre_fr"], "Le Hezbollah suspend ses manifestations au Liban")      # chiffre et lieu inventés : correction ignorée
         self.assertEqual(x["titre_court"], "Le Hezbollah suspend ses manifestations")
-        self.assertEqual((a.hors_reseaux(x), a.hors_reseaux(y), a.sans_sujet(y)), (False, True, False))      # y reste sur le site
+        self.assertEqual((bool(x.get("sans_fait")), y.get("sans_fait")), (False, True))
         a.relire_titres(d, appel, lambda *_: None)
         self.assertEqual(len(appels), 1)                                     # un titre n'est relu qu'une fois
+        self.assertFalse(a._titre_fidele("Spacex a limité Starlink", fiche("z", "SpaceX reconnaît avoir limité Starlink", "SpaceX limite Starlink")))
+        self.assertTrue(a._titre_fidele("SpaceX a limité Starlink", fiche("z", "SpaceX reconnaît avoir limité Starlink", "SpaceX limite Starlink")))
+        a.controle_fixe(d, lambda *_: None)
+        self.assertEqual((x.get("incoherent"), y["incoherent"]), (None, "ne rapporte aucun fait"))      # y quitte le site
 
     def test_les_doublons_se_jugent_aussi_sur_le_resume(self):
         self.assertIn("- x | Titre | Le résumé dit", a.prompt_doublons([{"id": "x", "titre": "Titre", "en_clair": "Le résumé\ndit tout. " + "z" * 400}]))
