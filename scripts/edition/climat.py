@@ -323,6 +323,12 @@ def classer(fiches: list[dict], cache: dict | None = None, corrections: dict | N
     return n
 
 
+def repartition(fiches: list[dict]) -> list[int]:
+    """Combien de nouvelles pour chacun des cinq temps, d'alarmant à excellent (l'histogramme de la page Météo)."""
+    icones = [meteo(note_de(it) * 10)[0] for it in fiches]
+    return [icones.count(m[1]) for m in METEO]
+
+
 def calculer(fiches: list[dict], une: str | None = None) -> dict | None:
     """Score : la moyenne des notes (voir `moyenne`), hors culture et sport ; None s'il y a trop peu d'actualités.
     `une` : l'actualité de tête de l'accueil, toujours citée parmi les moteurs si elle compte dans le score."""
@@ -351,7 +357,7 @@ def calculer(fiches: list[dict], une: str | None = None) -> dict | None:
     # Les deux côtés (les trois premiers de chacun), montrés côte à côte sur ordinateur ; les moteurs cités sur téléphone viennent en premier.
     cotes = {k: [it.get("titre_fr") or it["titre"] for it in choisis + [x for x in pesees if x not in choisis] if cote_de(it) == k][:3] for k in de}
     return {"score": score, "etiquette": etiquette(score), "nb": len(pesees), "cote": cote, "facteurs": facteurs, "cotes": cotes, "sur": 10,
-            "inquietent": len(de["off"]), "rassurent": len(de["on"])}
+            "inquietent": len(de["off"]), "rassurent": len(de["on"]), "temps": repartition(pesees)}
 
 
 def raison(jour: dict) -> str:
