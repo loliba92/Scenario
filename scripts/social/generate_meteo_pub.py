@@ -50,6 +50,7 @@ NOTE_MIN = 3                 # une nouvelle secondaire (note 1 ou 2) n'est jamai
 PAR_SENS = 2                 # nouvelles inquiétantes, puis rassurantes, au plus sur chaque page
 MIN_PAR_PAGE = 3             # en dessous, les nouvelles de la zone rejoignent la page commune « Et aussi »
 MAX_PAR_PAGE = 4
+RESERVE = 8                  # nouvelles françaises de réserve, pour que la page France en ait toujours quatre
 CANDIDATES = 4               # nouvelles essayées pour chaque domaine de la page commune : seules celles qui ont une photo y entrent
 
 
@@ -60,7 +61,7 @@ def _photo_de_presse(it: dict) -> dict:
 
 def telecharger(c: dict, dossier: Path) -> None:
     """Ajoute à chaque titre sa photo prête à intégrer (`photo`) ; une photo illisible ou trop petite est laissée de côté."""
-    titres = [t for x in c["tuiles"] for t in x["titres"]] + c.get("autres", [])
+    titres = [t for x in c["tuiles"] for t in x["titres"] + x.get("reserve", [])] + c.get("autres", [])
 
     prises: set = set()
     for t in titres:             # d'abord la banque de photos libres, l'une après l'autre : jamais deux fois la même dans un carrousel
@@ -89,6 +90,9 @@ def telecharger(c: dict, dossier: Path) -> None:
             titres[n]["photo"] = _data(f, "image/jpeg")
     with ThreadPoolExecutor(6) as fils:
         list(fils.map(une, range(len(titres))))
+    for x in c["tuiles"]:                   # la page France est complétée à quatre : les nouvelles illustrées d'abord
+        if x.get("reserve"):
+            x["titres"] = sorted(sorted(x["titres"] + x.pop("reserve"), key=lambda t: not t.get("photo"))[:MAX_PAR_PAGE], key=lambda t: t["sens"] == "on")
     for x in c["tuiles"]:                   # une nouvelle restée sans photo laisse sa place, si la page en garde assez
         illustrees = [t for t in x["titres"] if t.get("photo")]
         if len(illustrees) >= MIN_PAR_PAGE:
@@ -138,6 +142,19 @@ def _nouvelles(domaine: dict, par_id: dict, vus: list[dict]) -> list[dict]:
     return liste
 
 
+def reserve_france(domaine: dict, par_id: dict, vus: list[dict]) -> list[dict]:
+    """La France a toujours sa page de quatre nouvelles (demande du propriétaire, 25 décembre 2026 : elle manquait au carrousel, ses grandes
+    nouvelles étant déjà parues). Voici de quoi la compléter : ses autres nouvelles, même secondaires, jamais déjà montrées, les plus
+    importantes puis les plus reprises d'abord. `telecharger` y puise jusqu'à MAX_PAR_PAGE."""
+    poids = lambda x: (-(par_id[x[1]].get("note") or 0), -len(par_id[x[1]].get("medias") or []))
+    liste = []
+    for sens, ident, titre in sorted(((s, i, t) for s in ("off", "on") for i, t in domaine[s] if i in par_id), key=poids):
+        if len(liste) < RESERVE and not reseaux.a.sans_sujet(par_id[ident]) and not ECARTES.search(titre) and not _connue(ident, titre, vus):
+            liste.append({"id": ident, "sens": sens, "titre": titre, "deces": reseaux.est_hommage(par_id[ident]), "fiche": par_id[ident], **_photo_de_presse(par_id[ident])})
+            vus.append(liste[-1])
+    return liste
+
+
 def _autres(donnees: dict, cles: list[str], noms: dict, vus: list[dict]) -> list[dict]:
     """Les nouvelles les plus importantes des dernières 24 heures de chaque domaine sans page à lui (culture, tech, sport…)."""
     liste = []
@@ -182,6 +199,8 @@ def contenu(donnees: dict, histo: dict) -> dict | None:
     d = dt.date.fromisoformat(j)
     tuiles = [{"nom": NOMS.get(c, noms[c]), **{k: domaines[c].get(k) for k in ("g", "i", "t", "s", "v")},
                "titres": _nouvelles(domaines[c], par_id, vus)} for c in climat_page.tuiles(domaines) if c in domaines]
+    france = next(x for x in tuiles if x["nom"] == noms["france"])
+    france["reserve"] = reserve_france(domaines["france"], par_id, vus)
     restants = [c for c, _ in climat_page.DOMAINES_METEO if NOMS.get(c, noms[c]) not in {x["nom"] for x in tuiles}]
     return {"jour": f"{JOURS[d.weekday()]} {'1er' if d.day == 1 else d.day} {MOIS[d.month - 1]}", "score": general["score"], "raison": climat.raison(general),
             "tuiles": tuiles, "autres": _autres(donnees, restants, noms, vus),
@@ -211,14 +230,13 @@ def semaine(zones: list[dict]) -> str:
 
 
 def legende_meteo() -> str:
-    """La carte de la légende : les cinq temps, leur nom et leurs notes, mêmes mots que sur le site (demande du propriétaire, 25 décembre 2026)."""
-    lignes = "".join(
-        f'<div style="flex:1;display:flex;align-items:center;gap:36px;padding:0 40px;border-radius:32px;background:{COULEURS[n]}">{picto(n, 124)}'
-        f'<span style="flex:1;font:700 58px Inter">{nom}</span><span style="font:900 80px/1 Fraunces,serif;white-space:nowrap">{plage}</span></div>'
-        for n, (nom, plage) in reversed(list(enumerate(climat_page.ECHELLE))))
-    return (f'<h1 style="margin:26px 0 0;font-size:92px;line-height:1.15">Lire <em>la météo</em></h1>'
-            f'<p style="margin:14px 0 0;font:600 34px/1.4 Inter;color:#b9c4d4">{REGLE}</p>'
-            f'<div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:16px;margin:28px 0 24px">{lignes}</div>')
+    """La légende, en une ligne au bas des cartes : les cinq temps, leur nom et leurs notes, mêmes mots que sur le site (demande du
+    propriétaire, 25 décembre 2026 : plus de carte d'explication à part)."""
+    cases = "".join(
+        f'<div style="flex:1;display:flex;align-items:center;justify-content:center;gap:10px">{picto(n, 54)}'
+        f'<span style="font:700 23px/1.2 Inter;white-space:nowrap">{nom}<br><span style="font-weight:600;color:#b9c4d4">{plage}</span></span></div>'
+        for n, (nom, plage) in enumerate(climat_page.ECHELLE))
+    return f'<div class="legende" style="display:flex;gap:6px;margin:0 -14px;height:92px;align-items:center">{cases}</div>'
 
 
 def pages(c: dict) -> list[str]:
@@ -258,9 +276,6 @@ h1{font:900 64px/1.08 Fraunces,serif;letter-spacing:-.5px;text-shadow:0 3px 24px
         f'<span style="font:900 80px/1.15 Fraunces,serif;white-space:nowrap;color:{_couleur(x["s"])}">{x["g"]}<span style="font:600 26px Inter;color:#5b6b7d">/10</span></span></div></div>'
         for n, x in enumerate(c["tuiles"][2:5]))
     domaines = f'<div style="display:flex;margin-top:20px;background:#fff;color:#16202e;border-radius:32px">{colonnes}</div>' if colonnes else ""
-    echelle = (f'<div style="display:flex;align-items:center;gap:20px;margin:24px 0 26px;font:600 24px Inter;color:#b9c4d4;white-space:nowrap">'
-               f'<span>0 très inquiétant</span><span style="flex:1;height:10px;border-radius:5px;background:linear-gradient(90deg,{",".join(COULEURS)})"></span>'
-               f'<span>très rassurant 10</span></div>')
     # La photo prend toute la place que le reste laisse libre : aucun vide, quel que soit le nombre de domaines.
     un = (tete + marque
           + f'<h1 style="margin:16px 0 0 -6px;font-size:132px;line-height:1.1;letter-spacing:-2px;white-space:nowrap">La météo <em>de l’actu</em></h1>'
@@ -268,7 +283,7 @@ h1{font:900 64px/1.08 Fraunces,serif;letter-spacing:-.5px;text-shadow:0 3px 24px
           f'<div style="flex:1;min-height:0;{cadre}"></div>'
           f'<p style="margin:12px 0 22px;font:600 32px/1.3 Inter;text-wrap:balance">{legende}</p>'
           f'<div style="display:flex;gap:20px">{"".join(grande(x) for x in c["tuiles"][:2])}</div>'
-          + domaines + echelle
+          + domaines + '<div style="height:12px"></div>' + legende_meteo()
           + f'<div class="pied" style="margin-top:0"><span>{e(c["raison"])}</span><b>lesscenarios.fr</b></div>')
 
     def temps(t):               # l'icône de la nouvelle, en bas de sa photo comme sur le site (25 décembre 2026 : les triangles ne disaient rien)
@@ -282,7 +297,7 @@ h1{font:900 64px/1.08 Fraunces,serif;letter-spacing:-.5px;text-shadow:0 3px 24px
                    f'<div style="position:relative;flex:none;width:110px">{temps(t)}</div>' if temps(t) else "") +
                 f'<div style="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:0 26px">'
                 + (f'<div style="margin-bottom:6px;font:700 28px Inter;color:#66758a">{e(t["domaine"])}</div>' if t.get("domaine") else "") +
-                f'<div data-fit style="max-height:{haut - 58 if t.get("domaine") else 196}px;overflow:hidden;font:700 {40 if t.get("domaine") else 44}px/1.2 Inter;text-wrap:pretty">{titre(t["titre"])}</div>'
+                f'<div data-fit style="max-height:{haut - 58 if t.get("domaine") else 168}px;overflow:hidden;font:700 {40 if t.get("domaine") else 44}px/1.2 Inter;text-wrap:pretty">{titre(t["titre"])}</div>'
                 f'</div></div>')
 
     def tendance(x):
@@ -300,7 +315,7 @@ h1{font:900 64px/1.08 Fraunces,serif;letter-spacing:-.5px;text-shadow:0 3px 24px
                 f'{picto(rang_du_temps(x["s"]), 124)}'
                 f'<span style="font:900 150px/1 Fraunces,serif;letter-spacing:-5px;white-space:nowrap">{x["g"]}<span style="font:600 42px Inter;letter-spacing:0;opacity:.8">/10</span></span></div>'
                 + f'<div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:16px;margin:20px 0 20px">{"".join(carte(t) for t in x["titres"][:MAX_PAR_PAGE])}</div>'
-                + pied("<span></span>").replace('class="pied"', 'class="pied" style="margin-top:0"'))
+                + legende_meteo() + pied("<span></span>").replace('class="pied"', 'class="pied" style="margin-top:0"'))
 
     communes = page_commune(c)
 
@@ -311,11 +326,9 @@ h1{font:900 64px/1.08 Fraunces,serif;letter-spacing:-.5px;text-shadow:0 3px 24px
                 + f'<div style="margin-top:20px;padding:24px 34px;border-radius:32px;background:#5b6b7d"><h1 style="font-size:72px;line-height:1.35;text-shadow:none">Et aussi</h1>'
                 f'<div style="margin-top:10px;font:600 36px Inter">{e(noms)}</div></div>'
                 f'<div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:16px;margin:20px 0 20px">{"".join(carte(t) for t in communes)}</div>'
-                + pied("<span></span>").replace('class="pied"', 'class="pied" style="margin-top:0"'))
+                + legende_meteo() + pied("<span></span>").replace('class="pied"', 'class="pied" style="margin-top:0"'))
 
     zones = [zone(x) for x in c["tuiles"] if len(x["titres"]) >= MIN_PAR_PAGE] + ([autres()] if communes else [])
-    # La légende vient en deuxième, avant les cartes notées (demande du propriétaire, 25 décembre 2026).
-    zones.insert(0, tete + marque + legende_meteo() + pied("<span></span>").replace('class="pied"', 'class="pied" style="margin-top:0"'))
     return [un, *zones] + ([tete + marque + semaine(c["semaine"]) + pied("<span>Rien n’est écrit à l’avance.</span>").replace('class="pied"', 'class="pied" style="margin-top:0"')]
                            if ondes.complete(c.get("semaine")) else [])
 

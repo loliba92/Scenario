@@ -39,11 +39,11 @@ class ContenuTest(unittest.TestCase):
         zone = {"g": 1, "i": "x", "t": "Tempête", "s": 10, "v": 1}
         c = {"jour": "jeudi 24 décembre", "score": 40, "raison": "9 nouvelles", "tuiles": [{"nom": "France", **zone, "titres": titres}, {"nom": "Monde", **zone, "titres": titres[:1]}]}
         pages = m.pages(c)
-        self.assertEqual(len(pages), 3)      # Monde, une seule nouvelle sans photo : pas de page ; la légende vient en deuxième
+        self.assertEqual(len(pages), 2)      # Monde, une seule nouvelle sans photo : pas de page ; la légende est au bas de chaque carte
         for nom in ("Alarmant", "Inquiétant", "Mitigé", "Rassurant", "Excellent", "6 et 7"):
-            self.assertIn(nom, pages[1])
-        self.assertIn("+1 depuis hier", pages[2])
-        self.assertEqual(m.fiche(c, "2026-12-24", len(pages))["images"], 3)
+            self.assertTrue(all(nom in p for p in pages))
+        self.assertIn("+1 depuis hier", pages[1])
+        self.assertEqual(m.fiche(c, "2026-12-24", len(pages))["images"], 2)
         self.assertIn("France 1/10, Monde 1/10", m.fiche(c, "2026-12-24", 2)["texte"])
         self.assertIn(m.REGLE, m.fiche(c, "2026-12-24", 2)["texte"])          # la note est toujours expliquée
 
@@ -52,9 +52,24 @@ class ContenuTest(unittest.TestCase):
         titres = [{"id": str(n), "sens": "off", "titre": f"Nouvelle {n}", "photo": "data:,", "fiche": off} for n in range(3)]
         zone = {"g": 5, "i": "x", "t": "Mitigé", "s": 50, "v": 0}
         c = {"jour": "jeudi 24 décembre", "score": 50, "raison": "R", "tuiles": [{"nom": "France", **zone, "titres": titres}, {"nom": "Monde", **zone, "titres": []}]}
-        page = m.pages(c)[2]
+        page = m.pages(c)[1]
         self.assertEqual(page.count("bottom:12px"), 3)
         self.assertNotRegex(page, "[▲▼]")
+
+    def test_la_france_a_toujours_quatre_nouvelles(self):
+        from unittest import mock
+        noms = ("Grève Marseille", "Séisme Strasbourg", "Tunnel Fréjus", "Incendie Corse", "Vendanges Champagne", "Musée Bordeaux")
+        par_id = {str(n): {"id": str(n), "titre": t, "note": 2 if n else 4, "medias": ["x"] * n, "resume": "r"} for n, t in enumerate(noms)}
+        zone, vus = {"off": [[str(n), t] for n, t in enumerate(noms)], "on": []}, [{"id": "5", "titre": noms[5]}]
+        x = {"nom": "France", "titres": m._nouvelles(zone, par_id, vus)}
+        self.assertEqual([t["id"] for t in x["titres"]], ["0"])                       # une seule grande nouvelle encore jamais montrée
+        x["reserve"] = m.reserve_france(zone, par_id, vus)
+        self.assertEqual([t["id"] for t in x["reserve"]], ["4", "3", "2", "1"])       # la 5 est déjà parue : elle ne revient pas
+        for t in x["reserve"][1:] + x["titres"]:
+            t["photo"] = "data:,"
+        with mock.patch.object(m.banque_photos, "choisir", lambda *a, **k: None), mock.patch.object(m.reseaux, "meilleure_photo", lambda *a, **k: None):
+            m.telecharger({"tuiles": [x]}, Path("."))
+        self.assertEqual({t["id"] for t in x["titres"]}, {"0", "1", "2", "3"})        # quatre, toutes avec leur photo
 
     def test_les_domaines_restants_tiennent_sur_une_page(self):
         zone = {"g": 1, "i": "x", "t": "Tempête", "s": 10, "v": 0, "titres": []}
@@ -64,8 +79,8 @@ class ContenuTest(unittest.TestCase):
         c = {"jour": "jeudi 24 décembre", "score": 40, "raison": "9 nouvelles", "tuiles": [{"nom": "France", **zone}, {"nom": "Monde", **zone}], "autres": autres}
         self.assertEqual([t["titre"] for t in m.page_commune(c)], ["Culture 1", "Culture 2", "Tech 1", "Sport 1"])      # quatre, toutes illustrées
         pages = m.pages(c)
-        self.assertEqual(len(pages), 3)
-        self.assertIn("Culture · Tech · Sport", pages[2])
+        self.assertEqual(len(pages), 2)
+        self.assertIn("Culture · Tech · Sport", pages[1])
         self.assertEqual(m.credits(c), "Culture, Tech, Sport")
 
     def test_la_semaine_a_la_meme_echelle_pour_les_trois_zones(self):
