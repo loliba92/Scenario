@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "412b97b9d56221c7c06059f70abdf577d9b1b6ba6949ad6f8069411de20bd4c2"
+    "md_sha256": "c1033a94b4ed43e0253b77fc75ea11bbe5f074e20a803bc56ac5774cca9357ca"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,59 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-les-etats-unis-peuvent-ils-s-approprier-les",
+          "titre": "Les États-Unis peuvent-ils s'approprier les appellations fromagères françaises ?",
+          "question": "La nouvelle loi agricole américaine va-t-elle permettre aux États-Unis d'exporter des fromages sous des appellations protégées européennes, et l'UE ripostera-t-elle par des surtaxes ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 25 décembre 2026, la presse française (20 Minutes, BFM, France Info, Libération) rapporte que le président de la Fédération française des producteurs de lait, Yohann Barbe, accuse les États-Unis de vouloir « voler » la gastronomie française. La nouvelle loi agricole de Donald Trump défend l'utilisation aux États-Unis d'au moins 53 appellations protégées européennes (camembert, munster, parmesan, etc.). Barbe appelle la Commission européenne à surtaxer les produits américains en riposte. La France compte plus de 1 200 fromages, dont beaucoup bénéficient d'une AOP.",
+          "rationnel": "La question : la nouvelle loi agricole américaine va-t-elle permettre aux États-Unis d'exporter des fromages sous des appellations protégées européennes, et l'UE ripostera-t-elle par des surtaxes ? L'issue est ouverte car la loi américaine, annoncée par Donald Trump, vise à défendre l'utilisation aux États-Unis d'au moins 53 dénominations (dont camembert, munster, parmesan), ce qui remet en cause les appellations d'origine protégée (AOP) européennes. La Fédération française des producteurs de lait et la FNSEA appellent la Commission européenne à surtaxer les produits américains. L'enjeu pour un lecteur français est direct : la protection des fromages français (plus de 1 200 variétés) et la crédibilité du système AOP, pilier de la gastronomie et de l'économie agricole française.",
+          "angle": null,
+          "a_verifier": "Nombre exact d'appellations visées (53 ou plus), détails de la loi américaine, position officielle de la Commission européenne, calendrier des négociations OMC.",
+          "mots_cles": [
+            "appellations d'origine protégée",
+            "loi agricole Trump",
+            "fromages français",
+            "surtaxes UE",
+            "Fédération française des producteurs de lait",
+            "Yohann Barbe",
+            "OMC"
+          ],
+          "scenarios": {
+            "favorable": "L'UE obtient le retrait de la loi américaine via l'OMC ou des négociations, les AOP restent protégées. La France conserve son avantage concurrentiel.",
+            "stable": "Un compromis est trouvé : les États-Unis peuvent utiliser certaines appellations sous conditions (origine, qualité), mais les AOP européennes restent reconnues. Les surtaxes sont évitées.",
+            "degrade": "La loi américaine est maintenue, les États-Unis exportent des fromages sous des noms AOP sans restriction. L'UE impose des surtaxes, déclenchant une guerre commerciale qui affecte les exportations françaises de fromages (environ 3 milliards d'euros par an)."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Libération — Appellations d’origine protégées : les Etats-Unis accusés de «voler» la France aux «mille fromages»",
+              "url": "https://www.liberation.fr/environnement/agriculture/appellations-dorigine-protegees-les-etats-unis-accuses-de-voler-la-france-aux-mille-fromages-20261225_IRLAND5K3JHWBGYPJUFHVWDD5E/"
+            },
+            {
+              "titre": "France Info — \"Ils sont en train d'essayer de voler notre gastronomie\" : la Fédération française des producteurs de lait accuse les Etats-Unis de vouloir \"rayer\" la France \"aux mille fromages\"",
+              "url": "https://www.franceinfo.fr/economie/emploi/metiers/agriculture/ils-sont-en-train-d-essayer-de-voler-notre-gastronomie-la-federation-francaise-des-producteurs-de-lait-accuse-les-etats-unis-de-vouloir-rayer-la-france-aux-mille-fromages_8344208.html#xtor=RSS-3-[lestitres]"
+            },
+            {
+              "titre": "20 Minutes — Etats-Unis : Trump fait adopter une loi menaçant les appellations européennes protégées",
+              "url": "https://www.20minutes.fr/monde/etats-unis/4272055-20261224-etats-unis-trump-fait-adopter-loi-menacant-appellations-europeennes-protegees?at_medium=display&at_campaign=149"
+            },
+            {
+              "titre": "BFM TV — \"Ils sont en train d'essayer de nous voler notre gastronomie\": les producteurs français réclament des surtaxes contre les États-Unis après la loi de Donald Trump sur les appellations protégée",
+              "url": "https://www.bfmtv.com/economie/entreprises/agriculture/ils-sont-en-train-d-essayer-de-nous-voler-notre-gastronomie-les-producteurs-francais-reclament-des-surtaxes-contre-les-etats-unis-apres-la-loi-de-donald-trump-sur-les-appellations-protegees_AD-202612250195.html"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-25 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : 20 Minutes, BFM, BFM TV, France Info, Libération. Pays : FR. Registre de veille : geopolitique. Score de priorité 59/100 (rang 125). Titre d'origine : « \"Ils sont en train d'essayer de voler notre gastronomie\" : la Fédération française des producteurs de lait accuse les Etats-Unis de vouloir  ». Articles de départ : https://www.liberation.fr/environnement/agriculture/appellations-dorigine-protegees-les-etats-unis-accuses-de-voler-la-france-aux-mille-fromages-20261225_IRLAND5K3JHWBGYPJUFHVWDD5E/ | https://www.franceinfo.fr/economie/emploi/metiers/agriculture/ils-sont-en-train-d-essayer-de-voler-notre-gastronomie-la-federation-francaise-des-producteurs-de-lait-accuse-les-etats-unis-de-vouloir-rayer-la-france-aux-mille-fromages_8344208.html#xtor=RSS-3-[lestitres] | https://www.20minutes.fr/monde/etats-unis/4272055-20261224-etats-unis-trump-fait-adopter-loi-menacant-appellations-europeennes-protegees?at_medium=display&at_campaign=149 | https://www.bfmtv.com/economie/entreprises/agriculture/ils-sont-en-train-d-essayer-de-nous-voler-notre-gastronomie-les-producteurs-francais-reclament-des-surtaxes-contre-les-etats-unis-apres-la-loi-de-donald-trump-sur-les-appellations-protegees_AD-202612250195.html. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-25",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
@@ -8206,6 +8259,61 @@
       "titre": "Actualité & politique française — mercredi",
       "jour": "mercredi",
       "entrees": [
+        {
+          "type": "sujet",
+          "id": "actualite-francaise-l-election-presidentielle-francaise-avancee-d",
+          "titre": "L'élection présidentielle française avancée d'une semaine : quel impact sur la campagne ?",
+          "question": "L'avancement de l'élection présidentielle française aux 11 et 25 avril 2027, annoncé le 23 décembre 2026, va-t-il modifier le rapport de force entre les candidats, favoriser la participation ou au contraire créer une confusion, et quel sera l'effet sur le second tour ?",
+          "tag": "Actu. française",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 23 décembre 2026, l'Élysée a annoncé que l'élection présidentielle française se tiendrait les 11 et 25 avril 2027, soit une semaine avant les dates initialement prévues (18 avril et 2 mai). Cette décision fait suite à plusieurs semaines d'hésitation et de consultations des principales forces politiques. Le changement permet d'éviter un second tour le 1er-Mai. Raphaël Glucksmann a 'pris acte', tandis que Jean-Luc Mélenchon s'est dit 'furieux'.",
+          "rationnel": "La question : L'avancement de l'élection présidentielle française aux 11 et 25 avril 2027, annoncé le 23 décembre 2026, va-t-il modifier le rapport de force entre les candidats, favoriser la participation ou au contraire créer une confusion, et quel sera l'effet sur le second tour ? L'issue est ouverte car ce changement de date, décidé par l'Élysée après consultation des forces politiques, a provoqué des réactions contrastées : Raphaël Glucksmann 'prend acte', Jean-Luc Mélenchon est 'furieux'. Le décalage d'une semaine évite un conflit avec le 1er-Mai, mais peut perturber le calendrier des candidats et la mobilisation électorale. L'enjeu pour un lecteur français est direct : la date du scrutin présidentiel, qui détermine la participation et potentiellement le résultat final.",
+          "angle": null,
+          "a_verifier": "Date exacte de l'annonce (23 décembre 2026), réactions officielles des autres candidats (Le Pen, Macron, etc.), existence de recours juridiques, sondages de participation.",
+          "mots_cles": [
+            "présidentielle 2027",
+            "France",
+            "date",
+            "11 avril",
+            "25 avril",
+            "Élysée",
+            "Glucksmann",
+            "Mélenchon",
+            "calendrier électoral"
+          ],
+          "scenarios": {
+            "favorable": "L'avancement d'une semaine ne perturbe pas la campagne et la participation atteint 78 % au second tour, avec un scrutin jugé régulier et une alternance pacifique. Les sondages de janvier 2027 montrent une stabilité des intentions de vote.",
+            "stable": "La modification de date crée une confusion modérée, la participation baisse de 2 points par rapport à 2022, mais le second tour se déroule sans incident majeur et le résultat est accepté par tous.",
+            "degrade": "L'avancement provoque une contestation judiciaire (recours pour vice de procédure) et une baisse de participation de 5 points, avec des accusations de manipulation électorale et des manifestations, notamment de la part des partisans de Mélenchon."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Libération — Présidentielle 2027 : l’élection avancée d’une semaine, Raphaël Glucksmann «prend acte», Jean-Luc Mélenchon furieux",
+              "url": "https://www.liberation.fr/politique/en-direct-presidentielle-2027-agnes-pannier-runacher-se-mefie-de-david-lisnard-et-de-ses-ambiguites-avec-lextreme-droite-20261223_UXMURVOTVZGBFHLTT2ALNXH5ZE/"
+            },
+            {
+              "titre": "Toute l'Europe — Présidentielle 2027 : l'élection avancée d'une semaine se tiendra les 11 et 25 avril",
+              "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-fin-des-incertitudes-sur-le-calendrier-le-scrutin-se-tiendra-les-11-et-25-avril/"
+            },
+            {
+              "titre": "LCP (La Chaîne parlementaire) — Présidentielle 2027: les dates de l'élection avancées aux 11 et 25 avril, annonce l'Élysée",
+              "url": "https://lcp.fr/actualites/presidentielle-2027-les-dates-de-l-election-avancees-aux-11-et-25-avril-annonce-l-elysee"
+            },
+            {
+              "titre": "RTS (Suisse) — L'élection présidentielle française est avancée d'une semaine et se tiendra les 11 et 25 avril 2027",
+              "url": "https://www.rts.ch/info/monde/2026/article/presidentielle-2027-l-election-avancee-aux-11-et-25-avril-29457953.html?rts_source=rss_t"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-25 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 4 média(s) : LCP, Libération, RTS, Toute l'Europe. Pays : CH, EU, FR. Registre de veille : france. Score de priorité 72/100 (rang 24). Titre d'origine : « L'élection présidentielle française est avancée d'une semaine et se tiendra les 11 et 25 avril 2027 ». Articles de départ : https://www.liberation.fr/politique/en-direct-presidentielle-2027-agnes-pannier-runacher-se-mefie-de-david-lisnard-et-de-ses-ambiguites-avec-lextreme-droite-20261223_UXMURVOTVZGBFHLTT2ALNXH5ZE/ | https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-fin-des-incertitudes-sur-le-calendrier-le-scrutin-se-tiendra-les-11-et-25-avril/ | https://lcp.fr/actualites/presidentielle-2027-les-dates-de-l-election-avancees-aux-11-et-25-avril-annonce-l-elysee | https://www.rts.ch/info/monde/2026/article/presidentielle-2027-l-election-avancee-aux-11-et-25-avril-29457953.html?rts_source=rss_t. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-25",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
         {
           "type": "sujet",
           "id": "actualite-francaise-le-rasonque-contre-le-cancer-du-pancreas-sera-t",
