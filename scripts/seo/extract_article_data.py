@@ -80,7 +80,7 @@ def extract_france_impact(text):
     """Extrait la donnée France Impact (texte après 'Concrètement en France')."""
     # Cherche la section france-line et son contenu
     m = re.search(
-        r'<div class="france-line">.*?<span class="field-label">Concrètement en France</span>\s*([^<]+)',
+        r'<div class="france-line"[^>]*>.*?<span class="field-label">(?:Concrètement en|En) France</span>\s*([^<]+)',
         text,
         re.DOTALL,
     )

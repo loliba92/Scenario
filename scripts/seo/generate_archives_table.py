@@ -874,7 +874,7 @@ def _extract_card_judgment(card_content):
 
     # 2) Fallback texte (articles anciens sans l'attribut)
     france_m = re.search(
-        r'<div class="france-line"[^>]*>.*?<span class="field-label">Concrètement en France</span>\s*(.*?)</div>',
+        r'<div class="france-line"[^>]*>.*?<span class="field-label">(?:Concrètement en|En) France</span>\s*(.*?)</div>',
         card_content,
         re.DOTALL,
     )
