@@ -25,8 +25,9 @@ import html
 import json
 import os
 import re
-import threading
 import sys
+import threading
+import unicodedata
 import urllib.request
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -252,11 +253,42 @@ MOTS_VAGUES = {m[:6] for m in ("après avant contre entre selon encore depuis pe
                                "février mars avril juillet septembre octobre novembre scénario pourquoi comment faire moins autre autres").split()}
 
 
+MOTS_VAGUES = {unicodedata.normalize("NFD", m).encode("ascii", "ignore").decode() for m in MOTS_VAGUES} | {"noel", "emmanu", "donald"}      # un prénom et son nom ne comptent pas double
+COURTS_VAGUES = {"dans", "pour", "avec", "plus", "cette", "leur", "tout", "tous", "sans", "sous", "vers", "chez", "deux", "trois", "mais", "unis", "elle", "elles", "noel", "vont", "sont"}
+
+
+def mots_sujet(titre: str) -> set[str]:
+    """Les mots qui disent le sujet d'un titre, sans accents : cinq lettres et plus, nombres, et noms propres de quatre lettres (« Kiev »,
+    « Cuba », « Iran » étaient ignorés, et « frappée » ne valait pas « frappes » : l'attaque de Kiev revenait, 25 décembre 2026)."""
+    plat = unicodedata.normalize("NFD", titre.replace("’", " ")).encode("ascii", "ignore").decode()
+    mots = re.findall(r"\w+", plat)
+    return {m.lower()[:6] for m in mots if len(m) >= 5 or m.isdigit() or len(m) == 4 and m[0].isupper() and m.lower() not in COURTS_VAGUES} - MOTS_VAGUES
+
+
+def fiche_principale(donnees: dict) -> dict[str, str]:
+    """Pour chaque fiche, celle qui raconte le même événement et le représente (`doublon_de`) : publier l'une, c'est avoir publié les autres."""
+    vers = {it["id"]: it.get("doublon_de") for items in donnees.get("jours", {}).values() for it in items}
+    def tete(i):
+        vus = set()
+        while vers.get(i) and i not in vus:
+            vus.add(i)
+            i = vers[i]
+        return i
+    return {i: tete(i) for i in vers}
+
+
 def meme_sujet(titre: str, autre: str, communs: int = 3) -> bool:
     """Deux titres racontent la même information, même tournés autrement : très proches, ou trois mots importants en commun
     (« SpaceX a limité Starlink en Ukraine » et « Ukraine : pourquoi SpaceX bride Starlink », publiés tous les deux le 24 décembre 2026)."""
-    mots = lambda t: decryptage_publication.mots_du_titre({"titre": t}) - MOTS_VAGUES
-    return a.proche(titre, autre) or len(mots(titre) & mots(autre)) >= communs
+    return a.proche(titre, autre) or len(mots_sujet(titre) & mots_sujet(autre)) >= communs
+
+
+def meme_affaire(titre: str, autre: str) -> bool:
+    """Plus sévère que `meme_sujet`, pour ce qui part sur les réseaux : deux mots du sujet en commun suffisent. Mieux vaut une nouvelle de
+    moins qu'une affaire répétée d'un jour à l'autre (demande du propriétaire, 25 décembre 2026)."""
+    x, y = mots_sujet(titre), mots_sujet(autre)
+    communs = len(x & y)
+    return communs >= 2 or bool(communs) and min(len(x), len(y)) >= 2 and communs / min(len(x), len(y)) >= .5 or a.proche(titre, autre)
 
 
 def parle_au_public(it: dict) -> int:
@@ -289,10 +321,10 @@ def candidates(donnees: dict, etat: dict) -> list[dict]:
     communs, quel que soit le jour), de note suffisante, et qui ne reprennent pas un sujet déjà publié récemment sous un autre
     titre (même événement : « va lancer une commission d'enquête » puis « approuve une commission d'enquête »). Deux actualités
     voisines du même lot ne passent pas non plus ensemble : la plus importante garde la place."""
-    ids = {e["id"] for e in etat.values()}
+    principale = fiche_principale(donnees)
+    ids = {i for e in etat.values() for i in (e["id"], principale.get(e["id"], e["id"]))}      # une fiche regroupée depuis compte aussi
     urls = set().union(*(set(e.get("urls") or ()) for e in etat.values())) if etat else set()
     vus = titres_recents(donnees, etat)
-    debut = (a.date_iso(donnees["genere_le"]) - dt.timedelta(days=JOURS_MEMOIRE - 1)).isoformat()
     out = []
     tete = diff.choix_du_jour(donnees, a.NB_TOP)
     vues = {it["id"] for it in tete}
@@ -301,9 +333,7 @@ def candidates(donnees: dict, etat: dict) -> list[dict]:
         if it["id"] in ids or (urls_de(it) & urls) or not incontestable(it) or a.hors_actualite(it.get("titre_fr") or it["titre"]):
             continue
         titre = it.get("titre_fr") or it["titre"]
-        sujet = etiquette_de(it)                      # même étiquette dorée (« Ukraine et Russie ») : deux mots communs suffisent
-        if any(meme_sujet(titre, t) for t in vus) or (sujet and any(
-                e.get("sujet") == sujet and e.get("vu") and date_paris(e) >= debut and meme_sujet(titre, e.get("titre") or "", 2) for e in etat.values())):
+        if any(meme_affaire(titre, t) for t in vus):
             continue
         vus.append(titre)
         out.append(it)

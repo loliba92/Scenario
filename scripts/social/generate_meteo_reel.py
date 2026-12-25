@@ -32,7 +32,6 @@ FPS = 30
 TEMPS = .48                       # un battement de la musique, en secondes
 MUSIQUE = ROOT / "assets" / "social" / "musique-reel.mp3"      # commence pile sur un battement
 CARTE, FIN = 8, 6                 # durée d'une carte et de la fin, en battements (3,8 s : le temps de lire)
-SENS = {"off": ("#2f7fe0", "Ce qui inquiète"), "on": ("#e8792b", "Ce qui rassure")}
 
 
 def e(texte) -> str:
@@ -84,7 +83,7 @@ def photos(cartes: list, items: dict) -> list:
 
 def carte(x: dict, t: dict, it: dict) -> str:
     from PIL import Image
-    couleur, libelle = SENS["off" if t["sens"] == "off" else "on"]
+    rang = g.rang_du_temps(climat.note_montree(it, t["sens"]) * 10)          # le temps de CETTE nouvelle, avec le mot de la légende
     im = Image.open(io.BytesIO(base64.b64decode(t["photo"].split(",")[1]))).convert("RGB")
     px, _ = point_focal.visage(im) or point_focal.point_auto(im)
     domaine = x["nom"] not in ("Monde", "France")
@@ -94,8 +93,8 @@ def carte(x: dict, t: dict, it: dict) -> str:
     tt = titre(t, it)
     return (f'<section><div class="ph" style="background-image:url({t["photo"]});background-position:{pos:.0f}% 50%;height:{haut}px"></div>'
             f'<div class="v bas{" dom" if domaine else ""}"></div><div class="c" style="top:auto;bottom:430px">'
-            f'<p class="zone a"><b>{e(x["nom"])}</b><span class="kick">{x["g"]}<small>/10</small></span><em class="kick">{g.picto(g.rang_du_temps(x["s"]), 84)}</em></p>'
-            f'<p class="pill a" style="background:{couleur}">{libelle}</p><h3 class="a2{" long" if len(tt) > 58 else ""}">{insecable(tt)}</h3>'
+            f'<p class="zone a"><b>{e(x["nom"])}</b></p>'
+            f'<p class="pill tps a" style="background:{g.COULEURS[rang]}">{g.picto(rang, 76)}<span>{climat.METEO[rang][2]}</span></p><h3 class="a2{" long" if len(tt) > 58 else ""}">{insecable(tt)}</h3>'
             f'</div></section>')
 
 
@@ -113,7 +112,7 @@ h3{font:900 96px/1.1 Fraunces;letter-spacing:-1px;margin-top:34px;text-wrap:bala
 .deg{display:flex;align-items:center;gap:50px;font:800 330px/1.1 Inter;letter-spacing:-16px;white-space:nowrap;transform-origin:0 50%;text-shadow:0 5px 36px rgba(0,0,0,.6)}
 .deg em{font:200px/1 Inter;letter-spacing:0}.zone{display:flex;align-items:center;gap:26px;margin-bottom:26px;font:800 62px Inter;text-shadow:0 2px 14px #000}
 .zone span{font-size:84px;color:#ffd36b;letter-spacing:-3px}.zone em{font:70px Inter}small{font:700 .32em Inter;margin-left:6px;letter-spacing:0;opacity:.8}.kick{display:inline-block}.zone small{font-size:.5em}
-.pill{display:inline-block;font:700 46px Inter;padding:16px 34px;border-radius:60px}.cr{font:500 27px Inter;color:#dbe2ec;margin-top:26px;text-shadow:0 1px 6px #000}"""
+.pill{display:inline-block;font:700 46px Inter;padding:16px 34px;border-radius:60px}.tps{display:inline-flex;align-items:center;gap:20px;padding:14px 36px 14px 26px}.cr{font:500 27px Inter;color:#dbe2ec;margin-top:26px;text-shadow:0 1px 6px #000}"""
 
 SCRIPT = """const S=[...document.querySelectorAll('section')],k=document.querySelector('canvas').getContext('2d');
 const z=x=>Math.max(0,Math.min(1,x)),o=x=>1-Math.pow(1-z(x),3),D=Array.from({length:110},(_,i)=>[(i*397.3)%1200,(i*811.7)%1920,900+(i*53)%600,24+(i*7)%30]);
