@@ -267,7 +267,7 @@ def candidats(items: list[dict], deja: set[str], jour: str | None = None) -> lis
             and (x.get("importance_note") or 0) >= 4 and x.get("domaine_slug") not in EXCLUS
             and len([m for m in (x.get("source") or "").split(",") if m.strip()]) >= MEDIAS_MIN
             and len({media(u) for u in x.get("liens") or []}) >= 2 and not DECES.search(x.get("titre", "")) and not OPINION.search(x.get("titre", ""))]
-    return sorted(bons, key=lambda x: (-(x.get("importance_note") or 0), x.get("domaine_slug") == "international"))
+    return sorted(bons, key=lambda x: (-(x.get("importance_note") or 0), x.get("zone") == "international"))
 
 
 mots_du_titre = publication.mots_du_titre

@@ -413,7 +413,7 @@ class RenduTest(unittest.TestCase):
         nom = lambda titre, dom="international": a.nom_domaine({"id": "x", "titre": titre, "titre_fr": titre, "domaine": dom})
         self.assertEqual(nom("Le Pérou en deuil après une coulée de boue"), "Monde")
         self.assertEqual(nom("La France rouvre son consulat à Benghazi"), "France")
-        self.assertEqual(nom("La France va emprunter 340 milliards", "economie-entreprises"), "Économie")
+        self.assertEqual(nom("La France va emprunter 340 milliards", "economie-entreprises"), "France · Économie")
 
     def test_une_alerte_levee_se_lit_comme_une_fin_d_alerte(self):
         self.assertEqual(a.titre_sans_piege("Alerte cyclonique levée en Polynésie française face à la dépression Zita"), "Fin de l’alerte cyclonique en Polynésie française")
@@ -494,28 +494,41 @@ class PasDeNouvelAppelTest(unittest.TestCase):
         d = a.fusionner(ancien, v, ARCHIVES)
         appels = []
         a.traduire_titres(d, appel=lambda p: appels.append(p) or {"items": []}, journal=lambda *_: None)
-        a.classer_domaines(d, appel=lambda p: appels.append(p) or {"items": []}, journal=lambda *_: None)
         self.assertEqual([i["id"] for i in a.sujets_du_jour(d)], ["aujourdhui"])
         for p in appels:
             self.assertNotIn("id=hier", p)
 
 
-class RubriquesTest(unittest.TestCase):
-    def test_sujet_sans_rubrique_en_recoit_une(self):
-        d = a.fusionner({}, veille(candidats=[cand("k", "Un attentat fait douze morts dans un marché")]), ARCHIVES)
-        it = d["jours"]["2026-12-06"][0]
-        it["domaine"] = "autre"
-        appel = lambda prompt: {"items": [{"id": "k", "matiere": "international"}]}
-        self.assertEqual(a.classer_domaines(d, appel=appel, journal=lambda *_: None), 1)
-        self.assertEqual(it["domaine"], "international")
+class ClassementTest(unittest.TestCase):
+    def donnees(self):
+        n = lambda i, titre, **x: {"id": i, "titre": titre, "domaine": "international", **x}
+        return {"genere_le": "2026-12-08", "jours": {"2026-12-08": [n("p", "Infanticide à Pantin"), n("c", "Droits de douane : trêve entre la Chine et les États-Unis")],
+                                                    "2026-12-07": [n("h", "Un séisme au Japon")], "2026-12-06": [n("v", "Un vieux sujet")]}}
 
-    def test_rubrique_inconnue_ou_autre_refusee(self):
-        d = a.fusionner({}, veille(candidats=[cand("k", "Un fait")]), ARCHIVES)
-        it = d["jours"]["2026-12-06"][0]
-        it["domaine"] = "autre"
-        for m in ("autre", "n'importe quoi", None):
-            self.assertEqual(a.classer_domaines(d, appel=lambda p, m=m: {"items": [{"id": "k", "matiere": m}]}, journal=lambda *_: None), 0)
-        self.assertEqual(it["domaine"], "autre")
+    def test_une_zone_et_un_domaine_une_seule_fois(self):
+        d, appels = self.donnees(), []
+
+        def appel(prompt):
+            appels.append(prompt)
+            return {"items": [{"id": "p", "zone": "france", "domaine": "societe"}, {"id": "c", "zone": "monde", "domaine": "economie-entreprises"},
+                              {"id": "h", "zone": "monde", "domaine": "societe"}]}
+        self.assertEqual(a.classer_nouvelles(d, appel, journal=lambda *_: None), 3)
+        p, c = d["jours"]["2026-12-08"]
+        self.assertEqual((a.nom_domaine(p), a.nom_domaine(c)), ("France · Société", "Monde · Économie"))
+        self.assertEqual(a.nom_domaine(d["jours"]["2026-12-06"][0]), "Monde")      # sans réponse : la zone seule, relue au passage suivant
+        a.classer_nouvelles(d, appel, journal=lambda *_: None)
+        self.assertIn("[v]", appels[1])
+        self.assertNotIn("[p]", appels[1])
+
+    def test_reponse_invalide_ou_modele_en_panne_ne_change_rien(self):
+        d = self.donnees()
+
+        def panne(prompt):
+            raise OSError("hors ligne")
+        self.assertEqual(a.classer_nouvelles(d, panne, journal=lambda *_: None), 0)
+        for zone, dom in (("france", "international"), ("france", "autre"), ("europe", "sport"), (None, None)):
+            self.assertEqual(a.classer_nouvelles(d, lambda p: {"items": [{"id": "p", "zone": zone, "domaine": dom}]}, journal=lambda *_: None), 0)
+        self.assertNotIn("zone", d["jours"]["2026-12-08"][0])
 
 
 class TraductionTest(unittest.TestCase):
@@ -1417,39 +1430,6 @@ class SujetAbsentDuTitre(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
-
-class RevueDesRubriquesTest(unittest.TestCase):
-    def donnees(self):
-        return {"jours": {"2026-12-08": [
-            {"id": "n", "titre": "Quatre mois de prison avec sursis pour propos racistes dans un stade", "domaine": "sport"},
-            {"id": "m", "titre": "Aston Villa-PSG : le match nul", "domaine": "sport"},
-            {"id": "p", "titre": "Le budget adopté", "domaine": "politique-institutions"}]}}
-
-    def test_le_fond_l_emporte_sur_le_decor_une_seule_fois(self):
-        d = self.donnees()
-        appels = []
-
-        def appel(prompt):
-            appels.append(prompt)
-            return {"items": [{"id": "n", "matiere": "politique-institutions"}, {"id": "m", "matiere": "sport"}]}
-        self.assertEqual(a.revoir_domaines(d, appel, journal=lambda *_: None), 1)
-        j = {i["id"]: i for i in d["jours"]["2026-12-08"]}
-        self.assertEqual((j["n"]["domaine"], j["m"]["domaine"], j["p"]["domaine"]), ("politique-institutions", "sport", "politique-institutions"))
-        self.assertTrue(j["n"]["domaine_revu"] and j["m"]["domaine_revu"] and "domaine_revu" not in j["p"])
-        self.assertNotIn("id=p", appels[0])
-        a.revoir_domaines(d, lambda p: appels.append("encore") or {"items": []}, journal=lambda *_: None)
-        self.assertEqual(len(appels), 1)
-
-    def test_reponse_invalide_ou_modele_en_panne_ne_change_rien(self):
-        d = self.donnees()
-
-        def panne(prompt):
-            raise OSError("hors ligne")
-        self.assertEqual(a.revoir_domaines(d, panne, journal=lambda *_: None), 0)
-        self.assertEqual(d["jours"]["2026-12-08"][0]["domaine"], "sport")
-        self.assertEqual(a.revoir_domaines(d, lambda p: {"items": [{"id": "n", "matiere": "n'importe quoi"}]}, journal=lambda *_: None), 0)
-        self.assertEqual(d["jours"]["2026-12-08"][0]["domaine"], "sport")
 
 
 class RegistreEditionTest(unittest.TestCase):

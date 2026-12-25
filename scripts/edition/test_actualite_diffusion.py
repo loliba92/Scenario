@@ -192,7 +192,7 @@ class PictoTest(unittest.TestCase):
 
     def test_picto_sur_les_cartes_de_la_page(self):
         h = d.a.carte(item("z", 3, "sport"), dt.date(2026, 12, 7))
-        self.assertRegex(h, r'<span class="nw-tag"><svg class="dm-ic"[^>]*>.*?</svg>Sport</span>')
+        self.assertRegex(h, r'<span class="nw-tag"><svg class="dm-ic"[^>]*>.*?</svg>Monde · Sport</span>')
 
 
 class ImportanceTest(unittest.TestCase):

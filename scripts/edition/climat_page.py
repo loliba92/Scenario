@@ -289,7 +289,7 @@ MIN_TUILES = 3              # l'accueil ne montre la météo qu'à partir de tro
 
 
 DOMAINES_METEO = (("france", "France"), ("international", "Monde"), ("politique-institutions", "Politique"),
-                  ("economie-entreprises", "Économie"), ("sciences-environnement", "Sciences"), ("tech-numerique", "Tech"),
+                  ("economie-entreprises", "Économie"), ("societe", "Société"), ("sciences-environnement", "Sciences"), ("tech-numerique", "Tech"),
                   ("culture-divertissement", "Culture"), ("sport", "Sport"))
 AUTRES_AFFICHES = 3          # après France et International : les trois domaines qui pèsent le plus ce jour-là (ils changent d'un jour à l'autre)
 
@@ -314,8 +314,12 @@ PRESSE_DE_FRANCE = frozenset(("le monde", "france info", "franceinfo", "libérat
 
 
 def concerne_france(it: dict) -> bool:
-    if it.get("domaine") in climat.SANS_BANDE:
-        return False
+    """Une nouvelle de la zone France, hors culture et sport (qui ne comptent pas dans la météo)."""
+    return it.get("domaine") not in climat.SANS_BANDE and a.zone_de(it) == "france"
+
+
+def parle_de_france(it: dict) -> bool:
+    """Sans zone lue par le modèle : les mots du titre et du résumé, à défaut les médias."""
     if FRANCE.search(f'{it.get("titre_fr") or it.get("titre") or ""} {it.get("en_clair") or ""}'):
         return True
     if reseaux.lieu_de(it):
@@ -332,10 +336,10 @@ JOURS_DOMAINES = 7          # la frise de la météo par domaine (climat.FENETRE
 
 
 def _du_domaine(its: list[dict], cle: str) -> list[dict]:
-    if cle == "france":
-        return [it for it in its if concerne_france(it)]
-    # « International » : hors ce qui concerne la France, pour pouvoir comparer
-    return [it for it in its if it.get("domaine") == cle and not (cle == "international" and concerne_france(it))]
+    """Les nouvelles d'une zone (France, Monde) ou d'un domaine. Chacune compte une fois dans sa zone et une fois dans son domaine."""
+    if cle in a.ZONES:
+        return [it for it in climat.pesees_de(its) if a.zone_de(it) == cle]
+    return [it for it in its if it.get("domaine") == cle]
 
 
 def _assez(its: list[dict]) -> bool:

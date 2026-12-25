@@ -61,11 +61,13 @@ JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
         "septembre", "octobre", "novembre", "décembre"]
 
-# Les 7 matières officielles du site (themes/*.html, archives.html) : slug -> libellé court affiché.
+# Les matières du site (themes/*.html, archives.html) : slug -> libellé court affiché. Depuis le 25 décembre 2026, une nouvelle a une zone (France ou
+# Monde) et un domaine ; « international » ne reste que pour les éditions et une fiche pas encore classée. « Société » n'existe que pour les nouvelles.
 DOMAINES = {
     "international": "Monde",
     "politique-institutions": "Politique",
     "economie-entreprises": "Économie",
+    "societe": "Société",
     "sciences-environnement": "Sciences",
     "tech-numerique": "Tech",
     "culture-divertissement": "Culture",
@@ -73,17 +75,20 @@ DOMAINES = {
     "autre": "Autres actualités",
 }
 ORDRE_DOMAINES = list(DOMAINES)
+PICTO_SOCIETE = '<circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M17.5 13.6c2.1.3 3.5 2 3.5 4.4"/>'
 PICTO_AUTRE = '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 12.5h8M8 16h5"/>'
 
 
 def nom_domaine(it: dict) -> str:
-    """Le nom écrit sur une carte : les mêmes que ceux de la météo (Monde, France, Économie…). Une nouvelle internationale qui concerne
-    la France s'appelle « France », selon la même règle que la météo (demande du propriétaire, 25 décembre 2026)."""
-    if it["domaine"] == "international":
-        from climat_page import concerne_france
-        if concerne_france(it):
-            return "France"
-    return DOMAINES[it["domaine"]]
+    """Le nom écrit sur une carte : la zone et le domaine, avec les mots de la météo (« France · Société »)."""
+    zone = ZONES[zone_de(it)]
+    return zone if it["domaine"] in ("international", "autre") else f'{zone} · {DOMAINES[it["domaine"]]}'
+
+
+def zone_de(it: dict) -> str:
+    """« france » ou « international » : la zone lue par `classer_nouvelles` ; à défaut (fiche ancienne, modèle en panne), les mots du titre et du résumé."""
+    from climat_page import parle_de_france
+    return it.get("zone") or ("france" if parle_de_france(it) else "international")
 
 
 def picto(dom: str) -> str:
@@ -92,7 +97,7 @@ def picto(dom: str) -> str:
         from build_html import MATIERE_ICONS
     except Exception:  # noqa: BLE001 — sans pictogramme, la carte reste lisible
         return ""
-    chemins = MATIERE_ICONS.get(dom, PICTO_AUTRE)
+    chemins = PICTO_SOCIETE if dom == "societe" else MATIERE_ICONS.get(dom, PICTO_AUTRE)
     return ('<svg class="dm-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
             f'stroke-linejoin="round" aria-hidden="true" focusable="false">{chemins}</svg>')
 # La veille range les sujets par registre éditorial ; on les rattache à la matière du site.
@@ -496,13 +501,13 @@ def fusionner(histo: dict, veille: dict, archives: list[dict] | None = None) -> 
                 if ancien.get("titre_fr") and not it.get("titre_fr"):
                     it["titre_fr"] = ancien["titre_fr"]
             elif ancien.get("en_clair") and len(ancien["en_clair"]) <= RESUME_MAX and memes_liens:
-                for cle in ("titre_fr", "titre_court", "en_clair", "matiere_modele", "theme", "theme_origine", "titre_relu", "sans_fait"):
+                for cle in ("titre_fr", "titre_court", "en_clair", "theme", "theme_origine", "titre_relu", "sans_fait"):
                     if ancien.get(cle):
                         it[cle] = ancien[cle]
             elif ancien.get("titre_fr") and not it.get("titre_fr"):     # titre traduit seul, sans explication
                 it["titre_fr"] = ancien["titre_fr"]
-            if ancien.get("domaine_revu"):                     # rubrique déjà revue (fond avant décor) : on la garde
-                it["domaine"], it["domaine_revu"] = ancien["domaine"], True
+            if ancien.get("classe"):                           # zone et domaine déjà lus : on les garde
+                it["domaine"], it["zone"], it["classe"] = ancien["domaine"], ancien["zone"], ancien["classe"]
             if "theme" in ancien and "theme" not in it:         # thème déjà attribué (par le modèle ou, à défaut, par mots-clés)
                 it["theme"], it["theme_origine"] = ancien["theme"], ancien.get("theme_origine", "mots-cles")
                 if ancien.get("theme_v"):
@@ -641,8 +646,7 @@ def prompt_explications(lot: list[dict], retours: dict | None = None, prudent: b
         "Une alerte levée s'écrit par sa fin (« Fin de l'alerte cyclonique en Polynésie », jamais « Alerte cyclonique levée ») : le lecteur doit comprendre dès le premier mot. "
         "Il est lu seul, sans aucun autre texte : on sait toujours de qui ou de quoi il parle. Un nom célèbre en France est gardé (Trump, Orange) ; "
         "un nom peu connu est remplacé par sa fonction et son pays (« le président de l'Assemblée du Sénégal », « un investisseur néo-zélandais ») ;\n" + forme +
-        "- \"matiere\" : la rubrique du sujet, UNE valeur parmi : international, politique-institutions, economie-entreprises, "
-        "sciences-environnement, tech-numerique, culture-divertissement, sport.\n\n"
+        "\n"
         "Règles strictes :\n"
         "- Le sujet est celui du PREMIER titre de chaque bloc : ignore tout titre ou extrait qui parle d'un autre événement.\n"
         "- Appuie-toi UNIQUEMENT sur les titres et extraits fournis pour CE sujet. N'ajoute aucun chiffre, nom, lieu, date, cause, "
@@ -848,104 +852,58 @@ def sujets_du_jour(donnees: dict) -> list[dict]:
     return list(donnees["jours"].get(donnees["genere_le"], []))
 
 
-def prompt_domaines(lot: list[dict]) -> str:
-    blocs = "\n".join(f'- id={it["id"]} | {it.get("titre_fr") or it["titre"]}' for it in lot)
-    return ("Classe chaque titre de presse dans la rubrique la plus proche, parmi : international, politique-institutions, "
-            "economie-entreprises, sciences-environnement, tech-numerique, culture-divertissement, sport. "
-            "Choisis toujours UNE rubrique, même pour un fait divers : prends la plus proche "
-            "(un attentat ou une guerre : international ; une affaire judiciaire française : politique-institutions ; "
-            "un accident, une santé publique, la météo : sciences-environnement).\n\nTitres :\n" + blocs +
-            '\n\nRéponds uniquement en JSON : {"items":[{"id":"…","matiere":"…"}]}')
+RUBRIQUES_LEGERES = ("culture-divertissement", "sport")
+ZONES = {"france": "France", "international": "Monde"}
+CLASSEMENT = 1                                   # version : l'augmenter fait relire toute la semaine (environ un centime)
 
 
-def classer_domaines(donnees: dict, appel=None, journal=print) -> int:
-    """Donne une rubrique du site à chaque sujet resté sans rubrique (« Autres actualités »)."""
-    a_faire = [it for it in sujets_du_jour(donnees) if it.get("domaine") == "autre"]
+def prompt_classement(lot: list[dict]) -> str:
+    blocs = "\n".join(f'[{it["id"]}] {it.get("titre_fr") or it["titre"]}' + (f' — {it["en_clair"]}' if it.get("en_clair") else "") for it in lot)
+    return (
+        "Range chaque nouvelle dans UNE zone et UN domaine, toujours les deux. Juge le fait lui-même, pas le décor ni le média qui en parle.\n\n"
+        "\"zone\" :\n"
+        "- \"france\" : le fait se passe en France (outre-mer compris), ou il touche directement des Français, une entreprise française, "
+        "l'État français ou la politique française ;\n"
+        "- \"monde\" : tout le reste, y compris une étude ou une technologie sans lien avec la France.\n\n"
+        "\"domaine\", le premier qui convient :\n"
+        "- \"politique-institutions\" : guerre, armée, attentat, diplomatie, gouvernement, élection, loi, dirigeants, manifestation politique ;\n"
+        "- \"economie-entreprises\" : entreprises, emploi, prix, commerce, douanes, énergie, finance, budget ;\n"
+        "- \"societe\" : crime, fait divers, procès sans enjeu politique, accident, catastrophe naturelle et ses victimes, école, religion, vie quotidienne ;\n"
+        "- \"sciences-environnement\" : recherche, santé, médecine, espace, climat, météo sans victime, nature ;\n"
+        "- \"tech-numerique\" : intelligence artificielle, logiciels, internet, réseaux sociaux, cybersécurité ;\n"
+        "- \"culture-divertissement\" : œuvre, artiste, cinéma, livre, musique, spectacle, célébrité ;\n"
+        "- \"sport\" : match, résultat, compétition, sportif. Une affaire de violence, de racisme ou de justice dans le sport ou la culture va en \"societe\".\n\n"
+        "Réponds par un JSON : {\"items\": [{\"id\": \"...\", \"zone\": \"...\", \"domaine\": \"...\"}]}, l'id recopié à l'identique.\n\nNOUVELLES :\n" + blocs)
+
+
+def classer_nouvelles(donnees: dict, appel=None, journal=print) -> int:
+    """Une zone (France ou Monde) et un domaine pour chaque nouvelle de la semaine (demande du propriétaire, 25 décembre 2026 : « Monde »
+    était un domaine comme les autres, et 29 nouvelles sur 79 ne comptaient ni pour la France ni pour le Monde). Une seule fois par fiche (`classe`).
+    Sans réponse, la fiche garde le classement de la veille et sera relue au passage suivant. Ne lève jamais ; renvoie le nombre de fiches classées."""
+    a_faire = [it for j in sorted(donnees["jours"], reverse=True) for it in donnees["jours"][j] if it.get("classe") != CLASSEMENT and not it.get("incoherent")]
     if not a_faire:
         return 0
     if appel is None:
         cle = os.environ.get("OPENROUTER_API_KEY")
         if not cle:
-            journal("Pas de clé OPENROUTER_API_KEY : sujets sans rubrique laissés en « Autres actualités ».")
             return 0
-        try:
-            appel = _appel_modele(MODELE, cle)
-        except Exception as err:        # noqa: BLE001
-            journal(f"Modèle indisponible ({type(err).__name__}) : rubriques non attribuées.")
-            return 0
+        appel = _appel_modele(MODELE, cle)
     faits = 0
     for debut in range(0, len(a_faire), 25):
         lot = a_faire[debut:debut + 25]
         try:
-            res = appel(prompt_domaines(lot))
+            par_id = {str(x.get("id")): x for x in elements_reponse(appel(prompt_classement(lot)))}
         except Exception as err:        # noqa: BLE001 — jamais bloquant
-            journal(f"Rubriques : lot ignoré ({type(err).__name__}: {str(err)[:120]})")
+            journal(f"Classement : lot ignoré ({type(err).__name__}: {str(err)[:120]})")
             continue
-        par_id = {str(x.get("id")): x for x in elements_reponse(res)}
         for it in lot:
-            m = par_id.get(it["id"], {}).get("matiere")
-            if m in DOMAINES and m != "autre":
-                it["domaine"] = m
+            x = par_id.get(it["id"]) or {}
+            zone = {"france": "france", "monde": "international"}.get(x.get("zone"))
+            if zone and x.get("domaine") in DOMAINES and x["domaine"] not in ("autre", "international"):
+                it["zone"], it["domaine"], it["classe"] = zone, x["domaine"], CLASSEMENT
                 faits += 1
-    journal(f"Rubriques attribuées : {faits} sur {len(a_faire)}")
+    journal(f"Zone et domaine : {faits} nouvelles classées sur {len(a_faire)}")
     return faits
-
-
-RUBRIQUES_LEGERES = ("culture-divertissement", "sport")
-RUBRIQUES_PRIORITAIRES = ("politique-institutions", "international", "economie-entreprises", "sciences-environnement")
-
-
-def prompt_revue_domaines(lot: list[dict]) -> str:
-    blocs = "\n".join(f'- id={it["id"]} | {it.get("titre_fr") or it["titre"]}' for it in lot)
-    return ("Ces titres de presse sont rangés en culture ou en sport. Pour chacun, juge le FOND du sujet, pas le décor. "
-            "Si le fond est la justice, une condamnation, le racisme, les discriminations, la violence, la sécurité, la politique, "
-            "les institutions, l'argent public ou une affaire d'État, renvoie la rubrique prioritaire : politique-institutions "
-            "(France), international (étranger), economie-entreprises ou sciences-environnement. "
-            "Si le sujet est vraiment un match, un résultat, une compétition, une œuvre, un livre, un artiste, un entretien avec un artiste ou un spectacle, "
-            "garde \"sport\" ou \"culture-divertissement\" selon le cas, même si l'œuvre ou l'artiste évoque la politique ou l'argent. "
-            "Ne déplace que lorsque le sujet lui-même est un fait de justice, de violence, de racisme ou de politique. "
-            "En cas de doute, garde la rubrique actuelle.\n\n"
-            "Titres :\n" + blocs +
-            '\n\nRéponds uniquement en JSON : {"items":[{"id":"…","matiere":"…"}]} avec l\'id recopié à l\'identique.')
-
-
-def revoir_domaines(donnees: dict, appel=None, journal=print) -> int:
-    """Le fond l'emporte sur le décor : un sujet rangé en culture ou en sport mais qui traite de justice, de racisme,
-    de violence ou de politique passe dans la rubrique prioritaire. Chaque sujet n'est revu qu'une fois (`domaine_revu`).
-    Renvoie le nombre de sujets déplacés. Ne lève jamais."""
-    a_faire = [it for j in donnees["jours"].values() for it in j if it.get("domaine") in RUBRIQUES_LEGERES and not it.get("domaine_revu")]
-    if not a_faire:
-        return 0
-    if appel is None:
-        cle = os.environ.get("OPENROUTER_API_KEY")
-        if not cle:
-            return 0
-        try:
-            appel = _appel_modele(MODELE, cle)
-        except Exception as err:        # noqa: BLE001
-            journal(f"Revue des rubriques ignorée ({type(err).__name__})")
-            return 0
-    deplaces = 0
-    for debut in range(0, len(a_faire), 25):
-        lot = a_faire[debut:debut + 25]
-        try:
-            res = appel(prompt_revue_domaines(lot))
-        except Exception as err:        # noqa: BLE001 — jamais bloquant
-            journal(f"Revue des rubriques : lot ignoré ({type(err).__name__}: {str(err)[:120]})")
-            continue
-        par_id = {str(x.get("id")): x for x in elements_reponse(res)}
-        for it in lot:
-            r = par_id.get(it["id"])
-            if r is None:
-                continue
-            it["domaine_revu"] = True
-            m = r.get("matiere")
-            if m in RUBRIQUES_PRIORITAIRES:
-                journal(f"Rubrique déplacée : {it['domaine']} → {m} — {(it.get('titre_fr') or it['titre'])[:70]}")
-                it["domaine"] = m
-                deplaces += 1
-    journal(f"Revue des rubriques : {deplaces} sujet(s) déplacé(s) sur {len(a_faire)}")
-    return deplaces
 
 
 def elements_reponse(rep) -> list:
@@ -1026,11 +984,6 @@ def expliquer(donnees: dict, appel=None, appel_verif=None, journal=print) -> int
                     it["titre_fr"], it["en_clair"] = t, c
                     if it["id"] in courts:
                         it["titre_court"] = courts[it["id"]]
-                    m = (par_id.get(it["id"]) or {}).get("matiere")
-                    if m in DOMAINES and m != "autre":
-                        it["matiere_modele"] = m
-                        if it.get("domaine") == "autre":      # le modèle ne tranche que les sujets sans rubrique
-                            it["domaine"] = m
                     faits += 1
                 else:
                     probleme = str((v or {}).get("probleme") or "fait non présent dans les titres.").strip()[:240]
@@ -2007,7 +1960,7 @@ def carte(item: dict, aujourdhui: dt.date, une: bool = False, jour: str = "", ra
     pos_rk = climat.position_risque(item)
     risque_attr = f' data-risque="{pos_rk}"' if pos_rk is not None else ""
     nouveau = suite < 2 and bool(passage) and passage == dernier       # vue pour la première fois au dernier passage de la veille (le navigateur affine selon la dernière visite)
-    h = [f'<article class="nw{" nw-une" if une else ""}{" avec-photo"}{" is-new" if nouveau else ""}" data-passage="{e(passage)}" data-domaine="{e(dom)}" data-imp="{imp}" data-etat="{e(c["etat"])}" '
+    h = [f'<article class="nw{" nw-une" if une else ""}{" avec-photo"}{" is-new" if nouveau else ""}" data-passage="{e(passage)}" data-zone="{zone_de(item)}" data-domaine="{e(dom)}" data-imp="{imp}" data-etat="{e(c["etat"])}" '
          f'data-statut="{STATUTS[c["etat"]]}"{couleur} data-sc="{"non" if c["etat"] in SANS_SCENARIO else "oui"}" data-id="{e(item["id"])}" data-date="{e(date)}" data-poids="{importance_actu(item)}"{theme_attr}{risque_attr}{f' id="n-{e(item["id"])}"' if ancre else ""}>',
          fig, '<div class="nw-meta">', (f'<span class="nw-rang"><span class="visually-hidden">n°</span>{rang}</span>' if rang else ""),
          '<span class="nw-new">Nouveau</span>',
@@ -2411,11 +2364,12 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
     semaine = la_semaine(donnees)
     avec_sc = [it for it in semaine if verdict(it, aujourdhui)["etat"] not in SANS_SCENARIO]
     total, avec = len(semaine), len(avec_sc)
-    presents = {it["domaine"] for it in semaine}
+    presents = {it["domaine"] for it in semaine} | {"international"}
     onglets = bool(top and semaine)          # sans « du jour » (jour trop pauvre), la liste des 7 jours est seule : pas d'onglets
 
     puces = '<button type="button" class="puce" data-dom="tous" aria-pressed="true">Tout</button>' \
-            '<button type="button" class="puce-new" id="f-nouv" aria-pressed="false" hidden>Nouveautés <span class="n"></span></button>' + "".join(
+            '<button type="button" class="puce-new" id="f-nouv" aria-pressed="false" hidden>Nouveautés <span class="n"></span></button>' \
+            '<button type="button" class="puce" data-dom="france" aria-pressed="false">France</button>' + "".join(
         f'<button type="button" class="puce" data-dom="{k}" aria-pressed="false">{e(DOMAINES[k])}</button>'
         for k in ORDRE_DOMAINES if k in presents)
     h = [f'<main id="contenu" data-dernier="{e(dernier)}">',
@@ -2738,7 +2692,7 @@ def export_plat(donnees: dict) -> list[dict]:
             ancien = c["etat"] == "ancien"
             entree = {
                 "id": it["id"], "titre": it.get("titre_fr") or it["titre"], "titre_presse": it["titre"],
-                "domaine": DOMAINES[it["domaine"]], "domaine_slug": it["domaine"], "date": it.get("date") or j,
+                "domaine": DOMAINES[it["domaine"]], "domaine_slug": it["domaine"], "zone": zone_de(it), "date": it.get("date") or j,
                 "resume": it.get("en_clair") or "", "source": ", ".join(it["medias"][:3]),
                 "liens": [l["url"] for l in it["liens"]],
                 "une": bool(it.get("une")) and j == donnees["genere_le"], "importance": it.get("importance", "normale"), "importance_note": it.get("note") or None,
@@ -3275,7 +3229,7 @@ JS_FILTRE = """<script>
   var imps = Array.prototype.slice.call(document.querySelectorAll('.imp-b'));
   var bSc = document.getElementById('f-sc');
   var ok = function (c) {
-    return (dom === 'tous' || c.getAttribute('data-domaine') === dom) && +(c.getAttribute('data-imp') || 1) >= imp && (!th || duTheme(c))
+    return (dom === 'tous' || c.getAttribute('data-domaine') === dom || c.getAttribute('data-zone') === dom) && +(c.getAttribute('data-imp') || 1) >= imp && (!th || duTheme(c))
       && (!nouv || c.classList.contains('is-new')) && (!sc || c.getAttribute('data-sc') === 'oui');
   };
   function filtrer() {
@@ -4078,11 +4032,11 @@ def main(argv=None) -> int:
     donnees = fusionner(charger_json(HISTORIQUE, {}), veille)
     relecture = passage_avec_relecture()
     if not args.sans_modele and not args.dry_run:
-        for nom, etape in (("Titres traduits", traduire_titres), ("Rubriques", classer_domaines), ("Revue des rubriques", revoir_domaines)):
-            etape_sans_bloquer(nom, etape, donnees)
+        etape_sans_bloquer("Titres traduits", traduire_titres, donnees)
         n = etape_sans_bloquer("Explications", expliquer, donnees)      # à chaque passage : une carte nouvelle n'est jamais montrée brute
         print(f"Explications obtenues : {n or 0}")
         etape_sans_bloquer("Relecture des titres", relire_titres, donnees)      # après les explications : le résumé sert à corriger le titre
+        etape_sans_bloquer("Zone et domaine", classer_nouvelles, donnees)
         import quiz_ia                       # à chaque passage : trois questions (facile, moyen, difficile) par actualité importante nouvelle
         etape_sans_bloquer("Quiz", quiz_ia.mettre_a_jour, donnees)
         if not relecture:
