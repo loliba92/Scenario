@@ -196,7 +196,7 @@
   "reseaux-2026-12-25-le-ministere-de-l-interieur-vise-par-deux-piratages-dont-un-.jpg": {
    "quand": "2026-12-25T20:00:00Z",
    "reseaux": {
-    "threads": "6b2ea36a1190b2fe84ab55e9"
+    "threads": "retirée"
    }
   },
   "reseaux-2026-12-25-tabac-imperial-brands-derriere-les-gauloises-ouvre-la-porte-.jpg": {
@@ -289,6 +289,19 @@
    "quand": "2026-12-25T17:30:00.000Z",
    "reseau": "threads",
    "titre": "La météo de l’actu, vendredi 25 décembre",
+   "statut": "sent",
+   "lien": "https://www.threads.com/@scenarios.actu/post/DhYUXcPG5Zw"
+  },
+  {
+   "quand": "2026-12-25T18:30:00.000Z",
+   "reseau": "facebook",
+   "titre": "La météo de l’actu, vendredi 25 décembre : 4/10 dans le monde, 4/10 en France",
+   "statut": "scheduled"
+  },
+  {
+   "quand": "2026-12-25T18:30:00.000Z",
+   "reseau": "instagram",
+   "titre": "La météo de l’actu, vendredi 25 décembre : 4/10 dans le monde, 4/10 en France",
    "statut": "scheduled"
   },
   {
@@ -298,17 +311,11 @@
    "statut": "scheduled"
   },
   {
-   "quand": "2026-12-25T20:00:00.000Z",
-   "reseau": "threads",
-   "titre": "Le ministère de l'Intérieur visé par deux piratages, dont un au profit d'une pui",
-   "statut": "scheduled"
-  },
-  {
    "quand": "2026-12-25T21:00:00.000Z",
    "reseau": "threads",
    "titre": "Imperial Brands, fabricant des Gauloises, se dit prêt à être racheté par Altria ",
    "statut": "scheduled"
   }
  ],
- "quota": 2747
+ "quota": 2737
 }
