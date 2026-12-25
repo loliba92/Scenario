@@ -261,6 +261,21 @@ def meme_sujet(titre: str, autre: str, communs: int = 3) -> bool:
     return a.proche(titre, autre) or len(mots(titre) & mots(autre)) >= communs
 
 
+MEDIAS_ETRANGER = 8          # une nouvelle étrangère de note moyenne ne part sur les réseaux que si au moins autant de médias en parlent
+
+
+def parle_au_public(it: dict) -> int:
+    """De quoi départager deux actualités de même note (demande du propriétaire, 25 décembre 2026) : le nombre de médias, avec une avance
+    pour ce qui concerne la France."""
+    from climat_page import concerne_france
+    return len(it.get("medias") or []) + (10 if concerne_france(it) else 0)
+
+
+def trop_lointaine(it: dict) -> bool:
+    """Nouvelle étrangère de note moyenne, peu reprise : elle reste sur le site (« l'Ofnac enquête sur Ousmane Sonko », trois médias)."""
+    return it.get("domaine") == "international" and (it.get("note") or 0) <= NOTE_MIN and parle_au_public(it) < MEDIAS_ETRANGER
+
+
 def candidates(donnees: dict, etat: dict) -> list[dict]:
     """Les actualités diffusables, de la plus à la moins importante : jamais déjà diffusées (identifiant ou articles sources
     communs, quel que soit le jour), de note suffisante, et qui ne reprennent pas un sujet déjà publié récemment sous un autre
@@ -275,7 +290,7 @@ def candidates(donnees: dict, etat: dict) -> list[dict]:
     vues = {it["id"] for it in tete}                  # l'après-midi, la tête est souvent déjà publiée : les suivantes, si elles sont importantes
     suite = [it for it in diff.choix_du_jour(donnees, NB_ELARGI) if it["id"] not in vues and (it.get("note") or 0) >= NOTE_ELARGI]
     for it in tete + suite:
-        if it["id"] in ids or (urls_de(it) & urls) or (it.get("note") or 0) < NOTE_MIN or a.hors_actualite(it.get("titre_fr") or it["titre"]):
+        if it["id"] in ids or (urls_de(it) & urls) or (it.get("note") or 0) < NOTE_MIN or a.hors_actualite(it.get("titre_fr") or it["titre"]) or trop_lointaine(it):
             continue
         titre = it.get("titre_fr") or it["titre"]
         sujet = etiquette_de(it)                      # même étiquette dorée (« Ukraine et Russie ») : deux mots communs suffisent
@@ -284,7 +299,7 @@ def candidates(donnees: dict, etat: dict) -> list[dict]:
             continue
         vus.append(titre)
         out.append(it)
-    return sorted(out, key=lambda x: -(x.get("note") or 0))     # les notes 4 et 5 d'abord ; à note égale, l'ordre de la page est gardé
+    return sorted(out, key=lambda x: (-(x.get("note") or 0), -parle_au_public(x)))     # les notes 4 et 5 d'abord ; à note égale, ce qui parle le plus au public français
 
 
 def places(etat: dict, jour: str, creneau: str) -> int:

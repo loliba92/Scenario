@@ -20,7 +20,7 @@ TITRES = {"a": "Un séisme meurtrier frappe le nord-ouest de la Chine", "b": "Le
 def item(i, titre=None, image="https://x.fr/p.jpg", n=3):
     titre = titre or TITRES.get(i, f"Sujet sans rapport numéro {i}")
     return {"id": i, "titre": titre, "titre_fr": titre, "domaine": "international", "date": "2026-12-12", "note": n,
-            "medias": ["A", "B"], "couverture_medias": 2, "en_clair": "Résumé court.", "image": image, "image_source": "Média"}
+            "medias": list("ABCDEFGH"), "couverture_medias": 2, "en_clair": "Résumé court.", "image": image, "image_source": "Média"}
 
 
 class PhotoGrandeTest(unittest.TestCase):
@@ -133,7 +133,7 @@ class FluxTest(unittest.TestCase):
     def test_elargit_aux_importantes_et_un_seul_sujet_par_creneau(self):
         import tempfile
         from unittest import mock
-        fiche = lambda n, note, theme="": {"id": f"f{n}", "titre": f"Titre {n}", "note": note, "domaine": "international", "theme": theme}
+        fiche = lambda n, note, theme="": {"id": f"f{n}", "titre": f"Titre {n}", "note": note, "domaine": "international", "theme": theme, "medias": list("ABCDEFGH")}
         tete, large = [fiche(1, 3)], [fiche(1, 3), fiche(2, 4, "Proche-Orient"), fiche(3, 4, "Proche-Orient"), fiche(4, 3), fiche(5, 5)]
         choix = lambda d, nb: large if nb == r.NB_ELARGI else tete
         with tempfile.TemporaryDirectory() as t, mock.patch.object(r, "DOSSIER", r.Path(t)), mock.patch.object(r.diff, "choix_du_jour", choix), \
@@ -651,6 +651,14 @@ class TitresEtPrioriteTest(unittest.TestCase):
         finally:
             diff.choix_du_jour = ancien
         self.assertEqual(ordre, ["b", "c", "a", "d"])
+
+    def test_une_nouvelle_etrangere_moyenne_et_peu_reprise_reste_sur_le_site(self):
+        i = lambda titre, note, medias, dom="international": {"titre": titre, "titre_fr": titre, "note": note, "domaine": dom, "medias": list("ABCDEFGHIJKLMNO")[:medias]}
+        self.assertTrue(r.trop_lointaine(i("Une enquête anticorruption ouverte au Sénégal", 3, 3)))
+        self.assertFalse(r.trop_lointaine(i("Trump décidera bientôt pour Cuba", 3, 15)))          # très reprise
+        self.assertFalse(r.trop_lointaine(i("Le Paraguay décrète l'état de catastrophe", 4, 3)))    # importante
+        self.assertFalse(r.trop_lointaine(i("La France rouvre son consulat à Benghazi", 3, 2)))
+        self.assertGreater(r.parle_au_public(i("La France rouvre son consulat à Benghazi", 4, 3)), r.parle_au_public(i("Un remaniement en Malaisie", 4, 9)))
 
     def test_un_intitule_d_emission_n_est_pas_diffuse(self):
         import actualite as a
