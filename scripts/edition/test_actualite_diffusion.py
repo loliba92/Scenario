@@ -181,7 +181,7 @@ class PictoTest(unittest.TestCase):
         bloc = d.bloc_accueil(donnees(item("a", 5), item("b", 4, "sport"), item("c", 3, "economie-entreprises")))
         self.assertEqual(bloc.count('class="dm-ic"'), 6)        # une fois devant la matière, une fois dans le visuel de repli
         self.assertIn('aria-hidden="true" focusable="false">', bloc)
-        self.assertRegex(bloc, r'<span class="ach-tag"><svg class="dm-ic"[^>]*>.*?</svg>International</span>')
+        self.assertRegex(bloc, r'<span class="ach-tag"><svg class="dm-ic"[^>]*>.*?</svg>Monde</span>')
 
     def test_picto_de_chaque_matiere_et_de_repli(self):
         from build_html import MATIERE_ICONS

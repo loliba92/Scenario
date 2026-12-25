@@ -409,6 +409,17 @@ class RenduTest(unittest.TestCase):
         self.assertNotIn("/10", rep)
         self.assertNotIn("fl-rep", a.carte_fil(dict(it, domaine="sport"), a.dt.date(2026, 12, 6)))
 
+    def test_les_cartes_portent_les_noms_de_la_meteo(self):
+        nom = lambda titre, dom="international": a.nom_domaine({"id": "x", "titre": titre, "titre_fr": titre, "domaine": dom})
+        self.assertEqual(nom("Le Pérou en deuil après une coulée de boue"), "Monde")
+        self.assertEqual(nom("La France rouvre son consulat à Benghazi"), "France")
+        self.assertEqual(nom("La France va emprunter 340 milliards", "economie-entreprises"), "Économie")
+
+    def test_une_alerte_levee_se_lit_comme_une_fin_d_alerte(self):
+        self.assertEqual(a.titre_sans_piege("Alerte cyclonique levée en Polynésie française face à la dépression Zita"), "Fin de l’alerte cyclonique en Polynésie française")
+        self.assertEqual(a.titre_sans_piege("Vigilance rouge levée dans le Var"), "Fin de la vigilance rouge dans le Var")
+        self.assertEqual(a.titre_sans_piege("Alerte cyclonique en Polynésie"), "Alerte cyclonique en Polynésie")
+
     def test_drapeaux_et_blocs(self):
         page = a.rendre_page(self.donnees())
         for attendu in ('rel="canonical" href="https://lesscenarios.fr/actualite.html"', "CollectionPage", "BreadcrumbList",

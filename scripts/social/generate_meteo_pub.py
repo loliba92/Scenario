@@ -14,6 +14,7 @@ Le script ne publie rien lui-même : reseaux.py les ajoute au flux, sauf le dima
 Usage : python3 scripts/social/generate_meteo_pub.py [--refaire]
 """
 import base64
+import copy
 import datetime as dt
 import html
 import json
@@ -45,6 +46,7 @@ JOURS = ondes.JOURS
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 
 
+REPERES = '<span style="font:600 27px Inter"><span style="color:#7fb2ff">▼</span> inquiète &nbsp; <span style="color:#ffd36b">▲</span> rassure</span>'
 PAR_SENS = 2                 # nouvelles inquiétantes, puis rassurantes, au plus sur chaque page
 MIN_PAR_PAGE = 3             # en dessous, les nouvelles de la zone rejoignent la page commune « Et aussi »
 MAX_PAR_PAGE = 4
@@ -77,6 +79,10 @@ def telecharger(c: dict, dossier: Path) -> None:
         if titres[n].get("photo"):
             return
         f = reseaux.telecharger_photo(titres[n].get("image", ""), dossier / f"{n}.jpg")
+        if not f and titres[n].get("fiche"):          # photo refusée : celle d'un autre article du même sujet, comme pour le Reel
+            it = copy.deepcopy(titres[n]["fiche"])
+            f = reseaux.meilleure_photo(it, dossier / f"{n}-autre.photo", prises=prises)
+            titres[n]["source"] = it.get("image_source") or titres[n].get("source", "")
         if f:
             titres[n]["photo"] = _data(f, "image/jpeg")
     with ThreadPoolExecutor(6) as fils:
@@ -84,7 +90,7 @@ def telecharger(c: dict, dossier: Path) -> None:
 
 
 def _racines(titre: str) -> set[str]:
-    return {m[:6] for m in re.findall(r"\w+", titre.lower()) if len(m) >= 5}
+    return {m[:6] for m in re.findall(r"\w+", titre.lower()) if len(m) >= 5} - reseaux.MOTS_VAGUES
 
 
 def _meme_affaire(a: str, b: str) -> bool:
@@ -97,6 +103,22 @@ def _meme_affaire(a: str, b: str) -> bool:
 ECARTES = re.compile(r"défenestr|bébé|fillette|infanticide|féminicide|\bviols?\b|infographie|selon un journal|revue de presse", re.I)
 
 
+def deja_publiees(donnees: dict) -> list[dict]:
+    """Ce que les réseaux ont déjà vu depuis trois jours : carrousels précédents, actualités, édition et articles, et les actualités qui
+    partiront ce soir. Le carrousel et le Reel n'y reviennent pas (demande du propriétaire, 25 décembre 2026)."""
+    jour = donnees["genere_le"]
+    debut = (dt.date.fromisoformat(jour) - dt.timedelta(days=reseaux.JOURS_MEMOIRE - 1)).isoformat()
+    etat = reseaux.charger_etat()
+    parties = [{"id": n["id"], "titre": n["titre"]} for n in etat.values() if n.get("titre") and n.get("jour", "") >= debut
+               and not n["id"].startswith(("meteo-", "carrousel"))]
+    ce_soir = [{"id": it["id"], "titre": climat.titre_lisible(it)} for it in reseaux.retenues(donnees, etat, jour, "soir")]
+    return reseaux.nouvelles_meteo(debut, sauf=jour) + parties + ce_soir
+
+
+def _connue(ident: str, titre: str, vus: list[dict]) -> bool:
+    return any(v["id"] == ident or _meme_affaire(v["titre"], titre) or reseaux.meme_sujet(v["titre"], titre) for v in vus)
+
+
 def _nouvelles(domaine: dict, par_id: dict, vus: list[dict]) -> list[dict]:
     """Les nouvelles d'une zone, sans celles déjà montrées (même fiche, ou même affaire sous un autre titre). Complète `vus`."""
     liste = []
@@ -105,11 +127,11 @@ def _nouvelles(domaine: dict, par_id: dict, vus: list[dict]) -> list[dict]:
         for ident, titre in domaine[sens]:
             if reseaux.a.sans_sujet(par_id.get(ident) or {}):
                 continue
-            deja = any(v["id"] == ident or _meme_affaire(v["titre"], titre) for v in vus)
+            deja = _connue(ident, titre, vus)
             if n < PAR_SENS and not deja and not ECARTES.search(titre):
                 n += 1
                 nouvelle = {"id": ident, "sens": sens, "titre": titre, "deces": ident in par_id and reseaux.est_hommage(par_id[ident]),
-                            **_photo_de_presse(par_id.get(ident, {}))}
+                            "fiche": par_id.get(ident), **_photo_de_presse(par_id.get(ident, {}))}
                 liste.append(nouvelle)
                 vus.append(nouvelle)
     return liste
@@ -122,9 +144,9 @@ def _autres(donnees: dict, cles: list[str], noms: dict, vus: list[dict]) -> list
         n = 0
         for it in sorted((i for i in climat.dernieres_24h(donnees) if i.get("domaine") == cle), key=lambda i: -(i.get("note") or 0)):
             titre = climat.titre_lisible(it)
-            if reseaux.a.sans_sujet(it) or ECARTES.search(titre) or any(v["id"] == it["id"] or _meme_affaire(v["titre"], titre) for v in vus):
+            if reseaux.a.sans_sujet(it) or ECARTES.search(titre) or _connue(it["id"], titre, vus):
                 continue
-            nouvelle = {"id": it["id"], "sens": None, "domaine": noms[cle], "titre": titre, "deces": reseaux.est_hommage(it), **_photo_de_presse(it)}
+            nouvelle = {"id": it["id"], "sens": None, "domaine": noms[cle], "titre": titre, "deces": reseaux.est_hommage(it), "fiche": it, **_photo_de_presse(it)}
             liste.append(nouvelle)
             vus.append(nouvelle)
             n += 1
@@ -137,7 +159,7 @@ def page_commune(c: dict) -> list[dict]:
     """« Et aussi » : quatre nouvelles au plus, toutes avec leur photo, un domaine après l'autre (demande du propriétaire, 24 décembre 2026 :
     pas de page presque vide, pas de carte sans image). Y entrent aussi les zones qui n'ont pas assez de nouvelles pour leur page."""
     par_domaine: dict[str, list] = {}
-    for t in [{**t, "domaine": x["nom"], "sens": None} for x in c["tuiles"] if len(x["titres"]) < MIN_PAR_PAGE for t in x["titres"]] + c.get("autres", []):
+    for t in [{**t, "domaine": x["nom"]} for x in c["tuiles"] if len(x["titres"]) < MIN_PAR_PAGE for t in x["titres"]] + c.get("autres", []):
         if t.get("photo"):
             par_domaine.setdefault(t["domaine"], []).append(t)
     tour = [t for rang in range(CANDIDATES) for liste in par_domaine.values() for t in liste[rang:rang + 1]][:MAX_PAR_PAGE]
@@ -149,13 +171,13 @@ def contenu(donnees: dict, histo: dict) -> dict | None:
     """Les chiffres et les titres du jour, les mêmes que sur le site. None s'il manque de la matière."""
     j = donnees["genere_le"]
     general = (histo.get("jours") or {}).get(j)
-    par_jour = climat_page.donnees_domaines(donnees, nouvelles=12)
+    par_jour = climat_page.donnees_domaines(donnees, nouvelles=60)
     domaines = par_jour.get(j) or {}
     if not general or "france" not in domaines or "international" not in domaines:
         return None
     noms = dict(climat_page.DOMAINES_METEO)
     par_id = {it["id"]: it for items in donnees["jours"].values() for it in items}
-    vus: list[dict] = []
+    vus: list[dict] = deja_publiees(donnees)
     d = dt.date.fromisoformat(j)
     tuiles = [{"nom": NOMS.get(c, noms[c]), **{k: domaines[c].get(k) for k in ("g", "i", "t", "s", "v")},
                "titres": _nouvelles(domaines[c], par_id, vus)} for c in climat_page.tuiles(domaines) if c in domaines]
@@ -273,7 +295,7 @@ h1{font:900 64px/1.08 Fraunces,serif;letter-spacing:-.5px;text-shadow:0 3px 24px
                 f'{picto(rang_du_temps(x["s"]), 124)}'
                 f'<span style="font:900 150px/1 Fraunces,serif;letter-spacing:-5px;white-space:nowrap">{x["g"]}<span style="font:600 42px Inter;letter-spacing:0;opacity:.8">/10</span></span></div>'
                 + f'<div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:16px;margin:20px 0 20px">{"".join(carte(t) for t in x["titres"][:MAX_PAR_PAGE])}</div>'
-                + pied('<span style="font:600 27px Inter"><span style="color:#7fb2ff">▼</span> inquiète &nbsp; <span style="color:#ffd36b">▲</span> rassure</span>').replace('class="pied"', 'class="pied" style="margin-top:0"'))
+                + pied(REPERES).replace('class="pied"', 'class="pied" style="margin-top:0"'))
 
     communes = page_commune(c)
 
@@ -284,7 +306,7 @@ h1{font:900 64px/1.08 Fraunces,serif;letter-spacing:-.5px;text-shadow:0 3px 24px
                 + f'<div style="margin-top:20px;padding:24px 34px;border-radius:32px;background:#5b6b7d"><h1 style="font-size:72px;line-height:1.35;text-shadow:none">Et aussi</h1>'
                 f'<div style="margin-top:10px;font:600 36px Inter">{e(noms)}</div></div>'
                 f'<div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:16px;margin:20px 0 20px">{"".join(carte(t) for t in communes)}</div>'
-                + pied('<span></span>').replace('class="pied"', 'class="pied" style="margin-top:0"'))
+                + pied(REPERES if any(t.get("sens") for t in communes) else "<span></span>").replace('class="pied"', 'class="pied" style="margin-top:0"'))
 
     zones = [zone(x) for x in c["tuiles"] if len(x["titres"]) >= MIN_PAR_PAGE] + ([autres()] if communes else [])
     # La légende vient en deuxième, avant les cartes notées (demande du propriétaire, 25 décembre 2026).
@@ -329,7 +351,8 @@ def fiche(c: dict, jour: str, images: int) -> dict:
     chiffres = ", ".join(f"{x['nom']} {x['g']}/10" for x in c["tuiles"][:2])
     return {"date": jour, "images": images, "titre": f"La météo de l’actu, {c['jour']}",
             "texte": f"{chiffres}. Le monde va-t-il mieux aujourd’hui\u00a0?\n\n{c['raison']}\n\n{REGLE}\n\nRien n’est écrit à l’avance.",
-            "credit": credits(c), "titres": [t["titre"] for x in c["tuiles"] for t in x["titres"]]}
+            "credit": credits(c), "titres": [t["titre"] for x in c["tuiles"] for t in x["titres"]] + [t["titre"] for t in page_commune(c)],
+            "precedentes": reseaux.nouvelles_meteo((dt.date.fromisoformat(jour) - dt.timedelta(days=reseaux.JOURS_MEMOIRE)).isoformat(), sauf=jour)}
 
 
 def du_soir(maintenant: dt.datetime) -> bool:

@@ -153,7 +153,7 @@ def bloc_accueil(donnees: dict) -> str:
                 montres.add(notre["nom"])
             lis.append(
                 f'<li><a href="{a.e(cible)}">{fig}'
-                f'<span class="ach-tag">{a.picto(it["domaine"])}{a.e(a.DOMAINES[it["domaine"]])}</span>'
+                f'<span class="ach-tag">{a.picto(it["domaine"])}{a.e(a.nom_domaine(it))}</span>'
                 f'<span class="ach-titre">{a.typo(it.get("titre_fr") or it["titre"])}</span>'
                 f'<span class="ach-resume">{a.typo(it["en_clair"])}</span>'
                 + (f'<span class="ach-sc{" sc-" + sp[0] if sp else " ach-dec" if notre else ""}">{a.e(marque)}</span>' if marque else "") + "</a></li>")

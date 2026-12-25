@@ -3031,9 +3031,9 @@
     "image_source": "BFM TV",
     "importance": "normale",
     "une": false,
-    "titre_fr": "Alerte cyclonique levée en Polynésie française face à la dépression Zita",
+    "titre_fr": "Fin de l’alerte cyclonique en Polynésie française",
     "en_clair": "Les alertes cycloniques sur les Tuamotu et les îles du Vent, en Polynésie française, ont été levées jeudi 24 décembre 2026 en raison de l'évolution favorable de la dépression tropicale Zita. La prudence reste maintenue malgré l'amélioration.",
-    "titre_court": "Alerte cyclonique levée en Polynésie française face à Zita",
+    "titre_court": "Fin de l’alerte cyclonique en Polynésie française",
     "matiere_modele": "sciences-environnement",
     "coherence": "2d1956d7dd3e",
     "doublon_de": "la-polynesie-fran-aise-placee-en-vigilance-rouge-a-l-approch",
@@ -4080,7 +4080,7 @@
     "importance": "normale",
     "une": false,
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 24
@@ -9909,21 +9909,21 @@
     "note": 2,
     "image": "https://img.lemde.fr/2025/06/26/250/0/3000/1500/644/322/60/0/f9f4daa_upload-1-ljq0omnzpfie-frame-43.jpg",
     "image_source": "Le Monde",
-    "titre_fr": "Alerte cyclonique levée en Polynésie française face à la dépression Zita",
-    "titre_court": "Alerte cyclonique levée en Polynésie française face à Zita",
+    "titre_fr": "Fin de l’alerte cyclonique en Polynésie française",
+    "titre_court": "Fin de l’alerte cyclonique en Polynésie française",
     "en_clair": "Les alertes cycloniques sur les Tuamotu et les îles du Vent, en Polynésie française, ont été levées jeudi 24 décembre 2026 en raison de l'évolution favorable de la dépression tropicale Zita. La prudence reste maintenue malgré l'amélioration.",
     "matiere_modele": "sciences-environnement",
     "theme": "Climat et météo",
     "theme_origine": "modele",
     "importance": "normale",
     "une": false,
+    "coherence": "1121ee76b607",
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 20
     },
-    "coherence": "1121ee76b607",
     "climat_ia": true
    },
    {

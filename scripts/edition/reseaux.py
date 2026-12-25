@@ -173,7 +173,7 @@ def donnees_image(it: dict) -> dict:
     precis = etiquette_de(it) if it.get("domaine") == "international" else theme     # hors international : le thème seul, jamais un lieu
     if not precis and it.get("domaine") != "international" and "Asie" in themes.LIBELLES and lieu_de(it) in PAYS_ASIE:
         precis = "Asie"      # le classement n'a pas posé de thème, mais le titre est dans un pays d'Asie (ex. la Banque du Japon)
-    rubrique = a.DOMAINES[it["domaine"]]
+    rubrique = a.nom_domaine(it)
     return {"style": "actu", "title": it.get("titre_court") or it.get("titre_fr") or it["titre"], "resume": resume_de(it),
             "rubrique": rubrique, "tag": precis, "credit": it.get("image_source") or "", "focus": point_focal_de(it),
             "deces": est_hommage(it)}
@@ -235,7 +235,17 @@ def titres_recents(donnees: dict, etat: dict) -> list[str]:
         debut = (a.date_iso(donnees["genere_le"]) - dt.timedelta(days=JOURS_MEMOIRE - 1)).isoformat()
     except (ValueError, TypeError, KeyError):
         return []
-    return [e["titre"] for e in etat.values() if e.get("titre") and e.get("vu") and date_paris(e) >= debut]
+    return [e["titre"] for e in etat.values() if e.get("titre") and e.get("vu") and date_paris(e) >= debut] + [n["titre"] for n in nouvelles_meteo(debut)]
+
+
+def nouvelles_meteo(debut: str, sauf: str = "") -> list[dict]:
+    """Les nouvelles montrées dans les carrousels météo depuis `debut` : {"id", "titre", "jour"} (sauf ceux du jour `sauf`)."""
+    try:
+        fiche = json.loads(METEO_JSON.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    liste = [{"id": "", "titre": t, "jour": fiche.get("date", "")} for t in fiche.get("titres") or []] + (fiche.get("precedentes") or [])
+    return [n for n in liste if n["jour"] >= debut and n["jour"] != sauf]
 
 
 # Mots de 5 lettres et plus qui ne disent rien du sujet (six premières lettres, comme mots_du_titre).
