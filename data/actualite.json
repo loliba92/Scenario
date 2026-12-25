@@ -451,7 +451,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 24
     },
     "theme_v": 3,
@@ -610,7 +610,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 3,
+     "force": 2,
      "importance": 24
     },
     "climat_ia": true
@@ -1159,7 +1159,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 8
     },
     "theme_v": 3,
@@ -1223,7 +1223,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 3,
+     "force": 2,
      "importance": 32
     },
     "theme_v": 3,
@@ -1393,7 +1393,7 @@
     "en_clair": "Des chercheurs ont appliqué au film « Maman, j'ai raté l'avion ! » le système d'évaluation des traumatismes crâniens utilisé par la Fifa. Ils montrent que les personnages présentent de nombreux signes de commotions cérébrales.",
     "matiere_modele": "culture-divertissement",
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 8
@@ -1457,7 +1457,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 24
     },
     "theme_v": 3,
@@ -2437,7 +2437,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 3,
+     "force": 2,
      "importance": 72
     },
     "theme_v": 3,
@@ -2502,7 +2502,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 3,
+     "force": 2,
      "importance": 32
     },
     "theme_v": 3,
@@ -3282,7 +3282,7 @@
     "titre_court": "Deux astronautes sortent en urgence dans l’espace pour réparer l’ISS",
     "matiere_modele": "sciences-environnement",
     "climat": {
-     "sens": "on",
+     "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 28
@@ -3829,7 +3829,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 3,
+     "force": 2,
      "importance": 12
     },
     "theme_v": 3,
@@ -3925,7 +3925,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 3,
+     "force": 2,
      "importance": 8
     },
     "theme_v": 3,
@@ -4270,7 +4270,7 @@
     "en_clair": "Damien Guillou, leader de la Golden Globe Race, a passé Noël seul en mer, sans assistance ni communication, après 108 jours de navigation. Cette course à l'ancienne isole totalement les marins du monde extérieur.",
     "matiere_modele": "sport",
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 8
@@ -4416,7 +4416,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 3,
+     "force": 2,
      "importance": 8
     },
     "coherence": "38c930266fa8",
@@ -4809,7 +4809,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 8
     },
     "coherence": "28c58140bb51",
@@ -5466,7 +5466,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 36
     },
     "theme_v": 3,
@@ -5645,7 +5645,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 4
     },
     "theme_v": 3,
@@ -5943,7 +5943,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 3,
+     "force": 2,
      "importance": 12
     },
     "coherence": "f9781bcc3cd5",
@@ -6099,7 +6099,7 @@
     "en_clair": "La LDH a enregistré près de 1.400 adhésions depuis le 16 novembre.",
     "resume_source": true,
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 12
@@ -6205,7 +6205,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 3,
      "importance": 8
     },
     "coherence": "b6e4fb603aee",
@@ -6509,7 +6509,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 3,
      "importance": 8
     },
     "theme_v": 3,
@@ -6608,15 +6608,8 @@
     "en_clair": "La France ne compte plus aucun foyer de grippe aviaire, une bonne annonce saluée par la ministre de l'Agriculture. Cependant, le risque de nouveaux foyers reste élevé en raison de la circulation du virus.",
     "titre_court": "Plus de foyer de grippe aviaire en France, risque élevé",
     "matiere_modele": "sciences-environnement",
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 8
-    },
     "coherence": "97d2e100b57a",
-    "theme_v": 3,
-    "climat_ia": true
+    "theme_v": 3
    },
    {
     "id": "la-france-est-devenue-un-enfer-neoliberal-comment-repondre-a",
@@ -6658,7 +6651,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 8
     },
     "coherence": "6cc7caeca487",
@@ -8035,7 +8028,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 3,
+     "force": 2,
      "importance": 8
     },
     "theme_v": 3,
@@ -8150,7 +8143,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 8
     },
     "climat_ia": true
@@ -8915,7 +8908,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 16
     },
     "coherence": "9e328cb5ba5b",
@@ -9917,7 +9910,7 @@
     "image": "https://img.lemde.fr/2025/06/26/250/0/3000/1500/644/322/60/0/f9f4daa_upload-1-ljq0omnzpfie-frame-43.jpg",
     "image_source": "Le Monde",
     "titre_fr": "Alerte cyclonique levée en Polynésie française face à la dépression Zita",
-    "titre_court": "Polynésie en vigilance rouge pour Zita",
+    "titre_court": "Alerte cyclonique levée en Polynésie française face à Zita",
     "en_clair": "Les alertes cycloniques sur les Tuamotu et les îles du Vent, en Polynésie française, ont été levées jeudi 24 décembre 2026 en raison de l'évolution favorable de la dépression tropicale Zita. La prudence reste maintenue malgré l'amélioration.",
     "matiere_modele": "sciences-environnement",
     "theme": "Climat et météo",
@@ -9927,7 +9920,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 20
     },
     "coherence": "1121ee76b607",
@@ -10027,7 +10020,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 8
     },
     "coherence": "86a70eb30577",
@@ -10190,7 +10183,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 16
     },
     "coherence": "a8b6e7c3257b",
@@ -10495,7 +10488,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 4
     },
     "theme_v": 3,
@@ -10539,7 +10532,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 4
     },
     "theme_v": 3,
@@ -11080,7 +11073,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 3,
      "importance": 100
     },
     "theme_v": 3,
@@ -11845,7 +11838,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 3,
+     "force": 2,
      "importance": 48
     },
     "theme_v": 3,
@@ -12454,7 +12447,7 @@
     "matiere_modele": "politique-institutions",
     "coherence": "0b3b433f6346",
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 76
@@ -13281,7 +13274,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 4
     },
     "theme_v": 3,
@@ -13323,7 +13316,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 4
     },
     "theme_v": 3,
@@ -13365,7 +13358,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 4
     },
     "theme_v": 3,
@@ -13433,7 +13426,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 3,
      "importance": 36
     },
     "climat_ia": true
@@ -13795,7 +13788,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 28
     },
     "climat_ia": true
@@ -15249,7 +15242,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 8
     },
     "climat_ia": true
@@ -15418,7 +15411,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 3,
      "importance": 16
     },
     "theme_v": 3,
@@ -15616,7 +15609,7 @@
     "une": false,
     "coherence": "0243c9821aff",
     "climat": {
-     "sens": "on",
+     "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 8
@@ -16823,9 +16816,9 @@
     "importance": "normale",
     "une": false,
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 8
     },
     "coherence": "f56d7e189431",
@@ -16924,7 +16917,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 8
     },
     "coherence": "5f77bd4928f9",
@@ -17447,7 +17440,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 3,
+     "force": 2,
      "importance": 4
     },
     "coherence": "3da4bcf15eb6",
@@ -19253,7 +19246,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 100
     },
     "theme_v": 3,
@@ -19565,7 +19558,7 @@
     "titre_court": "L'État actionnaire au cœur d'un paradoxe",
     "matiere_modele": "economie-entreprises",
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 4
@@ -19795,7 +19788,7 @@
     "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/SNR_G1562_57.jpg?w=1024&fit=clip",
     "image_source": "NASA",
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 4
@@ -20192,7 +20185,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 3,
+     "force": 2,
      "importance": 40
     },
     "theme_v": 3,
@@ -20650,7 +20643,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 32
     },
     "theme_v": 3,
@@ -20822,7 +20815,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 36
     },
     "theme_v": 3,
@@ -20916,9 +20909,9 @@
     "matiere_modele": "international",
     "coherence": "bcf7182782e3",
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 100
     },
     "theme_v": 3,
@@ -20980,7 +20973,7 @@
     "matiere_modele": "politique-institutions",
     "coherence": "cfcf5a069a31",
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 28
@@ -21112,7 +21105,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 20
     },
     "theme_v": 3,
@@ -21616,7 +21609,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 3,
+     "force": 2,
      "importance": 36
     },
     "theme_v": 3,
@@ -21986,7 +21979,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 3,
+     "force": 2,
      "importance": 24
     },
     "coherence": "fcb3ddfb8014",
@@ -22101,7 +22094,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 3,
      "importance": 72
     },
     "theme_v": 3,
@@ -22340,7 +22333,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 3,
+     "force": 2,
      "importance": 36
     },
     "theme_v": 3,
@@ -22926,7 +22919,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 8
     },
     "coherence": "c0e2c74e4c49",
@@ -23222,7 +23215,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 16
     },
     "theme_v": 3,
@@ -23304,7 +23297,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 8
     },
     "theme_v": 3,
@@ -23628,7 +23621,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 3,
+     "force": 2,
      "importance": 16
     },
     "coherence": "5ef59fa14404",
@@ -23992,7 +23985,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 4
     },
     "theme_v": 3,
@@ -24965,7 +24958,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 20
     },
     "theme_v": 3,
@@ -25026,7 +25019,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 3,
+     "force": 2,
      "importance": 16
     },
     "theme_v": 3,
@@ -25422,7 +25415,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 3,
+     "force": 2,
      "importance": 8
     },
     "image": "https://i.f1g.fr/media/cms/1200x630_crop/2026/12/22/8b29a9cc7c1aec7f762ef9e58e84c0e2c628019bf0a135271c231a97e19ee09a.JPG",
@@ -25892,7 +25885,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 4
     },
     "theme_v": 3,
@@ -26363,7 +26356,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 3,
+     "force": 2,
      "importance": 8
     },
     "theme_v": 3,
@@ -26426,7 +26419,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 3,
+     "force": 2,
      "importance": 28
     },
     "theme_v": 3,
@@ -27365,9 +27358,9 @@
     "titre_court": "La Fed maintient le niveau de capital des grandes banques",
     "matiere_modele": "economie-entreprises",
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 8
     },
     "theme_v": 3,
@@ -27466,7 +27459,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 3,
+     "force": 2,
      "importance": 8
     },
     "coherence": "59e8e8181d09",
@@ -27570,7 +27563,7 @@
     "importance": "normale",
     "une": false,
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 4
@@ -28603,9 +28596,9 @@
     "importance": "normale",
     "une": false,
     "climat": {
-     "sens": "on",
+     "sens": "off",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 16
     },
     "coherence": "edfd4669eb21",
@@ -29657,7 +29650,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 4
     },
     "coherence": "659352d3967e",
@@ -29703,7 +29696,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 4
     },
     "coherence": "7d72b7742a81",
@@ -29749,7 +29742,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 4
     },
     "coherence": "8de9c23055f6",
@@ -29780,7 +29773,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 0
     },
     "coherence": "ac91a4c633a9",
@@ -30359,7 +30352,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 4
     },
     "theme_v": 3,
@@ -31192,7 +31185,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 12
     },
     "coherence": "c49fe87b9f61",
@@ -31635,7 +31628,7 @@
     "importance": "normale",
     "une": false,
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 8
@@ -32288,7 +32281,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 3,
      "importance": 16
     },
     "theme_v": 3,
@@ -32403,7 +32396,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 3,
      "importance": 8
     },
     "theme_v": 3,
@@ -32455,7 +32448,7 @@
     "titre_court": "Les sondages de la présidentielle 2027",
     "matiere_modele": "politique-institutions",
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 8
@@ -32743,7 +32736,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 8
     },
     "coherence": "afd14388df96",
@@ -34292,7 +34285,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 3,
+     "force": 2,
      "importance": 8
     },
     "climat_ia": true
@@ -34384,9 +34377,9 @@
     "une": false,
     "coherence": "67cf272dfca0",
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 8
     },
     "climat_ia": true
@@ -34900,7 +34893,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 4
     },
     "theme_v": 3,
@@ -34949,7 +34942,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 4
     },
     "climat_ia": true
@@ -35045,7 +35038,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 4
     },
     "climat_ia": true
@@ -35401,7 +35394,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 3,
+     "force": 2,
      "importance": 8
     },
     "climat_ia": true
@@ -35495,7 +35488,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 8
     },
     "image": "https://images.ctfassets.net/kftzwdyauwt9/Xdmtv5tdXIocz3bPm5yfj/5edcd08c885e9947fdc6349dfeedd7a9/honoring-human-rights-defenders-social.png?w=1600&h=900&fit=fill",
@@ -36188,7 +36181,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 8
     },
     "climat_ia": true
@@ -36592,7 +36585,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 4
     },
     "theme_v": 3,
@@ -36923,7 +36916,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 8
     },
     "coherence": "e42b9e6f86d9",
@@ -37496,7 +37489,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 24
     },
     "climat_ia": true
@@ -38142,7 +38135,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 3,
+     "force": 2,
      "importance": 52
     },
     "climat_ia": true
@@ -38803,7 +38796,7 @@
     "matiere_modele": "politique-institutions",
     "coherence": "87b67c29cb13",
     "climat": {
-     "sens": "on",
+     "sens": "off",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 12
@@ -38860,7 +38853,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 16
     },
     "theme_v": 3,
@@ -38960,7 +38953,7 @@
     "matiere_modele": "tech-numerique",
     "coherence": "e7f20afa2f2f",
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 8
@@ -39669,7 +39662,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 16
     },
     "theme_v": 3,
@@ -39704,7 +39697,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 0
     },
     "climat_ia": true
@@ -39735,7 +39728,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 0
     },
     "climat_ia": true
@@ -40114,7 +40107,7 @@
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
-     "force": 1,
+     "force": 2,
      "importance": 20
     },
     "theme_v": 3,
@@ -40329,7 +40322,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 3,
      "importance": 28
     },
     "theme_v": 3,
@@ -40447,7 +40440,7 @@
     "matiere_modele": "politique-institutions",
     "coherence": "b00c0e5fadf4",
     "climat": {
-     "sens": "off",
+     "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 40
@@ -41186,7 +41179,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 3,
+     "force": 2,
      "importance": 8
     },
     "theme_v": 3,
@@ -41732,7 +41725,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 16
     },
     "theme_v": 3,
@@ -42056,7 +42049,7 @@
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
-     "force": 2,
+     "force": 1,
      "importance": 0
     },
     "theme_v": 3,

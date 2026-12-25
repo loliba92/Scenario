@@ -15,32 +15,38 @@ def fiche(i, medias=10, sens=None, **kw):
 
 
 class ScoreTest(unittest.TestCase):
-    def test_le_temps_suit_le_degre_affiche(self):
+    def test_le_temps_est_l_image_de_la_note(self):
         for s in range(101):
-            g = c.temperature(s)
-            attendu = "⛈️" if g < 0 else "🌧️" if g < 9 else "⛅" if g < 18 else "🌤️" if g < 27 else "☀️"
+            attendu = "⛈️" if c.note(s) < 3 else "🌧️" if c.note(s) < 5 else "⛅" if c.note(s) == 5 else "🌤️" if c.note(s) < 8 else "☀️"
             self.assertEqual(c.meteo(s)[0], attendu, s)
-            self.assertEqual(c.sens(s), "risk off" if g < 9 else "neutre" if g < 18 else "risk on", s)
+            self.assertEqual(c.etiquette(s), "Inquiétant" if c.note(s) < 5 else "Partagé" if c.note(s) == 5 else "Rassurant", s)
 
-    def test_etiquettes_aux_seuils(self):
-        self.assertEqual([c.etiquette(s) for s in (0, 41, 42, 61, 62, 100)],
-                         ["Prudence", "Prudence", "Neutre", "Neutre", "Appétit pour le risque", "Appétit pour le risque"])
+    def test_la_note_d_une_nouvelle_suit_le_sens_et_la_force(self):
+        avis = [(s, f) for s, f in (("off", 3), ("off", 2), ("off", None), ("off", 1), ("on", 1), ("on", 2), ("on", 3))]
+        self.assertEqual([c.note_de({"climat": {"sens": s, "force": f}}) for s, f in avis], [1, 3, 3, 5, 5, 7, 9])
+        self.assertIsNone(c.note_de({}))
 
-    def test_tout_off_donne_0_et_tout_on_donne_100(self):
-        self.assertEqual(c.calculer([fiche(i, sens="off") for i in range(6)])["score"], 0)
-        bas = c.calculer([fiche(i, sens="off") for i in range(6)])
-        haut = c.calculer([fiche(i, sens="on") for i in range(6)])
-        self.assertEqual((bas["etiquette"], haut["score"], haut["etiquette"]), ("Prudence", 100, "Appétit pour le risque"))
+    def test_dix_nouvelles_un_peu_inquietantes_ne_valent_pas_dix_catastrophes(self):
+        # L'ancienne température donnait -10° dans les deux cas.
+        def notes(force):
+            fiches = [fiche(i, sens="off") for i in range(10)]
+            for f in fiches:
+                f["climat"]["force"] = force
+            return c.calculer(fiches)["score"]
+        self.assertEqual([notes(f) for f in (1, 2, 3)], [50, 30, 10])
 
-    def test_moyenne_ponderee_off_vaut_0_et_on_vaut_1(self):
-        # 3 sujets « on » et 2 sujets « off » de même poids : 3 / 5 = 60
+    def test_un_petit_ecart_ne_donne_pas_de_fleche(self):
+        self.assertEqual([c.ecart_net(36, a) for a in (None, 30, 46, 22)], [None, 0, -1, 2])
+
+    def test_moyenne_ponderee_off_vaut_3_et_on_vaut_7(self):
+        # 3 sujets à 7 et 2 sujets à 3, de même poids : 27 / 5 = 5,4
         fiches = [fiche(i, sens="on") for i in range(3)] + [fiche(i + 3, sens="off") for i in range(2)]
-        self.assertEqual(c.calculer(fiches)["score"], 60)
+        self.assertEqual(c.calculer(fiches)["score"], 54)
         self.assertEqual(c.calculer(fiches + [fiche(10, sens="off")])["score"], 50)      # 3 on, 3 off de même poids
 
     def test_un_sujet_tres_repris_pese_plus(self):
         fiches = [fiche(i, sens="on", medias=1) for i in range(5)] + [fiche(9, sens="off", medias=25)]
-        self.assertLess(c.calculer(fiches)["score"], 20)                  # 5 poids de 2 contre un poids de 50
+        self.assertLess(c.calculer(fiches)["score"], 40)
 
     def test_le_poids_est_l_importance_de_0_a_100(self):
         self.assertEqual([c.importance(fiche(i, medias=m)) for i, m in enumerate((0, 1, 5, 25, 40))], [0, 4, 20, 100, 100])   # plafonné à 25 médias
@@ -51,13 +57,13 @@ class ScoreTest(unittest.TestCase):
 
     def test_tous_les_sujets_comptent_quelle_que_soit_la_rubrique(self):
         fiches = [fiche(i, sens="off") for i in range(5)] + [fiche(9, sens="on", medias=25, domaine="politique-institutions")]
-        self.assertEqual(c.calculer(fiches)["score"], 33)                 # 100 sur 300 : toutes les rubriques comptent pareil
+        self.assertEqual(c.calculer(fiches)["score"], 43)                 # (5 × 40 × 3 + 100 × 7) / 300 : toutes les rubriques comptent pareil
 
     def test_culture_et_sport_hors_score(self):
         # 21 décembre 2026 : le décès d'un chanteur était cité parmi les moteurs du climat des marchés.
         fiches = [fiche(i, sens="off") for i in range(5)] + [fiche(9, sens="on", medias=25, domaine=d) for d in ("sport", "culture-divertissement")]
         r = c.calculer(fiches)
-        self.assertEqual(r["score"], 0)
+        self.assertEqual(r["score"], 30)
         self.assertFalse(any(f["id"] == "f9" for f in r["facteurs"]))
 
     def test_moteurs_les_plus_forts_d_abord(self):
@@ -71,11 +77,11 @@ class ScoreTest(unittest.TestCase):
             f["climat"]["force"] = 1
         fiches[4]["climat"]["sens"] = "on"
         fiches[4]["climat"]["force"] = 3
-        self.assertEqual(c.calculer(fiches)["score"], round(100 * 3 / 7))
+        self.assertEqual(c.calculer(fiches)["score"], 58)                 # quatre à 5, une à 9
 
     def test_un_sujet_sans_media_ne_pese_rien(self):
         fiches = [fiche(i, sens="off") for i in range(5)] + [fiche(9, sens="on", medias=0)]
-        self.assertEqual(c.calculer(fiches)["score"], 0)
+        self.assertEqual(c.calculer(fiches)["score"], 30)
 
     def test_trop_peu_de_sujets_pas_de_score(self):
         self.assertIsNone(c.calculer([fiche(i, sens="off") for i in range(c.MIN_FICHES - 1)]))
@@ -296,8 +302,8 @@ class HistoriqueTest(unittest.TestCase):
             for jour, sens in (("2026-12-09", "on"), ("2026-12-10", "off")):
                 don = {"genere_le": jour, "jours": {jour: [sujet(i, sens) for i in range(6)]}}
                 res = c.mettre_a_jour(don, journal=lambda *_: None, chemin=chemin)
-            self.assertEqual(res["score"], 0)
-            self.assertEqual(res["variation"], -100)
+            self.assertEqual(res["score"], 30)
+            self.assertEqual(res["variation"], -40)
             self.assertEqual(sorted(c.charger(chemin)["jours"]), ["2026-12-09", "2026-12-10"])
 
     def test_le_climat_du_jour_ne_compte_que_les_actualites_du_jour(self):
@@ -306,7 +312,7 @@ class HistoriqueTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             chemin = Path(d) / "climat.json"
             res = c.mettre_a_jour(don, journal=lambda *_: None, chemin=chemin)
-            self.assertEqual(res["score"], 0)                                   # la veille « on » ne compte pas
+            self.assertEqual(res["score"], 30)                                   # la veille « on » ne compte pas
             self.assertEqual(res["nb"], 6)
 
     def test_les_deux_cotes_sont_gardes_pour_l_ordinateur(self):
@@ -318,7 +324,7 @@ class HistoriqueTest(unittest.TestCase):
     def test_un_jour_trop_ancien_sort_de_la_fenetre(self):
         don = {"genere_le": "2026-12-10", "jours": {"2026-12-07": [sujet(i, "on") for i in range(6)], "2026-12-10": [sujet(i + 20, "off") for i in range(6)]}}
         with tempfile.TemporaryDirectory() as d:
-            self.assertEqual(c.mettre_a_jour(don, journal=lambda *_: None, chemin=Path(d) / "c.json")["score"], 0)
+            self.assertEqual(c.mettre_a_jour(don, journal=lambda *_: None, chemin=Path(d) / "c.json")["score"], 30)
 
     def test_sans_assez_de_sujets_rien_n_est_ecrit(self):
         with tempfile.TemporaryDirectory() as d:
@@ -339,8 +345,8 @@ class CourbeTest(unittest.TestCase):
             don = {"genere_le": "2026-12-08", "jours": {j: [sujet(i + n * 10, e) for i in range(6)] for n, (j, e) in enumerate((("2026-12-06", "on"), ("2026-12-07", "on"), ("2026-12-08", "off")))}}
             c.mettre_a_jour(don, journal=lambda *_: None, chemin=chemin)
             histo = c.charger(chemin)
-            self.assertEqual({j: v["score"] for j, v in histo["jours"].items()}, {"2026-12-06": 100, "2026-12-07": 100, "2026-12-08": 0})    # chaque jour pour lui-même
-            self.assertEqual([v["variation"] for v in histo["jours"].values()], [None, 0, -100])
+            self.assertEqual({j: v["score"] for j, v in histo["jours"].items()}, {"2026-12-06": 70, "2026-12-07": 70, "2026-12-08": 30})    # chaque jour pour lui-même
+            self.assertEqual([v["variation"] for v in histo["jours"].values()], [None, 0, -40])
 
     def test_le_bloc_contient_le_graphique_des_sept_jours(self):
         self.assertIn("<svg>7 jours</svg>", c.bloc_html(self.histo([30, 55, 70]), semaine="<svg>7 jours</svg>"))
@@ -353,28 +359,15 @@ class AffichageTest(unittest.TestCase):
     def test_bloc_page(self):
         h = c.bloc_html(self.HISTO)
         self.assertIn('id="climat"', h)
-        self.assertIn('title="Indice 34 sur 100">5°</p>', h)      # la note est affichée en degrés (demande du propriétaire)
-        self.assertIn("Risk off", h)
-        self.assertNotIn("Prudence", h)                        # un seul vocabulaire : risk off / neutre / risk on
-        self.assertIn("▼ 3°", h)
+        self.assertIn('aria-label="inquiète">▼</span>', h)
         self.assertIn("Conflit &amp; sanctions", h)
-        self.assertIn("risk off", h)
-        self.assertNotIn("sujets liés", h)                     # pas de décompte ni de phrase d'explication
-        self.assertNotIn("%</li>", h)
-        self.assertIn("Moteurs du jour", h)
+        self.assertIn("Ce qui fait la météo du jour", h)
+        self.assertNotIn("isk o", h)                            # « risk on / off » n'est plus écrit nulle part
+        self.assertNotIn("/10", h)                              # la note du jour ouvre la page : elle n'est pas répétée ici
         self.assertIn("Pas un conseil d&#x27;investissement", h)
-        self.assertIn('style="left:34%"', h)
 
     def test_sans_score_rien_n_est_affiche(self):
         self.assertEqual(c.bloc_html({"version": 1, "jours": {}}), "")
-        self.assertEqual(c.ligne_accueil({"version": 1, "jours": {}}), "")
-
-    def test_ligne_accueil_avec_libelle(self):
-        h = c.ligne_accueil(self.HISTO)
-        self.assertIn("La météo de l’actu", h)
-        self.assertIn("5°", h)
-        self.assertIn('href="climat.html"', h)
-
 
 
 class Glissant24hTest(unittest.TestCase):

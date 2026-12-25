@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Climat des nouvelles : un score de 0 à 100 tiré des actualités du jour (prudence ↔ appétit pour le risque).
+"""Climat des nouvelles : une note sur 10 tirée des actualités du jour (de très inquiétantes à très rassurantes).
 
 Principe : les faits deviennent des nouvelles, les nouvelles sont lues par les investisseurs, qui achètent ou vendent.
 On lit donc les nouvelles du jour. Ce n'est PAS une lecture des cours : c'est le climat qui peut les influencer.
@@ -18,14 +18,17 @@ import datetime as dt
 import hashlib
 import html
 import json
-import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 FICHIER = ROOT / "data" / "climat.json"
 JOURS_GARDES = 90
 MIN_FICHES = 5            # moins de fiches concernées : pas de score (trop fragile)
-SEUIL_PRUDENCE, SEUIL_APPETIT = 42, 61        # les bornes du temps variable (9° à 17°) : tempête et averses = risk off, éclaircies et soleil = risk on
+# Une seule échelle partout (décision du propriétaire, 25 décembre 2026) : une note de 0 à 10. Sous 5, les nouvelles inquiètent ; au-dessus, elles
+# rassurent. Le `score` interne est la note × 10 ; la note montrée est toujours un nombre entier, sans virgule (voir `note`).
+NOTES = {"off": {3: 1, 2: 3, 1: 5}, "on": {1: 5, 2: 7, 3: 9}}       # la note d'une nouvelle, d'après le sens et la force lus par le modèle
+SEUIL_INQUIET, SEUIL_RASSURE = 45, 55         # note affichée de 4 ou moins : inquiétant ; 5 : partagé ; 6 ou plus : rassurant
+ECART_NET = 10            # un point : un écart plus petit ne prouve rien (mesuré le 25 décembre 2026) : aucune flèche
 PLAFOND_MEDIAS = 25
 
 AVERTISSEMENT = "Lecture des nouvelles, pas des cours. Pas un conseil d'investissement."
@@ -36,16 +39,29 @@ def e(x) -> str:
 
 
 def etiquette(score: int) -> str:
-    if score < SEUIL_PRUDENCE:
-        return "Prudence"
-    if score > SEUIL_APPETIT:
-        return "Appétit pour le risque"
-    return "Neutre"
+    if score < SEUIL_INQUIET:
+        return "Inquiétant"
+    if score >= SEUIL_RASSURE:
+        return "Rassurant"
+    return "Partagé"
 
 
-def sens(score: int) -> str:
-    """Nom courant de la lecture : risk off / neutre / risk on."""
-    return {"Prudence": "risk off", "Neutre": "neutre", "Appétit pour le risque": "risk on"}[etiquette(score)]
+def note_de(it: dict) -> int | None:
+    """La note d'une nouvelle, de 1 (très inquiétante) à 9 (très rassurante) ; 5 : neutre ou partagée. None si elle n'est pas classée."""
+    c = it.get("climat") or {}
+    return NOTES[c["sens"]][_force(c.get("force")) or 2] if c.get("sens") in NOTES else None
+
+
+def cote_de(it: dict) -> str:
+    """« off » (inquiète), « on » (rassure) ou « n » (neutre, note 5)."""
+    n = note_de(it)
+    return "n" if n in (None, 5) else "off" if n < 5 else "on"
+
+
+def moyenne(fiches: list[dict]) -> int | None:
+    """Le seul calcul du site : la moyenne des notes (× 10), chaque nouvelle comptant selon sa reprise par les médias."""
+    total = sum(map(importance, fiches))
+    return round(10 * sum(note_de(it) * importance(it) for it in fiches) / total) if total else None
 
 
 import re
@@ -105,7 +121,7 @@ def _compter(texte: str, mots: list[str]) -> tuple[int, list[str]]:
 # Domaines hors périmètre : un sujet de science, de sport ou de culture ne compte que s'il a un ancrage marché ou business clair
 # (un télescope : hors score ; une entreprise spatiale qui perd un contrat : comptée). La géopolitique seule ne suffit pas.
 DOMAINES_HORS_PERIMETRE = {"sciences-environnement", "culture-divertissement", "sport"}
-# Culture et sport : jamais de bande ni de mention risk off / risk on sur la carte, l'image ou la publication (20 décembre 2026 :
+# Culture et sport : jamais de bande ni de note sur la carte, l'image ou la publication (20 décembre 2026 :
 # « Risk off » sous le décès d'un dessinateur de bande dessinée n'a pas de sens pour un lecteur).
 SANS_BANDE = {"culture-divertissement", "sport"}
 
@@ -161,11 +177,10 @@ def sens_du_texte(titre: str, resume: str = "", domaine: str = "") -> dict | Non
     return {"sens": sens, "portee": lu["portee"], "facteur": ", ".join((lu["mots_on"] if sens == "on" else lu["mots_off"])[:3])}
 
 
-# --- Règle du propriétaire (11 décembre 2026) : chaque actualité reçoit un poids de 0 à 100 (sa reprise par les médias) et un sens 1 (« risk on »)
-# ou 0 (« risk off ») ; le score est la moyenne pondérée de toutes les actualités de la fenêtre. Aucun filtre par rubrique ni par mot. ---
+# --- Chaque actualité reçoit une note (NOTES) et un poids de 0 à 100 (sa reprise par les médias) ; la note d'un jour ou d'un domaine est leur moyenne pondérée. ---
 MODELE = "deepseek/deepseek-v4-flash"     # modèle par défaut du dépôt (CLAUDE.md) ; jamais Claude par défaut
 CACHE_IA = ROOT / "data" / "climat-ia.json"
-VERSION_AVIS = 2                          # les avis d'une version plus ancienne (avec « neutre ») sont refaits
+VERSION_AVIS = 3                          # les avis d'une version plus ancienne (avant la note sur 10) sont refaits
 MAX_PAR_PASSAGE = 250                     # garde-fou de coût : au plus 250 sujets soumis au modèle par passage (≈ 0,005 $)
 TAILLE_LOT = 20
 FENETRE_JOURS = 1                         # « climat du jour » : les actualités du jour seulement (demande du propriétaire, 22 décembre 2026 ; 3 auparavant)
@@ -185,9 +200,10 @@ def prompt_ia(lot: list[dict]) -> str:
     blocs = "\n".join(f'- id={it["id"]} | {it.get("titre_fr") or it["titre"]} | {(it.get("en_clair") or "")[:300]}' for it in lot)
     return ("Pour chaque sujet d'actualité ci-dessous, dis si la nouvelle est plutôt rassurante et favorable (\"on\" : appétit pour le risque ; "
             "détente, accord, croissance, bonne nouvelle) ou plutôt inquiétante (\"off\" : prudence ; conflit, tension, crise, violence, deuil, "
-            "mauvaise nouvelle économique). Tranche toujours : une seule réponse, \"on\" ou \"off\". En cas de doute, réponds \"off\".\n"
-            "Donne aussi la \"force\" du sens choisi : 1 = léger (la nouvelle penche à peine de ce côté), 2 = net, 3 = fort "
-            "(la nouvelle est franchement rassurante ou franchement alarmante pour les investisseurs).\n\n"
+            "mauvaise nouvelle économique). Une seule réponse, \"on\" ou \"off\". Juge l'effet de la nouvelle sur le public, jamais un parti ou une personne ; "
+            "une frappe ou une attaque inquiète toujours, quel que soit le camp qui la mène.\n"
+            "Donne aussi la \"force\" : 1 = neutre, partagé ou sans effet (nomination, rencontre, annonce, résultat scientifique, et tout ce qui te fait hésiter), "
+            "2 = net, 3 = fort (guerre, attentat, catastrophe, crise grave ; ou paix, accord majeur, fin d'une crise).\n\n"
             "Sujets :\n" + blocs +
             '\n\nRéponds uniquement en JSON : {"items":[{"id":"…","sens":"on|off","force":1}]} avec l\'id recopié à l\'identique.')
 
@@ -254,20 +270,10 @@ def _sens_mots_cles(it: dict) -> dict | None:
     return {"sens": sens, "facteur": ", ".join((lu["mots_on"] if sens == "on" else lu["mots_off"])[:3])}
 
 
-POSITIONS = {"off": {1: 40, 2: 27, 3: 12}, "on": {1: 60, 2: 73, 3: 88}}     # point de la bande : plus la force est grande, plus il s'éloigne du milieu
-
-
 def position_risque(it: dict) -> int | None:
-    """Où placer le point d'une actualité sur la bande bleue (risk off, 0) → rouge (risk on, 100) de son image : d'après le sens ET la force
-    (1 à 3) donnés par le modèle de lecture. None si l'actualité ne compte pas ou si la force n'est pas connue : mieux vaut pas de bande
-    qu'un point sans mesure."""
-    if it.get("domaine") in SANS_BANDE:
-        return None
-    c = it.get("climat") or {}
-    force = _force(c.get("force"))
-    if c.get("sens") not in ("on", "off") or force is None:
-        return None
-    return POSITIONS[c["sens"]][force]
+    """Où placer le point d'une actualité sur la bande « inquiète → rassure » (0 à 100) : sa note. None en culture et en sport, ou sans avis."""
+    n = None if it.get("domaine") in SANS_BANDE else note_de(it)
+    return None if n is None else n * 10
 
 
 def classer(fiches: list[dict], cache: dict | None = None, corrections: dict | None = None) -> int:
@@ -298,46 +304,33 @@ def classer(fiches: list[dict], cache: dict | None = None, corrections: dict | N
 
 
 def calculer(fiches: list[dict], une: str | None = None) -> dict | None:
-    """Score : moyenne pondérée des actualités (« off » = 0, « on » = 1, poids = importance de 0 à 100 × force de 1 à 3), hors culture
-    et sport ; None s'il y en a trop peu. `une` : l'actualité de tête de l'accueil, toujours citée parmi les moteurs si elle compte dans le score."""
-    pesees = []
-    for it in fiches:
-        c = it.get("climat")
-        if not c or c.get("sens") not in ("on", "off") or it.get("incoherent") or it.get("doublon_de"):
-            continue
-        if it.get("domaine") in SANS_BANDE:         # culture et sport ne font pas la météo des marchés (21 décembre 2026 : un décès de chanteur cité en moteur)
-            continue
-        # Poids : importance (reprise par les médias) × force de l'effet marché (1 à 3, 1 si inconnue). Un fait divers très repris
-        # mais sans effet marché ne passe plus devant une frappe sur une infrastructure ou une décision de banque centrale.
-        poids = c.get("importance", importance(it)) * (_force(c.get("force")) or 1)
-        if poids > 0:
-            pesees.append((it, c, poids))
+    """Score : la moyenne des notes (voir `moyenne`), hors culture et sport ; None s'il y a trop peu d'actualités.
+    `une` : l'actualité de tête de l'accueil, toujours citée parmi les moteurs si elle compte dans le score."""
+    pesees = [it for it in fiches if note_de(it) is not None and importance(it) and not it.get("incoherent") and not it.get("doublon_de")
+              and it.get("domaine") not in SANS_BANDE]         # culture et sport ne font pas la météo (21 décembre 2026 : un décès de chanteur cité en moteur)
     if len(pesees) < MIN_FICHES:
         return None
-    total = sum(p for _, _, p in pesees)
-    score = max(0, min(100, round(100 * sum(p for _, c, p in pesees if c["sens"] == "on") / total)))
-    # Moteurs cités : les actualités les plus importantes pour les marchés, d'abord par force de l'effet (3 → 1), puis par poids.
-    pesees.sort(key=lambda x: (-(_force(x[1].get("force")) or 1), -x[2]))
-    # Les sujets qui pèsent le plus dans le sens du résultat : prudence → les « off », appétit → les « on », neutre → les plus lourds de chaque côté.
-    cote = "off" if score < SEUIL_PRUDENCE else "on" if score > SEUIL_APPETIT else "les deux"
+    total, score = sum(map(importance, pesees)), moyenne(pesees)
+    # Moteurs cités : les nouvelles les plus tranchées d'abord, puis les plus reprises. Les nouvelles neutres ne font pas la météo.
+    pesees.sort(key=lambda it: (-abs(note_de(it) - 5), -importance(it)))
+    de = {k: [it for it in pesees if cote_de(it) == k] for k in ("off", "on")}
+    cote = "off" if score < SEUIL_INQUIET else "on" if score >= SEUIL_RASSURE else "les deux"
     if cote == "les deux":
-        choisis = [x for x in pesees if x[1]["sens"] == "off"][:2] + [x for x in pesees if x[1]["sens"] == "on"][:2]
-        choisis.sort(key=lambda x: (-(_force(x[1].get("force")) or 1), -x[2]))
+        choisis = [it for it in pesees if it in de["off"][:2] + de["on"][:2]]
     else:
-        # Deux moteurs dans le sens du résultat et le plus lourd en face : la météo dit aussi ce qui la retient (25 décembre 2026 : la prière du
+        # Deux moteurs dans le sens du résultat et le plus repris en face : la météo dit aussi ce qui la retient (25 décembre 2026 : la prière du
         # pape, première à l'accueil, n'apparaissait nulle part). Rien en face : trois dans le même sens.
-        en_face = sorted((x for x in pesees if x[1]["sens"] != cote), key=lambda x: -x[2])[:1]
-        choisis = [x for x in pesees if x[1]["sens"] == cote][:3 - len(en_face)] + en_face
-    tete = next((x for x in pesees if x[0]["id"] == une), None)
+        en_face = sorted(de["on" if cote == "off" else "off"], key=lambda it: -importance(it))[:1]
+        choisis = de[cote][:3 - len(en_face)] + en_face
+    tete = next((it for it in pesees if it["id"] == une), None)
     if tete and tete not in choisis:                  # elle prend la place du dernier moteur de son sens
-        rang = max((n for n, x in enumerate(choisis) if x[1]["sens"] == tete[1]["sens"]), default=len(choisis) - 1)
-        choisis[rang] = tete
-    facteurs = [{"id": it["id"], "titre": it.get("titre_fr") or it["titre"], "sens": c["sens"], "facteur": c.get("facteur", ""),
-                 "part": round(100 * p / total)} for it, c, p in choisis]
-    # Les deux côtés (les trois plus lourds de chacun), montrés côte à côte sur ordinateur.
-    pesees = choisis + [x for x in pesees if x not in choisis]      # sur ordinateur, les moteurs cités sur téléphone viennent en premier
-    cotes = {k: [it.get("titre_fr") or it["titre"] for it, c, _ in pesees if c["sens"] == k][:3] for k in ("off", "on")}
-    return {"score": score, "etiquette": etiquette(score), "nb": len(pesees), "cote": cote, "facteurs": facteurs, "cotes": cotes}
+        rang = max((n for n, it in enumerate(choisis) if cote_de(it) == cote_de(tete)), default=len(choisis) - 1)
+        choisis = choisis[:max(rang, 0)] + [tete] + choisis[max(rang, 0) + 1:]
+    facteurs = [{"id": it["id"], "titre": it.get("titre_fr") or it["titre"], "sens": cote_de(it), "facteur": it["climat"].get("facteur", ""),
+                 "part": round(100 * importance(it) / total)} for it in choisis]
+    # Les deux côtés (les trois premiers de chacun), montrés côte à côte sur ordinateur ; les moteurs cités sur téléphone viennent en premier.
+    cotes = {k: [it.get("titre_fr") or it["titre"] for it in choisis + [x for x in pesees if x not in choisis] if cote_de(it) == k][:3] for k in de}
+    return {"score": score, "etiquette": etiquette(score), "nb": len(pesees), "cote": cote, "facteurs": facteurs, "cotes": cotes, "sur": 10}
 
 
 def charger(chemin: Path | None = None) -> dict:
@@ -421,7 +414,7 @@ def mettre_a_jour(donnees: dict, journal=print, ecrire: bool = True, chemin: Pat
                 journal(f"Climat des nouvelles : avis du modèle sur {n_ia} sujet(s)")
                 if ecrire:
                     fichier_ia.write_text(json.dumps(cache, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        for j in donnees["jours"]:                      # l'étiquette « risk on / risk off » de chaque carte
+        for j in donnees["jours"]:                      # la note de chaque carte
             classer([it for it in donnees["jours"][j] if not it.get("incoherent") and not it.get("doublon_de")], cache, corrections)
         du_jour = None
         for j in sorted(donnees["jours"]):
@@ -436,7 +429,8 @@ def mettre_a_jour(donnees: dict, journal=print, ecrire: bool = True, chemin: Pat
                 journal(f"Climat des nouvelles : {res['score']}/100 — {res['etiquette']} ({res['nb']} actualités pondérées, fenêtre de {FENETRE_JOURS} jours)")
         precedent = None
         for j in sorted(histo["jours"]):         # variation d'un jour sur l'autre, recalculée sur tout l'historique
-            histo["jours"][j]["variation"] = None if precedent is None else histo["jours"][j]["score"] - histo["jours"][precedent]["score"]
+            avant, ici = histo["jours"].get(precedent), histo["jours"][j]          # jamais d'écart entre l'ancienne échelle et la note sur 10
+            ici["variation"] = None if avant is None or avant.get("sur") != ici.get("sur") else ici["score"] - avant["score"]
             precedent = j
         histo["jours"] = {j: histo["jours"][j] for j in sorted(histo["jours"])[-JOURS_GARDES:]}
         if ecrire and histo["jours"]:
@@ -458,20 +452,16 @@ def dernier(histo: dict | None = None) -> tuple[str, dict] | None:
 MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
 
 
-TITRES_LISTE = {"off": "Moteurs du jour", "on": "Moteurs du jour", "les deux": "Moteurs du jour"}
-
-
 def _jour_court(iso: str) -> str:
     return f"{int(iso[8:10])} {MOIS[int(iso[5:7]) - 1]}"
 
 
-# Le temps se lit sur le degré AFFICHÉ : sous 0° tempête, 0 à 8° averses, 9 à 17° variable, 18 à 26° éclaircies, 27° et plus grand soleil. Les bornes
-# de score suivent ces degrés (25 décembre 2026 : 8° donnait tantôt des averses, tantôt un temps variable).
-# Bulletin météo des marchés, même découpage que la carte « Climat du jour » de On rembobine (actualite.py, METEO du lecteur).
-METEO = [(22, "⛈️", "Tempête sur l’actualité", "Les nouvelles sont très inquiétantes."),
-         (42, "🌧️", "Averses sur l’actualité", "Les nouvelles inquiètent plus qu’elles ne rassurent."),
-         (62, "⛅", "Temps variable", "Les nouvelles sont partagées entre inquiétude et espoir."),
-         (82, "🌤️", "Éclaircies sur l’actualité", "Les nouvelles rassurent plus qu’elles n’inquiètent."),
+# Le temps est l'image de la note affichée : 0 à 2 tempête, 3 et 4 averses, 5 variable, 6 et 7 éclaircies, 8 à 10 grand soleil.
+# Même découpage dans « On rembobine » (actualite.py, METEO du lecteur).
+METEO = [(25, "⛈️", "Tempête sur l’actualité", "Les nouvelles sont très inquiétantes."),
+         (45, "🌧️", "Averses sur l’actualité", "Les nouvelles inquiètent plus qu’elles ne rassurent."),
+         (55, "⛅", "Temps variable", "Les nouvelles sont partagées entre inquiétude et espoir."),
+         (75, "🌤️", "Éclaircies sur l’actualité", "Les nouvelles rassurent plus qu’elles n’inquiètent."),
          (101, "☀️", "Grand soleil", "Les nouvelles sont très rassurantes.")]
 
 
@@ -488,18 +478,23 @@ def photo_meteo(score: int) -> tuple[str, str]:
     return f"assets/meteo/{fichier}.jpg", auteur
 
 
-def temperature(score: int) -> int:
-    """Le score en degrés : 0 donne -10°, 100 donne 35° (demande du propriétaire, 23 décembre 2026)."""
-    return math.floor(max(0, min(100, int(score))) * 0.45 - 10 + 0.5)      # même arrondi que les pages (Math.round)
+SUR_10 = '<i style="font:500 max(.4em,.66rem) Inter,sans-serif;letter-spacing:0;opacity:.65">/10</i>'        # petit rappel de l'échelle, après chaque note
 
 
-def ecart_degres(score: int, variation: int | None) -> int:
-    """Degrés gagnés ou perdus depuis la veille : la différence des deux températures affichées."""
-    return temperature(score) - temperature(score - (variation or 0))
+def note(score: int | None) -> int | str:
+    """La note montrée : un nombre entier de 0 à 10 (demande du propriétaire : pas de virgule), même arrondi que les pages ; un tiret sans mesure."""
+    return "–" if score is None else (score + 5) // 10
 
 
-def degres(score: int) -> str:
-    return f"{temperature(score)}°".replace("-", "−")
+def note_html(score: int) -> str:
+    return f"{note(score)}{SUR_10}"
+
+
+def ecart_net(score: int, avant: int | None) -> int | None:
+    """L'écart entre deux notes affichées, en points ; 0 s'il est trop petit pour vouloir dire quelque chose ; None sans point de comparaison."""
+    if avant is None:
+        return None
+    return note(score) - note(avant) if abs(score - avant) >= ECART_NET else 0
 
 
 def meteo(score: int) -> tuple[str, str, str]:
@@ -509,74 +504,22 @@ def meteo(score: int) -> tuple[str, str, str]:
 
 
 def bloc_html(histo: dict | None = None, prefixe: str = "", semaine: str = "") -> str:
-    """Bloc de la page Climat : jauge, sens, trois facteurs, avertissement. Vide s'il n'y a pas de score.
-    `prefixe` précède les liens vers les actualités (« actualite.html » quand le bloc est sur une autre page) ; `semaine` : le graphique des 7 jours."""
+    """Second bloc de la page Climat : le graphique des 7 jours et ce qui fait la météo du jour. La note du jour n'y est pas répétée (elle ouvre la page).
+    `prefixe` précède les liens vers les actualités (« actualite.html » quand le bloc est sur une autre page). Vide sans score."""
     d = dernier(histo)
     if not d:
         return ""
-    _, r = d
-    s = r["score"]
-    var = ecart_degres(s, r.get("variation"))
-    texte_var = "=" if not var else f'{"▲" if var > 0 else "▼"} {abs(var)}°'
-    fac = "".join(
-        f'<li class="cl-f"><span class="cl-s {"cl-bas" if f["sens"] == "off" else "cl-haut"}">{"risk off" if f["sens"] == "off" else "risk on"}</span>'
-        f'<a href="{e(prefixe)}#n-{e(f["id"])}">{e(f["titre"])}</a></li>' for f in r.get("facteurs", []))
+    signes = {"off": ("cl-bas", "▼", "inquiète"), "on": ("cl-haut", "▲", "rassure"), "n": ("", "•", "neutre")}
+    fac = "".join(f'<li class="cl-f"><span class="cl-s {classe}" role="img" aria-label="{mot}">{signe}</span><a href="{e(prefixe)}#n-{e(f["id"])}">{e(f["titre"])}</a></li>'
+                  for f in d[1].get("facteurs", []) for classe, signe, mot in [signes.get(f["sens"], signes["n"])])
     return ('<section class="actu-bloc cl-bloc" id="climat" aria-labelledby="t-cl"><div class="wrap">'
-            '<h2 class="actu-label" id="t-cl">La température du jour<span class="actu-fen"> · toutes les actualités</span></h2>'
-            '<div class="cl-carte">'
-            f'<div class="cl-meteo cl-photo"><img class="cl-fond" src="{photo_meteo(s)[0]}" alt="" width="1000" height="1000" decoding="async">'
-            f'<span class="cl-ico" aria-hidden="true">{meteo(s)[0]}</span><p class="cl-temp" title="Indice {s} sur 100">{degres(s)}</p><div class="cl-txt"><p class="cl-mt">{e(meteo(s)[1])}</p>'
-            f'<p class="cl-mp">{e(meteo(s)[2])}</p></div><span class="cl-credit">Photo\u00a0: {e(photo_meteo(s)[1])} / Pexels</span></div>'
-            f'<div class="cl-tete">'
-            f'<span class="cl-sens cl-sens-{"off" if s < SEUIL_PRUDENCE else "on" if s > SEUIL_APPETIT else "n"}">{e(sens(s).capitalize())}</span>'
-            f'<span class="cl-var" title="Variation depuis la veille">{texte_var} <i>24 h</i></span></div>'
-            f'<div class="cl-jauge" role="img" aria-label="{temperature(s)} degrés, {e(sens(s))}"><span class="cl-zone cl-z1"></span><span class="cl-zone cl-z2"></span>'
-            f'<span class="cl-zone cl-z3"></span><span class="cl-repere" style="left:{s}%"></span></div>'
-            '<div class="cl-echelle"><span>Risk off</span><span>Neutre</span><span>Risk on</span></div>'
-            + semaine + (f'<p class="cl-q">{e(TITRES_LISTE.get(r.get("cote"), TITRES_LISTE["off"]))}</p><ul class="cl-liste">{fac}</ul>' if fac else "")
-            + f'<p class="cl-avert">{e(AVERTISSEMENT)}</p>'
-            '</div></div></section>')
-
-
-def ligne_accueil(histo: dict | None = None) -> str:
-    """Ligne de l'encadré « L'actualité » de l'accueil, ou ""."""
-    d = dernier(histo)
-    if not d:
-        return ""
-    _, r = d
-    return (f'<a class="ach-climat" href="climat.html"><span class="ach-cl-l">La météo de l’actu</span> '
-            f'<span class="ach-cl-ico" aria-hidden="true">{meteo(r["score"])[0]}</span> <strong>{e(sens(r["score"]).capitalize())}</strong> <span class="ach-cl-n">{degres(r["score"])}</span></a>')
+            '<h2 class="actu-label" id="t-cl">7 jours d’actu</h2><div class="cl-carte">'
+            + semaine + (f'<p class="cl-q">Ce qui fait la météo du jour</p><ul class="cl-liste">{fac}</ul>' if fac else "")
+            + f'<p class="cl-avert">{e(AVERTISSEMENT)}</p></div></div></section>')
 
 
 CSS = """  /* ---- Climat des nouvelles ---- */
   .cl-carte{ background:var(--surface); border:1px solid var(--line,rgba(255,255,255,.08)); border-radius:14px; padding:18px 20px 16px; max-width:760px; }
-  .cl-meteo{ display:flex; align-items:center; gap:14px; margin:0 0 12px; }
-  .cl-meteo{ flex-wrap:wrap; row-gap:6px; } .cl-txt{ flex:1 0 100%; }
-  .cl-temp{ margin:0; font:700 5.2rem/1 "Fraunces",Georgia,serif; color:#fff; font-variant-numeric:tabular-nums; text-shadow:0 2px 14px rgba(0,0,0,.6); }
-  .cl-photo{ position:relative; overflow:hidden; isolation:isolate; margin:-18px -20px 14px; padding:34px 20px 30px; border-radius:14px 14px 0 0; min-height:150px; }
-  .cl-fond{ position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover; }
-  .cl-photo::before{ content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,rgba(10,9,7,.82),rgba(10,9,7,.45) 70%,rgba(10,9,7,.3)); }
-  .cl-photo .cl-mt{ color:#fff; } .cl-photo .cl-mp{ color:rgba(255,255,255,.85); }
-  .cl-credit{ position:absolute; right:10px; bottom:6px; font-family:"JetBrains Mono",monospace; font-size:.56rem; color:rgba(255,255,255,.7); }
-  .cl-ico{ font-size:3rem; line-height:1; filter:drop-shadow(0 4px 14px rgba(0,0,0,.35)); animation:cl-flotte 6s ease-in-out infinite; }
-  @keyframes cl-flotte{ 50%{ transform:translateY(-4px); } }
-  @media (prefers-reduced-motion:reduce){ .cl-ico{ animation:none; } }
-  .cl-mt{ margin:0; font-family:"Fraunces",Georgia,serif; font-size:1.35rem; font-weight:600; color:var(--paper); line-height:1.2; }
-  .cl-mp{ margin:2px 0 0; color:var(--paper-dim); }
-  .cl-tete{ display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }
-  .cl-note b{ font-family:"Fraunces",Georgia,serif; font-size:2.4rem; font-weight:600; line-height:1; color:var(--paper); }
-  .cl-note span{ font-family:"JetBrains Mono",monospace; font-size:.8rem; color:var(--paper-dim); margin-left:3px; }
-  .cl-sens{ font-size:1.15rem; font-weight:700; letter-spacing:-.01em; }
-  .cl-sens-off{ color:#7fa9dc; } .cl-sens-on{ color:var(--gold); } .cl-sens-n{ color:var(--paper); }
-  .cl-var{ font-family:"JetBrains Mono",monospace; font-size:.8rem; color:var(--paper-dim); } .cl-var i{ font-style:normal; font-size:.66rem; letter-spacing:.08em; }
-  .cl-ro{ color:var(--paper-dim); }
-  .cl-jauge{ position:relative; display:flex; height:10px; margin:14px 0 6px; border-radius:6px; overflow:hidden; }
-  .cl-zone{ display:block; height:100%; }
-  .cl-z1{ width:42%; background:color-mix(in srgb,var(--paper-dim) 35%,var(--surface-2)); }
-  .cl-z2{ width:20%; background:color-mix(in srgb,var(--paper-dim) 18%,var(--surface-2)); }
-  .cl-z3{ width:38%; background:color-mix(in srgb,var(--gold) 42%,var(--surface-2)); }
-  .cl-repere{ position:absolute; top:-3px; bottom:-3px; width:4px; margin-left:-2px; background:var(--paper); border-radius:2px; box-shadow:0 0 0 2px var(--surface); }
-  .cl-echelle{ display:flex; justify-content:space-between; font-family:"JetBrains Mono",monospace; font-size:.62rem; letter-spacing:.06em; text-transform:uppercase; color:var(--paper-dim); }
   .cl-q{ font-family:"JetBrains Mono",monospace; font-size:.66rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); margin:16px 0 6px; }
   .cl-jours{ display:flex; margin:2px 0 4px; } .cl-jours > div{ flex:1 1 auto; }
   .cl-jours b{ display:block; font:700 2.5rem/1.1 "Fraunces",Georgia,serif; color:var(--paper); }
@@ -587,8 +530,7 @@ CSS = """  /* ---- Climat des nouvelles ---- */
   .cl-f{ display:flex; gap:8px; align-items:baseline; }
   .cl-f a{ color:var(--paper); text-decoration:none; }
   .cl-f a:hover{ color:var(--gold); }
-  .cl-s{ font-family:"JetBrains Mono",monospace; font-size:.6rem; letter-spacing:.04em; text-transform:uppercase; padding:1px 0; width:4.6rem; text-align:center; border-radius:4px; flex:none; border:1px solid var(--paper-dim); color:var(--paper-dim); }
-  .cl-haut{ border-color:var(--gold); color:var(--gold); }
+  .cl-s{ flex:none; color:var(--paper-dim); } .cl-bas{ color:#7fa9dc; } .cl-haut{ color:var(--gold); }
   .cl-avert{ margin:14px 0 0; font-size:.78rem; color:var(--paper-dim); line-height:1.45; }
-  @media (max-width:520px){ .cl-carte{ padding:16px 14px 14px; } .cl-photo{ margin:-16px -14px 14px; padding-inline:14px; } .cl-note b{ font-size:2rem; } }
+  @media (max-width:520px){ .cl-carte{ padding:16px 14px 14px; } }
 """

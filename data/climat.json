@@ -375,8 +375,8 @@
    "variation": 25
   },
   "2026-12-19": {
-   "score": 18,
-   "etiquette": "Prudence",
+   "score": 38,
+   "etiquette": "Inquiétant",
    "nb": 24,
    "cote": "off",
    "facteurs": [
@@ -385,82 +385,84 @@
      "titre": "L'administration Trump approuve la vente d'armes à Israël pour près de 7 milliards de dollars",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 15
+     "part": 10
     },
     {
-     "id": "germany-and-the-afd-when-the-firewall-collapses",
-     "titre": "En Allemagne, la montée de l'AfD montre que le « cordon sanitaire » politique s'effrite",
+     "id": "trump-threatens-to-pull-troops-from-south-korea-presses-seou",
+     "titre": "Trump menace de retirer les troupes américaines de Corée du Sud",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 2
+     "part": 5
     },
     {
-     "id": "urgent-trump-says-he-may-meet-n-korean-leader-kim-jong-un-ne",
-     "titre": "Trump dit qu'il pourrait rencontrer le dirigeant nord-coréen Kim Jong-un l'année prochaine",
+     "id": "budgets-2027-les-deux-textes-definitivement-adoptes-apres-le",
+     "titre": "Budget 2027 adopté définitivement par le Parlement",
      "sens": "on",
      "facteur": "avis du modèle",
-     "part": 3
+     "part": 7
     }
    ],
    "cotes": {
     "off": [
      "L'administration Trump approuve la vente d'armes à Israël pour près de 7 milliards de dollars",
-     "En Allemagne, la montée de l'AfD montre que le « cordon sanitaire » politique s'effrite",
+     "Trump menace de retirer les troupes américaines de Corée du Sud",
      "Luigi Mangione condamné à 35 ans de prison pour le meurtre d’un patron d’assurance à New York"
     ],
     "on": [
-     "Trump dit qu'il pourrait rencontrer le dirigeant nord-coréen Kim Jong-un l'année prochaine",
-     "Des États allemands votent pour explorer une interdiction du parti d'extrême droite AfD",
-     "Le Haut Conseil des finances publiques juge crédible l'objectif de 5 % de déficit en 2027"
+     "Budget 2027 adopté définitivement par le Parlement",
+     "Présidentielle 2027 : la candidature de David Lisnard rebat les cartes dans la fonction publique",
+     "Trump dit qu'il pourrait rencontrer le dirigeant nord-coréen Kim Jong-un l'année prochaine"
     ]
    },
-   "variation": -20
+   "sur": 10,
+   "variation": null
   },
   "2026-12-20": {
-   "score": 10,
-   "etiquette": "Prudence",
+   "score": 37,
+   "etiquette": "Inquiétant",
    "nb": 23,
    "cote": "off",
    "facteurs": [
-    {
-     "id": "la-roumanie-accuse-la-russie-apres-des-frappes-de-drones-con",
-     "titre": "La Roumanie monte au créneau après des attaques de drones en mer Noire",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 18
-    },
     {
      "id": "golan-syrien-la-mort-de-quatre-casques-bleus-ravive-les-tens",
      "titre": "Quatre Casques bleus tués par des tirs israéliens dans le Golan",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 7
+     "part": 4
+    },
+    {
+     "id": "newborn-dies-from-extreme-cold-as-storms-batter-displacement",
+     "titre": "Un nouveau-né meurt de froid dans un camp de déplacés à Gaza",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 2
     },
     {
      "id": "three-people-survive-strike-on-drug-boat-in-pacific-u-s-mili",
      "titre": "L'armée américaine frappe un bateau de drogue dans le Pacifique, trois survivants",
      "sens": "on",
      "facteur": "avis du modèle",
-     "part": 3
+     "part": 5
     }
    ],
    "cotes": {
     "off": [
-     "La Roumanie monte au créneau après des attaques de drones en mer Noire",
      "Quatre Casques bleus tués par des tirs israéliens dans le Golan",
-     "Un nouveau-né meurt de froid dans un camp de déplacés à Gaza"
+     "Un nouveau-né meurt de froid dans un camp de déplacés à Gaza",
+     "Le Premier ministre israélien Eisenkot promet de ne pas céder face aux manifestations violentes"
     ],
     "on": [
      "L'armée américaine frappe un bateau de drogue dans le Pacifique, trois survivants",
      "Trois structures liées aux Frères musulmans dissoutes en Seine-Saint-Denis",
-     "L'Open Home Foundation défend la confidentialité dans la maison connectée"
+     "La Commission européenne inflige une amende record de 1,91 milliard d'euros à TikTok"
     ]
    },
-   "variation": -8
+   "sur": 10,
+   "variation": -1
   },
   "2026-12-21": {
-   "score": 19,
-   "etiquette": "Prudence",
+   "score": 35,
+   "etiquette": "Inquiétant",
    "nb": 57,
    "cote": "off",
    "facteurs": [
@@ -469,14 +471,14 @@
      "titre": "L'Ukraine affirme que ses frappes sur le pont de Crimée ont totalement interrompu le trafic ferroviaire",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 14
+     "part": 9
     },
     {
      "id": "ultra-droite-djihadisme-nihilisme-poison-ce-que-l-on-sait-du",
      "titre": "Deux jeunes mis en examen pour un projet d'attentat visant notamment La France insoumise",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 8
+     "part": 6
     },
     {
      "id": "openai-affirme-que-son-ia-a-demontre-la-conjecture-de-birch-",
@@ -490,7 +492,7 @@
     "off": [
      "L'Ukraine affirme que ses frappes sur le pont de Crimée ont totalement interrompu le trafic ferroviaire",
      "Deux jeunes mis en examen pour un projet d'attentat visant notamment La France insoumise",
-     "Soudan : des dizaines de morts, dont des enfants, dans une frappe de drone sur un camp"
+     "Plusieurs Indiens parmi les 12 morts dans une collision entre un camion et un bus aux Émirats arabes unis"
     ],
     "on": [
      "OpenAI affirme que son IA a démontré la conjecture de Birch et Swinnerton-Dyer, un problème mathématique à un million de dollars",
@@ -498,11 +500,12 @@
      "Les constructeurs automobiles vont éviter une \"facture de 1,8 milliard d'euros\": l'UE et le Royaume-Uni s'entendent pour encore reporter les droits de douane post-Brexit sur les voitures électriques"
     ]
    },
-   "variation": 9
+   "sur": 10,
+   "variation": -2
   },
   "2026-12-22": {
-   "score": 12,
-   "etiquette": "Prudence",
+   "score": 31,
+   "etiquette": "Inquiétant",
    "nb": 81,
    "cote": "off",
    "facteurs": [
@@ -511,11 +514,11 @@
      "titre": "Serbie : les habitants de Barić s’organisent après l’explosion dévastatrice",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 8
+     "part": 6
     },
     {
-     "id": "drone-strike-in-iraq-kills-at-least-four-as-iran-hits-kuwait",
-     "titre": "Une frappe de drone en Irak tue au moins quatre personnes alors que l'Iran frappe une base au Koweït",
+     "id": "ukraine-hit-first-russian-target-with-homegrown-ballistic-mi",
+     "titre": "Ukraine : première frappe réussie contre une cible russe avec un missile balistique fabriqué localement",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 6
@@ -531,8 +534,8 @@
    "cotes": {
     "off": [
      "Serbie : les habitants de Barić s’organisent après l’explosion dévastatrice",
-     "Une frappe de drone en Irak tue au moins quatre personnes alors que l'Iran frappe une base au Koweït",
-     "El Niño devrait rester très intense jusqu'en mars 2027 selon l'ONU"
+     "Ukraine : première frappe réussie contre une cible russe avec un missile balistique fabriqué localement",
+     "Une frappe de drone en Irak tue au moins quatre personnes alors que l'Iran frappe une base au Koweït"
     ],
     "on": [
      "SpaceX offre des millions d'actions à des comptes pour enfants américains",
@@ -540,11 +543,12 @@
      "La NASA fait voler un vaisseau lunaire depuis 20 ans avec un seul réservoir"
     ]
    },
-   "variation": -7
+   "sur": 10,
+   "variation": -4
   },
   "2026-12-23": {
-   "score": 35,
-   "etiquette": "Prudence",
+   "score": 44,
+   "etiquette": "Inquiétant",
    "nb": 50,
    "cote": "off",
    "facteurs": [
@@ -553,53 +557,54 @@
      "titre": "Trois cas de MERS détectés en Chine, dont un mortel, sans lien identifié",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 6
+     "part": 5
     },
     {
      "id": "hezbollah-supporters-step-up-protests-block-many-roads-in-le",
      "titre": "Des partisans du Hezbollah bloquent l'accès à l'aéroport de Beyrouth lors de manifestations",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 6
+     "part": 4
     },
     {
      "id": "spacex-rattrape-le-deuxieme-etage-de-sa-fusee-starship-une-d",
      "titre": "SpaceX réussit la double récupération de Starship et de son booster",
      "sens": "on",
      "facteur": "avis du modèle",
-     "part": 15
+     "part": 11
     }
    ],
    "cotes": {
     "off": [
      "Trois cas de MERS détectés en Chine, dont un mortel, sans lien identifié",
      "Des partisans du Hezbollah bloquent l'accès à l'aéroport de Beyrouth lors de manifestations",
-     "Des puces Nvidia de dernière génération auraient été acheminées clandestinement vers l'Iran"
+     "Le Népal reçoit les corps de quatre Casques bleus tués par une frappe israélienne en Syrie"
     ],
     "on": [
      "SpaceX réussit la double récupération de Starship et de son booster",
      "Ebola : le Kenya déclare la fin de l’épidémie sur son sol",
-     "Raphaël Glucksmann acte le ralliement d'Amine Kessaci à Marseille pour lutter contre le narcotrafic"
+     "La loterie de Noël espagnole distribue 800 millions d'euros dans une petite ville"
     ]
    },
-   "variation": 23
+   "sur": 10,
+   "variation": 13
   },
   "2026-12-24": {
-   "score": 32,
-   "etiquette": "Prudence",
-   "nb": 91,
+   "score": 38,
+   "etiquette": "Inquiétant",
+   "nb": 90,
    "cote": "off",
    "facteurs": [
     {
-     "id": "russian-strikes-kill-at-least-20-across-ukraine-before-chris",
-     "titre": "Kiev frappée par la Russie avant une trêve de Noël",
+     "id": "guerre-en-ukraine-spacex-reconna-t-avoir-restreint-l-utilisa",
+     "titre": "SpaceX reconnaît avoir limité Starlink en Ukraine pour un usage militaire non autorisé",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 9
+     "part": 6
     },
     {
-     "id": "au-pakistan-un-attentat-suicide-fait-au-moins-27-morts-dans-",
-     "titre": "Au Pakistan, un attentat-suicide dans le Nord-Est fait au moins 27 morts",
+     "id": "russian-strikes-kill-at-least-20-across-ukraine-before-chris",
+     "titre": "Kiev frappée par la Russie avant une trêve de Noël",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 6
@@ -614,34 +619,35 @@
    ],
    "cotes": {
     "off": [
+     "SpaceX reconnaît avoir limité Starlink en Ukraine pour un usage militaire non autorisé",
      "Kiev frappée par la Russie avant une trêve de Noël",
-     "Au Pakistan, un attentat-suicide dans le Nord-Est fait au moins 27 morts",
-     "Une enfant de 3 mois tuée, sa jumelle entre la vie et la mort : ce que l'on sait sur la défenestration de deux bébés à Pantin"
+     "Au Pakistan, un attentat-suicide dans le Nord-Est fait au moins 27 morts"
     ],
     "on": [
      "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet",
-     "Les prix du pétrole chutent après que Trump a exclu une action militaire immédiate contre l'Iran",
-     "EDF et Orano signent des contrats de plus de 10 milliards d'euros pour le nucléaire"
+     "La diplomate guyanienne Catherine Pollard nommée secrétaire générale par intérim de l'ONU",
+     "Les prix du pétrole chutent après que Trump a exclu une action militaire immédiate contre l'Iran"
     ]
    },
-   "variation": -3
+   "sur": 10,
+   "variation": -6
   },
   "2026-12-25": {
-   "score": 27,
-   "etiquette": "Prudence",
-   "nb": 96,
+   "score": 37,
+   "etiquette": "Inquiétant",
+   "nb": 95,
    "cote": "off",
    "facteurs": [
     {
-     "id": "russian-strikes-kill-at-least-20-across-ukraine-before-chris",
-     "titre": "Kiev frappée par la Russie avant une trêve de Noël",
+     "id": "guerre-en-ukraine-spacex-reconna-t-avoir-restreint-l-utilisa",
+     "titre": "SpaceX reconnaît avoir limité Starlink en Ukraine pour un usage militaire non autorisé",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 4
     },
     {
-     "id": "serbie-apres-les-explosions-moscou-et-les-occidentaux-en-riv",
-     "titre": "Serbie : les habitants de Barić s’organisent après l’explosion dévastatrice",
+     "id": "russian-strikes-kill-at-least-20-across-ukraine-before-chris",
+     "titre": "Kiev frappée par la Russie avant une trêve de Noël",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 4
@@ -651,22 +657,23 @@
      "titre": "Le pape prie pour la paix de Noël alors que la trêve entre l'Ukraine et la Russie tient",
      "sens": "on",
      "facteur": "avis du modèle",
-     "part": 3
+     "part": 4
     }
    ],
    "cotes": {
     "off": [
+     "SpaceX reconnaît avoir limité Starlink en Ukraine pour un usage militaire non autorisé",
      "Kiev frappée par la Russie avant une trêve de Noël",
-     "Serbie : les habitants de Barić s’organisent après l’explosion dévastatrice",
-     "Donald Trump va signer une loi restreignant l'accès de la Chine aux puces d'intelligence artificielle ; Pékin menace de représailles"
+     "Serbie : les habitants de Barić s’organisent après l’explosion dévastatrice"
     ],
     "on": [
      "Le pape prie pour la paix de Noël alors que la trêve entre l'Ukraine et la Russie tient",
-     "Les prix du pétrole chutent après que Trump a exclu une action militaire immédiate contre l'Iran",
-     "Emmanuel Macron annonce un accord pour un accès accéléré au médicament Rasonque contre le cancer du pancréas"
+     "Ebola : le Kenya déclare la fin de l’épidémie sur son sol",
+     "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet"
     ]
    },
-   "variation": -5
+   "sur": 10,
+   "variation": -1
   }
  }
 }

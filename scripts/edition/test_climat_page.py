@@ -36,7 +36,7 @@ class ClimatPageTest(unittest.TestCase):
             {"id": "a", "titre": "Une attaque", "domaine": "international", "medias": ["x"] * 25, "liens": [], "climat": {"sens": "off", "facteur": "attaque"}},
             {"id": "b", "titre": "Hors sujet", "domaine": "culture-divertissement", "medias": [], "liens": []}]}}
         h = p.actualites_lues(donnees)
-        self.assertIn("risk off", h)
+        self.assertIn("3/10", h)
         self.assertIn(">100</span>", h)
         self.assertNotIn("Hors sujet", h)
 
@@ -52,7 +52,7 @@ class ClimatPageTest(unittest.TestCase):
         h = p.par_theme({"genere_le": "2026-12-12", "jours": {"2026-12-12": jour}})
         self.assertIn('href="dossiers/asie.html"', h)
         self.assertIn('class="th-c"', h)                                  # une carte météo par thème
-        self.assertIn(f"{p.climat.temperature(lignes[0]['score'])}°", h)
+        self.assertIn(p.climat.note_html(lignes[0]["score"]), h)
 
     def test_sitemap_ajoute_puis_met_a_jour(self):
         base = "<urlset>\n</urlset>"
@@ -64,12 +64,12 @@ class ClimatPageTest(unittest.TestCase):
 
 
 class MeteoDomainesTest(unittest.TestCase):
-    def test_un_domaine_fourni_a_sa_meteo_en_degres(self):
+    def test_un_domaine_fourni_a_sa_note(self):
         its = [{"id": f"s{n}", "date": "2026-12-23", "domaine": "international", "titre": f"Sujet {n}", "medias": ["Le Monde"], "climat": {"sens": "off"}}
                for n in range(p.MIN_PAR_THEME)]
         d = p.donnees_domaines({"genere_le": "2026-12-23T07:00:00+01:00", "jours": {"2026-12-23": its}})
         fiche = d["2026-12-23"]["international"]
-        self.assertEqual((fiche["s"], fiche["g"]), (0, -10))
+        self.assertEqual((fiche["s"], fiche["g"]), (30, 3))
         self.assertIn('id="domaines"', p.meteo_domaines({"genere_le": "2026-12-23T07:00:00+01:00", "jours": {"2026-12-23": its}}))
 
 
@@ -82,7 +82,7 @@ class TuilesTest(unittest.TestCase):
 
 
 class GeneraleTest(unittest.TestCase):
-    def test_la_temperature_du_haut_suit_le_jour(self):
+    def test_la_note_du_haut_suit_le_jour(self):
         g = p.generales({"jours": {"2026-12-22": {"score": 12, "variation": None}, "2026-12-23": {"score": 28, "variation": 16}}},
                         ["2026-12-23", "2026-12-22"])
         self.assertNotEqual(g["2026-12-23"]["g"], g["2026-12-22"]["g"])
@@ -100,30 +100,26 @@ class PlusTotTest(unittest.TestCase):
 
 
 class PeuDeSujetsTest(unittest.TestCase):
-    def test_un_domaine_peu_fourni_reste_proche_du_jour(self):
-        def f(sens):
-            return {"climat": {"sens": sens, "importance": 10, "force": 1}}
-        jour = [f("off")] * 20 + [f("on")] * 3
-        self.assertLess(p.score_domaine(jour[-3:], jour), 50)           # trois bonnes nouvelles ne font pas le grand soleil
-        self.assertGreater(p.score_domaine(jour[-3:], jour), p.score_domaine(jour[:3], jour))
+    def test_moins_de_cinq_nouvelles_pas_de_note(self):
+        its = [{"id": f"s{n}", "date": "2026-12-23", "domaine": "international", "titre": f"Sujet {n}", "medias": ["Le Monde"], "climat": {"sens": "on"}} for n in range(4)]
+        self.assertEqual(p.donnees_domaines({"genere_le": "2026-12-23", "jours": {"2026-12-23": its}}), {})
 
 
-class TemperatureThemeTest(unittest.TestCase):
+class NoteThemeTest(unittest.TestCase):
     def donnees(self, n):
         def f(i, theme, sens, quand):
-            return {"id": f"{theme}{i}{quand}", "theme": theme, "recent": quand, "date": quand[:10], "climat": {"sens": sens, "importance": 10, "force": 1}}
+            return {"id": f"{theme}{i}{quand}", "theme": theme, "recent": quand, "date": quand[:10], "medias": ["x"] * 5, "climat": {"sens": sens, "force": 2}}
         jour = [f(i, "IA", "off", "2026-12-24T07:00:00+01:00") for i in range(n)] + [f(i, "Autre", "on", "2026-12-24T06:00:00+01:00") for i in range(4)]
         hier = [f(i, "IA", "on", "2026-12-23T01:00:00+01:00") for i in range(3)]
         return {"genere_le": "2026-12-24", "jours": {"2026-12-24": jour, "2026-12-23": hier}}
 
     def test_24_heures_et_tendance_avec_la_barre_d_hier(self):
-        r = p.temperature_theme(self.donnees(4), "IA", 90)
-        self.assertEqual((r["fenetre"], r["n24"]), ("24h", 4))
-        self.assertLess(r["score"], 50)
-        self.assertLess(r["tendance"], 0)
+        r = p.note_theme(self.donnees(5), "IA", 90)
+        self.assertEqual((r["fenetre"], r["n24"]), ("24h", 5))
+        self.assertEqual((r["score"], r["tendance"]), (30, -4))
 
     def test_trop_peu_d_actualites_garde_les_7_jours_et_le_dit(self):
-        r = p.temperature_theme(self.donnees(1), "IA", 90)
+        r = p.note_theme(self.donnees(1), "IA", 90)
         self.assertEqual((r["score"], r["fenetre"], r["tendance"]), (90, "7j", None))
 
 

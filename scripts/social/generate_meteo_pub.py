@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Les images « La météo de l'actu » du jour (1080x1350), pour Instagram et Facebook : un carrousel de sept pages au plus.
 
-1. l'accroche, la photo de la nouvelle qui pèse le plus (dans son cadre, sans texte dessus) et les températures (France, Monde, trois domaines) ;
-2. une page par zone (France, Monde, puis les trois domaines qui pèsent le plus ce jour-là) : sa température, sa tendance et les
+1. l'accroche, la photo de la nouvelle qui pèse le plus (dans son cadre, sans texte dessus) et les notes sur 10 (France, Monde, trois domaines) ;
+2. une page par zone (France, Monde, puis les trois domaines qui pèsent le plus ce jour-là) : sa note, sa tendance et les
    nouvelles qui la font, inquiétantes et rassurantes. Une nouvelle n'apparaît qu'une fois ; une zone sans nouvelle propre n'a pas de page ;
    puis une page commune « Et aussi » pour les autres domaines (politique, culture, tech, sport…) : quatre nouvelles, toutes illustrées ;
-3. la température des sept derniers jours : toute l'actualité, la France, le monde.
+3. la note des sept derniers jours : toute l'actualité, la France, le monde.
 
 Chaque photo vient de la banque de photos libres, sinon de l'article, et son crédit ferme le texte de la publication (sans photo lisible : le titre seul).
 Fabriquées une fois par jour, au passage du soir, dans assets/social/meteo/ ; les 14 derniers jours sont gardés.
@@ -23,6 +23,7 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+REGLE = "Les nouvelles du jour, notées sur 10. Sous 5, elles inquiètent\u00a0; au-dessus, elles rassurent."      # la même phrase sur les images et dans les textes
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(HERE), str(ROOT / "scripts" / "edition")]
@@ -39,7 +40,7 @@ DOSSIER = ROOT / "assets" / "social" / "meteo"
 FICHE = ROOT / "data" / "meteo-pub.json"     # la publication du soir, lue par reseaux.py pour l'envoyer aux réseaux
 JOURS_GARDES = 14
 NOMS = {"international": "Monde"}
-COULEURS = ["#3f4bb8", "#2f7fd6", "#5b6b7d", "#b8862f", "#d2483c"]     # dans l'ordre des temps : tempête → grand soleil
+COULEURS = ["#3f4bb8", "#2f7fd6", "#5b6b7d", "#b8862f", "#d9771f"]     # dans l'ordre des temps : tempête → grand soleil
 JOURS = ondes.JOURS
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 
@@ -171,13 +172,13 @@ def _couleur(score: int) -> str:
 
 
 def semaine(zones: list[dict]) -> str:
-    """« 7 jours d'actu » : le graphique commun avec la page Climat (ondes.py) ; les trois températures du haut servent de légende."""
-    aujourdhui = "".join(f'<div style="flex:1"><div style="font:700 104px/1 Fraunces">{ondes.degres(z["points"][-1][1])}</div>'
+    """« 7 jours d'actu » : le graphique commun avec la page Climat (ondes.py) ; les trois notes du haut servent de légende."""
+    aujourdhui = "".join(f'<div style="flex:1"><div style="font:700 104px/1 Fraunces">{climat.note(z["points"][-1][1])}<span style="font:600 34px Inter;opacity:.7">/10</span></div>'
                          f'<div style="display:flex;align-items:center;gap:14px;font:600 32px Inter;white-space:nowrap;margin-top:8px">'
                          f'<i style="flex:none;width:34px;height:10px;border-radius:5px;background:{c}"></i>{nom}</div></div>' for z, (c, nom, _) in zip(zones, ondes.COURBES))
     return (f'<h1 style="margin:28px 0 44px;font-size:104px">7 jours <em>d’actu</em></h1>'
-            f'<div style="display:flex">{aujourdhui}</div>'
-            f'<div style="flex:1;min-height:0;display:flex;align-items:flex-end;margin:0 -56px 24px">{ondes.dessin(zones)}</div>')
+            f'<p style="margin:-22px 0 30px;font:600 32px/1.35 Inter;color:#b9c4d4">{REGLE}</p><div style="display:flex">{aujourdhui}</div>'
+            f'<div style="flex:1;min-height:0;display:flex;align-items:flex-end;margin:0 -56px 24px">{ondes.dessin(zones, hauteur=640)}</div>')
 
 
 def pages(c: dict) -> list[str]:
@@ -207,7 +208,7 @@ h1{font:900 64px/1.08 Fraunces,serif;letter-spacing:-.5px;text-shadow:0 3px 24px
         return (f'<div style="flex:1;min-width:0;border-radius:32px;padding:26px 30px 26px;background:{_couleur(x["s"])};box-shadow:0 18px 40px rgba(0,0,0,.35)">'
                 f'<div style="font:700 44px Inter">{e(x["nom"])}</div>'
                 f'<div style="display:flex;align-items:center;justify-content:space-between;height:170px">'
-                f'<span style="font:900 160px/1 Fraunces,serif;letter-spacing:-6px;white-space:nowrap;margin-left:-4px">{x["g"]}°</span>'
+                f'<span style="font:900 160px/1 Fraunces,serif;letter-spacing:-6px;white-space:nowrap;margin-left:-4px">{x["g"]}<span style="font:600 44px Inter;letter-spacing:0;opacity:.8">/10</span></span>'
                 f'{picto(rang_du_temps(x["s"]), 130)}</div>'
                 f'<div data-fit style="font:600 36px Inter;white-space:nowrap;overflow:hidden">{e(x["t"])}</div></div>')
 
@@ -215,13 +216,13 @@ h1{font:900 64px/1.08 Fraunces,serif;letter-spacing:-.5px;text-shadow:0 3px 24px
         f'<div style="flex:1;min-width:0;padding:22px 26px 20px;{"border-left:2px solid #e3e8ef;" if n else ""}">'
         f'<div data-fit style="font:700 32px Inter;white-space:nowrap;overflow:hidden">{e(x["nom"])}</div>'
         f'<div style="display:flex;align-items:center;gap:14px;margin-top:4px">{picto(rang_du_temps(x["s"]), 66, "#8fa3b8", "#2f7fd6")}'
-        f'<span style="font:900 80px/1.15 Fraunces,serif;white-space:nowrap;color:{_couleur(x["s"])}">{x["g"]}°</span></div>'
+        f'<span style="font:900 80px/1.15 Fraunces,serif;white-space:nowrap;color:{_couleur(x["s"])}">{x["g"]}<span style="font:600 26px Inter;color:#5b6b7d">/10</span></span></div>'
         f'<div data-fit style="font:600 25px Inter;color:#5b6b7d;white-space:nowrap;overflow:hidden">{e(x["t"])}</div></div>'
         for n, x in enumerate(c["tuiles"][2:5]))
     domaines = f'<div style="display:flex;margin-top:20px;background:#fff;color:#16202e;border-radius:32px">{colonnes}</div>' if colonnes else ""
     echelle = (f'<div style="display:flex;align-items:center;gap:20px;margin:24px 0 26px;font:600 24px Inter;color:#b9c4d4;white-space:nowrap">'
-               f'<span>−10° inquiétant</span><span style="flex:1;height:10px;border-radius:5px;background:linear-gradient(90deg,{",".join(COULEURS)})"></span>'
-               f'<span>rassurant 35°</span></div>')
+               f'<span>0 très inquiétant</span><span style="flex:1;height:10px;border-radius:5px;background:linear-gradient(90deg,{",".join(COULEURS)})"></span>'
+               f'<span>très rassurant 10</span></div>')
     # La photo prend toute la place que le reste laisse libre : aucun vide, quel que soit le nombre de domaines.
     un = (tete + marque
           + f'<h1 style="margin:16px 0 0 -6px;font-size:132px;line-height:1.1;letter-spacing:-2px;white-space:nowrap">La météo <em>de l’actu</em></h1>'
@@ -230,9 +231,9 @@ h1{font:900 64px/1.08 Fraunces,serif;letter-spacing:-.5px;text-shadow:0 3px 24px
           f'<p style="margin:12px 0 22px;font:600 32px/1.3 Inter;text-wrap:balance">{legende}</p>'
           f'<div style="display:flex;gap:20px">{"".join(grande(x) for x in c["tuiles"][:2])}</div>'
           + domaines + echelle
-          + f'<div class="pied" style="margin-top:0"><span>L’actualité du jour, en France et dans le monde</span><b>lesscenarios.fr</b></div>')
+          + f'<div class="pied" style="margin-top:0"><span>Les nouvelles du jour, notées sur 10</span><b>lesscenarios.fr</b></div>')
 
-    fleche = lambda t: "" if not t.get("sens") else ('<span style="color:#1f63c7">▼</span>' if t["sens"] == "off" else '<span style="color:#c93a2e">▲</span>')
+    fleche = lambda t: "" if not t.get("sens") else ('<span style="color:#1f63c7">▼</span>' if t["sens"] == "off" else '<span style="color:#a86a12">▲</span>')
 
     def carte(t, haut=208):                     # même hauteur sur toutes les pages : peu de nouvelles, elles restent en haut
         return (f'<div style="display:flex;flex:1;min-height:0;max-height:{haut}px;background:#fff;color:#16202e;border-radius:28px;overflow:hidden">'
@@ -243,22 +244,21 @@ h1{font:900 64px/1.08 Fraunces,serif;letter-spacing:-.5px;text-shadow:0 3px 24px
                 f'</div></div>')
 
     def tendance(x):
-        if x.get("v") is None:
+        if not x.get("v"):                      # moins d'un point d'écart : rien à conclure
             return ""
-        if not x["v"]:
-            return " · comme hier"
-        return f' · {"+" if x["v"] > 0 else "−"}{abs(x["v"])}° depuis hier'
+        return f' · {"+" if x["v"] > 0 else "−"}{abs(x["v"])} depuis hier'
 
     def zone(x):
-        """Une page : la température sur un bandeau uni, puis les nouvelles, toutes au même format, chacune avec sa photo."""
+        """Une page : la note sur un bandeau uni, puis les nouvelles, toutes au même format, chacune avec sa photo."""
+        neutre = x["nom"] == "Politique"          # jamais « rassure » ou « inquiète » sur une nouvelle politique, comme dans le Reel : Scénario ne prend pas parti
         return (tete + marque
                 + f'<div style="display:flex;align-items:center;gap:30px;margin-top:20px;padding:24px 34px;border-radius:32px;background:{_couleur(x["s"])}">'
                 f'<div style="flex:1;min-width:0"><h1 data-fit style="font-size:72px;line-height:1.35;white-space:nowrap;overflow:hidden;text-shadow:none">{e(x["nom"])}</h1>'
                 f'<div style="margin-top:10px;font:600 36px Inter;white-space:nowrap">{e(x["t"])}{e(tendance(x))}</div></div>'
                 f'{picto(rang_du_temps(x["s"]), 124)}'
-                f'<span style="font:900 150px/1 Fraunces,serif;letter-spacing:-5px;white-space:nowrap">{x["g"]}°</span></div>'
-                + f'<div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:16px;margin:20px 0 20px">{"".join(carte(t) for t in x["titres"][:MAX_PAR_PAGE])}</div>'
-                + pied('<span style="font:600 27px Inter"><span style="color:#7fb2ff">▼</span> inquiète &nbsp; <span style="color:#ff8577">▲</span> rassure</span>').replace('class="pied"', 'class="pied" style="margin-top:0"'))
+                f'<span style="font:900 150px/1 Fraunces,serif;letter-spacing:-5px;white-space:nowrap">{x["g"]}<span style="font:600 42px Inter;letter-spacing:0;opacity:.8">/10</span></span></div>'
+                + f'<div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:16px;margin:20px 0 20px">{"".join(carte({**t, "sens": None} if neutre else t) for t in x["titres"][:MAX_PAR_PAGE])}</div>'
+                + pied('<span>5/10 = partagé</span>' if neutre else '<span style="font:600 27px Inter"><span style="color:#7fb2ff">▼</span> inquiète &nbsp; <span style="color:#ffd36b">▲</span> rassure &nbsp;·&nbsp; 5/10 = partagé</span>').replace('class="pied"', 'class="pied" style="margin-top:0"'))
 
     communes = page_commune(c)
 
@@ -309,10 +309,9 @@ def credits(c: dict) -> str:
 
 def fiche(c: dict, jour: str, images: int) -> dict:
     """Ce que reseaux.py doit savoir pour publier les images : la date, leur nombre, le texte et les titres."""
-    t = lambda g: f"{g}°".replace("-", "−")
-    chiffres = ", ".join(f"{x['nom']} {t(x['g'])}" for x in c["tuiles"][:2])
+    chiffres = ", ".join(f"{x['nom']} {x['g']}/10" for x in c["tuiles"][:2])
     return {"date": jour, "images": images, "titre": f"La météo de l’actu, {c['jour']}",
-            "texte": f"{chiffres}. Le monde va-t-il mieux aujourd’hui\u00a0?\n\nRien n’est écrit à l’avance.",
+            "texte": f"{chiffres}. Le monde va-t-il mieux aujourd’hui\u00a0?\n\n{REGLE}\n\nRien n’est écrit à l’avance.",
             "credit": credits(c), "titres": [t["titre"] for x in c["tuiles"] for t in x["titres"]]}
 
 

@@ -45,10 +45,6 @@ def insecable(texte) -> str:
     return re.sub(r"(\w+(?:-\w+)+)", r'<span class="nb">\1</span>', e(texte))
 
 
-def degres(n: int) -> str:
-    return f'{"−" if n < 0 else ""}{abs(n)}°'
-
-
 def titre(t: dict, it: dict) -> str:
     """Titre court ; une accusation garde sa source (« selon … » du titre complet)."""
     m = re.search(r", selon .+$", it.get("titre_fr") or "")
@@ -91,7 +87,7 @@ def carte(x: dict, t: dict, it: dict) -> str:
     tt = titre(t, it)
     return (f'<section><div class="ph" style="background-image:url({t["photo"]});background-position:{pos:.0f}% 50%;height:{haut}px"></div>'
             f'<div class="v bas{" dom" if domaine else ""}"></div><div class="c" style="top:auto;bottom:430px">'
-            f'<p class="zone a"><b>{e(x["nom"])}</b><span class="kick">{degres(x["g"])}</span><em class="kick">{g.picto(g.rang_du_temps(x["s"]), 84)}</em></p>'
+            f'<p class="zone a"><b>{e(x["nom"])}</b><span class="kick">{x["g"]}<small>/10</small></span><em class="kick">{g.picto(g.rang_du_temps(x["s"]), 84)}</em></p>'
             f'<p class="pill a" style="background:{couleur}">{libelle}</p><h3 class="a2{" long" if len(tt) > 58 else ""}">{insecable(tt)}</h3>'
             f'</div></section>')
 
@@ -109,7 +105,7 @@ h2{font:900 100px/1.1 Fraunces;letter-spacing:-1px;white-space:nowrap;text-shado
 h3{font:900 96px/1.1 Fraunces;letter-spacing:-1px;margin-top:34px;text-wrap:balance;text-shadow:0 3px 20px rgba(0,0,0,.7)}h3.long{font-size:78px}
 .deg{display:flex;align-items:center;gap:50px;font:800 330px/1.1 Inter;letter-spacing:-16px;white-space:nowrap;transform-origin:0 50%;text-shadow:0 5px 36px rgba(0,0,0,.6)}
 .deg em{font:200px/1 Inter;letter-spacing:0}.zone{display:flex;align-items:center;gap:26px;margin-bottom:26px;font:800 62px Inter;text-shadow:0 2px 14px #000}
-.zone span{font-size:84px;color:#ffd36b;letter-spacing:-3px}.zone em{font:70px Inter}.kick{display:inline-block}
+.zone span{font-size:84px;color:#ffd36b;letter-spacing:-3px}.zone em{font:70px Inter}small{font:700 .32em Inter;margin-left:6px;letter-spacing:0;opacity:.8}.kick{display:inline-block}.zone small{font-size:.5em}
 .pill{display:inline-block;font:700 46px Inter;padding:16px 34px;border-radius:60px}.cr{font:500 27px Inter;color:#dbe2ec;margin-top:26px;text-shadow:0 1px 6px #000}"""
 
 SCRIPT = """const S=[...document.querySelectorAll('section')],k=document.querySelector('canvas').getContext('2d');
@@ -135,8 +131,8 @@ def page(c: dict, cartes: list, items: dict, temps: list[float]) -> str:
     ciel, logo = g._data(ROOT / photo, "image/jpeg"), g._data(ROOT / "assets" / "logo.svg", "image/svg+xml")
     monde = next(x for x in c["tuiles"] if x["nom"] == "Monde")
     fond = f'<div class="ph" style="background-image:url({ciel})"></div><div class="v"></div>'
-    debut = (f'<section>{fond}<div class="c" style="top:470px"><h2>Il fait</h2><div class="deg pop"><span>{degres(monde["g"])}</span><em>{g.picto(g.rang_du_temps(monde["s"]), 230)}</em></div>'
-             '<h2 class="or">sur l’actu du monde</h2><p class="s">Plus il fait froid,<br>plus l’actualité inquiète.</p></div></section>')
+    debut = (f'<section>{fond}<div class="c" style="top:470px"><h2>L’actu du monde</h2><div class="deg pop"><span>{monde["g"]}<small>/10</small></span><em>{g.picto(g.rang_du_temps(monde["s"]), 230)}</em></div>'
+             '<h2 class="or">aujourd’hui</h2><p class="s">Sous 5, les nouvelles inquiètent.<br>Au-dessus, elles rassurent.</p></div></section>')
     fin = (f'<section>{fond}<div class="c" style="top:600px"><h1 class="a">Et demain\u00a0?</h1><p class="s a2">La météo de l’actu,<br>chaque soir sur Scénario.</p>'
            '<p class="pill a2" style="background:#ffd36b;color:#16202e;margin-top:60px;font-size:54px">lesscenarios.fr</p></div></section>')
     return ('<!doctype html><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">'
@@ -149,8 +145,8 @@ def texte(c: dict, cartes: list, items: dict) -> str:
     zones = {x["nom"]: x for x in c["tuiles"]}
     lignes = "\n".join(f"• {titre(t, items[t['id']])}" for _, t in cartes)
     sources = ", ".join(dict.fromkeys(t["source"] for _, t in cartes))
-    return g.fr(f"La météo de l'actu, {c['jour']} : {degres(zones['Monde']['g'])} dans le monde, {degres(zones['France']['g'])} en France\n\n"
-                f"Plus il fait froid, plus l'actualité inquiète. Plus il fait chaud, plus elle rassure.\n\n{lignes}\n\nPhotos : {sources}").replace("'", "’")
+    return g.fr(f"La météo de l'actu, {c['jour']} : {zones['Monde']['g']}/10 dans le monde, {zones['France']['g']}/10 en France\n\n"
+                f"{g.REGLE}\n\n{lignes}\n\nPhotos : {sources}").replace("'", "’")
 
 
 def _images(lot: tuple) -> None:

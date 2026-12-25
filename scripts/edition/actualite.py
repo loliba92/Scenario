@@ -1267,7 +1267,7 @@ def doublons_evidents(cible: list[dict], journal=print) -> int:
                     if _url_principale(gardee) in _urls(autre) and _url_principale(autre) not in _urls(gardee):
                         gardee, autre = autre, gardee
                 revise = meme_fait and _url_principale(autre) in _urls(gardee) and _url_principale(gardee) not in _urls(autre)
-                textes = {c: gardee[c] for c in ("titre", "titre_fr", "en_clair") if gardee.get(c)} if revise else {}
+                textes = {c: gardee[c] for c in ("titre", "titre_fr", "titre_court", "en_clair") if gardee.get(c)} if revise else {}
                 absorber(gardee, autre)
                 gardee.update(textes)                  # son titre et son résumé disent le bilan révisé : l'autre fiche ne les remplace pas
                 fusionnees += 1
@@ -1333,6 +1333,10 @@ def _rafraichir_date(gardee: dict, it: dict) -> None:
             for cle in ("titre", "titre_fr", "en_clair"):
                 if it.get(cle) and cle not in figees:
                     gardee[cle] = it[cle]
+            if it.get("titre_fr") and "titre_fr" not in figees:          # le titre court suit toujours le long (25 décembre 2026 : « vigilance rouge » après la levée)
+                gardee.pop("titre_court", None)
+                if it.get("titre_court"):
+                    gardee["titre_court"] = it["titre_court"]
 
 
 def controle_fixe(donnees: dict, journal=print) -> dict[str, int]:
@@ -1845,9 +1849,15 @@ def pied_carte(item: dict, uniques: list[dict], aujourdhui: dt.date, avec_age: b
     return f'<div class="nw-pied2"><div class="nw-src">{src}</div>{bouton}</div>'
 
 
+def note_climat(it: dict) -> str:
+    """« 🌧️ 3/10 » : le temps et la note d'une nouvelle."""
+    n = climat.note_de(it)
+    return f'<span aria-hidden="true">{climat.meteo(n * 10)[0]}</span> {n}/10'
+
+
 def etiquette_climat(item: dict) -> str:
-    """Petite étiquette « risk on » / « risk off » d'une carte, reprise aussi sur la page Climat (sens retenu par les mots-clés), avec les mots trouvés en infobulle ; « hors score » quand aucun mot-clé ne s'applique."""
-    if item.get("domaine") in climat.SANS_BANDE:          # culture et sport : ni risk on, ni risk off, ni « hors score »
+    """Petite étiquette d'une carte : le temps et la note sur 10 de la nouvelle, reprise aussi sur la page Climat, avec l'origine de l'avis en infobulle ; « hors score » sans avis."""
+    if item.get("domaine") in climat.SANS_BANDE:          # culture et sport : ni note, ni « hors score »
         return ""
     c = item.get("climat") or {}
     if c.get("sens") not in ("on", "off") and (item.get("climat_ia") or item.get("climat_manuel")):
@@ -1855,12 +1865,12 @@ def etiquette_climat(item: dict) -> str:
     if c.get("sens") not in ("on", "off"):
         return '<span class="nw-rk rk-na" title="Aucun mot-clé du lexique : ce sujet ne compte pas dans la météo de l’actu">hors score</span>'
     if item.get("climat_manuel"):
-        mots = "Sens fixé à la main par le propriétaire"
+        mots = "Note fixée à la main"
     elif item.get("climat_ia"):
-        mots = "Sens donné par le modèle de lecture (DeepSeek)"
+        mots = "Note donnée par le modèle de lecture : 1 très inquiétante, 9 très rassurante"
     else:
-        mots = f"Mots-clés : {c['facteur']}" if c.get("facteur") else "Sens retenu d'après les mots-clés"
-    return f'<span class="nw-rk rk-{c["sens"]}" title="{e(mots)}">risk {c["sens"]}</span>'
+        mots = f"Mots-clés : {c['facteur']}" if c.get("facteur") else "Note d'après les mots-clés"
+    return f'<span class="nw-rk rk-{climat.cote_de(item)}" title="{e(mots)}">{note_climat(item)}</span>'
 
 
 def carte(item: dict, aujourdhui: dt.date, une: bool = False, jour: str = "", rang: int = 0, passage: str = "", dernier: str = "", ancre: bool = True, suite: int = 0) -> str:
@@ -2401,12 +2411,12 @@ def carte_fil(it: dict, aujourdhui: dt.date, grande: bool = False) -> str:
 
 
 def repere_fil(fig: str, it: dict) -> str:
-    """Importance (barres) et sens « risk on / risk off » posés en bas de la photo : aucune hauteur ajoutée à la carte."""
+    """Importance (barres) et note sur 10 posées en bas de la photo : aucune hauteur ajoutée à la carte."""
     n = niveau_importance(it)
     barres = "".join(f'<rect x="{1 + 4 * i}" y="{9 - 3 * i}" width="2.6" height="{3 + 3 * i}" rx=".6"{"" if i < n else " class=\"vide\""}/>'
                      for i in range(3))
     sens = (it.get("climat") or {}).get("sens") if it.get("domaine") not in climat.SANS_BANDE else None
-    rk = f'<span class="fl-rk rk-{sens}">risk {sens}</span>' if sens in ("on", "off") else ""
+    rk = f'<span class="fl-rk rk-{climat.cote_de(it)}">{note_climat(it)}</span>' if sens in ("on", "off") else ""
     tags = (f'<span class="fl-rep imp-{n}" title="Importance : {NIVEAUX[n].lower()}"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">{barres}</svg>'
             f'<span class="visually-hidden">Importance : {NIVEAUX[n].lower()}{", " if rk else ""}</span>{rk}</span>')
     return fig[:-len("</figure>")] + tags + "</figure>" if fig.endswith("</figure>") else fig + tags
@@ -2748,7 +2758,7 @@ JS_LECTEUR = """<script>
       return tout.indexOf(a[0]) - tout.indexOf(b[0]);          // l'ordre de la page, le même que l'accueil et le fil
     }).map(function (x) { return x[0]; });
   }
-  // Carte « Climat du jour » en tête de chaque journée (score, risk off / risk on, moteurs), si le climat de ce jour est connu.
+  // Carte « Climat du jour » en tête de chaque journée (note sur 10, moteurs), si le climat de ce jour est connu.
   var CLIMAT = {};
   try { var cj = document.getElementById('climat-jours'); if (cj) CLIMAT = JSON.parse(cj.textContent) || {}; } catch (x) { CLIMAT = {}; }
   function estJour(c) { return !!c && c.hasAttribute('data-jour-carte'); }
@@ -2766,15 +2776,15 @@ JS_LECTEUR = """<script>
   }
   function nbActu() { return cartes.filter(function (c) { return !estJour(c); }).length; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-  function couleur(p) { var bleu = [47, 111, 224], rouge = [224, 68, 58]; return 'rgb(' + bleu.map(function (b, k) { return Math.round(b + (rouge[k] - b) * p / 100); }).join(',') + ')'; }
-  // Bulletin météo des marchés : bleu froid (risk off) → rouge chaud (risk on). Cadran animé, score qui défile.
+  function couleur(p) { var bleu = [47, 111, 224], dore = [230, 176, 74]; return 'rgb(' + bleu.map(function (b, k) { return Math.round(b + (dore[k] - b) * p / 100); }).join(',') + ')'; }
+  // La note du jour (0 à 10) et son temps : bleu quand les nouvelles inquiètent, doré quand elles rassurent. Cadran animé, note qui défile.
   // Photo de fond (assets/meteo, photos Pexels libres de droits) : [fichier, photographe].
-  var METEO = [[22, '⛈️', 'Tempête sur l’actualité', 'Les nouvelles sont très inquiétantes.', 'tempete', 'Salem Raju'],
-               [42, '🌧️', 'Averses sur l’actualité', 'Les nouvelles inquiètent plus qu’elles ne rassurent.', 'pluie', 'Onur Kara'],
-               [62, '⛅', 'Temps variable', 'Les nouvelles sont partagées entre inquiétude et espoir.', 'partage', 'Devyn Breslin'],
-               [82, '🌤️', 'Éclaircies sur l’actualité', 'Les nouvelles rassurent plus qu’elles n’inquiètent.', 'eclaircies', 'Bejan Adrian'],
+  var METEO = [[25, '⛈️', 'Tempête sur l’actualité', 'Les nouvelles sont très inquiétantes.', 'tempete', 'Salem Raju'],
+               [45, '🌧️', 'Averses sur l’actualité', 'Les nouvelles inquiètent plus qu’elles ne rassurent.', 'pluie', 'Onur Kara'],
+               [55, '⛅', 'Temps variable', 'Les nouvelles sont partagées entre inquiétude et espoir.', 'partage', 'Devyn Breslin'],
+               [75, '🌤️', 'Éclaircies sur l’actualité', 'Les nouvelles rassurent plus qu’elles n’inquiètent.', 'eclaircies', 'Bejan Adrian'],
                [101, '☀️', 'Grand soleil', 'Les nouvelles sont très rassurantes.', 'soleil', 'Lisa Simpson']];
-  function degre(sc) { return Math.round(Math.max(0, Math.min(100, sc)) * 0.45 - 10); }
+  function note(n) { return Math.round(n); }          // jamais de virgule : la note montrée est entière
   function meteoDe(sc) { var x = Math.max(0, Math.min(100, sc)); return METEO.filter(function (m) { return x < m[0]; })[0]; }
   function moteur(titre, sens) {
     return '<li><span class="jc-fl jc-' + (sens === 'on' ? 'on' : sens === 'off' ? 'off' : 'n') + '" aria-hidden="true">' + (sens === 'on' ? '▲' : sens === 'off' ? '▼' : '•') + '</span><span>' + esc(titre) + '</span></li>';
@@ -2784,29 +2794,29 @@ JS_LECTEUR = """<script>
       ? '<ol class="jc-fac">' + titres.map(function (t) { return moteur(t, sens); }).join('') + '</ol>' : '<p class="jc-rien">Rien de marquant ce jour.</p>') + '</div>';
   }
   function carteJour(d) {
-    var k = CLIMAT[d], s = Math.max(0, Math.min(100, k.s)), off = s < 42, on = s > 61, v = k.v ? degre(s) - degre(s - k.v) : k.v;      // l'écart des deux températures affichées
+    var k = CLIMAT[d], s = Math.max(0, Math.min(100, k.s)), off = s < 45, on = s >= 55, v = Math.abs(k.v || 0) >= 10 ? note(s / 10) - note((s - k.v) / 10) : 0;      // moins d'un point d'écart : rien à conclure
     var mixte = (k.f || []).some(function (f) { return f[1] === 'on'; }) && (k.f || []).some(function (f) { return f[1] === 'off'; });
     var n = cartes.filter(function (c) { return !estJour(c) && c.getAttribute('data-date') === d; }).length;
     var m = METEO.filter(function (x) { return s < x[0]; })[0];
-    var tend = (v === null || v === undefined || v === 0) ? '<span class="jc-var">Stable <i>sur 24 h</i></span>'
-      : '<span class="jc-var jc-' + (v > 0 ? 'chaud' : 'froid') + '">' + (v > 0 ? 'Ça se réchauffe' : 'Ça se rafraîchit') + ' <b>' + (v > 0 ? '+' : '−') + Math.abs(v) + '°</b> <i>en 24 h</i></span>';
+    var tend = !v ? ''
+      : '<span class="jc-var jc-' + (v > 0 ? 'chaud' : 'froid') + '">' + (v > 0 ? 'Plus rassurant qu’hier' : 'Plus inquiétant qu’hier') + ' <b>' + (v > 0 ? '+' : '−') + note(Math.abs(v)) + '</b></span>';
     var angle = -90 + s * 1.8;
     var el = document.createElement('div'); el.className = 'lect-jc jc-' + m[4];
     el.innerHTML = '<figure class="jc-fond" aria-hidden="true"><img src="assets/meteo/' + m[4] + '.jpg" alt="" decoding="async"><figcaption>Photo&nbsp;: ' + m[5] + ' / Pexels</figcaption></figure>' +
       '<p class="actu-label">Météo du jour</p>' +
-      '<div class="jc-haut"><div class="jc-g"><div class="jc-meteo"><span class="jc-ico" aria-hidden="true">' + m[1] + '</span><p class="jc-temp"><b>0</b>°</p><div class="jc-txt"><h2 class="jc-titre">' + m[2] + '</h2><p class="jc-phrase">' + m[3] + '</p></div></div>' +
-      '<p class="jc-ligne">' + tend + '</p></div>' +          // « risk off » n'est dit qu'une fois : sur le cadran
-      '<div class="jc-cadran" role="img" aria-label="' + Math.round(s * 0.45 - 10) + ' degrés, indice ' + s + ' sur 100, ' + (off ? 'risk off' : on ? 'risk on' : 'neutre') + '">' +
-      '<svg viewBox="0 0 220 124" aria-hidden="true"><defs><linearGradient id="jc-g" x1="0" x2="1"><stop offset="0" stop-color="#2f6fe0"/><stop offset=".5" stop-color="#7b5bb0"/><stop offset="1" stop-color="#e0443a"/></linearGradient></defs>' +
+      '<div class="jc-haut"><div class="jc-g"><div class="jc-meteo"><span class="jc-ico" aria-hidden="true">' + m[1] + '</span><p class="jc-temp"><b>0</b>__SUR_10__</p><div class="jc-txt"><h2 class="jc-titre">' + m[2] + '</h2><p class="jc-phrase">' + m[3] + '</p></div></div>' +
+      (tend ? '<p class="jc-ligne">' + tend + '</p>' : '') + '</div>' +
+      '<div class="jc-cadran" role="img" aria-label="' + note(s / 10) + ' sur 10">' +
+      '<svg viewBox="0 0 220 124" aria-hidden="true"><defs><linearGradient id="jc-g" x1="0" x2="1"><stop offset="0" stop-color="#2f6fe0"/><stop offset=".5" stop-color="#8b93a3"/><stop offset="1" stop-color="#e6b04a"/></linearGradient></defs>' +
       '<path d="M20 110 A90 90 0 0 1 200 110" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="16" stroke-linecap="round"/>' +
       '<path d="M20 110 A90 90 0 0 1 200 110" fill="none" stroke="url(#jc-g)" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" class="jc-arc"/>' +
       '<g class="jc-aig" style="transform:rotate(-90deg)"><line x1="110" y1="110" x2="110" y2="36" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="110" cy="110" r="7" fill="#fff"/></g></svg>' +
-      '<p class="jc-bornes"><span class="lr-off' + (s < 50 ? ' actif' : '') + '">Risk off</span><span class="lr-on' + (s < 50 ? '' : ' actif') + '">Risk on</span></p></div></div>' +
+      '<p class="jc-bornes"><span class="lr-off' + (s < 50 ? ' actif' : '') + '">Inquiète</span><span class="lr-on' + (s < 50 ? '' : ' actif') + '">Rassure</span></p></div></div>' +
       (k.d && k.d.length ? '<div class="jc-doms">' + k.d.map(function (x, n) {
-        return '<button type="button" class="jc-dom" aria-pressed="false" data-n="' + n + '"' + (x.length < 2 ? ' disabled title="Trop peu de nouvelles"' : '') + '><span>' + esc(x[0]) + '</span><b>' + (x.length < 2 ? '–' : '<i aria-hidden="true">' + x[1] + '</i> ' + String(x[2]).replace('-', '−') + '°') + '</b>' + (x.length < 2 || x[6] === null || x[6] === undefined ? '' : '<em class="' + (x[6] > 0 ? 'jc-haut-t' : x[6] < 0 ? 'jc-bas-t' : '') + '">' + (x[6] > 0 ? '▲ +' + x[6] + '°' : x[6] < 0 ? '▼ −' + (-x[6]) + '°' : '= stable') + '</em>') + '</button>'; }).join('') + '</div><div class="jc-dom-detail" hidden></div>' : '') +
-      (k.f && k.f.length ? '<div class="jc-un"><p class="actu-label jc-l2' + (mixte ? '">Ce qui fait la météo' : off ? ' jc-c-off">Vers risk off' : on ? ' jc-c-on">Vers risk on' : '">Ce qui fait la météo') + '</p><ol class="jc-fac">' + k.f.map(function (f) {
+        return '<button type="button" class="jc-dom" aria-pressed="false" data-n="' + n + '"' + (x.length < 2 ? ' disabled title="Trop peu de nouvelles"' : '') + '><span>' + esc(x[0]) + '</span><b>' + (x.length < 2 ? '–' : '<i aria-hidden="true">' + x[1] + '</i> ' + note(x[2]) + '__SUR_10__') + '</b>' + (x.length < 2 || !x[6] ? '' : '<em class="' + (x[6] > 0 ? 'jc-haut-t' : x[6] < 0 ? 'jc-bas-t' : '') + '">' + (x[6] > 0 ? '▲ +' : '▼ −') + note(Math.abs(x[6])) + '</em>') + '</button>'; }).join('') + '</div><div class="jc-dom-detail" hidden></div>' : '') +
+      (k.f && k.f.length ? '<div class="jc-un"><p class="actu-label jc-l2' + (mixte ? '">Ce qui fait la météo' : off ? ' jc-c-off">Ce qui inquiète' : on ? ' jc-c-on">Ce qui rassure' : '">Ce qui fait la météo') + '</p><ol class="jc-fac">' + k.f.map(function (f) {
         return moteur(f[0], f[1]); }).join('') + '</ol></div>' : '') +
-      ((k.off && k.off.length) || (k.on && k.on.length) ? '<div class="jc-deux">' + colonne('off', 'Vers risk off', k.off) + colonne('on', 'Vers risk on', k.on) + '</div>' : '') +
+      ((k.off && k.off.length) || (k.on && k.on.length) ? '<div class="jc-deux">' + colonne('off', 'Ce qui inquiète', k.off) + colonne('on', 'Ce qui rassure', k.on) + '</div>' : '') +
       '<p class="jc-pied"><span><b>' + n + '</b> actualité' + (n > 1 ? 's' : '') + ' ce jour</span><a href="climat.html">Le climat en détail</a></p>';
     var lent = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var detail = el.querySelector('.jc-dom-detail'), generaux = el.querySelectorAll('.jc-un, .jc-deux'), boutons = el.querySelectorAll('.jc-dom');
@@ -2824,7 +2834,7 @@ JS_LECTEUR = """<script>
       });
     });
     var aig = el.querySelector('.jc-aig'), arc = el.querySelector('.jc-arc'), num = el.querySelector('.jc-temp b');
-    function poser(x) { aig.style.transform = 'rotate(' + (-90 + x * 1.8) + 'deg)'; arc.setAttribute('stroke-dashoffset', String(100 - x)); num.textContent = String(Math.round(x * 0.45 - 10)).replace('-', '−'); }
+    function poser(x) { aig.style.transform = 'rotate(' + (-90 + x * 1.8) + 'deg)'; arc.setAttribute('stroke-dashoffset', String(100 - x)); num.textContent = note(x / 10); }
     if (lent || !window.requestAnimationFrame) poser(s);
     else {
       var t0 = null, duree = 900;
@@ -2889,9 +2899,6 @@ JS_LECTEUR = """<script>
     var dernier = jours[jours.length - 1]; jours.reverse();   // frise : le plus récent à gauche, le plus ancien à droite
     var ecart = iso ? Math.round((Date.parse(dernier) - Date.parse(iso)) / 86400000) : 0;
     var quand = !iso ? '' : ecart <= 0 ? 'Aujourd\u2019hui' : ecart === 1 ? 'Hier' : 'Il y a ' + ecart + ' jours';
-    var rk = carte && carte.querySelector('.nw-rk.rk-on, .nw-rk.rk-off'), risque = '';
-    if (rk && !carte.getAttribute('data-risque')) { var on = rk.classList.contains('rk-on');   // la bande du bas la remplace quand elle existe
-      risque = '<span class="lect-rk ' + (on ? 'rk-on' : 'rk-off') + '" title="' + (rk.getAttribute('title') || '').replace(/"/g, '&quot;') + '">' + (on ? 'Risk on' : 'Risk off') + '</span>'; }
     var el = document.createElement('div'); el.className = 'lect-temps';
     var rail = jours.map(function (d) {
       var premier = indexDuJour(d), ok = premier >= 0;
@@ -2903,7 +2910,7 @@ JS_LECTEUR = """<script>
     }).join('');
     el.innerHTML = '<p class="lect-rew">' + (iso ? '<span class="lect-quand"><strong>' + jourTexte(iso, { weekday: 'long', day: 'numeric', month: 'long' }) +
       '</strong> \u00b7 ' + quand + '</span>' : '') +
-      '<span class="lect-droite">' + risque + '<span class="lect-imp imp-' + imp + '"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="1"' + (imp >= 1 ? '' : ' class="vide"') + '/><rect x="4.5" y="4" width="3" height="8" rx="1"' + (imp >= 2 ? '' : ' class="vide"') +
+      '<span class="lect-droite"><span class="lect-imp imp-' + imp + '"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="1"' + (imp >= 1 ? '' : ' class="vide"') + '/><rect x="4.5" y="4" width="3" height="8" rx="1"' + (imp >= 2 ? '' : ' class="vide"') +
       '/><rect x="9" y="0" width="3" height="12" rx="1"' + (imp >= 3 ? '' : ' class="vide"') + '/></svg>' + (imp >= 3 ? 'Majeure' : 'Importante') + '</span></span></p><ol class="lect-rail" aria-label="Les 7 derniers jours">' + rail + '</ol><p class="lect-sens"><span>\u2190 Récent</span><span>Ancien \u2192</span></p>';
     if (!imp) { var ip = el.querySelector('.lect-imp'); if (ip) ip.remove(); }      // carte « Climat du jour » : pas d'importance
     el.querySelector('.lect-rail').addEventListener('click', function (ev) {
@@ -2986,13 +2993,13 @@ JS_LECTEUR = """<script>
         }
       }
       Array.prototype.forEach.call(c.querySelectorAll('.st-prevu, .st-file'), function (b) { b.remove(); });   // « en préparation » n'apporte rien au lecteur : seul le lien vers une édition parue reste
-      var pr = c.getAttribute('data-risque');                                        // bande risk off -> risk on, comme sur les images Instagram et Facebook
+      var pr = c.getAttribute('data-risque');                                        // bande « inquiète → rassure » : la note de la nouvelle
       if (pr !== null && pr !== '') {
-        var p = Math.max(0, Math.min(100, parseInt(pr, 10))), bleu = [47, 111, 224], rouge = [224, 68, 58];
-        var col = 'rgb(' + bleu.map(function (b, k) { return Math.round(b + (rouge[k] - b) * p / 100); }).join(',') + ')';
+        var p = Math.max(0, Math.min(100, parseInt(pr, 10))), bleu = [47, 111, 224], dore = [230, 176, 74];
+        var col = 'rgb(' + bleu.map(function (b, k) { return Math.round(b + (dore[k] - b) * p / 100); }).join(',') + ')';
         var bd = document.createElement('div'); bd.className = 'lect-risque';
-        bd.innerHTML = '<span class="lr-off' + (p < 50 ? ' actif' : '') + '">Risk off</span><span class="lr-barre"><i style="left:' + p + '%;background:' + col + '"></i></span><span class="lr-on' + (p < 50 ? '' : ' actif') + '">Risk on</span>';
-        bd.title = 'Effet probable de cette actualité sur le climat des marchés'; c.appendChild(bd);
+        bd.innerHTML = '<span class="lr-off' + (p < 50 ? ' actif' : '') + '">Inquiète</span><span class="lr-barre"><i style="left:' + p + '%;background:' + col + '"></i></span><span class="lr-on' + (p < 50 ? '' : ' actif') + '">Rassure</span>';
+        bd.title = 'Note de cette nouvelle, de très inquiétante à très rassurante'; c.appendChild(bd);
       }
       Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
       sc.appendChild(c);
@@ -3049,7 +3056,7 @@ JS_LECTEUR = """<script>
     }
   });
 })();
-</script>"""
+</script>""".replace("__SUR_10__", climat.SUR_10)
 
 JS_FILTRE = """<script>
 (function () {
@@ -3273,13 +3280,11 @@ CSS_PAGE = """
   .lect-quand strong{ color:var(--paper); font-weight:600; display:inline-block; }
   .lect-quand strong::first-letter{ text-transform:uppercase; }
   .lect-droite{ margin-left:auto; display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap; }
-  .lect-rk{ font-family:"JetBrains Mono",monospace; font-size:.62rem; letter-spacing:.05em; text-transform:uppercase; padding:1px 7px; border-radius:4px; border:1px solid var(--paper-dim); color:var(--paper-dim); white-space:nowrap; line-height:1.6; }
-  .lect-rk.rk-on{ border-color:var(--gold); color:var(--gold); }
   .lect-risque{ display:flex; align-items:center; gap:10px; margin-top:12px; padding-top:10px; border-top:1px solid var(--hairline); font-family:"JetBrains Mono",monospace; font-size:.62rem; letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; }
   .lect-risque .lr-off, .lect-risque .lr-on{ opacity:.55; font-weight:600; }
-  .lect-risque .lr-off{ color:#6fa0ff; } .lect-risque .lr-on{ color:#ff6a5e; }
+  .lect-risque .lr-off{ color:#6fa0ff; } .lect-risque .lr-on{ color:var(--gold); }
   .lect-risque .actif{ opacity:1; }
-  .lect-risque .lr-barre{ position:relative; flex:1 1 auto; height:5px; border-radius:3px; background:linear-gradient(90deg,#2f6fe0 0%,#7b5bb0 50%,#e0443a 100%); }
+  .lect-risque .lr-barre{ position:relative; flex:1 1 auto; height:5px; border-radius:3px; background:linear-gradient(90deg,#2f6fe0 0%,#8b93a3 50%,#e6b04a 100%); }
   .lect-risque .lr-barre i{ position:absolute; top:50%; width:13px; height:13px; border-radius:50%; border:2px solid #fff; transform:translate(-50%,-50%); box-shadow:0 0 10px rgba(255,255,255,.35); }
   .lect-carte .nw-rk{ display:none; }
   .lect-imp{ margin-left:0; display:inline-flex; align-items:center; gap:6px; font-family:"JetBrains Mono",monospace; font-size:.68rem; font-weight:600;
@@ -3404,12 +3409,12 @@ CSS_PAGE = """
   .jc-cadran svg{ display:block; width:100%; height:auto; overflow:visible; }
   .jc-aig{ transform-box:view-box; transform-origin:110px 110px; }
   .jc-bornes{ display:flex; justify-content:space-between; margin:6px 0 0; font-family:"JetBrains Mono",monospace; font-size:.62rem; letter-spacing:.08em; text-transform:uppercase; font-weight:600; }
-  .jc-bornes span{ opacity:.55; } .jc-bornes .actif{ opacity:1; } .jc-bornes .lr-off{ color:#6fa0ff; } .jc-bornes .lr-on{ color:#ff6a5e; }
+  .jc-bornes span{ opacity:.55; } .jc-bornes .actif{ opacity:1; } .jc-bornes .lr-off{ color:#6fa0ff; } .jc-bornes .lr-on{ color:var(--gold); }
   .jc-ligne{ display:flex; justify-content:center; align-items:center; gap:10px 14px; flex-wrap:wrap; margin:14px 0 0; }
   .jc-sens{ font-family:"JetBrains Mono",monospace; font-size:.7rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:4px 10px; border-radius:999px; }
   .jc-off{ color:#9cc0ff; background:rgba(47,111,224,.22); } .jc-on{ color:#ffb0a8; background:rgba(224,68,58,.22); } .jc-n{ color:var(--paper); background:rgba(255,255,255,.1); }
   .jc-var{ font-size:.92rem; color:var(--paper-dim); } .jc-var b{ font-family:"JetBrains Mono",monospace; font-weight:700; }
-  .jc-var.jc-chaud b{ color:#ff6a5e; } .jc-var.jc-froid b{ color:#6fa0ff; } .jc-var i{ font-style:normal; font-size:.78rem; }
+  .jc-var.jc-chaud b{ color:var(--gold); } .jc-var.jc-froid b{ color:#6fa0ff; } .jc-var i{ font-style:normal; font-size:.78rem; }
   .lect-jc .jc-l2{ margin-top:22px; }
   .jc-doms{ display:grid; grid-template-columns:repeat(6,1fr); gap:6px; margin-top:18px; }
   .jc-dom{ grid-column:span 2; } .jc-dom:nth-child(-n+2){ grid-column:span 3; }
@@ -3418,7 +3423,7 @@ CSS_PAGE = """
   .jc-dom{ min-width:0; padding:8px 2px; border:2px solid rgba(255,255,255,.14); border-radius:12px; background:rgba(255,255,255,.05); color:var(--paper); font:inherit; cursor:pointer; }
   .jc-dom span{ display:block; font-size:.68rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .jc-dom b{ display:block; font-size:1.05rem; white-space:nowrap; } .jc-dom i{ font-style:normal; }
   .jc-dom[aria-pressed="true"]{ border-color:var(--gold); }
-  .jc-dom em{ display:block; font:700 .7rem "JetBrains Mono",monospace; font-style:normal; color:var(--paper-dim); white-space:nowrap; } .jc-dom em.jc-haut-t{ color:#ff6a5e; } .jc-dom em.jc-bas-t{ color:#6fa0ff; }
+  .jc-dom em{ display:block; font:700 .7rem "JetBrains Mono",monospace; font-style:normal; color:var(--paper-dim); white-space:nowrap; } .jc-dom em.jc-haut-t{ color:var(--gold); } .jc-dom em.jc-bas-t{ color:#6fa0ff; }
   .jc-fac{ list-style:none; margin:0; padding:0; }
   .jc-meteo{ flex-wrap:wrap; row-gap:4px; } .jc-txt{ flex:1 0 100%; }
   .jc-temp{ margin:0; font:700 5.2rem/1 "Fraunces",Georgia,serif; color:var(--paper); font-variant-numeric:tabular-nums; text-shadow:0 2px 14px rgba(0,0,0,.6); }
@@ -3463,13 +3468,13 @@ CSS_PAGE = """
   .jc-fac li{ display:flex; gap:10px; align-items:baseline; padding:9px 0; border-top:1px solid var(--hairline); line-height:1.4; font-size:.98rem; }
   .jc-fac li:first-child{ border-top:0; padding-top:2px; }
   .jc-fl{ flex:none; font-size:.7rem; width:12px; text-align:center; background:none; }
-  .jc-fl.jc-off{ color:#6fa0ff; background:none; } .jc-fl.jc-on{ color:#ff6a5e; background:none; } .jc-fl.jc-n{ color:var(--paper-dim); background:none; }
-  .lect-jc .jc-c-off{ color:#6fa0ff; } .lect-jc .jc-c-on{ color:#ff6a5e; }
+  .jc-fl.jc-off{ color:#6fa0ff; background:none; } .jc-fl.jc-on{ color:var(--gold); background:none; } .jc-fl.jc-n{ color:var(--paper-dim); background:none; }
+  .lect-jc .jc-c-off{ color:#6fa0ff; } .lect-jc .jc-c-on{ color:var(--gold); }
   .jc-deux{ display:none; }
   @media (min-width:700px){
     .lect-jc .jc-un:has(~ .jc-deux){ display:none; }
     .jc-deux{ display:grid; grid-template-columns:1fr 1fr; gap:0 32px; align-items:start; }
-    .jc-deux .jc-c-off{ color:#6fa0ff; } .jc-deux .jc-c-on{ color:#ff6a5e; }
+    .jc-deux .jc-c-off{ color:#6fa0ff; } .jc-deux .jc-c-on{ color:var(--gold); }
     .jc-rien{ margin:0; padding:2px 0 9px; color:var(--paper-dim); font-size:.95rem; }
   }
   @media (prefers-reduced-motion: reduce){ .jc-ico{ animation:none; } }
