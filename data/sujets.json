@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "af7223b35faafb453dc8e6d08e780347fc4ea21988db9ecac5faafe51cdde784"
+    "md_sha256": "71b255347621b91c7bc6641809588a3540d9f7df68635a51e203379e33d72c6e"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -8221,7 +8221,7 @@
           "titre": "Données de milliers de journalistes piratées : la sécurité des cartes de presse peut-elle être rétablie ?",
           "question": "La cyberattaque contre la CCIJP va-t-elle conduire à une refonte du système de délivrance des cartes de presse et à une meilleure protection des données, ou les fuites vont-elles se multiplier ?",
           "tag": "Actu. française",
-          "statut": "a_traiter",
+          "statut": "publie",
           "validation": "valide",
           "contexte": "Le 21 décembre 2026, un hackeur a revendiqué le piratage de la Commission de la carte de presse et des journalistes professionnels (CCIJP), qui délivre chaque année plus de 35 000 cartes de presse. Les données dérobées incluent nom, prénom, numéro de téléphone, photographie, adresse postale et pseudonyme. Cette attaque s'inscrit dans une vague de cyberattaques en France.",
           "rationnel": "La question : La cyberattaque contre la CCIJP va-t-elle conduire à une refonte du système de délivrance des cartes de presse et à une meilleure protection des données, ou les fuites vont-elles se multiplier ? L'issue est ouverte car l'ampleur de la fuite (nom, prénom, téléphone, adresse, photo, pseudonyme de dizaines de milliers de journalistes) crée une pression pour une réforme, mais les moyens de la CCIJP et la réactivité de l'État sont incertains. L'enjeu pour un lecteur français est la protection de ses propres données personnelles face à des organismes publics vulnérables.",
@@ -8264,8 +8264,8 @@
           "note": "Origine : flux RSS du 2026-12-22 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 8 média(s) : Asia Times, France Info, Le Figaro, Le Monde, Le Nouvel Obs, Next, Presse-Citron, RFI. Pays : FR, HK. Registre de veille : france. Score de priorité 88/100 (rang 6). Titre d'origine : « Les informations personnelles de milliers de journalistes divulguées après une cyberattaque contre la Commission de la carte de presse ». Articles de départ : https://www.rfi.fr/fr/france/20261222-cyberattaques-en-france-des-milliers-de-journalistes-expos%C3%A9s-apr%C3%A8s-un-piratage-du-site-de-la-ccijp | https://www.presse-citron.net/piratage-massif-de-la-ccijp-les-donnees-de-dizaines-de-milliers-de-journalistes-dans-la-nature/ | https://asiatimes.com/2026/12/sting-exposes-chinese-cyberespionage-op-targeting-us-journalists/ | https://www.lemonde.fr/pixels/article/2026/12/22/les-informations-personnelles-de-milliers-de-journalistes-divulguees-apres-une-cyberattaque-contre-la-commission-de-la-carte-de-presse_6824125_4408997.html. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
           "donnees": null,
           "ajoute_le": "2026-12-22",
-          "publie_le": null,
-          "edition": null,
+          "publie_le": "2026-12-25",
+          "edition": "2026-12-25",
           "enrichi_le": null
         },
         {
