@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Le projet : notre méthode des trois scénarios — Scénario</title>
+<title>Le projet : l'actualité, les scénarios, les signaux — Scénario</title>
 <link rel="canonical" href="https://lesscenarios.fr/le-projet.html">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <link rel="manifest" href="manifest.webmanifest">
@@ -13,20 +13,20 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Scénario">
 <link rel="stylesheet" href="assets/pwa-install.css">
-<meta name="description" content="Notre promesse, notre méthode pour bâtir trois scénarios chiffrés (favorable, stable, dégradé) et notre rythme : une édition par jour.">
+<meta name="description" content="Scénario réunit l'essentiel de l'actualité, trois scénarios chiffrés sur un sujet chaque jour et les signaux à surveiller. Notre méthode expliquée.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Scénario">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://lesscenarios.fr/le-projet.html">
-<meta property="og:title" content="Le projet : notre méthode des trois scénarios — Scénario">
-<meta property="og:description" content="Notre promesse, notre méthode pour bâtir trois scénarios chiffrés (favorable, stable, dégradé) et notre rythme : une édition par jour.">
+<meta property="og:title" content="Le projet : l'actualité, les scénarios, les signaux — Scénario">
+<meta property="og:description" content="Scénario réunit l'essentiel de l'actualité, trois scénarios chiffrés sur un sujet chaque jour et les signaux à surveiller. Notre méthode expliquée.">
 <meta property="og:image" content="https://lesscenarios.fr/assets/social/og-image-v2.png">
 <meta property="og:image:width" content="2508">
 <meta property="og:image:height" content="1412">
 <meta property="og:image:alt" content="Scénario — trois scénarios chiffrés pour chaque actualité : favorable, stable, dégradé.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Le projet : notre méthode des trois scénarios — Scénario">
-<meta name="twitter:description" content="Notre promesse, notre méthode pour bâtir trois scénarios chiffrés (favorable, stable, dégradé) et notre rythme : une édition par jour.">
+<meta name="twitter:title" content="Le projet : l'actualité, les scénarios, les signaux — Scénario">
+<meta name="twitter:description" content="Scénario réunit l'essentiel de l'actualité, trois scénarios chiffrés sur un sujet chaque jour et les signaux à surveiller. Notre méthode expliquée.">
 <meta name="twitter:image" content="https://lesscenarios.fr/assets/social/og-image-v2.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -481,7 +481,7 @@
   nav.toc-sticky a[aria-current="true"]{ background:var(--gold); border-color:var(--gold); color:var(--ink); font-weight:700; }
 
   .bref{ padding: 40px 0 8px; }
-  .bref-grid{ display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; margin-top:6px; }
+  .bref-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin-top:6px; }
   .chaine{ list-style:none; margin:18px 0 6px; padding:0; display:grid; gap:0; max-width:760px; }
   .chaine li{ display:grid; grid-template-columns:44px 1fr; gap:4px 14px; padding:18px 0; border-top:1px solid var(--hairline); }
   .chaine li:first-child{ border-top:0; }
@@ -490,10 +490,15 @@
   .chaine p{ margin:0 0 6px; color:var(--paper-dim); line-height:1.6; }
   .chaine a.go{ display:table; margin-top:4px; color:var(--gold); text-decoration:none; font-weight:500; }
   .chaine a.go:hover{ text-decoration:underline; }
-  .vocab{ margin-top:20px; padding:16px 18px; border:1px solid var(--hairline); border-radius:12px; background:var(--surface); max-width:760px; }
-  .vocab p{ margin:0 0 6px; color:var(--paper-dim); font-size:0.95rem; line-height:1.55; }
-  .vocab p:last-child{ margin:0; }
-  .vocab strong{ color:var(--paper); }
+  .chaine.sans-n li{ grid-template-columns:1fr; }
+  .temps{ list-style:none; display:flex; justify-content:space-between; gap:4px; max-width:520px; margin:12px 0; padding:0; }
+  .temps li{ display:flex; flex-direction:column; align-items:center; gap:4px; font-size:.76rem; color:var(--paper); padding:0; border:0; }
+  .temps li span{ font-size:1.6rem; line-height:1.2; }
+  .liens{ display:flex; flex-wrap:wrap; gap:10px 24px; } .liens .go{ color:var(--gold); text-decoration:none; font-weight:500; } .liens .go:hover{ text-decoration:underline; }
+  .chantier{ display:inline-block; margin-left:10px; padding:3px 10px; border:1px solid var(--gold); border-radius:999px; color:var(--gold); font-size:.68rem; letter-spacing:.04em; }
+  details.more{ scroll-margin-top:72px; }
+  .perks + details.more{ margin-top:22px; } #scenarios details.more{ margin-bottom:4px; } #scenarios .liens{ margin-top:18px; }
+  .section-label, .body-section p.section-label{ color:var(--gold); }
   .bref-card{
     display:flex; flex-direction:column; gap:6px; text-decoration:none; color:var(--paper-dim);
     background:var(--surface); border:1px solid var(--hairline); border-radius:10px; padding:18px;
@@ -531,7 +536,6 @@
   details.more[open] > summary::after{ content:"−"; }
   details.more > summary:hover{ border-color:var(--gold); }
 
-  @media (max-width: 900px){ .bref-grid{ grid-template-columns:repeat(2, 1fr); } }
   @media (max-width: 640px){
     .bref-grid, .trio{ grid-template-columns:1fr; }
     .bref{ padding-top:28px; }
@@ -588,17 +592,15 @@
   <div class="wrap">
     <p class="eyebrow">Le projet</p>
     <h1>Qu'est-ce que Scéna<span class="brand-rio">rio</span> ?</h1>
-    <p class="dek">Comprendre l'actualité, c'est en mesurer les conséquences, pas seulement en connaître les faits. Chaque jour, <strong>Scéna<span class="brand-rio">rio</span></strong> prend un sujet clé et en détaille <strong>trois évolutions possibles</strong>.</p>
+    <p class="dek">Comprendre l'actualité, c'est aussi se demander ce qui vient après. <strong>Scéna<span class="brand-rio">rio</span></strong> réunit trois choses : <strong>l'actualité</strong> du jour, <strong>les scénarios</strong> possibles et <strong>les signaux</strong> à surveiller.</p>
   </div>
 </section>
 
 <nav class="toc toc-sticky" id="toc" aria-label="Sommaire de la page">
   <div class="wrap">
-    <a href="#logique">La logique</a>
-    <a href="#principe">Le principe</a>
-    <a href="#probabilite">Probabilité</a>
-    <a href="#scenarios">Scénarios</a>
-    <a href="#suivi">Suivi</a>
+    <a href="#actualite">L'actualité</a>
+    <a href="#scenarios">Les scénarios</a>
+    <a href="#signaux">Les signaux</a>
     <a href="#public">Pour qui</a>
     <a href="#equipe">Équipe</a>
     <a href="#matieres">Matières</a>
@@ -611,79 +613,62 @@
   <div class="wrap">
     <p class="section-label">En bref</p>
     <div class="bref-grid">
-      <a class="bref-card" href="actualite.html"><span class="bref-n">1</span><strong>L'actualité</strong><span>Ce qui se passe, lu dans plus de 200 médias, regroupé par thème.</span></a>
-      <a class="bref-card" href="#logique"><span class="bref-n">2</span><strong>Les faits</strong><span>Ce qui est établi, vérifié sur au moins deux sources.</span></a>
-      <a class="bref-card" href="a-venir.html"><span class="bref-n">3</span><strong>Les signaux</strong><span>Ce qu'il faut surveiller pour savoir comment cela évolue.</span></a>
-      <a class="bref-card" href="#scenarios"><span class="bref-n">4</span><strong>Les scénarios</strong><span>Trois suites possibles, chacune avec sa probabilité.</span></a>
-    </div>
-    <div class="bref-cta">
-      <a class="bref-btn primary" href="/">Lire l'édition du jour →</a>
-      <a class="bref-btn" href="archives.html">Parcourir les archives</a>
+      <a class="bref-card" href="#actualite"><span class="bref-n">1</span><strong>L'actualité</strong><span>Ce qui se passe : l'essentiel du jour, et des articles pour comprendre un sujet.</span></a>
+      <a class="bref-card" href="#scenarios"><span class="bref-n">2</span><strong>Les scénarios</strong><span>Ce qui peut arriver : un sujet par jour, trois suites possibles.</span></a>
+      <a class="bref-card" href="#signaux"><span class="bref-n">3</span><strong>Les signaux</strong><span>Ce qu'il faut surveiller : les dates qui diront quelle suite se réalise.</span></a>
     </div>
   </div>
 </section>
 
-<section class="body-section" id="logique">
+<section class="body-section" id="actualite">
   <div class="wrap">
-    <p class="section-label">La logique</p>
-    <h2 class="section-title">De l'actualité au scénario</h2>
-    <p class="lead">Chaque jour, <strong>Scéna<span class="brand-rio">rio</span></strong> suit le même chemin en quatre étapes : on part de ce qui s'est passé, on en retient les faits, on repère les signaux à surveiller, puis on trace les scénarios possibles.</p>
-    <ol class="chaine">
-      <li><span class="n">01</span><div>
-        <h3>L'actualité : ce qui se passe</h3>
-        <p>Chaque jour, plus de 200 flux de médias français et étrangers sont lus. Les articles qui parlent du même événement sont regroupés en une seule actualité, résumée en deux phrases. Les thèmes qui reviennent le plus dans la presse sont classés selon le nombre de médias qui les reprennent. « On rembobine » retrace les sept derniers jours, et la météo de l'actu dit, de −10° à 35°, si l'actualité inquiète ou rassure.</p>
-        <a class="go" href="actualite.html">Voir les actualités du moment →</a>
-        <a class="go" href="climat.html">Voir la météo de l'actu →</a>
+    <p class="section-label">1 · L'actualité</p>
+    <h2 class="section-title">D'abord, une vue d'ensemble</h2>
+    <p class="lead">Avant d'imaginer la suite, il faut savoir où l'on en est. Plus de 200 sources, françaises et étrangères, sont lues plusieurs fois par jour pour en retenir l'essentiel.</p>
+    <ol class="chaine sans-n">
+      <li><div>
+        <h3>Les nouvelles du jour</h3>
+        <p>Les articles qui parlent du même événement sont réunis en une seule nouvelle, résumée en quelques phrases, avec les médias qui la rapportent. « On rembobine » permet de revoir la semaine, nouvelle après nouvelle.</p>
+        <a class="go" href="actualite.html">Voir l'actualité →</a>
       </div></li>
-      <li><span class="n">02</span><div>
-        <h3>Les faits : ce qui est établi</h3>
-        <p>Dans l'actualité, on distingue ce qui est établi de ce qui est annoncé, supposé ou contesté. Un fait n'est retenu que s'il est confirmé par au moins deux sources. Les bases utiles sont expliquées pour qui découvre le sujet.</p>
-        <a class="go" href="sources.html">Voir nos sources →</a>
+      <li><div>
+        <h3>La météo de l'actu</h3>
+        <p>Les nouvelles sont notées sur 10. Sous 5, elles inquiètent ; au-dessus, elles rassurent. Une icône résume le temps qu'il fait en France, dans le monde et dans chaque domaine.</p>
+        <ul class="temps" aria-label="Les cinq temps de la météo de l'actu"><li><span aria-hidden="true">⛈️</span>Alarmant</li><li><span aria-hidden="true">🌧️</span>Inquiétant</li><li><span aria-hidden="true">⛅</span>Mitigé</li><li><span aria-hidden="true"><svg class="brume" viewBox="0 0 24 24" width="1.2em" height="1.2em" style="display:inline-block;vertical-align:-.22em;overflow:visible" aria-hidden="true" focusable="false"><g stroke="#ffb82e" stroke-width="2" stroke-linecap="round"><path d="M12 1v2.2M4.2 4.2l1.6 1.6M19.8 4.2l-1.6 1.6M1 12h2.2M20.8 12H23"/></g><path d="M5.9 14a6.3 6.3 0 1 1 12.2 0z" fill="#ffb82e"/><g stroke="#c9d3df" stroke-width="2.1" stroke-linecap="round"><path d="M3 17h18M6 20.4h12M9.5 23.6h5"/></g></svg></span>Rassurant</li><li><span aria-hidden="true">☀️</span>Excellent</li></ul>
+        <a class="go" href="climat.html">Voir la météo →</a>
       </div></li>
-      <li><span class="n">03</span><div>
-        <h3>Les signaux : ce qu'on surveille</h3>
-        <p>Un signal est un événement ou un indicateur qui dira dans quel sens va la situation : un vote, une décision, un chiffre, une échéance. Les signaux sont classés du plus proche au plus lointain, et chacun est relié aux scénarios qu'il peut confirmer ou écarter.</p>
-        <a class="go" href="a-venir.html">Voir les signaux à surveiller →</a>
-      </div></li>
-      <li><span class="n">04</span><div>
-        <h3>Les scénarios : ce qui peut arriver</h3>
-        <p>Pour le sujet du jour, trois suites possibles : favorable, stable ou dégradé. Chacune a sa probabilité, ses indicateurs chiffrés et ce qu'elle changerait en France. Quand un signal tombe, les probabilités sont réévaluées dans une page de suivi.</p>
-        <a class="go" href="/">Lire l'édition du jour →</a>
+      <li><div>
+        <h3>Nos décryptages</h3>
+        <p>De petits articles écrits par Scéna<span class="brand-rio">rio</span>, quand un sujet mérite plus qu'un résumé. Ils reprennent les faits depuis le début, expliquent les mots difficiles et indiquent leurs sources.</p>
+        <a class="go" href="decryptages/">Lire nos décryptages →</a>
       </div></li>
     </ol>
-    <div class="vocab">
-      <p><strong>Une actualité</strong> dit ce qui vient de se passer.</p>
-      <p><strong>Un fait</strong> dit ce qui est établi.</p>
-      <p><strong>Un signal</strong> dit ce qu'on attend pour savoir.</p>
-      <p><strong>Un scénario</strong> dit ce qui peut en résulter, avec sa probabilité.</p>
-    </div>
   </div>
 </section>
 
-<section class="body-section" id="principe">
+<section class="body-section" id="scenarios">
   <div class="wrap">
-    <p class="section-label">Le principe</p>
-    <h2 class="section-title">Trois scénarios plutôt qu'une prédiction</h2>
-    <p class="lead">Chaque jour, <strong>Scéna<span class="brand-rio">rio</span></strong> prend un sujet d'actualité et ne cherche pas à deviner la suite : il en trace <strong>trois évolutions possibles</strong>, chacune avec une probabilité, des indicateurs chiffrés et ce que cela changerait en France.</p>
+    <p class="section-label">2 · Les scénarios</p>
+    <h2 class="section-title">Ensuite, ce qui peut arriver</h2>
+    <p class="lead">C'est le cœur de <strong>Scéna<span class="brand-rio">rio</span></strong>. Chaque jour, une édition prend un sujet et en étudie <strong>trois suites possibles</strong>. Chacune a sa probabilité, ses indicateurs chiffrés et ce qu'elle changerait en France. L'édition se lit sur le site ou s'écoute en podcast.</p>
+    <div class="trio">
+      <div class="trio-card favorable"><span class="trio-name">Favorable</span><span>La tension se résout plutôt bien : apaisement ou clarification.</span></div>
+      <div class="trio-card stable"><span class="trio-name">Stable</span><span>Le statu quo se prolonge, sans rupture ni amélioration nette.</span></div>
+      <div class="trio-card degrade"><span class="trio-name">Dégradé</span><span>La situation se complique ou se détériore nettement.</span></div>
+    </div>
+    <p class="lead">Ces mots ne désignent jamais un camp : ils décrivent l'évolution de la <strong>question posée</strong> en tête de l'édition.</p>
     <ul class="perks">
       <li>Faits vérifiés sur au moins deux sources</li>
       <li>Les bases expliquées pour qui découvre le sujet</li>
       <li>Jamais de conseil ni de prise de position</li>
     </ul>
-    <details class="more"><summary>Pourquoi cette approche</summary>
+    <details class="more" id="principe"><summary>Pourquoi trois scénarios ?</summary>
     <p>La plupart des supports d'information <strong>décrivent</strong> : ils posent les faits et expliquent où en est un sujet aujourd'hui. <strong>Scéna<span class="brand-rio">rio</span></strong> part du même socle, mais fait un pas de plus — il <strong>regarde vers l'avant</strong>, ou du moins vers ce à quoi la suite pourrait ressembler. Pas de boule de cristal : à partir de la seule information disponible aujourd'hui, on tente d'<strong>extrapoler trois futurs possibles</strong> plutôt que d'en deviner un seul.</p>
     <p><strong>Scéna<span class="brand-rio">rio</span></strong> décrypte une actualité à forts enjeux et prend le parti de ne jamais prétendre en connaître l'issue à l'avance. Pour chaque sujet, on construit <strong>trois scénarios concrets</strong> — favorable, stable, dégradé — plutôt qu'une prédiction unique, avec à chaque fois une probabilité estimée, des indicateurs chiffrés et ce que ça changerait vraiment en France.</p>
     <p>L'idée : remplacer l'incertitude floue de l'actualité par des repères clairs, sans jamais prétendre à une exactitude qu'aucune actualité en cours ne permet. Chaque coefficient de probabilité reste une estimation qualitative, jamais un calcul garanti.</p>
     </details>
-  </div>
-</section>
-
-<section class="body-section" id="probabilite">
-  <div class="wrap">
-    <p class="section-label">Notions de base</p>
-    <h2 class="section-title">Une probabilité, c'est quoi ?</h2>
-    <p class="lead">Un chiffre de <strong>0 %</strong> à <strong>100 %</strong> qui dit à quel point un événement est probable, avec ce qu'on sait aujourd'hui. Ni une prédiction, ni une garantie : une estimation, qui change quand la situation change.</p>
-    <details class="more"><summary>L'exemple de la météo, et comment on l'utilise ici</summary>
+    <details class="more" id="probabilite"><summary>Une probabilité, c'est quoi ?</summary>
+    <p>Un chiffre de <strong>0 %</strong> à <strong>100 %</strong> qui dit à quel point un événement est probable, avec ce qu'on sait aujourd'hui. Ni une prédiction, ni une garantie : une estimation, qui change quand la situation change.</p>
     <p>L'exemple le plus parlant reste la météo : quand un bulletin annonce <strong>« 70 % de chances de pluie demain »</strong>, ça ne veut pas dire qu'il va forcément pleuvoir, ni qu'il pleuvra sur 70 % du territoire. Ça veut dire que dans des conditions très proches, la pluie est arrivée environ <strong>7 fois sur 10</strong> par le passé. Les 30 % restants — un ciel qui reste sec — restent, eux aussi, tout à fait possibles : une probabilité n'élimine jamais l'autre issue, elle la rend juste moins fréquente.</p>
     <div class="rhythm-grid">
       <div class="rhythm-item"><span class="day">0 %</span><span class="topic">Impossible</span><span class="rhythm-note">Ça n'arrive jamais, dans ce cadre.</span></div>
@@ -692,21 +677,7 @@
     </div>
     <p>Sur <strong>Scéna<span class="brand-rio">rio</span></strong>, chaque édition affiche trois probabilités — une par scénario — qui s'additionnent toujours autour de <strong>100 %</strong> : plus l'une monte, plus les deux autres redescendent mécaniquement. Un mot d'ambiance accompagne chaque chiffre (<em>peu probable</em>, <em>assez probable</em>, <em>probable</em>) pour une lecture rapide, mais c'est toujours le pourcentage qui fait foi — le mot n'est qu'un raccourci de lecture.</p>
     </details>
-    <a class="cross-link" href="#scenarios">Voir comment on construit les nôtres →</a>
-  </div>
-</section>
-
-<section class="body-section" id="scenarios">
-  <div class="wrap">
-    <p class="section-label">Les trois scénarios</p>
-    <h2 class="section-title">Favorable, stable, dégradé : par rapport à quoi ?</h2>
-    <div class="trio">
-      <div class="trio-card favorable"><span class="trio-name">Favorable</span><span>La tension se résout plutôt bien : apaisement ou clarification.</span></div>
-      <div class="trio-card stable"><span class="trio-name">Stable</span><span>Le statu quo se prolonge, sans rupture ni amélioration nette.</span></div>
-      <div class="trio-card degrade"><span class="trio-name">Dégradé</span><span>La situation se complique ou se détériore nettement.</span></div>
-    </div>
-    <p class="lead">Ces mots ne désignent jamais un camp : ils évaluent une seule chose, l'évolution de la <strong>question posée</strong> en tête de chaque édition. Seule la ligne « Ce que ça change en France » prend un point de vue localisé.</p>
-    <details class="more"><summary>Comment on estime les probabilités, et leurs limites</summary>
+    <details class="more"><summary>Comment on les estime</summary>
     <p><strong>Favorable</strong> : la tension ou l'incertitude au cœur du sujet se résout plutôt bien — pas forcément sans reste, mais dans le sens d'un apaisement ou d'une clarification. <strong>Stable</strong> : rien ne se résout ni ne s'aggrave nettement, le statu quo se prolonge — ce qui peut avoir un coût réel même sans rupture visible. <strong>Dégradé</strong> : la tension s'aggrave, la situation se complique ou se détériore nettement. Le sens exact de chacun varie d'un sujet à l'autre : c'est justement le rôle de l'encart « Ce qu'on évalue » de le préciser noir sur blanc pour l'édition du jour.</p>
     <p>La ligne <strong>« Ce que ça change en France »</strong>, à la fin de chaque carte, est le seul endroit où un point de vue localisé est pris — c'est elle qui dit si ce scénario précis serait plutôt positif, négatif ou neutre côté France. Les noms des trois scénarios eux-mêmes restent volontairement génériques, pour garder un sens quel que soit le sujet du jour.</p>
     <p>Les probabilités affichées ne sortent pas d'un tirage au hasard : chaque estimation s'appuie sur une méthode propriétaire, appliquée systématiquement à chaque édition, qui croise plusieurs axes :</p>
@@ -719,19 +690,21 @@
     <p>Ce n'est pas un algorithme qui recrache un chiffre : c'est un jugement structuré, appliqué de la même façon à chaque édition, qui pondère ces quatre axes les uns par rapport aux autres. D'où une estimation qualitative assumée comme telle — jamais un calcul garanti, et jamais un pourcentage plus précis que ce que les faits du jour permettent réellement d'affirmer.</p>
     <p>Cette méthode a une limite structurelle, qu'on préfère nommer plutôt que taire : elle s'appuie sur les sondages et sources déjà publiés, donc sur ce qui a déjà été mesuré. Une hypothèse jamais sondée — une mobilisation populaire, une pression de rue, un raz-de-marée militant — reste par construction invisible dans les probabilités affichées, même quand elle est plausible : ni les candidats ni les médias n'ont intérêt à commander ce genre de sondage hypothétique. Ce n'est pas un choix éditorial de Scénario, c'est un trou dans la donnée disponible.</p>
     </details>
-  </div>
-</section>
-
-<section class="body-section" id="suivi">
-  <div class="wrap">
-    <p class="section-label">Le suivi</p>
-    <h2 class="section-title">Une probabilité, ça se réévalue</h2>
-    <p class="lead">Quand l'actualité bouge, <strong>Scéna<span class="brand-rio">rio</span></strong> publie une <strong>page de suivi</strong> : les trois scénarios y sont réévalués, avec ce qui a changé et pourquoi. L'édition d'origine, elle, ne change jamais.</p>
-    <details class="more"><summary>Quand et comment un sujet est suivi</summary>
+    <details class="more" id="suivi"><summary>Quand un sujet est réévalué</summary>
     <p>Un sujet est mis à jour dès que l'actualité bouge suffisamment pour changer l'évaluation, pas selon un calendrier fixe. L'édition d'origine, elle, ne change jamais : c'est la page de suivi, séparée, qui raconte la suite.</p>
     <p>Les sujets concernés sont repérables directement dans les <a href="archives.html">archives</a> : chaque édition mise à jour affiche un badge <strong>« Suivi mis à jour »</strong> avec la date, et un tri « Dernière mise à jour » permet de retrouver en un clic les sujets les plus récemment réévalués.</p>
     </details>
-    <a class="cross-link" href="archives.html">Voir les sujets suivis dans les archives →</a>
+    <p class="liens"><a class="go" href="/">Lire l'édition du jour →</a><a class="go" href="archives.html">Toutes les éditions →</a><a class="go" href="sources.html">Nos sources →</a></p>
+  </div>
+</section>
+
+<section class="body-section" id="signaux">
+  <div class="wrap">
+    <p class="section-label">3 · Les signaux <span class="chantier">En construction</span></p>
+    <h2 class="section-title">Enfin, ce qu'il faut surveiller</h2>
+    <p class="lead">Un signal est une date ou un événement qui dira quel scénario se réalise : un vote, une décision, un chiffre. Quand la date passe, la réponse s'affiche.</p>
+    <p>Cette partie n'est pas encore aboutie. Le nombre de signaux suivis et leur présentation vont évoluer.</p>
+    <p class="liens"><a class="go" href="a-venir.html">Voir les signaux →</a></p>
   </div>
 </section>
 
@@ -1025,6 +998,12 @@
       serviceWorkerPath: "OneSignalSDKWorker.js",
     });
   });
+</script>
+<script>
+(function () {          // un lien vers une explication repliée l'ouvre
+  function ouvrir() { var d = location.hash && document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); } }
+  addEventListener('hashchange', ouvrir); ouvrir();
+})();
 </script>
 </body>
 </html>
