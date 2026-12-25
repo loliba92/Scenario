@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "c1033a94b4ed43e0253b77fc75ea11bbe5f074e20a803bc56ac5774cca9357ca"
+    "md_sha256": "a855eb8c1f7bd47a5dbaabe8a67e0ea2cab481b46fe2ab2fc519e3f0326deb1a"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,60 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-le-japon-va-t-il-renforcer-sa-defense-face-a-la",
+          "titre": "Le Japon va-t-il renforcer sa défense face à la Chine sans rompre son pacifisme ?",
+          "question": "Le Japon peut-il maintenir sa posture de défense strictement défensive tout en augmentant massivement ses budgets militaires et sa contribution au stationnement des troupes américaines d'ici 2032 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 25 décembre 2026, le gouvernement japonais a annoncé une contribution record de 1,66 trillion de yens (10,25 milliards de dollars) sur cinq ans pour le stationnement des troupes américaines, soit une hausse de plus de 50 %. Par ailleurs, le budget de défense pour 2027 a été fixé à 82,8 milliards de dollars, en hausse de 24 % par rapport à l'année précédente, avec un accent sur les drones et les capacités furtives. La Première ministre Sanae Takaichi justifie ces dépenses par la nécessité de contrer l'activité militaire croissante de la Chine près du Japon et dans le Pacifique.",
+          "rationnel": "La question : Le Japon peut-il maintenir sa posture de défense strictement défensive tout en augmentant massivement ses budgets militaires et sa contribution au stationnement des troupes américaines d'ici 2032 ? L'issue est ouverte car le gouvernement japonais, sous Sanae Takaichi, a approuvé un budget de défense record de 82,8 milliards de dollars pour 2027 et une contribution de 10,25 milliards de dollars sur cinq ans pour les forces américaines, tout en restant contraint par l'article 9 de la Constitution. Les forces en présence incluent une opinion publique attachée au pacifisme, des pressions chinoises croissantes, et des demandes américaines de partage des coûts. L'enjeu pour un lecteur français est de comprendre comment un allié clé des États-Unis en Asie gère la tension entre réarmement et identité pacifiste, ce qui influence l'équilibre stratégique mondial.",
+          "angle": null,
+          "a_verifier": "Vérifier le montant exact du budget de défense 2027 (82,8 milliards de dollars) et la durée de la contribution au stationnement (5 ans). Confirmer les déclarations de Sanae Takaichi sur la Chine.",
+          "mots_cles": [
+            "Japon",
+            "budget défense 2027",
+            "stationnement troupes américaines",
+            "Sanae Takaichi",
+            "Chine Pacifique",
+            "article 9",
+            "drones",
+            "furtivité"
+          ],
+          "scenarios": {
+            "favorable": "Le Japon parvient à concilier augmentation des capacités militaires et maintien de l'article 9, en développant des technologies défensives comme les drones et en renforçant l'alliance avec les États-Unis sans provoquer de crise constitutionnelle d'ici 2032.",
+            "stable": "Le Japon continue d'augmenter ses budgets militaires de manière modérée, mais sans révision constitutionnelle, ce qui limite ses capacités offensives et maintient un équilibre tendu avec la Chine.",
+            "degrade": "Sous pression chinoise ou américaine, le Japon est contraint de réviser l'article 9 ou de faire face à une crise diplomatique majeure, avec un risque de militarisation accélérée et de tensions régionales accrues d'ici 2030."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Euronews — Japan approves a record €77.3 billion defence budget",
+              "url": "https://www.euronews.com/2026/12/25/japan-approves-a-record-773-billion-defence-budget"
+            },
+            {
+              "titre": "South China Morning Post — ‘Deterrence’: Japan to pay record US$10 billion to host US forces",
+              "url": "https://www.scmp.com/news/asia/east-asia/article/3379310/deterrence-japan-pay-record-us10-billion-host-us-forces"
+            },
+            {
+              "titre": "Japan Times — Cabinet approves record ¥151.7 trillion budget",
+              "url": "https://www.japantimes.co.jp/business/2026/12/25/economy/fiscal-2027-draft-budget/"
+            },
+            {
+              "titre": "The Hindu — Japan approves a record $82.8 billion defense budget, ramping up drones and stealth strike",
+              "url": "https://www.thehindu.com/news/international/japan-approves-a-record-828-billion-defense-budget-ramping-up-drones-and-stealth-strike/article71855992.ece"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-25 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : Channel NewsAsia, Euronews, Japan Times, South China Morning Post, The Hindu. Pays : EU, HK, IN, JP, SG. Registre de veille : geopolitique. Score de priorité 66/100 (rang 31). Titre d'origine : « ‘Deterrence’: Japan to pay record US$10 billion to host US forces ». Articles de départ : https://www.euronews.com/2026/12/25/japan-approves-a-record-773-billion-defence-budget | https://www.scmp.com/news/asia/east-asia/article/3379310/deterrence-japan-pay-record-us10-billion-host-us-forces | https://www.japantimes.co.jp/business/2026/12/25/economy/fiscal-2027-draft-budget/ | https://www.thehindu.com/news/international/japan-approves-a-record-828-billion-defense-budget-ramping-up-drones-and-stealth-strike/article71855992.ece. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-25",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",

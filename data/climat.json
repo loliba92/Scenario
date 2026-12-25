@@ -635,9 +635,9 @@
    "variation": 13
   },
   "2026-12-24": {
-   "score": 39,
+   "score": 40,
    "etiquette": "Inquiétant",
-   "nb": 88,
+   "nb": 86,
    "cote": "off",
    "facteurs": [
     {
@@ -671,25 +671,25 @@
     "on": [
      "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet",
      "La diplomate guyanienne Catherine Pollard nommée secrétaire générale par intérim de l'ONU",
-     "Les prix du pétrole chutent après que Trump a exclu une action militaire immédiate contre l'Iran"
+     "Le prix du pétrole baisse après que Trump a écarté des frappes sur l'Iran"
     ]
    },
    "sur": 10,
-   "inquietent": 40,
-   "rassurent": 23,
+   "inquietent": 38,
+   "rassurent": 22,
    "temps": [
-    14,
-    26,
+    13,
     25,
-    23,
+    26,
+    22,
     0
    ],
-   "variation": -5
+   "variation": -4
   },
   "2026-12-25": {
-   "score": 37,
+   "score": 40,
    "etiquette": "Inquiétant",
-   "nb": 89,
+   "nb": 72,
    "cote": "off",
    "facteurs": [
     {
@@ -697,46 +697,46 @@
      "titre": "SpaceX reconnaît avoir limité Starlink en Ukraine pour un usage militaire non autorisé",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 4
+     "part": 5
     },
     {
-     "id": "russian-strikes-kill-at-least-20-across-ukraine-before-chris",
-     "titre": "Kiev frappée par la Russie avant une trêve de Noël",
+     "id": "finlande-l-engin-volant-abattu-mercredi-etait-probablement-u",
+     "titre": "Finlande : l'engin volant abattu mercredi était probablement un missile russe",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 4
+     "part": 5
     },
     {
      "id": "pope-prays-for-peace-of-christmas-as-ukraine-and-russia-truc",
      "titre": "Le pape prie pour la paix de Noël alors que la trêve entre l'Ukraine et la Russie tient",
      "sens": "on",
      "facteur": "avis du modèle",
-     "part": 4
+     "part": 5
     }
    ],
    "cotes": {
     "off": [
      "SpaceX reconnaît avoir limité Starlink en Ukraine pour un usage militaire non autorisé",
-     "Kiev frappée par la Russie avant une trêve de Noël",
+     "Finlande : l'engin volant abattu mercredi était probablement un missile russe",
      "Trump dit qu'il décidera dans les prochaines semaines d'une intervention militaire contre Cuba"
     ],
     "on": [
      "Le pape prie pour la paix de Noël alors que la trêve entre l'Ukraine et la Russie tient",
-     "Ebola : le Kenya déclare la fin de l’épidémie sur son sol",
-     "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet"
+     "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet",
+     "L'Ukraine et ses alliés appellent la Russie à prolonger la trêve de Noël jusqu'en janvier"
     ]
    },
    "sur": 10,
-   "inquietent": 47,
-   "rassurent": 22,
+   "inquietent": 36,
+   "rassurent": 14,
    "temps": [
-    19,
-    28,
+    16,
     20,
-    21,
-    1
+    22,
+    14,
+    0
    ],
-   "variation": -2
+   "variation": 0
   }
  }
 }

@@ -1,27 +1,106 @@
 {
- "date": "2026-12-24",
- "images": 7,
- "titre": "La météo de l’actu, jeudi 24 décembre",
- "texte": "France 4°, Monde −1°. Le monde va-t-il mieux aujourd’hui ?\n\nRien n’est écrit à l’avance.",
- "credit": "Dean Calma / IAEA / CC BY 4.0, Le Figaro, U.S. Department of State, Nebojša Tejić, Al Jazeera, Le Monde, Daniel Torok, France 24, BBC News, The Interpreter (Lowy), MarketWatch, Vox España, 01net, Variety",
+ "date": "2026-12-25",
+ "images": 4,
+ "titre": "La météo de l’actu, vendredi 25 décembre",
+ "texte": "France 4/10, Monde 4/10. Le monde va-t-il mieux aujourd’hui ?\n\n72 nouvelles\n\nLes nouvelles du jour, notées sur 10. Sous 5, elles inquiètent ; au-dessus, elles rassurent.\n\nRien n’est écrit à l’avance.",
+ "credit": "BBC News, The Hindu, BBC",
  "titres": [
-  "Emprunt record de 340 milliards en 2027",
-  "L'Élysée avance la présidentielle aux 11 et 25 avril",
-  "Emmanuel Macron annonce que le Rasonque, nouveau traitement contre le cancer du pancréas, pourrait être disponible \"dès janvier\"",
-  "EDF et Orano sécurisent l’approvisionnement du parc nucléaire français jusqu’en 2040",
-  "Des frappes russes font 20 morts en Ukraine avant Noël",
-  "Serbie : les habitants de Barić s’organisent après l’explosion dévastatrice",
-  "Catherine Pollard nommée secrétaire générale par intérim de l'ONU",
-  "Le pétrole chute après les déclarations de Trump",
-  "Coulée de boue fait 61 morts au Pérou, liée à El Niño",
-  "La météo perturbe les transports aux États-Unis",
-  "Le Kenya annonce la fin de l'épidémie d'Ebola",
-  "Deux astronautes sortent en urgence dans l’espace pour réparer l’ISS",
-  "La justice néerlandaise interdit la vente des lunettes connectées de Meta",
-  "Un différend sur le whisky écossais bloque les exportations britanniques vers l'Inde",
-  "Chine et États-Unis prolongent leur trêve commerciale",
-  "Trump signe une loi agricole de 1 400 milliards",
-  "Piratage de la Commission de la carte de presse : un homme de 19 ans interpellé à Tours",
-  "Qualifiée de « ramassis de gauchistes » par Le Pen, la Ligue des droits de l'homme enregistre un bond de ses adhésions"
+  "Pakistan : 27 morts dans un attentat-suicide lors de funérailles",
+  "Bethléem fête Noël dans l'espoir de jours meilleurs malgré la guerre",
+  "Le Hezbollah suspend les manifestations au Liban pour les fêtes de Noël",
+  "Une série de défaillances a causé une épidémie de rougeole qui a tué plus de 1400 enfants au Bangladesh",
+  "Des IA médicales deviennent dangereuses quand les patients insistent"
+ ],
+ "precedentes": [
+  {
+   "id": "",
+   "titre": "Emprunt record de 340 milliards en 2027",
+   "jour": "2026-12-24"
+  },
+  {
+   "id": "",
+   "titre": "L'Élysée avance la présidentielle aux 11 et 25 avril",
+   "jour": "2026-12-24"
+  },
+  {
+   "id": "",
+   "titre": "Emmanuel Macron annonce que le Rasonque, nouveau traitement contre le cancer du pancréas, pourrait être disponible \"dès janvier\"",
+   "jour": "2026-12-24"
+  },
+  {
+   "id": "",
+   "titre": "EDF et Orano sécurisent l’approvisionnement du parc nucléaire français jusqu’en 2040",
+   "jour": "2026-12-24"
+  },
+  {
+   "id": "",
+   "titre": "Des frappes russes font 20 morts en Ukraine avant Noël",
+   "jour": "2026-12-24"
+  },
+  {
+   "id": "",
+   "titre": "Serbie : les habitants de Barić s’organisent après l’explosion dévastatrice",
+   "jour": "2026-12-24"
+  },
+  {
+   "id": "",
+   "titre": "Catherine Pollard nommée secrétaire générale par intérim de l'ONU",
+   "jour": "2026-12-24"
+  },
+  {
+   "id": "",
+   "titre": "Le pétrole chute après les déclarations de Trump",
+   "jour": "2026-12-24"
+  },
+  {
+   "id": "",
+   "titre": "Coulée de boue fait 61 morts au Pérou, liée à El Niño",
+   "jour": "2026-12-24"
+  },
+  {
+   "id": "",
+   "titre": "La météo perturbe les transports aux États-Unis",
+   "jour": "2026-12-24"
+  },
+  {
+   "id": "",
+   "titre": "Le Kenya annonce la fin de l'épidémie d'Ebola",
+   "jour": "2026-12-24"
+  },
+  {
+   "id": "",
+   "titre": "Deux astronautes sortent en urgence dans l’espace pour réparer l’ISS",
+   "jour": "2026-12-24"
+  },
+  {
+   "id": "",
+   "titre": "La justice néerlandaise interdit la vente des lunettes connectées de Meta",
+   "jour": "2026-12-24"
+  },
+  {
+   "id": "",
+   "titre": "Un différend sur le whisky écossais bloque les exportations britanniques vers l'Inde",
+   "jour": "2026-12-24"
+  },
+  {
+   "id": "",
+   "titre": "Chine et États-Unis prolongent leur trêve commerciale",
+   "jour": "2026-12-24"
+  },
+  {
+   "id": "",
+   "titre": "Trump signe une loi agricole de 1 400 milliards",
+   "jour": "2026-12-24"
+  },
+  {
+   "id": "",
+   "titre": "Piratage de la Commission de la carte de presse : un homme de 19 ans interpellé à Tours",
+   "jour": "2026-12-24"
+  },
+  {
+   "id": "",
+   "titre": "Qualifiée de « ramassis de gauchistes » par Le Pen, la Ligue des droits de l'homme enregistre un bond de ses adhésions",
+   "jour": "2026-12-24"
+  }
  ]
 }
