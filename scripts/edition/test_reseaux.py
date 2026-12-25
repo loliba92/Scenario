@@ -750,7 +750,8 @@ class CarrouselEditionTest(unittest.TestCase):
         texte = r.texte_edition({"jour": "2026-12-16", "titre": "T", "question": "?"})
         self.assertIn("45\u00a0%\u00a0: Vote rapide\n40\u00a0%\u00a0: Report\n15\u00a0%\u00a0: Rejet", texte)
         self.assertIn("Laquelle de ces trois suites vous paraît la plus probable\u00a0?", texte)
-        self.assertIn("assisté par IA", texte)
+        self.assertTrue(texte.endswith("Estimations de Scénario."))
+        self.assertNotIn("IA", texte)          # pas sa place sur les réseaux : expliqué dans les mentions légales (propriétaire, 25 décembre 2026)
 
 
 class PhotoRevueDePresseTest(unittest.TestCase):
