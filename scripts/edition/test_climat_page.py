@@ -15,11 +15,8 @@ MOTS = ["Séisme", "Budget", "Grève", "Finale", "Grenouille", "Exposition"]    
 
 class ClimatPageTest(unittest.TestCase):
     def test_liens_vers_les_actualites_portent_la_page(self):
-        h = climat.bloc_html(HISTO, prefixe="actualite.html")
-        self.assertIn('href="actualite.html#n-un-sujet"', h)
-
-    def test_bloc_sans_prefixe_reste_identique(self):
-        self.assertIn('href="#n-un-sujet"', climat.bloc_html(HISTO))
+        self.assertIn(["un-sujet"], [f[:1] for j in p.generales(HISTO, list(HISTO["jours"])).values() for f in j["f"]])
+        self.assertIn("a.href = 'actualite.html#n-' + f[0]", p.JS_DOMAINES)
 
     def test_page_complete(self):
         h = p.rendre_page(DONNEES, HISTO)
@@ -31,13 +28,12 @@ class ClimatPageTest(unittest.TestCase):
         h = p.contenu(DONNEES, {"jours": {}})
         self.assertIn("Pas assez d'actualités", h)
 
-    def test_actualites_lues_portent_le_sens_et_le_poids(self):
+    def test_actualites_lues_portent_leur_note(self):
         donnees = {"genere_le": "2026-12-12", "jours": {"2026-12-12": [
             {"id": "a", "titre": "Une attaque", "domaine": "international", "medias": ["x"] * 25, "liens": [], "climat": {"sens": "off", "facteur": "attaque"}},
             {"id": "b", "titre": "Hors sujet", "domaine": "culture-divertissement", "medias": [], "liens": []}]}}
         h = p.actualites_lues(donnees)
         self.assertIn("3/10", h)
-        self.assertIn(">100</span>", h)
         self.assertNotIn("Hors sujet", h)
 
     def test_par_theme_garde_les_themes_assez_fournis_hors_culture(self):
@@ -97,6 +93,14 @@ class PlusTotTest(unittest.TestCase):
         anciennes = p.plus_tot(donnees, entrees, [])
         self.assertEqual([x["id"] for x in anciennes], ["italie"])
         self.assertIn("17 déc.", p._bloc_plus_tot(anciennes))
+
+
+class FranceTest(unittest.TestCase):
+    def test_un_fait_francais_compte_meme_sans_le_mot_france(self):
+        presse = ["20 Minutes", "BFM TV", "Le Monde", "NDTV"]
+        self.assertTrue(p.concerne_france({"domaine": "politique-institutions", "titre_fr": "Le télépaiement des contraventions suspendu", "medias": presse}))
+        self.assertTrue(p.concerne_france({"domaine": "sciences-environnement", "titre_fr": "Fuite de données", "en_clair": "Le site Amendes.gouv.fr est touché.", "medias": ["X"]}))
+        self.assertFalse(p.concerne_france({"domaine": "international", "titre_fr": "Enquête à Dakar", "en_clair": "Le président de l'Assemblée nationale est visé.", "medias": ["RFI"]}))
 
 
 class PeuDeSujetsTest(unittest.TestCase):

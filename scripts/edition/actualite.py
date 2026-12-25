@@ -626,7 +626,7 @@ def prompt_explications(lot: list[dict], retours: dict | None = None, prudent: b
         "Tu rédiges les fiches d'une page d'actualité française, lue par un public non spécialiste.\n"
         "Pour chaque sujet ci-dessous, tu reçois des titres de presse (parfois en anglais) et, souvent, des extraits d'articles. Tu renvoies :\n"
         "- \"titre\" : un titre français clair et factuel, 110 caractères au plus ;\n"
-        "- \"titre_court\" : le même titre en 6 à 9 mots, 60 caractères au plus : qui fait quoi, sans point final. "
+        "- \"titre_court\" : le même titre en plus court, 75 caractères au plus : une vraie phrase française avec ses articles et son verbe (« Le pape prie pour la paix », jamais « Pape prie pour paix »), qui fait quoi, sans point final. "
         "Il est lu seul, sans aucun autre texte : garde toujours le nom de la personne, du pays, de l'entreprise ou de la chose concernée ;\n" + forme +
         "- \"matiere\" : la rubrique du sujet, UNE valeur parmi : international, politique-institutions, economie-entreprises, "
         "sciences-environnement, tech-numerique, culture-divertissement, sport.\n\n"
@@ -649,7 +649,7 @@ def prompt_explications(lot: list[dict], retours: dict | None = None, prudent: b
         "- Un intitulé d'émission ou de journal daté (« Journal de 18h », « Émission du… ») n'est pas un titre : "
         "titre fondé sur ce que disent les extraits, ou titre et en_clair vides s'ils ne disent rien de précis.\n"
         "- Ne parle jamais de toi, d'intelligence artificielle ni de la source de ces consignes.\n\n" + pedagogie.REGLE + "\n\n"
-        "Réponds par un JSON : {\"items\": [{\"id\": \"...\", \"titre\": \"...\", \"en_clair\": \"...\", \"matiere\": \"...\"}]} "
+        "Réponds par un JSON : {\"items\": [{\"id\": \"...\", \"titre\": \"...\", \"titre_court\": \"...\", \"en_clair\": \"...\", \"matiere\": \"...\"}]} "
         "avec un élément par sujet, l'id recopié à l'identique.\n\n"
         "SUJETS :\n" + "\n\n".join(blocs)
     )
@@ -2442,6 +2442,16 @@ def carte_maison(d: dict) -> str:
             f'<div class="fl-txt"><h3 class="fl-t">{typo(guillemets(d["titre"]))}</h3><p class="fl-src"><b>Scénario</b> · à comprendre</p></div></a></article>')
 
 
+def carte_maison_lecteur(d: dict) -> str:
+    """Le même article dans « On rembobine », après la première actualité de sa journée (demande du propriétaire, 25 décembre 2026)."""
+    titre = guillemets(d["titre"])
+    return (f'<article class="nw avec-photo" data-maison="1" data-imp="0" data-id="dc-{e(d["nom"])}" data-date="{e(d["jour"])}" data-poids="100">'
+            f'<figure class="nw-fig"><img src="{e(d["image"])}" alt="{e(d["titre"])}" loading="lazy" decoding="async"><figcaption>Photo&nbsp;: {e(d["credit"])} / Pexels</figcaption></figure>'
+            f'<div class="nw-meta"><span class="nw-tag">Décryptage · Scénario</span></div><h3 class="nw-titre">{typo(titre)}</h3><p class="nw-resume">{typo(d["chapeau"])}</p>'
+            f'<div class="nw-pied2"><div class="nw-src"><a class="nw-src-a" href="{e(d["chemin"])}">{ICONE_LIEN}<b>Lire notre article</b></a></div>'
+            f'<button type="button" class="nw-part" data-url="{e(d["chemin"])}" data-titre="{e(titre)}" aria-label="Partager : {e(titre)}">{ICONE_PARTAGE}<span class="nw-part-t">Partager</span></button></div></article>')
+
+
 def rendre_fil(donnees: dict, histo_climat: dict | None = None) -> str:
     aujourdhui = date_iso(donnees["genere_le"])
     histo = histo_climat if histo_climat is not None else climat.charger()
@@ -2491,8 +2501,14 @@ def source_rembobine(donnees: dict) -> str:
         if it["id"] not in redites and it.get("en_clair") and par_jour.get(j, 0) < REMBOBINE_PAR_JOUR:
             par_jour[j] = par_jour.get(j, 0) + 1
             retenues.append(it)
-    cartes = "".join(carte(it, aujourdhui, jour=JOUR_LISTE, passage=passage_de.get(it["id"], ""), dernier=donnees["genere_le"],
-                           ancre=False, suite=jour_de_suite(it, rangs)).replace("<article ", '<article data-tete="1" ' if it["id"] in tete else "<article ", 1) for it in retenues)
+    maison: dict[str, list[dict]] = {}
+    for d in decryptage_publication.index():
+        maison.setdefault(d["jour"], []).append(d)
+    cartes = ""
+    for it in retenues:
+        cartes += carte(it, aujourdhui, jour=JOUR_LISTE, passage=passage_de.get(it["id"], ""), dernier=donnees["genere_le"],
+                        ancre=False, suite=jour_de_suite(it, rangs)).replace("<article ", '<article data-tete="1" ' if it["id"] in tete else "<article ", 1)
+        cartes += "".join(map(carte_maison_lecteur, maison.pop(date_de(it), [])))
     return f'<template id="liste-semaine">{cartes}</template>' if cartes else ""
 
 
@@ -2669,7 +2685,7 @@ JS_PARTAGE = """<script>
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest ? ev.target.closest('.nw-part') : null;
     if (!b) return;
-    var carte = b.closest('article'), url = location.origin + location.pathname + '#n-' + carte.getAttribute('data-id'), titre = b.getAttribute('data-titre') || document.title;
+    var carte = b.closest('article'), url = b.getAttribute('data-url') ? new URL(b.getAttribute('data-url'), location.href).href : location.origin + location.pathname + '#n-' + carte.getAttribute('data-id'), titre = b.getAttribute('data-titre') || document.title;
     if (navigator.share) {
       navigator.share({ title: titre, text: titre, url: url }).catch(function (err) { if (!err || err.name !== 'AbortError') copier(url, b); });
     } else { copier(url, b); }
@@ -2689,7 +2705,7 @@ def climat_pour_lecteur(jours_max: int = 8, donnees: dict | None = None) -> str:
             continue
         s = round(s)
         cotes = x.get("cotes") or {}
-        sortie[j] = {"s": s, "e": climat.etiquette(s), "v": x.get("variation"), **{c: cotes[c] for c in ("off", "on") if cotes.get(c)},
+        sortie[j] = {"s": s, "p": climat.raison(x), "e": climat.etiquette(s), "v": x.get("variation"), **{c: cotes[c] for c in ("off", "on") if cotes.get(c)},
                      "f": [[f["titre"], f.get("sens") or ""] for f in (x.get("facteurs") or [])[:3] if isinstance(f, dict) and f.get("titre")]}
     if not sortie:
         return ""
@@ -2733,7 +2749,7 @@ JS_LECTEUR = """<script>
       parJour[d] = (parJour[d] || 0) + 1; prises.push(c); r.push(c);
     }
     function lettres(t) { return String(t || '').toLowerCase().replace(/[^a-z0-9à-ÿ]/g, ''); }
-    tout.forEach(function (c) { if (c.hasAttribute('data-tete')) prendre(c, true); });      // les actualités de tête de l'accueil sont toujours montrées
+    tout.forEach(function (c) { if (c.hasAttribute('data-tete') || c.hasAttribute('data-maison')) prendre(c, true); });      // les actualités de tête de l'accueil sont toujours montrées
     tout.forEach(function (c) {                                  // 0. ce que cite la météo du jour est toujours montré
       var d = c.getAttribute('data-date') || '', t = c.querySelector('.nw-titre');
       var cite = t && ((CLIMAT[d] || {}).f || []).some(function (f) { return lettres(f[0]) === lettres(t.textContent); });
@@ -2804,7 +2820,7 @@ JS_LECTEUR = """<script>
     var el = document.createElement('div'); el.className = 'lect-jc jc-' + m[4];
     el.innerHTML = '<figure class="jc-fond" aria-hidden="true"><img src="assets/meteo/' + m[4] + '.jpg" alt="" decoding="async"><figcaption>Photo&nbsp;: ' + m[5] + ' / Pexels</figcaption></figure>' +
       '<p class="actu-label">Météo du jour</p>' +
-      '<div class="jc-haut"><div class="jc-g"><div class="jc-meteo"><span class="jc-ico" aria-hidden="true">' + m[1] + '</span><p class="jc-temp"><b>0</b>__SUR_10__</p><div class="jc-txt"><h2 class="jc-titre">' + m[2] + '</h2><p class="jc-phrase">' + m[3] + '</p></div></div>' +
+      '<div class="jc-haut"><div class="jc-g"><div class="jc-meteo"><span class="jc-ico" aria-hidden="true">' + m[1] + '</span><p class="jc-temp"><b>0</b>__SUR_10__</p><div class="jc-txt"><h2 class="jc-titre">' + m[2] + '</h2><p class="jc-phrase">' + esc(k.p || m[3]) + '</p></div></div>' +
       (tend ? '<p class="jc-ligne">' + tend + '</p>' : '') + '</div>' +
       '<div class="jc-cadran" role="img" aria-label="' + note(s / 10) + ' sur 10">' +
       '<svg viewBox="0 0 220 124" aria-hidden="true"><defs><linearGradient id="jc-g" x1="0" x2="1"><stop offset="0" stop-color="#2f6fe0"/><stop offset=".5" stop-color="#8b93a3"/><stop offset="1" stop-color="#e6b04a"/></linearGradient></defs>' +
@@ -2817,7 +2833,7 @@ JS_LECTEUR = """<script>
       (k.f && k.f.length ? '<div class="jc-un"><p class="actu-label jc-l2' + (mixte ? '">Ce qui fait la météo' : off ? ' jc-c-off">Ce qui inquiète' : on ? ' jc-c-on">Ce qui rassure' : '">Ce qui fait la météo') + '</p><ol class="jc-fac">' + k.f.map(function (f) {
         return moteur(f[0], f[1]); }).join('') + '</ol></div>' : '') +
       ((k.off && k.off.length) || (k.on && k.on.length) ? '<div class="jc-deux">' + colonne('off', 'Ce qui inquiète', k.off) + colonne('on', 'Ce qui rassure', k.on) + '</div>' : '') +
-      '<p class="jc-pied"><span><b>' + n + '</b> actualité' + (n > 1 ? 's' : '') + ' ce jour</span><a href="climat.html">Le climat en détail</a></p>';
+      '<p class="jc-pied"><span><b>' + n + '</b> actualité' + (n > 1 ? 's' : '') + ' ce jour</span><a href="climat.html">La météo en détail</a></p>';
     var lent = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var detail = el.querySelector('.jc-dom-detail'), generaux = el.querySelectorAll('.jc-un, .jc-deux'), boutons = el.querySelectorAll('.jc-dom');
     Array.prototype.forEach.call(boutons, function (b) {          // toucher un domaine : ses actualités remplacent celles du jour ; retoucher : retour
@@ -2927,7 +2943,7 @@ JS_LECTEUR = """<script>
   }
   function friseEnBas(sc) {
     var tp = sc.querySelector('.lect-temps'), bas = document.createElement('div'); bas.className = 'lect-rail-bas';
-    bas.appendChild(tp.querySelector('.lect-rail')); bas.appendChild(tp.querySelector('.lect-sens')); sc.appendChild(bas);
+    bas.appendChild(tp.querySelector('.lect-rail')); bas.appendChild(tp.querySelector('.lect-sens')); sc.appendChild(bas); sc.classList.add('frise-bas');
   }
   function serrer(sc) {
     couche.classList.remove('serre1', 'serre2');
@@ -2937,7 +2953,7 @@ JS_LECTEUR = """<script>
   }
   function afficher() {
     var sc = couche.querySelector('.lect-scene'), fin = i >= cartes.length;
-    sc.innerHTML = '';
+    sc.innerHTML = ''; sc.classList.remove('frise-bas');
     var fond = couche.querySelector('.lect-fond'), photo = !fin && cartes[i].querySelector('.nw-fig img');   // téléphone : la photo passe en fond, fondue vers le noir
     fond.innerHTML = ''; couche.classList.toggle('avec-fond', !!photo);
     if (photo) {
@@ -3004,12 +3020,12 @@ JS_LECTEUR = """<script>
       Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
       sc.appendChild(c);
       var tp = sc.querySelector('.lect-temps');
-      if (photo && window.matchMedia('(max-width:699px)').matches && tp) friseEnBas(sc);   // téléphone : la frise des jours descend sous le texte, pour laisser voir toute la photo
+      if (window.matchMedia('(max-width:699px)').matches && tp) friseEnBas(sc);   // téléphone : la frise des jours est toujours en bas, avec ou sans photo
       // Téléphone : si la carte déborde, on serre d'abord un peu les textes puis les espaces, avant de laisser défiler.
       serrer(sc);
     }
     couche.classList.toggle('est-fin', fin);
-    couche.querySelector('.lect-cpt').innerHTML = '<span class="actu-label">On rembobine</span><span class="lect-cpt-n">' + (fin ? 'Terminé' : estJour(cartes[i]) ? 'Climat<span class="lect-cpt-j"> · ' + jourTexte(cartes[i].getAttribute('data-date'), { weekday: 'long' }) + '</span>' : rangJour(i)) + '</span>';
+    couche.querySelector('.lect-cpt').innerHTML = '<span class="actu-label">On rembobine</span><span class="lect-cpt-n">' + (fin ? 'Terminé' : estJour(cartes[i]) ? 'Météo<span class="lect-cpt-j"> · ' + jourTexte(cartes[i].getAttribute('data-date'), { weekday: 'long' }) + '</span>' : rangJour(i)) + '</span>';
     couche.querySelector('.lect-barre span').style.width = Math.round(100 * Math.min(i + 1, cartes.length) / cartes.length) + '%';
     couche.querySelector('.lect-prec').disabled = i === 0;
     couche.querySelector('.lect-suiv').disabled = fin;
@@ -3517,6 +3533,7 @@ CSS_PAGE = """
     .lect.avec-fond .lect-scene .lect-carte > .nw-fig::after, .lect.avec-fond .lect-scene .lect-carte .nw-repli{ display:none; }
     .lect.avec-fond .lect-scene .lect-carte > .nw-fig img{ visibility:hidden; }
     .lect.avec-fond .lect-scene{ display:flex; flex-direction:column; }
+    .lect:not(.avec-fond) .lect-scene.frise-bas{ display:flex; flex-direction:column; } .lect:not(.avec-fond) .lect-scene.frise-bas > *{ flex:none; } .lect:not(.avec-fond) .lect-carte ~ .lect-rail-bas{ margin-top:auto; }
     .lect.avec-fond .lect-scene .lect-temps{ flex:none; }
     .lect.avec-fond .lect-scene .lect-carte{ flex:1 1 auto; display:flex; flex-direction:column; }
     .lect.avec-fond .lect-scene .lect-carte > *{ flex:none; }

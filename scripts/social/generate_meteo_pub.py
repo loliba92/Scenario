@@ -67,6 +67,12 @@ def telecharger(c: dict, dossier: Path) -> None:
             prises.add(libre[0].name)
             t["photo"], t["source"] = _data(libre[0], "image/jpeg"), libre[1]
 
+    vues: set = set()             # la photo d'un article partagée par deux nouvelles ne sert qu'à la première
+    for t in titres:
+        if not t.get("photo") and t.get("image"):
+            t["image"] = "" if t["image"] in vues else t["image"]
+            vues.add(t["image"])
+
     def une(n):
         if titres[n].get("photo"):
             return
@@ -115,7 +121,7 @@ def _autres(donnees: dict, cles: list[str], noms: dict, vus: list[dict]) -> list
     for cle in cles:
         n = 0
         for it in sorted((i for i in climat.dernieres_24h(donnees) if i.get("domaine") == cle), key=lambda i: -(i.get("note") or 0)):
-            titre = it.get("titre_court") or it.get("titre_fr") or it["titre"]
+            titre = climat.titre_lisible(it)
             if reseaux.a.sans_sujet(it) or ECARTES.search(titre) or any(v["id"] == it["id"] or _meme_affaire(v["titre"], titre) for v in vus):
                 continue
             nouvelle = {"id": it["id"], "sens": None, "domaine": noms[cle], "titre": titre, "deces": reseaux.est_hommage(it), **_photo_de_presse(it)}
@@ -154,7 +160,7 @@ def contenu(donnees: dict, histo: dict) -> dict | None:
     tuiles = [{"nom": NOMS.get(c, noms[c]), **{k: domaines[c].get(k) for k in ("g", "i", "t", "s", "v")},
                "titres": _nouvelles(domaines[c], par_id, vus)} for c in climat_page.tuiles(domaines) if c in domaines]
     restants = [c for c, _ in climat_page.DOMAINES_METEO if NOMS.get(c, noms[c]) not in {x["nom"] for x in tuiles}]
-    return {"jour": f"{JOURS[d.weekday()]} {'1er' if d.day == 1 else d.day} {MOIS[d.month - 1]}", "score": general["score"],
+    return {"jour": f"{JOURS[d.weekday()]} {'1er' if d.day == 1 else d.day} {MOIS[d.month - 1]}", "score": general["score"], "raison": climat.raison(general),
             "tuiles": tuiles, "autres": _autres(donnees, restants, noms, vus),
             "semaine": ondes.zones(j, histo, par_jour)}
 
@@ -231,7 +237,7 @@ h1{font:900 64px/1.08 Fraunces,serif;letter-spacing:-.5px;text-shadow:0 3px 24px
           f'<p style="margin:12px 0 22px;font:600 32px/1.3 Inter;text-wrap:balance">{legende}</p>'
           f'<div style="display:flex;gap:20px">{"".join(grande(x) for x in c["tuiles"][:2])}</div>'
           + domaines + echelle
-          + f'<div class="pied" style="margin-top:0"><span>Les nouvelles du jour, notées sur 10</span><b>lesscenarios.fr</b></div>')
+          + f'<div class="pied" style="margin-top:0"><span>{e(c["raison"])}</span><b>lesscenarios.fr</b></div>')
 
     fleche = lambda t: "" if not t.get("sens") else ('<span style="color:#1f63c7">▼</span>' if t["sens"] == "off" else '<span style="color:#a86a12">▲</span>')
 
@@ -311,7 +317,7 @@ def fiche(c: dict, jour: str, images: int) -> dict:
     """Ce que reseaux.py doit savoir pour publier les images : la date, leur nombre, le texte et les titres."""
     chiffres = ", ".join(f"{x['nom']} {x['g']}/10" for x in c["tuiles"][:2])
     return {"date": jour, "images": images, "titre": f"La météo de l’actu, {c['jour']}",
-            "texte": f"{chiffres}. Le monde va-t-il mieux aujourd’hui\u00a0?\n\n{REGLE}\n\nRien n’est écrit à l’avance.",
+            "texte": f"{chiffres}. Le monde va-t-il mieux aujourd’hui\u00a0?\n\n{c['raison']}\n\n{REGLE}\n\nRien n’est écrit à l’avance.",
             "credit": credits(c), "titres": [t["titre"] for x in c["tuiles"] for t in x["titres"]]}
 
 

@@ -28,6 +28,7 @@ MIN_FICHES = 5            # moins de fiches concernées : pas de score (trop fra
 # rassurent. Le `score` interne est la note × 10 ; la note montrée est toujours un nombre entier, sans virgule (voir `note`).
 NOTES = {"off": {3: 1, 2: 3, 1: 5}, "on": {1: 5, 2: 7, 3: 9}}       # la note d'une nouvelle, d'après le sens et la force lus par le modèle
 SEUIL_INQUIET, SEUIL_RASSURE = 45, 55         # note affichée de 4 ou moins : inquiétant ; 5 : mitigé ; 6 ou plus : rassurant
+TITRE_LISIBLE = 105        # au-delà, le titre ne tient plus sur une carte ou une image
 ECART_NET = 10            # un point : un écart plus petit ne prouve rien (mesuré le 25 décembre 2026) : aucune flèche
 PLAFOND_MEDIAS = 25
 
@@ -330,7 +331,25 @@ def calculer(fiches: list[dict], une: str | None = None) -> dict | None:
                  "part": round(100 * importance(it) / total)} for it in choisis]
     # Les deux côtés (les trois premiers de chacun), montrés côte à côte sur ordinateur ; les moteurs cités sur téléphone viennent en premier.
     cotes = {k: [it.get("titre_fr") or it["titre"] for it in choisis + [x for x in pesees if x not in choisis] if cote_de(it) == k][:3] for k in de}
-    return {"score": score, "etiquette": etiquette(score), "nb": len(pesees), "cote": cote, "facteurs": facteurs, "cotes": cotes, "sur": 10}
+    return {"score": score, "etiquette": etiquette(score), "nb": len(pesees), "cote": cote, "facteurs": facteurs, "cotes": cotes, "sur": 10,
+            "inquietent": len(de["off"]), "rassurent": len(de["on"])}
+
+
+def raison(jour: dict) -> str:
+    """Pourquoi cette note, en une phrase tirée des nouvelles du jour (demande du propriétaire, 25 décembre 2026). La phrase du temps la remplace
+    si le compte manque, ou s'il dirait le contraire de la note (peu de nouvelles inquiétantes, mais très reprises)."""
+    off, on, score = jour.get("inquietent"), jour.get("rassurent"), jour["score"]
+    if not off or not on or (score < SEUIL_INQUIET and off <= on) or (score >= SEUIL_RASSURE and on <= off):
+        return meteo(score)[2]
+    accord = lambda n, verbe: f"{n} {verbe}{'nt' if n > 1 else ''}"
+    un, deux = (accord(off, "inquiète"), accord(on, "rassure")) if off >= on else (accord(on, "rassure"), accord(off, "inquiète"))
+    return f"Sur {jour['nb']} nouvelles, {un} et {deux}."
+
+
+def titre_lisible(it: dict) -> str:
+    """Le titre entier s'il tient (une vraie phrase, avec ses articles), sinon le titre court, plus télégraphique."""
+    entier = it.get("titre_fr") or it["titre"]
+    return entier if len(entier) <= TITRE_LISIBLE else it.get("titre_court") or entier
 
 
 def charger(chemin: Path | None = None) -> dict:
@@ -503,19 +522,14 @@ def meteo(score: int) -> tuple[str, str, str]:
     return next((ico, titre, phrase) for borne, ico, titre, phrase in METEO if s < borne)
 
 
-def bloc_html(histo: dict | None = None, prefixe: str = "", semaine: str = "") -> str:
-    """Second bloc de la page Climat : le graphique des 7 jours et ce qui fait la météo du jour. La note du jour n'y est pas répétée (elle ouvre la page).
-    `prefixe` précède les liens vers les actualités (« actualite.html » quand le bloc est sur une autre page). Vide sans score."""
+def bloc_html(histo: dict | None = None, semaine: str = "") -> str:
+    """Second bloc de la page Climat : le graphique des 7 jours. Vide sans score."""
     d = dernier(histo)
     if not d:
         return ""
-    signes = {"off": ("cl-bas", "▼", "inquiète"), "on": ("cl-haut", "▲", "rassure"), "n": ("", "•", "neutre")}
-    fac = "".join(f'<li class="cl-f"><span class="cl-s {classe}" role="img" aria-label="{mot}">{signe}</span><a href="{e(prefixe)}#n-{e(f["id"])}">{e(f["titre"])}</a></li>'
-                  for f in d[1].get("facteurs", []) for classe, signe, mot in [signes.get(f["sens"], signes["n"])])
     return ('<section class="actu-bloc cl-bloc" id="climat" aria-labelledby="t-cl"><div class="wrap">'
             '<h2 class="actu-label" id="t-cl">7 jours d’actu</h2><div class="cl-carte">'
-            + semaine + (f'<p class="cl-q">Ce qui fait la météo du jour</p><ul class="cl-liste">{fac}</ul>' if fac else "")
-            + f'<p class="cl-avert">{e(AVERTISSEMENT)}</p></div></div></section>')
+            + semaine + "</div></div></section>")
 
 
 CSS = """  /* ---- Climat des nouvelles ---- */

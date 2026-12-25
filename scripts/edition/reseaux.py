@@ -25,6 +25,7 @@ import html
 import json
 import os
 import re
+import threading
 import sys
 import urllib.request
 from pathlib import Path
@@ -381,11 +382,17 @@ def une_seule_personne(photo: Path) -> bool:
     return n == 1
 
 
-def meilleure_photo(it: dict, dest: Path, telecharger=None, lire=None, seule=une_seule_personne) -> Path | None:
+VERROU_BANQUE = threading.Lock()
+
+
+def meilleure_photo(it: dict, dest: Path, telecharger=None, lire=None, seule=une_seule_personne, prises: set | None = None) -> Path | None:
     """La photo la plus nette parmi celles des articles de la fiche. Celle de l'article le plus proche du titre est gardée
     si elle est assez grande ; sinon on regarde les autres, et le crédit suit la photo choisie.
     Avant tout cela : la photo libre de la banque, si le titre nomme un de ses sujets (jamais pour un décès)."""
-    libre = None if est_hommage(it) else banque_photos.choisir(it.get("titre_court") or it.get("titre_fr") or it["titre"])
+    with VERROU_BANQUE:                                       # `prises` : photos déjà montrées dans la même publication
+        libre = None if est_hommage(it) else banque_photos.choisir(it.get("titre_fr") or it["titre"], exclues=prises or ())
+        if libre and prises is not None:
+            prises.add(libre[0].name)
     if libre:
         dest.write_bytes(libre[0].read_bytes())
         it["image"], it["image_source"] = "", libre[1]          # le point focal de la photo du média ne vaut plus

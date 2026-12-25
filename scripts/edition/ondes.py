@@ -72,8 +72,10 @@ def dessin(semaine: list[dict], *, largeur: int = 1080, hauteur: int = 720, gauc
         teinte = ",".join(str(round(a + (b - a) * t)) for a, b in zip(rvb("#6fb1ff"), rvb("#ff8a5c")))
         voile += f'<path d="{trace([a + (b - a) * q for a, b, q in zip(*trame, part)])}" stroke="rgb({teinte})"/>'
     ondes = "".join(f'<path d="{trace(o)}" stroke="{c}" stroke-width="{T(ep)}"/>' for o, c, ep in ((france, COURBES[1][0], 5), (monde, COURBES[2][0], 5), (tout, COURBES[0][0], 9)))
-    milieu = (f'<path d="M{x(0)} {y(50):.0f}H{x(6)}" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="2 12"/>'
-            f'<text x="{x(0) - 30}" y="{y(50) + E(9):.0f}" text-anchor="end" font-size="{E(26)}" fill="#b9c4d4">5</text>') if bas <= 50 <= haut else ""
+    # Le repère « 5 » est à 4,5, là où la note affichée devient 5 (25 décembre 2026 : une France à 5 était tracée sous la ligne).
+    seuil = climat.SEUIL_INQUIET
+    milieu = (f'<path d="M{x(0)} {y(seuil):.0f}H{x(6)}" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="2 12"/>'
+            f'<text x="{x(0) - 30}" y="{y(seuil) + E(9):.0f}" text-anchor="end" font-size="{E(26)}" fill="#b9c4d4">5</text>') if bas <= seuil <= haut else ""
     bouts = sorted([y(o[-1]), nom, c] for o, (c, _, nom) in zip((tout, france, monde), COURBES))
     fins = "".join(f'<circle cx="{x(6)}" cy="{o:.0f}" r="{T(11)}" fill="{c}" stroke="{fond}" stroke-width="{T(4)}"/>' for o, _, c in bouts)
     for a, o in zip(bouts, bouts[1:]):                  # deux noms ne se chevauchent jamais
