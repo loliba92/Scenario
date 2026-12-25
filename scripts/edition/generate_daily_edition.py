@@ -37,6 +37,7 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
+import pronostic
 import build_html
 import pedagogie
 from seo_optimizer import generate_seo_metadata
@@ -1005,6 +1006,21 @@ def convert_markdown_bold_in_html(html_text):
     return "".join(morceaux)
 
 
+_PARAGRAPHE_RE = re.compile(r"(<p\b[^>]*>)(.*?)(</p>)", re.S)
+
+
+def insecables_paragraphes(html_text):
+    """Dans les paragraphes : jamais « ? », « : », « % » ou « » » seul en début de ligne (25 décembre 2026)."""
+    def corps(m):
+        t = "".join(x if x.startswith("<") else re.sub(r"(?<=«) ", "&nbsp;", re.sub(r"(?<=\S) (?=[?!:;»%€])", "&nbsp;", x))
+                    for x in re.split(r"(<[^>]+>)", m.group(2)))
+        return m.group(1) + t + m.group(3)
+    morceaux = _SCRIPT_OU_STYLE_RE.split(html_text)
+    for i in range(0, len(morceaux), 2):
+        morceaux[i] = _PARAGRAPHE_RE.sub(corps, morceaux[i])
+    return "".join(morceaux)
+
+
 # Le modèle écrit parfois les clés d'un indicateur en français (« valeur », « libellé »). Le sens est identique : on
 # renomme plutôt que de refuser et de payer un deuxième essai (aperçu du 18 octobre 2026, « valeur » au lieu de « value »).
 _INDICATEUR_ALIAS = {
@@ -1213,6 +1229,13 @@ def validate_content_schema(content, brief, min_words=MIN_WORDS):
         pcts = [content["cards"][k]["pct"] for k in ("favorable", "stable", "degrade") if "pct" in content["cards"][k]]
         if len(pcts) == 3 and abs(sum(pcts) - 100) > 1:
             errors.append(f"somme des pct des 3 cartes = {sum(pcts)} (attendu 100)")
+        if isinstance(brief.get("pronostic"), dict):      # 25 décembre 2026 : le pronostic pesé dans le brief ne se dilue pas à la rédaction
+            prevus = [(brief.get("scenarios_prospectifs") or {}).get(k, {}).get("probabilite_suggeree") for k in ("favorable", "stable", "degrade")]
+            if len(pcts) == 3 and pcts != prevus:
+                errors.append(f"pct des cartes = {pcts}, le brief donne {prevus} : reprendre exactement ces chiffres, partout dans le texte")
+            conclusion = re.sub(r"<[^>]+>", "", str((content.get("essentiel_box") or ["", "", ""])[2:3]))
+            if "Le plus probable" not in conclusion or "donnerait tort" not in conclusion:
+                errors.append("essentiel_box[2] : commencer par « Le plus probable : » et finir par une phrase « Ce qui nous donnerait tort : »")
         # Retour utilisateur du 15 septembre 2026 : les 3 cartes ne
         # reprenaient chacune QU'UN SEUL des 2 KPI de .indicator-strip
         # (jamais détecté avant, faute de vérifier autre chose que "non
@@ -1689,6 +1712,7 @@ def main():
         content = normalize_content_markdown(content)
         content = normalize_content_indicators(content)
         content = normalize_content_lex_ref(content)
+        content = pronostic.nettoyer(content)
         errors = validate_content_schema(content, brief, min_words_pour_essai(attempt))
         attempts_history.append((content, errors))
         if not errors:
@@ -1829,7 +1853,7 @@ def main():
         # propre si un cas non prévu survient malgré tout.
         raise GenerationError(f"assemblage HTML échoué sur le contenu retenu ({e}), rien n'est produit") from e
 
-    html_text = convert_markdown_bold_in_html(html_text)
+    html_text = insecables_paragraphes(convert_markdown_bold_in_html(html_text))
     html_errors = validate_assembled_html(html_text, content)
     if html_errors:
         print("[edition] validation du HTML assemblé échouée :", file=sys.stderr)

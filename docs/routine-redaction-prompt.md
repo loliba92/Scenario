@@ -484,6 +484,14 @@ différer). Erreur réelle du 15 septembre 2026 : chaque carte n'évaluait
 qu'un seul des 2 KPI au lieu des deux, jamais détecté avant ajout d'une
 vérification dédiée.
 
+**`pct` : reprendre exactement `scenarios_prospectifs.*.probabilite_suggeree` quand le brief contient `pronostic`.** Ces chiffres sont
+déjà pesés ; ne pas les ramener vers 50. Le `h3` et le 1er paragraphe de `why` disent le fait observable du scénario (jamais « statu
+quo » ni « compromis partiel »). Le 2e paragraphe de `why` du favori donne `pronostic.raison` ; celui des deux autres dit pourquoi ils
+sont moins probables (`pronostic.second`) sans noyer la réponse.
+**Pas de remplissage dans `why`** : jamais « Dans ce premier scénario prospectif », « cette issue est créditée d'une probabilité de »,
+« nous évaluons cette hypothèse à ». Le pourcentage est déjà affiché sur la carte : ne pas le répéter, ni celui des deux autres.
+Commencer directement par ce qui se passe, avec qui, quand. Chaque phrase apporte un fait ou une raison nouvelle.
+
 `pct` : somme des 3 = 100. Mot-repère : 0-25 peu probable, 26-50 probable,
 51-75 assez probable, 76-100 très probable — doit correspondre au `pct`.
 `france_impact` : jamais "stable", toujours "favorable" ou "degrade" —
@@ -506,6 +514,10 @@ plus bas).
    la facture sans jamais dire si le VNU protège ou non les foyers, alors
    que la question posée l'appelait explicitement — le lecteur devait
    déduire lui-même la réponse, jamais son travail.
+   **Forme imposée quand le brief contient `pronostic` (25 décembre 2026)** : ce paragraphe commence par « <strong>Le plus probable :</strong> »,
+   suivi de ce qui va se passer et du chiffre entre parenthèses ; puis une phrase pour la raison (`pronostic.raison`) ; puis une
+   phrase qui commence par « <strong>Ce qui nous donnerait tort :</strong> » (`pronostic.contraire`). Affirmer simplement, jamais « il se pourrait »
+   ou « cela dépendra ». C'est un pronostic sur les faits, jamais une opinion ni un jugement sur un camp.
 4. Signal à surveiller : événement daté et vérifiable.
 
 **Minimum 110 mots au total sur ces 4 paragraphes** (retour utilisateur du
@@ -521,21 +533,21 @@ ailleurs, clarifie toujours immédiatement son contexte dans la même phrase ou
 la phrase suivante — le lecteur doit comprendre d'emblée d'où vient ce chiffre.
 
 **Exemple de reformulation mal claire → bien claire :**
-- ❌ Mauvais : « Avec 50 % de probabilité, ces médicaments resteront réservés aux
+- ❌ Mauvais : « Avec 65 % de probabilité, ces médicaments resteront réservés aux
   riches. »
-  - Problème : le lecteur ne sait pas d'où vient ce 50 % — une prédiction certaine ?
+  - Problème : le lecteur ne sait pas d'où vient ce 65 % — une prédiction certaine ?
     Une fourchette ? Un jugement de l'auteur ?
-- ✅ Bon : « Notre scénario le plus probable (50 %) voit ces médicaments rester
+- ✅ Bon : « Notre scénario le plus probable (65 %) voit ces médicaments rester
   réservés aux riches. »
   - Amélioration : explique que c'est une évaluation de la rédaction, pas une
     certitude.
-- ✅ Meilleur : « Le scénario le plus probable (50 %) voit ces médicaments rester
-  réservés — deux autres scénarios : baisse de prix (25 %), accès universel (25 %). »
+- ✅ Meilleur : « Le scénario le plus probable (65 %) voit ces médicaments rester
+  réservés — deux autres scénarios : baisse de prix (25 %), accès universel (10 %). »
   - Amélioration maximale : cite les autres scénarios pour donner du contexte et
     montrer qu'il y a de l'incertitude.
 
 **Règles concrètes :**
-1. Ne jamais dire juste « 50 % » sans contextualiser immédiatement.
+1. Ne jamais dire juste « 65 % » sans contextualiser immédiatement.
 2. Précise toujours que c'est une évaluation scénaristique : « notre scénario », « le
    scénario le plus probable », « nous évaluons », jamais une prédiction certaine.
 3. Quand c'est possible dans l'espace de rédaction, mentionne aussi les autres
