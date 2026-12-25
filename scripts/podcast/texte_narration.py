@@ -102,6 +102,11 @@ def construire_prompt(ed: dict, remarques: list[str] | None = None, refuses: lis
                  + ", ".join(noms_propres_article(gp.texte_source(ed))) + ". N'en cite aucun autre : ne déduis jamais un pays ou un continent d'un lieu "
                  "(« Moyen-Orient » ne devient pas un pays, un fleuve ne devient pas un continent). Aucune année ni aucun nombre qui ne soit dans l'article."
                  + (" Déjà refusés dans tes essais précédents, n'y reviens pas : " + ", ".join(refuses) + "." if refuses else ""))
+    favori = ("favorable", "stable", "dégradé")[probas.index(max(probas))] if probas else "stable"
+    rep = ed.get("reponse")
+    bloc_reponse = (f" Juste après les trois scénarios, donne la réponse de l'édition, dans un court paragraphe qui commence par « Alors, notre réponse ? » : "
+                    f"« {rep['mot'].capitalize()}, {fraction_parlee(rep['pct'])}. » (ces mots exacts), puis une phrase pour la raison et une phrase pour ce qui nous "
+                    "donnerait tort. C'est un pronostic sur les faits, jamais une opinion.") if rep else ""
     suite = ("\n\nTa version précédente a été refusée pour ces raisons, corrige-les :\n- " + "\n- ".join(remarques)) if remarques else ""
     if remarques and precedent:   # 23 octobre 2026 : réécrire de zéro faisait osciller la longueur (768 → 1109 mots) et ramenait les termes refusés
         suite += ("\n\nVOICI TA VERSION PRÉCÉDENTE. Ne la réécris pas : reprends-la telle quelle et ne modifie que ce qu'il faut pour corriger les raisons ci-dessus "
@@ -137,7 +142,7 @@ STRUCTURE (entre {MOTS_MIN} et {MOTS_MAX} mots, soit 3 à 7 minutes ; vise envir
 1. La mise en situation, puis la question du jour. D'abord UNE ou DEUX phrases très courtes qui placent l'auditeur dans une scène de sa vie liée au sujet, à la deuxième personne (« Imaginez… », « Vous… »), concrète et sans chiffre ni nom propre, pour qu'il se sente concerné avant de réfléchir (par exemple, pour la pénurie de médecins : « Imaginez : vous êtes malade, vous appelez votre médecin, et personne ne peut vous recevoir. » ; pour la hausse des prix : « Vous remplissez votre caddie, et à la caisse, la note vous surprend. »). La scène est présentée comme imaginée, jamais comme un fait réel, et ne dit rien de faux sur le sujet. Ensuite, la question du jour, en une ou deux phrases. Ton chaleureux, humain, jamais dramatique.
 2. Ce que l'on sait : les faits qui posent la question, avec un ou deux exemples concrets.
 3. Le fond du problème : à quoi cherche-t-on à répondre, et pourquoi la réponse n'est pas évidente.
-4. Les trois scénarios, un par un : le plus optimiste (favorable), le plus probable (stable, dis-le clairement), le plus sombre (dégradé), chacun avec sa probabilité, en trois ou quatre phrases courtes : l'idée centrale, puis ce que cela change concrètement pour les gens (un vol retardé, une coupure de courant…), jamais le mécanisme technique ni un nom de technologie.
+4. Les trois scénarios, un par un : le plus optimiste (favorable), l'intermédiaire (stable), le plus sombre (dégradé), chacun avec sa probabilité, en deux ou trois phrases courtes ; dis clairement que le plus probable est le scénario {favori}. Pour chacun : l'idée centrale, puis ce que cela change concrètement pour les gens (un vol retardé, une coupure de courant…), jamais le mécanisme technique ni un nom de technologie.{bloc_reponse}
 5. L'impact pour la France, en deux ou trois phrases.
 6. Ce qu'on surveillera pour savoir lequel se réalise.
 7. La dernière phrase, seule dans un court paragraphe, qui enchaîne directement sur la fermeture : UNE seule phrase simple, dite d'un seul souffle (une virgule au plus), qui commence par « La prochaine fois que vous… » ou « Quand vous… » et ramène le sujet à un geste de la vie de l'auditeur, avec chaleur. Pas de tournure double comme « Dans votre quotidien, la prochaine fois que… ». Elle ne tranche pas et ne donne aucun chiffre : rien n'est écrit à l'avance. Elle ne dit ni « merci » ni « à demain » : le script ajoute la fermeture.
@@ -304,6 +309,15 @@ def controle_probabilites(texte: str, probas: list[int]) -> list[str]:
     return problemes
 
 
+def controle_reponse(texte: str, reponse: dict | None) -> list[str]:
+    """L'épisode donne la même réponse que l'édition (25 décembre 2026)."""
+    if not reponse:
+        return []
+    bas = re.sub(r"\s+", " ", texte.lower().replace("’", "'"))
+    attendu = f"{reponse['mot']}, {fraction_parlee(reponse['pct'])}"
+    return [] if "notre réponse" in bas and attendu in bas else [f"après les trois scénarios, dis la réponse de l'édition : « Alors, notre réponse ? {attendu.capitalize()}. »"]
+
+
 def phrases_brutes(texte: str) -> list[str]:
     return [p for p in re.split(r"(?<=[.!?])\s+|\n+", texte) if p.strip()]
 
@@ -455,6 +469,7 @@ def generer(ed: dict, modele: str, cle: str, essais: int = 4) -> str:
         texte_precedent = texte
         dernier = n == essais
         remarques = verifier(texte, source, dernier_essai=dernier, probas=probas)
+        remarques += controle_reponse(texte, ed.get("reponse"))
         refuses += [x for x in [*termes_hors_article(texte, source), *nombres_hors_article(texte, source)] if x not in refuses]
         if remarques and dernier:
             nettoye = retirer_phrases_inventees(texte, source)
@@ -462,7 +477,7 @@ def generer(ed: dict, modele: str, cle: str, essais: int = 4) -> str:
                 reste = verifier(nettoye, source, dernier_essai=True, probas=probas)
                 print(f"  dernier recours : phrases à contenu inventé retirées ({len(texte.split())} → {len(nettoye.split())} mots), "
                       f"{'conforme' if not reste else '; '.join(reste)}", flush=True)
-                if not reste:
+                if not reste and not controle_reponse(nettoye, ed.get("reponse")):
                     texte, remarques = nettoye, []
         print(f"  essai {n}/{essais} : {len(texte.split())} mots, {'conforme' if not remarques else '; '.join(remarques)}", flush=True)
         if not remarques:

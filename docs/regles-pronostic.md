@@ -6,8 +6,13 @@ opinion : on n'écrit pas ce qu'on souhaite, on ne juge aucun camp.
 
 **1. La question se tranche.** Elle porte sur un seul événement, avec une échéance, et on saura un jour dire si la réponse est oui
 ou non. Vérifier que la réponse n'est pas déjà connue. Jamais deux questions en une, jamais « peut-elle », « va-t-elle vers », « quel avenir ».
+Elle garde l'enjeu principal du sujet, celui que le lecteur a en tête. Ne jamais l'adoucir pour obtenir une réponse facile : si la réponse
+est presque acquise d'avance, la question est mal choisie (« aura-t-elle des retards ? » quand le sujet est « va-t-elle manquer d'explosifs ? »).
 - Mauvais : « La cyberattaque va-t-elle conduire à une meilleure protection des données, ou les fuites vont-elles se multiplier ? »
 - Bon : « Le système des cartes de presse sera-t-il remplacé avant l'été 2027 ? »
+
+**Chaque scénario répond à la question** par `oui` ou par `non` (champ `reponse`), avec au moins un scénario de chaque côté. L'édition affiche
+la réponse nette sous sa question (« Notre réponse : non, à 70 % ») : c'est la somme des scénarios qui y mènent, calculée par le programme.
 
 **2. Trois issues réelles, qui s'excluent.** Chacune est un fait observable à l'échéance. Un lecteur doit pouvoir dire, le jour venu,
 laquelle des trois s'est produite. `stable` n'est pas un refuge : il dit ce qui se passe concrètement (« les importations turques

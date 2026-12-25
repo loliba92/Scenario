@@ -322,9 +322,11 @@ ta propre rédaction :
   - une seule citation directe par scénario, jamais répétée entre le
     contexte et une carte ;
   - `<strong>` sur un seul fait clé par phrase.
+- **Scénarios courts (25 décembre 2026, demande de l'éditeur : « c'est super long »)** : deux paragraphes par carte. Le 1ᵉʳ : 2 phrases, 45 mots
+  au plus. Le 2ᵉ : 1 ou 2 phrases, 35 mots au plus. Au-delà de 60 mots dans un paragraphe, la réponse est refusée. Aucun pourcentage dans `why`.
 - **1ᵉʳ paragraphe `why` = qu'est-ce qui se passe concrètement dans ce
-  scénario, rien d'autre.** **2ᵉ paragraphe `why` = comparaison aux deux
-  autres scénarios avec un argument neuf**, ne redit jamais les faits déjà
+  scénario, rien d'autre.** **2ᵉ paragraphe `why` = pourquoi ce scénario est plus ou
+  moins probable que les autres, avec un argument neuf**, ne redit jamais les faits déjà
   donnés dans le premier.
 - **Conditionnel obligatoire, mais seulement sur la phrase qui tranche**
   (charte éditoriale, 21 septembre 2026) : la dernière phrase du 2ᵉ
@@ -367,12 +369,12 @@ du brief. Terme technique → `.lex-ref` comme décrit plus haut.
 
 **Longueur minimale, contrainte dure — jamais une indication approximative :
 le total de `dek` + tous les `why` des 3 cartes + toutes les `definition`
-du lexique doit représenter au moins 1100 mots** (même méthode de
+du lexique doit représenter au moins 750 mots** (même méthode de
 comptage que le site : texte visible de ces blocs uniquement, balises
 HTML retirées, espaces comme séparateurs). Une réponse sous ce seuil est
 rejetée automatiquement, rien n'est publié.
 
-**Vise 1300 à 1500 mots, jamais 1100 pile** : une rédaction qui vise
+**Vise 900 à 1050 mots, jamais 750 pile** : une rédaction qui vise
 exactement le minimum tombe presque toujours en dessous une fois les
 balises retirées et les espaces normalisés. Le minimum se calcule ainsi :
 - `dek` : 6 paragraphes (pas 4), **chacun au moins 90 mots, idéalement
@@ -380,12 +382,10 @@ balises retirées et les espaces normalisés. Le minimum se calcule ainsi :
   causes de fond, pourquoi l'issue est incertaine, pourquoi 3 scénarios,
   un fait récent daté si le brief en fournit un.
 - Chaque `why` de chaque carte (6 paragraphes au total, 2 par carte),
-  **chacun au moins 90 mots, idéalement 100 à 130** : développer
-  réellement le mécanisme du scénario dans le 1ᵉʳ paragraphe et
-  l'argument de comparaison aux deux autres scénarios dans le 2ᵉ, jamais
-  une phrase courte qui se contente d'énoncer le scénario.
+  **45 mots au plus pour le 1ᵉʳ, 35 pour le 2ᵉ**. La longueur se gagne dans
+  `dek`, jamais dans les scénarios.
 - Arithmétique de vérification avant de renvoyer ta réponse : 6 × ~110
-  (dek) + 6 × ~110 (why) + lexique (~100) ≈ 1420 mots. Si ton brouillon
+  (dek) + 6 × ~35 (why) + lexique (~100) ≈ 970 mots. Si ton brouillon
   interne est nettement en dessous, développe-le avant de répondre —
   ne renvoie jamais un brouillon dont tu sais qu'il est trop court.
 - Ne jamais atteindre le volume en délayant une même idée sur plusieurs
@@ -514,8 +514,8 @@ plus bas).
    la facture sans jamais dire si le VNU protège ou non les foyers, alors
    que la question posée l'appelait explicitement — le lecteur devait
    déduire lui-même la réponse, jamais son travail.
-   **Forme imposée quand le brief contient `pronostic` (25 décembre 2026)** : ce paragraphe commence par « <strong>Le plus probable :</strong> »,
-   suivi de ce qui va se passer et du chiffre entre parenthèses ; puis une phrase pour la raison (`pronostic.raison`) ; puis une
+   **Forme imposée quand le brief contient `pronostic` (25 décembre 2026)** : ce paragraphe commence par « <strong>Notre réponse :</strong> »,
+   puis `reponse_nette` mot pour mot (« non, à 70 % ») et ce qui va se passer, sans expliquer le calcul ni citer les autres chiffres ; puis une phrase pour la raison (`pronostic.raison`) ; puis une
    phrase qui commence par « <strong>Ce qui nous donnerait tort :</strong> » (`pronostic.contraire`). Affirmer simplement, jamais « il se pourrait »
    ou « cela dépendra ». C'est un pronostic sur les faits, jamais une opinion ni un jugement sur un camp.
 4. Signal à surveiller : événement daté et vérifiable.
@@ -680,10 +680,10 @@ relire ces trois points sur TA PROPRE réponse (pas le prompt) :
    `comprendre_box`, ce point ne s'applique pas — mais s'il y en a au
    moins 1, `apres_dek_index` est obligatoire sur CHACUN, sans
    exception.
-2. **Le total dek + why + lexique atteint-il vraiment 1300-1500 mots ?**
+2. **Le total dek + why + lexique atteint-il vraiment 900 à 1050 mots ?**
    Ne pas se fier à une impression — reprendre l'arithmétique de
-   vérification plus haut (6×110 + 6×110 + lexique ≈ 1420) sur TA PROPRE
-   réponse, paragraphe par paragraphe. Une réponse qui tombe à 1050-1100
+   vérification plus haut (6×110 + 6×35 + lexique ≈ 970) sur TA PROPRE
+   réponse, paragraphe par paragraphe. Une réponse qui tombe à 700-750
    mots malgré cette consigne est un échec déjà observé plusieurs fois :
    viser franchement au-dessus du minimum, jamais juste au-dessus.
 

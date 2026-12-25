@@ -55,8 +55,10 @@ DEFAULT_MODEL = "google/gemini-3.7-flash"  # Phase 2 production (qualité + vali
 REDACTION_PROMPT_PATH = REPO_ROOT / "docs" / "routine-redaction-prompt.md"
 # Seuils de longueur par essai (21 novembre 2026 : un texte de 997 mots, refusé trois fois de suite, empêchait tout
 # l'aperçu). Décision de l'éditeur : 1000 mots au 1er essai, 900 au 2e, 800 au 3e. La consigne donnée au modèle
-# reste de viser 1300 à 1500 mots ; seul le REFUS est assoupli.
-MIN_WORDS_PAR_ESSAI = (1000, 900, 800)
+# reste de viser plus haut ; seul le REFUS est assoupli.
+# 25 décembre 2026 : scénarios raccourcis (deux petits paragraphes par carte), les seuils baissent d'autant.
+MIN_WORDS_PAR_ESSAI = (750, 700, 650)
+MAX_WORDS_WHY = 60          # par paragraphe de scénario
 MIN_WORDS = MIN_WORDS_PAR_ESSAI[0]
 MIN_WORDS_FINAL = MIN_WORDS_PAR_ESSAI[-1]  # seuil du contrôle final du HTML : le plus tolérant, sinon un texte accepté au 3e essai serait refusé après coup
 
@@ -513,6 +515,9 @@ def build_user_prompt(redaction_prompt, brief):
     brief_pour_redaction = dict(brief)
     if isinstance(brief.get("sujet"), dict) and "point_de_depart" in brief["sujet"]:
         brief_pour_redaction["sujet"] = {k: v for k, v in brief["sujet"].items() if k != "point_de_depart"}
+    r = pronostic.reponse(brief)
+    if r:
+        brief_pour_redaction["reponse_nette"] = f"{r['mot']}, à {r['pct']} %"
     return (
         redaction_prompt
         + "\n\n---\n\n" + pedagogie.REGLE
@@ -544,8 +549,8 @@ def build_retry_reinforcement(errors):
             f"**PROBLÈME PRINCIPAL, non négociable : {length_errors[0]}**\n\n"
             "Ce n'est pas un ajustement à la marge — la réponse précédente était "
             "nettement trop courte, et une réponse encore plus courte serait un "
-            "nouvel échec. Vise 1300 à 1500 mots au total pour dek + why + lexique, "
-            "PAS 1100 pile — une cible pile sur le minimum retombe presque toujours "
+            "nouvel échec. Vise 900 à 1050 mots au total pour dek + why + lexique, "
+            "PAS 750 pile — une cible pile sur le minimum retombe presque toujours "
             "en dessous une fois comptée. Pour corriger, développe réellement le "
             "contenu, jamais en délayant les phrases existantes avec des mots creux :\n"
             "- `dek` : exactement 6 paragraphes complets, **chacun au moins 90 mots, "
@@ -553,9 +558,9 @@ def build_retry_reinforcement(errors):
             "(acteurs, chiffres, causes de fond, calendrier, enjeu, contexte "
             "international).\n"
             "- Chaque carte (`favorable`/`stable`/`degrade`) : 2 paragraphes "
-            "`why` substantiels, **chacun au moins 90 mots, idéalement 100 à 130**.\n"
+            "`why` courts, **45 mots au plus pour le premier, 35 pour le second** ; développer `dek`, pas les scénarios.\n"
             "- Arithmétique de vérification avant de répondre : 6 × ~110 (dek) + "
-            "6 × ~110 (why) + lexique (~100) ≈ 1420 mots — si ton brouillon "
+            "6 × ~35 (why) + lexique (~100) ≈ 970 mots — si ton brouillon "
             "interne est nettement en dessous, ajoute du contenu avant de renvoyer, "
             "ne renvoie jamais un brouillon dont tu sais qu'il est trop court.\n"
             "- Utilise systématiquement TOUS les faits chiffrés du brief, pas "
@@ -1234,8 +1239,10 @@ def validate_content_schema(content, brief, min_words=MIN_WORDS):
             if len(pcts) == 3 and pcts != prevus:
                 errors.append(f"pct des cartes = {pcts}, le brief donne {prevus} : reprendre exactement ces chiffres, partout dans le texte")
             conclusion = re.sub(r"<[^>]+>", "", str((content.get("essentiel_box") or ["", "", ""])[2:3]))
-            if "Le plus probable" not in conclusion or "donnerait tort" not in conclusion:
-                errors.append("essentiel_box[2] : commencer par « Le plus probable : » et finir par une phrase « Ce qui nous donnerait tort : »")
+            r = pronostic.reponse(brief)
+            nette = f"{r['mot']}, à {r['pct']} %" if r else ""
+            if "Notre réponse" not in conclusion or nette not in conclusion.replace("\u00a0", " ").replace("&nbsp;", " ") or "donnerait tort" not in conclusion:
+                errors.append(f"essentiel_box[2] : commencer par « Notre réponse : {nette} » et finir par une phrase « Ce qui nous donnerait tort : »")
         # Retour utilisateur du 15 septembre 2026 : les 3 cartes ne
         # reprenaient chacune QU'UN SEUL des 2 KPI de .indicator-strip
         # (jamais détecté avant, faute de vérifier autre chose que "non
@@ -1258,6 +1265,10 @@ def validate_content_schema(content, brief, min_words=MIN_WORDS):
                 errors.append(f"cards.{kind}.france_impact doit être 'favorable' ou 'degrade' (reçu : {card.get('france_impact')!r})")
             if len(card.get("why", [])) < 2:
                 errors.append(f"cards.{kind}.why : {len(card.get('why', []))} paragraphes (2 attendus)")
+            for i, w in enumerate(card.get("why") or []):
+                n = len(re.sub(r"<[^>]+>", " ", str(w)).split())
+                if n > MAX_WORDS_WHY:
+                    errors.append(f"cards.{kind}.why[{i}] : {n} mots, trop long (45 au premier paragraphe, 35 au second) — garder l'essentiel")
             touches = card.get("indicateurs_touches")
             if n_expected_kpi and isinstance(touches, list) and len(touches) != n_expected_kpi:
                 errors.append(
@@ -1476,7 +1487,7 @@ def validate_content_schema(content, brief, min_words=MIN_WORDS):
         errors.append(
             f"longueur estimée insuffisante : {word_count} mots dans dek + why + "
             f"lexique (minimum {min_words}, manque {min_words - word_count} mots) — "
-            "développer le contexte et les why plutôt que délayer les phrases existantes"
+            "développer `dek` (pas les scénarios) plutôt que délayer les phrases existantes"
         )
 
     return errors
@@ -1713,6 +1724,8 @@ def main():
         content = normalize_content_indicators(content)
         content = normalize_content_lex_ref(content)
         content = pronostic.nettoyer(content)
+        if pronostic.reponse(brief):
+            content["reponse"] = pronostic.reponse(brief)
         errors = validate_content_schema(content, brief, min_words_pour_essai(attempt))
         attempts_history.append((content, errors))
         if not errors:
