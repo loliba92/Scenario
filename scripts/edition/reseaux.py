@@ -476,6 +476,14 @@ def une_seule_personne(photo: Path) -> bool:
 VERROU_BANQUE = threading.Lock()
 
 
+def photo_refusee(it: dict):
+    """Le contrôle d'une photo pour cette nouvelle : ni titre ni logo d'un média dessus, ni scène dure pour une nouvelle rassurante."""
+    import climat
+    import point_focal
+    rassurante = (climat.note_montree(it) or 0) >= 6
+    return lambda photo: point_focal.texte_incruste(photo) or rassurante and point_focal.scene_dure(photo)
+
+
 def meilleure_photo(it: dict, dest: Path, telecharger=None, lire=None, seule=une_seule_personne, prises: set | None = None) -> Path | None:
     """La photo la plus nette parmi celles des articles de la fiche. Celle de l'article le plus proche du titre est gardée
     si elle est assez grande ; sinon on regarde les autres, et le crédit suit la photo choisie.
@@ -497,8 +505,8 @@ def meilleure_photo(it: dict, dest: Path, telecharger=None, lire=None, seule=une
             lire = lambda u: ""                              # noqa: E731
     hommage = est_hommage(it)                                # décès : une seule personne sur la photo, sinon pas de photo
     retenue = telecharger(photo_grande(photo_de(it)), dest)
-    from point_focal import texte_incruste                    # jamais une photo avec le titre ou le logo d'un média dessus
-    if retenue and (texte_incruste(dest) or hommage and not seule(dest)):
+    refusee = photo_refusee(it)
+    if retenue and (refusee(dest) or hommage and not seule(dest)):
         retenue = None
         dest.unlink(missing_ok=True)
     note = note_photo(dest) if retenue else 99.0
@@ -512,7 +520,7 @@ def meilleure_photo(it: dict, dest: Path, telecharger=None, lire=None, seule=une
         if not a.image_valable(url) or not telecharger(photo_grande(url), essai):
             continue
         n = note_photo(essai) * (3 if "overlay" in url else 1)
-        if n < note * 0.8 and not texte_incruste(essai) and (not hommage or seule(essai)):   # il faut un vrai gain pour changer de photo
+        if n < note * 0.8 and not refusee(essai) and (not hommage or seule(essai)):   # il faut un vrai gain pour changer de photo
             essai.replace(dest)
             retenue, note = dest, n
             it["image"], it["image_source"] = url, lien.get("source") or ""

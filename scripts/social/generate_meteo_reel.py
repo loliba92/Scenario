@@ -18,6 +18,7 @@ import subprocess
 import sys
 import tempfile
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from itertools import zip_longest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -53,24 +54,51 @@ CARTES = 6
 
 
 def choisir(c: dict, items: dict) -> list[tuple[dict, dict]]:
-    """Les cartes : monde (une inquiète, une rassurante), France, puis une par domaine. À chaque fois la mieux notée avec photo."""
+    """Les cartes : monde (une inquiète, une rassurante), France, puis une par domaine. À chaque fois la mieux notée avec photo.
+    La France puise au besoin dans sa réserve : elle est toujours là (demande du propriétaire, 25 décembre 2026)."""
     def classees(x, sens=None):
-        return sorted([t for t in x["titres"] if t.get("image") and sens in (None, t["sens"])],
+        return sorted([t for t in x["titres"] + x.get("reserve", []) if t.get("image") and sens in (None, t["sens"])],
                       key=lambda t: -(items[t["id"]].get("note") or 0))
     zones = {x["nom"]: x for x in c["tuiles"]}
     voulues = [(zones["Monde"], "off"), (zones["Monde"], "on"), (zones["France"], None)]
     voulues += [(x, None) for x in c["tuiles"] if x["nom"] not in ("Monde", "France")][:3]
     cartes = [(x, classees(x, s)[0]) for x, s in voulues if classees(x, s)]
     prises = {t["id"] for _, t in cartes}
-    reste = [(x, t) for x in (zones["Monde"], zones["France"]) for t in classees(x) if t["id"] not in prises]       # un jour calme : d'autres nouvelles du monde et de France
+    france, monde = ([(zones[z], t) for t in classees(zones[z]) if t["id"] not in prises] for z in ("France", "Monde"))
+    reste = [xt for paire in zip_longest(france, monde) for xt in paire if xt]       # un jour calme : d'autres nouvelles du monde et de France
     ordre = ["Monde", "France"] + [x["nom"] for x in c["tuiles"]]
     return sorted(cartes + reste[:max(CARTES - len(cartes), 0)], key=lambda xt: ordre.index(xt[0]["nom"]))
 
 
-def photos(cartes: list, items: dict) -> list:
-    """Ajoute à chaque carte sa meilleure photo ; une carte sans photo utilisable est retirée."""
+def illustrees(c: dict, items: dict, trouver=None) -> list:
+    """Les cartes avec leur photo. Une nouvelle dont aucune photo ne convient est remplacée par une autre de la même zone, sinon par la mieux
+    notée des autres (25 décembre 2026 : le Reel n'avait que quatre nouvelles, aucune de France)."""
+    prises: set = set()
+    trouver = trouver or (lambda cartes: photos(cartes, items, prises))
+    voulues = choisir(c, items)
+    vues = {t["id"] for _, t in voulues}
+    fond = [(x, t) for x in c["tuiles"] for t in x["titres"] + x.get("reserve", [])] + [({"nom": t["domaine"]}, t) for t in c.get("autres", [])]
+    fond = sorted((xt for xt in fond if xt[1].get("image") and xt[1]["id"] not in vues), key=lambda xt: -(items[xt[1]["id"]].get("note") or 0))
+    gardees, essai = [], voulues
+    while essai:
+        bonnes = trouver(essai)
+        gardees += bonnes
+        essai = []
+        for nom in [x["nom"] for x, _ in voulues if sum(y["nom"] == x["nom"] for y, _ in gardees) < sum(y["nom"] == x["nom"] for y, _ in voulues)] + [None] * CARTES:
+            suivant = next((xt for xt in fond if nom in (None, xt[0]["nom"])), None)
+            place = len(gardees) + len(essai)
+            if nom is None and suivant and place >= CARTES - 1 and (items[suivant[1]["id"]].get("note") or 0) < g.NOTE_MIN:
+                continue                         # cinq bonnes nouvelles valent mieux qu'une sixième sans importance
+            if suivant and place < CARTES:
+                essai.append(suivant)
+                fond.remove(suivant)
+    ordre = ["Monde", "France"] + [x["nom"] for x in c["tuiles"]]
+    return sorted(gardees, key=lambda xt: ordre.index(xt[0]["nom"]) if xt[0]["nom"] in ordre else len(ordre))
+
+
+def photos(cartes: list, items: dict, prises: set) -> list:
+    """Ajoute à chaque carte sa meilleure photo ; une carte sans photo utilisable est retirée. `prises` : une photo ne sert qu'une fois par vidéo."""
     with tempfile.TemporaryDirectory() as d, ThreadPoolExecutor(6) as fils:
-        prises: set = set()                   # une photo ne sert qu'une fois par vidéo
         def une(n):
             t = cartes[n][1]
             it = copy.deepcopy(items[t["id"]])
@@ -177,7 +205,7 @@ def main(sortie: Path) -> int:
         print("Reel : pas assez de matière aujourd'hui.")
         return 1
     items = {it["id"]: it for liste in donnees["jours"].values() for it in liste}
-    cartes = photos(choisir(c, items), items)
+    cartes = illustrees(c, items)
     if len(cartes) < 4:
         print("Reel : pas assez d'actualités avec une photo.")
         return 1

@@ -656,8 +656,11 @@ def prompt_explications(lot: list[dict], retours: dict | None = None, prudent: b
         "- Titre et titre court : jamais un sigle, un organisme étranger ou une personne peu connue en France sans dire de qui ou de quoi il s'agit. "
         "Remplace-les par leur fonction, avec le pays, si les sources la donnent (« Sénégal : le président de l'Assemblée visé par une enquête anticorruption », "
         "jamais « L'Ofnac enquête sur Ousmane Sonko »). Les noms connus de tous (ONU, SNCF, Trump, Macron) restent tels quels.\n"
+        "- Titre et titre court rapportent un FAIT précis de l'actualité : quelqu'un a fait, décidé, dit ou découvert quelque chose. Jamais une vérité générale "
+        "au présent (« L'IA donne des conseils dangereux », « Les écrans abîment le sommeil »). Une étude ou un test se raconte comme un fait : qui ou quoi a été testé, "
+        "et le résultat.\n"
         "- Titre et titre court disent ce que la chose fait concrètement et à qui, jamais seulement qu'elle est « dangereuse », « inquiétante » ou « critiquée » ; "
-        "ils la nomment par ce qu'elle est pour le lecteur (« Quand un patient insiste, les assistants d'IA finissent par donner des conseils dangereux », "
+        "ils la nomment par ce qu'elle est pour le lecteur (« Des assistants d'IA testés sur la santé ont donné des conseils dangereux quand le patient insistait », "
         "jamais « Des IA médicales deviennent dangereuses »).\n"
         "- Titre et titre court ne disent jamais plus que les faits : une décision à venir, une menace, un projet ou un soupçon se lit comme tel "
         "(« Cuba : Trump tranchera sur une intervention militaire d'ici quelques semaines », jamais « Trump décidera d'une intervention militaire contre Cuba »).\n"
@@ -690,7 +693,9 @@ def prompt_verification(lot: list[dict]) -> str:
         "réponds ok=false si un titre de sport ne dit pas de quel sport il s'agit. Réponds aussi ok=false si le titre ne se comprend pas seul pour un lecteur non spécialiste "
         "(nom de produit ou de société inconnu sans précision, sigle ou organisme étranger, personne peu connue en France citée sans sa fonction, jargon, intitulé d'émission daté). "
         "Lis enfin le titre court SEUL, sans rien d'autre : ok=false si on ne sait pas de quel sujet il parle "
-        "(« Une attaque à repousser selon un journal »). Au moindre doute : ok=false.\n\n"
+        "(« Une attaque à repousser selon un journal »). ok=false si le titre ou le titre court énonce une généralité au lieu d'un fait précis. ok=false encore si le titre ou le titre court nomme mal la chose, ou se contente de la dire "
+        "dangereuse, inquiétante ou critiquée sans dire ce qu'elle fait et à qui (« Des IA médicales deviennent dangereuses » pour des assistants d'IA "
+        "grand public qui donnent de mauvais conseils de santé quand on insiste). Au moindre doute : ok=false.\n\n"
         "Réponds par un JSON : {\"items\": [{\"id\": \"...\", \"ok\": true, \"probleme\": \"\"}]} "
         "avec un élément par sujet, l'id recopié à l'identique.\n\nSUJETS :\n" + "\n\n".join(blocs)
     )

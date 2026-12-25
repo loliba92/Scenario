@@ -601,6 +601,14 @@ class MeilleurePhotoTest(unittest.TestCase):
         self.assertEqual(choisir(lambda f: Image.open(f).getpixel((5, 5)) < 175), (True, "B"))
         self.assertFalse(choisir(lambda f: True)[0])      # aucune photo propre : l'actualité laisse sa place
 
+    def test_jamais_de_scene_dure_pour_une_nouvelle_rassurante(self):
+        from unittest import mock
+        bonne = {"climat": {"sens": "on", "force": 3}, "domaine": "international"}
+        dure = {"climat": {"sens": "off", "force": 3}, "domaine": "international"}
+        with mock.patch("point_focal.texte_incruste", lambda f: False), mock.patch("point_focal.scene_dure", lambda f: True):
+            self.assertTrue(r.photo_refusee(bonne)("x"))
+            self.assertFalse(r.photo_refusee(dure)("x"))
+
     def test_une_scene_de_nuit_lisible_n_est_pas_trop_sombre(self):
         import tempfile
         from PIL import Image
