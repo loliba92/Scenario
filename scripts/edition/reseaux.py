@@ -303,6 +303,13 @@ def meme_affaire(titre: str, autre: str) -> bool:
     return communs >= 2 or bool(communs) and min(len(x), len(y)) >= 2 and communs / min(len(x), len(y)) >= .5 or a.proche(titre, autre)
 
 
+def meme_recit(titre: str, texte: str, autre: str, autre_texte: str, communs: int = 6) -> bool:
+    """Même affaire sous deux titres sans mots communs (« Cyberattaque au ministère de l'Intérieur » puis « Le ministère de l'Intérieur visé par
+    deux piratages », 25 décembre 2026) : un mot du sujet partagé par les titres, et six au moins par les titres et leurs résumés."""
+    return bool(texte and autre_texte and mots_sujet(titre) & mots_sujet(autre)
+                and len(mots_sujet(f"{titre} {texte}") & mots_sujet(f"{autre} {autre_texte}")) >= communs)
+
+
 def parle_au_public(it: dict) -> int:
     """De quoi départager deux actualités de même note (demande du propriétaire, 25 décembre 2026) : le nombre de médias, avec une avance
     pour ce qui concerne la France."""
@@ -343,6 +350,7 @@ def candidates(donnees: dict, etat: dict) -> list[dict]:
     ids = {i for e in etat.values() for i in (e["id"], principale.get(e["id"], e["id"]))}      # une fiche regroupée depuis compte aussi
     urls = set().union(*(set(e.get("urls") or ()) for e in etat.values())) if etat else set()
     vus = titres_recents(donnees, etat)
+    recits = [(e["titre"], e["texte"]) for e in etat.values() if e.get("titre") in vus and e.get("texte")]
     out = []
     tete = diff.choix_du_jour(donnees, a.NB_TOP)
     vues = {it["id"] for it in tete}
@@ -351,9 +359,11 @@ def candidates(donnees: dict, etat: dict) -> list[dict]:
         if it["id"] in ids or (urls_de(it) & urls) or not importante(it) or a.hors_actualite(it.get("titre_fr") or it["titre"]):
             continue
         titre = it.get("titre_fr") or it["titre"]
-        if any(meme_affaire(titre, t) for t in vus):
+        texte = it.get("en_clair") or ""
+        if any(meme_affaire(titre, t) for t in vus) or any(meme_recit(titre, texte, t, x) for t, x in recits):
             continue
         vus.append(titre)
+        recits.append((titre, texte))
         out.append(it)
     return sorted(out, key=lambda x: (-(x.get("note") or 0), -parle_au_public(x)))     # les notes 4 et 5 d'abord ; à note égale, ce qui parle le plus au public français
 

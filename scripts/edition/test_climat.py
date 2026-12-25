@@ -99,6 +99,14 @@ class ScoreTest(unittest.TestCase):
         ancien["climat"] = {"effet": -2}
         self.assertIsNone(c.calculer([ancien] + [fiche(i, sens="off") for i in range(2, 6)]))
 
+    def test_les_moteurs_de_la_veille_laissent_leur_place(self):
+        off = [dict(fiche(i, sens="off", medias=m), titre_fr=t) for i, (m, t) in enumerate((
+            (25, "SpaceX bride Starlink"), (20, "Missile abattu Finlande"), (15, "Séisme meurtrier Pérou"), (12, "Grève ferroviaire Italie"), (10, "Inondations massives Kinshasa")))]
+        seul, suite = c.calculer(off), c.calculer(off, une="f0", veille=[{"id": "z", "titre": "Starlink limité par SpaceX"}])
+        self.assertEqual([f["id"] for f in seul["facteurs"]], ["f0", "f1", "f2"])
+        self.assertEqual([f["id"] for f in suite["facteurs"]], ["f1", "f2", "f3"])
+        self.assertEqual((suite["score"], suite["nb"]), (seul["score"], seul["nb"]))      # elle compte toujours dans la note
+
     def test_les_sujets_affiches_sont_ceux_qui_pesent_dans_le_sens_du_resultat(self):
         off = [fiche(i, sens="off", medias=m) for i, m in enumerate((25, 20, 15, 12, 10, 8))]
         on = [fiche(i + 20, sens="on", medias=4) for i in range(4)]
