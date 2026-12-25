@@ -2769,11 +2769,12 @@ JS_LECTEUR = """<script>
   function couleur(p) { var bleu = [47, 111, 224], rouge = [224, 68, 58]; return 'rgb(' + bleu.map(function (b, k) { return Math.round(b + (rouge[k] - b) * p / 100); }).join(',') + ')'; }
   // Bulletin météo des marchés : bleu froid (risk off) → rouge chaud (risk on). Cadran animé, score qui défile.
   // Photo de fond (assets/meteo, photos Pexels libres de droits) : [fichier, photographe].
-  var METEO = [[20, '⛈️', 'Tempête sur l’actualité', 'Les investisseurs courent aux abris.', 'tempete', 'Salem Raju'],
-               [40, '🌧️', 'Averses sur l’actualité', 'Les nouvelles inquiètent, on se protège.', 'pluie', 'Onur Kara'],
-               [61, '⛅', 'Temps variable', 'Ni panique, ni euphorie.', 'partage', 'Devyn Breslin'],
-               [81, '🌤️', 'Éclaircies sur l’actualité', 'Les nouvelles rassurent, l’appétit revient.', 'eclaircies', 'Bejan Adrian'],
-               [101, '☀️', 'Grand soleil', 'Les investisseurs foncent.', 'soleil', 'Lisa Simpson']];
+  var METEO = [[22, '⛈️', 'Tempête sur l’actualité', 'Les nouvelles sont très inquiétantes.', 'tempete', 'Salem Raju'],
+               [42, '🌧️', 'Averses sur l’actualité', 'Les nouvelles inquiètent plus qu’elles ne rassurent.', 'pluie', 'Onur Kara'],
+               [62, '⛅', 'Temps variable', 'Les nouvelles sont partagées entre inquiétude et espoir.', 'partage', 'Devyn Breslin'],
+               [82, '🌤️', 'Éclaircies sur l’actualité', 'Les nouvelles rassurent plus qu’elles n’inquiètent.', 'eclaircies', 'Bejan Adrian'],
+               [101, '☀️', 'Grand soleil', 'Les nouvelles sont très rassurantes.', 'soleil', 'Lisa Simpson']];
+  function degre(sc) { return Math.round(Math.max(0, Math.min(100, sc)) * 0.45 - 10); }
   function meteoDe(sc) { var x = Math.max(0, Math.min(100, sc)); return METEO.filter(function (m) { return x < m[0]; })[0]; }
   function moteur(titre, sens) {
     return '<li><span class="jc-fl jc-' + (sens === 'on' ? 'on' : sens === 'off' ? 'off' : 'n') + '" aria-hidden="true">' + (sens === 'on' ? '▲' : sens === 'off' ? '▼' : '•') + '</span><span>' + esc(titre) + '</span></li>';
@@ -2783,12 +2784,12 @@ JS_LECTEUR = """<script>
       ? '<ol class="jc-fac">' + titres.map(function (t) { return moteur(t, sens); }).join('') + '</ol>' : '<p class="jc-rien">Rien de marquant ce jour.</p>') + '</div>';
   }
   function carteJour(d) {
-    var k = CLIMAT[d], s = Math.max(0, Math.min(100, k.s)), off = s < 40, on = s > 60, v = k.v;
+    var k = CLIMAT[d], s = Math.max(0, Math.min(100, k.s)), off = s < 42, on = s > 61, v = k.v ? degre(s) - degre(s - k.v) : k.v;      // l'écart des deux températures affichées
     var mixte = (k.f || []).some(function (f) { return f[1] === 'on'; }) && (k.f || []).some(function (f) { return f[1] === 'off'; });
     var n = cartes.filter(function (c) { return !estJour(c) && c.getAttribute('data-date') === d; }).length;
     var m = METEO.filter(function (x) { return s < x[0]; })[0];
     var tend = (v === null || v === undefined || v === 0) ? '<span class="jc-var">Stable <i>sur 24 h</i></span>'
-      : '<span class="jc-var jc-' + (v > 0 ? 'chaud' : 'froid') + '">' + (v > 0 ? 'Ça se réchauffe' : 'Ça se rafraîchit') + ' <b>' + (v > 0 ? '+' : '−') + Math.max(1, Math.round(Math.abs(v) * 0.45)) + '°</b> <i>en 24 h</i></span>';
+      : '<span class="jc-var jc-' + (v > 0 ? 'chaud' : 'froid') + '">' + (v > 0 ? 'Ça se réchauffe' : 'Ça se rafraîchit') + ' <b>' + (v > 0 ? '+' : '−') + Math.abs(v) + '°</b> <i>en 24 h</i></span>';
     var angle = -90 + s * 1.8;
     var el = document.createElement('div'); el.className = 'lect-jc jc-' + m[4];
     el.innerHTML = '<figure class="jc-fond" aria-hidden="true"><img src="assets/meteo/' + m[4] + '.jpg" alt="" decoding="async"><figcaption>Photo&nbsp;: ' + m[5] + ' / Pexels</figcaption></figure>' +
@@ -3427,7 +3428,7 @@ CSS_PAGE = """
     .lect-jc.lect-jc{ padding:8px 0 0; }
     .lect-jc .jc-meteo{ flex-wrap:nowrap; justify-content:flex-start; text-align:left; gap:10px; margin:2px 0; }
     .lect-jc .jc-ico{ font-size:2.2rem; } .lect-jc .jc-temp{ font-size:3.2rem; } .lect-jc .jc-txt{ flex:1 1 0; min-width:0; }
-    .lect-jc .jc-titre{ font-size:1.05rem; margin:0; } .lect-jc .jc-phrase{ display:none; }
+    .lect-jc .jc-titre{ font-size:1.05rem; margin:0; } .lect-jc .jc-phrase{ font-size:.82rem; line-height:1.25; }
     .lect-jc .jc-ligne{ margin:2px 0 0; justify-content:flex-start; }
     .lect-jc .jc-doms{ grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:4px; margin-top:8px !important; }
     .lect-jc .jc-doms .jc-dom{ grid-column:auto !important; padding:6px 0; }

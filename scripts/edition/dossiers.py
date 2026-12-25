@@ -385,7 +385,7 @@ def ecrire(donnees: dict, registre: dict | None, css_page: str, racine: Path = R
     maj = donnees["genere_le"]
     tuiles = {}
     for l in climat_page.scores_par_theme(donnees):
-        tuiles[l["theme"]] = f' <span class="dos-temp">{climat.meteo(l["score"])[0]} {climat.temperature(l["score"])}°</span>'
+        tuiles[l["theme"]] = f' <span class="dos-temp">{climat.meteo(l["score"])[0]} {climat.degres(l["score"])}</span>'
     pages: dict[str, str] = {}
     for nom in publies:
         ens = histo["themes"][nom]["entrees"]

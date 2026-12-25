@@ -76,7 +76,7 @@ def controler(accueil: str, fil: str, climat: str) -> list[str]:
     jours = json.loads(donnees[1]) if donnees else {}
     dernier = jours[max(jours)] if jours else {}
     temperatures = {"accueil": _degres(accueil, r'class="mh-gen">.*?<b>([−-]?\d+)°'), "Climat": _degres(climat, r'class="cl-jours"><div><b>([−-]?\d+)°'),
-                    "On rembobine": round(dernier["s"] * 0.45 - 10) if dernier else None}
+                    "On rembobine": int((dernier["s"] * 0.45 - 10 + 0.5) // 1) if dernier else None}
     connues = {k: v for k, v in temperatures.items() if v is not None}
     if len(set(connues.values())) > 1:
         ecarts.append("Température différente selon l'écran : " + ", ".join(f"{k} {v}°" for k, v in connues.items()))
@@ -84,6 +84,10 @@ def controler(accueil: str, fil: str, climat: str) -> list[str]:
     for d in dernier.get("d") or []:
         if len(d) > 2 and d[0] in par_domaine and par_domaine[d[0]] != d[2]:
             ecarts.append(f"Température « {d[0]} » : {par_domaine[d[0]]}° à l'accueil, {d[2]}° dans On rembobine")
+    # Le temps correspond au degré affiché, sur l'accueil et dans « On rembobine ».
+    temps = [(i, int(g.replace("−", "-"))) for i, g in re.findall(r'<span class="mh-i"[^>]*>(.*?)</span><b>([−-]?\d+)°', accueil)] + [(d[1], d[2]) for d in dernier.get("d") or [] if len(d) > 2]
+    ecarts += sorted({f"Le temps ne correspond pas à la température : {i} pour {g}°" for i, g in temps
+                      if i != ("⛈️" if g < 0 else "🌧️" if g < 9 else "⛅" if g < 18 else "🌤️" if g < 27 else "☀️")})
     # 5. La première actualité de l'accueil figure dans la météo du jour, si elle compte dans le score.
     premiere = next((c for c in re.findall(r"<article .*?</article>", modele, re.S) if tete and f'data-id="{tete[0]}"' in c), "")
     if re.search(r'class="nw-rk rk-(?:on|off)"', premiere):

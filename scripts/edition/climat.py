@@ -18,13 +18,14 @@ import datetime as dt
 import hashlib
 import html
 import json
+import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 FICHIER = ROOT / "data" / "climat.json"
 JOURS_GARDES = 90
 MIN_FICHES = 5            # moins de fiches concernées : pas de score (trop fragile)
-SEUIL_PRUDENCE, SEUIL_APPETIT = 40, 60
+SEUIL_PRUDENCE, SEUIL_APPETIT = 42, 61        # les bornes du temps variable (9° à 17°) : tempête et averses = risk off, éclaircies et soleil = risk on
 PLAFOND_MEDIAS = 25
 
 AVERTISSEMENT = "Lecture des nouvelles, pas des cours. Pas un conseil d'investissement."
@@ -464,12 +465,14 @@ def _jour_court(iso: str) -> str:
     return f"{int(iso[8:10])} {MOIS[int(iso[5:7]) - 1]}"
 
 
+# Le temps se lit sur le degré AFFICHÉ : sous 0° tempête, 0 à 8° averses, 9 à 17° variable, 18 à 26° éclaircies, 27° et plus grand soleil. Les bornes
+# de score suivent ces degrés (25 décembre 2026 : 8° donnait tantôt des averses, tantôt un temps variable).
 # Bulletin météo des marchés, même découpage que la carte « Climat du jour » de On rembobine (actualite.py, METEO du lecteur).
-METEO = [(20, "⛈️", "Tempête sur l’actualité", "Les investisseurs courent aux abris."),
-         (40, "🌧️", "Averses sur l’actualité", "Les nouvelles inquiètent, on se protège."),
-         (61, "⛅", "Temps variable", "Ni panique, ni euphorie."),
-         (81, "🌤️", "Éclaircies sur l’actualité", "Les nouvelles rassurent, l’appétit revient."),
-         (101, "☀️", "Grand soleil", "Les investisseurs foncent.")]
+METEO = [(22, "⛈️", "Tempête sur l’actualité", "Les nouvelles sont très inquiétantes."),
+         (42, "🌧️", "Averses sur l’actualité", "Les nouvelles inquiètent plus qu’elles ne rassurent."),
+         (62, "⛅", "Temps variable", "Les nouvelles sont partagées entre inquiétude et espoir."),
+         (82, "🌤️", "Éclaircies sur l’actualité", "Les nouvelles rassurent plus qu’elles n’inquiètent."),
+         (101, "☀️", "Grand soleil", "Les nouvelles sont très rassurantes.")]
 
 
 # Photo de fond de chaque temps (assets/meteo, photos Pexels libres de droits) : fichier et photographe, dans l'ordre de METEO.
@@ -487,12 +490,16 @@ def photo_meteo(score: int) -> tuple[str, str]:
 
 def temperature(score: int) -> int:
     """Le score en degrés : 0 donne -10°, 100 donne 35° (demande du propriétaire, 23 décembre 2026)."""
-    return round(max(0, min(100, int(score))) * 0.45 - 10)
+    return math.floor(max(0, min(100, int(score))) * 0.45 - 10 + 0.5)      # même arrondi que les pages (Math.round)
 
 
-def ecart_degres(ecart: int) -> int:
-    """Une variation de score exprimée en degrés (même règle que la carte de On rembobine)."""
-    return max(1, int(abs(ecart) * 0.45 + 0.5)) if ecart else 0
+def ecart_degres(score: int, variation: int | None) -> int:
+    """Degrés gagnés ou perdus depuis la veille : la différence des deux températures affichées."""
+    return temperature(score) - temperature(score - (variation or 0))
+
+
+def degres(score: int) -> str:
+    return f"{temperature(score)}°".replace("-", "−")
 
 
 def meteo(score: int) -> tuple[str, str, str]:
@@ -509,8 +516,8 @@ def bloc_html(histo: dict | None = None, prefixe: str = "", semaine: str = "") -
         return ""
     _, r = d
     s = r["score"]
-    var = r.get("variation")
-    texte_var = "=" if var in (None, 0) else f'{"▲" if var > 0 else "▼"} {ecart_degres(var)}°'
+    var = ecart_degres(s, r.get("variation"))
+    texte_var = "=" if not var else f'{"▲" if var > 0 else "▼"} {abs(var)}°'
     fac = "".join(
         f'<li class="cl-f"><span class="cl-s {"cl-bas" if f["sens"] == "off" else "cl-haut"}">{"risk off" if f["sens"] == "off" else "risk on"}</span>'
         f'<a href="{e(prefixe)}#n-{e(f["id"])}">{e(f["titre"])}</a></li>' for f in r.get("facteurs", []))
@@ -518,7 +525,7 @@ def bloc_html(histo: dict | None = None, prefixe: str = "", semaine: str = "") -
             '<h2 class="actu-label" id="t-cl">La température du jour<span class="actu-fen"> · toutes les actualités</span></h2>'
             '<div class="cl-carte">'
             f'<div class="cl-meteo cl-photo"><img class="cl-fond" src="{photo_meteo(s)[0]}" alt="" width="1000" height="1000" decoding="async">'
-            f'<span class="cl-ico" aria-hidden="true">{meteo(s)[0]}</span><p class="cl-temp" title="Indice {s} sur 100">{temperature(s)}°</p><div class="cl-txt"><p class="cl-mt">{e(meteo(s)[1])}</p>'
+            f'<span class="cl-ico" aria-hidden="true">{meteo(s)[0]}</span><p class="cl-temp" title="Indice {s} sur 100">{degres(s)}</p><div class="cl-txt"><p class="cl-mt">{e(meteo(s)[1])}</p>'
             f'<p class="cl-mp">{e(meteo(s)[2])}</p></div><span class="cl-credit">Photo\u00a0: {e(photo_meteo(s)[1])} / Pexels</span></div>'
             f'<div class="cl-tete">'
             f'<span class="cl-sens cl-sens-{"off" if s < SEUIL_PRUDENCE else "on" if s > SEUIL_APPETIT else "n"}">{e(sens(s).capitalize())}</span>'
@@ -538,7 +545,7 @@ def ligne_accueil(histo: dict | None = None) -> str:
         return ""
     _, r = d
     return (f'<a class="ach-climat" href="climat.html"><span class="ach-cl-l">La météo de l’actu</span> '
-            f'<span class="ach-cl-ico" aria-hidden="true">{meteo(r["score"])[0]}</span> <strong>{e(sens(r["score"]).capitalize())}</strong> <span class="ach-cl-n">{temperature(r["score"])}°</span></a>')
+            f'<span class="ach-cl-ico" aria-hidden="true">{meteo(r["score"])[0]}</span> <strong>{e(sens(r["score"]).capitalize())}</strong> <span class="ach-cl-n">{degres(r["score"])}</span></a>')
 
 
 CSS = """  /* ---- Climat des nouvelles ---- */
@@ -565,9 +572,9 @@ CSS = """  /* ---- Climat des nouvelles ---- */
   .cl-ro{ color:var(--paper-dim); }
   .cl-jauge{ position:relative; display:flex; height:10px; margin:14px 0 6px; border-radius:6px; overflow:hidden; }
   .cl-zone{ display:block; height:100%; }
-  .cl-z1{ width:40%; background:color-mix(in srgb,var(--paper-dim) 35%,var(--surface-2)); }
+  .cl-z1{ width:42%; background:color-mix(in srgb,var(--paper-dim) 35%,var(--surface-2)); }
   .cl-z2{ width:20%; background:color-mix(in srgb,var(--paper-dim) 18%,var(--surface-2)); }
-  .cl-z3{ width:40%; background:color-mix(in srgb,var(--gold) 42%,var(--surface-2)); }
+  .cl-z3{ width:38%; background:color-mix(in srgb,var(--gold) 42%,var(--surface-2)); }
   .cl-repere{ position:absolute; top:-3px; bottom:-3px; width:4px; margin-left:-2px; background:var(--paper); border-radius:2px; box-shadow:0 0 0 2px var(--surface); }
   .cl-echelle{ display:flex; justify-content:space-between; font-family:"JetBrains Mono",monospace; font-size:.62rem; letter-spacing:.06em; text-transform:uppercase; color:var(--paper-dim); }
   .cl-q{ font-family:"JetBrains Mono",monospace; font-size:.66rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); margin:16px 0 6px; }
