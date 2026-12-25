@@ -2781,7 +2781,7 @@ JS_LECTEUR = """<script>
   // Photo de fond (assets/meteo, photos Pexels libres de droits) : [fichier, photographe].
   var METEO = [[25, '⛈️', 'Tempête sur l’actualité', 'Les nouvelles sont très inquiétantes.', 'tempete', 'Salem Raju'],
                [45, '🌧️', 'Averses sur l’actualité', 'Les nouvelles inquiètent plus qu’elles ne rassurent.', 'pluie', 'Onur Kara'],
-               [55, '⛅', 'Temps variable', 'Les nouvelles sont partagées entre inquiétude et espoir.', 'partage', 'Devyn Breslin'],
+               [55, '⛅', 'Temps variable', 'Les nouvelles sont mitigées, entre inquiétude et espoir.', 'partage', 'Devyn Breslin'],
                [75, '🌤️', 'Éclaircies sur l’actualité', 'Les nouvelles rassurent plus qu’elles n’inquiètent.', 'eclaircies', 'Bejan Adrian'],
                [101, '☀️', 'Grand soleil', 'Les nouvelles sont très rassurantes.', 'soleil', 'Lisa Simpson']];
   function note(n) { return Math.round(n); }          // jamais de virgule : la note montrée est entière

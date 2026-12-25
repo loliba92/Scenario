@@ -27,7 +27,7 @@ MIN_FICHES = 5            # moins de fiches concernées : pas de score (trop fra
 # Une seule échelle partout (décision du propriétaire, 25 décembre 2026) : une note de 0 à 10. Sous 5, les nouvelles inquiètent ; au-dessus, elles
 # rassurent. Le `score` interne est la note × 10 ; la note montrée est toujours un nombre entier, sans virgule (voir `note`).
 NOTES = {"off": {3: 1, 2: 3, 1: 5}, "on": {1: 5, 2: 7, 3: 9}}       # la note d'une nouvelle, d'après le sens et la force lus par le modèle
-SEUIL_INQUIET, SEUIL_RASSURE = 45, 55         # note affichée de 4 ou moins : inquiétant ; 5 : partagé ; 6 ou plus : rassurant
+SEUIL_INQUIET, SEUIL_RASSURE = 45, 55         # note affichée de 4 ou moins : inquiétant ; 5 : mitigé ; 6 ou plus : rassurant
 ECART_NET = 10            # un point : un écart plus petit ne prouve rien (mesuré le 25 décembre 2026) : aucune flèche
 PLAFOND_MEDIAS = 25
 
@@ -43,11 +43,11 @@ def etiquette(score: int) -> str:
         return "Inquiétant"
     if score >= SEUIL_RASSURE:
         return "Rassurant"
-    return "Partagé"
+    return "Mitigé"
 
 
 def note_de(it: dict) -> int | None:
-    """La note d'une nouvelle, de 1 (très inquiétante) à 9 (très rassurante) ; 5 : neutre ou partagée. None si elle n'est pas classée."""
+    """La note d'une nouvelle, de 1 (très inquiétante) à 9 (très rassurante) ; 5 : neutre ou mitigée. None si elle n'est pas classée."""
     c = it.get("climat") or {}
     return NOTES[c["sens"]][_force(c.get("force")) or 2] if c.get("sens") in NOTES else None
 
@@ -460,7 +460,7 @@ def _jour_court(iso: str) -> str:
 # Même découpage dans « On rembobine » (actualite.py, METEO du lecteur).
 METEO = [(25, "⛈️", "Tempête sur l’actualité", "Les nouvelles sont très inquiétantes."),
          (45, "🌧️", "Averses sur l’actualité", "Les nouvelles inquiètent plus qu’elles ne rassurent."),
-         (55, "⛅", "Temps variable", "Les nouvelles sont partagées entre inquiétude et espoir."),
+         (55, "⛅", "Temps variable", "Les nouvelles sont mitigées, entre inquiétude et espoir."),
          (75, "🌤️", "Éclaircies sur l’actualité", "Les nouvelles rassurent plus qu’elles n’inquiètent."),
          (101, "☀️", "Grand soleil", "Les nouvelles sont très rassurantes.")]
 
