@@ -395,8 +395,9 @@ CSS_DOMAINES = '''<style>
 .md-detail a{color:inherit;text-decoration:none}.md-leg{font-weight:700;margin:10px 0 2px}.md-off{color:#6f9dff}.md-on{color:var(--gold)}
 .md-raisons{margin:10px 0 12px;font-size:.95rem;line-height:1.4}.md-regle{margin:8px 0 6px;font-size:.85rem;color:var(--paper-dim)}.md-ech{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;list-style:none;margin:0 0 10px;padding:0;text-align:center}
 .md-ech li{display:flex;flex-direction:column;padding:5px 0;border:1px solid transparent;border-radius:10px;opacity:.6}.md-ech li.ici{opacity:1;border-color:var(--gold)}.md-ech span{font-size:1.25rem;line-height:1.3}.md-ech b{font-size:.72rem}.md-ech small{font-size:.64rem;white-space:nowrap;color:var(--paper-dim)}
-/* relief du jour : même famille que les ondes des sept jours ; la légende sert d'axe */
+/* histogramme du jour : même famille que les ondes des sept jours ; la légende sert d'axe */
 .md-relief{display:block;width:100%;overflow:visible}.md-relief text{font-family:Inter,sans-serif;text-anchor:middle;fill:var(--paper)}.md-relief .md-rn{font:600 1.3rem "Fraunces",Georgia,serif}.md-relief .md-rx{font-size:.75rem;fill:var(--paper-dim)}.md-relief .md-rx.ici{fill:var(--gold);font-weight:700;font-size:.95rem}
+.md-t{fill:none;stroke-linecap:round;animation:md-t .3s ease-out backwards}@keyframes md-t{from{opacity:0;transform:translateY(8px)}}@media(prefers-reduced-motion:reduce){.md-t{animation:none}}
 .md-axe{gap:0}.md-axe li{opacity:.8}.md-axe small{display:none}
 /* la météo se voit dès l'ouverture de la page (demande du propriétaire, 23 décembre 2026) */
 main#contenu .actu-hero{padding:16px 0 12px}main#contenu .actu-hero h1{margin:0 0 4px;font-size:1.7rem}main#contenu .actu-hero .actu-maj{margin:0}#domaines{padding-top:14px}
@@ -418,28 +419,22 @@ JS_DOMAINES = '''<script>
     if (!v) return document.createDocumentFragment();            // moins d'un point d'écart : rien à conclure
     var t = el('span', 'md-tend ' + (v > 0 ? 'md-haut' : 'md-bas'), (v > 0 ? '+' : '−') + Math.abs(v)); t.appendChild(el('span', 'md-hier', ' depuis hier')); return t;
   }
-  // Le relief du jour : la hauteur est le nombre de nouvelles, exacte aux cinq points (notes 1, 3, 5, 7 et 9) ; la courbe entre eux est un dessin.
+  // L'histogramme du jour : une colonne par temps (notes 1, 3, 5, 7 et 9), un trait ondulé par nouvelle.
   function relief(G) {
     var s = document.getElementById('md-relief'), T = (G && G.n) || []; s.style.display = T.length ? '' : 'none'; if (!T.length) return;
-    var L = s.parentNode.clientWidth - parseFloat(getComputedStyle(s.parentNode).paddingLeft) * 2, H = L < 500 ? 190 : 250, bas = H - 30, haut = Math.max.apply(null, T.concat(1)), FILS = L < 500 ? 22 : 34;
-    var X = [0, 1, 3, 5, 7, 9, 10], V = [0].concat(T, 0), n = X.length, p = [], m = [], k, h = '';
-    for (k = 0; k < n - 1; k++) p.push((V[k + 1] - V[k]) / (X[k + 1] - X[k]));
-    for (k = 0; k < n; k++) m.push(k && k < n - 1 && p[k - 1] * p[k] > 0 ? 2 * p[k - 1] * p[k] / (p[k - 1] + p[k]) : 0);      // pentes sans dépassement
-    function x(v) { return v * L / 10; } function y(v, t) { return bas - v * t * (bas - 40) / haut; }
-    function trace(t) {
-      var d = 'M0 ' + bas;
-      for (var q = 0; q < n - 1; q++) { var e = (X[q + 1] - X[q]) / 3; d += 'C' + [x(X[q] + e), y(V[q] + m[q] * e, t), x(X[q + 1] - e), y(V[q + 1] - m[q + 1] * e, t), x(X[q + 1]), y(V[q + 1], t)].map(function (a) { return Math.round(a * 10) / 10; }).join(' '); }
-      return d;
-    }
-    h = '<defs><linearGradient id="md-teinte" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="' + L + '" y2="0"><stop offset=".08" stop-color="#4f8dfd"/><stop offset=".5" stop-color="#c3c8d2"/><stop offset=".92" stop-color="#ffc24d"/></linearGradient></defs><g fill="none" stroke="url(#md-teinte)">';
-    for (k = 1; k < FILS; k++) h += '<path d="' + trace(k / FILS) + '" stroke-width=".8" opacity="' + (.25 + .5 * k / FILS).toFixed(2) + '"/>';
-    h += '<path d="' + trace(1) + '" stroke-width="3" stroke-linecap="round"/></g>';
+    var L = s.parentNode.clientWidth - parseFloat(getComputedStyle(s.parentNode).paddingLeft) * 2, petit = L < 500, H = petit ? 210 : 270, bas = H - 36, h = '';
+    var pas = Math.min((bas - 40) / Math.max.apply(null, T), petit ? 7 : 9), larg = L / 5 * (petit ? .74 : .62), amp = petit ? 2.5 : 5, TEINTES = ['#4f8dfd', '#86aef0', '#c3c8d2', '#e6c27c', '#ffc24d'];
     T.forEach(function (v, q) {
-      h += '<circle cx="' + x(X[q + 1]) + '" cy="' + y(v, 1) + '" r="4.5" fill="var(--ink)" stroke="url(#md-teinte)" stroke-width="2.5"/><text x="' + x(X[q + 1]) + '" y="' + (y(v, 1) - 13) + '" class="md-rn">' + v + '</text>';
+      var cx = L * (q + .5) / 5, x0 = cx - larg / 2, r = function (a) { return Math.round(a * 10) / 10; };
+      for (var k = 0; k < v; k++) {
+        var y = bas - k * pas, haut = k === v - 1;
+        h += '<path class="md-t" style="animation-delay:' + k * 12 + 'ms" d="M' + r(x0) + ' ' + r(y) + 'c' + [r(larg / 3), -amp * 2, r(larg * 2 / 3), amp * 2, r(larg), 0].join(' ') + '" stroke="' + TEINTES[q] + '" stroke-width="' + (haut ? 3 : 1.3) + '" opacity="' + (haut ? 1 : (.35 + .5 * k / v).toFixed(2)) + '"/>';
+      }
+      h += '<text x="' + r(cx) + '" y="' + r(bas - Math.max(v - 1, 0) * pas - 13) + '" class="md-rn">' + v + '</text>';
     });
-    for (k = 1; k <= 10; k++) h += '<text x="' + x(k) + '" y="' + (H - 8) + '" class="md-rx' + (k === G.g ? ' ici' : '') + '"' + (k === 10 ? ' style="text-anchor:end"' : '') + '>' + k + '</text>';
+    for (var n = 1; n <= 10; n++) h += '<text x="' + n * L / 10 + '" y="' + (H - 8) + '" class="md-rx' + (n === G.g ? ' ici' : '') + '"' + (n === 10 ? ' style="text-anchor:end"' : '') + '>' + n + '</text>';
     s.setAttribute('viewBox', '0 0 ' + L + ' ' + H); s.style.height = H + 'px'; s.innerHTML = h;
-    s.setAttribute('aria-label', 'Nombre de nouvelles par niveau : ' + T.map(function (v, q) { return v + ' à ' + X[q + 1] + ' sur 10'; }).join(', '));
+    s.setAttribute('aria-label', 'Nombre de nouvelles par niveau : ' + T.map(function (v, q) { return v + ' à ' + (2 * q + 1) + ' sur 10'; }).join(', '));
   }
   function rendre() {
     var jours = document.getElementById('md-jours'), carte = document.getElementById('md-carte'), det = document.getElementById('md-detail');
@@ -513,8 +508,8 @@ ECHELLE = tuple(zip((m[2] for m in climat.METEO), ("0 à 2", "3 et 4", "5", "6 e
 
 def echelle(icone: str = "", relief: bool = False) -> str:
     """La légende, en une ligne : ce que disent le temps et la note. La case du jour est encadrée (`icone`, ou rendre() du script de la page).
-    `relief` : sur la page Météo, elle sert d'axe au relief du jour, le nombre de nouvelles à chaque niveau de 1 à 10 (demande du propriétaire,
-    25 décembre 2026 : un histogramme « moins scolaire, plus artistique »). Le dessin est fait par relief() du script de la page."""
+    `relief` : sur la page Météo, elle sert d'axe à l'histogramme du jour, un trait ondulé par nouvelle, de 1 à 10 (demandes du propriétaire,
+    25 décembre 2026 : « moins scolaire, plus artistique », puis « un histogramme très design dans le même esprit »). Le dessin est fait par relief() du script de la page."""
     cases = "".join(f'<li data-i="{m[1]}"{" class=" + chr(34) + "ici" + chr(34) if m[1] == icone else ""}><span aria-hidden="true">{climat.icone(m[1])}</span><b>{nom}</b><small>{plage}</small></li>' for m, (nom, plage) in zip(climat.METEO, ECHELLE))
     dessin = '<svg class="md-relief" id="md-relief" role="img"></svg>' if relief else ""
     return f'{dessin}<ol class="md-ech{' md-axe' if relief else ''}" id="md-ech">{cases}</ol>'
@@ -527,7 +522,7 @@ def meteo_domaines(donnees: dict, histo: dict | None = None) -> str:
     brut = json.dumps(d, ensure_ascii=False).replace("</", "<\\/")
     return (CSS_DOMAINES + '<section class="actu-bloc" id="domaines" aria-labelledby="t-md"><div class="wrap">'
             '<h2 class="actu-label" id="t-md">Aujourd’hui</h2><p class="md-gen" id="md-gen"></p><ul class="cl-liste md-raisons" id="md-raisons"></ul>'
-            '<p class="md-regle">Combien de nouvelles à chaque niveau, de 1 à 10. Sous 5, elles inquiètent\u00a0; au-dessus, elles rassurent.</p>'
+            '<p class="md-regle">Un trait, une nouvelle. Sous 5, elles inquiètent\u00a0; au\u2011dessus, elles rassurent.</p>'
             + echelle(relief=True) +
             '<p class="actu-regle md-touche">Touchez un domaine pour voir ses actualités.</p>'
             '<div class="md-jours" id="md-jours"></div><div class="md-carte" id="md-carte"></div><div class="md-detail" id="md-detail"></div>'
