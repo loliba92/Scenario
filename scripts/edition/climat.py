@@ -329,11 +329,24 @@ def repartition(fiches: list[dict]) -> list[int]:
     return [icones.count(m[1]) for m in METEO]
 
 
+def pesees_de(fiches: list[dict]) -> list[dict]:
+    """Les nouvelles qui font la note : ni doublon, ni culture, ni sport (21 décembre 2026 : un décès de chanteur cité en moteur)."""
+    return [it for it in fiches if note_de(it) is not None and importance(it) and not it.get("incoherent") and not it.get("doublon_de")
+            and it.get("domaine") not in SANS_BANDE]
+
+
+def par_niveau(donnees: dict, jour: str) -> list[list[list[str]]]:
+    """Les nouvelles d'un jour rangées dans les cinq temps, la plus importante d'abord : ce qu'ouvre chaque colonne de l'histogramme."""
+    out = [[] for _ in METEO]
+    for it in sorted(pesees_de(_fenetre(donnees, jour)), key=lambda it: -importance(it)):
+        out[(note_de(it) - 1) // 2].append([it["id"], titre_lisible(it)])
+    return out
+
+
 def calculer(fiches: list[dict], une: str | None = None) -> dict | None:
     """Score : la moyenne des notes (voir `moyenne`), hors culture et sport ; None s'il y a trop peu d'actualités.
     `une` : l'actualité de tête de l'accueil, toujours citée parmi les moteurs si elle compte dans le score."""
-    pesees = [it for it in fiches if note_de(it) is not None and importance(it) and not it.get("incoherent") and not it.get("doublon_de")
-              and it.get("domaine") not in SANS_BANDE]         # culture et sport ne font pas la météo (21 décembre 2026 : un décès de chanteur cité en moteur)
+    pesees = pesees_de(fiches)
     if len(pesees) < MIN_FICHES:
         return None
     total, score = sum(map(importance, pesees)), moyenne(pesees)

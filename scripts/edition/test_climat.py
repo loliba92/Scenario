@@ -402,6 +402,18 @@ class Glissant24hTest(unittest.TestCase):
         self.assertEqual({it["id"] for it in c._fenetre(donnees, "2026-12-23")}, {"vieille", "soir"})
 
 
+class ParNiveauTest(unittest.TestCase):
+    def test_chaque_colonne_ouvre_exactement_ses_nouvelles(self):
+        import json
+        import climat as c
+        donnees = json.loads((c.ROOT / "data" / "actualite.json").read_text(encoding="utf-8"))
+        jour = donnees["genere_le"]
+        niveaux = c.par_niveau(donnees, jour)
+        self.assertEqual([len(n) for n in niveaux], c.repartition(c.pesees_de(c._fenetre(donnees, jour))))
+        ids = [i for n in niveaux for i, _ in n]
+        self.assertEqual(len(ids), len(set(ids)))
+
+
 if __name__ == "__main__":
     unittest.main()
 
