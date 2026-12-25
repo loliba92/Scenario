@@ -343,15 +343,22 @@ def par_niveau(donnees: dict, jour: str) -> list[list[list[str]]]:
     return out
 
 
-def calculer(fiches: list[dict], une: str | None = None) -> dict | None:
+def calculer(fiches: list[dict], une: str | None = None, veille: list[dict] | None = None) -> dict | None:
     """Score : la moyenne des notes (voir `moyenne`), hors culture et sport ; None s'il y a trop peu d'actualités.
-    `une` : l'actualité de tête de l'accueil, toujours citée parmi les moteurs si elle compte dans le score."""
+    `une` : l'actualité de tête de l'accueil, toujours citée parmi les moteurs si elle compte dans le score.
+    `veille` : les moteurs du jour précédent. Leur affaire compte encore dans la note, mais laisse sa place à la suivante parmi les
+    moteurs cités (demande du propriétaire, 25 décembre 2026 : Starlink était en tête deux jours de suite)."""
     pesees = pesees_de(fiches)
     if len(pesees) < MIN_FICHES:
         return None
     total, score = sum(map(importance, pesees)), moyenne(pesees)
     # Moteurs cités : les nouvelles les plus tranchées d'abord, puis les plus reprises. Les nouvelles neutres ne font pas la météo.
     pesees.sort(key=lambda it: (-abs(note_de(it) - 5), -importance(it)))
+    if veille:
+        from reseaux import meme_affaire
+        deja = {it["id"] for it in pesees if any(it["id"] == v["id"] or meme_affaire(it.get("titre_fr") or it["titre"], v["titre"]) for v in veille)}
+        pesees.sort(key=lambda it: it["id"] in deja)      # tri stable : les affaires de la veille passent après les autres
+        une = None if une in deja else une
     de = {k: [it for it in pesees if cote_de(it) == k] for k in ("off", "on")}
     cote = "off" if score < SEUIL_INQUIET else "on" if score >= SEUIL_RASSURE else "les deux"
     if cote == "les deux":
@@ -359,7 +366,7 @@ def calculer(fiches: list[dict], une: str | None = None) -> dict | None:
     else:
         # Deux moteurs dans le sens du résultat et le plus repris en face : la météo dit aussi ce qui la retient (25 décembre 2026 : la prière du
         # pape, première à l'accueil, n'apparaissait nulle part). Rien en face : trois dans le même sens.
-        en_face = sorted(de["on" if cote == "off" else "off"], key=lambda it: -importance(it))[:1]
+        en_face = sorted(de["on" if cote == "off" else "off"], key=lambda it: (bool(veille) and it["id"] in deja, -importance(it)))[:1]
         choisis = de[cote][:3 - len(en_face)] + en_face
     tete = next((it for it in pesees if it["id"] == une), None)
     if tete and tete not in choisis:                  # elle prend la place du dernier moteur de son sens
@@ -471,7 +478,8 @@ def mettre_a_jour(donnees: dict, journal=print, ecrire: bool = True, chemin: Pat
             classer([it for it in donnees["jours"][j] if not it.get("incoherent") and not it.get("doublon_de")], cache, corrections)
         du_jour = None
         for j in sorted(donnees["jours"]):
-            res = calculer(_fenetre(donnees, j), _une(donnees) if j == jour else None)
+            veille = (dt.date.fromisoformat(j) - dt.timedelta(days=1)).isoformat()
+            res = calculer(_fenetre(donnees, j), _une(donnees) if j == jour else None, (histo["jours"].get(veille) or {}).get("facteurs"))
             if res is None:
                 if j == jour:
                     journal("Climat des nouvelles : trop peu d'actualités pour un score")

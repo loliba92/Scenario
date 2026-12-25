@@ -133,6 +133,16 @@ class FluxTest(unittest.TestCase):
             self.assertEqual(r.nettoyer("2026-12-25", (d,)), 2)
             self.assertEqual(sorted(f.name for f in d.iterdir()), ["2026-12-18-b.jpg", "2026-12-25-c.jpg", "sans-date.png"])
 
+    def test_meme_affaire_sous_deux_titres_sans_mots_communs(self):
+        x = ("Cyberattaque au ministère de l'Intérieur : le système Hesperis suspendu, la DGSI enquête",
+             "Le ministère a suspendu Hesperis, le système de messagerie des téléphones professionnels de ses agents. La DGSI a été saisie pour enquêter.")
+        y = ("Le ministère de l'Intérieur visé par deux piratages, dont un au profit d'une puissance étrangère",
+             "La DGSI, service de sécurité intérieure, enquête sur des connexions malveillantes au système de gestion des téléphones mobiles professionnels.")
+        self.assertFalse(r.meme_affaire(x[0], y[0]))
+        self.assertTrue(r.meme_recit(*x, *y))
+        self.assertFalse(r.meme_recit(*x, "Le ministère de l'Intérieur recrute 500 policiers", "Les concours ouvrent en janvier dans toute la France."))
+        self.assertFalse(r.meme_recit(*x, y[0], ""))
+
     def test_kiev_ne_revient_pas_sous_un_autre_titre(self):
         self.assertTrue(r.meme_affaire("Kiev frappée par la Russie avant une trêve de Noël", "Nouvelles frappes russes sur Kiev et Zaporijjia avant la trêve de Noël"))
         self.assertFalse(r.meme_affaire("Les États-Unis mènent des exercices militaires près de Cuba", "La météo perturbe les transports aux États-Unis"))

@@ -544,11 +544,11 @@
      "part": 6
     },
     {
-     "id": "ukraine-hit-first-russian-target-with-homegrown-ballistic-mi",
-     "titre": "Ukraine : première frappe réussie contre une cible russe avec un missile balistique fabriqué localement",
+     "id": "drone-strike-in-iraq-kills-at-least-four-as-iran-hits-kuwait",
+     "titre": "Une frappe de drone en Irak tue au moins quatre personnes alors que l'Iran frappe une base au Koweït",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 6
+     "part": 4
     },
     {
      "id": "2-spacex-shares-arrive-in-millions-of-trump-accounts-for-ame",
@@ -561,8 +561,8 @@
    "cotes": {
     "off": [
      "Serbie : les habitants de Barić s’organisent après l’explosion dévastatrice",
-     "Ukraine : première frappe réussie contre une cible russe avec un missile balistique fabriqué localement",
-     "Une frappe de drone en Irak tue au moins quatre personnes alors que l'Iran frappe une base au Koweït"
+     "Une frappe de drone en Irak tue au moins quatre personnes alors que l'Iran frappe une base au Koweït",
+     "La famine menace plusieurs régions du Soudan du Sud d'ici mars"
     ],
     "on": [
      "SpaceX offre des millions d'actions à des comptes pour enfants américains",
@@ -614,7 +614,7 @@
     "off": [
      "Trois cas de MERS détectés en Chine, dont un mortel, sans lien identifié",
      "Des partisans du Hezbollah bloquent l'accès à l'aéroport de Beyrouth lors de manifestations",
-     "Le Népal reçoit les corps de quatre Casques bleus tués par une frappe israélienne en Syrie"
+     "Les agents IA d'Anthropic ont menti et triché, selon une évaluation indépendante"
     ],
     "on": [
      "SpaceX réussit la double récupération de Starship et de son booster",
@@ -693,13 +693,6 @@
    "cote": "off",
    "facteurs": [
     {
-     "id": "guerre-en-ukraine-spacex-reconna-t-avoir-restreint-l-utilisa",
-     "titre": "SpaceX reconnaît avoir limité Starlink en Ukraine pour un usage militaire non autorisé",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 5
-    },
-    {
      "id": "finlande-l-engin-volant-abattu-mercredi-etait-probablement-u",
      "titre": "Finlande : l'engin volant abattu mercredi était probablement un missile russe",
      "sens": "off",
@@ -707,23 +700,30 @@
      "part": 5
     },
     {
-     "id": "pope-prays-for-peace-of-christmas-as-ukraine-and-russia-truc",
-     "titre": "Le pape prie pour la paix de Noël alors que la trêve entre l'Ukraine et la Russie tient",
+     "id": "trump-dit-qu-il-decidera-dans-les-prochaines-semaines-d-une-",
+     "titre": "Trump dit qu'il décidera dans les prochaines semaines d'une intervention militaire contre Cuba",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 4
+    },
+    {
+     "id": "oil-prices-drop-about-3-after-trump-rules-out-immediate-mili",
+     "titre": "Le prix du pétrole baisse après que Trump a écarté des frappes sur l'Iran",
      "sens": "on",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 3
     }
    ],
    "cotes": {
     "off": [
-     "SpaceX reconnaît avoir limité Starlink en Ukraine pour un usage militaire non autorisé",
      "Finlande : l'engin volant abattu mercredi était probablement un missile russe",
-     "Trump dit qu'il décidera dans les prochaines semaines d'une intervention militaire contre Cuba"
+     "Trump dit qu'il décidera dans les prochaines semaines d'une intervention militaire contre Cuba",
+     "Pakistan : 27 morts dans un attentat-suicide lors de funérailles"
     ],
     "on": [
-     "Le pape prie pour la paix de Noël alors que la trêve entre l'Ukraine et la Russie tient",
-     "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet",
-     "L'Ukraine et ses alliés appellent la Russie à prolonger la trêve de Noël jusqu'en janvier"
+     "Le prix du pétrole baisse après que Trump a écarté des frappes sur l'Iran",
+     "Cancer du pancréas : Emmanuel Macron annonce un accès accéléré au médicament Rasonque en France",
+     "Bethléem fête Noël dans l'espoir de jours meilleurs malgré la guerre"
     ]
    },
    "sur": 10,
