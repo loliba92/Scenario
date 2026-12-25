@@ -79,7 +79,7 @@ ENTETES_SOURCE = {"TITRE", "FAITS", "LES", "POUR", "POSÉE", "DATE", "DE", "LA",
 def noms_propres_article(source: str) -> list[str]:
     """Noms propres et sigles de l'article, pour que le modèle n'en ajoute pas d'autres (23 octobre 2026)."""
     vus: dict[str, None] = {}
-    for m in re.finditer(r"(?<=[a-zàâçéèêëîïôûùüÿ,;:] )([A-ZÉÈÀ][A-Za-zÀ-ÿ'’-]{2,})|(?<=['’])([A-ZÉÈÀ][a-zà-ÿ-]{2,})|\b([A-ZÉÈÀ]{2,6})\b", source):
+    for m in re.finditer(r"(?<=[a-zàâçéèêëîïôûùüÿ,;:] )([A-ZÉÈÀ][A-Za-zÀ-ž'’-]{2,})|(?<=['’])([A-ZÉÈÀ][a-zà-ž-]{2,})|\b([A-ZÉÈÀ]{2,6})\b", source):
         mot = m.group(1) or m.group(2) or m.group(3)
         if mot not in ENTETES_SOURCE:
             vus[mot] = None
@@ -346,7 +346,7 @@ def termes_hors_article(texte: str, source: str) -> list[str]:
     for m in re.finditer(r"\b[A-ZÉÈÀ]{2,6}\b", texte):
         if _sans_accents(m.group(0)) not in connus:
             trouves[m.group(0)] = None
-    for m in re.finditer(r"(?<=[a-zàâçéèêëîïôûùüÿ,;] )([A-ZÉÈÀ][A-Za-zÀ-ÿ'’-]{2,})", texte):
+    for m in re.finditer(r"(?<=[a-zàâçéèêëîïôûùüÿ,;] )([A-ZÉÈÀ][A-Za-zÀ-ž'’-]{2,})", texte):
         mot = m.group(1)
         base = _sans_accents(mot)
         morceaux = re.findall(r"[a-z0-9]+", base)   # « Franche-Comté » : chaque morceau est cherché dans l'article
