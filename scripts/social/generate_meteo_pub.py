@@ -129,7 +129,7 @@ def _nouvelles(domaine: dict, par_id: dict, vus: list[dict]) -> list[dict]:
     for sens in ("off", "on"):
         n = 0
         for ident, titre in domaine[sens]:
-            if reseaux.a.sans_sujet(par_id.get(ident) or {}) or ident in par_id and (par_id[ident].get("note") or 0) < NOTE_MIN:
+            if reseaux.a.hors_reseaux(par_id.get(ident) or {}) or ident in par_id and (par_id[ident].get("note") or 0) < NOTE_MIN:
                 continue
             deja = _connue(ident, titre, vus)
             if n < PAR_SENS and not deja and not ECARTES.search(titre):
@@ -148,7 +148,7 @@ def reserve_france(domaine: dict, par_id: dict, vus: list[dict]) -> list[dict]:
     poids = lambda x: (-(par_id[x[1]].get("note") or 0), -len(par_id[x[1]].get("medias") or []))
     liste = []
     for sens, ident, titre in sorted(((s, i, t) for s in ("off", "on") for i, t in domaine[s] if i in par_id), key=poids):
-        if len(liste) < RESERVE and not reseaux.a.sans_sujet(par_id[ident]) and not ECARTES.search(titre) and not _connue(ident, titre, vus):
+        if len(liste) < RESERVE and not reseaux.a.hors_reseaux(par_id[ident]) and not ECARTES.search(titre) and not _connue(ident, titre, vus):
             liste.append({"id": ident, "sens": sens, "titre": titre, "deces": reseaux.est_hommage(par_id[ident]), "fiche": par_id[ident], **_photo_de_presse(par_id[ident])})
             vus.append(liste[-1])
     return liste
@@ -161,7 +161,7 @@ def _autres(donnees: dict, cles: list[str], noms: dict, vus: list[dict]) -> list
         n = 0
         for it in sorted((i for i in climat.dernieres_24h(donnees) if i.get("domaine") == cle), key=lambda i: -(i.get("note") or 0)):
             titre = climat.titre_lisible(it)
-            if (it.get("note") or 0) < NOTE_MIN or reseaux.a.sans_sujet(it) or ECARTES.search(titre) or _connue(it["id"], titre, vus):
+            if (it.get("note") or 0) < NOTE_MIN or reseaux.a.hors_reseaux(it) or ECARTES.search(titre) or _connue(it["id"], titre, vus):
                 continue
             nouvelle = {"id": it["id"], "sens": None, "domaine": noms[cle], "titre": titre, "deces": reseaux.est_hommage(it), "fiche": it, **_photo_de_presse(it)}
             liste.append(nouvelle)

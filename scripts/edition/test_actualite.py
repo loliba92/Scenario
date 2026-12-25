@@ -1230,6 +1230,24 @@ class DoublonsTest(unittest.TestCase):
         self.assertIn("rapportent un FAIT précis", a.prompt_explications([it]))
         self.assertIn("généralité au lieu d'un fait précis", a.prompt_verification([it]))
 
+    def test_la_relecture_des_titres(self):
+        fiche = lambda i, titre, court: {"id": i, "titre": titre, "titre_fr": titre, "titre_court": court, "medias": [], "liens": [],
+                                         "en_clair": "Le Hezbollah a suspendu ses manifestations au Liban pendant les fêtes de Noël."}
+        x = fiche("x", "Le Hezbollah suspend ses manifestations au Liban", "Hezbollah suspend manifestations")
+        y = fiche("y", "Les manifestations au Liban existent depuis longtemps", "Les manifestations au Liban")
+        d = {"genere_le": "2026-12-25", "jours": {"2026-12-25": [x, y]}}
+        appels = []
+        def appel(p):
+            appels.append(p)
+            return {"items": [{"id": "x", "fait": True, "titre": "Le Hezbollah suspend 12 manifestations à Damas", "titre_court": "Le Hezbollah suspend ses manifestations"},
+                              {"id": "y", "fait": False, "titre": y["titre_fr"], "titre_court": y["titre_court"]}]}
+        self.assertEqual(a.relire_titres(d, appel, lambda *_: None), 1)
+        self.assertEqual(x["titre_fr"], "Le Hezbollah suspend ses manifestations au Liban")      # chiffre et lieu inventés : correction ignorée
+        self.assertEqual(x["titre_court"], "Le Hezbollah suspend ses manifestations")
+        self.assertEqual((a.hors_reseaux(x), a.hors_reseaux(y), a.sans_sujet(y)), (False, True, False))      # y reste sur le site
+        a.relire_titres(d, appel, lambda *_: None)
+        self.assertEqual(len(appels), 1)                                     # un titre n'est relu qu'une fois
+
     def test_les_doublons_se_jugent_aussi_sur_le_resume(self):
         self.assertIn("- x | Titre | Le résumé dit", a.prompt_doublons([{"id": "x", "titre": "Titre", "en_clair": "Le résumé\ndit tout. " + "z" * 400}]))
         pantin = {"titre": "Bébés défenestrés à Pantin : la garde à vue prolongée"}
