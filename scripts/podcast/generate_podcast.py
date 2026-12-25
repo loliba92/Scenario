@@ -79,6 +79,11 @@ def lire_edition(path: Path) -> dict:
         "lexique": [{"terme": _txt(dt), "definition": _txt(dt.find_next_sibling("dd"))}
                     for dt in soup.select("#lexique dl dt") if dt.find_next_sibling("dd")],
     }
+    # « Notre réponse : non, à 75 % » sous la question (25 décembre 2026) ; absente des éditions plus anciennes.
+    m = re.search(r"(oui|non), à (\d+)", _txt(soup.select_one(".reponse-nette")))
+    if m:
+        ed["reponse"] = {"mot": m.group(1), "pct": int(m.group(2))}
+        ed["question"] = _txt(soup.select_one(".question-text")) or ed["question"]
     for card in soup.select("#scenarios article.card"):
         gauge = card.select_one(".gauge-value")
         ed["scenarios"].append({
@@ -110,6 +115,8 @@ def texte_source(ed: dict) -> str:
     if ed.get("lexique"):
         parts += ["LEXIQUE DE LA RÉDACTION :", *(f"{x['terme']} : {x['definition']}" for x in ed["lexique"])]
     parts.append(f"QUESTION POSÉE : {ed['question']}")
+    if ed.get("reponse"):
+        parts.append(f"NOTRE RÉPONSE : {ed['reponse']['mot']}, à {ed['reponse']['pct']} %")
     for s in ed["scenarios"]:
         parts += [f"SCÉNARIO {s['type'].upper()} — {s['probabilite']} % de probabilité — {s['titre']}",
                   *s["analyse"], "Indicateurs : " + " ; ".join(s["indicateurs"]), f"En France : {s['france']}"]

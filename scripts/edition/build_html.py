@@ -511,6 +511,15 @@ _RENVOI_INLINE_RE = re.compile(
 )
 
 
+def _reponse_html(content):
+    """Sous la question : la réponse nette de l'édition (pronostic.reponse). Rien pour les éditions qui n'en ont pas."""
+    r = content.get("reponse")
+    if not r:
+        return ""
+    return (f'\n        <p class="reponse-nette" style="margin:.7rem 0 0;color:#fff;font:700 1.25rem/1.3 Fraunces,Georgia,serif">Notre réponse&nbsp;: '
+            f'<span style="color:var(--gold)">{r["mot"]}, à {r["pct"]}&nbsp;%</span></p>')
+
+
 def _retirer_renvoi_inline(dek_html):
     return _RENVOI_INLINE_RE.sub("", dek_html)
 
@@ -605,7 +614,7 @@ def build_hero(content, date_str, photo=None, graphique_dc_chart=None, theme_lin
       <div class="article-image-overlay wrap">
         <p class="eyebrow">{jour.capitalize()}, {content.get('eyebrow_suffix', '')}</p>
         <h1>{fr_typo(content['h1'])}</h1>
-        <p class="question-text">{content['question_text']}</p>
+        <p class="question-text">{content['question_text']}</p>{_reponse_html(content)}
         <p class="pubdate">Publié le {date_longue}</p>
       </div>
     </div>

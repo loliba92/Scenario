@@ -381,6 +381,7 @@ sujet, en JSON**, est son point de départ : `id`, `registre`, `titre`, `questio
   des 3 n'est **pas** forcée à 100 par le brief (ajustement possible en
   rédaction), mais un écart de plus de 10 points au total déclenche un
   avertissement.
+- `scenarios_prospectifs.*.reponse` : `oui` ou `non`, la réponse que ce scénario donne à `question_posee`.
 - `pronostic` : voir `docs/regles-pronostic.md` ; contrôlé par `scripts/edition/pronostic.py`.
 - `indicateurs_kpi` : entre 1 et 3 éléments (2 est la norme, voir règle de
   cohérence des KPI dans `docs/routine-prompt.md`). **`valeur` doit toujours

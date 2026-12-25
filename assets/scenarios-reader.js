@@ -124,6 +124,8 @@
     ".scenarios.sr-on .card-head{background:var(--on);margin:-30px -32px 26px;padding:20px 32px 20px;border-bottom:3px solid var(--c)}",
     ".scenarios.sr-on .card-head h3{margin:0;color:#fff}",
     ".sr-more{font-family:inherit;font-size:var(--sr-m)}",
+    ".scenarios.sr-on .card.sr-court .why:first-child{color:var(--paper,#e6e1d4)}",
+    ".scenarios.sr-on .card.sr-court .why + .why{margin-top:14px;padding-top:0;border-top:0}",
     "@media (max-width:820px){",
     ".sr-tabs{position:sticky;top:var(--sr-top,0px);z-index:20;background:var(--ink,#10151c);margin-inline:-16px;padding-inline:16px;border-bottom:1px solid rgba(236,231,218,.12)}",
     ".sr-tab{padding:9px 8px 9px;border-radius:0}",
@@ -204,7 +206,10 @@
       body.appendChild(main);
       body.appendChild(aside);
       var firstWhy = main.querySelector(".why");
-      if (firstWhy) {
+      /* scénario court : tout est visible d'emblée, sans bouton */
+      var mots = Array.prototype.reduce.call(main.querySelectorAll(".why"), function (n, p) { return n + txt(p).split(/\s+/).length; }, 0);
+      if (mots <= 120) card.classList.add("sr-open", "sr-court");
+      else if (firstWhy) {
         splitLead(firstWhy);
         var more = document.createElement("button");
         more.type = "button"; more.className = "sr-more"; more.textContent = T.more; more.setAttribute("aria-expanded", "false");
