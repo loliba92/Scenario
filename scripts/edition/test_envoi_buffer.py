@@ -89,7 +89,7 @@ class EnvoiTest(unittest.TestCase):
         liste.append({**self.entree("reseaux-s", self.MATIN), "categorie": b.EDITION, "titre": "Journalistes : que devient le vol de fichiers ?"})
         etat, faux = {"depuis": self.MATIN.isoformat()}, FauxBuffer()
         b.envoyer(etat, liste, faux, self.MATIN, fiches)
-        self.assertFalse(any("#" in g for g in etat["envois"]))                    # trop tôt : on attend le passage de 10 h
+        self.assertEqual([g for g in etat["envois"] if "#" in g], ["reseaux-a#2026-12-24-12h30"])       # dès le matin : aucun passage sûr avant midi
         b.envoyer(etat, liste, faux, dix, fiches)
         b.envoyer(etat, liste, faux, quinze, fiches)
         b.envoyer(etat, liste, faux, quinze, fiches)
@@ -97,6 +97,18 @@ class EnvoiTest(unittest.TestCase):
         self.assertEqual({g.split("#")[0]: f["quand"][11:16] for g, f in choisies.items()}, {"reseaux-a": "11:30", "reseaux-e": "16:30"})      # d : le scénario ; b : même sujet
         self.assertTrue(all(set(f["reseaux"]) == {"facebook", "instagram"} for f in choisies.values()))
         self.assertEqual(sum(r == "instagram" for r, _ in faux.partis), 3)
+
+    def test_une_actualite_manquee_est_rattrapee_au_passage_suivant(self):
+        """26 décembre 2026 : aucun passage entre 7 h et 13 h, rien n'était parti à 12 h 30."""
+        treize, seize = (dt.datetime(2026, 12, 24, h, 5, tzinfo=dt.timezone.utc) for h in (12, 15))
+        liste, fiches = [self.entree("reseaux-a", self.MATIN)], {"a": {"creneau": "matin", "rang": 0, "phare": True, "poids": [4, 9]}}
+        etat, faux = {"depuis": self.MATIN.isoformat()}, FauxBuffer()
+        b.envoyer(etat, liste, faux, treize, fiches)
+        fiche = etat["envois"]["reseaux-a#2026-12-24-12h30"]
+        self.assertEqual(set(fiche["reseaux"]), {"facebook", "instagram"})
+        self.assertGreater(fiche["quand"], "2026-12-24T12:05:00Z")
+        self.assertEqual(b.envoyer(etat, liste, faux, treize, fiches), 0)            # une seule fois
+        self.assertFalse(b.vitrine({}, liste, fiches, seize) and "12h30" in b.vitrine({}, liste, fiches, seize)[0]["guid"])      # trop tard : on n'insiste pas
 
     def test_jamais_plus_de_dix_publications_en_attente(self):
         etat, faux = {"depuis": self.MATIN.isoformat()}, FauxBuffer()
