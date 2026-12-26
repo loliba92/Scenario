@@ -192,6 +192,7 @@ liste à la main (seul l'ordre/l'ajout automatique compte), sauf pour rayer
 un sujet devenu manifestement sans suite (voir marche à suivre dans
 `docs/ARCHITECTURE.md`).
 
+- 26.12.2026 — [Serbie : l'explosion qui menace l'approvisionnement européen en explosifs](../archives/2026-12-26.html)
 - 25.12.2026 — [Carte de presse : la sécurité des journalistes peut-elle être rétablie ?](../archives/2026-12-25.html)
 - 24.12.2026 — [ONU : Catherine Pollard, la diplomate recommandée pour diriger l'organisation par intérim](../archives/2026-12-24.html)
 - 23.12.2026 — [SpaceX : Starship réussit un nouveau vol d'essai](../archives/2026-12-23.html)

@@ -2,6 +2,21 @@
   "_comment": "Revue de presse — un objet par jour, articles croisés pendant la recherche éditoriale (docs/routine-prompt.md, étape 3), jamais liés au sujet du jour lui-même. Champ 'image' = og:image du média d'origine (hotlink assumé, jamais téléchargée/hébergée chez nous — voir docs/routine-prompt.md pour le choix et ses limites) ; laisser vide si l'article n'a pas d'image exploitable. Régénère sources.html avec scripts/seo/generate_sources_page.py après chaque ajout. Domaines : voir la liste fermée de docs/tags.md.",
   "days": [
     {
+      "date": "2026-12-26",
+      "articles": [
+        {
+          "title": "Après l'explosion en Serbie, l'Europe face à un déficit de production d'explosifs",
+          "source": "RFI",
+          "url": "https://www.rfi.fr/fr/podcasts/aujourd-hui-l-%C3%A9conomie/20261222-explosion-serbie-dependance-europe-explosifs-tnt",
+          "image": "https://s.rfi.fr/media/display/b5e0a848-f6cf-11f1-bb6b-250d84a13695/w:1280/p:16x9/AP26346355204900.jpg",
+          "lang": "fr",
+          "domain": "geopolitique",
+          "summary": "Analyse de la dépendance européenne aux explosifs et des risques de pénurie.",
+          "read_minutes": 3
+        }
+      ]
+    },
+    {
       "date": "2026-12-25",
       "articles": [
         {
