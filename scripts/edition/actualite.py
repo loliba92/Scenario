@@ -506,6 +506,9 @@ def fusionner(histo: dict, veille: dict, archives: list[dict] | None = None) -> 
                         it[cle] = ancien[cle]
             elif ancien.get("titre_fr") and not it.get("titre_fr"):     # titre traduit seul, sans explication
                 it["titre_fr"] = ancien["titre_fr"]
+            for cle in ("titre_relu", "sans_fait"):            # relecture du titre déjà faite, même pour une fiche sans résumé
+                if ancien.get(cle):
+                    it[cle] = ancien[cle]
             if ancien.get("classe"):                           # zone et domaine déjà lus : on les garde
                 it["domaine"], it["zone"], it["classe"] = ancien["domaine"], ancien["zone"], ancien["classe"]
             if "theme" in ancien and "theme" not in it:         # thème déjà attribué (par le modèle ou, à défaut, par mots-clés)
@@ -712,7 +715,8 @@ def explication_valide(e: dict) -> bool:
 
 
 def prompt_titres(lot: list[dict]) -> str:
-    lignes = "\n\n".join(f"[{it['id']}]\nTitre : {it['titre_fr']}\nTitre court : {it.get('titre_court') or it['titre_fr']}\nRésumé : {it['en_clair']}" for it in lot)
+    lignes = "\n\n".join(f"[{it['id']}]\nTitre : {it.get('titre_fr') or it['titre']}\nTitre court : {it.get('titre_court') or it.get('titre_fr') or it['titre']}\n"
+                        f"Médias : {', '.join((it.get('medias') or [])[:3])}\nRésumé : {it.get('en_clair') or '(aucun)'}" for it in lot)
     return (
         "Tu es secrétaire de rédaction d'un journal français grand public. Tu ne relis que les titres. Le lecteur les voit seuls, sans le résumé.\n\n"
         "Un bon titre :\n"
@@ -725,8 +729,9 @@ def prompt_titres(lot: list[dict]) -> str:
         "4. se comprend seul : on sait qui, quoi et où ; une personne ou un organisme peu connu en France est présenté par sa fonction et son pays ;\n"
         "5. n'a pas de mot vague ou creux (« suscite des polémiques », « entre tradition et controverse », « retour sur »).\n\n"
         "Pour chaque fiche, renvoie :\n"
-        "- \"fait\" : false si la fiche ne rapporte AUCUN événement récent (rétrospective, portrait, tour d'horizon, généralité, chronique, album de photos), sinon true. "
-        "Une étude, un sondage, une déclaration ou une fête en cours sont des faits ;\n"
+        "- \"fait\" : false si la fiche ne rapporte AUCUN événement récent (émission ou journal de radio, extrait ou rediffusion, entretien ou portrait d'une personne, "
+        "critique, palmarès, rétrospective, tour d'horizon, généralité, chronique, opinion, album de photos), sinon true. "
+        "Une étude, un sondage, une déclaration publique, une enquête qui révèle quelque chose ou une fête en cours sont des faits. Sans résumé, juge sur le titre ; en cas de doute, true ;\n"
         "- \"titre\" : le titre recopié à l'identique s'il est bon ; sinon corrigé, 110 caractères au plus ;\n"
         "- \"titre_court\" : de même, 70 caractères au plus.\n"
         "Corrige le moins possible, et seulement avec ce que disent le titre et le résumé : aucun nom, chiffre, lieu ou fait nouveau. "
@@ -736,11 +741,12 @@ def prompt_titres(lot: list[dict]) -> str:
 
 def _titre_fidele(nouveau: str, it: dict) -> bool:
     """Un titre corrigé n'apporte ni chiffre ni nom propre absents de la fiche (titre, titre court, résumé, titres de presse)."""
-    connu = norm(" ".join([it["titre_fr"], it.get("titre_court") or "", it["en_clair"], textes_sources(it)]))
+    fiche = " ".join([it["titre_fr"], it.get("titre_court") or "", it.get("en_clair") or "", textes_sources(it)])
+    connu = norm(fiche)
     chiffres = set(re.findall(r"\d+", nouveau)) - set(re.findall(r"\d+", connu))
     noms = [norm(m) for m in re.findall(r"(?<=[\s'’«(-])[A-ZÀ-Ý][\w-]+", nouveau)]
     mots = lambda texte: re.findall(r"[A-Za-zÀ-ÿ]+", texte)
-    ecrits = {m[1:] for m in mots(" ".join([it["titre_fr"], it.get("titre_court") or "", it["en_clair"], textes_sources(it)]))}
+    ecrits = {m[1:] for m in mots(fiche)}
     sigles = {fin.lower() for fin in ecrits if fin != fin.lower()}
     casse = all(m[1:] in ecrits for m in mots(nouveau) if m[1:].lower() in sigles)      # « SpaceX » ne devient pas « Spacex »
     return not chiffres and casse and all(n[:5] in connu for n in noms)
@@ -750,8 +756,10 @@ def relire_titres(donnees: dict, appel=None, journal=print) -> int:
     """Une relecture consacrée aux seuls titres (demande du propriétaire, 25 décembre 2026 : « nous présentons des faits, pas des phrases globales »).
     La relecture des faits, qui vérifie tout à la fois, laissait passer les généralités et le style télégraphique. Chaque titre n'est relu qu'une
     fois ; une correction infidèle à la fiche est ignorée. Renvoie le nombre de titres corrigés."""
-    marque = lambda it: hashlib.sha1(f"{it['titre_fr']}|{it.get('titre_court') or ''}".encode()).hexdigest()[:10]
-    a_faire = [it for it in sujets_du_jour(donnees) if it.get("titre_fr") and it.get("en_clair") and not it.get("incoherent")
+    marque = lambda it: hashlib.sha1(f"{it.get('titre_fr') or it['titre']}|{it.get('titre_court') or ''}".encode()).hexdigest()[:10]
+    # Aujourd'hui et hier, avec ou sans résumé (26 décembre 2026 : « Journal de 7 h », sans résumé, échappait à la relecture).
+    hier = (date_iso(donnees["genere_le"]) - dt.timedelta(days=1)).isoformat()
+    a_faire = [it for j in (donnees["genere_le"], hier) for it in donnees["jours"].get(j, []) if not it.get("incoherent")
                and not it.get("doublon_de") and it.get("titre_relu") != marque(it)]
     if not a_faire:
         return 0
@@ -772,15 +780,15 @@ def relire_titres(donnees: dict, appel=None, journal=print) -> int:
             e = par_id.get(it["id"])
             if not e:
                 continue
-            avant = (it["titre_fr"], it.get("titre_court"))
+            avant = (it.get("titre_fr"), it.get("titre_court"))
             for cle, source, maxi in (("titre_fr", "titre", 115), ("titre_court", "titre_court", 75)):
                 t = re.sub(r"\s+", " ", str(e.get(source) or "")).strip().rstrip(".")
-                if 12 <= len(t) <= maxi and t != it.get(cle) and _titre_fidele(t, it):
+                if it.get("titre_fr") and it.get("en_clair") and 12 <= len(t) <= maxi and t != it.get(cle) and _titre_fidele(t, it):
                     it[cle] = t
             it.pop("sans_fait", None)
             if e.get("fait") is False:
                 it["sans_fait"] = True
-            if (it["titre_fr"], it.get("titre_court")) != avant:
+            if (it.get("titre_fr"), it.get("titre_court")) != avant:
                 corriges += 1
                 journal(f"Titre corrigé : {avant[0][:80]} → {it['titre_fr'][:80]} (court : {str(it.get('titre_court'))[:70]})")
             it["titre_relu"] = marque(it)
