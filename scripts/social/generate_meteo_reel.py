@@ -136,7 +136,7 @@ section,.ph,.v,canvas{position:absolute;inset:0}section{overflow:hidden}.ph{back
 h1{font:900 164px/1.05 Fraunces;letter-spacing:-4px;text-shadow:0 4px 30px rgba(0,0,0,.6)}.or{color:#ffd36b}
 .s{font:700 60px/1.28 Inter;margin-top:56px;text-shadow:0 2px 14px rgba(0,0,0,.8)}.nb{white-space:nowrap}
 h2{font:900 100px/1.1 Fraunces;letter-spacing:-1px;white-space:nowrap;text-shadow:0 3px 20px rgba(0,0,0,.6)}
-h3{font:900 96px/1.1 Fraunces;letter-spacing:-1px;margin-top:34px;text-wrap:balance;text-shadow:0 3px 20px rgba(0,0,0,.7)}h3.long{font-size:78px}
+h3{font:800 88px/1.1 Inter;letter-spacing:-2px;margin-top:34px;text-wrap:balance;text-shadow:0 3px 20px rgba(0,0,0,.7)}h3.long{font-size:72px}
 .deg{display:flex;align-items:center;gap:50px;font:800 330px/1.1 Inter;letter-spacing:-16px;white-space:nowrap;transform-origin:0 50%;text-shadow:0 5px 36px rgba(0,0,0,.6)}
 .deg em{font:200px/1 Inter;letter-spacing:0}.zone{display:flex;align-items:center;gap:26px;margin-bottom:26px;font:800 62px Inter;text-shadow:0 2px 14px #000}
 .zone span{font-size:84px;color:#ffd36b;letter-spacing:-3px}.zone em{font:70px Inter}small{font:700 .32em Inter;margin-left:6px;letter-spacing:0;opacity:.8}.kick{display:inline-block}.zone small{font-size:.5em}

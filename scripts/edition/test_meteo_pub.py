@@ -123,6 +123,8 @@ class ContenuTest(unittest.TestCase):
             self.assertEqual(texte.count("La météo de l’actu"), 1)
             self.assertIn("Monde 3/10", texte)
             self.assertTrue(controle_publications.est_meteo({"text": texte}))
+        self.assertIn("\n\nMonde\nChili", envoi_buffer.message(e, "instagram", suite="Monde\nChili : un vote."))
+        self.assertNotIn("Chili", envoi_buffer.message(e, "threads", suite="Monde\nChili : un vote."))
         self.assertFalse(controle_publications.est_meteo({"text": "Grève à Lyon"}))
 
     def test_en_grand_refuse_flou_sombre_et_logo(self):
@@ -139,10 +141,35 @@ class ContenuTest(unittest.TestCase):
             grain.point(lambda v: v // 8).save(sombre)
             self.assertEqual([m.en_grand(nette, ""), m.en_grand(nette, "x?overlay-base64=1"), m.en_grand(floue, ""), m.en_grand(sombre, "")], [True, False, False, False])
 
+    def test_couverture_reprise_par_plusieurs_medias_sinon_le_monde(self):
+        t = lambda titre, n, **k: {"id": titre, "sens": "off", "titre": titre, "photo": "data:,", "fiche": {"medias": [str(i) for i in range(n)], **k}}
+        sondage = t("91 % des Français exposés à de fausses informations", 5, en_clair="91 % déclarent avoir été exposés.")
+        c = {"tuiles": [{"nom": "France", "titres": [sondage, t("Un rappeur interpellé", 8), t("La SNCF supprime des trains", 1)]}, {"nom": "Monde", "titres": [t("Le Pakistan ferme un bureau", 3)]}]}
+        self.assertEqual(m.vedette(c)["titre"], "Le Pakistan ferme un bureau")
+        c["tuiles"][0]["titres"].append(t("Le Sénat vote le budget", 4))
+        self.assertEqual(m.vedette(c)["titre"], "Le Sénat vote le budget")
+
+    def test_un_seul_fait_divers_et_pas_de_voeu_en_nouvelle_rassurante(self):
+        t = lambda titre, n=1, sens="off": {"id": titre, "sens": sens, "titre": titre, "photo": "x", "fiche": {"medias": [str(i) for i in range(n)]}}
+        divers = [t("Une fusillade à Lyon", 2), t("Un rappeur interpellé", 8), t("Une adolescente disparue", 6)]
+        autres = [t("Vote du budget"), t("Grève des trains"), t("Le chômage monte")]
+        self.assertEqual([x["titre"] for x in m.completer(divers + autres)], ["Un rappeur interpellé", "Vote du budget", "Grève des trains", "Le chômage monte"])
+        self.assertEqual(len(m.completer(divers + autres[:1])), 4)                  # la France garde ses quatre nouvelles
+        self.assertNotIn("on", [x["sens"] for x in m.completer(divers + autres + [t("L'ONU appelle à la paix", sens="on")])])
+
+    def test_source_et_dossier_sur_l_image(self):
+        f = {"liens": [{"source": "Google News"}, {"source": "Channel NewsAsia (Singapour)"}], "medias": ["a", "b", "c"], "theme": "Ukraine et Russie"}
+        self.assertEqual(m.sources({"fiche": f}), "Source\u00a0: Channel NewsAsia et 2 autres médias")
+        self.assertEqual(m.sources({}), "")
+        self.assertEqual(m.etiquette("Monde", {"titre": "L'ONU appelle à un cessez-le-feu", "fiche": f}), "Monde · Ukraine et Russie")
+        self.assertEqual(m.etiquette("Monde", {"titre": "Trêve en Ukraine", "fiche": f}), "Monde")
+
     def test_le_titre_court_ne_perd_pas_la_prudence(self):
         maes = {"titre": "Le rappeur Maes interpellé, suspecté d'avoir commandité des assassinats", "fiche": {"titre_court": "Le rappeur Maes arrêté pour commandite d'assassinats"}}
         self.assertEqual(m.titre_court(maes), maes["titre"])
         self.assertEqual(m.titre_court({"titre": "Inde : une explosion dans une mine tue huit personnes", "fiche": {"titre_court": "Une mine explose en Inde"}}), "Une mine explose en Inde")
+        ecroue = {"titre": "La Réunion : l'ex-compagnon d'une enseignante est écroué", "fiche": {"titre_court": "Un homme écroué pour le meurtre de son ex-compagne"}}
+        self.assertEqual(m.titre_court(ecroue), ecroue["titre"])
 
     def test_la_semaine_a_la_meme_echelle_pour_les_trois_zones(self):
         histo = {"jours": {f"2026-12-{n}": {"score": 40, "sur": 10} for n in range(18, 25)}}

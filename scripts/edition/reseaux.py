@@ -824,7 +824,7 @@ def ajouter_meteo(etat: dict, quand: dt.datetime, creneau: str | None) -> Path |
     DOSSIER.mkdir(parents=True, exist_ok=True)
     fichier.write_bytes(images[0].read_bytes())
     etat[fichier.name] = {"id": ident, "jour": jour, "vu": (quand - dt.timedelta(seconds=1)).isoformat(), "creneau": creneau,
-                          "titre": meteo["titre"], "texte": meteo["texte"], "credit": meteo.get("credit", ""), "categorie": RUBRIQUE_CARROUSEL,
+                          "titre": meteo["titre"], "texte": meteo["texte"], "suite": meteo.get("suite", ""), "credit": meteo.get("credit", ""), "categorie": RUBRIQUE_CARROUSEL,
                           "lien": f"{diff.SITE}climat.html", "urls": []}
     return fichier
 
