@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "c79f6737c3c5f5751893ca96d0daa61e7c2483fd722bbbcc973e2bddcf59ecdb"
+    "md_sha256": "600a5d084c875ac1d01781db5e11e0617aa06aadba0303251a3d58f4a80aa83f"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -983,7 +983,7 @@
           "titre": "L'explosion en Serbie peut-elle priver l'Europe d'explosifs ?",
           "question": "L'explosion de l'usine d'explosifs de Barić en Serbie, le 14 décembre 2026, peut-elle entraîner une pénurie de TNT en Europe et modifier les équilibres de défense et industriels du continent ?",
           "tag": "Géopolitique",
-          "statut": "a_traiter",
+          "statut": "publie",
           "validation": "valide",
           "contexte": "Le 14 décembre 2026, une explosion dans une usine d'explosifs à Barić, en Serbie, a détruit l'un des derniers sites de production de TNT en Europe. L'événement a fait des morts et des blessés, et des soupçons de sabotage russe pèsent. L'Europe dépendait de cette usine pour une partie de son approvisionnement en explosifs militaires et civils.",
           "rationnel": "La question : l'explosion de l'usine d'explosifs de Barić en Serbie, le 14 décembre 2026, peut-elle entraîner une pénurie de TNT en Europe et modifier les équilibres de défense et industriels du continent ? L'issue est ouverte car l'usine était l'un des derniers producteurs de TNT en Europe, et la dépendance européenne est forte. Le scénario favorable verrait une relocalisation rapide de la production, le stable une pénurie temporaire avec des importations, le dégradé une crise durable de l'approvisionnement en explosifs. L'enjeu pour un lecteur français est la sécurité et la souveraineté industrielle de l'Europe.",
@@ -1024,8 +1024,8 @@
           "note": "Origine : flux RSS du 2026-12-25 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 4 média(s) : France 24, RFI, RTS, Toute l'Europe. Pays : CH, EU, FR. Registre de veille : geopolitique. Score de priorité 84/100 (rang 6). Titre d'origine : « Après l'explosion en Serbie, l'Europe face à un déficit de production d'explosifs ». Articles de départ : https://www.france24.com/fr/vid%C3%A9o/20261222-serbie-apr%C3%A8s-les-explosions-moscou-et-les-occidentaux-en-rivalit%C3%A9 | https://www.rfi.fr/fr/podcasts/aujourd-hui-l-%C3%A9conomie/20261222-explosion-serbie-dependance-europe-explosifs-tnt | https://www.touteleurope.eu/l-ue-dans-le-monde/serbie-une-presidentielle-sous-haute-tension-entre-crise-politique-et-soupcons-de-sabotage-apres-l-explosion-d-une-usine-d-armement/ | https://www.rts.ch/info/monde/2026/article/explosion-en-serbie-un-vaste-elan-de-solidarite-s-organise-29458733.html?rts_source=rss_t. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
           "donnees": null,
           "ajoute_le": "2026-12-25",
-          "publie_le": null,
-          "edition": null,
+          "publie_le": "2026-12-26",
+          "edition": "2026-12-26",
           "enrichi_le": null
         },
         {
