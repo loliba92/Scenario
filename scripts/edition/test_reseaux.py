@@ -412,28 +412,27 @@ class LieuTest(unittest.TestCase):
         self.assertEqual(r.etiquette_de({"titre_fr": "Un séisme fait 62 morts en Chine", "theme": "Climat et météo"}), "Chine")
         self.assertEqual(r.etiquette_de({"titre_fr": "Un accord surprise", "theme": "Climat et météo"}), "")
 
-    def test_image_internationale_precisee_les_autres_non(self):
+    def test_l_etiquette_doree_dit_la_zone_et_le_domaine(self):
         it = item("x", "Serbie : explosion dans une usine")
-        self.assertEqual(r.donnees_image(it)["tag"], "Serbie")
-        self.assertEqual(r.donnees_image(it)["rubrique"], "Monde")
+        self.assertEqual((r.donnees_image(it)["tag"], r.donnees_image(it)["rubrique"]), ("Monde", "L'actualité"))
         it["domaine"], it["zone"] = "sport", "france"
-        self.assertEqual((r.donnees_image(it)["tag"], r.donnees_image(it)["rubrique"]), ("", "France · Sport"))
+        self.assertEqual((r.donnees_image(it)["tag"], r.donnees_image(it)["rubrique"]), ("France · Sport", "L'actualité"))
 
 
 class ImageActualiteTest(unittest.TestCase):
-    def test_le_theme_dore_existe_aussi_hors_international(self):
+    def test_l_etiquette_ne_depend_pas_du_theme(self):
         it = item("x", "Google lance son agent Gemini gratuit")
         it["domaine"], it["theme"] = "sciences-environnement", "Intelligence artificielle"
-        self.assertEqual(r.donnees_image(it)["tag"], "Intelligence artificielle")
-        it["theme"] = "Climat et météo"          # thème trop large : pas d'étiquette
-        self.assertEqual(r.donnees_image(it)["tag"], "")
+        self.assertEqual(r.donnees_image(it)["tag"], "Monde · Sciences")
 
-    def test_une_nouvelle_du_monde_porte_son_pays(self):
+    def test_l_etiquette_ne_depend_pas_du_pays(self):
         it = item("x", "La Banque du Japon relève ses taux à leur plus haut niveau depuis 31 ans")
         it["domaine"], it["theme"] = "economie-entreprises", ""
-        self.assertEqual((r.donnees_image(it)["tag"], r.donnees_image(it)["rubrique"]), ("Japon", "Monde · Économie"))
-        it["titre_fr"] = "La Banque centrale européenne relève ses taux"        # aucun pays : pas d'étiquette inventée
-        self.assertEqual(r.donnees_image(it)["tag"], "")
+        self.assertEqual((r.donnees_image(it)["tag"], r.donnees_image(it)["rubrique"]), ("Monde · Économie", "L'actualité"))
+        it["titre_fr"] = "La Banque centrale européenne relève ses taux"        # aucun pays : l'étiquette reste
+        self.assertEqual(r.donnees_image(it)["tag"], "Monde · Économie")
+        self.assertEqual(r.lieu_de({"titre_fr": "Tchad : 56 soldats tués"}), "Tchad")
+        self.assertEqual(r.lieu_de({"titre_fr": "Le Nigeria vote"}), "Nigeria")
 
     def test_titre_court_et_phrase_d_explication(self):
         it = item("x", "Le gouvernement israélien est marqué par l'attaque du 7 octobre, selon plusieurs médias")
