@@ -331,7 +331,7 @@ def _modeles_transcription(cle: str) -> list[str]:
     """Modèles Gemini texte (pas tts, pas image) qui acceptent generateContent, du plus récent au plus ancien."""
     req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",
                                  headers={"x-goog-api-key": cle})
-    with urllib.request.urlopen(req, timeout=60) as r:
+    with urllib.request.urlopen(req, timeout=20) as r:
         liste = json.loads(r.read()).get("models", [])
     trouves = []
     for m in liste:
@@ -359,14 +359,14 @@ def verifier_debut(pcm: bytes, texte: str, cle: str, secondes: int = 12):
         {"inlineData": {"mimeType": "audio/wav", "data": base64.b64encode(tampon.getvalue()).decode()}}]}]}).encode()
     erreurs = []
     try:
-        candidats = _modeles_transcription(cle)[:3]
+        candidats = _modeles_transcription(cle)[:2]
     except Exception as e:  # noqa: BLE001
         candidats, erreurs = [], [f"liste des modèles : {type(e).__name__}: {e}"]
     for modele in candidats:
         req = urllib.request.Request(GEMINI_URL.format(model=modele), data=corps, method="POST",
                                      headers={"Content-Type": "application/json", "x-goog-api-key": cle})
         try:
-            with urllib.request.urlopen(req, timeout=120) as r:
+            with urllib.request.urlopen(req, timeout=45) as r:
                 rep = json.loads(r.read())
             transcription = rep["candidates"][0]["content"]["parts"][0]["text"].strip()
             return debut_correspond(transcription, texte), f"[{modele}] {transcription}"

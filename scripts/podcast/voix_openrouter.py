@@ -40,7 +40,7 @@ def synthese_openrouter(texte: str, modele: str, voix: str, cle: str, essais: in
         req = urllib.request.Request(URL, data=corps, method="POST",
                                      headers={"Content-Type": "application/json", "Authorization": f"Bearer {cle}"})
         try:
-            with urllib.request.urlopen(req, timeout=240) as r:
+            with urllib.request.urlopen(req, timeout=120) as r:
                 donnees = r.read()
             if len(donnees) < 4800:  # moins de 0,1 s : réponse d'erreur ou vide
                 derniere = f"réponse trop courte ({len(donnees)} octets) : {donnees[:200]!r}"
