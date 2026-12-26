@@ -129,7 +129,7 @@ def consigne(brief, defauts):
             f"\n\n=== LE DOSSIER VÉRIFIÉ ===\n{json.dumps(faits, ensure_ascii=False, indent=1)}\n\n"
             "Réécris seulement la question, les trois scénarios et le pronostic. La question appelle une réponse par oui ou par non ; chaque scénario "
             "y répond (`reponse`). `raison` explique cette réponse, celle que donnent les scénarios additionnés. N'ajoute aucun fait, aucun chiffre, aucun nom absent "
-            "du dossier. Français simple, phrases courtes. Commence par décider quel scénario est le plus probable et pourquoi, puis "
+            "du dossier. Un bilan ou une affirmation donnés par un seul camp gardent leur source (« l'armée dit avoir… »). Français simple, phrases courtes. Commence par décider quel scénario est le plus probable et pourquoi, puis "
             "donne les chiffres. Réponds uniquement avec cet objet JSON :\n"
             '{"question_posee": "≤ 150 caractères", "scenarios_prospectifs": {"favorable": {"resume": "≤ 45 mots", '
             '"reponse": "oui|non", "probabilite_suggeree": 0}, "stable": {…}, "degrade": {…}}, "pronostic": {"favori": "favorable|stable|degrade", '

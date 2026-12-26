@@ -613,7 +613,7 @@ def build_hero(content, date_str, photo=None, graphique_dc_chart=None, theme_lin
       </div>
       <div class="article-image-overlay wrap">
         <p class="eyebrow">{jour.capitalize()}, {content.get('eyebrow_suffix', '')}</p>
-        <h1>{fr_typo(content['h1'])}</h1>
+        <h1>{mots_entiers(fr_typo(content['h1']))}</h1>
         <p class="question-text">{fr_typo(content['question_text'])}</p>{_reponse_html(content)}
         <p class="pubdate">Publié le {date_longue}</p>
       </div>
@@ -1285,6 +1285,11 @@ def editions_du_mois_restantes(repo_root, date_str, deja_affichees, lang="fr", a
     return [a for a in recentes if a["date_str"] >= limite and a.get("edition_id", a["date_str"]) not in deja_affichees]
 
 
+def mots_entiers(t):
+    """« validera-t-elle », « s'embrase-t-il » ne se coupent jamais en fin de ligne."""
+    return re.sub(r"(?:\w+['’])?\w+-(?:t-)?(?:ils?|elles?|on)\b", r'<span style="white-space:nowrap">\g<0></span>', t)
+
+
 def fr_typo(text, lang="fr"):
     """Typographie française pour un titre affiché : espace insécable avant
     « ? ! : ; » et à l'intérieur des guillemets « », pour qu'un signe de
@@ -1419,7 +1424,7 @@ def build_dernier_scenario(article, theme_link_base=None):
     lien = f'archives/{article.get("edition_id", article["date_str"])}.html'
     meta = (display_domain(article["domain"]) + " · " if article.get("domain") else "") + _format_date_short(article["date_str"], "fr")
     q = article.get("problematique")
-    entier = lambda t: re.sub(r"\w+-(?:t-)?(?:ils?|elles?|on)\b", r'<span style="white-space:nowrap">\g<0></span>', t)   # « validera-t-elle » ne se coupe pas
+    entier = mots_entiers
     question = (f'\n      <div class="hs-q"><p class="hs-q-lab">Ce qu’on cherche à comprendre</p><p>{entier(fr_typo(q))}</p></div>'
                 if q else "")
     r = article.get("reponse")

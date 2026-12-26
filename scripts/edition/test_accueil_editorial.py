@@ -44,6 +44,10 @@ class TestBlocs(unittest.TestCase):
         self.assertIn('class="hs-spot" href="https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ"', h)
         self.assertIn("Écouter sur Spotify", h)
 
+    def test_un_mot_a_traits_d_union_ne_se_coupe_pas(self):
+        self.assertEqual(b.mots_entiers("le Sahel s'embrase-t-il ?"), 'le Sahel <span style="white-space:nowrap">s\'embrase-t-il</span> ?')
+        self.assertEqual(b.mots_entiers("Bab el-Mandeb"), "Bab el-Mandeb")
+
     def test_dernier_scenario_avec_reponse(self):
         h = b.build_dernier_scenario(dict(ARTICLE, reponse=b.extract_reponse(b._reponse_html({"reponse": {"mot": "non", "pct": 75}}))))
         self.assertIn("Notre réponse&nbsp;: <b>non, à 75&nbsp;%</b>", h)
