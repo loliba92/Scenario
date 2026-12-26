@@ -614,6 +614,18 @@ class MeilleurePhotoTest(unittest.TestCase):
             self.assertTrue(r.photo_refusee(bonne)("x"))
             self.assertFalse(r.photo_refusee(dure)("x"))
 
+    def test_pas_de_portrait_pour_des_morts(self):
+        """26 décembre 2026 : un homme politique illustrait l'explosion d'une mine en Inde."""
+        import tempfile
+        from unittest import mock
+        from PIL import Image
+        import point_focal
+        with tempfile.TemporaryDirectory() as t, mock.patch.object(point_focal, "texte_incruste", lambda p: False), mock.patch.object(point_focal, "visage", lambda im, part=12: (50, 40)):
+            f = r.Path(t) / "p.jpg"
+            Image.new("RGB", (90, 60)).save(f)
+            self.assertTrue(r.photo_refusee({"titre_fr": "Inde : une explosion dans une mine tue huit personnes"})(f))
+            self.assertFalse(r.photo_refusee({"titre_fr": "Inde : le chef de l'opposition appelle à la grève"})(f))
+
     def test_une_scene_de_nuit_lisible_n_est_pas_trop_sombre(self):
         import tempfile
         from PIL import Image

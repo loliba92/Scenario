@@ -34,15 +34,14 @@ class ContenuTest(unittest.TestCase):
         zone = {"off": [["a", "La France va emprunter un montant record de 340 milliards d'euros"], ["p", "Autre titre du BHV"], ["n", "Grève des transports à Lyon"]], "on": []}
         self.assertEqual([t["id"] for t in m._nouvelles(zone, {}, vus)], ["n"])
 
-    def test_une_page_par_zone_qui_a_ses_nouvelles(self):
-        titres = [{"id": str(n), "sens": "off", "titre": f"Nouvelle {n}"} for n in range(3)]
+    def test_la_couverture_porte_les_notes_et_la_legende(self):
+        titres = [{"id": str(n), "sens": "off", "titre": f"Nouvelle {n}", **({"photo": "data:,"} if n == 0 else {})} for n in range(3)]
         zone = {"g": 1, "i": "x", "t": "Tempête", "s": 10, "v": 1}
-        c = {"jour": "jeudi 24 décembre", "score": 40, "raison": "9 nouvelles", "tuiles": [{"nom": "France", **zone, "titres": titres}, {"nom": "Monde", **zone, "titres": titres[:1]}]}
+        c = {"jour": "jeudi 24 décembre", "score": 40, "raison": "9 nouvelles", "tuiles": [{"nom": "France", **zone, "titres": titres}, {"nom": "Monde", **zone, "titres": titres[1:]}]}
         pages = m.pages(c)
-        self.assertEqual(len(pages), 2)      # Monde, une seule nouvelle sans photo : pas de page ; la légende est au bas de chaque carte
+        self.assertEqual(len(pages), 2)      # la couverture et la seule nouvelle qui a sa photo
         for nom in ("Alarmant", "Inquiétant", "Mitigé", "Rassurant", "Excellent", "6 et 7"):
-            self.assertTrue(all(nom in p for p in pages))
-        self.assertIn("+1 depuis hier", pages[1])
+            self.assertIn(nom, pages[0])
         self.assertEqual(m.fiche(c, "2026-12-24", len(pages))["images"], 2)
         self.assertIn("France 1/10, Monde 1/10", m.fiche(c, "2026-12-24", 2)["texte"])
         self.assertIn(m.REGLE, m.fiche(c, "2026-12-24", 2)["texte"])          # la note est toujours expliquée
@@ -52,9 +51,9 @@ class ContenuTest(unittest.TestCase):
         titres = [{"id": str(n), "sens": "off", "titre": f"Nouvelle {n}", "photo": "data:,", "fiche": off} for n in range(3)]
         zone = {"g": 5, "i": "x", "t": "Mitigé", "s": 50, "v": 0}
         c = {"jour": "jeudi 24 décembre", "score": 50, "raison": "R", "tuiles": [{"nom": "France", **zone, "titres": titres}, {"nom": "Monde", **zone, "titres": []}]}
-        page = m.pages(c)[1]
-        self.assertEqual(page.count("bottom:12px"), 3)
-        self.assertNotRegex(page, "[▲▼]")
+        pages = m.pages(c)[1:]
+        self.assertEqual([p.count('class="tps"') for p in pages], [1, 1, 1])
+        self.assertNotRegex("".join(pages), "[▲▼]")
 
     def test_la_france_a_toujours_quatre_nouvelles(self):
         from unittest import mock
@@ -85,17 +84,18 @@ class ContenuTest(unittest.TestCase):
             m.telecharger({"tuiles": [x]}, Path("."))
         self.assertEqual([t["id"] for t in x["titres"]], ["4", "3", "o"])
 
-    def test_les_domaines_restants_tiennent_sur_une_page(self):
-        zone = {"g": 1, "i": "x", "t": "Tempête", "s": 10, "v": 0, "titres": []}
-        photo = "data:image/jpeg;base64,x"
-        autres = [{"id": f"{d}{n}", "sens": None, "domaine": d, "titre": f"{d} {n}", "source": d, **({"photo": photo} if n else {})}
-                  for d in ("Culture", "Tech", "Sport") for n in range(3)]
-        c = {"jour": "jeudi 24 décembre", "score": 40, "raison": "9 nouvelles", "tuiles": [{"nom": "France", **zone}, {"nom": "Monde", **zone}], "autres": autres}
-        self.assertEqual([t["titre"] for t in m.page_commune(c)], ["Culture 1", "Culture 2", "Tech 1", "Sport 1"])      # quatre, toutes illustrées
+    def test_une_photo_en_grand_par_nouvelle(self):
+        """Demande du propriétaire, 26 décembre 2026 : le style du Reel, une nouvelle par image ; dix images au plus."""
+        zone = {"g": 1, "i": "x", "t": "Alarmant", "s": 10, "v": 0}
+        neuf = lambda nom, n, **k: [{"id": f"{nom}{i}", "sens": "off", "titre": f"{nom} {i}", "source": nom, "photo": "data:image/jpeg;base64,x", **k} for i in range(n)]
+        c = {"jour": "jeudi 24 décembre", "score": 40, "raison": "9 nouvelles", "tuiles": [{"nom": "France", **zone, "titres": neuf("France", 5)}, {"nom": "Monde", **zone, "titres": neuf("Monde", 2)}],
+             "autres": neuf("Culture", 3, domaine="Culture") + [{"id": "s", "sens": None, "domaine": "Sport", "titre": "Sport sans photo"}]}
+        self.assertEqual([n for n, _ in m.a_montrer(c)], ["France"] * 4 + ["Monde"] * 2 + ["Culture"] * 2)
         pages = m.pages(c)
-        self.assertEqual(len(pages), 2)
-        self.assertIn("Culture · Tech · Sport", pages[1])
-        self.assertEqual(m.credits(c), "Culture, Tech, Sport")
+        self.assertEqual(len(pages), 9)                      # la couverture et huit nouvelles
+        self.assertTrue(all(p.count("<h3") == 1 for p in pages[1:]))
+        self.assertNotIn("Sport", "".join(pages))
+        self.assertEqual(m.credits(c), "France, Monde, Culture")
 
     def test_la_semaine_a_la_meme_echelle_pour_les_trois_zones(self):
         histo = {"jours": {f"2026-12-{n}": {"score": 40, "sur": 10} for n in range(18, 25)}}
