@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "a855eb8c1f7bd47a5dbaabe8a67e0ea2cab481b46fe2ab2fc519e3f0326deb1a"
+    "md_sha256": "c79f6737c3c5f5751893ca96d0daa61e7c2483fd722bbbcc973e2bddcf59ecdb"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,51 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-le-bangladesh-achete-des-avions-chinois-l-inde",
+          "titre": "Le Bangladesh achète des avions chinois : l'Inde va-t-elle réagir militairement ?",
+          "question": "Le contrat d'avions de combat chinois J-10CE avec le Bangladesh va-t-il déclencher une escalade militaire régionale entre l'Inde et la Chine d'ici 2028 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 24 décembre 2026, le Bangladesh a signé un contrat d'achat d'avions de combat chinois J-10CE. Selon Asia Times, ce deal intervient dans un contexte de tensions régionales, l'Inde considérant ce rapprochement comme une provocation. La Chine utilise l'opération Sindoor comme argument de vente pour ses avions.",
+          "rationnel": "La question : Le contrat d'avions de combat chinois J-10CE avec le Bangladesh va-t-il déclencher une escalade militaire régionale entre l'Inde et la Chine d'ici 2028 ? L'issue est ouverte car le Bangladesh, en achetant des chasseurs chinois, envoie un signal stratégique à l'Inde, qui perçoit ce deal comme une menace. Les forces en présence incluent la Chine qui cherche à étendre son influence militaire en Asie du Sud, l'Inde qui pourrait durcir sa posture ou renforcer ses alliances, et le Bangladesh qui doit gérer sa dépendance militaire. L'enjeu pour un lecteur français est la stabilité d'une région clé pour le commerce maritime et les équilibres géopolitiques mondiaux.",
+          "angle": null,
+          "a_verifier": "Confirmer la date exacte du contrat (24 décembre 2026) et le nombre d'avions commandés. Vérifier la réaction officielle indienne.",
+          "mots_cles": [
+            "Bangladesh",
+            "J-10CE",
+            "Chine",
+            "Inde",
+            "contrat aérien",
+            "Asie du Sud",
+            "escalade militaire"
+          ],
+          "scenarios": {
+            "favorable": "L'Inde accepte le deal comme un fait accompli et renforce sa diplomatie, sans escalade militaire. Le Bangladesh maintient un équilibre entre Pékin et New Delhi.",
+            "stable": "Les tensions restent verbales, avec des exercices militaires indiens accrus à la frontière bangladaise, mais sans confrontation directe d'ici 2028.",
+            "degrade": "L'Inde impose des sanctions économiques ou une démonstration de force, provoquant une crise diplomatique et un risque de conflit limité dans la région."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Times of India — China pitches Ops Sindoor narrative to sell J-10C fighters, lands Bangladesh deal",
+              "url": "https://timesofindia.indiatimes.com/defence/news/china-pitches-ops-sindoor-narrative-to-sell-j-10c-fighters-lands-bangladesh-deal/articleshow/137047381.cms"
+            },
+            {
+              "titre": "Asia Times — Bangladesh’s China fighter deal a shot across India’s bow",
+              "url": "https://asiatimes.com/2026/12/bangladeshs-china-fighter-deal-a-shot-across-indias-bow/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-26 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Asia Times, Times of India. Pays : HK, IN. Registre de veille : geopolitique. Score de priorité 61/100 (rang 44). Titre d'origine : « China pitches Ops Sindoor narrative to sell J-10C fighters, lands Bangladesh deal ». Articles de départ : https://timesofindia.indiatimes.com/defence/news/china-pitches-ops-sindoor-narrative-to-sell-j-10c-fighters-lands-bangladesh-deal/articleshow/137047381.cms | https://asiatimes.com/2026/12/bangladeshs-china-fighter-deal-a-shot-across-indias-bow/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-26",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
@@ -5401,7 +5446,7 @@
           "question": "Le gouvernement de l'AfD en Saxe-Anhalt va-t-il appliquer son programme radical, et cela peut-il influencer la politique fédérale allemande et l'équilibre politique en Europe ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "L'AfD a remporté les élections en Saxe-Anhalt, formant le premier gouvernement d'extrême droite dans un Land allemand depuis 1945. Le parti a un programme détaillé et un plan d'action de 100 jours. Plusieurs ministres ont des antécédents néo-nazis ou des liens avec des groupes d'extrême droite. La victoire est considérée comme un tournant pour la politique allemande.",
           "rationnel": "La question : le gouvernement de l'AfD en Saxe-Anhalt va-t-il appliquer son programme radical, et cela peut-il influencer la politique fédérale allemande et l'équilibre politique en Europe ? L'issue est ouverte car l'AfD a un programme et un plan d'action de 100 jours, mais sa marge de manœuvre est limitée par la constitution et l'opposition, et son impact dépend des réactions des autres partis et de l'UE. L'enjeu pour un lecteur français est la montée de l'extrême droite en Europe et ses conséquences sur les politiques migratoires et économiques.",
           "angle": null,
@@ -5437,7 +5482,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-11 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 3 média(s) : BBC, Deutsche Welle, The Conversation. Pays : DE, EU, GB. Registre de veille : geopolitique. Score de priorité 78/100 (rang 23). Titre d'origine : « What can Germany's far-right AfD do with its new power in east? ». Articles de départ : https://theconversation.com/afd-takes-power-in-saxony-anhalt-heres-what-first-far-right-victory-since-1945-means-for-germany-and-europe-298644 | https://www.bbc.co.uk/news/articles/cm2d92w5ze3do?at_medium=RSS&at_campaign=rss | https://www.dw.com/en/afd-in-saxony-anhalt-how-far-right-is-the-new-government/a-80183494?maca=en-rss-en-all-1573-rdf. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-11 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 3 média(s) : BBC, Deutsche Welle, The Conversation. Pays : DE, EU, GB. Registre de veille : geopolitique. Score de priorité 78/100 (rang 23). Titre d'origine : « What can Germany's far-right AfD do with its new power in east? ». Articles de départ : https://theconversation.com/afd-takes-power-in-saxony-anhalt-heres-what-first-far-right-victory-since-1945-means-for-germany-and-europe-298644 | https://www.bbc.co.uk/news/articles/cm2d92w5ze3do?at_medium=RSS&at_campaign=rss | https://www.dw.com/en/afd-in-saxony-anhalt-how-far-right-is-the-new-government/a-80183494?maca=en-rss-en-all-1573-rdf. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-26 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-11",
           "publie_le": null,
@@ -5451,7 +5496,7 @@
           "question": "Les États-Unis parviendront-ils à imposer un cessez-le-feu de 90 jours au Soudan, permettant l'acheminement de l'aide humanitaire, ou la guerre va-t-elle se poursuivre et s'aggraver ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "La guerre au Soudan dure depuis plus de 43 mois. Les États-Unis souhaitent obtenir un cessez-le-feu de 90 jours pour permettre l'acheminement de l'aide humanitaire à une population en proie à une guerre atroce. Les belligérants sont les Forces armées soudanaises (FAR) et les Forces de soutien rapide (RSF). Les précédentes tentatives de cessez-le-feu ont échoué.",
           "rationnel": "La question : les États-Unis parviendront-ils à imposer un cessez-le-feu de 90 jours au Soudan, permettant l'acheminement de l'aide humanitaire, ou la guerre va-t-elle se poursuivre et s'aggraver ? L'issue est ouverte car les belligérants (FAR et RSF) ont jusqu'ici ignoré les appels à la paix, mais la pression américaine, avec des menaces de sanctions, pourrait les contraindre à accepter une trêve. L'enjeu pour un lecteur français est la stabilité régionale et la crise humanitaire.",
           "angle": null,
@@ -5491,7 +5536,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-11 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 4 média(s) : FrenchWeb, Jeune Afrique, Les Crises, RFI. Pays : FR. Registre de veille : geopolitique. Score de priorité 79/100 (rang 20). Titre d'origine : « Soudan: les États-Unis accentuent la pression sur les belligérants ». Articles de départ : https://www.rfi.fr/fr/afrique/20261210-soudan-les-%C3%A9tats-unis-accentuent-la-pression-sur-les-bellig%C3%A9rants | https://www.les-crises.fr/accord-nucleaire-etats-unis-arabie-saoudite-le-temps-presse-pour-les-opposants-democrates/ | https://www.frenchweb.fr/dotfile-leve-10-2-millions-d-euros-pour-accelerer-aux-etats-unis/900000101?utm_source=rss&utm_medium=syndication&utm_campaign=flux_general&utm_content=article | https://www.jeuneafrique.com/1869460/economie-entreprises/etats-unis-afrique-limprevisibilite-de-ladministration-trump-met-le-continent-sous-pression/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-11 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 4 média(s) : FrenchWeb, Jeune Afrique, Les Crises, RFI. Pays : FR. Registre de veille : geopolitique. Score de priorité 79/100 (rang 20). Titre d'origine : « Soudan: les États-Unis accentuent la pression sur les belligérants ». Articles de départ : https://www.rfi.fr/fr/afrique/20261210-soudan-les-%C3%A9tats-unis-accentuent-la-pression-sur-les-bellig%C3%A9rants | https://www.les-crises.fr/accord-nucleaire-etats-unis-arabie-saoudite-le-temps-presse-pour-les-opposants-democrates/ | https://www.frenchweb.fr/dotfile-leve-10-2-millions-d-euros-pour-accelerer-aux-etats-unis/900000101?utm_source=rss&utm_medium=syndication&utm_campaign=flux_general&utm_content=article | https://www.jeuneafrique.com/1869460/economie-entreprises/etats-unis-afrique-limprevisibilite-de-ladministration-trump-met-le-continent-sous-pression/. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-26 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-11",
           "publie_le": null,
@@ -5505,7 +5550,7 @@
           "question": "L'Espagne va-t-elle obtenir des comptes du Maroc après avoir accusé une partie de son gouvernement d'avoir provoqué la crise migratoire de Ceuta, et cela peut-il modifier la gestion des frontières de l'UE ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Fin juillet 2026, entre 75 000 et 85 000 migrants ont franchi illégalement la frontière de Ceuta, enclave espagnole au Maroc. Un rapport de la police espagnole affirme qu'une partie du gouvernement marocain aurait délibérément provoqué ou exploité cette crise. Le Premier ministre espagnol Pedro Sanchez avait déjà évoqué des soupçons. Les investigations se poursuivent.",
           "rationnel": "La question : l'Espagne va-t-elle obtenir des comptes du Maroc après avoir accusé une partie de son gouvernement d'avoir provoqué la crise migratoire de Ceuta, et cela peut-il modifier la gestion des frontières de l'UE ? L'issue est ouverte car les investigations espagnoles pointent une implication délibérée du Maroc, ce qui pourrait conduire à des sanctions diplomatiques ou à une renégociation des accords migratoires, mais Rabat peut nier ou minimiser, et l'UE doit décider d'une réponse collective. L'enjeu pour un lecteur français est la pression migratoire aux frontières sud de l'UE et la solidité de la coopération avec le Maroc.",
           "angle": null,
@@ -5545,7 +5590,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-11 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : Euronews, France 24, France Culture, Libération, RFI. Pays : EU, FR. Registre de veille : geopolitique. Score de priorité 81/100 (rang 13). Titre d'origine : « Crise migratoire à Ceuta : l'Espagne suspecte une partie du gouvernement marocain d'être impliquée ». Articles de départ : https://www.liberation.fr/international/europe/crise-migratoire-de-ceuta-la-police-espagnole-soupconne-limplication-dune-partie-du-gouvernement-marocain-20261210_3YDTLM4EFRG57BCA3OBFVLBW6M/ | https://www.france24.com/fr/afrique/20261210-crise-migratpoire-ceuta-espagne-suspecte-partie-gouvernement-marocain-impliqu%C3%A9 | https://www.rfi.fr/fr/afrique/20261210-la-police-espagnole-pointe-l-implication-du-maroc-dans-la-crise-migratoire-de-ceuta | https://www.radiofrance.fr/franceculture/podcasts/journal-de-18h/l-espagne-soupconne-le-maroc-dans-la-crise-migratoire-de-ceuta-3026472. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-11 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : Euronews, France 24, France Culture, Libération, RFI. Pays : EU, FR. Registre de veille : geopolitique. Score de priorité 81/100 (rang 13). Titre d'origine : « Crise migratoire à Ceuta : l'Espagne suspecte une partie du gouvernement marocain d'être impliquée ». Articles de départ : https://www.liberation.fr/international/europe/crise-migratoire-de-ceuta-la-police-espagnole-soupconne-limplication-dune-partie-du-gouvernement-marocain-20261210_3YDTLM4EFRG57BCA3OBFVLBW6M/ | https://www.france24.com/fr/afrique/20261210-crise-migratpoire-ceuta-espagne-suspecte-partie-gouvernement-marocain-impliqu%C3%A9 | https://www.rfi.fr/fr/afrique/20261210-la-police-espagnole-pointe-l-implication-du-maroc-dans-la-crise-migratoire-de-ceuta | https://www.radiofrance.fr/franceculture/podcasts/journal-de-18h/l-espagne-soupconne-le-maroc-dans-la-crise-migratoire-de-ceuta-3026472. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-26 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-11",
           "publie_le": null,
@@ -5559,7 +5604,7 @@
           "question": "Le nouveau Premier ministre israélien Gadi Eisenkot parviendra-t-il à restaurer l'État de droit et à relancer le processus diplomatique ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Gadi Eisenkot a été investi Premier ministre d'Israël le 10 décembre 2026 par la Knesset, succédant à Benyamin Nétanyahou. Il a promis de restaurer l'État de droit et de privilégier la diplomatie pour redonner du crédit à Israël sur la scène internationale. Son style contraste avec la politique de « terre brûlée » de son prédécesseur. Il doit composer avec une coalition fragile.",
           "rationnel": "La question : Le nouveau Premier ministre israélien Gadi Eisenkot parviendra-t-il à restaurer l'État de droit et à relancer le processus diplomatique ? L'issue est ouverte car Eisenkot, investi le 10 décembre 2026, succède à Benyamin Nétanyahou avec un programme de réparation et de dialogue, mais il fait face à une Knesset fragmentée et à des défis sécuritaires majeurs. L'enjeu pour un lecteur français est de savoir si cette alternance peut modifier la dynamique du conflit israélo-palestinien et la stabilité régionale.",
           "angle": null,
@@ -5598,7 +5643,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-11 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 15 média(s) : Al Jazeera, BBC, Channel NewsAsia, Deutsche Welle, Financial Times, Foreign Policy, France 24, Japan Times. Pays : DE, FR, GB, IN, JP, QA, SG, US. Registre de veille : geopolitique. Score de priorité 93/100 (rang 8). Titre d'origine : « En Israël, le nouveau Premier ministre Gadi Eisenkot ouvre la voie à une nouvelle ère ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/11/nous-ne-pouvons-pas-changer-le-passe-ni-effacer-la-douleur-de-la-guerre-mais-nous-pouvons-ecrire-l-avenir-la-mission-reparation-de-gadi-eisenkot-quinzieme-premier-ministre-d-israel_6820444_3210.html | https://www.liberation.fr/idees-et-debats/editorial/en-israel-le-nouveau-premier-ministre-gadi-eisenkot-ouvre-la-voie-a-une-nouvelle-ere-20261210_NZP5LBO4TNASLFGBA2L2OMEFIM/ | https://www.france24.com/fr/moyen-orient/20261210-en-direct-isra%C3%ABl-gouvernement-eisenkot-soumis-vote-confiance-knesset-parlement-netanyahu | https://www.rfi.fr/fr/podcasts/appels-sur-l-actualit%C3%A9/20261208-isra%C3%ABl-gadi-eisenkot-sera-t-il-le-15e-premier-ministre. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-11 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 15 média(s) : Al Jazeera, BBC, Channel NewsAsia, Deutsche Welle, Financial Times, Foreign Policy, France 24, Japan Times. Pays : DE, FR, GB, IN, JP, QA, SG, US. Registre de veille : geopolitique. Score de priorité 93/100 (rang 8). Titre d'origine : « En Israël, le nouveau Premier ministre Gadi Eisenkot ouvre la voie à une nouvelle ère ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/11/nous-ne-pouvons-pas-changer-le-passe-ni-effacer-la-douleur-de-la-guerre-mais-nous-pouvons-ecrire-l-avenir-la-mission-reparation-de-gadi-eisenkot-quinzieme-premier-ministre-d-israel_6820444_3210.html | https://www.liberation.fr/idees-et-debats/editorial/en-israel-le-nouveau-premier-ministre-gadi-eisenkot-ouvre-la-voie-a-une-nouvelle-ere-20261210_NZP5LBO4TNASLFGBA2L2OMEFIM/ | https://www.france24.com/fr/moyen-orient/20261210-en-direct-isra%C3%ABl-gouvernement-eisenkot-soumis-vote-confiance-knesset-parlement-netanyahu | https://www.rfi.fr/fr/podcasts/appels-sur-l-actualit%C3%A9/20261208-isra%C3%ABl-gadi-eisenkot-sera-t-il-le-15e-premier-ministre. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-26 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-11",
           "publie_le": null,
@@ -15698,7 +15743,7 @@
           "question": "D'ici 2030, l'UE parviendra-t-elle à diversifier ses chaînes d'approvisionnement en nickel pour ses batteries, face à la domination chinoise en Indonésie ?",
           "tag": "Économie & finance",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "L'UE cherche à réduire sa dépendance économique envers la Chine, notamment pour les métaux critiques comme le nickel, essentiel aux batteries électriques. L'Indonésie est devenue le premier producteur mondial de nickel, avec 55 % de l'offre mondiale en 2025, mais ses usines de transformation sont largement financées par des capitaux chinois. Les règles européennes exigent que les producteurs aient un contrôle effectif sur leurs chaînes d'approvisionnement, ce que les raffineries indonésiennes ne peuvent pas garantir. L'UE a lancé des discussions avec l'Indonésie pour un accord sur les matières premières critiques, mais les négociations sont tendues.",
           "rationnel": "La question : d'ici 2030, l'UE parviendra-t-elle à diversifier ses chaînes d'approvisionnement en nickel pour ses batteries, face à la domination chinoise en Indonésie ? L'issue est ouverte car l'Indonésie produit 55 % du nickel mondial, mais ses raffineries sont majoritairement financées par des capitaux chinois, ce qui contredit les règles européennes de contrôle des chaînes d'approvisionnement. L'UE peut soit imposer des normes strictes (favorable), soit trouver un compromis avec Jakarta (stable), soit voir ses efforts de diversification échouer (dégradé). L'enjeu pour un lecteur français est la dépendance stratégique de l'industrie automobile et des batteries, clé de la transition énergétique.",
           "angle": null,
@@ -15730,7 +15775,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-11 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : The Economist, The Interpreter. Pays : AU, GB. Registre de veille : economie. Score de priorité 68/100 (rang 38). Titre d'origine : « Europe’s hopes for clean supply chains collides with Indonesia’s nickel ». Articles de départ : https://www.economist.com/finance-and-economics/2026/12/03/diversifying-supply-chains-is-hard-just-ask-europe | https://www.lowyinstitute.org/the-interpreter/europe-s-hopes-for-clean-supply-chains-collides-with-indonesia-s-nickel. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-11 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : The Economist, The Interpreter. Pays : AU, GB. Registre de veille : economie. Score de priorité 68/100 (rang 38). Titre d'origine : « Europe’s hopes for clean supply chains collides with Indonesia’s nickel ». Articles de départ : https://www.economist.com/finance-and-economics/2026/12/03/diversifying-supply-chains-is-hard-just-ask-europe | https://www.lowyinstitute.org/the-interpreter/europe-s-hopes-for-clean-supply-chains-collides-with-indonesia-s-nickel. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-26 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-11",
           "publie_le": null,
@@ -15744,7 +15789,7 @@
           "question": "Les nouvelles règles de capital bancaire finalisées par la Fed le 10 décembre 2026, qui réduisent les réserves obligatoires, vont-elles stimuler le crédit aux entreprises et ménages américains d'ici 2028, ou accroître le risque systémique en cas de récession ?",
           "tag": "Économie & finance",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 10 décembre 2026, la Réserve fédérale américaine a finalisé des règles assouplissant les exigences de capital pour les banques, permettant de détenir moins de réserves. La décision a été prise avec une rare dissidence de trois gouverneurs nommés par les démocrates. Les banques affirment que cela libérera des milliards pour le crédit, tandis que les critiques craignent une vulnérabilité accrue en cas de choc économique.",
           "rationnel": "La question : les nouvelles règles de capital bancaire finalisées par la Fed le 10 décembre 2026, qui réduisent les réserves obligatoires, vont-elles stimuler le crédit aux entreprises et ménages américains d'ici 2028, ou accroître le risque systémique en cas de récession ? L'issue est ouverte car la décision a été adoptée sur une voix de majorité, avec trois gouverneurs démocrates en désaccord, et les banques promettent plus de prêts tandis que les critiques alertent sur des buffers insuffisants. L'enjeu pour un lecteur français est l'impact sur les marchés financiers mondiaux et la stabilité bancaire européenne.",
           "angle": null,
@@ -15778,7 +15823,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-11 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 3 média(s) : New York Times, Réserve fédérale, Wall Street Journal. Pays : US. Registre de veille : economie. Score de priorité 72/100 (rang 34). Titre d'origine : « Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system ». Articles de départ : https://www.nytimes.com/2026/12/10/business/banking-capital-rules-federal-reserve.html | https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm | https://www.wsj.com/finance/the-fed-is-set-to-finalize-bank-capital-rules-over-rare-dissent-3f1e6108?mod=rss_markets_main. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-11 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 3 média(s) : New York Times, Réserve fédérale, Wall Street Journal. Pays : US. Registre de veille : economie. Score de priorité 72/100 (rang 34). Titre d'origine : « Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system ». Articles de départ : https://www.nytimes.com/2026/12/10/business/banking-capital-rules-federal-reserve.html | https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm | https://www.wsj.com/finance/the-fed-is-set-to-finalize-bank-capital-rules-over-rare-dissent-3f1e6108?mod=rss_markets_main. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-26 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-11",
           "publie_le": null,

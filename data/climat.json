@@ -637,7 +637,7 @@
   "2026-12-24": {
    "score": 40,
    "etiquette": "Inquiétant",
-   "nb": 77,
+   "nb": 76,
    "cote": "off",
    "facteurs": [
     {
@@ -680,7 +680,7 @@
    "temps": [
     12,
     23,
-    21,
+    20,
     21,
     0
    ],
@@ -689,7 +689,7 @@
   "2026-12-25": {
    "score": 40,
    "etiquette": "Inquiétant",
-   "nb": 71,
+   "nb": 57,
    "cote": "off",
    "facteurs": [
     {
@@ -697,18 +697,18 @@
      "titre": "Finlande : l'engin volant abattu mercredi était probablement un missile russe",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 7
     },
     {
      "id": "trump-dit-qu-il-decidera-dans-les-prochaines-semaines-d-une-",
      "titre": "Trump dit qu'il décidera dans les prochaines semaines d'une intervention militaire contre Cuba",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 4
+     "part": 6
     },
     {
-     "id": "oil-prices-drop-about-3-after-trump-rules-out-immediate-mili",
-     "titre": "Le prix du pétrole baisse après que Trump a écarté des frappes sur l'Iran",
+     "id": "cancer-du-pancreas-apres-la-plainte-de-valerie-paecht-emmanu",
+     "titre": "Cancer du pancréas : Emmanuel Macron annonce un accès accéléré au médicament Rasonque en France",
      "sens": "on",
      "facteur": "avis du modèle",
      "part": 3
@@ -718,25 +718,77 @@
     "off": [
      "Finlande : l'engin volant abattu mercredi était probablement un missile russe",
      "Trump dit qu'il décidera dans les prochaines semaines d'une intervention militaire contre Cuba",
-     "Pakistan : 27 morts dans un attentat-suicide lors de funérailles"
+     "Pluies diluviennes en RDC : au moins 115 morts et 12 disparus à Kinshasa"
     ],
     "on": [
-     "Le prix du pétrole baisse après que Trump a écarté des frappes sur l'Iran",
      "Cancer du pancréas : Emmanuel Macron annonce un accès accéléré au médicament Rasonque en France",
-     "Bethléem fête Noël dans l'espoir de jours meilleurs malgré la guerre"
+     "Le Hezbollah suspend les manifestations au Liban pour les fêtes de Noël",
+     "Nucléaire : pourquoi EDF et Orano signent un chèque record à 10 milliards d’euros"
     ]
    },
    "sur": 10,
-   "inquietent": 35,
-   "rassurent": 14,
+   "inquietent": 29,
+   "rassurent": 11,
    "temps": [
-    15,
-    20,
-    22,
-    14,
+    11,
+    18,
+    17,
+    11,
     0
    ],
    "variation": 0
+  },
+  "2026-12-26": {
+   "score": 35,
+   "etiquette": "Inquiétant",
+   "nb": 63,
+   "cote": "off",
+   "facteurs": [
+    {
+     "id": "guerre-en-ukraine-spacex-reconna-t-avoir-restreint-l-utilisa",
+     "titre": "SpaceX reconnaît avoir limité Starlink en Ukraine pour un usage militaire non autorisé",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 5
+    },
+    {
+     "id": "missile-strikes-reported-in-kyiv-moments-after-christmas-cea",
+     "titre": "Des frappes de missiles signalées à Kiev juste après la trêve de Noël",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 5
+    },
+    {
+     "id": "droits-de-douane-la-chine-et-les-etats-unis-prolongent-leur-",
+     "titre": "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet",
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "part": 5
+    }
+   ],
+   "cotes": {
+    "off": [
+     "SpaceX reconnaît avoir limité Starlink en Ukraine pour un usage militaire non autorisé",
+     "Des frappes de missiles signalées à Kiev juste après la trêve de Noël",
+     "L’ex-première ministre du Bangladesh Sheikh Hasina prévoit de rentrer d’exil"
+    ],
+    "on": [
+     "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet",
+     "L'Ukraine et ses alliés appellent la Russie à prolonger la trêve de Noël jusqu'en janvier",
+     "La trêve de Noël entre la Russie et l'Ukraine tient malgré des violations"
+    ]
+   },
+   "sur": 10,
+   "inquietent": 34,
+   "rassurent": 10,
+   "temps": [
+    17,
+    17,
+    19,
+    10,
+    0
+   ],
+   "variation": -5
   }
  }
 }
