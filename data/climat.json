@@ -675,33 +675,33 @@
     ]
    },
    "sur": 10,
-   "inquietent": 35,
+   "inquietent": 34,
    "rassurent": 21,
    "temps": [
     12,
-    23,
-    20,
+    22,
+    21,
     21,
     0
    ],
    "variation": -4
   },
   "2026-12-25": {
-   "score": 40,
+   "score": 41,
    "etiquette": "Inquiétant",
-   "nb": 57,
+   "nb": 56,
    "cote": "off",
    "facteurs": [
     {
-     "id": "finlande-l-engin-volant-abattu-mercredi-etait-probablement-u",
-     "titre": "Finlande : l'engin volant abattu mercredi était probablement un missile russe",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 7
-    },
-    {
      "id": "trump-dit-qu-il-decidera-dans-les-prochaines-semaines-d-une-",
      "titre": "Trump dit qu'il décidera dans les prochaines semaines d'une intervention militaire contre Cuba",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 6
+    },
+    {
+     "id": "rdc-au-moins-115-morts-et-12-disparus-apres-des-pluies-diluv",
+     "titre": "Pluies diluviennes en RDC : au moins 115 morts et 12 disparus à Kinshasa",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 6
@@ -716,9 +716,9 @@
    ],
    "cotes": {
     "off": [
-     "Finlande : l'engin volant abattu mercredi était probablement un missile russe",
      "Trump dit qu'il décidera dans les prochaines semaines d'une intervention militaire contre Cuba",
-     "Pluies diluviennes en RDC : au moins 115 morts et 12 disparus à Kinshasa"
+     "Pluies diluviennes en RDC : au moins 115 morts et 12 disparus à Kinshasa",
+     "Val-de-Marne : une fusillade à Villejuif fait un mort et un blessé en pleine rue"
     ],
     "on": [
      "Cancer du pancréas : Emmanuel Macron annonce un accès accéléré au médicament Rasonque en France",
@@ -727,21 +727,21 @@
     ]
    },
    "sur": 10,
-   "inquietent": 29,
+   "inquietent": 28,
    "rassurent": 11,
    "temps": [
-    11,
+    10,
     18,
     17,
     11,
     0
    ],
-   "variation": 0
+   "variation": 1
   },
   "2026-12-26": {
-   "score": 35,
+   "score": 37,
    "etiquette": "Inquiétant",
-   "nb": 63,
+   "nb": 69,
    "cote": "off",
    "facteurs": [
     {
@@ -779,16 +779,16 @@
     ]
    },
    "sur": 10,
-   "inquietent": 34,
-   "rassurent": 10,
+   "inquietent": 35,
+   "rassurent": 12,
    "temps": [
-    17,
-    17,
-    19,
-    10,
+    15,
+    20,
+    22,
+    12,
     0
    ],
-   "variation": -5
+   "variation": -4
   }
  }
 }
