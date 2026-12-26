@@ -476,12 +476,26 @@ def une_seule_personne(photo: Path) -> bool:
 VERROU_BANQUE = threading.Lock()
 
 
+PART_PORTRAIT = 9            # un visage d'au moins un neuvième de la largeur est un portrait
+
+
 def photo_refusee(it: dict):
     """Le contrôle d'une photo pour cette nouvelle : ni titre ni logo d'un média dessus, ni scène dure pour une nouvelle rassurante."""
     import climat
     import point_focal
     rassurante = (climat.note_montree(it) or 0) >= 6
-    return lambda photo: point_focal.texte_incruste(photo) or rassurante and point_focal.scene_dure(photo)
+    morts = not est_hommage(it) and climat.bilan_morts(it.get("titre_fr") or it.get("titre") or "")
+
+    def portrait(photo) -> bool:
+        """Des morts, et une personne en gros plan : le lecteur la prendrait pour la victime ou le coupable (un homme politique pour
+        l'explosion d'une mine en Inde, 26 décembre 2026)."""
+        try:
+            from PIL import Image
+            with Image.open(photo) as im:
+                return point_focal.visage(im, part=PART_PORTRAIT) is not None
+        except Exception:  # noqa: BLE001 — photo illisible : les autres contrôles décident
+            return False
+    return lambda photo: bool(morts and portrait(photo)) or point_focal.texte_incruste(photo) or rassurante and point_focal.scene_dure(photo)
 
 
 def meilleure_photo(it: dict, dest: Path, telecharger=None, lire=None, seule=une_seule_personne, prises: set | None = None) -> Path | None:

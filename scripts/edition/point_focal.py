@@ -92,15 +92,16 @@ def nombre_de_visages(im) -> int:
         return 0
 
 
-def visage(im) -> tuple[int, int] | None:
-    """Centre (x, y en %) du plus grand visage de face, détecté en local et gratuitement (OpenCV). None sans visage ou sans OpenCV."""
+def visage(im, part: int = 12) -> tuple[int, int] | None:
+    """Centre (x, y en %) du plus grand visage de face, détecté en local et gratuitement (OpenCV). None sans visage ou sans OpenCV.
+    `part` : le visage occupe au moins un douzième (ou un neuvième…) de la largeur."""
     try:
         import cv2
         import numpy as np
         g = im.convert("L")
         g.thumbnail((640, 640))
         cascade = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
-        cote = max(32, g.width // 12)                        # un tout petit visage dans une foule ne dirige pas le cadrage
+        cote = max(32, g.width // part)                        # un tout petit visage dans une foule ne dirige pas le cadrage
         trouves = cascade.detectMultiScale(np.asarray(g), 1.1, 7, minSize=(cote, cote))
     except Exception:  # noqa: BLE001 — jamais bloquant
         return None
