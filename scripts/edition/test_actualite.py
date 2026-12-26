@@ -427,6 +427,15 @@ class RenduTest(unittest.TestCase):
             self.assertIn(mot, debut)
         self.assertRegex(page, r"\.fil-leg\{ position:sticky; top:0")
 
+    def test_les_icones_filtrent_le_fil(self):
+        it = dict(self.donnees()["jours"]["2026-12-06"][0], note=5, domaine="economie-entreprises", climat={"sens": "off"})
+        self.assertIn(' data-temps="inquietant"', a.carte_fil(it, a.dt.date(2026, 12, 6)))
+        self.assertNotIn("data-temps", a.carte_fil(dict(it, domaine="sport"), a.dt.date(2026, 12, 6)))     # sans icône : jamais dans un filtre
+        page = a.rendre_page(self.donnees())
+        for temps in ("alarmant", "inquietant", "mitige", "rassurant", "excellent"):                       # mêmes noms sur les boutons et sur les cartes
+            self.assertIn(f'<button type="button" data-temps="{temps}" aria-pressed="false">', page)
+        self.assertIn('id="fil-tri" hidden', page)
+
     def test_drapeaux_et_blocs(self):
         page = a.rendre_page(self.donnees())
         for attendu in ('rel="canonical" href="https://lesscenarios.fr/actualite.html"', "CollectionPage", "BreadcrumbList",
