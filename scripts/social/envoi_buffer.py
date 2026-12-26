@@ -82,14 +82,16 @@ def couper(texte: str, maxi: int) -> str:
     return court[:point + 1] if point > maxi // 2 else court[:court.rfind(" ")].rstrip(",;:") + "…"
 
 
-def message(e: dict, reseau: str, credit: str = "") -> str:
-    """Le texte de la publication. Le crédit des photos n'est jamais sur l'image : il ferme le texte, sur sa propre ligne."""
+def message(e: dict, reseau: str, credit: str = "", suite: str = "") -> str:
+    """Le texte de la publication. `suite` : la liste des nouvelles de la météo, sur Instagram et Facebook (trop longue pour Threads). Le crédit des photos n'est jamais sur l'image : il ferme le texte, sur sa propre ligne."""
     fin = {"facebook": f"Lire\u00a0: {e['lien']}", "instagram": "Lien en bio pour tout lire sur lesscenarios.fr",
            "threads": "lesscenarios.fr"}[reseau]
     if credit:
         fin += "\n\n" + couper(f"Photos\u00a0: {credit}", 160 if reseau == "threads" else 600)
     # La météo du soir ouvre sur ses nouvelles : son titre est déjà dans le texte, on ne l'écrit pas deux fois.
     corps = fr(e["texte"] if f"\n{e['titre']}\u00a0:" in f"\n{e['texte']}" else f"{e['titre']}\n\n{e['texte']}".strip())
+    if suite and reseau != "threads":
+        corps += "\n\n" + fr(suite)
     if e["categorie"] == EDITION and len(corps) + len(fin) + 2 > LIMITES[reseau]:        # Threads : les trois suites se lisent sur les images
         corps = "\n\n".join(p for p in corps.split("\n\n") if not p.startswith(("Trois suites possibles", "Les trois suites possibles")))
     return f"{couper(corps, LIMITES[reseau] - len(fin) - 2)}\n\n{fin}"
@@ -327,7 +329,7 @@ def envoyer(etat: dict, liste: list[dict], buffer, maintenant: dt.datetime, fich
             continue
         for reseau in manquants:
             try:
-                partis[reseau] = buffer.programmer(canaux[reseau], reseau, message(e, reseau, fiche_de(e).get("credit", "")), ids, quand)
+                partis[reseau] = buffer.programmer(canaux[reseau], reseau, message(e, reseau, fiche_de(e).get("credit", ""), fiche_de(e).get("suite", "")), ids, quand)
                 n += 1
                 envois[e["guid"]] = {"quand": quand, "reseaux": partis}
             except Exception as err:  # noqa: BLE001
