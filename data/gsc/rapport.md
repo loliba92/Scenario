@@ -7,7 +7,7 @@ Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-26 au 2026-12-23 
 ## Chiffres (28 jours)
 
 - 1 clics, 305 impressions, taux de clic 0,3 %, position moyenne 14,9.
-- Pages indexées : 42 sur 49 inspectées ; éditions inconnues de Google : 6 (dont 2 de plus de 7 jours).
+- Pages indexées : 41 sur 49 inspectées ; éditions inconnues de Google : 7 (dont 2 de plus de 7 jours).
 - Requêtes : 21 (dont 7 avec le nom du site).
 - Tendance (14 jours, jusqu'au 2026-12-23) : impressions 171 contre 134, clics 1 contre 0.
 
@@ -17,7 +17,7 @@ Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-26 au 2026-12-23 
 
 ## À résoudre — important
 
-- 1 page : Google a lu la page et a décidé de ne pas l'indexer (qualité ou doublon perçu) (`/dossiers/extreme-droite-en-europe.html`). **Action** : Apporter de la valeur propre (analyse, chiffres, sources) et vérifier les doublons. **Agent à envoyer** : seo-content. **Mission** : Comprendre pourquoi Google retient ou écarte ces pages (profondeur, unicité, qualité perçue) et proposer des améliorations de contenu et de liens internes.
+- 1 page : Google a lu la page et a décidé de ne pas l'indexer (qualité ou doublon perçu) (`/dossiers/reseaux-sociaux.html`). **Action** : Apporter de la valeur propre (analyse, chiffres, sources) et vérifier les doublons. **Agent à envoyer** : seo-content. **Mission** : Comprendre pourquoi Google retient ou écarte ces pages (profondeur, unicité, qualité perçue) et proposer des améliorations de contenu et de liens internes.
 - Éditions en français : 3 titres trop longs. **Action** : Corriger via les générateurs (voir .claude/seo-routage.md). **Mission** : Correction directe dans les générateurs (generate_seo_head.py), puis régénération et tests.
 
 ## À surveiller
@@ -28,7 +28,7 @@ Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-26 au 2026-12-23 
 
 - Visibilité en hausse : 171 impressions sur les 14 derniers jours contre 134 avant.
 - 28 pages principales indexées : `/`, `/archives.html`, `/actualite.html`, `/guide-pedagogique.html`, `/le-projet.html`, `/sources.html`.
-- 14 éditions indexées par Google.
+- 13 éditions indexées par Google.
 - Plan du site `/sitemap.xml` lu par Google sans erreur (228 adresses envoyées).
 - Plan du site `/sitemap-news.xml` lu par Google sans erreur (4 adresses envoyées).
 
@@ -36,7 +36,7 @@ Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-26 au 2026-12-23 
 
 - Presque aucune visite venue de Google : 1 clic en 28 jours.
 - Découverte trop lente : 2 éditions publiées depuis plus d’une semaine ne sont pas connues de Google.
-- Page principale non indexée : `/dossiers/extreme-droite-en-europe.html`.
+- Page principale non indexée : `/dossiers/reseaux-sociaux.html`.
 
 ## Ce que seul le propriétaire peut faire
 
@@ -143,6 +143,7 @@ Prochain contrôle : 2026-12-14.
 - `/le-projet.html` : ok
 - `/sources.html` : ok
 - `/glossaire.html` : ok
+- `/archives/2026-12-26.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 0 j
 - `/archives/2026-12-25.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 1 j
 - `/archives/2026-12-24.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 2 j
 - `/archives/2026-12-23.html` : ok, publiée il y a 3 j
@@ -162,7 +163,6 @@ Prochain contrôle : 2026-12-14.
 - `/archives/2026-12-09.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 17 j
 - `/archives/2026-12-08.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 18 j
 - `/archives/2026-12-07.html` : ok, publiée il y a 19 j
-- `/archives/2026-12-06.html` : ok, publiée il y a 20 j
 - `/dossiers/asie.html` : ok
 - `/dossiers/autres-sports.html` : ok
 - `/dossiers/budget-de-la-france.html` : ok
@@ -172,7 +172,7 @@ Prochain contrôle : 2026-12-14.
 - `/dossiers/energie-et-nucleaire.html` : ok
 - `/dossiers/epidemie-ebola-en-rdc.html` : ok
 - `/dossiers/espace-et-astronomie.html` : ok
-- `/dossiers/extreme-droite-en-europe.html` : exploree (Explorée, actuellement non indexée)
+- `/dossiers/extreme-droite-en-europe.html` : ok
 - `/dossiers/football.html` : ok
 - `/dossiers/intelligence-artificielle.html` : ok
 - `/dossiers/jeux-video.html` : ok
@@ -181,7 +181,7 @@ Prochain contrôle : 2026-12-14.
 - `/dossiers/musique.html` : ok
 - `/dossiers/presidentielle-2027.html` : ok
 - `/dossiers/proche-orient.html` : ok
-- `/dossiers/reseaux-sociaux.html` : ok
+- `/dossiers/reseaux-sociaux.html` : exploree (Explorée, actuellement non indexée)
 - `/dossiers/television.html` : ok
 - `/dossiers/trump-et-etats-unis.html` : ok
 - `/dossiers/ukraine-et-russie.html` : ok
