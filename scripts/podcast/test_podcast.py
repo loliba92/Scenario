@@ -225,6 +225,24 @@ class TestFidelite(unittest.TestCase):
         ok, mesures, _ = fi.controler(b"", self.TEXTE, "cle", transcrire_fn=lambda pcm, cle: (self.TEXTE, "modele"))
         self.assertTrue(ok)
 
+    def test_service_gratuit_en_panne_un_seul_essai_puis_secours(self):
+        import fidelite as fi
+        appels = []
+        def google(audio, cle):
+            appels.append("google")
+            raise TimeoutError("lent")
+        def secours(audio, cle):
+            appels.append("secours")
+            return self.TEXTE, "secours"
+        avant = fi._transcrire_google, fi._transcrire_openrouter, fi._wav_16k, fi._gratuit_en_panne
+        fi._transcrire_google, fi._transcrire_openrouter, fi._wav_16k, fi._gratuit_en_panne = google, secours, lambda pcm: b"", False
+        try:
+            self.assertTrue(fi.controler(b"", self.TEXTE, "cle")[0])
+            self.assertTrue(fi.controler(b"", self.TEXTE, "cle")[0])
+        finally:
+            fi._transcrire_google, fi._transcrire_openrouter, fi._wav_16k, fi._gratuit_en_panne = avant
+        self.assertEqual(appels, ["google", "secours", "secours"])
+
     def test_termes_absents_de_l_article_refuses(self):
         import texte_narration as tn
         source = "Au premier semestre, les ventes aux enchères d'art physique ont bondi de 71 %. Culturespaces gère l'Atelier des Lumières."

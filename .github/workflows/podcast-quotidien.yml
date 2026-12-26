@@ -49,8 +49,15 @@ on:
         required: false
         default: false
 
+      relance:
+        description: "Mis par le workflow lui-même : seconde et dernière tentative automatique"
+        type: boolean
+        required: false
+        default: false
+
 permissions:
   contents: write
+  actions: write        # relancer une fois l'épisode qui a échoué
 
 concurrency:
   group: podcast-quotidien
@@ -129,6 +136,9 @@ jobs:
 
       - name: Écrire le texte et le faire lire
         if: steps.ed.outputs.deja != 'true'
+        # Plus court que la limite du travail (40 min) : ainsi l'étape est « en échec » et l'alerte part. Le 26 décembre 2026, le travail
+        # coupé à 40 min était « annulé » : ni alerte ni reprise avant l'après-midi.
+        timeout-minutes: 30
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -212,3 +222,10 @@ jobs:
             sleep $((i * 5))
           done
           exit 1
+
+      - name: Relancer une fois en cas d'échec
+        # Les reprises programmées partent avec plusieurs heures de retard chez GitHub : on n'attend pas l'après-midi.
+        if: failure() && steps.ed.outputs.date != '' && steps.ed.outputs.rattrapage != '1' && github.event.inputs.relance != 'true' && github.event.inputs.forcer != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run podcast-quotidien.yml --repo "$GITHUB_REPOSITORY" --ref main -f date="${{ steps.ed.outputs.date }}" -f relance=true

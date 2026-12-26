@@ -26,7 +26,8 @@ permissions:
 
 jobs:
   alerter:
-    if: github.event.workflow_run.conclusion == 'failure'
+    # « cancelled » aussi : c'est ainsi que GitHub classe un travail coupé pour dépassement de temps (podcast du 26 décembre 2026).
+    if: contains(fromJSON('["failure", "timed_out", "cancelled"]'), github.event.workflow_run.conclusion)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/github-script@v7
@@ -42,10 +43,13 @@ jobs:
             const { data } = await github.rest.actions.listJobsForWorkflowRun({
               owner: context.repo.owner, repo: context.repo.repo, run_id: run.id,
             });
+            // Annulé : on n'alerte que si un travail a tourné au moins 10 minutes (temps dépassé), pas pour un passage remplacé par un autre.
+            const minutes = j => (new Date(j.completed_at) - new Date(j.started_at)) / 60000;
+            if (run.conclusion === 'cancelled' && !data.jobs.some(j => (j.steps || []).length && minutes(j) >= 10)) return;
             const etapes = [];
             for (const job of data.jobs) {
               for (const step of job.steps || []) {
-                if (step.conclusion === 'failure') etapes.push(`« ${step.name} » (travail « ${job.name} »)`);
+                if (['failure', 'cancelled'].includes(step.conclusion)) etapes.push(`« ${step.name} » (travail « ${job.name} »)`);
               }
             }
             const detail = etapes.length ? etapes.map(e => `- ${e}`).join('\n') : '- étape non identifiée, voir le journal';
@@ -53,7 +57,7 @@ jobs:
             // Cause probable, lue dans la fin du journal : le propriétaire sait tout de suite si c'est grave.
             let journal = '';
             try {
-              const failed = data.jobs.find(j => j.conclusion === 'failure');
+              const failed = data.jobs.find(j => ['failure', 'cancelled'].includes(j.conclusion));
               if (failed) {
                 const rep = await github.rest.actions.downloadJobLogsForWorkflowRun({
                   owner: context.repo.owner, repo: context.repo.repo, job_id: failed.id,
@@ -66,6 +70,9 @@ jobs:
             if (/garde-fou|texte refusé/.test(journal)) {
               cause = 'Le texte écrit par l\'IA a été refusé par les règles de contrôle (longueur, registre, probabilités…) à tous les essais.';
               action = 'À corriger : demandez à Claude de lire le journal et d\'ajuster la règle ou le texte';
+            } else if (run.conclusion === 'cancelled' || /has timed out after/.test(journal)) {
+              cause = 'Le travail a dépassé le temps permis : un service extérieur était trop lent.';
+              action = run.name.startsWith('Podcast') ? 'Aucune action : une seconde tentative part automatiquement. Si une autre alerte suit, demandez à Claude' : 'À relancer : demandez à Claude';
             } else if (/HTTP (503|429|403|404|502)|aucun des \d+ modèle|délai global dépassé/.test(journal)) {
               cause = 'Le service de rédaction (OpenRouter) ou le modèle choisi était indisponible ou saturé. Ce n\'est pas une erreur du site.';
               action = 'Aucune action urgente : relancer le workflow plus tard (Actions, puis « Run workflow »)';

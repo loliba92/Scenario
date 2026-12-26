@@ -273,3 +273,9 @@ Dépense mesurée dans les journaux du 22 au 26 décembre : environ 0,47 $ par j
 - **Décryptage** : après le relevé des faits (DeepSeek, environ 0,002 $), il faut quatre faits déjà prouvés par deux médias (`RECOUPES_MIN`) avant
   tout appel à Gemini. Essais : 2 faits pour le sujet refusé faute de sources, 7 à 21 pour six autres relevés. Un sujet bien sourcé dont le texte
   échoue au contrôle final reste payé : ce seuil ne peut pas le prévoir.
+
+## Contrôle de la voix du podcast : service de secours (26 décembre 2026)
+
+Chaque partie lue est transcrite puis comparée au texte. Le service gratuit de Google reste le premier choix, mais une seule fois et 60 secondes
+au plus ; ensuite `google/gemini-3.7-flash` par OpenRouter prend le relais (environ 1 centime par épisode, seulement en cas de panne du gratuit).
+Le 26 décembre, les réessais sur le service gratuit avaient duré plus de 40 minutes et l'épisode n'était pas sorti.
