@@ -939,13 +939,13 @@
     "en_clair": "Le secrétaire général de l'ONU, António Guterres, a exhorté l'Ukraine et la Russie à utiliser les trêves de Noël pour négocier un véritable cessez-le-feu. Il a également appelé les donateurs à soutenir cet effort.",
     "titre_court": "Guterres appelle à un cessez-le-feu durable",
     "titre_relu": "080205da32",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 12
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "us-warship-spotted-off-cuba-as-fears-of-military-strike-moun",
@@ -1015,13 +1015,13 @@
     "en_clair": "Un navire de guerre américain a été aperçu au large de Cuba pendant les fêtes de Noël. Des craintes d'une possible frappe militaire américaine contre l'île se sont accrues.",
     "titre_court": "Un navire de guerre américain repéré près de Cuba",
     "titre_relu": "82f37f1be6",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 32
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "etats-unis-la-chine-promet-une-riposte-apres-les-nouvelles-r",
@@ -1153,13 +1153,13 @@
     "en_clair": "Le roi Charles III a utilisé son message de Noël pour avertir que la technologie, notamment l'intelligence artificielle, ne doit pas éclipser l'humanité. Il a appelé à ne pas laisser la technologie brûler plus fort que la lumière intérieure.",
     "titre_court": "Le roi Charles III met en garde contre la technologie",
     "titre_relu": "6d3fc3986f",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 40
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "sur-l-iss-une-reparation-urgente-qui-donne-du-fil-a-retordre",
@@ -1269,7 +1269,6 @@
     "titre_relu": "944b1da73c",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -1278,7 +1277,8 @@
     },
     "theme_v": 3,
     "theme": "Cybersécurité",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "ecuador-landslides-triggered-by-heavy-rain-leave-17-dead",
@@ -1337,7 +1337,6 @@
     "titre_relu": "36a9631c86",
     "zone": "international",
     "classe": 1,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -1346,7 +1345,8 @@
     },
     "theme_v": 3,
     "theme": "Climat et météo",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "le-roi-charles-iii-assiste-au-service-traditionnel-de-noel-a",
@@ -1462,7 +1462,6 @@
     "titre_relu": "4d4ebfec4c",
     "zone": "international",
     "classe": 1,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -1471,7 +1470,8 @@
     },
     "theme_v": 3,
     "theme": "Asie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "retour-pour-un-meilleur-futur-l-etrange-clip-relaye-par-fran",
@@ -1530,13 +1530,14 @@
     "une": false,
     "en_clair": "Ce 25 décembre 2026, François Hollande a partagé, sur le réseau social X, une vidéo réalisée grâce à l'intelligence artificielle directement inspirée du film Retour vers le futur.",
     "resume_source": true,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 24
-    }
+    },
+    "titre_relu": "d6743de67c",
+    "climat_ia": true
    },
    {
     "id": "13-killed-7-injured-in-massive-fire-at-brazil-retirement-hom",
@@ -1589,7 +1590,6 @@
     "titre_relu": "bfba78db8d",
     "zone": "international",
     "classe": 1,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -1598,7 +1598,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "bebes-defenestres-a-pantin-le-suspect-qui-nie-les-faits-pres",
@@ -1847,26 +1848,12 @@
      "Asia Times",
      "Bangkok Post"
     ],
-    "liens": [
-     {
-      "source": "Asia Times",
-      "url": "https://asiatimes.com/2026/12/translating-the-cambodia-thailand-ceasefire-into-lasting-peace/",
-      "titre": "Translating the Cambodia-Thailand ceasefire into lasting peace"
-     },
-     {
-      "source": "Bangkok Post (Thaïlande)",
-      "url": "https://www.bangkokpost.com/thailand/general/3378826/china-thailand-and-cambodia-to-discuss-path-to-peace",
-      "titre": "China, Thailand and Cambodia to discuss path to peace"
-     }
-    ],
+    "liens": [],
     "a_lire": [
      "https://www.bangkokpost.com/thailand/general/3378826/china-thailand-and-cambodia-to-discuss-path-to-peace",
      "https://asiatimes.com/2026/12/translating-the-cambodia-thailand-ceasefire-into-lasting-peace/"
     ],
-    "extraits": [
-     "The success of a ceasefire is easy to measure in days. It is harder to measure in the number of civilians that can return to their normal lives. Peace, after all, is not just the absence of war. Until then, there remains",
-     "Leaders of China, Thailand and Cambodia will discuss ways to restore a durable peace along the Thai-Cambodian border next week, according to Prime Minister Anutin Charnvirakul."
-    ],
+    "extraits": [],
     "contexte": "",
     "recent": "2026-12-26T12:26:00+07:00",
     "date": "2026-12-26",
@@ -1890,8 +1877,10 @@
     "theme_v": 3,
     "theme": "Asie",
     "theme_origine": "modele",
-    "image": "https://asiatimes.com/wp-content/uploads/2025/08/Thailand-Cambodia-Border-War.jpg",
-    "image_source": "Asia Times"
+    "sans_fait": true,
+    "titre_relu": "388ad2f18d",
+    "incoherent": "ne rapporte aucun fait",
+    "en_clair": null
    },
    {
     "id": "china-pitches-ops-sindoor-narrative-to-sell-j-10c-fighters-l",
@@ -1996,7 +1985,6 @@
     "classe": 1,
     "en_clair": "Le 27 décembre, les électeurs serbes se rendent aux urnes pour une élection présidentielle scrutée par les dirigeants européens.",
     "resume_source": true,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -2005,7 +1993,9 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "titre_relu": "6672e53ca2",
+    "climat_ia": true
    },
    {
     "id": "coronavirus-mers-trois-cas-en-chine-soulevent-la-question-de",
@@ -2059,7 +2049,6 @@
     "titre_relu": "031f709c76",
     "zone": "international",
     "classe": 1,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -2068,7 +2057,8 @@
     },
     "theme_v": 3,
     "theme": "Asie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "recycler-les-gaz-industriels-pouvoirs-de-la-science-fiction-",
@@ -2078,19 +2068,11 @@
     "medias": [
      "France Culture"
     ],
-    "liens": [
-     {
-      "source": "France Culture",
-      "url": "https://www.radiofrance.fr/franceculture/podcasts/les-matins-d-apres/recycler-les-gaz-industriels-pouvoirs-de-la-science-fiction-jean-philippe-louis-pour-les-fils-du-kapokier-9888340",
-      "titre": "Recycler les gaz industriels / Pouvoirs de la science-fiction d'hier / Jean-Philippe Louis pour \"Les fils du kapokier\""
-     }
-    ],
+    "liens": [],
     "a_lire": [
      "https://www.radiofrance.fr/franceculture/podcasts/les-matins-d-apres/recycler-les-gaz-industriels-pouvoirs-de-la-science-fiction-jean-philippe-louis-pour-les-fils-du-kapokier-9888340"
     ],
-    "extraits": [
-     "Erwan Pannier nous explique comment on peut recycler les gaz industriels. Ariel Kyrou, Nicolas Tellop et Elisa Thévenet questionnent le pouvoir anticipateur de la science-fiction d'hier. Et Jean-Philippe Louis nous plong"
-    ],
+    "extraits": [],
     "contexte": "",
     "recent": "2026-12-26T06:00:00+00:00",
     "date": "2026-12-26",
@@ -2099,13 +2081,11 @@
      "raison": "stock"
     },
     "note": 1,
-    "image": "https://www.radiofrance.fr/pikapi/images/0272b45d-5417-4018-9473-859d702a756f/720x405?webp=false",
-    "image_source": "France Culture",
     "importance": "normale",
     "une": false,
     "zone": "international",
     "classe": 1,
-    "en_clair": "Erwan Pannier nous explique comment on peut recycler les gaz industriels. Ariel Kyrou, Nicolas Tellop et Elisa Thévenet questionnent le pouvoir anticipateur de la science-fiction d'hier.",
+    "en_clair": null,
     "resume_source": true,
     "climat_ia": true,
     "climat": {
@@ -2116,7 +2096,10 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "sans_fait": true,
+    "titre_relu": "4c4ac972d2",
+    "incoherent": "ne rapporte aucun fait"
    },
    {
     "id": "journal-de-7h-du-samedi-26-decembre-2026",
@@ -2126,13 +2109,7 @@
     "medias": [
      "France Culture"
     ],
-    "liens": [
-     {
-      "source": "France Culture",
-      "url": "https://www.radiofrance.fr/franceculture/podcasts/journal-de-7-h/journal-de-7h-du-samedi-26-decembre-2026-5978454",
-      "titre": "JOURNAL DE 7H, du samedi 26 décembre 2026"
-     }
-    ],
+    "liens": [],
     "a_lire": [
      "https://www.radiofrance.fr/franceculture/podcasts/journal-de-7-h/journal-de-7h-du-samedi-26-decembre-2026-5978454"
     ],
@@ -2159,8 +2136,10 @@
     "theme_v": 3,
     "theme": "",
     "theme_origine": "modele",
-    "image": "https://www.radiofrance.fr/pikapi/images/e6628d7a-0ecd-4b91-9ad6-5d77783d68d6/1200x680",
-    "image_source": "France Culture"
+    "sans_fait": true,
+    "titre_relu": "7620e9a198",
+    "incoherent": "ne rapporte aucun fait",
+    "en_clair": null
    },
    {
     "id": "harry-potter-sur-hbo-max-peut-on-retomber-en-enfance-une-deu",
@@ -2232,19 +2211,11 @@
     "medias": [
      "Le Monde"
     ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/idees/article/2026/12/26/le-succes-de-l-escapisme-ou-comment-la-quete-de-distractions-pour-echapper-au-reel-est-devenue-legitime_6825460_3232.html",
-      "titre": "Le succès de l’escapisme, ou comment la quête de distractions pour échapper au réel est devenue légitime"
-     }
-    ],
+    "liens": [],
     "a_lire": [
      "https://www.lemonde.fr/idees/article/2026/12/26/le-succes-de-l-escapisme-ou-comment-la-quete-de-distractions-pour-echapper-au-reel-est-devenue-legitime_6825460_3232.html"
     ],
-    "extraits": [
-     "Faire des jeux de rôle, passer des heures à regarder une série, se plonger dans une saga ou encore s’adonner à un sport… Longtemps dévalorisés parce que relevant de la culture de masse, les loisirs qui favorisent l’immer"
-    ],
+    "extraits": [],
     "contexte": "",
     "recent": "2026-12-26T05:30:07+01:00",
     "date": "2026-12-26",
@@ -2253,8 +2224,6 @@
      "raison": "media"
     },
     "note": 2,
-    "image": "https://img.lemde.fr/2026/12/22/1040/0/2844/1422/644/322/60/0/f4fb9ee_upload-1-xs9hstu7miv6-escapisme7def.jpg",
-    "image_source": "Le Monde",
     "importance": "normale",
     "une": false,
     "zone": "international",
@@ -2268,7 +2237,11 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "sans_fait": true,
+    "titre_relu": "4a51663fca",
+    "incoherent": "ne rapporte aucun fait",
+    "en_clair": null
    },
    {
     "id": "extrait-surpris-par-la-nuit-fetichisme-pied-chaussure-cuir-1",
@@ -2278,13 +2251,7 @@
     "medias": [
      "France Culture"
     ],
-    "liens": [
-     {
-      "source": "France Culture",
-      "url": "https://www.radiofrance.fr/franceculture/podcasts/les-nuits-de-france-culture/extrait-surpris-par-la-nuit-fetichisme-pied-chaussure-cuir-1ere-diffusion-19-10-1999-7744351",
-      "titre": "Extrait : Surpris par la nuit - Fétichisme : pied, chaussure, cuir (1ère diffusion : 19/10/1999)"
-     }
-    ],
+    "liens": [],
     "a_lire": [
      "https://www.radiofrance.fr/franceculture/podcasts/les-nuits-de-france-culture/extrait-surpris-par-la-nuit-fetichisme-pied-chaussure-cuir-1ere-diffusion-19-10-1999-7744351"
     ],
@@ -2297,8 +2264,6 @@
      "raison": "media"
     },
     "note": 1,
-    "image": "https://www.radiofrance.fr/pikapi/images/9955e5e7-86e4-44f8-91c5-bbf300f8915f/720x405?webp=false",
-    "image_source": "France Culture",
     "zone": "france",
     "classe": 1,
     "theme": "",
@@ -2312,7 +2277,11 @@
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 4
-    }
+    },
+    "sans_fait": true,
+    "titre_relu": "820b5c74f0",
+    "incoherent": "ne rapporte aucun fait",
+    "en_clair": null
    },
    {
     "id": "le-top-5-des-films-preferes-des-critiques-du-monde-en-2026",
@@ -2361,13 +2330,13 @@
     "classe": 1,
     "importance": "normale",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 4
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "what-did-thailand-s-war-on-cambodian-scams-achieve",
@@ -2409,13 +2378,13 @@
     "classe": 1,
     "importance": "normale",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 4
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "noel-pourquoi-revendre-ses-cadeaux-est-devenu-une-habitude-p",
@@ -2520,7 +2489,6 @@
     "titre_relu": "0a9bafaaf6",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -2529,7 +2497,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "un-enfant-de-6-ans-et-sa-mere-en-urgence-absolue-apres-avoir",
@@ -3318,27 +3287,13 @@
      "Futura Sciences",
      "Les Crises"
     ],
-    "liens": [
-     {
-      "source": "Les Crises",
-      "url": "https://www.les-crises.fr/tandis-que-trump-seme-le-chaos-au-moyen-orient-les-dirigeants-de-la-region-se-tournent-vers-l-europe/",
-      "titre": "Tandis que Trump sème le chaos au Moyen-Orient, les dirigeants de la région se tournent vers l’Europe"
-     },
-     {
-      "source": "Courrier international",
-      "url": "https://www.courrierinternational.com/article/analyse-vers-une-nouvelle-ere-au-moyen-orient-sans-interventions-etrangeres_290926",
-      "titre": "Vers une nouvelle ère au Moyen-Orient, sans interventions étrangères ?"
-     }
-    ],
+    "liens": [],
     "a_lire": [
      "https://www.courrierinternational.com/article/analyse-vers-une-nouvelle-ere-au-moyen-orient-sans-interventions-etrangeres_290926",
      "https://www.futura-sciences.com/tech/actualites/robot-humanoide-figure-ai-fait-travailler-400-robots-humanoides-parallele-nouvelle-etape-vers-intelligence-collective-machines-140515/#xtor%3DRSS-8",
      "https://www.les-crises.fr/tandis-que-trump-seme-le-chaos-au-moyen-orient-les-dirigeants-de-la-region-se-tournent-vers-l-europe/"
     ],
-    "extraits": [
-     "Les États du Moyen-Orient mettent en place de nouveaux dispositifs visant à empêcher toute escalade Source : Responsible Statecraft, Ellie Geranmayeh Traduit par les lecteurs du site Les-Crises « Tout est possible », a r",
-     "Après plus d’un siècle de domination par les puissances mondiales, qui ont dominé la région, découpé des frontières, érigé de nouveaux pays et profité des ressources énergétiques – s’y entretuant même par procuration –,"
-    ],
+    "extraits": [],
     "contexte": "",
     "recent": "2026-12-25T19:01:38+01:00",
     "date": "2026-12-25",
@@ -3347,8 +3302,6 @@
      "raison": "stock"
     },
     "note": 2,
-    "image": "https://www.les-crises.fr/wp-content/uploads/2026/11/00-4-710x400.png",
-    "image_source": "Les Crises",
     "importance": "normale",
     "une": false,
     "zone": "international",
@@ -3363,7 +3316,11 @@
     "theme_v": 3,
     "theme": "Proche-Orient",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "sans_fait": true,
+    "titre_relu": "562fe40d78",
+    "incoherent": "ne rapporte aucun fait",
+    "en_clair": null
    },
    {
     "id": "un-mort-et-un-blesse-par-balle-apres-des-coups-de-feu-en-ple",
@@ -3437,13 +3394,7 @@
     "medias": [
      "France Culture"
     ],
-    "liens": [
-     {
-      "source": "France Culture",
-      "url": "https://www.radiofrance.fr/franceculture/podcasts/les-nuits-de-france-culture/atelier-de-creation-radiophonique-jean-roux-egoutier-ou-la-bouche-ouverte-1ere-diffusion-17-05-1981-1987555",
-      "titre": "Atelier de création radiophonique - Jean Roux, égoutier ou la bouche ouverte (1ère diffusion : 17/05/1981)"
-     }
-    ],
+    "liens": [],
     "a_lire": [
      "https://www.radiofrance.fr/franceculture/podcasts/les-nuits-de-france-culture/atelier-de-creation-radiophonique-jean-roux-egoutier-ou-la-bouche-ouverte-1ere-diffusion-17-05-1981-1987555"
     ],
@@ -3456,8 +3407,6 @@
      "raison": "media"
     },
     "note": 1,
-    "image": "https://www.radiofrance.fr/pikapi/images/9955e5e7-86e4-44f8-91c5-bbf300f8915f/720x405?webp=false",
-    "image_source": "France Culture",
     "importance": "normale",
     "une": false,
     "zone": "france",
@@ -3472,7 +3421,11 @@
     "theme_v": 3,
     "theme": "",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "sans_fait": true,
+    "titre_relu": "4cf18e322d",
+    "incoherent": "ne rapporte aucun fait",
+    "en_clair": null
    },
    {
     "id": "friday-squid-blogging-el-nino-bringing-more-jumbo-squid-to-c",
@@ -3646,19 +3599,11 @@
     "medias": [
      "France Culture"
     ],
-    "liens": [
-     {
-      "source": "France Culture",
-      "url": "https://www.radiofrance.fr/franceculture/podcasts/a-voix-nue/chef-cuisinier-et-chef-d-entreprise-3889316",
-      "titre": "Alexandre Gauthier, à feu vif 5/5 : Chef cuisinier et chef d’entreprise"
-     }
-    ],
+    "liens": [],
     "a_lire": [
      "https://www.radiofrance.fr/franceculture/podcasts/a-voix-nue/chef-cuisinier-et-chef-d-entreprise-3889316"
     ],
-    "extraits": [
-     "Au-delà du geste créatif, Alexandre Gauthier évoque les responsabilités humaines, économiques et sociales de son métier, il s’interroge sur les mutations du monde de la restauration et l’avenir de la haute cuisine."
-    ],
+    "extraits": [],
     "contexte": "",
     "recent": "2026-12-25T18:30:00+00:00",
     "date": "2026-12-25",
@@ -3667,14 +3612,12 @@
      "raison": "media"
     },
     "note": 1,
-    "image": "https://www.radiofrance.fr/pikapi/images/42c21afe-0a5a-449d-be0f-4b3dc7a05b30/720x405?webp=false",
-    "image_source": "France Culture",
     "importance": "normale",
     "une": false,
     "zone": "france",
     "classe": 1,
     "coherence": "cd786e7e5f17",
-    "en_clair": "Au-delà du geste créatif, Alexandre Gauthier évoque les responsabilités humaines, économiques et sociales de son métier, il s’interroge sur les mutations du monde de la restauration et l’avenir de la haute cuisine.",
+    "en_clair": null,
     "resume_source": true,
     "climat": {
      "sens": "on",
@@ -3685,7 +3628,10 @@
     "theme_v": 3,
     "theme": "",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "sans_fait": true,
+    "titre_relu": "3f89dbc35f",
+    "incoherent": "ne rapporte aucun fait"
    },
    {
     "id": "eure-un-gar-on-de-six-ans-et-sa-mere-grievement-blesses-apre",
@@ -4399,7 +4345,7 @@
      "force": 1,
      "importance": 100
     },
-    "titre_relu": "6d07907080",
+    "titre_relu": "8512a5cbdf",
     "zone": "international",
     "classe": 1,
     "coherence": "10af3cd83fac",
@@ -4500,7 +4446,7 @@
     "theme_v": 3,
     "theme": "Climat et météo",
     "theme_origine": "modele",
-    "titre_relu": "5eed8a0900",
+    "titre_relu": "f46b4346e1",
     "zone": "international",
     "classe": 1,
     "coherence": "63cd327d6267",
@@ -4637,7 +4583,7 @@
      "force": 1,
      "importance": 36
     },
-    "titre_relu": "d07bc61e39",
+    "titre_relu": "78e96772ca",
     "zone": "france",
     "classe": 1,
     "coherence": "7bbac49e7baf",
@@ -5029,21 +4975,13 @@
      "The Diplomat",
      "The Verge"
     ],
-    "liens": [
-     {
-      "source": "Gizmodo",
-      "url": "https://gizmodo.com/how-creative-cloud-became-the-canary-in-our-tech-dystopian-coal-mine-2000856312",
-      "titre": "How Creative Cloud Became the Canary in Our Tech Dystopian Coal Mine"
-     }
-    ],
+    "liens": [],
     "a_lire": [
      "https://www.theverge.com/transportation/1058612/vw-china-ev-crisis-western-automakers-warning",
      "https://gizmodo.com/how-creative-cloud-became-the-canary-in-our-tech-dystopian-coal-mine-2000856312",
      "https://thediplomat.com/2026/12/tragedy-in-chinakuri-coal-mine-exposes-injustices-already-shaping-indias-energy-transition/"
     ],
-    "extraits": [
-     "\"What if everyone was a landlord except you? Wouldn't that be great?\" — Adobe, probably"
-    ],
+    "extraits": [],
     "contexte": "",
     "recent": "2026-12-25T07:00:00-05:00",
     "date": "2026-12-25",
@@ -5052,8 +4990,6 @@
      "raison": "fait"
     },
     "note": 1,
-    "image": "https://gizmodo.com/app/uploads/2026/12/hbomberguy-1280x853.png",
-    "image_source": "Gizmodo",
     "titre_fr": "Comment Creative Cloud est devenu le canari dans notre mine de charbon technologique dystopique",
     "theme": "",
     "theme_origine": "modele",
@@ -5069,7 +5005,11 @@
     "zone": "international",
     "classe": 1,
     "coherence": "a0c3ec210630",
-    "climat_ia": true
+    "climat_ia": true,
+    "sans_fait": true,
+    "titre_relu": "e179a2aff2",
+    "incoherent": "ne rapporte aucun fait",
+    "en_clair": null
    },
    {
     "id": "l-election-presidentielle-fran-aise-est-avancee-d-une-semain",
@@ -5821,6 +5761,7 @@
     "en_clair": "Selon des médias américains, le Parti démocrate a gagné le soutien des jeunes hommes lors d'élections récentes, et réfléchit à comment conserver cet électorat.",
     "titre_court": "États-Unis : les démocrates ont séduit les jeunes électeurs masculins",
     "coherence": "18efe49816c9",
+    "titre_relu": "0853ab8426",
     "climat_ia": true
    },
    {
@@ -5873,6 +5814,7 @@
     "en_clair": "Le promoteur immobilier russe Samolet a conclu un accord avec des banques pour restructurer environ 2,3 milliards de dollars de dettes. Cela permet à l'entreprise d'éviter un défaut de paiement immédiat.",
     "titre_court": "Le promoteur Samolet rééchelonne sa dette de 2,3 milliards",
     "coherence": "5e00a1553790",
+    "titre_relu": "4543d89316",
     "climat_ia": true
    },
    {
@@ -6417,6 +6359,7 @@
     "en_clair": "Une équipe internationale de scientifiques a publié une carte détaillée des connexions entre les cellules du cerveau de la souris. Ce travail aide à comprendre comment les cerveaux des mammifères, dont celui de l'humain, sont organisés.",
     "titre_court": "Une carte du cerveau de la souris détaille son câblage",
     "coherence": "180d8f886a18",
+    "titre_relu": "a0843f2f97",
     "climat_ia": true
    },
    {
@@ -6502,19 +6445,11 @@
     "medias": [
      "Le Monde"
     ],
-    "liens": [
-     {
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/idees/article/2026/12/25/la-position-du-cio-vis-a-vis-de-la-russie-souffre-d-un-manque-de-credibilite-et-de-constance_6825277_3232.html",
-      "titre": "« La position du CIO vis-à-vis de la Russie souffre d’un manque de crédibilité et de constance »"
-     }
-    ],
+    "liens": [],
     "a_lire": [
      "https://www.lemonde.fr/idees/article/2026/12/25/la-position-du-cio-vis-a-vis-de-la-russie-souffre-d-un-manque-de-credibilite-et-de-constance_6825277_3232.html"
     ],
-    "extraits": [
-     "Face aux dernières sanctions de l’Union européenne contre Moscou, qui incluent pour la première fois un volet sportif, le chercheur Vincent Pasquini estime, dans une tribune au « Monde », que les choix du Comité internat"
-    ],
+    "extraits": [],
     "contexte": "",
     "recent": "2026-12-25T16:00:05+01:00",
     "date": "2026-12-25",
@@ -6523,8 +6458,6 @@
      "raison": "media"
     },
     "note": 2,
-    "image": "https://img.lemde.fr/2026/11/20/125/0/1500/750/644/322/60/0/6b0a1bf_upload-1-zcc2izfbj8hy-frame-1570.jpg",
-    "image_source": "Le Monde",
     "importance": "normale",
     "une": false,
     "domaine_revu": true,
@@ -6540,7 +6473,11 @@
     "zone": "international",
     "classe": 1,
     "coherence": "2151b2a5ccdc",
-    "climat_ia": true
+    "climat_ia": true,
+    "sans_fait": true,
+    "titre_relu": "91b8c11d8f",
+    "incoherent": "ne rapporte aucun fait",
+    "en_clair": null
    },
    {
     "id": "two-intensely-star-forming-galaxies-confirmed-in-the-univers",
@@ -6601,19 +6538,11 @@
     "medias": [
      "France Culture"
     ],
-    "liens": [
-     {
-      "source": "France Culture",
-      "url": "https://www.radiofrance.fr/franceculture/podcasts/le-book-club/les-book-clubs-du-futur-avec-sephora-pondi-1204600",
-      "titre": "Les Book Clubs du futur : Les Book Clubs du futur avec Séphora Pondi"
-     }
-    ],
+    "liens": [],
     "a_lire": [
      "https://www.radiofrance.fr/franceculture/podcasts/le-book-club/les-book-clubs-du-futur-avec-sephora-pondi-1204600"
     ],
-    "extraits": [
-     "Les Book Clubs du futur réunissent de jeunes lectrices et lecteurs autour d'un·e invité·e et de textes qui comptent pour eux. Ensemble, ils et elles les lisent, les commentent, construisant au fil des rencontres une bibl"
-    ],
+    "extraits": [],
     "contexte": "",
     "recent": "2026-12-25T14:00:00+00:00",
     "date": "2026-12-25",
@@ -6622,12 +6551,10 @@
      "raison": "media"
     },
     "note": 1,
-    "image": "https://www.radiofrance.fr/pikapi/images/1e1e3267-3681-46fa-82be-7a0e4bb4d8be/720x405?webp=false",
-    "image_source": "France Culture",
     "importance": "normale",
     "une": false,
     "domaine_revu": true,
-    "en_clair": "Les Book Clubs du futur réunissent de jeunes lectrices et lecteurs autour d'un·e invité·e et de textes qui comptent pour eux.",
+    "en_clair": null,
     "resume_source": true,
     "climat": {
      "sens": "on",
@@ -6641,7 +6568,10 @@
     "zone": "france",
     "classe": 1,
     "coherence": "7f205bde34f3",
-    "climat_ia": true
+    "climat_ia": true,
+    "sans_fait": true,
+    "titre_relu": "66fbb465dd",
+    "incoherent": "ne rapporte aucun fait"
    },
    {
     "id": "je-m-en-remets-a-toi-l-enigmatique-video-de-v-ux-de-l-ancien",
@@ -6763,6 +6693,7 @@
     "zone": "france",
     "classe": 1,
     "coherence": "2c57f0b665b8",
+    "titre_relu": "5ad2634fe0",
     "climat_ia": true
    },
    {
@@ -7122,8 +7053,13 @@
     "zone": "france",
     "classe": 1,
     "titre_fr": "Présidentielle 2027 : David Lisnard, le candidat, est-il plus libéral que David Lisnard, le maire de Cannes ?",
-    "en_clair": "Un article s'interroge sur la différence entre David Lisnard candidat à la présidentielle et David Lisnard maire de Cannes. La question porte sur son positionnement libéral, qui pourrait varier selon son rôle.",
-    "climat_ia": true
+    "en_clair": null,
+    "climat_ia": true,
+    "sans_fait": true,
+    "titre_relu": "426062bfde",
+    "incoherent": "ne rapporte aucun fait",
+    "extraits": [],
+    "contexte": ""
    },
    {
     "id": "l-ukraine-et-la-russie-denoncent-des-violations-a-l-approche",
@@ -7279,7 +7215,7 @@
     "en_clair": "De violentes tempêtes ont frappé le nord-est des États-Unis le jour de Noël, coupant le courant pour des milliers de personnes. Plus de 2 700 vols ont été retardés et 400 annulés, perturbant les déplacements de nombreux voyageurs.",
     "image": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/e839/live/d5a194e0-0065-11f2-a06d-cf1182b337bc.png",
     "image_source": "BBC News",
-    "titre_relu": "b3d669ef42",
+    "titre_relu": "6ae250a71a",
     "zone": "international",
     "classe": 1,
     "coherence": "be3520fadf50",
@@ -7728,7 +7664,7 @@
      "https://www.20minutes.fr/arts-stars/culture/4271993-20261225-harry-potter-hbo-max-peut-retomber-enfance-deuxieme-fois?at_medium=display&at_campaign=149",
      "https://www.courrierinternational.com/article/television-de-retour-sur-les-ecrans-harry-potter-ne-fait-pas-l-unanimite_298026"
     ],
-    "titre_relu": "7c956c0e3f",
+    "titre_relu": "74d1045be5",
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -7803,7 +7739,7 @@
     "theme_v": 3,
     "theme": "",
     "theme_origine": "modele",
-    "titre_relu": "437370ac73",
+    "titre_relu": "3c8efa1349",
     "zone": "international",
     "classe": 1,
     "a_lire": [
@@ -8179,16 +8115,8 @@
     "medias": [
      "Jacobin"
     ],
-    "liens": [
-     {
-      "source": "Jacobin",
-      "url": "https://jacobin.com/2026/12/film-hallmark-christmas-tech-capital",
-      "titre": "Hallmark Invites Big Capital Home for the Holidays"
-     }
-    ],
-    "extraits": [
-     "Hallmark movie protagonists used to give up their corporate gigs in pursuit of something more meaningful. Now they bring capitalism home for the holidays."
-    ],
+    "liens": [],
+    "extraits": [],
     "contexte": "",
     "recent": "2026-12-25T13:05:05.627725+00:00",
     "date": "2026-12-25",
@@ -8197,8 +8125,6 @@
      "raison": "fait"
     },
     "note": 1,
-    "image": "https://media.jacobin.com/images/2026/12/564099283029.jpg",
-    "image_source": "Jacobin",
     "importance": "normale",
     "une": false,
     "titre_fr": "Hallmark invite Big Capital à la maison pour les fêtes",
@@ -8214,7 +8140,11 @@
     "theme_origine": "modele",
     "zone": "international",
     "classe": 1,
-    "climat_ia": true
+    "climat_ia": true,
+    "sans_fait": true,
+    "titre_relu": "d3a96af7cc",
+    "incoherent": "ne rapporte aucun fait",
+    "en_clair": null
    },
    {
     "id": "christmas-is-a-rebuke-to-capitalism",
@@ -8224,16 +8154,8 @@
     "medias": [
      "Jacobin"
     ],
-    "liens": [
-     {
-      "source": "Jacobin",
-      "url": "https://jacobin.com/2026/12/christmas-capitalism-meaning-family-friends",
-      "titre": "Christmas Is a Rebuke to Capitalism"
-     }
-    ],
-    "extraits": [
-     "Capitalism spends all year teaching us to look out for ourselves. The holidays remind us that the meaning of our lives comes from other people and that it could be like that all the time."
-    ],
+    "liens": [],
+    "extraits": [],
     "contexte": "",
     "recent": "2026-12-25T13:04:48.527535+00:00",
     "date": "2026-12-25",
@@ -8242,8 +8164,6 @@
      "raison": "fait"
     },
     "note": 1,
-    "image": "https://media.jacobin.com/images/2026/12/491833617792.jpg",
-    "image_source": "Jacobin",
     "importance": "normale",
     "une": false,
     "titre_fr": "Noël est un reproche au capitalisme",
@@ -8259,7 +8179,11 @@
     "theme_origine": "modele",
     "zone": "international",
     "classe": 1,
-    "climat_ia": true
+    "climat_ia": true,
+    "sans_fait": true,
+    "titre_relu": "ef253d3efa",
+    "incoherent": "ne rapporte aucun fait",
+    "en_clair": null
    },
    {
     "id": "our-best-profiles-of-2026",
@@ -8269,16 +8193,8 @@
     "medias": [
      "Foreign Policy"
     ],
-    "liens": [
-     {
-      "source": "Foreign Policy",
-      "url": "https://foreignpolicy.com/2026/12/25/profiles-best-metreweli-ghalibaf-mcgurk-aoc-sarah-rogers/",
-      "titre": "Our Best Profiles of 2026"
-     }
-    ],
-    "extraits": [
-     "The personalities who captivated our writers this year."
-    ],
+    "liens": [],
+    "extraits": [],
     "contexte": "",
     "recent": "2026-12-25T13:00:03+00:00",
     "date": "2026-12-25",
@@ -8287,8 +8203,6 @@
      "raison": "fait"
     },
     "note": 1,
-    "image": "https://foreignpolicy.com/wp-content/uploads/2026/08/1-Sarah-Rogers-state-department-free-speech-profile-Mark-Harris-illustration.jpg",
-    "image_source": "Foreign Policy",
     "importance": "normale",
     "une": false,
     "titre_fr": "Nos meilleurs profils de 2026",
@@ -8305,7 +8219,11 @@
     "theme_origine": "modele",
     "zone": "international",
     "classe": 1,
-    "climat_ia": true
+    "climat_ia": true,
+    "sans_fait": true,
+    "titre_relu": "8039e39633",
+    "incoherent": "ne rapporte aucun fait",
+    "en_clair": null
    },
    {
     "id": "ils-sont-en-train-d-essayer-de-voler-notre-gastronomie-la-fe",
@@ -9483,13 +9401,7 @@
     "medias": [
      "Arrêt sur images"
     ],
-    "liens": [
-     {
-      "source": "Arrêt sur images",
-      "url": "https://www.arretsurimages.net/chroniques/la-vie-du-site/lannee-2026-vue-par-pauline-bock",
-      "titre": "L'année 2026 vue par... Pauline Bock"
-     }
-    ],
+    "liens": [],
     "extraits": [],
     "contexte": "",
     "recent": "2026-12-25T12:50:35+01:00",
@@ -9512,11 +9424,13 @@
     "theme_v": 3,
     "theme": "",
     "theme_origine": "modele",
-    "image": "https://api.arretsurimages.net/api/public/media/2026-12-24-loris-1/action/show?format=thumbnail&t=2026-12-24T00:21:19+01:00",
-    "image_source": "Arrêt sur images",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true
+    "climat_ia": true,
+    "sans_fait": true,
+    "titre_relu": "c87050853a",
+    "incoherent": "ne rapporte aucun fait",
+    "en_clair": null
    },
    {
     "id": "peut-on-mesurer-l-utilite-des-savoirs-en-faisant-des-etudes-",
@@ -9574,13 +9488,7 @@
     "medias": [
      "Arrêt sur images"
     ],
-    "liens": [
-     {
-      "source": "Arrêt sur images",
-      "url": "https://www.arretsurimages.net/emissions/arret-sur-images/mythe-carceral-quand-les-medias-vont-dans-le-mur",
-      "titre": "Mythe carcéral : quand les médias vont dans le mur"
-     }
-    ],
+    "liens": [],
     "extraits": [],
     "contexte": "",
     "recent": "2026-12-25T12:18:30+01:00",
@@ -9602,11 +9510,13 @@
     "theme_v": 3,
     "theme": "",
     "theme_origine": "modele",
-    "image": "https://api.arretsurimages.net/api/public/media/2026-12-11-asi-prison-2/action/show?format=thumbnail&t=2026-12-17T10:32:55+01:00",
-    "image_source": "Arrêt sur images",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true
+    "climat_ia": true,
+    "sans_fait": true,
+    "titre_relu": "b276da120f",
+    "incoherent": "ne rapporte aucun fait",
+    "en_clair": null
    },
    {
     "id": "arielle-dombasle-aime-baudelaire-et-michel-fau",
@@ -9616,16 +9526,8 @@
     "medias": [
      "France Culture"
     ],
-    "liens": [
-     {
-      "source": "France Culture",
-      "url": "https://www.radiofrance.fr/franceculture/podcasts/le-point-culture-xxl-l-agenda/arielle-dombasle-aime-baudelaire-et-michel-fau-5537422",
-      "titre": "Arielle Dombasle aime Baudelaire et Michel Fau"
-     }
-    ],
-    "extraits": [
-     "Un film maudit, un peintre qui ne mâche pas ses mots, de mauvaises raisons d'aimer le cinéma, des pancartes, un mari dévoré par la jalousie et les derniers jours de Charles Baudelaire en musique, voici le menu de Noël du"
-    ],
+    "liens": [],
+    "extraits": [],
     "contexte": "",
     "recent": "2026-12-25T11:02:00+00:00",
     "date": "2026-12-25",
@@ -9634,8 +9536,6 @@
      "raison": "media"
     },
     "note": 1,
-    "image": "https://www.radiofrance.fr/pikapi/images/62da2b6a-c872-42cc-ac05-be9bc8c916e2/720x405?webp=false",
-    "image_source": "France Culture",
     "importance": "normale",
     "une": false,
     "domaine_revu": true,
@@ -9651,7 +9551,11 @@
     "theme_origine": "modele",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true
+    "climat_ia": true,
+    "sans_fait": true,
+    "titre_relu": "b97d4295b8",
+    "incoherent": "ne rapporte aucun fait",
+    "en_clair": null
    },
    {
     "id": "calendrier-electoral-les-dates-de-l-election-presidentielle-",
@@ -10163,7 +10067,7 @@
      "importance": 100
     },
     "coherence": "843ee78f58a8",
-    "titre_relu": "c26d761a65",
+    "titre_relu": "7b12c010ba",
     "zone": "international",
     "classe": 1,
     "a_lire": [
@@ -10970,7 +10874,7 @@
     "image_source": "Dawn (Pakistan)",
     "importance": "normale",
     "une": false,
-    "titre_fr": "Bangladesh : le pays achète des avions de combat chinois J-10CE",
+    "titre_fr": "Le Bangladesh signe un accord pour acheter des avions de combat chinois J-10CE",
     "en_clair": "Le Bangladesh a signé un accord pour acheter des avions de combat J-10CE à la Chine. Ce contrat militaire renforce les liens entre les deux pays et envoie un signal à l'Inde.",
     "matiere_modele": "international",
     "climat": {
@@ -10983,7 +10887,7 @@
     "theme": "Asie",
     "theme_origine": "modele",
     "coherence": "c2a3f90a9454",
-    "titre_relu": "7362914b41",
+    "titre_relu": "d2d47c35fc",
     "zone": "international",
     "classe": 1,
     "a_lire": [

@@ -1265,6 +1265,15 @@ class DoublonsTest(unittest.TestCase):
         a.controle_fixe(d, lambda *_: None)
         self.assertEqual((x.get("incoherent"), y["incoherent"]), (None, "ne rapporte aucun fait"))      # y quitte le site
 
+    def test_une_fiche_sans_resume_est_relue_aussi(self):
+        j = {"id": "j", "titre": "JOURNAL DE 7H, du samedi 26 décembre", "medias": ["France Culture"], "liens": []}
+        h = {"id": "h", "titre": "Nos meilleurs profils de 2026", "titre_fr": "Nos meilleurs profils de 2026", "medias": [], "liens": []}
+        d = {"genere_le": "2026-12-26", "jours": {"2026-12-26": [j], "2026-12-25": [h]}}
+        reponse = lambda p: {"items": [{"id": i, "fait": False, "titre": "Un tout autre titre pour cette fiche"} for i in "jh"]}
+        a.relire_titres(d, reponse, lambda *_: None)
+        self.assertTrue(j["sans_fait"] and h["sans_fait"])
+        self.assertEqual((j.get("titre_fr"), h["titre_fr"]), (None, "Nos meilleurs profils de 2026"))      # sans résumé, le titre n'est pas réécrit
+
     def test_les_doublons_se_jugent_aussi_sur_le_resume(self):
         self.assertIn("- x | Titre | Le résumé dit", a.prompt_doublons([{"id": "x", "titre": "Titre", "en_clair": "Le résumé\ndit tout. " + "z" * 400}]))
         pantin = {"titre": "Bébés défenestrés à Pantin : la garde à vue prolongée"}
