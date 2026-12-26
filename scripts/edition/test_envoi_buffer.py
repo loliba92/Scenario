@@ -118,9 +118,19 @@ class EnvoiTest(unittest.TestCase):
         self.assertEqual(b.envoyer(etat, liste, faux, self.MATIN, fiches), 0)
         self.assertEqual(b.envoyer(etat, liste, faux, self.MATIN + dt.timedelta(hours=5), fiches), 4)
 
+    def test_le_decryptage_va_la_ou_le_sujet_n_est_pas_passe(self):
+        """26 décembre 2026 : un sujet passé sur Threads seul bloquait l'article sur Instagram et Facebook."""
+        jour = dt.date(2026, 12, 24)
+        self.assertEqual(b.reseaux_de({"creneau": "decryptage", "reseaux": ["instagram", "facebook"]}, jour), ("facebook", "instagram"))
+        self.assertEqual(b.reseaux_de({"creneau": "decryptage"}, jour), b.RESEAUX)
+        treize = dt.datetime(2026, 12, 24, 12, 5, tzinfo=dt.timezone.utc)
+        envois = {"x": {"quand": "2026-12-24T13:00:00Z", "reseaux": {"instagram": "1"}}}
+        self.assertEqual(b.heure_decryptage(treize, envois), "2026-12-24T14:00:00Z")          # à une heure de 14 h et de 17 h 30
+        self.assertEqual(b.heure_decryptage(treize.replace(hour=16), envois), "2026-12-24T20:00:00Z")      # jamais collé à la météo du soir
+
     def test_threads_garde_tout(self):
         jeudi, vendredi = dt.date(2026, 12, 24), dt.date(2026, 12, 25)
-        for fiche in ({"creneau": "soir", "rang": 0}, {"creneau": "matin", "rang": 1}, {"creneau": "decryptage"}):
+        for fiche in ({"creneau": "soir", "rang": 0}, {"creneau": "matin", "rang": 1}):
             self.assertEqual(b.reseaux_de(fiche, jeudi), ("threads",))
         for fiche in ({"creneau": "edition"}, {"creneau": "pub"}, {"id": "meteo-x", "creneau": "soir"}):
             self.assertEqual(b.reseaux_de(fiche, jeudi), b.RESEAUX)
