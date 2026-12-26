@@ -34,15 +34,16 @@ class ContenuTest(unittest.TestCase):
         zone = {"off": [["a", "La France va emprunter un montant record de 340 milliards d'euros"], ["p", "Autre titre du BHV"], ["n", "Grève des transports à Lyon"]], "on": []}
         self.assertEqual([t["id"] for t in m._nouvelles(zone, {}, vus)], ["n"])
 
-    def test_la_couverture_porte_les_notes_et_la_legende(self):
+    def test_la_couverture_porte_une_nouvelle_et_les_notes(self):
         titres = [{"id": str(n), "sens": "off", "titre": f"Nouvelle {n}", **({"photo": "data:,"} if n == 0 else {})} for n in range(3)]
         zone = {"g": 1, "i": "x", "t": "Tempête", "s": 10, "v": 1}
         c = {"jour": "jeudi 24 décembre", "score": 40, "raison": "9 nouvelles", "tuiles": [{"nom": "France", **zone, "titres": titres}, {"nom": "Monde", **zone, "titres": titres[1:]}]}
         pages = m.pages(c)
-        self.assertEqual(len(pages), 2)      # la couverture et la seule nouvelle qui a sa photo
+        self.assertEqual(len(pages), 1)      # la seule nouvelle qui a sa photo est en couverture : elle ne revient pas ensuite
+        self.assertIn("Nouvelle 0", pages[0])                # un fait en couverture, pas un ciel
         for nom in ("Alarmant", "Inquiétant", "Mitigé", "Rassurant", "Excellent", "6 et 7"):
-            self.assertIn(nom, pages[0])
-        self.assertEqual(m.fiche(c, "2026-12-24", len(pages))["images"], 2)
+            self.assertIn(nom, m.legende_meteo())
+        self.assertEqual(m.fiche(c, "2026-12-24", len(pages))["images"], 1)
         self.assertIn("France 1/10, Monde 1/10", m.fiche(c, "2026-12-24", 2)["texte"])
         self.assertIn(m.REGLE, m.fiche(c, "2026-12-24", 2)["texte"])          # la note est toujours expliquée
 
@@ -52,7 +53,7 @@ class ContenuTest(unittest.TestCase):
         zone = {"g": 5, "i": "x", "t": "Mitigé", "s": 50, "v": 0}
         c = {"jour": "jeudi 24 décembre", "score": 50, "raison": "R", "tuiles": [{"nom": "France", **zone, "titres": titres}, {"nom": "Monde", **zone, "titres": []}]}
         pages = m.pages(c)[1:]
-        self.assertEqual([p.count('class="tps"') for p in pages], [1, 1, 1])
+        self.assertEqual([p.count('class="tps"') for p in pages], [1, 1])
         self.assertNotRegex("".join(pages), "[▲▼]")
 
     def test_la_france_a_toujours_quatre_nouvelles(self):
@@ -92,10 +93,56 @@ class ContenuTest(unittest.TestCase):
              "autres": neuf("Culture", 3, domaine="Culture") + [{"id": "s", "sens": None, "domaine": "Sport", "titre": "Sport sans photo"}]}
         self.assertEqual([n for n, _ in m.a_montrer(c)], ["France"] * 4 + ["Monde"] * 2 + ["Culture"] * 2)
         pages = m.pages(c)
-        self.assertEqual(len(pages), 9)                      # la couverture et huit nouvelles
-        self.assertTrue(all(p.count("<h3") == 1 for p in pages[1:]))
+        self.assertEqual(len(pages), 8)                      # huit nouvelles, la première en couverture
+        self.assertTrue(all(p.count("<h3") == 1 for p in pages))
         self.assertNotIn("Sport", "".join(pages))
         self.assertEqual(m.credits(c), "France, Monde, Culture")
+
+    def test_la_couverture_evite_les_morts_et_les_accusations(self):
+        t = lambda *noms: [{"id": n, "sens": "off", "titre": n, "photo": "data:,"} for n in noms]
+        c = {"tuiles": [{"nom": "France", "titres": t("Une fusillade fait deux morts", "Un maire soupçonné de fraude", "La SNCF supprime des trains")}, {"nom": "Monde", "titres": t("Chili : un vote")}]}
+        self.assertEqual(m.vedette(c)["titre"], "La SNCF supprime des trains")
+        self.assertEqual(m.en_tete(c).split("\n"), ["La SNCF supprime des trains.", "Chili : un vote.", "Une fusillade fait deux morts."])
+        self.assertIsNone(m.vedette({"tuiles": [{"nom": "France", "titres": []}]}))
+
+    def test_une_zone_finit_sur_une_nouvelle_rassurante_si_elle_existe(self):
+        t = lambda n, sens, photo=True: {"id": n, "sens": sens, **({"photo": "x"} if photo else {})}
+        off = [t(str(n), "off") for n in range(5)]
+        self.assertEqual([x["id"] for x in m.completer(off + [t("r", "on")])], ["0", "1", "2", "r"])
+        self.assertEqual([x["id"] for x in m.completer(off + [t("r", "on", photo=False)])], ["0", "1", "2", "3"])
+
+    def test_le_texte_ouvre_sur_les_nouvelles_sans_repeter_le_nom(self):
+        import controle_publications
+        import envoi_buffer
+        c = {"jour": "samedi 26 décembre", "tuiles": [{"nom": "France", "g": 4, "titres": [{"id": "a", "sens": "off", "titre": "La SNCF supprime des trains", "photo": "x"}]}, {"nom": "Monde", "g": 3, "titres": []}]}
+        f = m.fiche(c, "2026-12-26", 3)
+        e = {"titre": f["titre"], "texte": f["texte"], "categorie": "Carrousel", "lien": "https://lesscenarios.fr/climat.html"}
+        for reseau in envoi_buffer.RESEAUX:
+            texte = envoi_buffer.message(e, reseau, "Photographe / CC BY-SA 4.0, " * 9)
+            self.assertTrue(texte.startswith("La SNCF supprime des trains."))
+            self.assertEqual(texte.count("La météo de l’actu"), 1)
+            self.assertIn("Monde 3/10", texte)
+            self.assertTrue(controle_publications.est_meteo({"text": texte}))
+        self.assertFalse(controle_publications.est_meteo({"text": "Grève à Lyon"}))
+
+    def test_en_grand_refuse_flou_sombre_et_logo(self):
+        import random
+        import tempfile
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as d:
+            nette, floue, sombre = (Path(d) / n for n in ("n.png", "f.png", "s.png"))
+            hasard = random.Random(1)
+            grain = Image.new("L", (1000, 1350))
+            grain.putdata([hasard.randrange(256) for _ in range(1350000)])
+            grain.save(nette)
+            Image.new("L", (1000, 1350), 128).save(floue)
+            grain.point(lambda v: v // 8).save(sombre)
+            self.assertEqual([m.en_grand(nette, ""), m.en_grand(nette, "x?overlay-base64=1"), m.en_grand(floue, ""), m.en_grand(sombre, "")], [True, False, False, False])
+
+    def test_le_titre_court_ne_perd_pas_la_prudence(self):
+        maes = {"titre": "Le rappeur Maes interpellé, suspecté d'avoir commandité des assassinats", "fiche": {"titre_court": "Le rappeur Maes arrêté pour commandite d'assassinats"}}
+        self.assertEqual(m.titre_court(maes), maes["titre"])
+        self.assertEqual(m.titre_court({"titre": "Inde : une explosion dans une mine tue huit personnes", "fiche": {"titre_court": "Une mine explose en Inde"}}), "Une mine explose en Inde")
 
     def test_la_semaine_a_la_meme_echelle_pour_les_trois_zones(self):
         histo = {"jours": {f"2026-12-{n}": {"score": 40, "sur": 10} for n in range(18, 25)}}

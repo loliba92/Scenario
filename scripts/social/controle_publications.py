@@ -59,6 +59,11 @@ def mots(texte: str) -> set[str]:
     return {m.rstrip("s") for m in re.findall(r"[a-z0-9]{4,}", plat)} - VIDES
 
 
+def est_meteo(p: dict) -> bool:
+    """La météo du soir : son texte s'ouvre sur les nouvelles, son nom vient à la ligne suivante."""
+    return any(l.strip().lower().startswith(METEO) for l in (p.get("text") or "").split("\n"))
+
+
 def titre(p: dict) -> str:
     return (p.get("text") or "").split("\n")[0].strip()
 
@@ -102,7 +107,7 @@ def doublons(posts: list[dict]) -> list[tuple[dict, dict]]:
     for reseau in sorted({p["channelService"] for p in posts}):
         vus = []
         for p in sorted((p for p in posts if p["channelService"] == reseau and titre(p)), key=heure):
-            if titre(p).lower().startswith(METEO):
+            if est_meteo(p):
                 continue
             avant = next((v for v in vus if meme_sujet(titre(v), titre(p))), None)
             if avant:
@@ -129,7 +134,7 @@ def regles(posts: list[dict], maintenant: dt.datetime) -> list[str]:
         if p["status"] != "sent" and EMOJI.search(p.get("text") or ""):          # déjà partie : trop tard pour corriger
             soucis.append(f"Émoji dans le texte : {ou}")
     if local.hour * 60 + local.minute >= 19 * 60 and jour:       # à 19 h, le rendez-vous du soir doit être programmé (sauf le dimanche : carrousel de la semaine)
-        meteo = {p["channelService"] for p in jour if titre(p).lower().startswith(METEO)}
+        meteo = {p["channelService"] for p in jour if est_meteo(p)}
         attendus = {"facebook", "instagram", "threads"} if local.weekday() != 6 else set()
         soucis += [f"La météo de l'actu n'est pas programmée ce soir sur {r}" for r in sorted(attendus - meteo)]
     return soucis

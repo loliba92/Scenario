@@ -88,7 +88,8 @@ def message(e: dict, reseau: str, credit: str = "") -> str:
            "threads": "lesscenarios.fr"}[reseau]
     if credit:
         fin += "\n\n" + couper(f"Photos\u00a0: {credit}", 160 if reseau == "threads" else 600)
-    corps = fr(f"{e['titre']}\n\n{e['texte']}".strip())
+    # La météo du soir ouvre sur ses nouvelles : son titre est déjà dans le texte, on ne l'écrit pas deux fois.
+    corps = fr(e["texte"] if f"\n{e['titre']}\u00a0:" in f"\n{e['texte']}" else f"{e['titre']}\n\n{e['texte']}".strip())
     if e["categorie"] == EDITION and len(corps) + len(fin) + 2 > LIMITES[reseau]:        # Threads : les trois suites se lisent sur les images
         corps = "\n\n".join(p for p in corps.split("\n\n") if not p.startswith(("Trois suites possibles", "Les trois suites possibles")))
     return f"{couper(corps, LIMITES[reseau] - len(fin) - 2)}\n\n{fin}"
