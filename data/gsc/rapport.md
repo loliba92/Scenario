@@ -1,15 +1,15 @@
 # Rapport Search Console
 
-Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-25 au 2026-12-22 · synchronisé le 2026-12-25 (les chiffres de Google ont ~3 jours de retard).
+Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-26 au 2026-12-23 · synchronisé le 2026-12-26 (les chiffres de Google ont ~3 jours de retard).
 
 **Verdict : CRITIQUE** — 2 éditions de plus de 7 jours sont inconnues de Google (sur 49 pages inspectées). Demander l'indexation dans Search Console, vérifier un lien interne depuis une page déjà indexée, patienter si la page a moins de 7 jours.
 
 ## Chiffres (28 jours)
 
-- 2 clics, 296 impressions, taux de clic 0,7 %, position moyenne 15,9.
-- Pages indexées : 43 sur 49 inspectées ; éditions inconnues de Google : 6 (dont 2 de plus de 7 jours).
-- Requêtes : 23 (dont 7 avec le nom du site).
-- Tendance (14 jours, jusqu'au 2026-12-22) : impressions 154 contre 142, clics 1 contre 1.
+- 1 clics, 305 impressions, taux de clic 0,3 %, position moyenne 14,9.
+- Pages indexées : 42 sur 49 inspectées ; éditions inconnues de Google : 6 (dont 2 de plus de 7 jours).
+- Requêtes : 21 (dont 7 avec le nom du site).
+- Tendance (14 jours, jusqu'au 2026-12-23) : impressions 171 contre 134, clics 1 contre 0.
 
 ## À résoudre — critique
 
@@ -17,6 +17,7 @@ Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-25 au 2026-12-22 
 
 ## À résoudre — important
 
+- 1 page : Google a lu la page et a décidé de ne pas l'indexer (qualité ou doublon perçu) (`/dossiers/extreme-droite-en-europe.html`). **Action** : Apporter de la valeur propre (analyse, chiffres, sources) et vérifier les doublons. **Agent à envoyer** : seo-content. **Mission** : Comprendre pourquoi Google retient ou écarte ces pages (profondeur, unicité, qualité perçue) et proposer des améliorations de contenu et de liens internes.
 - Éditions en français : 3 titres trop longs. **Action** : Corriger via les générateurs (voir .claude/seo-routage.md). **Mission** : Correction directe dans les générateurs (generate_seo_head.py), puis régénération et tests.
 
 ## À surveiller
@@ -25,19 +26,22 @@ Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-25 au 2026-12-22 
 
 ## Ce qui fonctionne
 
-- 29 pages principales indexées : `/`, `/archives.html`, `/actualite.html`, `/guide-pedagogique.html`, `/le-projet.html`, `/sources.html`.
+- Visibilité en hausse : 171 impressions sur les 14 derniers jours contre 134 avant.
+- 28 pages principales indexées : `/`, `/archives.html`, `/actualite.html`, `/guide-pedagogique.html`, `/le-projet.html`, `/sources.html`.
 - 14 éditions indexées par Google.
 - Plan du site `/sitemap.xml` lu par Google sans erreur (228 adresses envoyées).
 - Plan du site `/sitemap-news.xml` lu par Google sans erreur (4 adresses envoyées).
 
 ## Ce qui ne fonctionne pas
 
-- Presque aucune visite venue de Google : 2 clics en 28 jours.
+- Presque aucune visite venue de Google : 1 clic en 28 jours.
 - Découverte trop lente : 2 éditions publiées depuis plus d’une semaine ne sont pas connues de Google.
+- Page principale non indexée : `/dossiers/extreme-droite-en-europe.html`.
 
 ## Ce que seul le propriétaire peut faire
 
 - Dans Search Console, collez l'adresse de l'édition du jour dans la barre du haut, puis « Demander une indexation » (quota limité par jour) ; répétez pour les éditions inconnues les plus récentes.
+- Faites de même pour les pages principales « détectées, non indexées » (guide pédagogique, par exemple).
 - Relisez les recommandations des agents avant de valider tout changement de titres ou de contenu.
 
 ## Conclusions des agents — 21 décembre 2026 : éditions des 8 au 12 décembre inconnues de Google ; aucun défaut du site trouvé
@@ -110,25 +114,25 @@ Prochain contrôle : 2026-12-14.
 
 ## Requêtes principales
 
-- « lilia hassaine ia » : 1 clic(s), 2 impression(s), position 16
-- « les scénarios » : 0 clic(s), 6 impression(s), position 35
+- « les scénarios » : 0 clic(s), 6 impression(s), position 30,8
 - « scenarii » : 0 clic(s), 6 impression(s), position 94,8
-- « eu new solvency requirements 2025 » : 0 clic(s), 4 impression(s), position 78,2
 - « scénarios » : 0 clic(s), 4 impression(s), position 45,5
 - « des scénarios » : 0 clic(s), 3 impression(s), position 39,3
+- « eu new solvency requirements 2025 » : 0 clic(s), 3 impression(s), position 78,7
 - « lilia hassaine pangram » : 0 clic(s), 3 impression(s), position 1,7
+- « percées ia ml cette semaine » : 0 clic(s), 3 impression(s), position 6
 - « scénarios email » : 0 clic(s), 3 impression(s), position 93,3
 
 ## Pages les plus vues
 
-- `/le-projet.html` : 34 impressions, 0 clic(s), position 21,4
-- `/en/archives/2026-11-21.html` : 15 impressions, 1 clic(s), position 4,1
+- `/le-projet.html` : 36 impressions, 0 clic(s), position 19,9
 - `/` : 15 impressions, 0 clic(s), position 59,7
-- `/en/archives/2026-08-30.html` : 14 impressions, 0 clic(s), position 9,2
-- `/en/archives/2026-08-08.html` : 13 impressions, 0 clic(s), position 6,1
-- `/en/archives/2026-09-24.html` : 11 impressions, 0 clic(s), position 3,7
-- `/archives/2026-09-10.html` : 10 impressions, 0 clic(s), position 6,9
+- `/en/archives/2026-08-30.html` : 15 impressions, 0 clic(s), position 8,9
+- `/en/archives/2026-08-08.html` : 14 impressions, 0 clic(s), position 6,3
+- `/en/archives/2026-11-21.html` : 12 impressions, 0 clic(s), position 2,4
+- `/archives/2026-09-10.html` : 11 impressions, 0 clic(s), position 6,4
 - `/archives/2026-11-14.html` : 10 impressions, 0 clic(s), position 8,3
+- `/en/archives/2026-09-24.html` : 10 impressions, 0 clic(s), position 3,5
 
 ## Indexation page par page
 
@@ -139,26 +143,26 @@ Prochain contrôle : 2026-12-14.
 - `/le-projet.html` : ok
 - `/sources.html` : ok
 - `/glossaire.html` : ok
-- `/archives/2026-12-25.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 0 j
-- `/archives/2026-12-24.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 1 j
-- `/archives/2026-12-23.html` : ok, publiée il y a 2 j
-- `/archives/2026-12-22.html` : ok, publiée il y a 3 j
-- `/archives/2026-12-21.html` : ok, publiée il y a 4 j
-- `/archives/2026-12-20.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 5 j
-- `/archives/2026-12-19.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 6 j
-- `/archives/2026-12-18.html` : ok, publiée il y a 7 j
-- `/archives/2026-12-17.html` : ok, publiée il y a 8 j
-- `/archives/2026-12-16.html` : ok, publiée il y a 9 j
-- `/archives/2026-12-15.html` : ok, publiée il y a 10 j
-- `/archives/2026-12-14.html` : ok, publiée il y a 11 j
-- `/archives/2026-12-13.html` : ok, publiée il y a 12 j
-- `/archives/2026-12-12.html` : ok, publiée il y a 13 j
-- `/archives/2026-12-11.html` : ok, publiée il y a 14 j
-- `/archives/2026-12-10.html` : ok, publiée il y a 15 j
-- `/archives/2026-12-09.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 16 j
-- `/archives/2026-12-08.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 17 j
-- `/archives/2026-12-07.html` : ok, publiée il y a 18 j
-- `/archives/2026-12-06.html` : ok, publiée il y a 19 j
+- `/archives/2026-12-25.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 1 j
+- `/archives/2026-12-24.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 2 j
+- `/archives/2026-12-23.html` : ok, publiée il y a 3 j
+- `/archives/2026-12-22.html` : ok, publiée il y a 4 j
+- `/archives/2026-12-21.html` : ok, publiée il y a 5 j
+- `/archives/2026-12-20.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 6 j
+- `/archives/2026-12-19.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 7 j
+- `/archives/2026-12-18.html` : ok, publiée il y a 8 j
+- `/archives/2026-12-17.html` : ok, publiée il y a 9 j
+- `/archives/2026-12-16.html` : ok, publiée il y a 10 j
+- `/archives/2026-12-15.html` : ok, publiée il y a 11 j
+- `/archives/2026-12-14.html` : ok, publiée il y a 12 j
+- `/archives/2026-12-13.html` : ok, publiée il y a 13 j
+- `/archives/2026-12-12.html` : ok, publiée il y a 14 j
+- `/archives/2026-12-11.html` : ok, publiée il y a 15 j
+- `/archives/2026-12-10.html` : ok, publiée il y a 16 j
+- `/archives/2026-12-09.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 17 j
+- `/archives/2026-12-08.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 18 j
+- `/archives/2026-12-07.html` : ok, publiée il y a 19 j
+- `/archives/2026-12-06.html` : ok, publiée il y a 20 j
 - `/dossiers/asie.html` : ok
 - `/dossiers/autres-sports.html` : ok
 - `/dossiers/budget-de-la-france.html` : ok
@@ -168,7 +172,7 @@ Prochain contrôle : 2026-12-14.
 - `/dossiers/energie-et-nucleaire.html` : ok
 - `/dossiers/epidemie-ebola-en-rdc.html` : ok
 - `/dossiers/espace-et-astronomie.html` : ok
-- `/dossiers/extreme-droite-en-europe.html` : ok
+- `/dossiers/extreme-droite-en-europe.html` : exploree (Explorée, actuellement non indexée)
 - `/dossiers/football.html` : ok
 - `/dossiers/intelligence-artificielle.html` : ok
 - `/dossiers/jeux-video.html` : ok
