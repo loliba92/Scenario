@@ -71,7 +71,7 @@ def main(argv=None) -> int:
     parts = texte_narration.joindre_conclusion(texte_narration.regrouper(texte_narration.avec_fermeture(texte_narration.parties(texte), nom)))
     accueil = False
     if parts and not re.match(r"\s*bienvenue", parts[0], re.I):
-        parts.insert(0, texte_narration.ouverture(nom))   # partie à part : la musique reprend 5 s entre l'accueil et la question
+        parts.insert(0, texte_narration.ouverture(nom, reponse="notre réponse" in texte.lower()))   # partie à part : la musique reprend 5 s entre l'accueil et la question
         accueil = True
     print(f"{len(texte.split())} mots, {len(parts)} partie(s), voix {args.voix}", flush=True)
     import fidelite

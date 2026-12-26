@@ -44,6 +44,12 @@ class TestBlocs(unittest.TestCase):
         self.assertIn('class="hs-spot" href="https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ"', h)
         self.assertIn("Écouter sur Spotify", h)
 
+    def test_dernier_scenario_avec_reponse(self):
+        h = b.build_dernier_scenario(dict(ARTICLE, reponse=b.extract_reponse(b._reponse_html({"reponse": {"mot": "non", "pct": 75}}))))
+        self.assertIn("Notre réponse&nbsp;: <b>non, à 75&nbsp;%</b>", h)
+        self.assertNotIn("Ce qu’on cherche à comprendre", h)
+        self.assertIsNone(b.extract_reponse("<p>ancienne édition</p>"))
+
     def test_dernier_scenario_sans_question(self):
         a = dict(ARTICLE, problematique=None)
         h = b.build_dernier_scenario(a)

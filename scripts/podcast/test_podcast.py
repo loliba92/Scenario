@@ -38,7 +38,15 @@ class PodcastTest(unittest.TestCase):
             sc["probabilite"] = p
         prompt = tn.construire_prompt(ed)
         self.assertIn("« Notre réponse : non, trois chances sur quatre. »", prompt)
-        self.assertIn("le plus probable est le scénario favorable", prompt)
+        self.assertNotIn("le plus probable est le scénario", prompt)          # une seule conclusion : notre réponse
+        self.assertNotIn("Pour deux scénarios réunis", prompt)
+        self.assertIn("le plus probable est le scénario favorable", tn.construire_prompt(dict(ed, reponse=None)))
+        entier = "Le traité sera-t-il signé ? Notre réponse : non, trois chances sur quatre.\n\nTroisième scénario : une chance sur cinq. Voilà.\n\nEn clair, le vote est joué."
+        self.assertEqual(tn.controle_reponse(entier, ed["reponse"], ed["question"]), [])
+        self.assertIn("en entier", tn.controle_reponse(entier.replace("Le traité sera-t-il signé ?", "Que va-t-il se passer ?"), ed["reponse"], ed["question"])[0])
+        self.assertIn("probabilité", tn.controle_reponse(entier + " Un peu moins d'une chance sur deux.", ed["reponse"], ed["question"])[0])
+        self.assertIn("oui ou non", tn.controle_reponse(entier + " Notre réponse est positive.", ed["reponse"], ed["question"])[0])
+        self.assertTrue(all("réponse" in o for o in tn.OUVERTURES_REPONSE))
         self.assertEqual(tn.controle_reponse("Notre réponse : non, trois chances sur quatre.", ed["reponse"]), [])
         self.assertTrue(tn.controle_reponse("Tout reste ouvert.", ed["reponse"]))
         self.assertEqual(tn.controle_reponse("Tout reste ouvert.", None), [])
