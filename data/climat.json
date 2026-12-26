@@ -689,7 +689,7 @@
   "2026-12-25": {
    "score": 39,
    "etiquette": "Inquiétant",
-   "nb": 48,
+   "nb": 47,
    "cote": "off",
    "facteurs": [
     {
@@ -722,26 +722,26 @@
     ],
     "on": [
      "Cancer du pancréas : Emmanuel Macron annonce un accès accéléré au médicament Rasonque en France",
-     "Le Hezbollah suspend les manifestations au Liban pour les fêtes de Noël",
-     "Nucléaire : pourquoi EDF et Orano signent un chèque record à 10 milliards d’euros"
+     "Nucléaire : pourquoi EDF et Orano signent un chèque record à 10 milliards d’euros",
+     "La Libye rouvre l'aéroport international de Tripoli après 12 ans de fermeture"
     ]
    },
    "sur": 10,
    "inquietent": 26,
-   "rassurent": 9,
+   "rassurent": 8,
    "temps": [
     6,
     20,
     13,
-    9,
+    8,
     0
    ],
    "variation": -2
   },
   "2026-12-26": {
-   "score": 32,
+   "score": 30,
    "etiquette": "Inquiétant",
-   "nb": 59,
+   "nb": 60,
    "cote": "off",
    "facteurs": [
     {
@@ -749,46 +749,46 @@
      "titre": "Des frappes de missiles signalées à Kiev juste après la trêve de Noël",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 6
-    },
-    {
-     "id": "tchad-56-militaires-tues-dans-des-combats-avec-les-djihadist",
-     "titre": "Tchad : 56 militaires tués dans des combats avec Boko Haram, Emmanuel Macron dénonce un acte de terrorisme",
-     "sens": "off",
-     "facteur": "avis du modèle",
      "part": 5
     },
     {
-     "id": "l-ukraine-et-ses-allies-appellent-la-russie-a-prolonger-la-t",
-     "titre": "L'Ukraine et ses alliés appellent la Russie à prolonger la trêve de Noël jusqu'en janvier",
+     "id": "au-tchad-une-attaque-de-boko-haram-fait-56-morts-dans-les-ra",
+     "titre": "Au Tchad, une attaque de Boko Haram tue 56 militaires et en blesse 150",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 4
+    },
+    {
+     "id": "droits-de-douane-la-chine-et-les-etats-unis-prolongent-leur-",
+     "titre": "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet",
      "sens": "on",
      "facteur": "avis du modèle",
-     "part": 6
+     "part": 5
     }
    ],
    "cotes": {
     "off": [
      "Des frappes de missiles signalées à Kiev juste après la trêve de Noël",
-     "Tchad : 56 militaires tués dans des combats avec Boko Haram, Emmanuel Macron dénonce un acte de terrorisme",
+     "Au Tchad, une attaque de Boko Haram tue 56 militaires et en blesse 150",
      "L’ex-première ministre du Bangladesh Sheikh Hasina prévoit de rentrer d’exil"
     ],
     "on": [
-     "L'Ukraine et ses alliés appellent la Russie à prolonger la trêve de Noël jusqu'en janvier",
-     "Nucléaire : pourquoi EDF et Orano signent un chèque record à 10 milliards d’euros",
-     "Le chef de l'ONU appelle à transformer la trêve de Noël en cessez-le-feu"
+     "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet",
+     "Le chef de l'ONU appelle à transformer la trêve de Noël en cessez-le-feu",
+     "La France adopte une loi pour renforcer la sécurité des infrastructures critiques et la cybersécurité"
     ]
    },
    "sur": 10,
-   "inquietent": 35,
-   "rassurent": 7,
+   "inquietent": 39,
+   "rassurent": 3,
    "temps": [
     14,
-    21,
-    17,
-    7,
+    25,
+    18,
+    3,
     0
    ],
-   "variation": -7
+   "variation": -9
   }
  }
 }
