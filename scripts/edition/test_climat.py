@@ -422,6 +422,28 @@ class ParNiveauTest(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
 
 
+class BilanHumainTest(unittest.TestCase):
+    """Cinq morts ou plus : toujours alarmant ; d'un à quatre : inquiétant, sauf guerre ou attentat (propriétaire, 26 décembre 2026)."""
+
+    def test_le_nombre_de_morts_lu_dans_le_titre(self):
+        for titre, n in (("Au moins 115 morts à Kinshasa", 115), ("Une frappe de drone en Irak tue au moins quatre personnes", 4), ("Des dizaines de morts au Soudan", 20),
+                         ("Une fusillade fait un mort et un blessé", 1), ("Morbihan : deux personnes meurent noyées", 2), ("Vingt-sept morts dans un attentat", 27),
+                         ("Des séismes ont pu tuer près de 35\u00a0000 personnes", 35000), ("Quatre Casques bleus tués dans le Golan", 4),
+                         ("Clint Eastwood est mort à 96 ans", 0), ("L'ex-ministre, condamnée à mort, revient", 0), ("Un enfant de 3 mois hospitalisé", 0), ("12 blessés à Lyon", 0)):
+            self.assertEqual(c.bilan_morts(titre), n, titre)
+
+    def test_la_note_suit_le_bilan(self):
+        def note(titre, force, sens="off", en_clair=""):
+            it = {"id": "x", "titre_fr": titre, "titre": titre, "en_clair": en_clair, "medias": ["a"], "domaine": "societe"}
+            c.classer([it], {"x": {"empreinte": c._empreinte(it), "sens": sens, "force": force, "v": c.VERSION_AVIS}})
+            return c.note_montree(it)
+        self.assertEqual(note("Un accident de car fait cinq morts", 2), 1)
+        self.assertEqual(note("Une fusillade à Villejuif fait un mort", 3), 3)
+        self.assertEqual(note("Quatre soldats tués à la frontière", 3), 1)                 # guerre : l'avis du modèle reste
+        self.assertEqual(note("Une explosion fait deux morts", 3, en_clair="La police parle d'un attentat."), 1)
+        self.assertEqual(note("Procès de l'incendie qui a fait 13 morts", 2), 3)           # un rappel n'est pas un bilan
+        self.assertEqual(note("Un accord après le séisme aux 300 morts", 2, "on"), 7)      # une bonne nouvelle le reste
+
 if __name__ == "__main__":
     unittest.main()
 

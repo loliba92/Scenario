@@ -294,6 +294,42 @@ def fait_violent(it: dict) -> bool:
     return bool(FAIT_VIOLENT.search(_norm(it.get("titre_fr") or it.get("titre") or "")))
 
 
+# Bilan humain (règle validée par le propriétaire, 26 décembre 2026) : cinq morts ou plus, toujours « Alarmant » ; d'un à quatre, « Inquiétant »,
+# sauf guerre ou attentat, où l'avis du modèle reste. Lu dans le titre seul : un résumé rappelle souvent d'autres bilans.
+BILAN_ALARMANT = 5
+_UNITES = {m: n for n, m in enumerate("deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize".split(), 2)} | {"un": 1, "une": 1}
+_DIZAINES = {"vingt": 20, "trente": 30, "quarante": 40, "cinquante": 50, "soixante": 60, "cent": 100, "cents": 100, "mille": 1000,
+             "dizaine": 10, "dizaines": 20, "vingtaine": 20, "trentaine": 30, "cinquantaine": 50, "centaine": 100, "centaines": 200, "millier": 1000, "milliers": 2000}
+_MOT_NOMBRE = "|".join(sorted([*_UNITES, *_DIZAINES], key=len, reverse=True))
+_NOMBRE = rf"(?<![\w,.-])(\d{{1,3}}(?: \d{{3}})+|\d+|(?:{_MOT_NOMBRE})(?:(?:-| et | )(?:{_MOT_NOMBRE}))*)(?![\w,-])"
+_BILANS = [re.compile(_NOMBRE + r"(?: de| d')? (?:morts?|décès)(?! (?:à|a) \d)\b"),
+           re.compile(_NOMBRE + r"(?! (?:ans?|mois|jours?|semaines?|heures?)\b)(?: (?!et |après |dans )[\w'-]+){1,4} (?:tuée?s?|meurt|meurent|mort[es]*|décédée?s?)\b(?! (?:à|a) \d)"),
+           re.compile(r"\b(?:tue|tuent|tuant|tué|tuer) (?:au moins |plus de |près de |environ |quelque )?" + _NOMBRE)]
+_GUERRE = re.compile(r"\b(?:guerre|attentat|terroris|frappe|missile|drone|bombard|soldat|militaire|armee|casques bleus|houthi|kamikaze|otage|cessez-le-feu)")
+_RAPPEL = re.compile(r"\b(?:proces|verdict|juges?\b|condamn|hommage|commemor|anniversaire|ans apres|indemnis|rapport\b)")
+
+
+def bilan_morts(titre: str) -> int:
+    """Le nombre de morts annoncé par un titre ; 0 s'il n'en donne pas (« mort à 96 ans », « condamnée à mort »)."""
+    t = re.sub(r"[\u00a0\u202f]", " ", (titre or "").replace("’", "'")).lower()
+    def valeur(m: str) -> int:
+        if m[0].isdigit():
+            return int(m.replace(" ", ""))
+        return sum(_UNITES.get(x) or _DIZAINES.get(x, 0) for x in re.split(r"-| et | ", m))
+    return max((valeur(m) for motif in _BILANS for m in motif.findall(t)), default=0)
+
+
+def force_du_bilan(it: dict, force: int | None) -> int | None:
+    """La force d'une nouvelle inquiétante, corrigée par son bilan humain."""
+    titre = it.get("titre_fr") or it.get("titre") or ""
+    n = bilan_morts(titre)
+    if not n or _RAPPEL.search(_norm(titre)):
+        return force
+    if n >= BILAN_ALARMANT:
+        return 3
+    return 2 if force == 3 and not _GUERRE.search(_norm(f"{titre} {it.get('en_clair') or ''}")) else force
+
+
 def classer(fiches: list[dict], cache: dict | None = None, corrections: dict | None = None) -> int:
     """Pose `climat` ({sens, importance, facteur}) sur chaque fiche. Priorité : correction manuelle, puis avis du modèle (`cache`), puis mots-clés
     en secours. Une correction « neutre » retire le sujet du calcul. Renvoie le nombre de fiches classées."""
@@ -314,6 +350,9 @@ def classer(fiches: list[dict], cache: dict | None = None, corrections: dict | N
                 r = {**r, "sens": "off", "facteur": "fait violent"}
         else:
             r = _sens_mots_cles(it)
+        if r and r["sens"] == "off" and not it.get("climat_manuel"):
+            force = force_du_bilan(it, _force(r.get("force")))
+            r = {**r, "force": force} if force else r
         if r:
             r["importance"] = importance(it)
             it["climat"] = r
