@@ -34,6 +34,7 @@ FLUX = ROOT / "feed-reseaux.xml"
 ETAT = ROOT / "data" / "buffer.json"
 FICHES = ROOT / "data" / "reseaux.json"
 EDITION = "Scénario du jour"
+DECRYPTAGE = "Décryptage"
 CARROUSEL = ROOT / "carrousel.json"
 SITE = "https://lesscenarios.fr/"
 PARIS = ZoneInfo("Europe/Paris")
@@ -110,9 +111,11 @@ def images(e: dict) -> list[Path]:
 def reseaux_de(fiche: dict, jour: dt.date) -> tuple[str, ...]:
     """Les réseaux où va une entrée. Threads reçoit tout ; Instagram et Facebook, trois ou quatre publications par jour : le scénario à
     9 h, la météo le soir, et une ou deux actualités (`vitrine`) entre les deux (accord du
-    propriétaire, 25 décembre 2026). Une annonce s'y ajoute parfois."""
+    propriétaire, 25 décembre 2026). Une annonce ou l'article Décryptage du jour s'y ajoute (26 décembre 2026)."""
     meteo = str(fiche.get("id", "")).startswith("meteo-")
-    if "rang" in fiche or fiche.get("creneau") == "decryptage" or (meteo and jour.weekday() in JOURS_REEL):
+    if fiche.get("reseaux"):                        # Décryptage : seulement les réseaux où le sujet n'est pas encore passé
+        return tuple(r for r in RESEAUX if r in fiche["reseaux"])
+    if "rang" in fiche or (meteo and jour.weekday() in JOURS_REEL):
         return ("threads",)
     return RESEAUX
 
@@ -126,6 +129,15 @@ def heure_threads(maintenant: dt.datetime, envois: dict) -> str | None:
     local = maintenant.astimezone(PARIS)
     loin = [(h, m) for h, m in libres if all(abs(local.replace(hour=h, minute=m, second=0, microsecond=0) - i) >= dt.timedelta(hours=1) for i in instants)]
     return prochaine_heure(maintenant, prises, loin) or prochaine_heure(maintenant, prises, libres)
+
+
+def heure_decryptage(maintenant: dt.datetime, envois: dict) -> str | None:
+    """Pour l'article Décryptage : la première heure à une heure au moins des autres publications d'Instagram et Facebook, prévues comprises."""
+    local = maintenant.astimezone(PARIS)
+    a = lambda h, m: local.replace(hour=h, minute=m, second=0, microsecond=0)
+    instants = [dt.datetime.fromisoformat(f["quand"].replace("Z", "+00:00")) for f in envois.values() if "instagram" in f["reseaux"] or "facebook" in f["reseaux"]]
+    instants += [a(h, m) for h, m in HEURE_EDITION + VITRINE + [(19, 30)]]          # 19 h 30 : la météo du soir
+    return prochaine_heure(maintenant, set(), [(h, m) for h, m in HEURES if all(abs(a(h, m) - i) >= dt.timedelta(hours=1) for i in instants)])
 
 
 def prochaine_heure(maintenant: dt.datetime, prises: set[str], heures: list = HEURES) -> str | None:
@@ -246,7 +258,7 @@ def vitrine(envois: dict, liste: list[dict], fiches: dict, maintenant: dt.dateti
     local = maintenant.astimezone(PARIS)
     fiche_de = lambda e: fiches.get(e["guid"].removeprefix("reseaux-"), {})
     par_guid = {e["guid"]: e for e in liste}
-    scenario = [e["titre"] for e in liste if e["categorie"] == EDITION]
+    scenario = [e["titre"] for e in liste if e["categorie"] in (EDITION, DECRYPTAGE)]
     choix, prises = [], []
     for h, m in VITRINE:
         heure = local.replace(hour=h, minute=m, second=0, microsecond=0)
@@ -301,7 +313,7 @@ def envoyer(etat: dict, liste: list[dict], buffer, maintenant: dt.datetime, fich
             if len(permis[e["guid"]]) == 1:
                 quand = heure_threads(maintenant, envois)
             else:
-                quand = (prochaine_heure(maintenant, prises, HEURE_EDITION) if e["categorie"] == EDITION else None) or prochaine_heure(maintenant, prises)
+                quand = (heure_decryptage(maintenant, envois) if e["categorie"] == DECRYPTAGE else None) or (prochaine_heure(maintenant, prises, HEURE_EDITION) if e["categorie"] == EDITION else None) or prochaine_heure(maintenant, prises)
         fichiers = images(e)
         if not quand or not fichiers:
             erreurs.append(f"non envoyée ({'plus d’heure libre' if not quand else 'image absente'}) : {e['titre']}"[:200])

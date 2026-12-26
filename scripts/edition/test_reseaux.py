@@ -156,6 +156,12 @@ class FluxTest(unittest.TestCase):
         d = {"jour": "2026-12-24", "titre": "Guerre en Ukraine : pourquoi SpaceX bride Starlink", "chemin": "decryptages/t.html", "chapeau": "C",
              "domaine": "International", "credit": "A", "image": "absente.jpg"}
         self.assertEqual(r.ajouter_decryptage(etat, quand, lambda *_: self.fail("doublon"), [d]), [])
+        import tempfile
+        from unittest import mock
+        seul = {"a.jpg": {**etat["a.jpg"], "rang": 1}}                       # l'actualité n'est passée que sur Threads : l'article va sur les deux autres
+        with tempfile.TemporaryDirectory() as t, mock.patch.object(r, "DOSSIER", r.Path(t)):
+            [f] = r.ajouter_decryptage(seul, quand, lambda _d, f, _p: f.write_bytes(b"jpg"), [d])
+        self.assertEqual(seul[f.name]["reseaux"], ["facebook", "instagram"])
         self.assertEqual(len(etat), 1)
 
     def test_elargit_aux_importantes_et_un_seul_sujet_par_creneau(self):
