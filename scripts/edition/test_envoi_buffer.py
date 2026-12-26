@@ -147,7 +147,7 @@ class EnvoiTest(unittest.TestCase):
 
     def test_sur_threads_le_texte_du_scenario_garde_sa_question(self):
         e = {"titre": "T", "lien": "", "categorie": b.EDITION, "texte": "Enjeu.\n\nTrois suites possibles :\n" + "x" * 480 + "\n\nLaquelle ?"}
-        self.assertEqual(b.message(e, "threads"), "T\n\nEnjeu.\n\nLaquelle ?\n\nlesscenarios.fr")
+        self.assertEqual(b.message(e, "threads"), "T\n\nEnjeu.\n\nLaquelle\u00a0?\n\nlesscenarios.fr")
         self.assertIn("xxx", b.message(e, "facebook"))
 
     def test_le_reel_part_une_seule_fois_sur_deux_reseaux(self):

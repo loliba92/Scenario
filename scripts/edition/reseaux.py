@@ -109,7 +109,7 @@ def point_focal_de(it: dict) -> list | None:
         return None
 
 
-# Lieux reconnus dans un titre international : (étiquette, motif). L'étiquette dorée de l'image précise la rubrique « International ».
+# Lieux reconnus dans un titre international : (étiquette, motif). Sert à n'envoyer qu'un sujet par lieu à chaque créneau.
 LIEUX: list[tuple[str, str]] = [
     ("Israël", r"isra[ëe]l|isra[ée]lien"), ("Gaza", r"\bgaza\b"), ("Cisjordanie", r"cisjordanie"), ("Liban", r"\bliban"),
     ("Iran", r"\biran"), ("Syrie", r"\bsyri"), ("Yémen", r"y[ée]m[ée]n"), ("Irak", r"\birak"), ("Turquie", r"turquie|turc\b|turque"),
@@ -129,6 +129,14 @@ LIEUX: list[tuple[str, str]] = [
     ("Soudan", r"soudan"), ("Éthiopie", r"[ée]thiopi|addis"), ("Somalie", r"somali"), ("RD Congo", r"\brdc\b|congo"), ("Nigeria", r"nig[ée]ria"),
     ("Afrique du Sud", r"afrique du sud|sud-africain"), ("Maroc", r"\bmaroc|marocain"), ("Algérie", r"alg[ée]ri"), ("Égypte", r"[ée]gypt"),
     ("Mali", r"\bmali\b|sahel"), ("ONU", r"\bonu\b|nations unies|unicef"),
+    ("Tchad", r"\btchad"), ("Niger", r"\bniger\b|nig[ée]rien"), ("Burkina Faso", r"burkina"), ("Cameroun", r"cameroun"), ("Sénégal", r"s[ée]n[ée]gal"),
+    ("Côte d'Ivoire", r"c[ôo]te d.ivoire|ivoirien"), ("Kenya", r"\bkenya"), ("Ouganda", r"ougand"), ("Rwanda", r"rwand"), ("Mozambique", r"mozambi"),
+    ("Madagascar", r"madagascar|malgache"), ("Libye", r"\bliby"), ("Tunisie", r"tunisi"), ("Finlande", r"finland"), ("Suède", r"\bsu[èe]de\b|su[ée]dois"),
+    ("Norvège", r"norv[èée]g"), ("Danemark", r"danemark|danois"), ("Groenland", r"gro[ëe]nland"), ("Pays-Bas", r"pays-bas|n[ée]erlandais"),
+    ("Portugal", r"portug"), ("Autriche", r"autrich"), ("Roumanie", r"roumani|roumain"), ("Moldavie", r"moldav"), ("Arménie", r"arm[ée]ni"),
+    ("Azerbaïdjan", r"azerba[ïi]djan"), ("Équateur", r"\b[ée]quat(?:eur\b|orien)"), ("Pérou", r"\bp[ée]rou|p[ée]ruvien"), ("Chili", r"\bchili"),
+    ("Afghanistan", r"afghan|\bkaboul"), ("Thaïlande", r"tha[ïi]land"), ("Malaisie", r"malaisi"), ("Népal", r"\bn[ée]pal"), ("Sri Lanka", r"sri lanka"),
+    ("Nouvelle-Zélande", r"nouvelle-z[ée]lande|n[ée]o-z[ée]landais"),
 ]
 
 
@@ -142,7 +150,7 @@ def lieu_de(it: dict) -> str:
 
 
 def etiquette_de(it: dict) -> str:
-    """Étiquette dorée d'une image internationale, pour préciser « International » : le thème du sujet quand c'est un vrai thème
+    """Le sujet d'une nouvelle (un seul par créneau) : le thème du sujet quand c'est un vrai thème
     durable de la page (« Proche-Orient », « Ukraine et Russie » : même mot que sur la page), sinon le lieu (« Serbie »). Un fait
     isolé n'est pas un thème : il n'a que son lieu. Les thèmes trop larges (« Climat et météo », culture, sport) ne servent pas."""
     theme = it.get("theme") or ""
@@ -175,13 +183,11 @@ def resume_de(it: dict) -> str:
 
 
 def donnees_image(it: dict) -> dict:
-    """Données de l'image d'une actualité : titre court (ou titre de la page), phrase d'explication, rubrique en blanc en haut à gauche,
-    étiquette dorée `tag` : le thème (ou le lieu pour l'international)."""
-    theme = it.get("theme") if it.get("theme") in THEMES_DURABLES else ""
-    precis = etiquette_de(it) if a.zone_de(it) == "international" else theme     # en France : le thème seul, jamais un lieu
-    rubrique = a.nom_domaine(it)
+    """Données de l'image d'une actualité : titre court (ou titre de la page), phrase d'explication, et au-dessus du titre l'étiquette dorée
+    `tag` : toujours la zone et le domaine, « Monde · Politique » (propriétaire, 26 décembre 2026 : elle manquait quand aucun lieu n'était
+    reconnu). En blanc en haut à gauche, le type de publication, comme « Décryptage » ou « Scénario du jour »."""
     return {"style": "actu", "title": it.get("titre_court") or it.get("titre_fr") or it["titre"], "resume": resume_de(it),
-            "rubrique": rubrique, "tag": precis, "credit": it.get("image_source") or "", "focus": point_focal_de(it),
+            "rubrique": RUBRIQUE_ACTU, "tag": a.nom_domaine(it), "credit": it.get("image_source") or "", "focus": point_focal_de(it),
             "deces": est_hommage(it)}
 
 
@@ -841,6 +847,7 @@ def ajouter_edition(etat: dict, jour: str, generer=None, feed: Path = FEED_EDITI
     return fichier
 
 
+RUBRIQUE_ACTU = "L'actualité"
 RUBRIQUE_DECRYPTAGE = "Décryptage"
 
 

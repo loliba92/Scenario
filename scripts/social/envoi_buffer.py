@@ -27,6 +27,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from typo_fr import fr  # noqa: E402  (même dossier)
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "edition"))
@@ -87,7 +88,7 @@ def message(e: dict, reseau: str, credit: str = "") -> str:
            "threads": "lesscenarios.fr"}[reseau]
     if credit:
         fin += "\n\n" + couper(f"Photos\u00a0: {credit}", 160 if reseau == "threads" else 600)
-    corps = f"{e['titre']}\n\n{e['texte']}".strip()
+    corps = fr(f"{e['titre']}\n\n{e['texte']}".strip())
     if e["categorie"] == EDITION and len(corps) + len(fin) + 2 > LIMITES[reseau]:        # Threads : les trois suites se lisent sur les images
         corps = "\n\n".join(p for p in corps.split("\n\n") if not p.startswith(("Trois suites possibles", "Les trois suites possibles")))
     return f"{couper(corps, LIMITES[reseau] - len(fin) - 2)}\n\n{fin}"
