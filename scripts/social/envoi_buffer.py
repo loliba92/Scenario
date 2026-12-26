@@ -38,7 +38,8 @@ CARROUSEL = ROOT / "carrousel.json"
 SITE = "https://lesscenarios.fr/"
 PARIS = ZoneInfo("Europe/Paris")
 VITRINE = [(12, 30), (17, 30)]                   # Instagram et Facebook : une actualité à chacune de ces heures (programme validé par le propriétaire, 25 décembre 2026)
-AVANCE = dt.timedelta(hours=3)                   # choisie au dernier passage avant l'heure, parmi tout ce qui est arrivé depuis le matin
+AVANCE = {(12, 30): dt.timedelta(hours=6), (17, 30): dt.timedelta(hours=3)}      # choisie au passage de 7 h pour midi, de 15 h pour le soir (aucun passage sûr entre 7 h et 13 h)
+RETARD = dt.timedelta(hours=2)                   # rien de choisi à temps : le passage suivant la rattrape, à la prochaine heure libre (26 décembre 2026)
 ATTENTE_MAX = 10                                 # offre gratuite de Buffer : dix publications en attente par réseau
 QUOTA_BAS = 300                                  # et 3 000 appels sur trente jours : alerte quand il en reste moins
 HEURES = [(9, 0), (10, 0), (11, 0), (12, 0), (13, 0), (14, 0), (15, 0), (15, 30), (16, 0), (17, 0), (18, 0), (19, 7), (20, 0),
@@ -253,7 +254,7 @@ def vitrine(envois: dict, liste: list[dict], fiches: dict, maintenant: dt.dateti
         deja = next((g for g in envois if g.endswith(suffixe)), None)
         if deja:                                             # déjà choisie : elle ne revient ici que pour un réseau qui l'a refusée
             e = par_guid.get(deja.removesuffix(suffixe))
-        elif MARGE <= heure - local <= AVANCE:
+        elif -RETARD <= heure - local <= AVANCE[(h, m)]:
             libres = [e for e in liste if fiche_de(e).get("phare") and e["quand"].astimezone(PARIS).date() == local.date()
                       and not any(e["guid"] == p["guid"] or fiche_de(e).get("sujet") and fiche_de(e).get("sujet") == fiche_de(p).get("sujet")
                                   or meme_affaire(e["titre"], p["titre"]) for p in prises)
