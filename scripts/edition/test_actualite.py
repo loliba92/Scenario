@@ -1265,6 +1265,38 @@ class DoublonsTest(unittest.TestCase):
         a.controle_fixe(d, lambda *_: None)
         self.assertEqual((x.get("incoherent"), y["incoherent"]), (None, "ne rapporte aucun fait"))      # y quitte le site
 
+    def test_une_nouvelle_dementie_par_une_plus_recente_est_retiree(self):
+        f = lambda i, titre, h: {"id": i, "titre": titre, "titre_fr": titre, "note": 4, "date": "2026-12-26", "recent": f"2026-12-26T{h}:00:00+00:00",
+                                 "medias": ["A"], "liens": [{"source": "A", "titre": titre, "url": f"https://a.fr/{i}"}]}
+        x, y = f("tient", "La trêve de Noël tient en Ukraine", "02"), f("frappes", "Des frappes à Kiev après la trêve de Noël", "05")
+        z = f("autre", "Un séisme frappe le Chili", "06")
+        d = {"genere_le": "2026-12-26", "jours": {"2026-12-26": [x, y, z]}}
+        appels = []
+        def reponse(p):
+            appels.append(p)
+            return {"depassees": [{"ancienne": "tient", "recente": "frappes"}, {"ancienne": "frappes", "recente": "tient"},      # l'inverse : refusé
+                                  {"ancienne": "frappes", "recente": "autre"}, "n'importe quoi"]}                              # autre sujet : refusé
+        self.assertEqual(a.retirer_depassees(d, reponse, lambda *_: None), 1)
+        self.assertEqual((x["doublon_de"], x["depassee"], y.get("doublon_de"), len(y["liens"])), ("frappes", True, None, 1))
+        self.assertFalse(a.est_suite(y, a._rangs_suite({"jours": {"2026-12-25": [x], "2026-12-26": [y]}})))      # elle garde sa place de nouveauté
+        self.assertEqual((a.retirer_depassees(d, reponse, lambda *_: None), len(appels)), (0, 1))      # rien de nouveau : pas de second appel payant
+
+    def test_l_accueil_montre_les_nouvelles_du_jour_avant_celles_d_hier(self):
+        f = lambda i, titre, jour, note: {"id": i, "titre": titre, "titre_fr": titre, "en_clair": "Un fait.", "note": note, "date": jour, "recent": f"{jour}T08:00:00+00:00",
+                                          "domaine": "international", "medias": ["A"], "liens": [{"source": "A", "titre": titre, "url": f"https://a.fr/{i}"}]}
+        hier, jour = "2026-12-25", "2026-12-26"
+        veto = f("veto", "Trump renonce au veto sur les puces", jour, 5)                                         # déjà montré hier, repris aujourd'hui
+        d = {"genere_le": jour, "jours": {hier: [dict(veto, date=hier)], jour: [
+            veto, f("soir", "Une loi adoptée en France sur la cybersécurité", hier, 4), f("cuba", "Un navire américain près de Cuba", jour, 4),
+            f("ski", "Kim inaugure une station de ski", jour, 1), f("alpine", "Alpine rappelle des voitures électriques", jour, 2)]}}
+        self.assertEqual([i["id"] for i in a.tete_du_jour(d, 5)], ["cuba", "alpine", "soir", "ski", "veto"])
+
+    def test_la_photo_suit_le_titre(self):
+        gardee = {"id": "photo-pape", "titre_fr": "Le pape prie", "image": "https://a.fr/pape.jpg", "recent": "2026-12-25T10:00:00+00:00"}
+        neuf = {"id": "n", "titre_fr": "La trêve tient", "en_clair": "Elle tient.", "image": "https://b.fr/front.jpg", "image_source": "B", "recent": "2026-12-26T02:00:00+00:00"}
+        a._rafraichir_date(gardee, neuf)
+        self.assertEqual((gardee["titre_fr"], gardee["image"], gardee["image_source"]), ("La trêve tient", "https://b.fr/front.jpg", "B"))
+
     def test_une_fiche_sans_resume_est_relue_aussi(self):
         j = {"id": "j", "titre": "JOURNAL DE 7H, du samedi 26 décembre", "medias": ["France Culture"], "liens": []}
         h = {"id": "h", "titre": "Nos meilleurs profils de 2026", "titre_fr": "Nos meilleurs profils de 2026", "medias": [], "liens": []}

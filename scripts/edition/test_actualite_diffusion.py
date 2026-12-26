@@ -53,7 +53,7 @@ class AccueilTest(unittest.TestCase):
         """Avant : l'accueil limitait à 2 par rubrique, la page à 3 ; la 3e actualité de la page (12 décembre) manquait à l'accueil."""
         donnees_ = donnees(item("a", 5), item("b", 5), item("x", 5), item("c", 4, "sport"), item("e", 3, "economie-entreprises"),
                            item("f", 2, "culture-divertissement"), item("g", 1, "tech-numerique"))
-        page = [it["id"] for it in d.a.les_du_jour(donnees_)[0]]
+        page = [it["id"] for it in d.a.semaine_affichee(donnees_)[0]]
         bloc = d.bloc_accueil(donnees_)
         import re
         self.assertEqual(re.findall(r'#n-([\w-]+)"', bloc), page[:3])
@@ -70,7 +70,7 @@ class AccueilTest(unittest.TestCase):
                           recent=f"2026-12-0{hasard.randint(6, 7)}T{hasard.randint(10, 23)}:00:00Z", une=(hasard.random() < 0.1))
                      for n in range(hasard.randint(3, 25))]
             donnees_ = donnees(*items)
-            page = [it["id"] for it in d.a.les_du_jour(donnees_)[0]]
+            page = [it["id"] for it in d.a.semaine_affichee(donnees_)[0]]
             bloc = d.bloc_accueil(donnees_)
             if bloc:
                 self.assertEqual(re.findall(r'#n-([\w-]+)"', bloc), page[:3], f"essai {essai}")
