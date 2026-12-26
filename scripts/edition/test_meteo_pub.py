@@ -63,13 +63,27 @@ class ContenuTest(unittest.TestCase):
         zone, vus = {"off": [[str(n), t] for n, t in enumerate(noms)], "on": []}, [{"id": "5", "titre": noms[5]}]
         x = {"nom": "France", "titres": m._nouvelles(zone, par_id, vus)}
         self.assertEqual([t["id"] for t in x["titres"]], ["0"])                       # une seule grande nouvelle encore jamais montrée
-        x["reserve"] = m.reserve_france(zone, par_id, vus)
+        x["reserve"] = m.reserve(zone, par_id, vus)
         self.assertEqual([t["id"] for t in x["reserve"]], ["4", "3", "2", "1"])       # la 5 est déjà parue : elle ne revient pas
         for t in x["reserve"][1:] + x["titres"]:
             t["photo"] = "data:,"
         with mock.patch.object(m.banque_photos, "choisir", lambda *a, **k: None), mock.patch.object(m.reseaux, "meilleure_photo", lambda *a, **k: None):
             m.telecharger({"tuiles": [x]}, Path("."))
         self.assertEqual({t["id"] for t in x["titres"]}, {"0", "1", "2", "3"})        # quatre, toutes avec leur photo
+
+    def test_jamais_de_carte_sans_photo(self):
+        """26 décembre 2026 : la frappe au Yémen est partie sans image dans la page Monde."""
+        from unittest import mock
+        par_id = {str(n): {"id": str(n), "titre": t, "note": 2, "medias": ["x"] * n} for n, t in enumerate(("Séisme Chili", "Vote Kenya", "Grève Corée", "Incendie Brésil", "Mine Inde"))}
+        zone = {"off": [[k, x["titre"]] for k, x in par_id.items()], "on": []}
+        reserve = m.reserve(zone, par_id, [], medias_min=m.MEDIAS_RESERVE)
+        self.assertEqual([t["id"] for t in reserve], ["4", "3"])
+        for t in reserve:
+            t["photo"] = "data:,"
+        x = {"nom": "Monde", "titres": [{"id": "y", "sens": "off", "titre": "Yémen"}, {"id": "o", "sens": "on", "titre": "Onu", "photo": "data:,"}], "reserve": reserve}
+        with mock.patch.object(m.banque_photos, "choisir", lambda *a, **k: None), mock.patch.object(m.reseaux, "meilleure_photo", lambda *a, **k: None):
+            m.telecharger({"tuiles": [x]}, Path("."))
+        self.assertEqual([t["id"] for t in x["titres"]], ["4", "3", "o"])
 
     def test_les_domaines_restants_tiennent_sur_une_page(self):
         zone = {"g": 1, "i": "x", "t": "Tempête", "s": 10, "v": 0, "titres": []}

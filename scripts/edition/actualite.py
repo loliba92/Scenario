@@ -397,7 +397,7 @@ def est_direct(titre: str) -> bool:
 
 # Médias dont la photo ne se charge pas de façon fiable chez le lecteur (signalé par le propriétaire) : l'article reste cité,
 # la carte prend la photo d'un autre média du sujet. Ajouter un domaine ici suffit à l'écarter.
-PHOTOS_ECARTEES = ("japantimes.co.jp",)
+PHOTOS_ECARTEES = ("japantimes.co.jp", "investing.com")     # Investing.com : photos passe-partout sans rapport (des graines pour une frappe au Yémen, 26 décembre 2026)
 
 
 @functools.lru_cache(maxsize=1)
@@ -799,6 +799,78 @@ def relire_titres(donnees: dict, appel=None, journal=print) -> int:
             it["titre_relu"] = marque(it)
     journal(f"Titres relus : {len(a_faire)}, corrigés : {corriges}")
     return corriges
+
+
+def deja_parus(it: dict, donnees: dict, editions: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    """(date, titre) de ce que le site a déjà publié sur ce sujet, trois jours avant la fiche ou plus : éditions des six dernières semaines et
+    actualités gardées. Au moins deux mots significatifs en commun, sans compter les mots courants."""
+    jour, mots = date_iso(it.get("date") or donnees["genere_le"]), mots_cles(it.get("titre_fr") or it["titre"]) - MOTS_COURANTS
+    fin, debut = (jour - dt.timedelta(days=3)).isoformat(), (jour - dt.timedelta(days=42)).isoformat()
+    connus = [(d, t) for t, d in editions] + [(j, x.get("titre_fr") or x["titre"]) for j, items in donnees["jours"].items() for x in items
+                                              if not x.get("incoherent") and not x.get("doublon_de")]
+    proches = [(len(mots & mots_cles(t)), d, t) for d, t in connus if debut <= d <= fin]
+    return [(d, t) for n, d, t in sorted(proches, reverse=True) if n >= 2][:4]
+
+
+def prompt_anciens(lot: list[tuple[dict, list]]) -> str:
+    blocs = "\n\n".join(f"[{it['id']}]\nTitre : {it.get('titre_fr') or it['titre']}\nRésumé : {it.get('en_clair') or '(aucun)'}\nArticles du jour :\n{textes_sources(it)}\n"
+                        "Déjà publié chez nous :\n" + "\n".join(f"- {d} : {t}" for d, t in connus) for it, connus in lot)
+    return (
+        "Tu es chef d'édition d'un journal. La page montre les nouvelles du jour. Une analyse publiée aujourd'hui sur un événement déjà raconté il y a "
+        "plusieurs jours n'est pas une nouvelle.\n\nPour chaque fiche, compare le titre à la liste « Déjà publié chez nous » :\n"
+        "- \"ancien\" : true si l'événement annoncé par le titre est le MÊME que celui d'une ligne déjà publiée (même élection, même accident, même décision) "
+        "et que les articles du jour n'apportent aucun fait nouveau : ils l'analysent, l'expliquent ou le comparent ;\n"
+        "- false si le titre annonce autre chose que la ligne déjà publiée : une suite (les corps rapatriés après une attaque, un procès après une arrestation), "
+        "un événement qui se répète (un nouveau blocage, une nouvelle frappe), un bilan, un vote, une déclaration, un chiffre ; ou si le sujet est seulement voisin. "
+        "En cas de doute, false.\n\n"
+        "Réponds par un JSON : {\"items\": [{\"id\": \"...\", \"ancien\": false, \"raison\": \"en dix mots\"}]}, l'id recopié à l'identique.\n\nFICHES :\n" + blocs)
+
+
+def ecarter_anciens(donnees: dict, appel=None, journal=print, editions=None, confirmer=None) -> int:
+    """Une nouvelle du jour raconte un fait du jour (propriétaire, 26 décembre 2026 : deux analyses de l'élection de Saxe-Anhalt, vieille de dix
+    jours, étaient devenues « L'AfD remporte une élection »). Seules les fiches dont le sujet est déjà paru chez nous sont soumises au modèle,
+    une fois chacune ; une fiche n'est écartée que si un second modèle le confirme. Renvoie le nombre de fiches écartées."""
+    editions = editions_du_registre() if editions is None else editions
+    lot = []
+    for it in donnees["jours"].get(donnees["genere_le"], []):
+        if it.get("incoherent") or it.get("doublon_de") or it.get("ancien_relu") == (it.get("titre_fr") or it["titre"])[:60]:
+            continue
+        if connus := deja_parus(it, donnees, editions):
+            lot.append((it, connus))
+    if not lot:
+        return 0
+    if appel is None:
+        cle = os.environ.get("OPENROUTER_API_KEY")
+        if not cle:
+            return 0
+        appel, confirmer = _appel_modele(MODELE_VERIF, cle), _appel_modele(MODELE_DOUBLONS, cle)
+    ecartees = 0
+    for debut in range(0, len(lot), LOT):
+        morceau = lot[debut:debut + LOT]
+        try:
+            par_id = {str(e.get("id")): e for e in elements_reponse(appel(prompt_anciens(morceau)))}
+        except Exception as err:        # noqa: BLE001 — jamais bloquant : relues au passage suivant
+            journal(f"Faits anciens : lot ignoré ({type(err).__name__})")
+            continue
+        soupcons = [(it, c) for it, c in morceau if (par_id.get(it["id"]) or {}).get("ancien") is True]
+        if soupcons and confirmer:
+            try:
+                avis = {str(e.get("id")): e for e in elements_reponse(confirmer(prompt_anciens(soupcons)))}
+            except Exception as err:        # noqa: BLE001 — sans confirmation, rien n'est écarté : relu au passage suivant
+                journal(f"Faits anciens : confirmation impossible ({type(err).__name__})")
+                avis = {}
+            par_id.update({it["id"]: avis.get(it["id"]) for it, _ in soupcons})
+        for it, _ in morceau:
+            e = par_id.get(it["id"])
+            if not e:
+                continue
+            it["ancien_relu"] = (it.get("titre_fr") or it["titre"])[:60]
+            if e.get("ancien") is True:
+                journal(f"Écartée, fait déjà raconté il y a plusieurs jours : {(it.get('titre_fr') or it['titre'])[:90]} ({str(e.get('raison'))[:80]})")
+                ecarter_fiche(it, "fait ancien, déjà raconté")
+                ecartees += 1
+    journal(f"Faits anciens : {len(lot)} fiche(s) comparée(s), {ecartees} écartée(s)")
+    return ecartees
 
 
 MOTS_EN = {"the", "of", "in", "to", "and", "for", "on", "with", "by", "at", "after", "as", "from", "is", "are", "was", "new",
@@ -4175,6 +4247,7 @@ def main(argv=None) -> int:
         n = etape_sans_bloquer("Explications", expliquer, donnees)      # à chaque passage : une carte nouvelle n'est jamais montrée brute
         print(f"Explications obtenues : {n or 0}")
         etape_sans_bloquer("Relecture des titres", relire_titres, donnees)      # après les explications : le résumé sert à corriger le titre
+        etape_sans_bloquer("Faits anciens", ecarter_anciens, donnees)
         etape_sans_bloquer("Zone et domaine", classer_nouvelles, donnees)
         import quiz_ia                       # à chaque passage : trois questions (facile, moyen, difficile) par actualité importante nouvelle
         etape_sans_bloquer("Quiz", quiz_ia.mettre_a_jour, donnees)

@@ -50,6 +50,7 @@ PAR_SENS = 2                 # nouvelles inquiétantes, puis rassurantes, au plu
 MIN_PAR_PAGE = 3             # en dessous, les nouvelles de la zone rejoignent la page commune « Et aussi »
 MAX_PAR_PAGE = 4
 RESERVE = 8                  # nouvelles françaises de réserve, pour que la page France en ait toujours quatre
+MEDIAS_RESERVE = 3           # page Monde : une nouvelle de réserve est reprise par trois médias au moins
 CANDIDATES = 4               # nouvelles essayées pour chaque domaine de la page commune : seules celles qui ont une photo y entrent
 
 
@@ -89,13 +90,11 @@ def telecharger(c: dict, dossier: Path) -> None:
             titres[n]["photo"] = _data(f, "image/jpeg")
     with ThreadPoolExecutor(6) as fils:
         list(fils.map(une, range(len(titres))))
-    for x in c["tuiles"]:                   # la page France est complétée à quatre : les nouvelles illustrées d'abord
+    for x in c["tuiles"]:                   # chaque page est complétée à quatre : les nouvelles illustrées d'abord
         if x.get("reserve"):
             x["titres"] = sorted(sorted(x["titres"] + x.pop("reserve"), key=lambda t: not t.get("photo"))[:MAX_PAR_PAGE], key=lambda t: t["sens"] == "on")
-    for x in c["tuiles"]:                   # une nouvelle restée sans photo laisse sa place, si la page en garde assez
-        illustrees = [t for t in x["titres"] if t.get("photo")]
-        if len(illustrees) >= MIN_PAR_PAGE:
-            x["titres"] = illustrees
+    for x in c["tuiles"]:                   # jamais de carte sans photo (propriétaire, 26 décembre 2026) : la réserve a pris la place ; sinon, page « Et aussi »
+        x["titres"] = [t for t in x["titres"] if t.get("photo")]
 
 
 # Ce qui ne fait pas la météo d'une zone : faits divers sordides, revues de presse et infographies (titres sans information propre).
@@ -141,14 +140,15 @@ def _nouvelles(domaine: dict, par_id: dict, vus: list[dict]) -> list[dict]:
     return liste
 
 
-def reserve_france(domaine: dict, par_id: dict, vus: list[dict]) -> list[dict]:
+def reserve(domaine: dict, par_id: dict, vus: list[dict], medias_min: int = 0) -> list[dict]:
     """La France a toujours sa page de quatre nouvelles (demande du propriétaire, 25 décembre 2026 : elle manquait au carrousel, ses grandes
     nouvelles étant déjà parues). Voici de quoi la compléter : ses autres nouvelles, même secondaires, jamais déjà montrées, les plus
-    importantes puis les plus reprises d'abord. `telecharger` y puise jusqu'à MAX_PAR_PAGE."""
+    importantes puis les plus reprises d'abord. `telecharger` y puise jusqu'à MAX_PAR_PAGE. Le Monde en a une aussi (26 décembre 2026 : une
+    nouvelle sans photo n'avait pas de remplaçante), mais seulement avec des nouvelles reprises par plusieurs médias (`medias_min`)."""
     poids = lambda x: (-(par_id[x[1]].get("note") or 0), -len(par_id[x[1]].get("medias") or []))
     liste = []
     for sens, ident, titre in sorted(((s, i, t) for s in ("off", "on") for i, t in domaine[s] if i in par_id), key=poids):
-        if len(liste) < RESERVE and not reseaux.a.sans_sujet(par_id[ident]) and not ECARTES.search(titre) and not _connue(ident, titre, vus):
+        if len(liste) < RESERVE and len(par_id[ident].get("medias") or []) >= medias_min and not reseaux.a.sans_sujet(par_id[ident]) and not ECARTES.search(titre) and not _connue(ident, titre, vus):
             liste.append({"id": ident, "sens": sens, "titre": titre, "deces": reseaux.est_hommage(par_id[ident]), "fiche": par_id[ident], **_photo_de_presse(par_id[ident])})
             vus.append(liste[-1])
     return liste
@@ -181,7 +181,7 @@ def page_commune(c: dict) -> list[dict]:
             par_domaine.setdefault(t["domaine"], []).append(t)
     tour = [t for rang in range(CANDIDATES) for liste in par_domaine.values() for t in liste[rang:rang + 1]][:MAX_PAR_PAGE]
     ordre = list(par_domaine)
-    return sorted(tour, key=lambda t: ordre.index(t["domaine"])) if len(tour) > 1 else []
+    return sorted(tour, key=lambda t: ordre.index(t["domaine"])) if len(tour) >= MIN_PAR_PAGE else []
 
 
 def contenu(donnees: dict, histo: dict) -> dict | None:
@@ -199,7 +199,10 @@ def contenu(donnees: dict, histo: dict) -> dict | None:
     tuiles = [{"nom": NOMS.get(c, noms[c]), **{k: domaines[c].get(k) for k in ("g", "i", "t", "s", "v")},
                "titres": _nouvelles(domaines[c], par_id, vus)} for c in climat_page.tuiles(domaines) if c in domaines]
     france = next(x for x in tuiles if x["nom"] == noms["france"])
-    france["reserve"] = reserve_france(domaines["france"], par_id, vus)
+    france["reserve"] = reserve(domaines["france"], par_id, vus)
+    for c, x in zip([c for c in climat_page.tuiles(domaines) if c in domaines], tuiles):
+        if c == "international":
+            x["reserve"] = reserve(domaines[c], par_id, vus, medias_min=MEDIAS_RESERVE)
     restants = [c for c, _ in climat_page.DOMAINES_METEO if NOMS.get(c, noms[c]) not in {x["nom"] for x in tuiles}]
     return {"jour": f"{JOURS[d.weekday()]} {'1er' if d.day == 1 else d.day} {MOIS[d.month - 1]}", "score": general["score"], "raison": climat.raison(general),
             "tuiles": tuiles, "autres": _autres(donnees, restants, noms, vus),

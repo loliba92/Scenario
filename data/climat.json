@@ -741,7 +741,7 @@
   "2026-12-26": {
    "score": 30,
    "etiquette": "Inquiétant",
-   "nb": 60,
+   "nb": 55,
    "cote": "off",
    "facteurs": [
     {
@@ -749,21 +749,21 @@
      "titre": "Des frappes de missiles signalées à Kiev juste après la trêve de Noël",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 6
     },
     {
      "id": "au-tchad-une-attaque-de-boko-haram-fait-56-morts-dans-les-ra",
      "titre": "Au Tchad, une attaque de Boko Haram tue 56 militaires et en blesse 150",
      "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 4
+     "facteur": "attaque",
+     "part": 5
     },
     {
      "id": "droits-de-douane-la-chine-et-les-etats-unis-prolongent-leur-",
      "titre": "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet",
      "sens": "on",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 6
     }
    ],
    "cotes": {
@@ -779,12 +779,12 @@
     ]
    },
    "sur": 10,
-   "inquietent": 39,
+   "inquietent": 35,
    "rassurent": 3,
    "temps": [
-    14,
-    25,
-    18,
+    12,
+    23,
+    17,
     3,
     0
    ],
