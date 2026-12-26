@@ -26,6 +26,10 @@ class OndesTest(unittest.TestCase):
     def test_le_dessin_reste_leger_sur_le_site(self):
         self.assertLess(len(p.sept_jours({"genere_le": "2026-12-24"}, HISTO)), 50_000)
 
+    def test_une_meme_note_est_a_la_meme_hauteur(self):
+        zones = lambda *n: [{"nom": "z", "points": [("lundi", 30)] * 3 + [("jeudi", 50)] * 3 + [("dimanche", g)]} for g in n]
+        self.assertEqual(ondes.dessin(zones(36, 40, 44)), ondes.dessin(zones(40, 40, 40)))      # trois « 4 »
+
     def test_autant_de_fils_que_demande(self):
         zones = ondes.zones("2026-12-24", HISTO, PAR_JOUR)
         self.assertEqual(ondes.dessin(zones, fils=5).count('stroke="rgb('), 5)

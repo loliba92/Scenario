@@ -8971,7 +8971,9 @@
     "titre_relu": "18d9b376f1",
     "zone": "international",
     "classe": 1,
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "missile-strikes-reported-in-kyiv-moments-after-christmas-cea",
+    "depassee": true
    },
    {
     "id": "holiday-travel-faces-major-chaos-and-temporary-ceasefire-beg",
@@ -10087,7 +10089,9 @@
      "https://www.ledevoir.com/monde/europe/1034816/ukraine-russie-accusent-avoir-viole-cessez-feu-noel"
     ],
     "titre_court": "La trêve de Noël tient malgré des violations",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "missile-strikes-reported-in-kyiv-moments-after-christmas-cea",
+    "depassee": true
    },
    {
     "id": "pope-leo-on-christmas-eve-appeals-for-unity-in-complicated-w",
@@ -50623,5 +50627,6 @@
    }
   ]
  },
- "doublons_vus": "77a4cc053a55"
+ "doublons_vus": "77a4cc053a55",
+ "depassees_vues": "c246979ecb79"
 }

@@ -256,3 +256,10 @@ Coût à relever sur OpenRouter après une journée complète ; il compte dans l
 
 `google/gemini-3.7-flash` (`OPENROUTER_MODEL_THEME`, `scripts/edition/enrichir_banque.py`) : un avis par photo nouvelle, neuf au plus par thème, seulement quand un passage
 est lancé à la main pour des thèmes choisis.
+
+## Nouvelles dépassées (26 décembre 2026)
+
+`actualite.py`, `retirer_depassees()` : une nouvelle qu'une plus récente rend fausse (« La trêve tient », puis des frappes juste après la trêve)
+quitte tous les écrans. Modèle : `google/gemini-3.7-flash` (constante `MODELE_DEPASSEES`), un appel par passage au plus, sur les nouvelles de note 3
+et plus des dernières 24 heures ; environ 0,0035 $ par appel. Essai sur le cas réel : Gemini juste 5 fois sur 5 ; `deepseek/deepseek-v4-flash`
+a oublié la contradiction une fois sur trois et en a inventé une.

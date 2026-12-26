@@ -687,9 +687,9 @@
    "variation": -4
   },
   "2026-12-25": {
-   "score": 41,
+   "score": 37,
    "etiquette": "Inquiétant",
-   "nb": 52,
+   "nb": 50,
    "cote": "off",
    "facteurs": [
     {
@@ -697,7 +697,7 @@
      "titre": "Trump dit qu'il décidera dans les prochaines semaines d'une intervention militaire contre Cuba",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 6
+     "part": 7
     },
     {
      "id": "rdc-au-moins-115-morts-et-12-disparus-apres-des-pluies-diluv",
@@ -711,7 +711,7 @@
      "titre": "Cancer du pancréas : Emmanuel Macron annonce un accès accéléré au médicament Rasonque en France",
      "sens": "on",
      "facteur": "avis du modèle",
-     "part": 3
+     "part": 4
     }
    ],
    "cotes": {
@@ -728,20 +728,20 @@
    },
    "sur": 10,
    "inquietent": 28,
-   "rassurent": 11,
+   "rassurent": 9,
    "temps": [
     10,
     18,
     13,
-    11,
+    9,
     0
    ],
-   "variation": 1
+   "variation": -3
   },
   "2026-12-26": {
-   "score": 37,
+   "score": 34,
    "etiquette": "Inquiétant",
-   "nb": 61,
+   "nb": 59,
    "cote": "off",
    "facteurs": [
     {
@@ -749,21 +749,21 @@
      "titre": "SpaceX reconnaît avoir limité Starlink en Ukraine pour un usage militaire non autorisé",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 6
     },
     {
      "id": "missile-strikes-reported-in-kyiv-moments-after-christmas-cea",
      "titre": "Des frappes de missiles signalées à Kiev juste après la trêve de Noël",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 6
     },
     {
      "id": "droits-de-douane-la-chine-et-les-etats-unis-prolongent-leur-",
      "titre": "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet",
      "sens": "on",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 6
     }
    ],
    "cotes": {
@@ -775,20 +775,20 @@
     "on": [
      "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet",
      "L'Ukraine et ses alliés appellent la Russie à prolonger la trêve de Noël jusqu'en janvier",
-     "La trêve de Noël entre la Russie et l'Ukraine tient malgré des violations"
+     "Nucléaire : pourquoi EDF et Orano signent un chèque record à 10 milliards d’euros"
     ]
    },
    "sur": 10,
    "inquietent": 34,
-   "rassurent": 11,
+   "rassurent": 9,
    "temps": [
     15,
     19,
     16,
-    11,
+    9,
     0
    ],
-   "variation": -4
+   "variation": -3
   }
  }
 }

@@ -53,6 +53,7 @@ MODELE = "deepseek/deepseek-v4-flash"   # rédaction : modèle par défaut du d�
 MODELE_VERIF = MODELE                     # relecture sur DeepSeek aussi (choix du propriétaire, 22 décembre 2026 : coût) ; avant : google/gemini-3.7-flash
 # La recherche de doublons reste sur Gemini : DeepSeek réunissait des nouvelles sans rapport (Yémen et Irak, 23 décembre 2026).
 MODELE_DOUBLONS = "google/gemini-3.7-flash"
+MODELE_DEPASSEES = "google/gemini-3.7-flash"      # nouvelles démenties par une plus récente (DeepSeek essayé le 26 décembre : un oubli sur trois, une contradiction inventée)
 LOT = 12                                # sujets expliqués par appel
 JOURS_CONSERVES = 7
 MAX_LIENS = 3
@@ -524,6 +525,8 @@ def fusionner(histo: dict, veille: dict, archives: list[dict] | None = None) -> 
                 it["incoherent"] = ancien["incoherent"]
             if ancien.get("doublon_de"):                       # doublon déjà fusionné : la marque survit, la fiche gardée reçoit de nouveau ses médias
                 it["doublon_de"] = ancien["doublon_de"]
+                if ancien.get("depassee"):
+                    it["depassee"] = True
     # Une fiche déjà montrée ce jour-là reste au jour où elle a paru, même si la veille ne la remonte plus à ce passage.
     # Sans cela elle disparaissait du jour, son identifiant n'était plus « déjà vu » et elle revenait le lendemain en « Nouveau ».
     presents = {it["id"] for it in items}
@@ -531,7 +534,7 @@ def fusionner(histo: dict, veille: dict, archives: list[dict] | None = None) -> 
     par_id = {it["id"]: it for it in items}
     for it in items:
         cible = par_id.get(it.get("doublon_de") or "")
-        if cible is not None and cible is not it:
+        if cible is not None and cible is not it and not it.get("depassee"):      # une nouvelle dépassée ne prête pas ses articles à celle qui la dément
             absorber(cible, it)
     marquer_importance(items, une_forcee())
     jours[jour] = items
@@ -543,6 +546,7 @@ def fusionner(histo: dict, veille: dict, archives: list[dict] | None = None) -> 
         "prochains_sujets": prochains,
         "jours": {j: jours[j] for j in gardes},
         "doublons_vus": histo.get("doublons_vus") or "",
+        "depassees_vues": histo.get("depassees_vues") or "",
     }
 
 
@@ -1232,6 +1236,56 @@ def regrouper_doublons(donnees: dict, appel=None, journal=print) -> int:
     return fusionnees + evidents
 
 
+def prompt_depassees(lot: list[dict]) -> str:
+    lignes = "\n".join(f"- {it['id']} | {(it.get('recent') or it.get('date') or '')[:16]} | {it.get('titre_fr') or it['titre']} | "
+                       + re.sub(r"\s+", " ", it.get("en_clair") or "")[:220] for it in lot)
+    return (
+        "Voici les nouvelles affichées en ce moment sur un site d'actualité, de la plus ancienne à la plus récente, avec leur heure. "
+        "Trouve celles qui ne sont PLUS VRAIES : leur titre décrit une situation qu'une nouvelle plus récente de la liste dit terminée, démentie ou "
+        "remplacée. Le lecteur qui verrait les deux titres côte à côte les trouverait contradictoires. "
+        "Exemples : « La trêve commence » ou « La trêve tient malgré des violations », puis « Des frappes juste après la fin de la trêve » ; « La grève se poursuit », puis « La grève "
+        "est levée » ; « Untel favori pour le poste », puis « Un autre est nommé » ; « Un bilan de 12 morts », puis « Le bilan passe à 30 morts ». "
+        "Une même nouvelle récente peut en dépasser plusieurs : signale-les toutes, y compris celle qui annonçait le début d'une situation désormais finie. "
+        "Ne signale PAS : un fait passé qui reste vrai (une loi votée, une déclaration, un accident), une réaction, un appel ou une demande, une "
+        "conséquence, un simple rapprochement de sujet. Au moindre doute, ne signale rien.\n\n"
+        'Réponds par un JSON : {"depassees": [{"ancienne": "id", "recente": "id", "pourquoi": "ce qui n\'est plus vrai, en quelques mots"}]}, '
+        'les id recopiés à l\'identique ; {"depassees": []} s\'il n\'y en a pas.\n\nNOUVELLES :\n' + lignes)
+
+
+def retirer_depassees(donnees: dict, appel=None, journal=print) -> int:
+    """Une nouvelle qu'une plus récente rend fausse quitte tous les écrans (26 décembre 2026 : « La trêve de Noël tient » était affichée sous
+    « Des frappes de missiles à Kiev juste après la trêve »). Ce n'est pas un doublon, la recherche de doublons ne la voit donc pas. Elle est
+    marquée `doublon_de` la nouvelle récente, sans lui donner ses articles. Un appel par passage au plus, aucun si rien n'a changé."""
+    suivies = lambda: [it for it in climat.dernieres_24h(donnees) if (it.get("note") or 0) >= 3]      # celles qui montent sur l'accueil et les réseaux
+    cible = sorted(suivies(), key=lambda it: _instant(it.get("recent")) or dt.datetime.min.replace(tzinfo=dt.timezone.utc))
+    if len(cible) < 2 or donnees.get("depassees_vues") == empreinte_doublons(cible):
+        return 0
+    if appel is None:
+        cle = os.environ.get("OPENROUTER_API_KEY")
+        if not cle:
+            return 0
+        appel = _appel_modele(MODELE_DEPASSEES, cle)
+    try:
+        rep = appel(prompt_depassees(cible)) or {}
+    except Exception as err:        # noqa: BLE001 — jamais bloquant, repris au passage suivant
+        journal(f"Nouvelles dépassées : contrôle ignoré ({type(err).__name__}: {str(err)[:80]})")
+        return 0
+    par_id, n = {it["id"]: it for it in cible}, 0
+    for paire in rep.get("depassees") or []:
+        if not isinstance(paire, dict):
+            continue
+        vieille, neuve = par_id.get(str(paire.get("ancienne"))), par_id.get(str(paire.get("recente")))
+        # Gardes : deux fiches connues, la bonne chronologie, le même sujet, et jamais au profit d'une fiche elle-même retirée.
+        if not vieille or not neuve or vieille.get("doublon_de") or neuve.get("doublon_de") or not _plus_recent(neuve, vieille) or not _se_recoupent(vieille, neuve):
+            continue
+        vieille["doublon_de"], vieille["depassee"] = neuve["id"], True
+        n += 1
+        journal(f"Dépassée, retirée : {(vieille.get('titre_fr') or vieille['titre'])[:70]} → {(neuve.get('titre_fr') or neuve['titre'])[:70]} ({str(paire.get('pourquoi') or '')[:80]})")
+    donnees["depassees_vues"] = empreinte_doublons(suivies())
+    journal(f"Nouvelles dépassées : {n} retirée(s) sur {len(cible)}")
+    return n
+
+
 MOTS_VIDES = {"dans", "pour", "avec", "sans", "selon", "apres", "avant", "contre", "entre", "leur", "leurs", "elle", "elles", "sont", "etre",
               "cette", "plus", "moins", "tres", "nouvelle", "nouveau", "nouvelles", "nouveaux"}
 
@@ -1411,6 +1465,8 @@ def _rafraichir_date(gardee: dict, it: dict) -> None:
             for cle in ("titre", "titre_fr", "en_clair"):
                 if it.get(cle) and cle not in figees:
                     gardee[cle] = it[cle]
+            if it.get("image") and "titre_fr" not in figees:             # la photo suit le titre (26 décembre 2026 : le pape illustrait la trêve en Ukraine)
+                gardee["image"], gardee["image_source"] = it["image"], it.get("image_source", "")
             if it.get("titre_fr") and "titre_fr" not in figees:          # le titre court suit toujours le long (25 décembre 2026 : « vigilance rouge » après la levée)
                 gardee.pop("titre_court", None)
                 if it.get("titre_court"):
@@ -2086,7 +2142,7 @@ def _ages(donnees: dict) -> dict[str, int]:
                 ages[it["id"]] = max(ages.get(it["id"], 0), age)
         for items in donnees["jours"].values():          # la fiche gardée hérite de l'âge de ses doublons : une affaire née il y a trois jours
             for it in items:                             # n'est pas une nouveauté parce que sa fiche la plus récente date d'aujourd'hui
-                cible = it.get("doublon_de")
+                cible = None if it.get("depassee") else it.get("doublon_de")      # celle qui en dément une autre reste une nouveauté
                 if cible in ages:
                     ages[cible] = max(ages[cible], ages.get(it["id"], 0))
     except (ValueError, TypeError, KeyError):
@@ -2096,6 +2152,7 @@ def _ages(donnees: dict) -> dict[str, int]:
 
 MAX_SUIVIS = 2            # affaires déjà montrées un jour précédent admises dans « Les 9 du jour »
 MIN_MEDIAS_SUIVI = 5      # …et seulement si elles sont reprises par au moins 5 médias, ou notées 4 et plus par la veille
+NOTE_TETE = 2             # en dessous, une nouvelle du jour ne passe pas devant une nouvelle importante de la nuit
 NOTE_SUIVI_ACCUEIL = 5    # sur l'accueil, une suite n'entre qu'avec la note maximale
 
 
@@ -2107,7 +2164,8 @@ def _rangs_suite(donnees: dict) -> dict[str, int]:
     try:
         for j, items in donnees["jours"].items():
             for it in items:
-                cible = it.get("doublon_de") or it["id"]
+                # Une nouvelle qui en dément une autre n'en est pas la suite : c'est elle, la nouveauté.
+                cible = it["id"] if it.get("depassee") else it.get("doublon_de") or it["id"]
                 premiere[cible] = min(premiere.get(cible, j), j)
         rangs: dict[str, int] = {}
         for items in donnees["jours"].values():
@@ -2235,10 +2293,18 @@ def les_du_jour(donnees: dict, nb: int = NB_TOP) -> tuple[list[dict], bool]:
 
 def tete_du_jour(donnees: dict, nb: int = NB_TOP) -> list[dict]:
     """Les `nb` premières actualités du jour, dans l'ordre où TOUS les écrans les montrent : accueil, fil, « On rembobine », réseaux.
-    Sans article ni édition, pas de carte ; une suite n'est pas une nouveauté, sauf si elle est très importante."""
-    rangs = _rangs_suite(donnees)
-    return [it for it in les_du_jour(donnees, max(nb, NB_TOP))[0] if (it.get("liens") or edition_de(it))
-            and (not est_suite(it, rangs) or (it.get("note") or 0) >= NOTE_SUIVI_ACCUEIL)][:nb]
+    Les nouvelles du jour passent avant celles d'hier (demande du propriétaire, 26 décembre 2026 : un veto de Trump annoncé l'avant-veille tenait la
+    3e place) : d'abord celles parues aujourd'hui, puis celles de la nuit ou de la veille au soir que le site montre pour la première fois, et
+    seulement ensuite, s'il manque des cartes, les affaires déjà montrées un autre jour. Sans article ni édition, pas de carte."""
+    rangs, ages, jour = _rangs_suite(donnees), _ages(donnees), donnees.get("genere_le")
+    base = les_du_jour(donnees, max(nb, NB_TOP))[0]
+    if not base:
+        return []
+    neuves = _classees([it for it in _eligibles(donnees) if not est_suite(it, rangs) and ages.get(it["id"], 0) == 0], jour, ages)
+    du_jour = [it for it in neuves if date_de(it) == jour and (it.get("une") or (it.get("note") or 0) >= NOTE_TETE)]
+    suites = [it for it in base if not est_suite(it, rangs) or (it.get("note") or 0) >= NOTE_SUIVI_ACCUEIL]
+    ordre = list({it["id"]: it for it in du_jour + neuves + suites if it.get("liens") or edition_de(it)}.values())
+    return sans_repetition(ordre)[:nb]
 
 
 def semaine_affichee(donnees: dict) -> tuple[list[dict], set[str], set[str]]:
@@ -4055,6 +4121,8 @@ def main(argv=None) -> int:
                 marquer_importance(donnees["jours"].get(donnees["genere_le"], []), une_forcee())
     if not args.sans_modele and not args.dry_run and relecture:
         etape_sans_bloquer("Contrôle de l'actualité", controler_actualite, donnees)   # cohérence (titre, résumé, articles) et doublons ; « À la une » recalculée
+    if not args.sans_modele and not args.dry_run and etape_sans_bloquer("Nouvelles dépassées", retirer_depassees, donnees):
+        marquer_importance(donnees["jours"].get(donnees["genere_le"], []), une_forcee())
     if doublons_evidents(fiches_a_comparer(donnees)):      # filet gratuit, à chaque passage : une nouvelle déjà montrée ne revient pas en « Nouveau »
         remonter_dates_doublons(donnees)
         marquer_importance(donnees["jours"].get(donnees["genere_le"], []), une_forcee())
