@@ -1363,6 +1363,25 @@ class EconomiesTest(unittest.TestCase):
         a.regrouper_doublons(donnees, appel=appel, journal=lambda *_: None)
         self.assertEqual(len(appels), 2)
 
+    def test_une_nouvelle_mineure_n_est_comparee_qu_une_fois(self):
+        fiches = [{"id": "mineure", "titre": "Le blog du rover", "note": 1}, {"id": "forte", "titre": "La Fed baisse ses taux", "note": 4}]
+        donnees = {"genere_le": "2026-12-26", "jours": {"2026-12-26": fiches}}
+        demandes = []
+        appel = lambda p: demandes.append(p) or {"groupes": []}
+        passe = lambda: a.regrouper_doublons(donnees, appel=appel, journal=lambda *_: None)
+        passe()
+        self.assertIn("- mineure |", demandes[-1])
+        passe()
+        self.assertEqual(len(demandes), 1)                       # rien de neuf : pas d'appel
+        fiches.append({"id": "neuve", "titre": "Un séisme au Chili", "note": 1})
+        passe()
+        self.assertNotIn("- mineure |", demandes[-1])
+        self.assertIn("- neuve |", demandes[-1])
+        self.assertIn("- forte |", demandes[-1])
+        fiches[0]["note"] = 3                                    # devenue importante : comparée de nouveau
+        passe()
+        self.assertIn("- mineure |", demandes[-1])
+
     def test_consigne_sport(self):
         it = {"id": "x", "titre": "England beat South Africa by 218 runs", "medias": ["BBC"], "liens": []}
         self.assertIn("Cricket", a.prompt_explications([it]))

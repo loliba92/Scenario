@@ -263,3 +263,13 @@ est lancé à la main pour des thèmes choisis.
 quitte tous les écrans. Modèle : `google/gemini-3.7-flash` (constante `MODELE_DEPASSEES`), un appel par passage au plus, sur les nouvelles de note 3
 et plus des dernières 24 heures ; environ 0,0035 $ par appel. Essai sur le cas réel : Gemini juste 5 fois sur 5 ; `deepseek/deepseek-v4-flash`
 a oublié la contradiction une fois sur trois et en a inventé une.
+
+## Économies du 26 décembre 2026 (accord du propriétaire)
+
+Dépense mesurée dans les journaux du 22 au 26 décembre : environ 0,47 $ par jour pour les tâches automatiques, hors essais et relances.
+
+- **Doublons** : une nouvelle de note 1 n'est comparée par le modèle payant qu'à son arrivée (`sans_mineures_comparees`). Le filet gratuit la
+  surveille toujours à chaque passage. Elles ne sont pas exclues tout à fait : 35 des 408 fiches déjà fusionnées étaient de note 1.
+- **Décryptage** : après le relevé des faits (DeepSeek, environ 0,002 $), il faut quatre faits déjà prouvés par deux médias (`RECOUPES_MIN`) avant
+  tout appel à Gemini. Essais : 2 faits pour le sujet refusé faute de sources, 7 à 21 pour six autres relevés. Un sujet bien sourcé dont le texte
+  échoue au contrôle final reste payé : ce seuil ne peut pas le prévoir.

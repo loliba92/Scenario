@@ -57,6 +57,7 @@ MEDIAS_MIN = 3                                  # trois médias au moins, à la 
 SOURCES_MAX = 8                                 # articles lus par sujet : borne le coût (une confirmation par article)
 TEXTE_MAX = 8000                                 # signes lus par article : assez pour un programme en liste, sans alourdir chaque appel
 FAITS_MIN = 6                                   # en dessous, pas assez de matière vérifiée pour un article
+RECOUPES_MIN = 4                                # avant tout appel au modèle cher : faits déjà prouvés par deux médias dès le relevé (essais du 26 décembre 2026 : 2 pour un sujet refusé faute de sources, 7 à 21 pour les autres)
 REPERES_MIN = 2                                 # sans repères, l'article raconte mais n'explique pas : il n'est pas publié
 MOTS_MIN = 350                                  # en dessous, après retraits, il ne reste pas un article
 EXCLUS = {"sport", "culture-divertissement"}
@@ -657,6 +658,9 @@ def produire(sujet: dict, cle: str, sources: list[dict], journal: list | None = 
         return dict(fiche, motif=f"moins de {MEDIAS_MIN} médias lisibles")
     releves = extraire(sujet, sources, cle, journal)
     recoupes = lambda: sum(not f.get("media") for f in faits)
+    faits = faits_confirmes(releves, sources)     # contrôle gratuit : les phrases citées sont cherchées dans les articles déjà lus
+    if recoupes() < RECOUPES_MIN:
+        return dict(fiche, motif=f"sources trop peu concordantes : {recoupes()} faits recoupés au relevé (minimum {RECOUPES_MIN})")
     faits = faits_confirmes(confirmer(releves, sources, cle, journal), sources, seul=True)
     if recoupes() >= FAITS_MIN:
         faits = verifier_faits(faits, sources, cle, journal, seul=True)

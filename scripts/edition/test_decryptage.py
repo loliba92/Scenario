@@ -94,6 +94,18 @@ class ArticleComplet(unittest.TestCase):
         self.assertTrue(any("média à nommer" in x for x in d.problemes_du_texte(article("Il veut construire 20 000 places de prison."), f, self.SRC)))
         self.assertFalse(d.problemes_du_texte(article("Selon LCP, il veut construire 20 000 places de prison."), f, self.SRC))
 
+    def test_sources_discordantes_refusees_avant_le_modele_cher(self):
+        sources = self.SRC + [{"url": "https://www.lemonde.fr/c", "texte": "Autre chose."}]
+        avant = d.extraire, d.confirmer, d.assez_de_medias
+        d.extraire, d.assez_de_medias = (lambda *_: self.FAITS), (lambda _: True)
+        d.confirmer = lambda *_: self.fail("appel payant alors que les sources ne concordent pas")
+        try:
+            fiche = d.produire({"id": "x", "titre": "X"}, "cle", sources)
+        finally:
+            d.extraire, d.confirmer, d.assez_de_medias = avant
+        self.assertEqual(fiche["statut"], "refusé")
+        self.assertIn("sources trop peu concordantes", fiche["motif"])
+
     def test_les_articles_les_plus_complets_sont_lus(self):
         liens = [f"https://m{n}.fr/a" for n in range(12)]
         lus = d.lire_sources(liens, lire=lambda u, max_chars: "x" * (100 + 10 * liens.index(u)))

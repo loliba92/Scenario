@@ -547,6 +547,7 @@ def fusionner(histo: dict, veille: dict, archives: list[dict] | None = None) -> 
         "jours": {j: jours[j] for j in gardes},
         "doublons_vus": histo.get("doublons_vus") or "",
         "depassees_vues": histo.get("depassees_vues") or "",
+        "mineures_comparees": histo.get("mineures_comparees") or [],
     }
 
 
@@ -1183,7 +1184,7 @@ def regrouper_doublons(donnees: dict, appel=None, journal=print) -> int:
     est gardée et reçoit les médias et les articles des autres ; les autres sont marquées `doublon_de` et ne sont plus montrées ni comptées.
     Garde : deux titres regroupés doivent partager au moins un mot de 4 lettres. Renvoie le nombre de fiches fusionnées ; ne lève jamais."""
     evidents = doublons_evidents(fiches_a_comparer(donnees), journal)      # d'abord le filet gratuit, puis le modèle sur le reste
-    cible = fiches_a_comparer(donnees)
+    cible = sans_mineures_comparees(donnees)
     if len(cible) < 2:
         return evidents
     if donnees.get("doublons_vus") == empreinte_doublons(cible):
@@ -1231,7 +1232,8 @@ def regrouper_doublons(donnees: dict, appel=None, journal=print) -> int:
             absorber(gardee, it)
             fusionnees += 1
             journal(f"Doublon fusionné : {(it.get('titre_fr') or it['titre'])[:60]} → {(gardee.get('titre_fr') or gardee['titre'])[:60]}")
-    donnees["doublons_vus"] = empreinte_doublons(fiches_a_comparer(donnees))      # après fusion : le passage suivant n'a rien à refaire
+    donnees["mineures_comparees"] = [it["id"] for it in fiches_a_comparer(donnees) if it.get("note") == 1]
+    donnees["doublons_vus"] = empreinte_doublons(sans_mineures_comparees(donnees))      # après fusion : le passage suivant n'a rien à refaire
     journal(f"Doublons : {fusionnees + evidents} fiche(s) fusionnée(s)")
     return fusionnees + evidents
 
@@ -1408,6 +1410,13 @@ def doublons_evidents(cible: list[dict], journal=print) -> int:
 def fiches_a_comparer(donnees: dict) -> list[dict]:
     jours = sorted(donnees["jours"], reverse=True)[:JOURS_RELUS]
     return [it for j in jours for it in donnees["jours"][j] if not it.get("incoherent") and not it.get("doublon_de") and (it.get("titre_fr") or it.get("titre"))]
+
+
+def sans_mineures_comparees(donnees: dict) -> list[dict]:
+    """Ce que le modèle payant compare : une nouvelle très mineure (note 1) n'y passe qu'une fois, à son arrivée. Le filet gratuit
+    (doublons_evidents) continue de la surveiller à chaque passage, et elle revient ici si sa note monte."""
+    vues = set(donnees.get("mineures_comparees") or [])
+    return [it for it in fiches_a_comparer(donnees) if it.get("note") != 1 or it["id"] not in vues]
 
 
 def empreinte_doublons(cible: list[dict]) -> str:
