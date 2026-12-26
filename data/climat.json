@@ -440,11 +440,11 @@
      "part": 4
     },
     {
-     "id": "newborn-dies-from-extreme-cold-as-storms-batter-displacement",
-     "titre": "Un nouveau-né meurt de froid dans un camp de déplacés à Gaza",
+     "id": "israel-s-new-pm-vows-no-surrender-after-violent-anti-governm",
+     "titre": "Le Premier ministre israélien Eisenkot promet de ne pas céder face aux manifestations violentes",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 2
+     "part": 22
     },
     {
      "id": "en-seine-saint-denis-l-etat-frappe-les-freres-musulmans-au-p",
@@ -457,8 +457,8 @@
    "cotes": {
     "off": [
      "Quatre Casques bleus tués par des tirs israéliens dans le Golan",
-     "Un nouveau-né meurt de froid dans un camp de déplacés à Gaza",
-     "Le Premier ministre israélien Eisenkot promet de ne pas céder face aux manifestations violentes"
+     "Le Premier ministre israélien Eisenkot promet de ne pas céder face aux manifestations violentes",
+     "La Roumanie monte au créneau après des attaques de drones en mer Noire"
     ],
     "on": [
      "Trois structures liées aux Frères musulmans dissoutes en Seine-Saint-Denis",
@@ -470,8 +470,8 @@
    "inquietent": 15,
    "rassurent": 3,
    "temps": [
-    2,
-    13,
+    1,
+    14,
     5,
     3,
     0
@@ -635,9 +635,9 @@
    "variation": 12
   },
   "2026-12-24": {
-   "score": 40,
+   "score": 41,
    "etiquette": "Inquiétant",
-   "nb": 76,
+   "nb": 75,
    "cote": "off",
    "facteurs": [
     {
@@ -675,21 +675,21 @@
     ]
    },
    "sur": 10,
-   "inquietent": 34,
+   "inquietent": 33,
    "rassurent": 21,
    "temps": [
-    12,
+    11,
     22,
     21,
     21,
     0
    ],
-   "variation": -4
+   "variation": -3
   },
   "2026-12-25": {
-   "score": 37,
+   "score": 38,
    "etiquette": "Inquiétant",
-   "nb": 50,
+   "nb": 48,
    "cote": "off",
    "facteurs": [
     {
@@ -697,7 +697,7 @@
      "titre": "Trump dit qu'il décidera dans les prochaines semaines d'une intervention militaire contre Cuba",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 7
+     "part": 8
     },
     {
      "id": "rdc-au-moins-115-morts-et-12-disparus-apres-des-pluies-diluv",
@@ -718,7 +718,7 @@
     "off": [
      "Trump dit qu'il décidera dans les prochaines semaines d'une intervention militaire contre Cuba",
      "Pluies diluviennes en RDC : au moins 115 morts et 12 disparus à Kinshasa",
-     "Val-de-Marne : une fusillade à Villejuif fait un mort et un blessé en pleine rue"
+     "La ville ukrainienne de Zaporijjia cible de violents bombardements russes"
     ],
     "on": [
      "Cancer du pancréas : Emmanuel Macron annonce un accès accéléré au médicament Rasonque en France",
@@ -727,11 +727,11 @@
     ]
    },
    "sur": 10,
-   "inquietent": 28,
+   "inquietent": 26,
    "rassurent": 9,
    "temps": [
-    10,
-    18,
+    7,
+    19,
     13,
     9,
     0
@@ -741,35 +741,35 @@
   "2026-12-26": {
    "score": 34,
    "etiquette": "Inquiétant",
-   "nb": 59,
+   "nb": 62,
    "cote": "off",
    "facteurs": [
-    {
-     "id": "guerre-en-ukraine-spacex-reconna-t-avoir-restreint-l-utilisa",
-     "titre": "SpaceX reconnaît avoir limité Starlink en Ukraine pour un usage militaire non autorisé",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 6
-    },
     {
      "id": "missile-strikes-reported-in-kyiv-moments-after-christmas-cea",
      "titre": "Des frappes de missiles signalées à Kiev juste après la trêve de Noël",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 6
+     "part": 5
+    },
+    {
+     "id": "tchad-au-moins-56-soldats-tues-dans-des-combats-avec-les-ter",
+     "titre": "Tchad: au moins 56 soldats tués dans des combats avec les terroristes de Boko Haram",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 4
     },
     {
      "id": "droits-de-douane-la-chine-et-les-etats-unis-prolongent-leur-",
      "titre": "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet",
      "sens": "on",
      "facteur": "avis du modèle",
-     "part": 6
+     "part": 5
     }
    ],
    "cotes": {
     "off": [
-     "SpaceX reconnaît avoir limité Starlink en Ukraine pour un usage militaire non autorisé",
      "Des frappes de missiles signalées à Kiev juste après la trêve de Noël",
+     "Tchad: au moins 56 soldats tués dans des combats avec les terroristes de Boko Haram",
      "L’ex-première ministre du Bangladesh Sheikh Hasina prévoit de rentrer d’exil"
     ],
     "on": [
@@ -779,16 +779,16 @@
     ]
    },
    "sur": 10,
-   "inquietent": 34,
-   "rassurent": 9,
+   "inquietent": 38,
+   "rassurent": 8,
    "temps": [
-    15,
-    19,
+    13,
+    25,
     16,
-    9,
+    8,
     0
    ],
-   "variation": -3
+   "variation": -4
   }
  }
 }

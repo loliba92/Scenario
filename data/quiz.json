@@ -4,6 +4,57 @@
  "questions": [
   {
    "jour": "2026-12-26",
+   "src": "la-russie-frappe-kyiv-avec-des-missiles-balistiques-a-l-expi",
+   "n": 2,
+   "s": "Frappe russe sur Kyiv après la trêve de Noël",
+   "q": "Quel type d’infrastructure civile a été touché par les missiles russes à Kyiv ?",
+   "c": [
+    "L’alimentation en eau",
+    "Le réseau électrique",
+    "Les hôpitaux",
+    "Les écoles"
+   ],
+   "b": 0,
+   "x": "L’attaque a coupé l’eau dans une grande partie de la ville.",
+   "lien": "actualite.html#n-la-russie-frappe-kyiv-avec-des-missiles-balistiques-a-l-expi",
+   "date_fait": "2026-12-26"
+  },
+  {
+   "jour": "2026-12-26",
+   "src": "cybersecurite-alerte-au-ministere-de-l-interieur-qui-confirm",
+   "n": 3,
+   "s": "Alerte cyber au ministère de l’Intérieur",
+   "q": "Quelle agence européenne de cybersécurité est citée dans l’article ?",
+   "c": [
+    "Enisa",
+    "Europol",
+    "Frontex",
+    "ECDC"
+   ],
+   "b": 0,
+   "x": "Dimitra Liveri, cheffe du département Résilience des systèmes critiques, travaille à l’Enisa.",
+   "lien": "actualite.html#n-cybersecurite-alerte-au-ministere-de-l-interieur-qui-confirm",
+   "date_fait": "2026-12-26"
+  },
+  {
+   "jour": "2026-12-26",
+   "src": "en-serbie-une-presidentielle-sous-le-choc-d-une-explosion-me",
+   "n": 2,
+   "s": "Élection présidentielle en Serbie après une explosion",
+   "q": "Quel type d’usine a explosé à Barić avant le scrutin ?",
+   "c": [
+    "Une usine d’explosifs",
+    "Une usine chimique",
+    "Une raffinerie",
+    "Une centrale nucléaire"
+   ],
+   "b": 0,
+   "x": "L’explosion d’une usine de fabrication d’explosifs à Barić a eu lieu dix jours avant le scrutin.",
+   "lien": "actualite.html#n-en-serbie-une-presidentielle-sous-le-choc-d-une-explosion-me",
+   "date_fait": "2026-12-26"
+  },
+  {
+   "jour": "2026-12-26",
    "src": "missile-russe-abattu-en-finlande-nouveau-signe-de-la-menace-",
    "n": 2,
    "s": "Un missile russe abattu par la Finlande",
@@ -6737,6 +6788,11 @@
   "bebes-defenestres-a-pantin-le-suspect-qui-nie-les-faits-pres": "2026-12-26",
   "bangladesh-signs-fighter-jet-deal-with-china-to-acquire-j-10": "2026-12-26",
   "loi-du-23-decembre-2026-relative-a-la-resilience-des-infrast": "2026-12-26",
-  "coronavirus-mers-trois-cas-en-chine-soulevent-la-question-de": "2026-12-26"
+  "coronavirus-mers-trois-cas-en-chine-soulevent-la-question-de": "2026-12-26",
+  "la-russie-frappe-kyiv-avec-des-missiles-balistiques-a-l-expi": "2026-12-26",
+  "cybersecurite-alerte-au-ministere-de-l-interieur-qui-confirm": "2026-12-26",
+  "world-news-in-brief-deadly-attacks-in-ukraine-civilians-kill": "2026-12-26",
+  "en-serbie-une-presidentielle-sous-le-choc-d-une-explosion-me": "2026-12-26",
+  "la-desinformation-en-sante": "2026-12-26"
  }
 }
