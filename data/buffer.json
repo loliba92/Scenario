@@ -276,6 +276,14 @@
     "facebook": "6b2fd22ab240e18b87fa54a4",
     "instagram": "6b2fd22b2b0a8710744bf00a"
    }
+  },
+  "reseaux-2026-12-26-meteo.jpg": {
+   "quand": "2026-12-26T18:07:00Z",
+   "reseaux": {
+    "facebook": "6b2ff4372b0a8710745a3752",
+    "threads": "6b2ff438c8baf3bd32d6c8a7",
+    "instagram": "6b2ff4392b0a8710745a3756"
+   }
   }
  },
  "erreurs": [],
@@ -375,14 +383,34 @@
    "quand": "2026-12-26T16:30:00.000Z",
    "reseau": "facebook",
    "titre": "Tchad: au moins 56 soldats tués dans des combats avec les terroristes de Boko Ha",
-   "statut": "scheduled"
+   "statut": "sent",
+   "lien": "https://www.facebook.com/122104951167418626/posts/122133689751418626"
   },
   {
    "quand": "2026-12-26T16:30:00.000Z",
    "reseau": "instagram",
    "titre": "Tchad: au moins 56 soldats tués dans des combats avec les terroristes de Boko Ha",
+   "statut": "sent",
+   "lien": "https://www.instagram.com/p/DhayTTPkcU1/"
+  },
+  {
+   "quand": "2026-12-26T18:07:00.000Z",
+   "reseau": "facebook",
+   "titre": "La météo de l’actu, samedi 26 décembre",
+   "statut": "scheduled"
+  },
+  {
+   "quand": "2026-12-26T18:07:00.000Z",
+   "reseau": "instagram",
+   "titre": "La météo de l’actu, samedi 26 décembre",
+   "statut": "scheduled"
+  },
+  {
+   "quand": "2026-12-26T18:07:00.000Z",
+   "reseau": "threads",
+   "titre": "La météo de l’actu, samedi 26 décembre",
    "statut": "scheduled"
   }
  ],
- "quota": 2674
+ "quota": 2666
 }
