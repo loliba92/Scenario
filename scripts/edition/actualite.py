@@ -2566,7 +2566,9 @@ def carte_fil(it: dict, aujourdhui: dt.date, grande: bool = False) -> str:
     quand = it.get("recent") or it.get("date") or ""
     theme = f' data-theme="{themes.slug(it["theme"])}"' if it.get("theme") else ""
     autres = len(uniques) - 1
-    return (f'<article class="fl{" fl-grande" if grande else ""}" id="n-{e(it["id"])}" data-date="{e(date_de(it))}"{theme}>'
+    n = climat.note_montree(it)
+    temps = f' data-temps="{themes.slug(climat.meteo(n * 10)[1])}"' if n is not None else ""       # lu par le filtre des icônes
+    return (f'<article class="fl{" fl-grande" if grande else ""}" id="n-{e(it["id"])}" data-date="{e(date_de(it))}"{theme}{temps}>'
             + (f'<a class="fl-a" href="{e(l["url"])}" aria-label="{e(titre)}, l’édition de Scénario">' if l.get("interne") else
                f'<a class="fl-a" href="{e(l["url"])}" target="_blank" rel="noopener noreferrer" aria-label="{e(titre)}, sur {e(l.get("source") or "le site du média")} (nouvel onglet)">')
             + repere_fil(photo(it, verdict(it, aujourdhui), alt=titre), it)
@@ -2620,9 +2622,12 @@ def carte_maison_lecteur(d: dict) -> str:
 
 
 def legende_fil() -> str:
-    """Ce que disent les icônes des photos, sous le menu et toujours visible quand on fait défiler (demande du propriétaire, 25 décembre 2026)."""
-    cases = "".join(f'<li><span aria-hidden="true">{climat.icone(m[1])}</span>{m[2]}</li>' for m in climat.METEO)
-    return f'<div class="fil-leg"><div class="wrap"><ul aria-label="Ce que disent les icônes">{cases}</ul></div></div>'
+    """Ce que disent les icônes des photos, sous le menu et toujours visible quand on fait défiler (demande du propriétaire, 25 décembre 2026).
+    Toucher une icône ne garde que ses actualités, sur tous les jours ; la toucher de nouveau les remet toutes (26 décembre 2026)."""
+    cases = "".join(f'<li><button type="button" data-temps="{themes.slug(m[2])}" aria-pressed="false"><span aria-hidden="true">{climat.icone(m[1])}</span>{m[2]}</button></li>'
+                    for m in climat.METEO)
+    return (f'<div class="fil-leg"><div class="wrap"><ul aria-label="Filtrer les actualités par icône">{cases}</ul>'
+            '<p class="fil-tri" id="fil-tri" hidden><span role="status"></span> <button type="button">Tout afficher</button></p></div></div>')
 
 
 def rendre_fil(donnees: dict, histo_climat: dict | None = None) -> str:
@@ -2702,16 +2707,49 @@ JS_FIL = """<script>
     cartes = cartes.filter(function (c) { var ok = c.getAttribute('data-theme') === theme; if (!ok) c.remove(); return ok; });
     var b = document.getElementById('fil-theme');
     if (b) { b.hidden = false; b.querySelector('strong').textContent = theme.replace(/-/g, ' '); }
-    montrer(cartes.length); return;
+  }
+  var toutes = cartes, bas = document.getElementById('fil-suite');
+  function remplir() {                           // la suite, tant que le bas de la liste est proche de l'écran
+    while (n < cartes.length && bas.getBoundingClientRect().top < innerHeight + 900) montrer(n + PAS);
   }
   var cible = location.hash && document.getElementById(location.hash.slice(1));   // lien vers une actualité précise : on l'affiche
   var k0 = cible ? cartes.indexOf(cible) + 1 : 0;
   montrer(Math.max(PAS, k0));
   if (cible) setTimeout(function () { cible.scrollIntoView(); }, 50);
-  var bas = document.getElementById('fil-suite');
-  if ('IntersectionObserver' in window && bas) {
-    new IntersectionObserver(function (es) { if (es[0].isIntersecting && n < cartes.length) montrer(n + PAS); }, { rootMargin: '900px 0px' }).observe(bas);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { if (es[0].isIntersecting) remplir(); }, { rootMargin: '900px 0px' }).observe(bas);
   } else montrer(cartes.length);
+
+  // Filtre des icônes : la même liste, jour par jour, réduite au temps choisi. On reste au jour que l'on était en train de lire.
+  var barre = document.querySelector('.fil-leg'), tri = document.getElementById('fil-tri'), choisi = '';
+  var boutons = Array.prototype.slice.call(barre.querySelectorAll('button[data-temps]'));
+  function de(t) { return toutes.filter(function (c) { return c.getAttribute('data-temps') === t; }); }
+  function filtrer(t) {
+    var haut = barre.getBoundingClientRect().bottom, dansLaListe = jours[0] && jours[0].getBoundingClientRect().top < haut;
+    var lue = cartes.filter(function (c) { return !c.hidden && c.getBoundingClientRect().bottom > haut + 8; })[0] || cartes[n - 1];
+    choisi = t === choisi ? '' : t;
+    toutes.forEach(function (c) { c.hidden = true; });
+    cartes = choisi ? de(choisi) : toutes;
+    boutons.forEach(function (x) { x.setAttribute('aria-pressed', String(!!choisi && x.getAttribute('data-temps') === choisi)); });
+    barre.classList.toggle('filtre', !!choisi);
+    tri.hidden = !choisi;
+    tri.firstElementChild.textContent = choisi ? cartes.length + (cartes.length > 1 ? ' actualités' : ' actualité') + ' sur ' + jours.length + ' jours' : '';
+    // La carte lue si elle reste, sinon la première du même jour, sinon du jour d'avant le plus proche.
+    var jour = lue ? lue.getAttribute('data-date') : '', k = cartes.indexOf(lue);
+    for (var i = 0; k < 0 && i < cartes.length; i++) if (cartes[i].getAttribute('data-date') <= jour) k = i;
+    if (k < 0) k = cartes.length - 1;
+    montrer(k + PAS);
+    if (dansLaListe && cartes[k]) {
+      var c = cartes[k], premiere = k === 0 || cartes[k - 1].parentNode !== c.parentNode;
+      scrollTo({ top: (premiere ? c.parentNode : c).getBoundingClientRect().top + scrollY - barre.offsetHeight, behavior: 'instant' });
+    }
+    remplir();
+  }
+  boutons.forEach(function (x) {
+    x.disabled = !de(x.getAttribute('data-temps')).length;
+    x.addEventListener('click', function () { filtrer(x.getAttribute('data-temps')); });
+  });
+  tri.querySelector('button').addEventListener('click', function () { filtrer(choisi); });
 })();
 </script>""" % FIL_PAS
 
@@ -2719,10 +2757,19 @@ JS_FIL = """<script>
 CSS_FIL = """
   .fil-leg{ position:sticky; top:0; z-index:20; background:var(--ink); border-bottom:1px solid var(--hairline,rgba(255,255,255,.1)); }
   .fil-leg ul{ max-width:760px; display:flex; justify-content:space-between; gap:4px; margin:0; padding:7px 0; list-style:none; }
-  .fil-leg li{ display:flex; align-items:center; gap:7px; margin:0; font:500 .82rem/1.2 Inter,system-ui,sans-serif; color:var(--paper); white-space:nowrap; }
-  .fil-leg li span{ font-size:1.15rem; line-height:1.2; }
+  .fil-leg li{ margin:0; }
+  .fil-leg li button{ display:flex; align-items:center; gap:7px; margin:0; padding:4px 6px; border:0; border-bottom:2px solid transparent; background:none; cursor:pointer;
+    font:500 .82rem/1.2 Inter,system-ui,sans-serif; color:var(--paper); white-space:nowrap; transition:opacity .15s; }
+  .fil-leg li button > span{ font-size:1.15rem; line-height:1.2; }
+  .fil-leg li button[aria-pressed="true"]{ color:var(--gold); border-bottom-color:var(--gold); }
+  .fil-leg.filtre li button[aria-pressed="false"]{ opacity:.45; }
+  .fil-leg li button:disabled{ opacity:.3; cursor:default; }
+  .fil-leg button:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; border-radius:6px; }
+  .fil-tri{ max-width:760px; display:flex; justify-content:space-between; align-items:center; gap:12px; margin:0; padding:0 0 8px; font:500 .82rem/1.2 Inter,system-ui,sans-serif; color:var(--paper-dim); }
+  .fil-tri[hidden]{ display:none; }
+  .fil-tri button{ margin:0; padding:6px 0 6px 12px; border:0; background:none; cursor:pointer; font:inherit; color:var(--gold); text-decoration:underline; text-underline-offset:3px; }
   .fl{ scroll-margin-top:64px; }
-  @media (max-width:699px){ .fil-leg li{ flex-direction:column; gap:2px; font-size:.72rem; } }
+  @media (max-width:699px){ .fil-leg ul{ gap:0; } .fil-leg li button{ flex-direction:column; gap:2px; padding:4px 2px; font-size:.72rem; } }
   .fil .fl.fl-maison{ border:1.5px solid var(--gold); border-radius:14px; padding:12px; margin:14px 0; background:rgba(207,157,76,.07); }
   .fil .fl-maison .fl-a{ padding:0; }
   .fil .fl-sign{ margin:0 0 8px; color:var(--gold); font:600 .72rem/1.2 Inter,system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
