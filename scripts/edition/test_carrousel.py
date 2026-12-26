@@ -15,27 +15,31 @@ class TestCarrousel(unittest.TestCase):
     def setUp(self):
         self.donnees = json.loads((a.ROOT / "data" / "actualite.json").read_text(encoding="utf-8"))
 
-    def test_choix_peu_de_repetitions(self):
-        choix = c.choisir(self.donnees)
-        self.assertLessEqual(len(choix), c.NB)
-        self.assertTrue(all(a.niveau_importance(it) >= 2 for it in choix))
-        self.assertLessEqual(sum(it["_suite"] for it in choix), c.MAX_SUITES)
-        themes = collections.Counter(it.get("theme") for it in choix if it.get("theme"))
-        self.assertTrue(all(n <= c.MAX_PAR_THEME for n in themes.values()))
+    def test_choix_sans_repetition(self):
+        zones = c.choisir(self.donnees)
+        self.assertEqual(set(zones), {"france", "international"})
+        for liste in zones.values():
+            self.assertLessEqual(len(liste), c.CANDIDATES)
+            themes = collections.Counter(it.get("theme") for it in liste if it.get("theme"))
+            self.assertTrue(all(n <= c.MAX_PAR_THEME for n in themes.values()))
+        choix = [it for liste in zones.values() for it in liste]
         self.assertEqual(len({it["id"] for it in choix}), len(choix))
+        noms = [n for it in choix for n in c.personnes(c.climat.titre_lisible(it))]
+        self.assertEqual(len(noms), len(set(noms)))
+        self.assertIn("Emmanuel Macron", c.personnes("Emmanuel Macron au Liban"))
 
     def test_dix_images_au_plus_pour_instagram(self):
-        self.assertLessEqual(1 + c.NB + 1, 10)
+        self.assertLessEqual(c.g.MAX_NOUVELLES + 1, 10)              # la première nouvelle est en couverture
 
-    def test_agrandir(self):
-        self.assertIn("/976/", c.agrandir("https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/x.jpg"))
-        self.assertIn("/1288/644/80/", c.agrandir("https://img.lemde.fr/2026/12/11/243/0/2922/1461/644/322/60/0/a.jpg"))
-
-    def test_pages(self):
-        self.assertIn("du 13 au 19 décembre", c.page_couverture(dt.date(2026, 12, 19)))
-        fin = c.page_fin()
-        self.assertIn("Rien n’est écrit à l’avance.", fin)
-        self.assertNotIn("Ni de droite", fin + c.page_couverture(dt.date(2026, 12, 19)) + c.LEGENDE)
+    def test_pages_dans_le_style_de_la_meteo(self):
+        nouvelle = lambda titre, n: {"id": titre, "sens": "off", "titre": titre, "photo": "data:,", "source": "", "fiche": {"date": "2026-12-22", "medias": [str(i) for i in range(n)], "liens": [{"source": "Le Monde"}]}}
+        x = {"tuiles": [{"nom": "France", "titres": [nouvelle("Le Sénat vote le budget", 5), nouvelle("La SNCF supprime des trains", 4)]}, {"nom": "Monde", "titres": [nouvelle("Chili : un vote", 6)]}]}
+        pages = c.pages(x, dt.date(2026, 12, 27))
+        self.assertEqual(len(pages), 3)
+        for attendu in ("du 21 au 27 décembre", "On <em>rembobine</em>", "Les 3 actus de la semaine", "Le Sénat vote le budget", "Source\u00a0: Le Monde et 4 autres médias"):
+            self.assertIn(attendu, pages[0].replace("\u202f", "\u00a0"))
+        self.assertIn("22 décembre", pages[1])                       # le jour de chaque nouvelle
+        self.assertNotIn("Glissez", "".join(pages))
 
 
 if __name__ == "__main__":

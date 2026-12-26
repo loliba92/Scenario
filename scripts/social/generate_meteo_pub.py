@@ -301,7 +301,8 @@ def sources(t: dict) -> str:
     """« Source : Le Monde et 7 autres médias », au bas de l'image : d'où vient l'information (ce n'est pas le crédit de la photo)."""
     f = t.get("fiche") or {}
     noms = [re.sub(r"\s*\(.*\)$", "", l.get("source") or "") for l in f.get("liens") or []]
-    nom = next((n for n in noms if n and n not in AGREGATEURS), "")
+    noms = [n for n in noms if n and n not in AGREGATEURS]
+    nom = next((n for n in noms if n in reseaux.a.medias_francophones()), noms[0] if noms else "")          # un média francophone d'abord
     autres = len(set(f.get("medias") or [])) - 1
     return nom and f"Source\u00a0: {nom}" + (f" et {autres} autre{'s' if autres > 1 else ''} média{'s' if autres > 1 else ''}" if autres > 0 else "")
 
@@ -347,6 +348,15 @@ def titre_court(t: dict) -> str:
     return court + (source.group(0) if source and "selon" not in court else "")
 
 
+def _visage(photo: str) -> tuple[int, int] | None:
+    import io
+    from PIL import Image
+    try:
+        return point_focal.visage(Image.open(io.BytesIO(base64.b64decode(photo.split(",")[1]))).convert("RGB"))
+    except Exception:  # noqa: BLE001 — image illisible par Pillow
+        return None
+
+
 def cadrage(photo: str, focus=None) -> str:
     """La position de la photo dans l'image : le visage, sinon le sujet (le point déjà choisi pour le site), reste visible au-dessus du texte."""
     import io
@@ -381,40 +391,65 @@ h3{font:800 112px/1.08 Inter,sans-serif;letter-spacing:-3px;margin-top:24px;padd
 SUIVRE = "Suivez Scénario pour la prochaine météo"
 
 
+def _e(t) -> str:
+    return html.escape(fr(str(t)))
+
+
+def _titre(t) -> str:
+    """Un titre d'actualité : apostrophes typographiques et mots composés gardés entiers (« États-Unis » ne se coupe pas)."""
+    return re.sub(r"(\w+(?:-\w+)+)", r'<span style="white-space:nowrap">\1</span>', _e(str(t).replace("'", "’")))
+
+
+def marque(droite: str) -> str:
+    logo = _data(ROOT / "assets" / "logo.svg", "image/svg+xml")
+    return f'<div class="m"><img src="{logo}" alt=""><span>Scéna<b>rio</b></span><span class="d">{_e(droite)}</span></div>'
+
+
+def pied(gauche: str, marge: int = 0) -> str:
+    return f'<div class="pied" style="margin-top:{marge}px"><span data-fit style="flex:1;min-width:0;margin-right:24px;white-space:nowrap;overflow:hidden">{_e(gauche)}</span><b>lesscenarios.fr</b></div>'
+
+
+def fond(t: dict) -> str:
+    return f'<div class="ph" style="background-image:url({t["photo"]});background-position:{cadrage(t["photo"], t.get("focus"))}"></div>'
+
+
+def couverture(droite: str, nom: str, sous: str, premiere: dict | None, bas: str, gauche: str, ciel: str = "") -> str:
+    """La couverture des carrousels du soir et du dimanche : une nouvelle en grand sous le nom de la rubrique."""
+    return (STYLE + (fond(premiere) if premiere else ciel) + '<div class="v une"></div>' + marque(droite)
+            + f'<h1 style="margin-top:22px;font-size:84px;letter-spacing:-1px;white-space:nowrap">{nom}</h1>{sous}<div style="flex:1"></div>'
+            + (f'<h3 data-fit style="max-height:560px;overflow:hidden">{_titre(titre_court(premiere))}</h3>' if premiere else "")
+            + bas + pied(gauche))
+
+
+def page_nouvelle(nom: str, t: dict, droite: str) -> str:
+    """Une nouvelle : son titre dans la police des autres publications (Inter ; propriétaire, 26 décembre 2026), sa photo sur toute l'image,
+    sa zone, son temps en un mot."""
+    n = climat.note_montree(t.get("fiche") or {}, t.get("sens"))
+    place = 500 if _visage(t["photo"]) else 585           # un visage reste dégagé au-dessus du titre
+    temps = "" if n is None else (f'<span class="tps" style="background:{_couleur(n * 10)}">{picto(rang_du_temps(n * 10), 58)}<span>{climat.METEO[rang_du_temps(n * 10)][2]}</span></span>')
+    return (STYLE + fond(t) + '<div class="v"></div>' + marque(droite)
+            + f'<div style="flex:1"></div><div class="haut"><span class="zone">{_e(etiquette(nom, t))}</span>{temps}</div>'
+            f'<h3 data-fit style="max-height:{place}px;overflow:hidden">{_titre(titre_court(t))}</h3>' + pied(sources(t), 36))
+
+
+def page_semaine(zones: list[dict] | None, droite: str, suivre: str) -> list[str]:
+    """La dernière image : le graphique des sept jours, la légende et l'invitation à suivre. Rien si la semaine est incomplète."""
+    return [STYLE + marque(droite) + semaine(zones) + legende_meteo() + pied(suivre)] if ondes.complete(zones) else []
+
+
 def pages(c: dict) -> list[str]:
     """Le carrousel, dans l'esprit du Reel (demande du propriétaire, 26 décembre 2026) : la couverture, une photo en grand par nouvelle, puis la semaine."""
-    e = lambda t: html.escape(fr(str(t)))
-    # Un titre d'actualité : apostrophes typographiques et mots composés gardés entiers (« États-Unis » ne se coupe pas).
-    titre = lambda t: re.sub(r"(\w+(?:-\w+)+)", r'<span style="white-space:nowrap">\1</span>', e(str(t).replace("'", "’")))
-    logo = _data(ROOT / "assets" / "logo.svg", "image/svg+xml")
-    marque = f'<div class="m"><img src="{logo}" alt=""><span>Scéna<b>rio</b></span><span class="d">{e(c["jour"])}</span></div>'
-    pied = lambda g: f'<div class="pied"><span>{g}</span><b>lesscenarios.fr</b></div>'
-    fond = lambda t: f'<div class="ph" style="background-image:url({t["photo"]});background-position:{cadrage(t["photo"], t.get("focus"))}"></div>'
-    premiere, bas_de_page = vedette(c), 'class="pied" style="margin-top:0"'
+    premiere = vedette(c)
 
     def note(x):
-        return (f'<div style="flex:1;min-width:0;display:flex;align-items:center;gap:18px;white-space:nowrap"><span style="font:700 38px Inter">{e(x["nom"])}</span>'
+        return (f'<div style="flex:1;min-width:0;display:flex;align-items:center;gap:18px;white-space:nowrap"><span style="font:700 38px Inter">{_e(x["nom"])}</span>'
                 f'<span style="font:900 100px/1 Fraunces,serif;letter-spacing:-3px">{x["g"]}<span style="font:600 34px Inter;letter-spacing:0;opacity:.85">/10</span></span>'
                 f'{picto(rang_du_temps(x["s"]), 76)}</div>')
-
+    notes = f'<div style="display:flex;gap:30px;height:128px;margin-top:14px">{"".join(note(x) for x in c["tuiles"][:2])}</div>'
     ciel = f'<div class="ph" style="background-image:url({_data(ROOT / climat.photo_meteo(c["score"])[0], "image/jpeg")});background-position:50% 50%"></div>'
-    une = (STYLE + (fond(premiere) if premiere else ciel) + '<div class="v une"></div>' + marque
-           + '<h1 style="margin-top:22px;font-size:84px;letter-spacing:-1px;white-space:nowrap">La météo <em>de l’actu</em></h1><div style="flex:1"></div>'
-           + (f'<h3 data-fit style="max-height:560px;overflow:hidden">{titre(titre_court(premiere))}</h3>' if premiere else "")
-           + f'<div style="display:flex;gap:30px;height:128px;margin-top:14px">{"".join(note(x) for x in c["tuiles"][:2])}</div>'
-           + pied(e(f"{c['raison']} notées sur 10" if c["raison"].endswith("nouvelles") else c["raison"])).replace('class="pied"', bas_de_page))
-
-    def nouvelle(nom, t):
-        """Une nouvelle : son titre dans la police des autres publications (Inter ; propriétaire, 26 décembre 2026), sa photo sur toute l'image, sa zone, son temps en un mot, son titre."""
-        n = climat.note_montree(t.get("fiche") or {}, t.get("sens"))
-        temps = "" if n is None else (f'<span class="tps" style="background:{_couleur(n * 10)}">{picto(rang_du_temps(n * 10), 58)}<span>{climat.METEO[rang_du_temps(n * 10)][2]}</span></span>')
-        return (STYLE + fond(t) + '<div class="v"></div>' + marque
-                + f'<div style="flex:1"></div><div class="haut"><span class="zone">{e(etiquette(nom, t))}</span>{temps}</div>'
-                f'<h3 data-fit style="max-height:585px;overflow:hidden">{titre(titre_court(t))}</h3>'
-                + pied(e(sources(t))).replace('class="pied"', 'class="pied" style="margin-top:36px"'))
-
-    fin = [STYLE + marque + semaine(c["semaine"]) + legende_meteo() + pied(SUIVRE).replace('class="pied"', bas_de_page)] if ondes.complete(c.get("semaine")) else []
-    return [une, *(nouvelle(nom, t) for nom, t in a_montrer(c) if t is not premiere), *fin]
+    compte = f"{c['raison']} notées sur 10" if c["raison"].endswith("nouvelles") else c["raison"]
+    return [couverture(c["jour"], "La météo <em>de l’actu</em>", "", premiere, notes, compte, ciel),
+            *(page_nouvelle(nom, t, c["jour"]) for nom, t in a_montrer(c) if t is not premiere), *page_semaine(c.get("semaine"), c["jour"], SUIVRE)]
 
 
 # Réduit d'un point à la fois un texte trop long pour sa place (nom de domaine, titre d'actualité), sans jamais descendre sous 24 px.
@@ -424,11 +459,11 @@ AJUSTER = """() => document.querySelectorAll('[data-fit]').forEach(el => {
 })"""
 
 
-def fabriquer(contenus: list[str], jour: str) -> list[Path]:
+def fabriquer(contenus: list[str], jour: str, sorties: list[Path] | None = None) -> list[Path]:
     from playwright.sync_api import sync_playwright
     from _chromium import chromium_launch_kwargs
     DOSSIER.mkdir(parents=True, exist_ok=True)
-    sorties = [DOSSIER / f"{jour}-{n}.jpg" for n in range(1, len(contenus) + 1)]
+    sorties = sorties or [DOSSIER / f"{jour}-{n}.jpg" for n in range(1, len(contenus) + 1)]
     with sync_playwright() as p:
         navigateur = p.chromium.launch(**chromium_launch_kwargs())
         page = navigateur.new_page(viewport={"width": 1080, "height": 1350})

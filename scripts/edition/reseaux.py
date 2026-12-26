@@ -791,9 +791,9 @@ def ajouter_carrousel(etat: dict, quand: dt.datetime, creneau: str | None) -> Pa
     fichier = DOSSIER / f"{jour}-carrousel.jpg"
     DOSSIER.mkdir(parents=True, exist_ok=True)
     fichier.write_bytes(couverture.read_bytes())
-    texte = car.get("legende", "").replace("👉 ", "").split(" Lien en bio")[0].strip()
+    texte = car.get("texte") or car.get("legende", "").split(" Lien en bio")[0].strip()
     etat[fichier.name] = {"id": ident, "jour": jour, "vu": (quand - dt.timedelta(seconds=1)).isoformat(), "creneau": creneau,
-                          "titre": f"On rembobine\u00a0: les {len(car.get('titres', []))} actus de la semaine", "texte": texte,
+                          "titre": f"On rembobine\u00a0: les {len(car.get('titres', []))} actus de la semaine", "texte": texte, "suite": car.get("suite", ""), "credit": car.get("credit", ""),
                           "categorie": RUBRIQUE_CARROUSEL, "lien": a.URL, "urls": []}
     return fichier
 
