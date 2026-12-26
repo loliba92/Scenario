@@ -1497,6 +1497,32 @@ class SujetAbsentDuTitre(unittest.TestCase):
         p = a.prompt_verification([{"id": "a", "titre": "T", "liens": [], "titre_fr": "Titre", "titre_court": "Version courte", "en_clair": "E"}])
         self.assertIn("Titre court proposé : Version courte", p)
 
+
+class FaitsAnciensTest(unittest.TestCase):
+    """26 décembre 2026 : deux analyses de l'élection de Saxe-Anhalt, vieille de dix jours, étaient devenues une nouvelle du jour."""
+    EDITIONS = [("Ulrich Siegmund élu en Saxe-Anhalt : l'extrême droite allemande va-t-elle gouverner ?", "2026-12-15")]
+
+    def donnees(self):
+        fiche = lambda i, t: {"id": i, "titre": t, "titre_fr": t, "date": "2026-12-26", "liens": [{"titre": t, "url": "https://x.fr", "source": "X"}]}
+        return {"genere_le": "2026-12-26", "jours": {"2026-12-26": [
+            fiche("afd", "L'AfD remporte une élection en Saxe-Anhalt, une première pour l'extrême droite"), fiche("b", "Incendie dans une maison de retraite au Brésil")]}}
+
+    def test_seules_les_fiches_deja_parues_sont_relues(self):
+        d, vus = self.donnees(), []
+        avis = lambda ancien: lambda prompt: vus.append(prompt) or {"items": [{"id": "afd", "ancien": ancien, "raison": "r"}]}
+        self.assertEqual(a.ecarter_anciens(d, avis(True), lambda _: None, self.EDITIONS, confirmer=avis(True)), 1)
+        self.assertTrue(d["jours"]["2026-12-26"][0]["incoherent"])
+        self.assertTrue(all("[b]" not in p and "2026-12-15" in p for p in vus))
+        self.assertEqual(a.ecarter_anciens(d, avis(True), lambda _: None, self.EDITIONS), 0)
+
+    def test_sans_confirmation_la_nouvelle_reste(self):
+        for confirmer in (lambda p: {"items": [{"id": "afd", "ancien": False}]}, lambda p: 1 / 0):
+            d = self.donnees()
+            oui = lambda p: {"items": [{"id": "afd", "ancien": True}]}
+            self.assertEqual(a.ecarter_anciens(d, oui, lambda _: None, self.EDITIONS, confirmer=confirmer), 0)
+            self.assertNotIn("incoherent", d["jours"]["2026-12-26"][0])
+
+
 if __name__ == "__main__":
     unittest.main()
 

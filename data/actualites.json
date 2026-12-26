@@ -164,7 +164,7 @@
   "domaine_slug": "societe",
   "zone": "france",
   "date": "2026-12-26",
-  "resume": "Un homme de 48 ans, ex-conjoint de la mère, a été mis en examen pour meurtre et tentatives de meurtre après avoir défenestré deux jumelles de 3 mois à Pantin. L'une des bébés est morte, l'autre est en soins intensifs.",
+  "resume": "L'homme de 48 ans est soupçonné d'avoir tenté de projeter son ex-compagne par la fenêtre de l'appartement, avant de s'en prendre aux deux nourrissons, âgés d'à peine 3 mois et dont il n'est pas le père.",
   "source": "20 Minutes, BFM TV, Dawn",
   "liens": [
    "https://www.franceinfo.fr/faits-divers/l-homme-suspecte-d-avoir-defenestre-deux-bebes-a-pantin-mis-en-examen-pour-meurtre-et-tentatives-de-meurtre_8345135.html#xtor=RSS-3-[lestitres]",
@@ -242,7 +242,7 @@
   "domaine_slug": "politique-institutions",
   "zone": "international",
   "date": "2026-12-26",
-  "resume": "La Finlande a annoncé qu'un avion militaire russe est soupçonné d'avoir violé son espace aérien, et que l'engin abattu était très probablement un missile de croisière russe. Cette nouvelle tension aggrave les relations déjà tendues entre les deux pays voisins.",
+  "resume": "Le ministère de la Défense finlandais a annoncé vendredi qu'un avion militaire russe était soupçonné d'avoir violé l'espace aérien du pays, au large de Porvoo dans le golfe de Finlande.",
   "source": "20 Minutes, ABC Australie, BBC",
   "liens": [
    "https://www.franceinfo.fr/monde/russie/la-finlande-suspecte-la-russie-d-une-nouvelle-violation-de-son-espace-aerien_8344979.html#xtor=RSS-3-[lestitres]",
@@ -306,12 +306,10 @@
   "domaine_slug": "politique-institutions",
   "zone": "international",
   "date": "2026-12-26",
-  "resume": "Le Hezbollah, un mouvement politique et armé libanais, a repris sa mobilisation et bloqué les routes menant à l'aéroport de Beyrouth. Les manifestations avaient commencé après que le gouvernement a saisi une demi-tonne d'explosifs appartenant au mouvement.",
-  "source": "20 Minutes, BBC, Euronews",
+  "resume": "",
+  "source": "20 Minutes, France 24, France Culture",
   "liens": [
-   "https://www.lemonde.fr/international/article/2026/12/26/au-liban-le-hezbollah-reprend-sa-mobilisation-et-bloque-les-acces-a-l-aeroport-de-beyrouth-apres-la-treve-de-noel_6825501_3210.html",
-   "https://www.straitstimes.com/world/middle-east/hezbollah-suspends-lebanon-protests-for-christmas-holiday",
-   "https://www.euronews.com/2026/12/23/lebanons-pm-criticises-hezbollah-supporters-for-blocking-beirut-roads-as-protests-against-"
+   "https://www.lemonde.fr/international/article/2026/12/26/au-liban-le-hezbollah-reprend-sa-mobilisation-et-bloque-les-acces-a-l-aeroport-de-beyrouth-apres-la-treve-de-noel_6825501_3210.html"
   ],
   "une": false,
   "importance": "haute",
@@ -586,7 +584,9 @@
   "date": "2026-12-26",
   "resume": "",
   "source": "Jacobin",
-  "liens": [],
+  "liens": [
+   "https://jacobin.com/2026/12/solidarity-labor-organizing-individualism-allyship"
+  ],
   "une": false,
   "importance": "normale",
   "importance_note": 1,
@@ -702,7 +702,7 @@
   "domaine_slug": "politique-institutions",
   "zone": "international",
   "date": "2026-12-26",
-  "resume": "Le groupe djihadiste Boko Haram a attaqué l'armée tchadienne dans la région du lac Tchad, tuant 56 soldats et en blessant 150. L'armée affirme avoir tué plus de 200 combattants ennemis, dont quatre hauts responsables.",
+  "resume": "Près de 150 soldats ont également été blessés, a annoncé samedi l’armée, qui a aussi affirmé que plus de 200 combattants du groupe djihadiste avaient été tués, dont quatre hauts responsables.",
   "source": "20 Minutes, Al Jazeera, BBC",
   "liens": [
    "https://www.lemonde.fr/afrique/article/2026/12/26/tchad-plusieurs-militaires-tues-lors-d-une-attaque-de-boko-haram-emmanuel-macron-denonce-un-nouvel-acte-de-terrorisme_6825361_3212.html",
@@ -776,7 +776,7 @@
   "domaine_slug": "sciences-environnement",
   "zone": "international",
   "date": "2026-12-26",
-  "resume": "L'épidémie d'Ebola en République démocratique du Congo a fait plus de 7 000 morts, un record dans le pays. L'OMS affirme avoir les moyens de l'arrêter mais a besoin de paix pour y parvenir.",
+  "resume": "Responsable de la deuxième épidémie d'Ebola la plus meurtrière jamais recensée, la souche Bundibugyo du virus se propage à une vitesse inédite.",
   "source": "ABC Australie, Al Jazeera, Deutsche Welle",
   "liens": [
    "https://www.lalibre.be/planete/sante/2026/12/26/ebola-plus-de-7000-morts-en-republique-democratique-du-congo-un-bilan-sans-precedent-dans-le-pays-PKJAQVARSZHURFZFSIQAIYIJBM/",
@@ -1539,7 +1539,7 @@
   "domaine_slug": "economie-entreprises",
   "zone": "france",
   "date": "2026-12-26",
-  "resume": "La marque Alpine, filiale de Renault, demande aux propriétaires de ses voitures électriques A390 de ne plus les conduire à cause d'un défaut pouvant provoquer un incendie. Les propriétaires ont été prévenus jeudi et vendredi, en pleine période de Noël.",
+  "resume": "Les propriétaires de ces voitures électriques à quatre roues motrices ont été prévenus jeudi et vendredi.",
   "source": "BFM TV, Clubic, France Info",
   "liens": [
    "https://www.lemonde.fr/economie/article/2026/12/26/renault-immobilise-plus-de-1-100-alpine-a390-un-defaut-faisant-courir-un-risque-d-incendie-du-moteur_6825497_3234.html",
@@ -1698,7 +1698,7 @@
   "domaine_slug": "politique-institutions",
   "zone": "france",
   "date": "2026-12-26",
-  "resume": "L'ancien président socialiste François Hollande a relayé sur les réseaux sociaux une vidéo générée par intelligence artificielle où il se met en scène en sauveur de la France. Cette vidéo reprend les codes du film « Retour vers le futur ».",
+  "resume": "Dans un court métrage généré par IA et partagé ce vendredi 25 décembre sur les réseaux sociaux par l’ancien président socialiste, il se met en scène dans une mission de sauvetage de la France.",
   "source": "20 Minutes, Challenges, France Info",
   "liens": [
    "https://www.liberation.fr/politique/presidentielle-2027-francois-hollande-publie-une-video-de-voeux-aux-allures-de-clip-de-campagne-20261225_E3NSIVMDC5HOVAQ5VEEKOYGC54/",
@@ -1951,7 +1951,7 @@
   "domaine_slug": "politique-institutions",
   "zone": "international",
   "date": "2026-12-26",
-  "resume": "Le parti d'extrême droite Alternative für Deutschland (AfD) a remporté l'élection régionale en Saxe-Anhalt. C'est la première fois qu'un parti d'extrême droite prend le pouvoir dans un Land allemand depuis la Seconde Guerre mondiale.",
+  "resume": "",
   "source": "Deutsche Welle, The Conversation",
   "liens": [
    "https://theconversation.com/afd-takes-power-in-saxony-anhalt-heres-what-first-far-right-victory-since-1945-means-for-germany-and-europe-298644",

@@ -156,18 +156,18 @@
     "note": 4,
     "image": "https://www.franceinfo.fr/pictures/OKd8Z7gE0jIaWRxZNK4NglHsRN0/0x6:1200x681/432x243/filters:format(jpg)/2026/12/26/6b2f61456cb8e591580961.jpg",
     "image_source": "France Info",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "La Finlande soupçonne la Russie d'une nouvelle violation de son espace aérien par un missile de croisière",
-    "en_clair": "La Finlande a annoncé qu'un avion militaire russe est soupçonné d'avoir violé son espace aérien, et que l'engin abattu était très probablement un missile de croisière russe. Cette nouvelle tension aggrave les relations déjà tendues entre les deux pays voisins.",
-    "titre_court": "La Finlande soupçonne la Russie d'une violation aérienne",
     "titre_relu": "1a8abd2bb1",
     "zone": "international",
     "classe": 1,
-    "doublon_de": "finlande-l-engin-volant-abattu-mercredi-etait-probablement-u",
-    "theme_v": 3,
     "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "doublon_de": "finlande-l-engin-volant-abattu-mercredi-etait-probablement-u",
+    "importance": "haute",
+    "une": false,
+    "en_clair": "Le ministère de la Défense finlandais a annoncé vendredi qu'un avion militaire russe était soupçonné d'avoir violé l'espace aérien du pays, au large de Porvoo dans le golfe de Finlande.",
+    "resume_source": true
    },
    {
     "id": "guerre-en-ukraine-kiev-frappee-par-des-missiles-russes-des-l",
@@ -237,18 +237,17 @@
      "ref_ecartee": "Poutine accepte des trêves en Ukraine pour les fêtes : une paix durable ou une simple pause ?"
     },
     "note": 4,
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Kiev frappée par des missiles russes dès la fin de la trêve de Noël en Ukraine",
-    "en_clair": "Des missiles russes ont frappé Kiev et d'autres villes ukrainiennes juste après la fin de la première des trois trêves de Noël. Au moins quatre personnes ont été tuées et 25 blessées, montrant la fragilité des cessez-le-feu.",
     "titre_court": "Kiev frappée par des missiles russes après la trêve",
+    "en_clair": "Des missiles russes ont frappé Kiev et d'autres villes ukrainiennes juste après la fin de la première des trois trêves de Noël. Au moins quatre personnes ont été tuées et 25 blessées, montrant la fragilité des cessez-le-feu.",
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele",
     "titre_relu": "9e85f4042d",
     "zone": "international",
     "classe": 1,
     "doublon_de": "missile-strikes-reported-in-kyiv-moments-after-christmas-cea",
-    "theme_v": 3,
-    "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "at-least-20-dead-as-nigeria-suffers-second-christmas-crush-i",
@@ -323,22 +322,22 @@
     "note": 2,
     "image": "https://static01.nyt.com/images/2026/12/25/multimedia/25int-nigeria-1-pvfk/25int-nigeria-1-pvfk-mediumSquareAt3X.jpg",
     "image_source": "New York Times",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Au moins 20 morts alors que le Nigeria subit une deuxième bousculade de Noël en deux jours",
     "titre_relu": "5fab1f56cc",
     "zone": "international",
     "classe": 1,
+    "theme": "",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
      "importance": 56
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "au-tchad-une-attaque-de-boko-haram-fait-56-morts-dans-les-ra",
@@ -422,24 +421,23 @@
     "note": 4,
     "image": "https://img.lemde.fr/2026/05/07/194/0/5437/2718/644/322/60/0/d3049da_ftp-1-kohx1h59fvnu-5966178-01-06.jpg",
     "image_source": "Le Monde",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Au Tchad, une attaque de Boko Haram tue 56 militaires et en blesse 150",
-    "en_clair": "Le groupe djihadiste Boko Haram a attaqué l'armée tchadienne dans la région du lac Tchad, tuant 56 soldats et en blessant 150. L'armée affirme avoir tué plus de 200 combattants ennemis, dont quatre hauts responsables.",
-    "titre_court": "Boko Haram tue 56 militaires tchadiens",
     "titre_relu": "e8e47bf79f",
     "zone": "international",
     "classe": 1,
-    "climat_ia": true,
+    "theme": "",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
+    "en_clair": "Près de 150 soldats ont également été blessés, a annoncé samedi l’armée, qui a aussi affirmé que plus de 200 combattants du groupe djihadiste avaient été tués, dont quatre hauts responsables.",
+    "resume_source": true,
     "climat": {
      "sens": "off",
-     "facteur": "avis du modèle",
+     "facteur": "attaque",
      "force": 3,
      "importance": 84
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "en-conflit-avec-le-gouvernement-le-hezbollah-bloque-l-acces-",
@@ -448,35 +446,19 @@
     "score": 97.5,
     "medias": [
      "20 Minutes",
-     "BBC",
-     "Euronews",
      "France 24",
      "France Culture",
      "France Info",
      "Le Monde",
      "Nations unies",
      "RFI",
-     "RTE",
-     "RTS",
-     "Straits Times",
-     "The Globe and Mail",
-     "The Hindu"
+     "RTS"
     ],
     "liens": [
      {
       "source": "Le Monde",
       "url": "https://www.lemonde.fr/international/article/2026/12/26/au-liban-le-hezbollah-reprend-sa-mobilisation-et-bloque-les-acces-a-l-aeroport-de-beyrouth-apres-la-treve-de-noel_6825501_3210.html",
       "titre": "Au Liban, le Hezbollah reprend sa mobilisation et bloque les accès à l’aéroport de Beyrouth après la trêve de Noël"
-     },
-     {
-      "source": "Straits Times",
-      "url": "https://www.straitstimes.com/world/middle-east/hezbollah-suspends-lebanon-protests-for-christmas-holiday",
-      "titre": "Hezbollah suspends Lebanon protests for Christmas holiday"
-     },
-     {
-      "source": "Euronews",
-      "url": "https://www.euronews.com/2026/12/23/lebanons-pm-criticises-hezbollah-supporters-for-blocking-beirut-roads-as-protests-against-",
-      "titre": "Lebanon's PM criticises Hezbollah supporters for blocking Beirut roads as protests against disarmament grow"
      }
     ],
     "a_lire": [
@@ -504,24 +486,20 @@
     "note": 4,
     "image": "https://img.lemde.fr/2026/12/26/472/0/5670/2835/644/322/60/0/947f6fd_ftp-1-tndzr9wmh7ol-2026-12-26t133352z-1578801601-rc2nfpaaq9ax-rtrmadp-3-lebanon-security-hezbollah.JPG",
     "image_source": "Le Monde",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Au Liban, le Hezbollah bloque les accès à l'aéroport de Beyrouth après la trêve de Noël",
-    "en_clair": "Le Hezbollah, un mouvement politique et armé libanais, a repris sa mobilisation et bloqué les routes menant à l'aéroport de Beyrouth. Les manifestations avaient commencé après que le gouvernement a saisi une demi-tonne d'explosifs appartenant au mouvement.",
-    "titre_court": "Le Hezbollah bloque l'accès à l'aéroport de Beyrouth",
     "titre_relu": "e68e636075",
     "zone": "international",
     "classe": 1,
-    "climat_ia": true,
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
     "climat": {
      "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 56
-    },
-    "theme_v": 3,
-    "theme": "Proche-Orient",
-    "theme_origine": "modele"
+     "facteur": "bloque",
+     "importance": 32
+    }
    },
    {
     "id": "noel-2026-va-etre-particulier-dans-l-iss-avec-deux-sorties-e",
@@ -651,24 +629,23 @@
     "note": 4,
     "image": "https://th-i.thgim.com/public/incoming/ejbtig/article71858414.ece/alternates/LANDSCAPE_1200/2026-12-25T231617Z_1975810226_RC2BFPAAQZFJ_RTRMADP_3_USA-DEFENCE-CUBA.JPG",
     "image_source": "The Hindu",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Un navire de guerre américain aperçu au large de Cuba, des craintes de frappe militaire",
-    "en_clair": "Un navire de guerre américain a été filmé par des passagers d'un bateau de croisière au large de Cuba, suscitant des craintes de frappe militaire. Les tensions entre Washington et La Havane sont montées, avec des rumeurs de possibles frappes américaines.",
     "titre_court": "Un navire de guerre américain aperçu au large de Cuba",
+    "en_clair": "Un navire de guerre américain a été filmé par des passagers d'un bateau de croisière au large de Cuba, suscitant des craintes de frappe militaire. Les tensions entre Washington et La Havane sont montées, avec des rumeurs de possibles frappes américaines.",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
     "titre_relu": "cc368be18c",
     "zone": "international",
     "classe": 1,
+    "importance": "haute",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 56
-    },
-    "theme_v": 3,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "trump-says-he-ll-sign-chip-export-bill-china-warns-of-counte",
@@ -734,18 +711,18 @@
     "note": 4,
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/85d9/live/ed059a40-ff2b-11f1-98a3-c1a7b2fcc972.jpg",
     "image_source": "BBC",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Trump dit qu’il signera la loi sur l’exportation de puces. La Chine met en garde contre des « contre-mesures »",
     "titre_relu": "136a122a19",
     "zone": "international",
     "classe": 1,
-    "doublon_de": "droits-de-douane-la-chine-et-les-etats-unis-prolongent-leur-",
-    "en_clair": "Le 26 décembre 2026, Donald Trump a annoncé son intention de signer une loi restreignant les exportations de semi-conducteurs vers la Chine. La Chine a immédiatement averti de 'contre-mesures'.",
-    "resume_source": true,
-    "theme_v": 3,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "doublon_de": "droits-de-douane-la-chine-et-les-etats-unis-prolongent-leur-",
+    "importance": "haute",
+    "une": false,
+    "en_clair": "Le 26 décembre 2026, Donald Trump a annoncé son intention de signer une loi restreignant les exportations de semi-conducteurs vers la Chine. La Chine a immédiatement averti de 'contre-mesures'.",
+    "resume_source": true
    },
    {
     "id": "catherine-pollard-nommee-secretaire-generale-par-interim-de-",
@@ -880,24 +857,17 @@
     "note": 3,
     "image": "https://www.franceinfo.fr/pictures/aV2Po2xbYNRJsOzZOQqxnfImjBA/0x625:6000x4000/432x243/filters:format(jpg)/2026/12/26/6b2fc9197ac6c870420780.jpg",
     "image_source": "France Info",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "L'homme suspecté d'avoir défenestré deux bébés à Pantin mis en examen pour meurtre",
-    "en_clair": "Un homme de 48 ans, ex-conjoint de la mère, a été mis en examen pour meurtre et tentatives de meurtre après avoir défenestré deux jumelles de 3 mois à Pantin. L'une des bébés est morte, l'autre est en soins intensifs.",
-    "titre_court": "Suspect de la défenestration de deux bébés à Pantin mis en examen",
     "titre_relu": "7ef145f2c6",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
-     "importance": 44
-    },
-    "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
+    "en_clair": "L'homme de 48 ans est soupçonné d'avoir tenté de projeter son ex-compagne par la fenêtre de l'appartement, avant de s'en prendre aux deux nourrissons, âgés d'à peine 3 mois et dont il n'est pas le père.",
+    "resume_source": true
    },
    {
     "id": "sheikh-hasina-vows-to-return-to-bangladesh-says-death-warran",
@@ -1153,24 +1123,17 @@
     "note": 4,
     "image": "https://www.lalibre.be/resizer/v2/V36RKJV2ZFFVPG6YQQ4B2OO35A.jpg?auth=e4c500faef0a802d405d90daf2719caccafa813a2760d82081b8af9aad7bdd45&smart=true&width=1200&height=800",
     "image_source": "La Libre (Belgique)",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Épidémie d'Ebola en RDC : plus de 7 000 morts, un bilan sans précédent dans le pays",
-    "en_clair": "L'épidémie d'Ebola en République démocratique du Congo a fait plus de 7 000 morts, un record dans le pays. L'OMS affirme avoir les moyens de l'arrêter mais a besoin de paix pour y parvenir.",
-    "titre_court": "Épidémie d'Ebola en RDC : plus de 7 000 morts",
     "titre_relu": "5d4aeb6cd9",
     "zone": "international",
     "classe": 1,
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
-     "importance": 36
-    },
-    "theme_v": 3,
     "theme": "Épidémie Ebola en RDC",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
+    "en_clair": "Responsable de la deuxième épidémie d'Ebola la plus meurtrière jamais recensée, la souche Bundibugyo du virus se propage à une vitesse inédite.",
+    "resume_source": true
    },
    {
     "id": "rescuers-search-for-survivors-after-deadly-ecuador-landslide",
@@ -1225,16 +1188,16 @@
     "note": 2,
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/8f17/live/7fc05ec0-00de-11f2-857b-116d6e26972c.jpg",
     "image_source": "BBC World",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Les secouristes recherchent des survivants après de meurtriers glissements de terrain en Équateur",
     "titre_relu": "07758b4b6e",
     "zone": "international",
     "classe": 1,
-    "doublon_de": "en-equateur-au-moins-17-morts-apres-des-inondations-et-des-g",
-    "theme_v": 3,
     "theme": "Climat et météo",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "doublon_de": "en-equateur-au-moins-17-morts-apres-des-inondations-et-des-g",
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "roma-elastica-bertrand-mandico-raconte-ses-influences-en-qua",
@@ -1281,18 +1244,17 @@
     "image": "https://focus.telerama.fr/2026/12/22/0/355/1177/785/968/546/60/0/b711e03_upload-1-yrezi6ygcfp4-telerama-021688-012.jpg",
     "image_source": "Télérama",
     "titre_fr": "Bertrand Mandico raconte les influences de son film « Roma Elastica » en quatre images",
+    "titre_court": "Bertrand Mandico décrypte quatre images de son film « Roma Elastica »",
+    "en_clair": "Le cinéaste Bertrand Mandico commente quatre images de son dernier film « Roma Elastica », sorti en salles le 23 décembre. Il y explique ses références au cinéma et à la culture italienne.",
+    "theme": "Cinéma et séries",
+    "theme_origine": "modele",
     "titre_relu": "1027127f7b",
     "sans_fait": true,
     "zone": "international",
     "classe": 1,
-    "theme": "Cinéma et séries",
-    "theme_origine": "modele",
-    "theme_v": 3,
     "incoherent": "ne rapporte aucun fait",
     "importance": "normale",
-    "une": false,
-    "en_clair": "Le cinéaste Bertrand Mandico commente quatre images de son dernier film « Roma Elastica », sorti en salles le 23 décembre. Il y explique ses références au cinéma et à la culture italienne.",
-    "titre_court": "Bertrand Mandico décrypte quatre images de son film « Roma Elastica »"
+    "une": false
    },
    {
     "id": "presidentielle-2027-l-election-avancee-d-une-semaine-raphael",
@@ -1345,17 +1307,16 @@
     "image": "https://www.franceinfo.fr/pictures/jO2L36QQiKqj80vL3xxzHO8r18o/0x0:1080x1920/fit-in/432x243/filters:upscale():fill(blur):format(jpg)/2026/12/23/6b2c28ed90044567038992.jpg",
     "image_source": "France Info",
     "titre_fr": "L'élection présidentielle de 2027 avancée d'une semaine aux 11 et 25 avril",
+    "titre_court": "La présidentielle 2027 avancée aux 11 et 25 avril",
+    "en_clair": "Le président Emmanuel Macron a décidé d'avancer l'élection présidentielle de 2027 d'une semaine, aux 11 et 25 avril. Cette décision suscite des réactions contrastées parmi les responsables politiques.",
+    "theme": "Présidentielle 2027",
+    "theme_origine": "modele",
     "titre_relu": "ca6f64f9b1",
     "zone": "france",
     "classe": 1,
-    "theme": "Présidentielle 2027",
-    "theme_origine": "modele",
-    "theme_v": 3,
     "doublon_de": "presidentielle-2027-les-dates-de-l-election-avancees-aux-11-",
     "importance": "haute",
-    "une": false,
-    "en_clair": "Le président Emmanuel Macron a décidé d'avancer l'élection présidentielle de 2027 d'une semaine, aux 11 et 25 avril. Cette décision suscite des réactions contrastées parmi les responsables politiques.",
-    "titre_court": "La présidentielle 2027 avancée aux 11 et 25 avril"
+    "une": false
    },
    {
     "id": "suspecte-d-avoir-commandite-des-assassinats-le-rappeur-maes-",
@@ -1410,24 +1371,23 @@
     "note": 2,
     "image": "https://img.lemde.fr/2026/12/25/676/0/5389/2694/644/322/60/0/335ab35_upload-1-b8sjta6uipwh-afp-20200117-1ns1ps-v2-highres-musicfrancecultureartsmusicrapportrait.jpg",
     "image_source": "Le Monde",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Le rappeur Maes interpellé au Maroc, suspecté d'avoir commandité des assassinats",
-    "en_clair": "Le rappeur Maes, de son vrai nom Walid Georgey, a été arrêté au Maroc sur mandat français. Il est soupçonné d'avoir commandité trois attaques ayant fait deux morts en Seine-Saint-Denis.",
     "titre_court": "Le rappeur Maes arrêté au Maroc pour commandite d'assassinats",
+    "en_clair": "Le rappeur Maes, de son vrai nom Walid Georgey, a été arrêté au Maroc sur mandat français. Il est soupçonné d'avoir commandité trois attaques ayant fait deux morts en Seine-Saint-Denis.",
+    "theme": "Musique",
+    "theme_origine": "modele",
     "titre_relu": "e49a136342",
     "zone": "france",
     "classe": 1,
+    "importance": "normale",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 32
-    },
-    "theme_v": 3,
-    "theme": "Musique",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "renault-immobilise-plus-de-1-100-alpine-a390-un-defaut-faisa",
@@ -1490,15 +1450,8 @@
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "en_clair": "La marque Alpine, filiale de Renault, demande aux propriétaires de ses voitures électriques A390 de ne plus les conduire à cause d'un défaut pouvant provoquer un incendie. Les propriétaires ont été prévenus jeudi et vendredi, en pleine période de Noël.",
-    "titre_court": "Alpine immobilise ses A390 pour risque d'incendie",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 24
-    }
+    "en_clair": "Les propriétaires de ces voitures électriques à quatre roues motrices ont été prévenus jeudi et vendredi.",
+    "resume_source": true
    },
    {
     "id": "north-korea-s-kim-marks-ski-resort-opening-as-revolutionary-",
@@ -1553,15 +1506,15 @@
     "image": "https://dam.mediacorp.sg/image/upload/s--vlBx7Inx--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-25T235026Z_1_LYNXMPEMBO0IR_RTROPTP_3_NORTHKOREA-POLITICS.JPG?itok=GtJgMNdM",
     "image_source": "Channel NewsAsia (Singapour)",
     "titre_fr": "Kim Jong Un inaugure une station de ski en Corée du Nord pour attirer les touristes",
+    "titre_court": "Kim Jong Un ouvre une station de ski près de la Chine",
+    "en_clair": "Le dirigeant nord-coréen Kim Jong Un a inauguré une nouvelle station de ski près de la frontière chinoise. Ce projet vise à attirer des touristes chinois et russes pour rapporter des devises étrangères au pays.",
+    "theme": "Asie",
+    "theme_origine": "modele",
     "titre_relu": "da804e3792",
     "zone": "international",
     "classe": 1,
-    "theme": "Asie",
-    "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "en_clair": "Le dirigeant nord-coréen Kim Jong Un a inauguré une nouvelle station de ski près de la frontière chinoise. Ce projet vise à attirer des touristes chinois et russes pour rapporter des devises étrangères au pays.",
-    "titre_court": "Kim Jong Un ouvre une station de ski près de la Chine",
     "climat_ia": true,
     "climat": {
      "sens": "on",
@@ -1691,6 +1644,7 @@
     "note": 2,
     "image": "https://www.franceinfo.fr/pictures/XIZE-iqPZHUZtqk_XBCcyv05XU0/0x200:6240x3710/432x243/filters:format(jpg)/2026/12/25/6b2e74d825668796991632.jpg",
     "image_source": "France Info",
+    "titre_fr": "François Hollande publie une vidéo de vœux aux allures de clip de campagne pour 2027",
     "titre_relu": "3281bdcee4",
     "zone": "france",
     "classe": 1,
@@ -1699,16 +1653,8 @@
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "titre_fr": "François Hollande publie une vidéo de vœux aux allures de clip de campagne pour 2027",
-    "en_clair": "L'ancien président socialiste François Hollande a relayé sur les réseaux sociaux une vidéo générée par intelligence artificielle où il se met en scène en sauveur de la France. Cette vidéo reprend les codes du film « Retour vers le futur ».",
-    "titre_court": "François Hollande partage une vidéo de vœux façon clip de campagne",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 36
-    }
+    "en_clair": "Dans un court métrage généré par IA et partagé ce vendredi 25 décembre sur les réseaux sociaux par l’ancien président socialiste, il se met en scène dans une mission de sauvetage de la France.",
+    "resume_source": true
    },
    {
     "id": "world-news-in-brief-deadly-attacks-in-ukraine-civilians-kill",
@@ -1750,17 +1696,16 @@
     "image": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Embargoed/2026/10/19-10-2026-UNOCHA-Ukraine-05.jpg/image560x340cropped.jpg",
     "image_source": "Nations unies (en)",
     "titre_fr": "Au moins 20 civils tués en Ukraine dans des attaques sur Kyiv et Zaporijjia",
+    "titre_court": "20 civils tués dans des attaques en Ukraine",
+    "en_clair": "Des frappes de grande ampleur ont touché les villes de Kyiv et Zaporijjia, faisant au moins 20 morts et plus de 70 blessés. Les combats se poursuivent dans les zones de front.",
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele",
     "titre_relu": "161550f762",
     "zone": "international",
     "classe": 1,
-    "theme": "Ukraine et Russie",
-    "theme_origine": "modele",
-    "theme_v": 3,
     "incoherent": "Le titre et le résumé parlent d'attaques en Ukraine et en Cisjordanie, mais les articles proposés (1 et 2) traitent d'attaques en Ukraine, Afghanistan, Haïti, et d'une attaque de colons en Cisjordanie",
     "importance": "normale",
-    "une": false,
-    "en_clair": "Des frappes de grande ampleur ont touché les villes de Kyiv et Zaporijjia, faisant au moins 20 morts et plus de 70 blessés. Les combats se poursuivent dans les zones de front.",
-    "titre_court": "20 civils tués dans des attaques en Ukraine"
+    "une": false
    },
    {
     "id": "comme-les-animaux-les-plantes-peuvent-generer-et-propager-de",
@@ -1800,18 +1745,18 @@
     },
     "note": 1,
     "titre_fr": "Les plantes peuvent générer et propager des signaux électriques comme les animaux",
+    "titre_court": "Les plantes émettent des signaux électriques comme les animaux",
+    "en_clair": "Une étude montre que les plantes possèdent plusieurs familles de signaux électriques, avec des mécanismes et des vitesses de propagation différents. Cette découverte rapproche le monde végétal du monde animal.",
+    "theme_origine": "modele",
     "titre_relu": "98dc4c4849",
     "zone": "international",
     "classe": 1,
     "theme": "",
-    "theme_origine": "modele",
     "theme_v": 3,
     "image": "https://images.theconversation.com/files/777768/original/file-20261210-62-dx8pl7.jpg?ixlib=rb-4.1.1&rect=0%2C271%2C6720%2C3360&q=45&auto=format&w=1356&h=668&fit=crop",
     "image_source": "The Conversation France",
     "importance": "normale",
     "une": false,
-    "en_clair": "Une étude montre que les plantes possèdent plusieurs familles de signaux électriques, avec des mécanismes et des vitesses de propagation différents. Cette découverte rapproche le monde végétal du monde animal.",
-    "titre_court": "Les plantes émettent des signaux électriques comme les animaux",
     "climat_ia": true,
     "climat": {
      "sens": "on",
@@ -1865,19 +1810,11 @@
     "theme": "Extrême droite en Europe",
     "theme_origine": "modele",
     "theme_v": 3,
-    "image": "https://images.theconversation.com/files/776984/original/file-20261208-62-8fiv6h.jpg?ixlib=rb-4.1.1&rect=0%2C470%2C4042%2C2021&q=45&auto=format&w=1356&h=668&fit=crop",
-    "image_source": "The Conversation Europe",
+    "incoherent": "fait ancien, déjà raconté",
     "importance": "haute",
     "une": false,
-    "en_clair": "Le parti d'extrême droite Alternative für Deutschland (AfD) a remporté l'élection régionale en Saxe-Anhalt. C'est la première fois qu'un parti d'extrême droite prend le pouvoir dans un Land allemand depuis la Seconde Guerre mondiale.",
-    "titre_court": "L'AfD gagne une région allemande, une première depuis 1945",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 8
-    }
+    "image": "https://images.theconversation.com/files/776984/original/file-20261208-62-8fiv6h.jpg?ixlib=rb-4.1.1&rect=0%2C470%2C4042%2C2021&q=45&auto=format&w=1356&h=668&fit=crop",
+    "image_source": "The Conversation Europe"
    },
    {
     "id": "pakistan-closes-al-jazeera-s-islamabad-bureau-over-regulator",
@@ -1927,24 +1864,23 @@
     "note": 2,
     "image": "https://th-i.thgim.com/public/incoming/cp4nvr/article71858957.ece/alternates/LANDSCAPE_1200/Pakistan_Al-Jazeera_768_.jpg",
     "image_source": "The Hindu",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Le Pakistan ferme le bureau d'Al Jazeera à Islamabad pour des raisons réglementaires",
-    "en_clair": "Les autorités pakistanaises ont fermé le bureau de la chaîne Al Jazeera dans la capitale Islamabad, invoquant des violations réglementaires. Al Jazeera dénonce une atteinte à la liberté de la presse.",
     "titre_court": "Le Pakistan ferme le bureau d'Al Jazeera à Islamabad",
+    "en_clair": "Les autorités pakistanaises ont fermé le bureau de la chaîne Al Jazeera dans la capitale Islamabad, invoquant des violations réglementaires. Al Jazeera dénonce une atteinte à la liberté de la presse.",
+    "theme": "Asie",
+    "theme_origine": "modele",
     "titre_relu": "4b53cea4c1",
     "zone": "international",
     "classe": 1,
+    "importance": "normale",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 16
-    },
-    "theme_v": 3,
-    "theme": "Asie",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "pope-calls-for-end-to-global-conflicts-in-christmas-message",
@@ -1995,18 +1931,18 @@
     "note": 2,
     "image": "https://i.dawn.com/large/2026/12/2603244750186f8.webp",
     "image_source": "Dawn (Pakistan)",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Le pape Léon XIV appelle à la fin des conflits mondiaux dans son message de Noël",
-    "en_clair": "Le pape Léon XIV a lancé un appel à la paix dans son traditionnel message de Noël, évoquant les souffrances des civils en Ukraine, à Gaza et au Soudan. Il a également mis en garde contre les dangers de l'intelligence artificielle.",
     "titre_court": "Le pape Léon XIV prie pour la paix dans son message de Noël",
+    "en_clair": "Le pape Léon XIV a lancé un appel à la paix dans son traditionnel message de Noël, évoquant les souffrances des civils en Ukraine, à Gaza et au Soudan. Il a également mis en garde contre les dangers de l'intelligence artificielle.",
+    "theme_origine": "modele",
     "titre_relu": "fe323e4f27",
     "zone": "international",
     "classe": 1,
-    "doublon_de": "dans-sa-benediction-de-noel-le-pape-leon-xiv-prie-pour-la-fi",
-    "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_v": 3,
+    "doublon_de": "dans-sa-benediction-de-noel-le-pape-leon-xiv-prie-pour-la-fi",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "donald-trump-decidera-dans-les-prochaines-semaines-d-une-eve",
@@ -2054,17 +1990,16 @@
     "image": "https://img.lemde.fr/2026/12/23/509/0/6109/3054/644/322/60/0/d339627_ftp-1-evispaqb1u1a-afp-e3c33zx.jpg",
     "image_source": "Le Monde",
     "titre_fr": "Donald Trump décidera dans les prochaines semaines d'une éventuelle attaque contre Cuba",
+    "titre_court": "Trump décidera d'une intervention militaire contre Cuba",
+    "en_clair": "Le président américain Donald Trump a annoncé qu'il déciderait dans les prochaines semaines d'une éventuelle intervention militaire des États-Unis contre Cuba. Les tensions entre Washington et La Havane se sont intensifiées.",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
     "titre_relu": "a8e3a63c6c",
     "zone": "international",
     "classe": 1,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele",
-    "theme_v": 3,
     "doublon_de": "trump-dit-qu-il-decidera-dans-les-prochaines-semaines-d-une-",
     "importance": "haute",
-    "une": false,
-    "en_clair": "Le président américain Donald Trump a annoncé qu'il déciderait dans les prochaines semaines d'une éventuelle intervention militaire des États-Unis contre Cuba. Les tensions entre Washington et La Havane se sont intensifiées.",
-    "titre_court": "Trump décidera d'une intervention militaire contre Cuba"
+    "une": false
    },
    {
     "id": "seven-killed-in-strike-on-school-in-yemen-s-taiz-medical-sou",
@@ -2118,26 +2053,25 @@
      "raison": "stock"
     },
     "note": 3,
-    "image": "https://content-media.investing.com/news/LYNXMPEM4B0T4_1200_L.jpg",
-    "image_source": "Investing.com",
-    "importance": "normale",
-    "une": false,
+    "image": "https://i.guim.co.uk/img/media/9891ce70e9f80f65074ded66062c735a7f2fd3b8/331_0_3308_2647/master/3308.jpg?width=140&quality=85&auto=format&fit=max&s=ee249fcca8a24de6e2ceade0bf910137",
+    "image_source": "The Guardian",
     "titre_fr": "Yémen : une frappe de drone houthie tue sept civils dans une école accueillant des déplacés",
-    "en_clair": "Une frappe de drone menée par les rebelles houthis a tué sept civils et blessé 60 autres dans une école qui abritait des déplacés à Taiz, au Yémen. Cet événement montre que les civils restent les premières victimes du conflit yéménite.",
     "titre_court": "Une frappe de drone houthie tue sept civils dans une école au Yémen",
+    "en_clair": "Une frappe de drone menée par les rebelles houthis a tué sept civils et blessé 60 autres dans une école qui abritait des déplacés à Taiz, au Yémen. Cet événement montre que les civils restent les premières victimes du conflit yéménite.",
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
     "titre_relu": "39c8ade77d",
     "zone": "international",
     "classe": 1,
+    "importance": "normale",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
      "importance": 28
-    },
-    "theme_v": 3,
-    "theme": "Proche-Orient",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "disparition-de-joy-valentin-en-meurthe-et-moselle-trottinett",
@@ -2185,17 +2119,17 @@
     "note": 1,
     "image": "https://img.lemde.fr/2026/09/07/250/0/3000/1500/644/322/60/0/c4fec20_upload-1-cc8hw3cy3wzj-frame-1281.jpg",
     "image_source": "Le Monde",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Meurthe-et-Moselle : une adolescente de 15 ans disparue la nuit de Noël, sa trottinette retrouvée",
     "en_clair": "Joy Valentin, 15 ans, a quitté son domicile dans la nuit du 24 au 25 décembre et sa trottinette ainsi que sa cigarette électronique ont été retrouvées par la gendarmerie. Un avis de recherche national a été lancé et les autorités n'écartent aucune piste.",
+    "theme_origine": "modele",
     "titre_relu": "f7b960685d",
     "zone": "france",
     "classe": 1,
-    "doublon_de": "un-avis-de-recherche-national-a-ete-depose-pour-retrouver-jo",
-    "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_v": 3,
+    "doublon_de": "un-avis-de-recherche-national-a-ete-depose-pour-retrouver-jo",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "scientists-discover-the-secret-behind-the-tiny-sparks-that-m",
@@ -2299,16 +2233,15 @@
     "image": "https://fr.web.img2.acsta.net/img/c7/d8/c7d8e0cddb51ba865a9df6d5f0ca9470.jpg",
     "image_source": "Allociné",
     "titre_fr": "James Cameron révèle s'être inspiré de lui-même pour créer Jake Sully, héros d'Avatar",
+    "titre_court": "James Cameron s'est inspiré de lui-même pour créer le héros d'Avatar",
+    "en_clair": "Le réalisateur James Cameron a révélé s'être inspiré de sa propre personnalité pour créer Jake Sully, le héros du film Avatar. Il explique avoir insufflé au personnage sa rigueur de père, nourrie par l'amour et la peur de voir sa famille en danger.",
+    "theme": "Cinéma et séries",
+    "theme_origine": "modele",
     "titre_relu": "c03f06bbe3",
     "zone": "international",
     "classe": 1,
-    "theme": "Cinéma et séries",
-    "theme_origine": "modele",
-    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "en_clair": "Le réalisateur James Cameron a révélé s'être inspiré de sa propre personnalité pour créer Jake Sully, le héros du film Avatar. Il explique avoir insufflé au personnage sa rigueur de père, nourrie par l'amour et la peur de voir sa famille en danger.",
-    "titre_court": "James Cameron s'est inspiré de lui-même pour créer le héros d'Avatar",
     "climat_ia": true,
     "climat": {
      "sens": "on",
@@ -2407,24 +2340,24 @@
     },
     "note": 2,
     "titre_fr": "Des socialistes refusent que la gauche radicale soit mise sur le même plan que l'extrême droite",
+    "en_clair": "Des personnalités socialistes affirment qu'elles n'accepteront jamais que la gauche radicale soit mise sur le même plan que l'extrême droite. Elles estiment que cette assimilation, faite par Raphaël Glucksmann, sape le front républicain et fragilise la gauche.",
+    "theme_origine": "modele",
     "titre_relu": "00d77a22b5",
     "zone": "france",
     "classe": 1,
     "theme": "",
-    "theme_origine": "modele",
     "theme_v": 3,
+    "image": "https://usbeketrica.com/uploads/media/1200x628/03/135113-Blanche%20Leridon%20%281%29.jpg?v=1-0",
+    "image_source": "Usbek & Rica",
     "importance": "normale",
     "une": false,
-    "en_clair": "Des personnalités socialistes affirment qu'elles n'accepteront jamais que la gauche radicale soit mise sur le même plan que l'extrême droite. Elles estiment que cette assimilation, faite par Raphaël Glucksmann, sape le front républicain et fragilise la gauche.",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 8
-    },
-    "image": "https://usbeketrica.com/uploads/media/1200x628/03/135113-Blanche%20Leridon%20%281%29.jpg?v=1-0",
-    "image_source": "Usbek & Rica"
+    }
    },
    {
     "id": "cybersecurite-alerte-au-ministere-de-l-interieur-qui-confirm",
@@ -2468,16 +2401,15 @@
     "image": "https://www.presse-citron.net/app/uploads/2026/12/france-ministere-interieur-brassard-2-880x587.jpg",
     "image_source": "Presse-Citron",
     "titre_fr": "Le ministère de l'Intérieur confirme des connexions suspectes malveillantes détectées par l'ANSSI",
+    "titre_court": "Le ministère de l'Intérieur confirme des connexions suspectes malveillantes",
+    "en_clair": "Le ministère de l'Intérieur est en alerte après la détection par l'ANSSI de connexions suspectes malveillantes visant l'un de ses systèmes. Cette alerte rappelle que les cyberattaques sont massives et quotidiennes, notamment en cette fin d'année.",
+    "theme": "Cybersécurité",
+    "theme_origine": "modele",
     "titre_relu": "4ddd98709b",
     "zone": "france",
     "classe": 1,
-    "theme": "Cybersécurité",
-    "theme_origine": "modele",
-    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "en_clair": "Le ministère de l'Intérieur est en alerte après la détection par l'ANSSI de connexions suspectes malveillantes visant l'un de ses systèmes. Cette alerte rappelle que les cyberattaques sont massives et quotidiennes, notamment en cette fin d'année.",
-    "titre_court": "Le ministère de l'Intérieur confirme des connexions suspectes malveillantes",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -2592,11 +2524,14 @@
     "note": 3,
     "image": "https://www.franceinfo.fr/pictures/r8Xr2ttFGalHR4AP5yMD_QxJEL8/0x0:5640x3172/432x243/filters:format(jpg)/2026/12/26/6b2f94232d62f394704816.jpg",
     "image_source": "France Info",
-    "importance": "normale",
-    "une": false,
     "titre_relu": "d5d57254a0",
     "zone": "international",
     "classe": 1,
+    "theme": "Climat et météo",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
     "en_clair": "Des pluies diluviennes, des inondations et des glissements de terrain ont fait plus d'une centaine de morts dans plusieurs pays du continent sud-américain.",
     "resume_source": true,
     "climat_ia": true,
@@ -2605,10 +2540,7 @@
      "facteur": "avis du modèle",
      "force": 3,
      "importance": 16
-    },
-    "theme_v": 3,
-    "theme": "Climat et météo",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "au-soudan-l-armee-accuse-les-paramilitaires-d-avoir-lance-un",
@@ -2730,17 +2662,17 @@
     "note": 2,
     "image": "https://www.theglobeandmail.com/resizer/v2/I7CILOAV7BFYVKXYOWTYV7T5LU.JPG?auth=c2eb8be29a3b78d30e54b449c70a50b2bd91ce5797bad0ed22296351f2b1b77b&smart=true&width=3278&height=2185",
     "image_source": "The Globe and Mail (Canada)",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Le pape Léon XIV déplore le sort des enfants d'Ukraine, de Gaza et du Soudan dans son message de Noël",
     "en_clair": "Le pape Léon XIV a déploré dans son message de Noël la souffrance des enfants en Ukraine, à Gaza et au Soudan, appelant à un réveil des consciences. Il s'est adressé à 25 000 personnes et a aussi évoqué les défis posés par l'intelligence artificielle.",
+    "theme_origine": "modele",
     "titre_relu": "d00e698066",
     "zone": "international",
     "classe": 1,
-    "doublon_de": "dans-sa-benediction-de-noel-le-pape-leon-xiv-prie-pour-la-fi",
-    "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_v": 3,
+    "doublon_de": "dans-sa-benediction-de-noel-le-pape-leon-xiv-prie-pour-la-fi",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "bangladesh-s-j-10ce-deal-with-china-puts-renewed-focus-on-in",
@@ -2893,24 +2825,24 @@
      "raison": "stock"
     },
     "note": 3,
-    "image": "https://content-media.investing.com/trkd-images/LYNXMPEMBP05T_L.jpg",
-    "image_source": "Investing.com",
-    "importance": "normale",
-    "une": false,
+    "image": "https://dam.mediacorp.sg/image/upload/s--ZXSnGI6k--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-26T140514Z_1_LYNXMPEMBP06V_RTROPTP_3_IRAQ-SECURITY.JPG?itok=pCV6CnO1",
+    "image_source": "Channel NewsAsia (Singapour)",
     "titre_fr": "L’Irak place les forces de sécurité nationales en alerte maximale après une menace de milice",
     "titre_relu": "051e177bce",
     "zone": "international",
     "classe": 1,
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 20
-    },
-    "theme_v": 3,
-    "theme": "Proche-Orient",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "people-give-up-money-for-a-chance-at-feedback-that-challenge",
@@ -2943,22 +2875,22 @@
     "note": 1,
     "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/person-being-defensive.jpg",
     "image_source": "Phys.org",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Des gens renoncent à de l’argent pour une chance d’obtenir un retour qui remet en cause leur image de soi, selon une étude",
     "titre_relu": "914cf0de07",
     "zone": "international",
     "classe": 1,
+    "theme": "",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "solidarity-isn-t-the-same-as-being-an-ally",
@@ -2968,11 +2900,19 @@
     "medias": [
      "Jacobin"
     ],
-    "liens": [],
+    "liens": [
+     {
+      "source": "Jacobin",
+      "url": "https://jacobin.com/2026/12/solidarity-labor-organizing-individualism-allyship",
+      "titre": "Solidarity Isn’t the Same as Being an “Ally”"
+     }
+    ],
     "a_lire": [
      "https://jacobin.com/2026/12/solidarity-labor-organizing-individualism-allyship"
     ],
-    "extraits": [],
+    "extraits": [
+     "“Solidarity” is perhaps the most important word in the Left’s vocabulary. Over the course of recent decades, individualism has crept into even that term."
+    ],
     "contexte": "",
     "recent": "2026-12-26T16:10:38.788151+00:00",
     "date": "2026-12-26",
@@ -2981,18 +2921,19 @@
      "raison": "fait"
     },
     "note": 1,
-    "importance": "normale",
-    "une": false,
+    "image": "https://media.jacobin.com/images/2026/12/873778752376.jpg",
+    "image_source": "Jacobin",
     "titre_fr": "La solidarité n’est pas la même chose qu’être un « allié »",
-    "sans_fait": true,
     "titre_relu": "5bcf350f0d",
+    "sans_fait": true,
     "zone": "international",
     "classe": 1,
-    "incoherent": "ne rapporte aucun fait",
-    "en_clair": null,
-    "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "incoherent": "ne rapporte aucun fait",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "computer-simulations-challenge-the-idea-that-the-womb-is-com",
@@ -3025,24 +2966,24 @@
     "note": 1,
     "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/computer-simulations-c.jpg",
     "image_source": "Phys.org",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Des simulations informatiques remettent en cause l'idée que l'utérus est totalement sombre",
-    "en_clair": "Des simulations informatiques suggèrent que l'utérus n'est pas complètement sombre, contrairement à ce que l'on pensait. Cette découverte pourrait changer notre compréhension du développement du fœtus.",
     "titre_court": "L'utérus ne serait pas totalement sombre",
+    "en_clair": "Des simulations informatiques suggèrent que l'utérus n'est pas complètement sombre, contrairement à ce que l'on pensait. Cette découverte pourrait changer notre compréhension du développement du fœtus.",
+    "theme_origine": "modele",
     "titre_relu": "366c9bcce7",
     "zone": "international",
     "classe": 1,
+    "theme": "",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "forets-du-bassin-du-congo-comment-leur-eviter-le-sort-que-le",
@@ -3073,26 +3014,25 @@
      "raison": "stock"
     },
     "note": 3,
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Une étude examine comment éviter aux forêts du bassin du Congo les incendies qui frappent l'Amazonie",
-    "en_clair": "Une étude examine comment éviter aux forêts du bassin du Congo les incendies qui aggravent ceux de l'Amazonie. L'enjeu est de préserver la deuxième plus grande forêt tropicale du monde.",
     "titre_court": "Une étude cherche à protéger les forêts du Congo des incendies",
+    "en_clair": "Une étude examine comment éviter aux forêts du bassin du Congo les incendies qui aggravent ceux de l'Amazonie. L'enjeu est de préserver la deuxième plus grande forêt tropicale du monde.",
+    "theme": "Climat et météo",
+    "theme_origine": "modele",
     "titre_relu": "b8a188819b",
     "zone": "international",
     "classe": 1,
+    "image": "https://images.theconversation.com/files/777378/original/file-20261126-62-ct9bnf.jpeg?ixlib=rb-4.1.1&rect=0%2C151%2C4032%2C2016&q=45&auto=format&w=1356&h=668&fit=crop",
+    "image_source": "The Conversation France",
+    "importance": "normale",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "fait violent",
      "force": 1,
      "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "Climat et météo",
-    "theme_origine": "modele",
-    "image": "https://images.theconversation.com/files/777378/original/file-20261126-62-ct9bnf.jpeg?ixlib=rb-4.1.1&rect=0%2C151%2C4032%2C2016&q=45&auto=format&w=1356&h=668&fit=crop",
-    "image_source": "The Conversation France"
+    }
    },
    {
     "id": "coraux-certaines-especes-peuvent-evoluer-rapidement-face-au-",
@@ -3123,26 +3063,25 @@
      "raison": "stock"
     },
     "note": 3,
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Certains coraux peuvent évoluer rapidement face au réchauffement de l'océan, mais pas tous",
-    "en_clair": "Une étude génétique montre que certaines populations de coraux de la Grande Barrière peuvent évoluer rapidement face au réchauffement de l'océan. Tous les coraux n'en sont pas capables, ce qui menace la diversité des récifs.",
     "titre_court": "Certains coraux s'adaptent vite au réchauffement, d'autres non",
+    "en_clair": "Une étude génétique montre que certaines populations de coraux de la Grande Barrière peuvent évoluer rapidement face au réchauffement de l'océan. Tous les coraux n'en sont pas capables, ce qui menace la diversité des récifs.",
+    "theme": "Climat et météo",
+    "theme_origine": "modele",
     "titre_relu": "44cbcf2f60",
     "zone": "international",
     "classe": 1,
+    "image": "https://images.theconversation.com/files/777370/original/file-20261209-62-gf7ac4.jpg?ixlib=rb-4.1.1&rect=0%2C757%2C4592%2C2296&q=45&auto=format&w=1356&h=668&fit=crop",
+    "image_source": "The Conversation France",
+    "importance": "normale",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "Climat et météo",
-    "theme_origine": "modele",
-    "image": "https://images.theconversation.com/files/777370/original/file-20261209-62-gf7ac4.jpg?ixlib=rb-4.1.1&rect=0%2C757%2C4592%2C2296&q=45&auto=format&w=1356&h=668&fit=crop",
-    "image_source": "The Conversation France"
+    }
    },
    {
     "id": "teddy-riner-intervenant-pour-stopper-une-bagarre-en-pleine-r",
@@ -3184,16 +3123,15 @@
     "image": "https://www.franceinfo.fr/pictures/mdI8twzMpfnPZBAzxa1mQRpWwCA/432x243/filters:format(jpg)/2026/12/25/6b2e992631a10446288970.jpg",
     "image_source": "France Info",
     "titre_fr": "Teddy Riner sépare deux individus qui se bagarrent en pleine rue, la vidéo fait réagir",
+    "titre_court": "Teddy Riner stoppe une bagarre en pleine rue",
+    "en_clair": "Une vidéo montre le judoka Teddy Riner en train de séparer deux personnes qui se battent dans la rue. La scène, diffusée pendant la trêve de Noël, suscite de nombreuses réactions sur les réseaux sociaux.",
+    "theme": "Réseaux sociaux",
+    "theme_origine": "modele",
     "titre_relu": "c0f953dc9b",
     "zone": "france",
     "classe": 1,
-    "theme": "Réseaux sociaux",
-    "theme_origine": "modele",
-    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "en_clair": "Une vidéo montre le judoka Teddy Riner en train de séparer deux personnes qui se battent dans la rue. La scène, diffusée pendant la trêve de Noël, suscite de nombreuses réactions sur les réseaux sociaux.",
-    "titre_court": "Teddy Riner stoppe une bagarre en pleine rue",
     "climat_ia": true,
     "climat": {
      "sens": "on",
@@ -3251,24 +3189,24 @@
     "note": 2,
     "image": "https://img.20mn.fr/WQUAwq0SQFumHbzunqM68yk/1200x768_illustration-gendarmerie-lodifranck-1209311-credit-lodi-franck-sipa-1607221335",
     "image_source": "20 Minutes",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "La Réunion : l'ex-compagnon d'une enseignante retrouvée morte dans sa piscine est écroué",
-    "en_clair": "Un homme a été mis en examen et placé en détention pour l'assassinat de son ex-compagne, une enseignante retrouvée morte dans sa piscine à La Réunion. Il a reconnu les faits, selon le parquet.",
     "titre_court": "Un homme écroué pour le meurtre de son ex-compagne à La Réunion",
+    "en_clair": "Un homme a été mis en examen et placé en détention pour l'assassinat de son ex-compagne, une enseignante retrouvée morte dans sa piscine à La Réunion. Il a reconnu les faits, selon le parquet.",
+    "theme_origine": "modele",
     "titre_relu": "485ed620e8",
     "zone": "france",
     "classe": 1,
+    "theme": "",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 16
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "le-stationnement-residentiel-de-lyon-a-subi-une-cyberattaque",
@@ -3309,24 +3247,23 @@
     "note": 2,
     "image": "https://pic.clubic.com/v1/images/2489437/raw",
     "image_source": "Clubic",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Une cyberattaque contre le stationnement résidentiel de Lyon compromet des données personnelles",
-    "en_clair": "Une cyberattaque a visé le service de stationnement résidentiel de Lyon, compromettant des noms, coordonnées et informations socio-économiques des abonnés. Aucune donnée bancaire ni mot de passe n'ont été dérobés.",
     "titre_court": "Des données personnelles volées lors d'une cyberattaque à Lyon",
+    "en_clair": "Une cyberattaque a visé le service de stationnement résidentiel de Lyon, compromettant des noms, coordonnées et informations socio-économiques des abonnés. Aucune donnée bancaire ni mot de passe n'ont été dérobés.",
+    "theme": "Cybersécurité",
+    "theme_origine": "modele",
     "titre_relu": "4f388fba0f",
     "zone": "france",
     "classe": 1,
+    "importance": "normale",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "Cybersécurité",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "un-mort-et-un-blesse-dans-une-fusillade-pres-de-paris",
@@ -3373,18 +3310,18 @@
     "note": 2,
     "image": "https://images.euronews.com/articles/stories/10/04/85/05/696x392_cmsv2_5d1946c4-f641-535d-aebd-91818a786da7-10048505.jpg",
     "image_source": "Euronews (fr)",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Une fusillade à Villejuif fait un mort et un blessé, trois suspects en fuite",
-    "en_clair": "Des coups de feu ont été tirés en pleine rue à Villejuif, tuant une personne et en blessant une autre. Trois suspects ont pris la fuite et la piste d'un règlement de comptes lié au trafic de drogue est étudiée.",
     "titre_court": "Une fusillade à Villejuif fait un mort et un blessé",
+    "en_clair": "Des coups de feu ont été tirés en pleine rue à Villejuif, tuant une personne et en blessant une autre. Trois suspects ont pris la fuite et la piste d'un règlement de comptes lié au trafic de drogue est étudiée.",
+    "theme_origine": "modele",
     "titre_relu": "e2782386d7",
     "zone": "france",
     "classe": 1,
-    "doublon_de": "val-de-marne-une-fusillade-eclate-en-pleine-rue-a-villejuif-",
-    "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_v": 3,
+    "doublon_de": "val-de-marne-une-fusillade-eclate-en-pleine-rue-a-villejuif-",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "revente-de-cadeaux-de-noel-plus-d-un-million-de-nouvelles-an",
@@ -3432,17 +3369,17 @@
     "image": "https://www.franceinfo.fr/pictures/_lO1tvzeSga9pSyQLJC6IB11CiA/0x224:4300x2642/432x243/filters:format(jpg)/2026/12/25/6b2e071c3eb16893904935.jpg",
     "image_source": "France Info",
     "titre_fr": "Plus d'un million de nouvelles annonces de revente de cadeaux de Noël sur Leboncoin chaque année",
+    "titre_court": "Plus d'un million de cadeaux de Noël revendus sur Leboncoin",
+    "en_clair": "Selon une étude, plus d'un million de nouvelles annonces de revente de cadeaux de Noël sont publiées chaque année sur Leboncoin. Plus d'un Français sur dix a déjà revendu un cadeau, une pratique désormais bien installée.",
+    "theme_origine": "modele",
     "titre_relu": "a02cd8ecd6",
     "zone": "france",
     "classe": 1,
     "theme": "",
-    "theme_origine": "modele",
     "theme_v": 3,
     "doublon_de": "cadeaux-de-noel-plus-d-un-million-d-annonces-publiees-chaque",
     "importance": "normale",
-    "une": false,
-    "en_clair": "Selon une étude, plus d'un million de nouvelles annonces de revente de cadeaux de Noël sont publiées chaque année sur Leboncoin. Plus d'un Français sur dix a déjà revendu un cadeau, une pratique désormais bien installée.",
-    "titre_court": "Plus d'un million de cadeaux de Noël revendus sur Leboncoin"
+    "une": false
    },
    {
     "id": "israel-benyamin-netanyahou-appelle-a-une-nouvelle-manifestation-a-tel-aviv-contr",
@@ -3490,24 +3427,24 @@
      "date": "2026-11-16",
      "titre": "Houthistes : l'Arabie saoudite peut-elle éviter l'escalade régionale ?"
     },
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Arabie saoudite : deux morts et 24 blessés à Riyad après l'interception d'un missile houthiste",
-    "en_clair": "L'interception d'un missile tiré par les rebelles houthistes a fait deux morts et 24 blessés à Riyad, en Arabie saoudite. L'attaque vise la capitale saoudienne, en plein conflit au Yémen.",
     "titre_court": "Deux morts à Riyad après l'interception d'un missile houthiste",
+    "en_clair": "L'interception d'un missile tiré par les rebelles houthistes a fait deux morts et 24 blessés à Riyad, en Arabie saoudite. L'attaque vise la capitale saoudienne, en plein conflit au Yémen.",
+    "theme_origine": "modele",
     "titre_relu": "51bd720885",
     "zone": "international",
     "classe": 1,
+    "theme": "",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
      "importance": 0
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "un-engin-volant-abattu-le-23-decembre-en-finlande-etait-tres",
@@ -4009,6 +3946,7 @@
      "force": 3,
      "importance": 56
     },
+    "ancien_relu": "Équateur : au moins 17 morts après des inondations et glisse",
     "climat_ia": true
    },
    {
@@ -5942,6 +5880,7 @@
      "force": 1,
      "importance": 24
     },
+    "ancien_relu": "Le roi Charles III met en garde contre la technologie qui éc",
     "climat_ia": true
    },
    {
@@ -6195,6 +6134,7 @@
     "theme_v": 3,
     "theme": "Asie",
     "theme_origine": "modele",
+    "ancien_relu": "Camps de migrants en Thaïlande : un spécialiste dénonce l'ab",
     "climat_ia": true
    },
    {
@@ -7123,6 +7063,7 @@
     "theme": "Cybersécurité",
     "theme_origine": "modele",
     "coherence": "b3ee317fd5cb",
+    "ancien_relu": "La France adopte une loi pour renforcer la sécurité des infr",
     "climat_ia": true
    },
    {
@@ -7371,6 +7312,7 @@
     "theme": "",
     "theme_origine": "modele",
     "coherence": "88770b69778f",
+    "ancien_relu": "Un incendie dans une maison de retraite au Brésil fait au mo",
     "climat_ia": true
    },
    {
@@ -7661,6 +7603,7 @@
     "theme_origine": "modele",
     "titre_relu": "6672e53ca2",
     "coherence": "a21ff873de47",
+    "ancien_relu": "En Serbie, une présidentielle sous le choc d’une explosion m",
     "climat_ia": true
    },
    {
@@ -11146,8 +11089,6 @@
      "raison": "stock"
     },
     "note": 2,
-    "image": "https://content-media.investing.com/news/moved_LYNXMPEM721MT_L.jpg",
-    "image_source": "Investing.com",
     "titre_fr": "Russie : le promoteur immobilier Samolet obtient un rééchelonnement de sa dette de 2,3 milliards de dollars",
     "theme": "Ukraine et Russie",
     "theme_origine": "modele",
@@ -16017,8 +15958,6 @@
      "ref_ecartee": "Vente d'armes à Israël : la guerre à Gaza va-t-elle s'intensifier ?"
     },
     "note": 5,
-    "image": "https://content-media.investing.com/trkd-images/LYNXMPEMBN0YM_L.jpg",
-    "image_source": "Investing.com",
     "importance": "haute",
     "une": false,
     "titre_fr": "Donald Trump va signer une loi restreignant l'accès de la Chine aux puces d'intelligence artificielle ; Pékin menace de représailles",
