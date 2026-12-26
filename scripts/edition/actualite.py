@@ -1716,6 +1716,15 @@ def e(s) -> str:
     return html.escape(str(s if s is not None else ""), quote=True)
 
 
+def typo_page(source: str) -> str:
+    """Dernier passage sur la page terminée : aucun « : ; ? ! » ne peut commencer une ligne, d'où que vienne le texte."""
+    dossier = str(ROOT / "scripts" / "social")
+    if dossier not in sys.path:
+        sys.path.append(dossier)
+    from typo_fr import page
+    return page(source)
+
+
 def typo(s) -> str:
     """Échappe et colle « ? ! : ; » » à ce qui précède (espace insécable) : jamais seuls en début de ligne."""
     return re.sub(r"(?<=\d) (?=\d{3}(?!\d))", "&nbsp;", re.sub(r" (?=[?!:;»])", "&nbsp;", e(s)).replace("« ", "«&nbsp;"))   # et « 3 000 » reste d'un bloc
@@ -4220,7 +4229,7 @@ def main(argv=None) -> int:
         print(f"Dossiers publiés : {len(dossiers.ecrire(donnees, registre_themes, CSS_PAGE + themes.CSS))}")
     except Exception as err:        # noqa: BLE001
         print(f"Dossiers ignorés : {type(err).__name__}: {err}")
-    SORTIE.write_text(rendre_page(donnees, histo_themes, registre_themes), encoding="utf-8")
+    SORTIE.write_text(typo_page(rendre_page(donnees, histo_themes, registre_themes)), encoding="utf-8")
     EXPORT.write_text(json.dumps(export_plat(donnees), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     if SITEMAP.exists():
         SITEMAP.write_text(maj_sitemap(SITEMAP.read_text(encoding="utf-8"), donnees["genere_le"]), encoding="utf-8")

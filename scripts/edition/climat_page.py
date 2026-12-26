@@ -695,6 +695,6 @@ def maj_sitemap(texte: str, jour: str) -> str:
 
 
 def ecrire(donnees: dict) -> None:
-    SORTIE.write_text(rendre_page(donnees), encoding="utf-8")
+    SORTIE.write_text(a.typo_page(rendre_page(donnees)), encoding="utf-8")
     if a.SITEMAP.exists():
         a.SITEMAP.write_text(maj_sitemap(a.SITEMAP.read_text(encoding="utf-8"), donnees["genere_le"]), encoding="utf-8")
