@@ -687,24 +687,24 @@
    "variation": -3
   },
   "2026-12-25": {
-   "score": 38,
+   "score": 39,
    "etiquette": "Inquiétant",
    "nb": 48,
    "cote": "off",
    "facteurs": [
     {
-     "id": "trump-dit-qu-il-decidera-dans-les-prochaines-semaines-d-une-",
-     "titre": "Trump dit qu'il décidera dans les prochaines semaines d'une intervention militaire contre Cuba",
+     "id": "rdc-au-moins-115-morts-et-12-disparus-apres-des-pluies-diluv",
+     "titre": "RD Congo : au moins 115 morts et 12 disparus après des pluies diluviennes à Kinshasa",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 8
+     "part": 7
     },
     {
-     "id": "rdc-au-moins-115-morts-et-12-disparus-apres-des-pluies-diluv",
-     "titre": "Pluies diluviennes en RDC : au moins 115 morts et 12 disparus à Kinshasa",
+     "id": "la-ville-de-zaporijjia-bombardee-le-temoignage-de-damien-fra",
+     "titre": "La ville ukrainienne de Zaporijjia cible de violents bombardements russes",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 6
+     "part": 2
     },
     {
      "id": "cancer-du-pancreas-apres-la-plainte-de-valerie-paecht-emmanu",
@@ -716,9 +716,9 @@
    ],
    "cotes": {
     "off": [
-     "Trump dit qu'il décidera dans les prochaines semaines d'une intervention militaire contre Cuba",
-     "Pluies diluviennes en RDC : au moins 115 morts et 12 disparus à Kinshasa",
-     "La ville ukrainienne de Zaporijjia cible de violents bombardements russes"
+     "RD Congo : au moins 115 morts et 12 disparus après des pluies diluviennes à Kinshasa",
+     "La ville ukrainienne de Zaporijjia cible de violents bombardements russes",
+     "Cinq morts dans un accident de bateau en Tasmanie"
     ],
     "on": [
      "Cancer du pancréas : Emmanuel Macron annonce un accès accéléré au médicament Rasonque en France",
@@ -730,18 +730,18 @@
    "inquietent": 26,
    "rassurent": 9,
    "temps": [
-    7,
-    19,
+    6,
+    20,
     13,
     9,
     0
    ],
-   "variation": -3
+   "variation": -2
   },
   "2026-12-26": {
-   "score": 34,
+   "score": 32,
    "etiquette": "Inquiétant",
-   "nb": 62,
+   "nb": 59,
    "cote": "off",
    "facteurs": [
     {
@@ -749,46 +749,46 @@
      "titre": "Des frappes de missiles signalées à Kiev juste après la trêve de Noël",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 6
     },
     {
-     "id": "tchad-au-moins-56-soldats-tues-dans-des-combats-avec-les-ter",
-     "titre": "Tchad: au moins 56 soldats tués dans des combats avec les terroristes de Boko Haram",
+     "id": "tchad-56-militaires-tues-dans-des-combats-avec-les-djihadist",
+     "titre": "Tchad : 56 militaires tués dans des combats avec Boko Haram, Emmanuel Macron dénonce un acte de terrorisme",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 4
+     "part": 5
     },
     {
-     "id": "droits-de-douane-la-chine-et-les-etats-unis-prolongent-leur-",
-     "titre": "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet",
+     "id": "l-ukraine-et-ses-allies-appellent-la-russie-a-prolonger-la-t",
+     "titre": "L'Ukraine et ses alliés appellent la Russie à prolonger la trêve de Noël jusqu'en janvier",
      "sens": "on",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 6
     }
    ],
    "cotes": {
     "off": [
      "Des frappes de missiles signalées à Kiev juste après la trêve de Noël",
-     "Tchad: au moins 56 soldats tués dans des combats avec les terroristes de Boko Haram",
+     "Tchad : 56 militaires tués dans des combats avec Boko Haram, Emmanuel Macron dénonce un acte de terrorisme",
      "L’ex-première ministre du Bangladesh Sheikh Hasina prévoit de rentrer d’exil"
     ],
     "on": [
-     "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet",
      "L'Ukraine et ses alliés appellent la Russie à prolonger la trêve de Noël jusqu'en janvier",
-     "Nucléaire : pourquoi EDF et Orano signent un chèque record à 10 milliards d’euros"
+     "Nucléaire : pourquoi EDF et Orano signent un chèque record à 10 milliards d’euros",
+     "Le chef de l'ONU appelle à transformer la trêve de Noël en cessez-le-feu"
     ]
    },
    "sur": 10,
-   "inquietent": 38,
-   "rassurent": 8,
+   "inquietent": 35,
+   "rassurent": 7,
    "temps": [
-    13,
-    25,
-    16,
-    8,
+    14,
+    21,
+    17,
+    7,
     0
    ],
-   "variation": -4
+   "variation": -7
   }
  }
 }
