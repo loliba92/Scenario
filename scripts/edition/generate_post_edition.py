@@ -1308,6 +1308,9 @@ def main():
         "question": generate_seo_head._truncate_at_word_boundary(brief["sujet"]["question_posee"], 160),
         # Les trois scénarios et leur probabilité, pour le bloc « Le dernier scénario » de l'accueil.
         "scenarios": build_html.scenarios_du_contenu(content),
+        # La question et notre réponse, en tête du même bloc.
+        "problematique": build_html.extract_problematique(f'<p class="question-text">{content.get("question_text") or ""}</p>') if content.get("reponse") else None,
+        "reponse": content.get("reponse"),
     }
     home_html = build_html.assemble_home_page(shell, date_str, edition_number, REPO_ROOT,
                                                today_entry=today_entry, theme_link_base="themes/")

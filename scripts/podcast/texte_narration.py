@@ -33,6 +33,16 @@ OUVERTURES = (
     "Bienvenue sur Scénario, et merci de nous accorder quelques minutes. Comment allez-vous ? Comme chaque jour, une question d'actualité, trois évolutions possibles.",
     "Bonjour, et bienvenue sur Scénario. Si vous avez un instant, installez-vous : une question d'actualité, trois évolutions possibles, et le temps de comprendre.",
 )
+# Mêmes accueils quand l'édition donne sa réponse : ils l'annoncent (26 décembre 2026).
+OUVERTURES_REPONSE = (
+    "Bonjour, comment allez-vous ? Installez-vous : bienvenue sur Scénario. Comme chaque jour, une question d'actualité, notre réponse, et ce qui peut arriver ensuite.",
+    "Bonjour, et merci d'être là. Comment allez-vous ? Bienvenue sur Scénario : une question d'actualité, notre réponse, et trois évolutions possibles.",
+    "Bonjour, ou bonsoir, selon le moment où vous nous écoutez. J'espère que vous allez bien. Bienvenue sur Scénario : une question, une réponse, trois évolutions possibles.",
+    "Bienvenue sur Scénario. Prenez un moment pour vous, installez-vous. Comme chaque jour, une question d'actualité, et notre réponse.",
+    "Bonjour à toutes et à tous, comment allez-vous ? Vous écoutez Scénario : une question d'actualité, notre réponse, et les raisons qui nous y conduisent.",
+    "Bienvenue sur Scénario, et merci de nous accorder quelques minutes. Comment allez-vous ? Comme chaque jour, une question d'actualité, et notre réponse.",
+    "Bonjour, et bienvenue sur Scénario. Si vous avez un instant, installez-vous : une question d'actualité, notre réponse, et le temps de comprendre.",
+)
 RITUEL = ("Rien n'est écrit à l'avance, ne l'oubliez pas. La suite, c'est à vous de l'écrire. "
           "Prenez soin de vous, et à demain pour un nouveau scénario.")   # devise du site, dite chaque jour mot pour mot : « Rien n'est écrit à l'avance, ne l'oubliez pas. La suite, c'est à vous de l'écrire. » « ne l'oubliez pas » rétabli le 22 octobre 2026 à la demande du propriétaire (retiré le 14 octobre avec l'ancien ordre, où l'adieu venait avant la devise : l'ordre actuel est constat, invitation, adieu).
 FERMETURES = tuple(debut + "\n\n" + RITUEL for debut in (   # lues d'un seul tenant (une seule voix, un seul ton), avec la devise dans un paragraphe à part
@@ -62,8 +72,8 @@ def _rangs(date_str: str | None) -> tuple[int, int]:
     return n % 7, (3 * n + n // 7) % 7
 
 
-def ouverture(date_str: str | None = None) -> str:
-    return OUVERTURES[_rangs(date_str)[0]]
+def ouverture(date_str: str | None = None, reponse: bool = False) -> str:
+    return (OUVERTURES_REPONSE if reponse else OUVERTURES)[_rangs(date_str)[0]]
 
 
 def fermeture(date_str: str | None = None) -> str:
@@ -104,9 +114,15 @@ def construire_prompt(ed: dict, remarques: list[str] | None = None, refuses: lis
                  + (" Déjà refusés dans tes essais précédents, n'y reviens pas : " + ", ".join(refuses) + "." if refuses else ""))
     favori = ("favorable", "stable", "dégradé")[probas.index(max(probas))] if probas else "stable"
     rep = ed.get("reponse")
-    bloc_annonce = (f" Puis donne tout de suite la réponse de l'édition, dans ces mots exacts : « Notre réponse : {rep['mot']}, {fraction_parlee(rep['pct'])}. »") if rep else ""
+    if rep and bloc_probas:      # aucune somme de scénarios : le modèle en choisissait une fausse dans la partie sur la France (26 décembre 2026)
+        bloc_probas = bloc_probas.split(". Pour deux scénarios réunis")[0] + (". Ces probabilités ne sont dites qu'une fois, dans la partie 4. Dans les parties 5 à 7, "
+                                                                                 "aucune probabilité. N'emploie aucune autre formule du type « une chance sur N ».")
+    bloc_annonce = (f" Pose-la en entier, avec son échéance, dans ces mots ou presque : « {ed.get('question')} ». Puis donne tout de suite la réponse de l'édition, dans ces mots exacts : « Notre réponse : {rep['mot']}, {fraction_parlee(rep['pct'])}. »") if rep else ""
     bloc_reponse = (" Juste après les trois scénarios, un court paragraphe qui commence par « En clair, » : la raison principale de notre réponse, puis ce qui nous "
-                    "donnerait tort, sans redire la probabilité. C'est un pronostic sur les faits, jamais une opinion.") if rep else ""
+                    "donnerait tort, sans redire la probabilité ni qualifier la réponse de positive ou de négative. C'est un pronostic sur les faits, jamais une opinion.") if rep else ""
+    # Une seule conclusion : notre réponse. Dire en plus « le plus probable est le scénario stable » en donnait une seconde (26 décembre 2026).
+    consigne_favori = ("ils expliquent notre réponse : pour chacun, dis simplement s'il va dans le sens de notre réponse ou s'il nous donnerait tort, et ne présente "
+                       "aucun scénario comme « le plus probable »") if rep else f"dis clairement que le plus probable est le scénario {favori}"
     suite = ("\n\nTa version précédente a été refusée pour ces raisons, corrige-les :\n- " + "\n- ".join(remarques)) if remarques else ""
     if remarques and precedent:   # 23 octobre 2026 : réécrire de zéro faisait osciller la longueur (768 → 1109 mots) et ramenait les termes refusés
         suite += ("\n\nVOICI TA VERSION PRÉCÉDENTE. Ne la réécris pas : reprends-la telle quelle et ne modifie que ce qu'il faut pour corriger les raisons ci-dessus "
@@ -142,7 +158,7 @@ STRUCTURE (entre {MOTS_MIN} et {MOTS_MAX} mots, soit 3 à 7 minutes ; vise envir
 1. La mise en situation, puis la question du jour. D'abord UNE ou DEUX phrases très courtes qui placent l'auditeur dans une scène de sa vie liée au sujet, à la deuxième personne (« Imaginez… », « Vous… »), concrète et sans chiffre ni nom propre, pour qu'il se sente concerné avant de réfléchir (par exemple, pour la pénurie de médecins : « Imaginez : vous êtes malade, vous appelez votre médecin, et personne ne peut vous recevoir. » ; pour la hausse des prix : « Vous remplissez votre caddie, et à la caisse, la note vous surprend. »). La scène est présentée comme imaginée, jamais comme un fait réel, et ne dit rien de faux sur le sujet. Ensuite, la question du jour, en une ou deux phrases.{bloc_annonce} Ton chaleureux, humain, jamais dramatique.
 2. Ce que l'on sait : les faits qui posent la question, avec un ou deux exemples concrets.
 3. Le fond du problème : à quoi cherche-t-on à répondre, et pourquoi la réponse n'est pas évidente.
-4. Les trois scénarios, un par un : le plus optimiste (favorable), l'intermédiaire (stable), le plus sombre (dégradé), chacun avec sa probabilité, en deux ou trois phrases courtes (35 mots environ) ; dis clairement que le plus probable est le scénario {favori}. Pour chacun : l'idée centrale, puis ce que cela change concrètement pour les gens (un vol retardé, une coupure de courant…), jamais le mécanisme technique ni un nom de technologie.{bloc_reponse}
+4. Les trois scénarios, un par un : le plus optimiste (favorable), l'intermédiaire (stable), le plus sombre (dégradé), chacun avec sa probabilité, en deux ou trois phrases courtes (35 mots environ) ; {consigne_favori}. Pour chacun : l'idée centrale, puis ce que cela change concrètement pour les gens (un vol retardé, une coupure de courant…), jamais le mécanisme technique ni un nom de technologie.{bloc_reponse}
 5. L'impact pour la France, en deux ou trois phrases.
 6. Ce qu'on surveillera pour savoir lequel se réalise.
 7. La dernière phrase, seule dans un court paragraphe, qui enchaîne directement sur la fermeture : UNE seule phrase simple, dite d'un seul souffle (une virgule au plus), qui commence par « La prochaine fois que vous… » ou « Quand vous… » et ramène le sujet à un geste de la vie de l'auditeur, avec chaleur. Pas de tournure double comme « Dans votre quotidien, la prochaine fois que… ». Elle ne tranche pas et ne donne aucun chiffre : rien n'est écrit à l'avance. Elle ne dit ni « merci » ni « à demain » : le script ajoute la fermeture.
@@ -309,12 +325,23 @@ def controle_probabilites(texte: str, probas: list[int]) -> list[str]:
     return problemes
 
 
-def controle_reponse(texte: str, reponse: dict | None) -> list[str]:
+def controle_reponse(texte: str, reponse: dict | None, question: str = "") -> list[str]:
     """L'épisode donne la même réponse que l'édition (25 décembre 2026)."""
     if not reponse:
         return []
     bas = re.sub(r"\s+", " ", texte.lower().replace("’", "'"))
     attendu = f"{reponse['mot']}, {fraction_parlee(reponse['pct'])}"
+    mots = lambda t: {m[:6] for m in re.findall(r"[a-zà-ÿ]{4,}", t.lower())}
+    if question and "notre réponse" in bas:      # la réponse sans la question ne veut rien dire (essai du 26 décembre 2026)
+        dites = [mots(q) for q in re.findall(r"[^.?!]+\?", bas[:bas.index("notre réponse")])]
+        if not any(len(mots(question) & d) >= 0.6 * len(mots(question)) for d in dites):
+            return [f"avant « Notre réponse », pose la question du jour en entier : « {question} »"]
+    apres = re.split(r"troisième scénario", texte.lower())[-1]                 # les paragraphes, donc avant de réunir les lignes
+    suite = " ".join(re.split(r"\n\s*\n", apres)[1:]) if "troisième scénario" in bas else ""
+    if re.search(r"chances?\s+sur\s+\w+", suite):
+        return ["après les trois scénarios, ne redis plus aucune probabilité (« une chance sur… »)"]
+    if re.search(r"réponse est (?:plutôt |assez )?(?:positive|négative)", bas):
+        return ["ne dis pas que notre réponse est « positive » ou « négative » : c'est oui ou non"]
     return [] if "notre réponse" in bas and attendu in bas else [f"juste après la question du jour, dis la réponse de l'édition : « Notre réponse : {attendu}. »"]
 
 
@@ -469,7 +496,7 @@ def generer(ed: dict, modele: str, cle: str, essais: int = 4) -> str:
         texte_precedent = texte
         dernier = n == essais
         remarques = verifier(texte, source, dernier_essai=dernier, probas=probas)
-        remarques += controle_reponse(texte, ed.get("reponse"))
+        remarques += controle_reponse(texte, ed.get("reponse"), ed.get("question") or "")
         refuses += [x for x in [*termes_hors_article(texte, source), *nombres_hors_article(texte, source)] if x not in refuses]
         if remarques and dernier:
             nettoye = retirer_phrases_inventees(texte, source)
@@ -477,7 +504,7 @@ def generer(ed: dict, modele: str, cle: str, essais: int = 4) -> str:
                 reste = verifier(nettoye, source, dernier_essai=True, probas=probas)
                 print(f"  dernier recours : phrases à contenu inventé retirées ({len(texte.split())} → {len(nettoye.split())} mots), "
                       f"{'conforme' if not reste else '; '.join(reste)}", flush=True)
-                if not reste and not controle_reponse(nettoye, ed.get("reponse")):
+                if not reste and not controle_reponse(nettoye, ed.get("reponse"), ed.get("question") or ""):
                     texte, remarques = nettoye, []
         print(f"  essai {n}/{essais} : {len(texte.split())} mots, {'conforme' if not remarques else '; '.join(remarques)}", flush=True)
         if not remarques:

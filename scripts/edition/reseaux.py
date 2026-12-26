@@ -803,6 +803,10 @@ def texte_edition(ed: dict) -> str:
         return ed["question"]
     enjeu = sans_balises((contenu.get("enjeu_en_clair") or {}).get("lead")) or ed["question"]
     liste = "\n".join(f"{s['pct']}{NBSP}%{NBSP}: {s['titre']}" for s in suites)
+    r = contenu.get("reponse")
+    if r:            # la question et notre réponse d'abord ; les trois scénarios l'expliquent (26 décembre 2026)
+        return (f"{sans_balises(contenu.get('question_text')) or ed['question']}\n\nNotre réponse{NBSP}: {r['mot']}, à {r['pct']}{NBSP}%. {r.get('raison') or ''}".rstrip()
+                + f"\n\nLes trois suites possibles{NBSP}:\n{liste}\n\nEt vous, que répondez-vous{NBSP}?")
     return (f"{enjeu}\n\nTrois suites possibles{NBSP}:\n{liste}\n\nLaquelle de ces trois suites vous paraît la plus probable{NBSP}?\n\n"
             "Estimations de Scénario.")
 

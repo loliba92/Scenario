@@ -1063,6 +1063,12 @@ def extract_problematique(text):
     return q or None
 
 
+def extract_reponse(text):
+    """« Notre réponse : non, à 75 % », relue dans la page de l'édition ; None pour les éditions qui n'en ont pas."""
+    m = re.search(r'<p class="reponse-nette".*?>(oui|non), à (\d+)', text, re.S)
+    return {"mot": m.group(1), "pct": int(m.group(2))} if m else None
+
+
 def build_archive_entry(repo_root, edition_id, path, image_path_prefix="", domain_translator=None):
     """Construit une entrée {"edition_id", "date_str", "title", "image_url",
     "domain", "question"} pour UN fichier d'archive déjà connu — factorisé hors de
@@ -1102,7 +1108,7 @@ def build_archive_entry(repo_root, edition_id, path, image_path_prefix="", domai
         else f"{image_path_prefix}assets/social/og-image-v2.png"
     )
     return {"edition_id": edition_id, "date_str": date_str, "title": title, "image_url": image_url,
-            "domain": domain, "question": question, "problematique": extract_problematique(text), "scenarios": extract_scenarios(text)}
+            "domain": domain, "question": question, "problematique": extract_problematique(text), "reponse": extract_reponse(text), "scenarios": extract_scenarios(text)}
 
 
 _CARTE_SCENARIO = re.compile(r'<article class="card" data-kind="(favorable|stable|degrade)">.*?<div class="gauge-num">(\d{1,3})%</div>.*?<h3>(.*?)</h3>', re.S)
@@ -1416,6 +1422,10 @@ def build_dernier_scenario(article, theme_link_base=None):
     entier = lambda t: re.sub(r"\w+-(?:t-)?(?:ils?|elles?|on)\b", r'<span style="white-space:nowrap">\g<0></span>', t)   # « validera-t-elle » ne se coupe pas
     question = (f'\n      <div class="hs-q"><p class="hs-q-lab">Ce qu’on cherche à comprendre</p><p>{entier(fr_typo(q))}</p></div>'
                 if q else "")
+    r = article.get("reponse")
+    if q and r:      # la question et notre réponse, avant tout le reste (26 décembre 2026)
+        question = (f'\n      <div class="hs-q"><p>{entier(fr_typo(q))}</p>'
+                    f'<p class="hs-rep">Notre réponse&nbsp;: <b>{r["mot"]}, à {r["pct"]}&nbsp;%</b></p></div>')
     return f'''<section class="featured-article" id="dernier-scenario">
   <div class="wrap hs-une">
     <a class="hs-img" href="{lien}" tabindex="-1" aria-hidden="true"><img src="{article["image_url"]}" alt="" fetchpriority="high"></a>

@@ -87,7 +87,7 @@ def message(e: dict, reseau: str, credit: str = "") -> str:
         fin += "\n\n" + couper(f"Photos\u00a0: {credit}", 160 if reseau == "threads" else 600)
     corps = f"{e['titre']}\n\n{e['texte']}".strip()
     if e["categorie"] == EDITION and len(corps) + len(fin) + 2 > LIMITES[reseau]:        # Threads : les trois suites se lisent sur les images
-        corps = "\n\n".join(p for p in corps.split("\n\n") if not p.startswith("Trois suites possibles"))
+        corps = "\n\n".join(p for p in corps.split("\n\n") if not p.startswith(("Trois suites possibles", "Les trois suites possibles")))
     return f"{couper(corps, LIMITES[reseau] - len(fin) - 2)}\n\n{fin}"
 
 
