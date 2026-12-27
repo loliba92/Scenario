@@ -228,6 +228,8 @@ def retirer(etat: dict, guids: list[str], buffer, maintenant: dt.datetime, rempl
             continue
         for reseau, ident in list(fiche["reseaux"].items()):
             if ident == "retirée":
+                if remplacer:                        # retirée à tort : la remettre en service
+                    del fiche["reseaux"][reseau]
                 continue
             buffer.supprimer(ident)              # un refus arrête tout : on ne reprogramme jamais par-dessus une publication restée en place
             if remplacer:

@@ -64,6 +64,12 @@ def est_meteo(p: dict) -> bool:
     return any(l.strip().lower().startswith(METEO) for l in (p.get("text") or "").split("\n"))
 
 
+def est_scenario(guid: str) -> bool:
+    """Le scénario du jour est le rendez-vous quotidien : il part toujours, même si une actualité du même sujet est passée la veille
+    (27 décembre 2026 : celui du Tchad avait été retiré des trois réseaux). L'inverse reste un doublon : une actualité qui le répète."""
+    return re.search(r"-scenario-du-jour\b", guid) is not None
+
+
 def titre(p: dict) -> str:
     return (p.get("text") or "").split("\n")[0].strip()
 
@@ -233,6 +239,8 @@ def main() -> int:
         envois = json.loads((ROOT / "data/buffer.json").read_text(encoding="utf-8")).get("envois", {})
         guid_de = {i: g for g, f in envois.items() for i in f["reseaux"].values()}
         for premiere, copie in doublons(posts):
+            if est_scenario(guid_de.get(copie["id"], "")):
+                continue
             ligne = f"Doublon sur {copie['channelService']} : « {titre(copie)[:70]} » répète « {titre(premiere)[:70]} »"
             guid = guid_de.get(copie["id"])
             if copie["status"] != "sent" and guid and heure(copie) - maintenant > dt.timedelta(minutes=10) and guid not in bilan.get("retraits", {}):

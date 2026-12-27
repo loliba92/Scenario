@@ -26,6 +26,18 @@ class Regles(unittest.TestCase):
         meteo = [post("La météo de l’actu, jeudi 24 décembre\u00a0: 3,4/10 dans le monde"), post("La météo de l’actu, jeudi 24 décembre")]
         self.assertEqual(c.doublons(meteo), [])
 
+    def test_le_scenario_du_jour_n_est_jamais_retire(self):
+        self.assertTrue(c.est_scenario("reseaux-2026-12-27-scenario-du-jour.jpg"))
+        self.assertFalse(c.est_scenario("reseaux-2026-12-27-tchad-au-moins-56-soldats.jpg"))
+        self.assertFalse(c.est_scenario(""))
+
+    def test_une_publication_retiree_a_tort_peut_repartir(self):
+        import datetime as dt
+        import envoi_buffer
+        etat = {"envois": {"g": {"quand": "2026-12-27T08:00:00Z", "reseaux": {"facebook": "retirée", "threads": "retirée"}}}}
+        envoi_buffer.retirer(etat, ["g"], None, dt.datetime(2026, 12, 27, 6, 20, tzinfo=dt.timezone.utc), remplacer=True)
+        self.assertEqual(etat["envois"]["g"], {"quand": "2026-12-27T08:00:00Z", "reseaux": {}})
+
     def test_ce_que_buffer_dit_d_anormal(self):
         meteo = [post("La météo de l’actu, jeudi 24 décembre", r) for r in ("facebook", "instagram", "threads")]
         self.assertEqual(c.regles(meteo, SOIR), [])
