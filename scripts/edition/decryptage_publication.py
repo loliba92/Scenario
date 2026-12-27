@@ -26,7 +26,7 @@ SITE = "https://lesscenarios.fr/"
 PARIS = ZoneInfo("Europe/Paris")
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 AGENT = "Scenario/1.0 (lesscenarios.fr)"
-ENTETE = """<header class="marque"><b><a href="/"><img src="../assets/logo.svg" alt="" width="30" height="30">Scéna<span>rio</span></a></b><nav class="topnav" aria-label="Menu"><a href="../actualite.html">L'actualité</a><a href="../climat.html">Météo</a><a href="../archives.html">Éditions</a><a href="../le-projet.html">Le projet</a></nav></header>"""
+ENTETE = """<header class="marque"><b><a href="/"><img src="../assets/logo.svg" alt="" width="30" height="30">Scéna<span>rio</span></a></b><nav class="topnav" aria-label="Menu"><a href="../actualite.html">L'actualité</a><a href="../climat.html">Météo</a><a href="../archives.html">Scénarios</a><a href="../le-projet.html">Le projet</a></nav></header>"""
 
 
 CSS = """:root{--ink:#10151c;--surface:#1a212b;--line:#2c3644;--paper:#ece7da;--dim:#a9a89c;--gold:#cf9d4c}

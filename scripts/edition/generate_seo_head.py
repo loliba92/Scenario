@@ -357,7 +357,7 @@ def _build_breadcrumblist_schema(date: str, brief: Dict[str, Any]) -> str:
             {
                 "@type": "ListItem",
                 "position": 2,
-                "name": "Éditions",
+                "name": "Scénarios",
                 "item": f"{SITE_URL}/archives.html",
             },
             {

@@ -172,7 +172,7 @@
     }
     status.textContent = (n ? plural(n, "résultat") : "Aucun résultat exact") +
       (rel ? " · " + plural(rel, "sujet") + " voisin" + (rel > 1 ? "s" : "") : "");
-    out.innerHTML = section("ed", "Éditions", ed, editions, editionItem) +
+    out.innerHTML = section("ed", "Scénarios", ed, editions, editionItem) +
       section("gl", "Termes du glossaire", gl, terms, termItem);
   }
 

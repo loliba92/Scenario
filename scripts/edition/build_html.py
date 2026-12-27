@@ -1444,7 +1444,7 @@ def build_precedents(articles):
       <span class="hp-t">{fr_typo(a["title"])}</span></a></li>''' for a in articles)
     return f'''<section class="home-prec" id="dernieres-editions" aria-labelledby="t-prec">
   <div class="wrap">
-    <div class="hp-entete"><h2 class="section-label" id="t-prec">Les scénarios précédents</h2><a class="hp-tout" href="archives.html">Les éditions →</a></div>
+    <div class="hp-entete"><h2 class="section-label" id="t-prec">Les scénarios précédents</h2><a class="hp-tout" href="archives.html">Tous les scénarios →</a></div>
     <ul class="hp-liste">{cartes}</ul>
   </div>
 </section>'''
