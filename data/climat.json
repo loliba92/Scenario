@@ -689,7 +689,7 @@
   "2026-12-25": {
    "score": 40,
    "etiquette": "Inquiétant",
-   "nb": 45,
+   "nb": 43,
    "cote": "off",
    "facteurs": [
     {
@@ -727,11 +727,11 @@
     ]
    },
    "sur": 10,
-   "inquietent": 24,
+   "inquietent": 22,
    "rassurent": 8,
    "temps": [
     6,
-    18,
+    16,
     13,
     8,
     0
@@ -739,38 +739,38 @@
    "variation": -1
   },
   "2026-12-26": {
-   "score": 24,
+   "score": 29,
    "etiquette": "Inquiétant",
-   "nb": 40,
+   "nb": 37,
    "cote": "off",
    "facteurs": [
-    {
-     "id": "missile-strikes-reported-in-kyiv-moments-after-christmas-cea",
-     "titre": "Des frappes de missiles signalées à Kiev juste après la trêve de Noël",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 13
-    },
     {
      "id": "au-tchad-une-attaque-de-boko-haram-fait-56-morts-dans-les-ra",
      "titre": "Au Tchad, une attaque de Boko Haram tue 56 militaires et en blesse 150",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 11
+     "part": 14
+    },
+    {
+     "id": "at-least-20-dead-as-nigeria-suffers-second-christmas-crush-i",
+     "titre": "Nigeria : au moins 20 femmes tuées dans une bousculade lors d'une distribution alimentaire de Noël",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 10
     },
     {
      "id": "ukraine-guterres-appelle-a-transformer-la-treve-de-noel-en-c",
      "titre": "Le chef de l'ONU appelle à transformer la trêve de Noël en cessez-le-feu",
      "sens": "on",
      "facteur": "avis du modèle",
-     "part": 2
+     "part": 3
     }
    ],
    "cotes": {
     "off": [
-     "Des frappes de missiles signalées à Kiev juste après la trêve de Noël",
      "Au Tchad, une attaque de Boko Haram tue 56 militaires et en blesse 150",
-     "El Niño : le Paraguay évacue des habitants cernés par les eaux ; au moins 17 morts dans un éboulement en Équateur"
+     "Nigeria : au moins 20 femmes tuées dans une bousculade lors d'une distribution alimentaire de Noël",
+     "Bébés défenestrés à Pantin : le suspect mis en examen pour meurtre et placé en détention"
     ],
     "on": [
      "Le chef de l'ONU appelle à transformer la trêve de Noël en cessez-le-feu",
@@ -779,36 +779,36 @@
     ]
    },
    "sur": 10,
-   "inquietent": 21,
+   "inquietent": 18,
    "rassurent": 3,
    "temps": [
-    9,
-    12,
+    7,
+    11,
     16,
     3,
     0
    ],
-   "variation": -16
+   "variation": -11
   },
   "2026-12-27": {
-   "score": 24,
+   "score": 23,
    "etiquette": "Inquiétant",
-   "nb": 67,
+   "nb": 60,
    "cote": "off",
    "facteurs": [
+    {
+     "id": "le-hezbollah-confirme-la-mort-de-son-chef-militaire-dans-une",
+     "titre": "Le Hezbollah confirme la mort de son chef militaire dans une frappe israélienne près de Beyrouth",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 5
+    },
     {
      "id": "donald-tusk-annonce-qu-un-drone-probablement-russe-a-viole-l",
      "titre": "Un drone russe s'écrase dans le sud-est de la Pologne",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 5
-    },
-    {
-     "id": "rdc-au-moins-115-morts-et-12-disparus-apres-des-pluies-diluv",
-     "titre": "RD Congo : au moins 115 morts et 12 disparus après des pluies diluviennes à Kinshasa",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 4
     },
     {
      "id": "ignazio-cassis-annonce-un-accord-sur-la-presidence-de-l-osce",
@@ -820,25 +820,25 @@
    ],
    "cotes": {
     "off": [
+     "Le Hezbollah confirme la mort de son chef militaire dans une frappe israélienne près de Beyrouth",
      "Un drone russe s'écrase dans le sud-est de la Pologne",
-     "RD Congo : au moins 115 morts et 12 disparus après des pluies diluviennes à Kinshasa",
-     "Liban : le Hezbollah annonce la mort de son chef militaire dans une frappe israélienne"
+     "Les États-Unis déploient des avions et un navire de guerre près de Cuba"
     ],
     "on": [
      "Un accord trouvé sur les prochaines présidences de l'OSCE pour quatre ans"
     ]
    },
    "sur": 10,
-   "inquietent": 46,
+   "inquietent": 43,
    "rassurent": 1,
    "temps": [
-    18,
-    28,
-    20,
+    17,
+    26,
+    16,
     1,
     0
    ],
-   "variation": 0
+   "variation": -6
   }
  }
 }
