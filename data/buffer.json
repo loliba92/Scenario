@@ -362,6 +362,12 @@
    "reseaux": {
     "threads": "6b311cea3e18cd5004b5600e"
    }
+  },
+  "reseaux-2026-12-27-en-serbie-une-presidentielle-sans-suspense-mais-un-premier-t.jpg": {
+   "quand": "2026-12-27T16:00:00Z",
+   "reseaux": {
+    "threads": "6b3131fe463a1e36786f378e"
+   }
   }
  },
  "erreurs": [],
@@ -468,12 +474,20 @@
    "quand": "2026-12-27T15:40:00.000Z",
    "reseau": "facebook",
    "titre": "L'épidémie d'Ebola a fait plus de 7 000 morts en République démocratique du Cong",
-   "statut": "scheduled"
+   "statut": "sent",
+   "lien": "https://facebook.com/stories/122104949025418626/UzpfSVNDOjExODIwMzc0NTQ3ODg3ODY=/?view_single=1"
   },
   {
    "quand": "2026-12-27T15:40:00.000Z",
    "reseau": "instagram",
    "titre": "L'épidémie d'Ebola a fait plus de 7 000 morts en République démocratique du Cong",
+   "statut": "sent",
+   "lien": "https://www.instagram.com/stories/scenarios.actu/4061478680048382713"
+  },
+  {
+   "quand": "2026-12-27T16:00:00.000Z",
+   "reseau": "threads",
+   "titre": "Les Serbes votent pour leur président après des explosions meurtrières près de B",
    "statut": "scheduled"
   },
   {
@@ -489,5 +503,5 @@
    "statut": "scheduled"
   }
  ],
- "quota": 2581
+ "quota": 2575
 }
