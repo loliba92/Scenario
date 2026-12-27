@@ -44,7 +44,7 @@ def test_plancher_complexite_sujet_scientifique(tmp_path):
 
 def test_rendu_avant_les_faits():
     content = json.loads(CONTENT.read_text(encoding="utf-8"))
-    html = build_html.build_faits(content)
+    html = build_html.build_hero(content, "2026-10-16", photo={"hero_image_url": "x", "alt": "x"})
     assert html.index("L'enjeu en clair") > html.index("Les faits")
     assert html.index("L'enjeu en clair") < html.index('<p class="dek">')
 

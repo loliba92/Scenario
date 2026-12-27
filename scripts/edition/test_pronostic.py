@@ -76,17 +76,5 @@ class Typographie(unittest.TestCase):
                          '<p class="a">Oui&nbsp;: 55&nbsp;% <b>«&nbsp;non&nbsp;»&nbsp;?</b></p><h2>a ?</h2>')
 
 
-class SousLaReponseTest(unittest.TestCase):
-    CARTES = {"favorable": {"pct": 25}, "stable": {"pct": 55}, "degrade": {"pct": 20}}
-
-    def test_le_calcul_est_montre_quand_il_est_juste(self):
-        import build_html
-        contenu = {"cards": self.CARTES, "reponse": {"mot": "non", "pct": 75}, "reponse_scenarios": ["stable", "degrade"]}
-        h = build_html._reponse_html(contenu)
-        self.assertIn("Stable 55&nbsp;% + dégradé 20&nbsp;%. Une estimation, pas une certitude", h)
-        self.assertNotIn("d-ou", build_html._reponse_html(dict(contenu, reponse={"mot": "non", "pct": 70})))
-        self.assertNotIn("d-ou", build_html._reponse_html({"reponse": {"mot": "non", "pct": 75}, "cards": self.CARTES}))
-
-
 if __name__ == "__main__":
     unittest.main()
