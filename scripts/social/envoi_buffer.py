@@ -22,6 +22,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import time
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -44,6 +45,9 @@ AVANCE = {(12, 30): dt.timedelta(hours=6), (17, 30): dt.timedelta(hours=3)}     
 RETARD = dt.timedelta(hours=2)                   # rien de choisi à temps : le passage suivant la rattrape, à la prochaine heure libre (26 décembre 2026)
 ATTENTE_MAX = 10                                 # offre gratuite de Buffer : dix publications en attente par réseau
 QUOTA_BAS = 300                                  # et 3 000 appels sur trente jours : alerte quand il en reste moins
+STORIES = [(10, 10), (14, 10), (16, 40), (20, 40)]      # stories de Facebook (demande du propriétaire, 27 décembre 2026) : le scénario, puis des actualités que la page n'a pas montrées
+SANS_APPEL = .892                                       # la part de l'image du scénario au-dessus de cette ligne (1 205 px sur 1 350)
+AVANCE_STORY = dt.timedelta(hours=3, minutes=15)        # choisie au passage qui précède
 HEURES = [(9, 0), (10, 0), (11, 0), (12, 0), (13, 0), (14, 0), (15, 0), (15, 30), (16, 0), (17, 0), (18, 0), (19, 7), (20, 0),
           (21, 0), (22, 0)]      # édition, 11 actualités, météo et décryptage doivent tenir
 DEMI_HEURES = [(h, 30) for h in range(9, 23) if (h, 30) not in HEURES + VITRINE and h != 19]      # Threads seul (19 h 30 : le Reel)
@@ -52,6 +56,7 @@ JOURS_REEL = (0, 2, 4)                           # lundi, mercredi, vendredi : l
 MARGE = dt.timedelta(minutes=5)
 RESEAUX = ("facebook", "threads", "instagram")
 METADONNEES = {"facebook": {"facebook": {"type": "post"}}, "instagram": {"instagram": {"type": "post", "shouldShareToFeed": True}}}
+METADONNEES_STORY = {"facebook": {"facebook": {"type": "story"}}}
 RESEAUX_REEL = ("facebook", "instagram")
 METADONNEES_REEL = {"facebook": {"facebook": {"type": "reel"}}, "instagram": {"instagram": {"type": "reel", "shouldShareToFeed": True}}}
 LIMITES = {"facebook": 5000, "threads": 500, "instagram": 2200}
@@ -97,9 +102,31 @@ def message(e: dict, reseau: str, credit: str = "", suite: str = "") -> str:
     return f"{couper(corps, LIMITES[reseau] - len(fin) - 2)}\n\n{fin}"
 
 
+def image_story(source: Path) -> Path:
+    """L'image déjà faite, posée entière au milieu d'un écran de téléphone (1080 x 1920) : les boutons de Facebook, en haut et en bas, ne couvrent
+    rien. Le fond est la même photo, floue et sombre. Aucune nouvelle image à fabriquer ni à garder dans le dépôt."""
+    from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageOps
+    im = Image.open(source).convert("RGB")
+    if source.stem.endswith("-scenario-du-jour"):                         # sans « Trois suites possibles → » : une story ne se glisse pas
+        y = round(im.height * SANS_APPEL)
+        im.paste(im.crop((0, im.height - 40, im.width, im.height)).resize((im.width, im.height - y)), (0, y))      # le noir du bas prend sa place
+    haut = im.crop((0, 0, im.width, im.height // 2))                     # la moitié du bas ne porte que du texte sur du noir
+    fond = ImageEnhance.Brightness(ImageOps.fit(haut, (1080, 1920)).filter(ImageFilter.GaussianBlur(60))).enhance(.45)
+    carte = ImageOps.contain(im, (972, 1300))
+    masque = Image.new("L", (carte.width * 2, carte.height * 2), 0)
+    ImageDraw.Draw(masque).rounded_rectangle((0, 0, masque.width - 1, masque.height - 1), 56, fill=255)
+    fond.paste(carte, ((1080 - carte.width) // 2, (1920 - carte.height) // 2), masque.resize(carte.size))
+    sortie = Path(tempfile.gettempdir()) / f"story-{source.stem}.jpg"
+    fond.save(sortie, quality=90)
+    return sortie
+
+
 def images(e: dict) -> list[Path]:
     """Les fichiers à joindre : ceux du carrousel pour cette rubrique, sinon l'image de l'entrée."""
     urls = [e["image"]]
+    if e.get("story"):
+        source = ROOT / e["image"].removeprefix(SITE)
+        return [image_story(source)] if source.is_file() else []
     if e["categorie"] == "Carrousel":
         car = json.loads(CARROUSEL.read_text(encoding="utf-8"))
         if car.get("date") != e["quand"].astimezone(PARIS).date().isoformat():
@@ -139,7 +166,8 @@ def heure_decryptage(maintenant: dt.datetime, envois: dict) -> str | None:
     """Pour l'article Décryptage : la première heure à une heure au moins des autres publications d'Instagram et Facebook, prévues comprises."""
     local = maintenant.astimezone(PARIS)
     a = lambda h, m: local.replace(hour=h, minute=m, second=0, microsecond=0)
-    instants = [dt.datetime.fromisoformat(f["quand"].replace("Z", "+00:00")) for f in envois.values() if "instagram" in f["reseaux"] or "facebook" in f["reseaux"]]
+    instants = [dt.datetime.fromisoformat(f["quand"].replace("Z", "+00:00")) for g, f in envois.items()
+                if "#story-" not in g and ("instagram" in f["reseaux"] or "facebook" in f["reseaux"])]
     instants += [a(h, m) for h, m in HEURE_EDITION + VITRINE + [(19, 30)]]          # 19 h 30 : la météo du soir
     return prochaine_heure(maintenant, set(), [(h, m) for h, m in HEURES if all(abs(a(h, m) - i) >= dt.timedelta(hours=1) for i in instants)])
 
@@ -199,10 +227,10 @@ class Buffer:
             "Tus-Resumable": "1.0.0", "Content-Type": "application/offset+octet-stream", "Upload-Length": str(len(octets)),
             "Upload-Metadata": f"filename {b64(fichier.name)},organizationId {b64(org)}"})["id"]
 
-    def programmer(self, canal: str, reseau: str, texte: str, ids: list[str], quand: str, reel: bool = False) -> str:
+    def programmer(self, canal: str, reseau: str, texte: str, ids: list[str], quand: str, reel: bool = False, story: bool = False) -> str:
         entree = {"channelId": canal, "text": texte, "assets": [{"video" if reel else "image": {"id": i}} for i in ids], "schedulingType": "automatic",
                   "mode": "customScheduled", "dueAt": quand, "needsApproval": False}
-        metadonnees = METADONNEES_REEL if reel else METADONNEES
+        metadonnees = METADONNEES_REEL if reel else METADONNEES_STORY if story else METADONNEES
         if reseau in metadonnees:
             entree["metadata"] = metadonnees[reseau]
         rep = self.graphql(MUTATION, {"input": entree})["createPost"]
@@ -265,7 +293,7 @@ def vitrine(envois: dict, liste: list[dict], fiches: dict, maintenant: dt.dateti
     fiche_de = lambda e: fiches.get(e["guid"].removeprefix("reseaux-"), {})
     par_guid = {e["guid"]: e for e in liste}
     scenario = [e["titre"] for e in liste if e["categorie"] in (EDITION, DECRYPTAGE)]
-    choix, prises = [], []
+    choix, prises = [], [par_guid[b] for g in envois for b, _, s in [g.partition("#")] if s.startswith("story-") and b in par_guid and par_guid[b]["categorie"] != EDITION]
     for h, m in VITRINE:
         heure = local.replace(hour=h, minute=m, second=0, microsecond=0)
         quand, suffixe = heure.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), f"#{local:%Y-%m-%d}-{h}h{m}"
@@ -286,6 +314,32 @@ def vitrine(envois: dict, liste: list[dict], fiches: dict, maintenant: dt.dateti
     return choix
 
 
+def stories(envois: dict, liste: list[dict], fiches: dict, maintenant: dt.datetime, vitrines: list[dict]) -> list[dict]:
+    """Les stories du jour sur Facebook : le scénario le matin, puis à chaque heure de STORIES une actualité que la page n'a pas reçue
+    (déjà choisie pour Threads, jamais pour la vitrine). Rien de disponible : pas de story."""
+    from reseaux import meme_affaire
+    local = maintenant.astimezone(PARIS)
+    fiche_de = lambda e: fiches.get(e["guid"].removeprefix("reseaux-"), {})
+    jour = [e for e in liste if e["quand"].astimezone(PARIS).date() == local.date()]
+    montres = {g.partition("#")[0] for g in envois if f"#{local:%Y-%m-%d}-" in g or f"#story-{local:%Y-%m-%d}-" in g} | {e["guid"].partition("#")[0] for e in vitrines}
+    vues = [e["titre"] for e in jour if e["guid"] in montres or e["categorie"] in (EDITION, DECRYPTAGE)]
+    choix = []
+    for i, (h, m) in enumerate(STORIES):
+        suffixe, heure = f"#story-{local:%Y-%m-%d}-{h}h{m}", local.replace(hour=h, minute=m, second=0, microsecond=0)
+        if any(g.endswith(suffixe) for g in envois) or not -RETARD <= heure - local <= AVANCE_STORY:
+            continue
+        if i == 0:
+            e = next((e for e in jour if e["categorie"] == EDITION), None)
+        else:                                  # d'abord celles qui n'iront pas sur la page, puis les plus importantes
+            libres = [e for e in jour if "rang" in fiche_de(e) and not any(meme_affaire(e["titre"], t) for t in vues)]
+            e = max(libres, key=lambda e: (not fiche_de(e).get("phare"), fiche_de(e).get("poids") or [0, 0]), default=None)
+        if e:
+            vues.append(e["titre"])
+            quand = max(heure, local + 2 * MARGE)
+            choix.append({**e, "guid": e["guid"] + suffixe, "story": True, "fixe": quand.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")})
+    return choix
+
+
 def envoyer(etat: dict, liste: list[dict], buffer, maintenant: dt.datetime, fiches: dict | None = None) -> int:
     """Programme ce qui ne l'est pas encore. Un réseau refusé est retenté au passage suivant ; l'heure n'est retenue qu'après un
     envoi réussi, et un réseau déconnecté ne retient rien. Les soucis sont notés dans « erreurs ». Renvoie le nombre d'envois."""
@@ -295,8 +349,9 @@ def envoyer(etat: dict, liste: list[dict], buffer, maintenant: dt.datetime, fich
     envois = etat.setdefault("envois", {})
     etat["erreurs"] = []
     fiche_de = lambda e: (fiches or {}).get(e["guid"].removeprefix("reseaux-").split("#")[0], {})
-    liste = liste + vitrine(envois, liste, fiches or {}, maintenant)
-    permis = {e["guid"]: RESEAUX_REEL if e.get("fixe") else reseaux_de(fiche_de(e), jour) for e in liste}
+    vitrines = vitrine(envois, liste, fiches or {}, maintenant)
+    liste = liste + vitrines + stories(envois, liste, fiches or {}, maintenant, vitrines)
+    permis = {e["guid"]: ("facebook",) if e.get("story") else RESEAUX_REEL if e.get("fixe") else reseaux_de(fiche_de(e), jour) for e in liste}
     en_attente = lambda r: sum(1 for f in envois.values() if f["reseaux"].get(r, "retirée") != "retirée"
                                and dt.datetime.fromisoformat(f["quand"].replace("Z", "+00:00")) > maintenant)
     nouvelles = [e for e in liste if e["quand"] >= depuis and e["quand"].astimezone(PARIS).date() == jour
@@ -331,7 +386,10 @@ def envoyer(etat: dict, liste: list[dict], buffer, maintenant: dt.datetime, fich
             continue
         for reseau in manquants:
             try:
-                partis[reseau] = buffer.programmer(canaux[reseau], reseau, message(e, reseau, fiche_de(e).get("credit", ""), fiche_de(e).get("suite", "")), ids, quand)
+                if e.get("story"):               # Facebook n'affiche pas le texte d'une story : le titre sert au suivi
+                    partis[reseau] = buffer.programmer(canaux[reseau], reseau, fr(e["titre"]), ids, quand, story=True)
+                else:
+                    partis[reseau] = buffer.programmer(canaux[reseau], reseau, message(e, reseau, fiche_de(e).get("credit", ""), fiche_de(e).get("suite", "")), ids, quand)
                 n += 1
                 envois[e["guid"]] = {"quand": quand, "reseaux": partis}
             except Exception as err:  # noqa: BLE001

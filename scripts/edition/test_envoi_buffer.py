@@ -17,7 +17,7 @@ class FauxBuffer:
     def envoyer_fichier(self, org, fichier):
         return fichier.name
 
-    def programmer(self, canal, reseau, texte, ids, quand, reel=False):
+    def programmer(self, canal, reseau, texte, ids, quand, reel=False, story=False):
         self.partis.append((reseau, quand))
         return f"{reseau}-1"
 
@@ -89,11 +89,11 @@ class EnvoiTest(unittest.TestCase):
         liste.append({**self.entree("reseaux-s", self.MATIN), "categorie": b.EDITION, "titre": "Journalistes : que devient le vol de fichiers ?"})
         etat, faux = {"depuis": self.MATIN.isoformat()}, FauxBuffer()
         b.envoyer(etat, liste, faux, self.MATIN, fiches)
-        self.assertEqual([g for g in etat["envois"] if "#" in g], ["reseaux-a#2026-12-24-12h30"])       # dès le matin : aucun passage sûr avant midi
+        self.assertEqual([g for g in etat["envois"] if "#2026" in g], ["reseaux-a#2026-12-24-12h30"])       # dès le matin : aucun passage sûr avant midi
         b.envoyer(etat, liste, faux, dix, fiches)
         b.envoyer(etat, liste, faux, quinze, fiches)
         b.envoyer(etat, liste, faux, quinze, fiches)
-        choisies = {g: f for g, f in etat["envois"].items() if "#" in g}
+        choisies = {g: f for g, f in etat["envois"].items() if "#2026" in g}
         self.assertEqual({g.split("#")[0]: f["quand"][11:16] for g, f in choisies.items()}, {"reseaux-a": "11:30", "reseaux-e": "16:30"})      # d : le scénario ; b : même sujet
         self.assertTrue(all(set(f["reseaux"]) == {"facebook", "instagram"} for f in choisies.values()))
         self.assertEqual(sum(r == "instagram" for r, _ in faux.partis), 3)
@@ -110,13 +110,39 @@ class EnvoiTest(unittest.TestCase):
         self.assertEqual(b.envoyer(etat, liste, faux, treize, fiches), 0)            # une seule fois
         self.assertFalse(b.vitrine({}, liste, fiches, seize) and "12h30" in b.vitrine({}, liste, fiches, seize)[0]["guid"])      # trop tard : on n'insiste pas
 
+    def test_les_stories_montrent_ce_que_la_page_n_a_pas_eu(self):
+        etat, faux = {"depuis": self.MATIN.isoformat()}, FauxBuffer()
+        titres = {"reseaux-s": "L'armée tchadienne contiendra-t-elle les attaques", "reseaux-a": "Le Bangladesh achète des chasseurs chinois",
+                  "reseaux-b": "Ebola tue sept mille personnes au Congo", "reseaux-c": "Teddy Riner lance sa campagne en Guadeloupe"}
+        liste = [{**self.entree(g, self.MATIN), "titre": t} for g, t in titres.items()]
+        liste[0]["categorie"] = b.EDITION
+        fiches = {g[8:]: {"rang": n, "phare": True, "poids": [4, 9 - n]} for n, g in enumerate(titres) if n}
+        b.envoyer(etat, liste, faux, self.MATIN, fiches)
+        story = lambda: {g.split("#")[0]: (f["quand"][11:16], list(f["reseaux"])) for g, f in etat["envois"].items() if "#story-" in g}
+        self.assertEqual(story(), {"reseaux-s": ("09:10", ["facebook"])})                    # 10 h 10 : le scénario
+        b.envoyer(etat, liste, faux, self.MATIN.replace(hour=12), fiches)
+        self.assertEqual(story()["reseaux-b"], ("13:10", ["facebook"]))                      # « a » est déjà sur la page à 12 h 30
+        b.envoyer(etat, liste, faux, self.MATIN.replace(hour=14), fiches)
+        self.assertNotIn("reseaux-b#2026-12-24-17h30", etat["envois"])                       # montrée en story : pas reprise sur la page
+        self.assertEqual(sum(g.startswith("reseaux-a#") for g in etat["envois"]), 1)
+        self.assertEqual(len(story()), 2)                                                    # « c » est pour la page : plus rien d'inédit à 16 h 40
+        n = len(faux.partis)
+        b.envoyer(etat, liste, faux, self.MATIN.replace(hour=14, minute=9), fiches)
+        self.assertEqual(len(faux.partis), n)
+
+    def test_image_de_story_en_plein_ecran(self):
+        from PIL import Image
+        source = next(Path(b.ROOT, "assets", "social", "meteo").glob("*.jpg"))
+        with Image.open(b.image_story(source)) as im:
+            self.assertEqual(im.size, (1080, 1920))
+
     def test_jamais_plus_de_dix_publications_en_attente(self):
         etat, faux = {"depuis": self.MATIN.isoformat()}, FauxBuffer()
         liste = [self.entree(f"reseaux-{n}", self.MATIN) for n in range(14)]
         fiches = {str(n): {"creneau": "matin", "rang": n} for n in range(14)}
         self.assertEqual(b.envoyer(etat, liste, faux, self.MATIN, fiches), 10)
         self.assertEqual(b.envoyer(etat, liste, faux, self.MATIN, fiches), 0)
-        self.assertEqual(b.envoyer(etat, liste, faux, self.MATIN + dt.timedelta(hours=5), fiches), 4)
+        self.assertEqual(b.envoyer(etat, liste, faux, self.MATIN + dt.timedelta(hours=5), fiches), 5)         # quatre actualités et une story
 
     def test_le_decryptage_va_la_ou_le_sujet_n_est_pas_passe(self):
         """26 décembre 2026 : un sujet passé sur Threads seul bloquait l'article sur Instagram et Facebook."""
@@ -140,7 +166,7 @@ class EnvoiTest(unittest.TestCase):
         etat, faux = {"depuis": self.MATIN.isoformat()}, FauxBuffer()
         liste = [self.entree("reseaux-a", self.MATIN), {**self.entree("reseaux-b", self.MATIN), "categorie": b.EDITION}]
         fiches = {"a": {"creneau": "matin", "rang": 0}, "b": {"creneau": "edition"}}
-        self.assertEqual(b.envoyer(etat, liste, faux, self.MATIN, fiches), 4)
+        self.assertEqual(b.envoyer(etat, liste, faux, self.MATIN, fiches), 5)          # dont la story du scénario
         self.assertEqual(etat["envois"]["reseaux-b"]["quand"], "2026-12-24T08:00:00Z")          # 9 h à Paris
         self.assertEqual(etat["envois"]["reseaux-a"]["reseaux"], {"threads": "threads-1"})
         self.assertEqual(b.envoyer(etat, liste, faux, self.MATIN, fiches), 0)
@@ -156,7 +182,7 @@ class EnvoiTest(unittest.TestCase):
         refus = []
 
         class Lent(FauxBuffer):
-            def programmer(self, canal, reseau, texte, ids, quand, reel=False):
+            def programmer(self, canal, reseau, texte, ids, quand, reel=False, story=False):
                 if not refus:
                     refus.append(1)
                     raise RuntimeError("vidéo en préparation")
