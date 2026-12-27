@@ -827,7 +827,7 @@ def relire_titres(donnees: dict, appel=None, journal=print) -> int:
                 continue
             for cle, source, maxi in (("titre_fr", "titre", 115), ("titre_court", "titre_court", 75)):
                 t = re.sub(r"\s+", " ", str(e.get(source) or "")).strip().rstrip(".")
-                if 12 <= len(t) <= maxi and t != it.get(cle) and _titre_fidele(t, it) and not _doute_perdu(t, fiche["titre_fr"]):
+                if 12 <= len(t) <= maxi and t != it.get(cle) and _titre_fidele(t, it) and not _doute_perdu(t, f"{fiche['titre_fr']} {fiche['titre']}"):
                     it[cle] = t
             s = re.sub(r"\s+", " ", str(e.get("sous_titre") or "")).strip()
             s += "" if not s or s[-1] in ".!?»…" else "."
