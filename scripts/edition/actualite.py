@@ -506,7 +506,13 @@ def fusionner(histo: dict, veille: dict, archives: list[dict] | None = None) -> 
                 perdus = {l["extrait"] for l in it["liens"] if l["url"] in ecartes}
                 it["liens"] = [l for l in it["liens"] if l["url"] not in ecartes]
                 it["extraits"] = [x for x in it["extraits"] if x[:60] not in perdus]
-            memes_liens = [l["url"] for l in ancien.get("liens", [])] == [l["url"] for l in it["liens"]]
+            # Rien de neuf dans la presse : les textes restent, avec les articles sur lesquels ils s'appuient. L'article reçu d'un doublon ne compte
+            # pas comme un changement : titre et sous-titre étaient jetés puis réécrits, corrections à la main comprises (27 décembre 2026).
+            memes_liens = {l["url"] for l in it["liens"]} <= {l["url"] for l in ancien.get("liens") or []}
+            if memes_liens:
+                it["liens"], it["extraits"] = list(ancien.get("liens") or []), list(ancien.get("extraits") or it.get("extraits") or [])
+                if ancien.get("coherence"):
+                    it["coherence"] = ancien["coherence"]
             if ancien.get("resume_source"):      # résumé de secours : on laisse le modèle retenter au prochain passage
                 if ancien.get("titre_fr") and not it.get("titre_fr"):
                     it["titre_fr"] = ancien["titre_fr"]
@@ -757,7 +763,7 @@ def prompt_titres(lot: list[dict], refus: dict | None = None) -> str:
         "3. ne dit pas plus que le résumé. Mauvais : « Trump décidera d'une intervention militaire contre Cuba ». "
         "Bon : « Trump tranchera dans les prochaines semaines sur une intervention à Cuba » ;\n"
         "4. se comprend seul : on sait qui, quoi et où ; une personne ou un organisme peu connu en France est présenté par sa fonction et son pays ; "
-        "une maladie ou une substance est annoncée par sa nature (« Le virus Ebola », jamais « Ebola » seul) et un pays par son nom, jamais par un sigle (« RDC ») ;\n"
+        "une maladie ou une substance est annoncée par sa nature (« Le virus Ebola », jamais « Ebola » seul) et un pays par son nom, jamais par un sigle (« RDC »). La fonction d'une personne est celle qu'écrivent les sources, jamais celle que tu connais : elle a pu changer. Si elles ne la disent pas, écris seulement son nom ;\n"
         "5. n'a pas de mot vague ou creux (« suscite des polémiques », « entre tradition et controverse », « retour sur »).\n\n"
         "Pour chaque fiche, renvoie :\n"
         "- \"fait\" : false si la fiche ne rapporte AUCUN événement récent (émission ou journal de radio, extrait ou rediffusion, entretien ou portrait d'une personne, "
@@ -822,6 +828,18 @@ def _marge_perdue(nouveau: str, matiere: str) -> bool:
     return False
 
 
+def _fonction_inventee(texte: str, matiere: str) -> str:
+    """« Le ministre des Armées », écrit d'une personne que les sources disent Premier ministre : le modèle recopiait sa fonction d'autrefois
+    (deux fois le 27 décembre 2026). Renvoie la fonction en cause, ou une chaîne vide."""
+    m = norm(matiere)
+    if not re.search(r"premiere? ministre|prime minister", m):
+        return ""
+    for f in re.finditer(r"\bministre (?:des|du|de la|de l|de) (\w{4,})", norm(texte)):
+        if f.group(1)[:5] not in m:
+            return f.group(0)
+    return ""
+
+
 def _defaut_fixe(it: dict) -> str:
     """Les fautes qu'un calcul suffit à voir, sur le texte neuf comme sur l'ancien : doute disparu, marge d'un chiffre disparue."""
     presse, sources = it.get("titre") or "", textes_sources({**it, "liens": it.get("liens") or []})
@@ -831,6 +849,10 @@ def _defaut_fixe(it: dict) -> str:
             pb.append(f"{nom} : la presse exprime un doute (« {presse[:90]} »), garde-le.")
         if it.get(cle) and _marge_perdue(it[cle], sources):
             pb.append(f"{nom} : les sources donnent ce nombre avec une marge (« plus de », « près de », « au moins »), garde-la.")
+    for nom, cle in (("Titre", "titre_fr"), ("Titre court", "titre_court"), ("Sous-titre", "en_clair")):
+        f = _fonction_inventee(it.get(cle) or "", f"{presse} {sources}")
+        if f:
+            pb.append(f"{nom} : aucune source n'écrit « {f} », elles parlent du Premier ministre.")
     return " ".join(pb)
 
 
@@ -853,7 +875,7 @@ def prompt_controle_titres(lot: list[dict]) -> str:
         "Dans l'ordre :\n"
         "1. chaque nombre : le même dans les sources, avec sa marge (« plus de », « près de ») ; une année est écrite dans les sources ;\n"
         "2. chaque lieu : l'événement s'y est bien passé (un missile venu du Yémen qui tombe à Riyad, c'est en Arabie saoudite) ;\n"
-        "3. qui a fait quoi : personne n'est présenté comme coupable s'il est seulement soupçonné, accusé ou poursuivi ; « attribué à », « selon », « probablement », « affirme » restent quand les sources le disent ;\n"
+        "3. qui a fait quoi : personne n'est présenté comme coupable s'il est seulement soupçonné, accusé ou poursuivi ; « attribué à », « selon », « probablement », « affirme » restent quand les sources le disent ; la fonction d'une personne (ministre, président…) est celle qu'écrivent les sources ;\n"
         "4. chaque cause, but, durée ou qualificatif figure dans les sources ;\n"
         "5. le sous-titre apprend un fait que le titre ne dit pas, et sa première phrase ne raconte pas la même chose que le titre ;\n"
         "6. le titre se comprend seul, sans sigle ni nom inconnu non expliqué, et c'est une phrase correcte.\n"
@@ -862,12 +884,17 @@ def prompt_controle_titres(lot: list[dict]) -> str:
         "sinon la faute et comment la corriger, en une phrase.\n\nNOUVELLES :\n" + blocs)
 
 
+def marque_titre(it: dict) -> str:
+    """Empreinte d'un titre déjà relu. À poser dans `titre_relu` après une correction à la main : sans elle, le modèle réécrivait par-dessus."""
+    return hashlib.sha1(f"{it.get('titre_fr') or it['titre']}|{it.get('titre_court') or ''}".encode()).hexdigest()[:10]
+
+
 def relire_titres(donnees: dict, appel=None, journal=print, controle=None) -> int:
     """Une relecture consacrée aux seuls titres (demande du propriétaire, 25 décembre 2026 : « nous présentons des faits, pas des phrases globales »).
     La relecture des faits, qui vérifie tout à la fois, laissait passer les généralités et le style télégraphique. Chaque titre n'est relu qu'une
     fois ; une correction infidèle à la fiche est ignorée. Le sous-titre est relu en même temps : il apprend quelque chose de plus que le titre
     (27 décembre 2026). Tout ce qui est réécrit repasse devant le relecteur factuel ; sans son accord, un seul second essai, puis l'ancien texte reste. Renvoie le nombre de titres corrigés."""
-    marque = lambda it: hashlib.sha1(f"{it.get('titre_fr') or it['titre']}|{it.get('titre_court') or ''}".encode()).hexdigest()[:10]
+    marque = marque_titre
     # Aujourd'hui et hier, avec ou sans résumé (26 décembre 2026 : « Journal de 7 h », sans résumé, échappait à la relecture).
     hier = (date_iso(donnees["genere_le"]) - dt.timedelta(days=1)).isoformat()
     a_faire = [it for j in (donnees["genere_le"], hier) for it in donnees["jours"].get(j, []) if not it.get("incoherent")
