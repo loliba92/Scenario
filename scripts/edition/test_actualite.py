@@ -1424,12 +1424,30 @@ class EconomiesTest(unittest.TestCase):
         a.regrouper_doublons(donnees, appel=appel, journal=lambda *_: None)
         a.regrouper_doublons(donnees, appel=appel, journal=lambda *_: None)
         self.assertEqual(len(appels), 1)
-        donnees["jours"]["2026-12-20"].append({"id": "c", "titre": "Nouvelle fiche du soir"})
+        jour = donnees["jours"]["2026-12-20"]
+        jour.append({"id": "c", "titre": "Nouvelle fiche du soir"})                   # aucun mot en commun : aucune fusion possible, aucun appel
+        a.regrouper_doublons(donnees, appel=appel, journal=lambda *_: None)
+        self.assertEqual(len(appels), 1)
+        jour += [{"id": "d", "titre": "Séisme meurtrier au Chili"}, {"id": "e", "titre": "Un séisme secoue le Chili"}]
         a.regrouper_doublons(donnees, appel=appel, journal=lambda *_: None)
         self.assertEqual(len(appels), 2)
+        self.assertIn("- d |", appels[-1])
+        self.assertNotIn("- a |", appels[-1])                                         # déjà comparées entre elles
+        jour[2]["titre_fr"] = "Séisme au Chili : la nuit la plus longue"              # retitrée : comparée de nouveau
+        a.regrouper_doublons(donnees, appel=appel, journal=lambda *_: None)
+        self.assertIn("- c |", appels[-1])
+        self.assertEqual(len(appels), 3)
+
+    def test_gemini_ecrit_les_titres_et_l_autre_modele_les_controle(self):
+        d = {"genere_le": "2026-12-27", "jours": {"2026-12-27": [{"id": "x", "titre": "Séisme au Chili", "titre_fr": "Séisme au Chili", "medias": [], "liens": [],
+             "extraits": [], "en_clair": "Un hôpital de Santiago a été évacué dans la nuit de samedi."}]}}
+        ecrit, controle = [], []
+        a.relire_titres(d, lambda p: ecrit.append(p) or {"items": [{"id": "x", "fait": True}]}, lambda *_: None, controle=lambda p: controle.append(p) or {"items": [{"id": "x"}]})
+        self.assertEqual((len(ecrit), len(controle)), (1, 1))
+        self.assertIn("gemini", a.MODELE_TITRES)
 
     def test_une_nouvelle_mineure_n_est_comparee_qu_une_fois(self):
-        fiches = [{"id": "mineure", "titre": "Le blog du rover", "note": 1}, {"id": "forte", "titre": "La Fed baisse ses taux", "note": 4}]
+        fiches = [{"id": "mineure", "titre": "Séisme au Chili : le blog", "note": 1}, {"id": "forte", "titre": "Un séisme secoue le Chili", "note": 4}]
         donnees = {"genere_le": "2026-12-26", "jours": {"2026-12-26": fiches}}
         demandes = []
         appel = lambda p: demandes.append(p) or {"groupes": []}
@@ -1438,12 +1456,12 @@ class EconomiesTest(unittest.TestCase):
         self.assertIn("- mineure |", demandes[-1])
         passe()
         self.assertEqual(len(demandes), 1)                       # rien de neuf : pas d'appel
-        fiches.append({"id": "neuve", "titre": "Un séisme au Chili", "note": 1})
+        fiches.append({"id": "neuve", "titre": "Séisme du Chili, le récit", "note": 1})
         passe()
         self.assertNotIn("- mineure |", demandes[-1])
         self.assertIn("- neuve |", demandes[-1])
         self.assertIn("- forte |", demandes[-1])
-        fiches[0]["note"] = 3                                    # devenue importante : comparée de nouveau
+        fiches[0].update(note=3, titre_fr="Le blog du séisme au Chili")      # devenue importante et retitrée : comparée de nouveau
         passe()
         self.assertIn("- mineure |", demandes[-1])
 

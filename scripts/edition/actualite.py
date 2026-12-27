@@ -52,6 +52,7 @@ URL = "https://lesscenarios.fr/actualite.html"
 MODELE = "deepseek/deepseek-v4-flash"   # rédaction : modèle par défaut du dépôt (CLAUDE.md) ; jamais Claude par défaut
 MODELE_VERIF = MODELE                     # relecture sur DeepSeek aussi (choix du propriétaire, 22 décembre 2026 : coût) ; avant : google/gemini-3.7-flash
 # La recherche de doublons reste sur Gemini : DeepSeek réunissait des nouvelles sans rapport (Yémen et Irak, 23 décembre 2026).
+MODELE_TITRES = "google/gemini-3.7-flash"         # écriture des titres et sous-titres (décision du propriétaire, 27 décembre 2026) ; leur contrôle reste sur MODELE_VERIF
 MODELE_DOUBLONS = "google/gemini-3.7-flash"
 MODELE_DEPASSEES = "google/gemini-3.7-flash"      # nouvelles démenties par une plus récente (DeepSeek essayé le 26 décembre : un oubli sur trois, une contradiction inventée)
 LOT = 12                                # sujets expliqués par appel
@@ -556,6 +557,7 @@ def fusionner(histo: dict, veille: dict, archives: list[dict] | None = None) -> 
         "doublons_vus": histo.get("doublons_vus") or "",
         "depassees_vues": histo.get("depassees_vues") or "",
         "mineures_comparees": histo.get("mineures_comparees") or [],
+        "doublons_compares": histo.get("doublons_compares") or [],
     }
 
 
@@ -860,7 +862,7 @@ def prompt_controle_titres(lot: list[dict]) -> str:
         "sinon la faute et comment la corriger, en une phrase.\n\nNOUVELLES :\n" + blocs)
 
 
-def relire_titres(donnees: dict, appel=None, journal=print) -> int:
+def relire_titres(donnees: dict, appel=None, journal=print, controle=None) -> int:
     """Une relecture consacrée aux seuls titres (demande du propriétaire, 25 décembre 2026 : « nous présentons des faits, pas des phrases globales »).
     La relecture des faits, qui vérifie tout à la fois, laissait passer les généralités et le style télégraphique. Chaque titre n'est relu qu'une
     fois ; une correction infidèle à la fiche est ignorée. Le sous-titre est relu en même temps : il apprend quelque chose de plus que le titre
@@ -876,7 +878,8 @@ def relire_titres(donnees: dict, appel=None, journal=print) -> int:
         cle = os.environ.get("OPENROUTER_API_KEY")
         if not cle:
             return 0
-        appel = _appel_modele(MODELE_VERIF, cle)
+        appel, controle = _appel_modele(MODELE_TITRES, cle), controle or _appel_modele(MODELE_VERIF, cle)
+    controle = controle or appel
     from reseaux import sans_redite          # à l'appel : reseaux importe ce module
     CLES = ("titre_fr", "titre_court", "en_clair")
     corriges, refus, restants, defauts = set(), {}, a_faire, {}
@@ -914,7 +917,7 @@ def relire_titres(donnees: dict, appel=None, journal=print) -> int:
                 it["en_clair"] = sans_redite(it["titre_fr"], it["en_clair"])
                 essais[it["id"]] = it
             try:                            # le contrôle juge tout le couple, même un texte ancien resté tel quel
-                verdicts = {str(v.get("id")): v for v in elements_reponse(appel(prompt_controle_titres([it for it in essais.values()])))} if essais else {}
+                verdicts = {str(v.get("id")): v for v in elements_reponse(controle(prompt_controle_titres([it for it in essais.values()])))} if essais else {}
             except Exception as err:        # noqa: BLE001
                 journal(f"Relecture des titres : contrôle impossible ({type(err).__name__})")
                 verdicts = {}
@@ -1421,6 +1424,18 @@ def _se_recoupent(x: dict, y: dict) -> bool:
     return communs >= 2 or communs == 1 and len(mots(entier(x)) & mots(entier(y))) >= 4
 
 
+def _cle_comparee(it: dict) -> str:
+    return f"{it['id']}:{hashlib.sha1((it.get('titre_fr') or it.get('titre') or '').encode()).hexdigest()[:6]}"
+
+
+def a_recomparer(cible: list[dict], comparees: set) -> list[dict]:
+    """Les seules fiches à montrer au modèle payant : celles qui recoupent une autre fiche (`_se_recoupent`, la garde appliquée ensuite à sa
+    réponse : sans elle, aucune fusion n'est possible), dont l'une des deux au moins est nouvelle ou retitrée. Trois quarts du coût en moins
+    (27 décembre 2026)."""
+    neuve = {it["id"]: _cle_comparee(it) not in comparees for it in cible}
+    return [x for x in cible if any(y is not x and (neuve[x["id"]] or neuve[y["id"]]) and _se_recoupent(x, y) for y in cible)]
+
+
 def regrouper_doublons(donnees: dict, appel=None, journal=print) -> int:
     """Une même nouvelle titrée de deux façons (« La Fed… » / « La Réserve fédérale… ») ne compte qu'une fois : la fiche la plus reprise
     est gardée et reçoit les médias et les articles des autres ; les autres sont marquées `doublon_de` et ne sont plus montrées ni comptées.
@@ -1429,7 +1444,12 @@ def regrouper_doublons(donnees: dict, appel=None, journal=print) -> int:
     cible = sans_mineures_comparees(donnees)
     if len(cible) < 2:
         return evidents
-    if donnees.get("doublons_vus") == empreinte_doublons(cible):
+    comparees = lambda: [_cle_comparee(it) for it in fiches_a_comparer(donnees)]
+    entieres, cible = cible, a_recomparer(cible, set(donnees.get("doublons_compares") or []))
+    if len(cible) < 2:
+        donnees["doublons_compares"] = comparees()
+        return evidents
+    if donnees.get("doublons_vus") == empreinte_doublons(entieres):
         return evidents                             # mêmes fiches qu'au passage précédent : rien de nouveau à comparer (appel payant évité)
     if appel is None:
         cle = os.environ.get("OPENROUTER_API_KEY")
@@ -1474,6 +1494,7 @@ def regrouper_doublons(donnees: dict, appel=None, journal=print) -> int:
             absorber(gardee, it)
             fusionnees += 1
             journal(f"Doublon fusionné : {(it.get('titre_fr') or it['titre'])[:60]} → {(gardee.get('titre_fr') or gardee['titre'])[:60]}")
+    donnees["doublons_compares"] = comparees()
     donnees["mineures_comparees"] = [it["id"] for it in fiches_a_comparer(donnees) if it.get("note") == 1]
     donnees["doublons_vus"] = empreinte_doublons(sans_mineures_comparees(donnees))      # après fusion : le passage suivant n'a rien à refaire
     journal(f"Doublons : {fusionnees + evidents} fiche(s) fusionnée(s)")
