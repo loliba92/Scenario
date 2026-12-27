@@ -288,9 +288,9 @@
   "reseaux-2026-12-27-scenario-du-jour.jpg": {
    "quand": "2026-12-27T08:00:00Z",
    "reseaux": {
-    "facebook": "6b30ab2408ffecf39ecb934d",
-    "threads": "6b30ab243b7750b7ea537953",
-    "instagram": "6b30ab256a8dfd2bf78e4369"
+    "facebook": "retirée",
+    "threads": "retirée",
+    "instagram": "retirée"
    }
   },
   "reseaux-2026-12-27-donald-tusk-annonce-qu-un-drone-probablement-russe-a-viole-l.jpg#2026-12-27-12h30": {
@@ -328,24 +328,6 @@
  "erreurs": [],
  "suivi": [
   {
-   "quand": "2026-12-27T08:00:00.000Z",
-   "reseau": "facebook",
-   "titre": "Tchad : Boko Haram tue 56 soldats, le Sahel s'embrase-t-il ?",
-   "statut": "scheduled"
-  },
-  {
-   "quand": "2026-12-27T08:00:00.000Z",
-   "reseau": "instagram",
-   "titre": "Tchad : Boko Haram tue 56 soldats, le Sahel s'embrase-t-il ?",
-   "statut": "scheduled"
-  },
-  {
-   "quand": "2026-12-27T08:00:00.000Z",
-   "reseau": "threads",
-   "titre": "Tchad : Boko Haram tue 56 soldats, le Sahel s'embrase-t-il ?",
-   "statut": "scheduled"
-  },
-  {
    "quand": "2026-12-27T09:00:00.000Z",
    "reseau": "threads",
    "titre": "Un drone russe s'écrase dans le sud-est de la Pologne",
@@ -382,5 +364,5 @@
    "statut": "scheduled"
   }
  ],
- "quota": 2645
+ "quota": 2637
 }
