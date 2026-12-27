@@ -150,11 +150,13 @@ tout, suffirait ;
 de "pèse sur") ;
    - une formule creuse ou trop symétrique ("il ne s'agit pas seulement de \
 X, mais aussi de Y") qui n'apporte aucune information supplémentaire ;
+   - une métaphore, une comparaison imagée ou une formule toute faite \
+("agit comme", "fonctionne comme", "nerf de la guerre", "frapper au \
+portefeuille", "verrou", "asphyxie", "échiquier", "bras de fer"), hors \
+citation : signale-la à chaque fois et propose la phrase directe ;
    - un abus de vocabulaire sensationnaliste ("choc", "historique", \
 "inédit", "paralysé", "catastrophe", "menace existentielle", "chaos", \
-"jamais vu") plutôt qu'un vocabulaire d'analyse ("point de bascule", \
-"pression", "risque", "levier", "dépendance", "rupture", "escalade", \
-"vulnérabilité", "signal", "indicateur").
+"jamais vu") au lieu du fait précis (qui fait quoi, combien, quand).
    Ne signale que ce qui casse réellement la fluidité ou la clarté de \
 lecture — jamais une reformulation cosmétique sans gain réel.
 

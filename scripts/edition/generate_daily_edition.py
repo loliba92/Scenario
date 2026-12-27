@@ -281,7 +281,7 @@ def load_brief(path):
     # Monsieur Tout-le-Monde n'a pas »). Appliqué APRÈS validate_brief() : le
     # nombre d'encadrés « Comprendre » décidé par la recherche reste vérifié
     # sur sa propre note ; seule la rédaction voit la note relevée (palier 4 :
-    # analogie + enchaînement des causes explicité pas à pas).
+    # mécanisme expliqué directement + enchaînement des causes explicité pas à pas).
     sujet = brief.get("sujet", {})
     note = sujet.get("complexite")
     if sujet.get("domain") in SCIENCE_DOMAINS and isinstance(note, int) and not isinstance(note, bool) and note < 4:

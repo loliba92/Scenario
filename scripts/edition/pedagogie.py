@@ -21,4 +21,13 @@ PÉDAGOGIE (règle commune à tout Scénario)
 - Chaque personne, organisme, sigle, lieu peu connu ou mot technique est présenté en quelques mots dès sa première apparition.
 - Une idée par phrase, 20 mots en moyenne et 25 au plus. Des mots de tous les jours, des verbes d'action, du concret.
 - Explique le lien entre les faits au lieu de les empiler : le lecteur doit pouvoir raconter l'histoire à quelqu'un.
-- Simple dans la forme, exact dans le fond : expliquer ne permet jamais d'ajouter un fait qui n'est pas fourni."""
+- Simple dans la forme, exact dans le fond : expliquer ne permet jamais d'ajouter un fait qui n'est pas fourni.
+
+ÉCRITURE NATURELLE (règle permanente de Scénario)
+- Dis les choses directement. Pas de métaphore ni d'image : ni autoroute, ni verrou, ni échiquier, ni bras de fer, ni porte qui se ferme.
+- N'explique jamais un mot par « agit comme », « fonctionne comme », « c'est un peu comme » : dis ce que c'est et à quoi cela sert.
+  Mauvais : « La bande passante mémoire agit comme la largeur d'une autoroute. » Bon : « La bande passante mémoire, c'est la quantité de données que la puce échange avec sa mémoire en une seconde. »
+- Pas de formule toute faite : « nerf de la guerre », « frapper au portefeuille », « redistribuer les cartes », « point de bascule », « onde de choc », « épée de Damoclès ».
+  Mauvais : « La loi frappe très fort au portefeuille. » Bon : « La loi augmente fortement les amendes. »
+- Un exemple concret est bienvenu s'il est réel et tiré des sources. Sinon, aucun.
+- Une image reste seulement dans une citation, entre guillemets, avec son auteur."""

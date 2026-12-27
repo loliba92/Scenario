@@ -196,8 +196,8 @@ rédaction doit alors produire `enjeu_en_clair` (voir
   Règles de style pour le détail exact de chaque palier :
   - **1-2** : pas d'effort supplémentaire.
   - **3** : phrases courtes, chaque terme technique expliqué en incise.
-  - **4-5** : le palier 3, PLUS une analogie concrète du quotidien pour
-    le mécanisme central, ET le lien de cause à effet entre les
+  - **4-5** : le palier 3, PLUS une explication directe, sans analogie, du
+    mécanisme central, ET le lien de cause à effet entre les
     mécanismes imbriqués explicité pas à pas plutôt que juxtaposé.
 
 Une note **délibérément haute sur un sujet qui n'est pas réellement

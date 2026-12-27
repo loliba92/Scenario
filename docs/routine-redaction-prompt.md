@@ -150,8 +150,8 @@ ta propre rédaction :
 3. Chaque scénario est annoncé par une phrase simple qui dit ce qui se passe (« Premier scénario : … »), avant son détail.
 4. Les mots abstraits (« dynamique », « enjeux », « paradigme », « gouvernance », « trajectoire », « écosystème ») sont remplacés par
    ce qu'ils désignent concrètement.
-5. Dans chaque grande partie, au moins une comparaison ou un exemple concret proche du quotidien quand les faits le permettent
-   (jamais inventé).
+5. Aucune métaphore, aucune comparaison imagée : un mot difficile est expliqué directement, avec des mots simples. Un exemple
+   concret est bienvenu s'il vient des faits du brief, jamais inventé, jamais obligatoire.
 
 - **`sujet.complexite` (1 à 5, dans le brief) relève l'exigence
   pédagogique par palier, pas par un simple seuil binaire** (paliers
@@ -169,11 +169,9 @@ ta propre rédaction :
     qui reste systématique en plus) — le lecteur ne doit jamais avoir à
     cliquer pour suivre le fil du `dek`.
   - **4-5** : tout ce qui précède au palier 3, PLUS deux exigences
-    supplémentaires : (1) au moins une analogie concrète et familière
-    (vie quotidienne, argent de poche, prêt immobilier...) pour rendre
-    tangible le mécanisme central du sujet — jamais une analogie
-    approximative qui trahirait la mécanique réelle, mieux vaut aucune
-    analogie qu'une fausse ; (2) quand plusieurs mécanismes s'enchaînent
+    supplémentaires : (1) le mécanisme central du sujet est expliqué
+    directement, en mots simples : ce que c'est, à quoi cela sert, ce
+    que cela change — sans analogie ; (2) quand plusieurs mécanismes s'enchaînent
     (ex. choc pétrolier → inflation → décision de taux), le lien de
     cause à effet entre chacun est explicité pas à pas dans le texte
     ("d'abord... ce qui pousse... qui force à son tour..."), jamais
@@ -236,7 +234,7 @@ ta propre rédaction :
   dans `indicators` quand aucun chiffre honnête n'existe ;
   `indicators` (bandeau du haut) reste toujours chiffré.
 - **Public 15-35 ans en priorité, sans exclure personne** : phrases
-  directes, comparaisons concrètes, vocabulaire simple, une idée par
+  directes, exemples réels, vocabulaire simple, une idée par
   phrase. Rigueur factuelle identique quel que soit l'âge du lecteur.
 - **Pédagogique = simple dans la forme, jamais pauvre dans le fond.** Un
   vrai mécanisme ou terme technique (renvoyé au lexique) apprend quelque
@@ -262,17 +260,18 @@ ta propre rédaction :
   historique, inédit, paralysé, catastrophe, menace existentielle,
   chaos, jamais vu*. Une formule forte fonctionne mieux quand elle est
   rare — en abuser affaiblit l'effet et fait glisser le ton vers le
-  sensationnalisme que Scénarios évite. Préférer un vocabulaire
-  d'analyse : *point de bascule, pression, risque, levier, dépendance,
-  rupture, escalade, vulnérabilité, signal, indicateur*.
+  sensationnalisme que Scénarios évite. Dire plutôt le fait précis :
+  qui fait quoi, combien, quand.
 - **Faits de confiance « moyenne » (`faits_verifies[].confiance` du
   brief) → marqueur explicite dans le texte**, jamais présentés avec la
   même assurance qu'un fait de confiance « haute » : « selon les
   premières estimations », « à confirmer », « un premier bilan
   évoque… ». Un fait de confiance haute s'écrit sans réserve.
-- **Toute image/analogie doit rester vérifiable point par point.** Test :
-  si on retire l'image, reste-t-il une phrase factuelle en dessous ? Si
-  non, la retravailler ou la retirer.
+- **Pas de métaphore, d'analogie ni de formule toute faite, nulle part
+  dans l'édition** (« agit comme », « fonctionne comme », « nerf de la
+  guerre », « frapper au portefeuille », « verrou », « asphyxie »,
+  « échiquier »). Écrire directement le fait. Seule exception : une
+  citation, entre guillemets, avec son auteur.
 - **`<strong>` sur les faits/chiffres clés**, un ou deux par paragraphe,
   jamais plus de deux dans une même phrase.
   **Jamais de Markdown dans le texte : pas de `**gras**`, pas de `*`
@@ -404,16 +403,17 @@ que le brief (`a_ne_pas_affirmer` reste valable).
 Pour chaque élément décidé dans `brief.encarts_decides.comprendre_box` :
 `{"lead": "...", "text": "...", "apres_dek_index": 0}`. `lead` ≤ 30 mots,
 une phrase. `text` : 1 paragraphe, 2 à 4 phrases courtes, ≤ 70 mots, qui
-déroule l'analogie sur un exemple concret du sujet du jour. Toujours cadré
-comme une clé de lecture (« ressemble à... »), jamais asséné comme un fait
-absolu.
+explique le mécanisme directement, avec les faits du sujet du jour. `lead`
+dit ce que c'est (« La bande passante mémoire, c'est la quantité de données
+que la puce échange avec sa mémoire en une seconde. »), jamais à quoi cela
+ressemble : ni « agit comme », ni « fonctionne comme », ni « ressemble à ».
 
 **`apres_dek_index` — obligatoire, jamais un détail optionnel : sans lui
 l'encart n'apparaît nulle part dans la page, silencieusement.** Entier,
 index (0-based) du paragraphe de ton propre tableau `dek` juste après
 lequel cet encart doit être inséré — le script Python déterministe
 l'insère immédiatement après `dek[apres_dek_index]`. Choisis l'index du
-paragraphe qui introduit le fait qui justifie l'analogie, **jamais avant
+paragraphe qui introduit le fait à expliquer, **jamais avant
 le premier paragraphe** (donc jamais négatif) et jamais après le dernier
 (index maximum : `len(dek) - 1`) — voir la règle de placement complète
 dans `docs/routine-prompt.md` § Encart « Comprendre ». Si deux
