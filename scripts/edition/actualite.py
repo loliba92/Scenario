@@ -53,6 +53,7 @@ MODELE = "deepseek/deepseek-v4-flash"   # rédaction : modèle par défaut du d�
 MODELE_VERIF = MODELE                     # relecture sur DeepSeek aussi (choix du propriétaire, 22 décembre 2026 : coût) ; avant : google/gemini-3.7-flash
 # La recherche de doublons reste sur Gemini : DeepSeek réunissait des nouvelles sans rapport (Yémen et Irak, 23 décembre 2026).
 MODELE_TITRES = "google/gemini-3.7-flash"         # écriture des titres et sous-titres (décision du propriétaire, 27 décembre 2026) ; leur contrôle reste sur MODELE_VERIF
+NOTE_TITRES = 3                                      # sous cette note, une nouvelle ne monte ni sur l'accueil ni sur les réseaux : son titre est écrit par MODELE (propriétaire, 27 décembre 2026)
 MODELE_DOUBLONS = "google/gemini-3.7-flash"
 MODELE_DEPASSEES = "google/gemini-3.7-flash"      # nouvelles démenties par une plus récente (DeepSeek essayé le 26 décembre : un oubli sur trois, une contradiction inventée)
 LOT = 12                                # sujets expliqués par appel
@@ -888,7 +889,7 @@ def marque_titre(it: dict) -> str:
     return hashlib.sha1(f"{it.get('titre_fr') or it['titre']}|{it.get('titre_court') or ''}".encode()).hexdigest()[:10]
 
 
-def relire_titres(donnees: dict, appel=None, journal=print, controle=None) -> int:
+def relire_titres(donnees: dict, appel=None, journal=print, controle=None, appel_mineures=None) -> int:
     """Une relecture consacrée aux seuls titres (demande du propriétaire, 25 décembre 2026 : « nous présentons des faits, pas des phrases globales »).
     La relecture des faits, qui vérifie tout à la fois, laissait passer les généralités et le style télégraphique. Chaque titre n'est relu qu'une
     fois ; une correction infidèle à la fiche est ignorée. Le sous-titre est relu en même temps : il apprend quelque chose de plus que le titre
@@ -905,15 +906,18 @@ def relire_titres(donnees: dict, appel=None, journal=print, controle=None) -> in
         if not cle:
             return 0
         appel, controle = _appel_modele(MODELE_TITRES, cle), controle or _appel_modele(MODELE_VERIF, cle)
-    controle = controle or appel
+        appel_mineures = _appel_modele(MODELE, cle)
+    controle, appel_mineures = controle or appel, appel_mineures or appel
+    importante = lambda it: (it.get("note") or 0) >= NOTE_TITRES
     from reseaux import sans_redite          # à l'appel : reseaux importe ce module
     CLES = ("titre_fr", "titre_court", "en_clair")
     corriges, refus, restants, defauts = set(), {}, a_faire, {}
     for tour in range(TOURS_TITRES):         # on recommence, avec le motif du refus, tant qu'un texte n'est pas bon (propriétaire : « 100 % de succès »)
         encore = []
-        for lot in [restants[i:i + LOT_TITRES] for i in range(0, len(restants), LOT_TITRES)]:
+        groupes = ((appel, [it for it in restants if importante(it)]), (appel_mineures, [it for it in restants if not importante(it)]))
+        for ecrire, lot in [(ecrire, fiches[i:i + LOT_TITRES]) for ecrire, fiches in groupes for i in range(0, len(fiches), LOT_TITRES)]:
             try:
-                par_id = {str(e.get("id")): e for e in elements_reponse(appel(prompt_titres(lot, refus)))}
+                par_id = {str(e.get("id")): e for e in elements_reponse(ecrire(prompt_titres(lot, refus)))}
             except Exception as err:        # noqa: BLE001 — jamais bloquant : ces titres seront relus au passage suivant
                 journal(f"Relecture des titres : lot ignoré ({type(err).__name__})")
                 continue
@@ -985,7 +989,7 @@ def relire_titres(donnees: dict, appel=None, journal=print, controle=None) -> in
         fiche["titre_a_revoir"] = refus[fiche["id"]][:200]      # tant qu'il est douteux, il ne part pas sur les réseaux (reseaux.py)
         fiche["titre_relu"] = marque(fiche)
         journal(f"Titre à revoir : {fiche['titre_fr'][:80]} — {refus[fiche['id']][:200]}")
-    journal(f"Titres relus : {len(a_faire)}, corrigés : {len(corriges)}, validés : {len(a_faire) - len(defauts)}, à revoir : {len(defauts)}")
+    journal(f"Titres relus : {len(a_faire)} (dont {sum(map(importante, a_faire))} de note {NOTE_TITRES} et plus), corrigés : {len(corriges)}, validés : {len(a_faire) - len(defauts)}, à revoir : {len(defauts)}")
     return len(corriges)
 
 
