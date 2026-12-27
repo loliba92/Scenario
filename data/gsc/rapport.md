@@ -7,7 +7,7 @@ Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-27 au 2026-12-24 
 ## Chiffres (28 jours)
 
 - 1 clics, 304 impressions, taux de clic 0,3 %, position moyenne 14,5.
-- Pages indexées : 42 sur 49 inspectées ; éditions inconnues de Google : 7 (dont 3 de plus de 7 jours).
+- Pages indexées : 41 sur 49 inspectées ; éditions inconnues de Google : 8 (dont 3 de plus de 7 jours).
 - Requêtes : 21 (dont 7 avec le nom du site).
 - Tendance (14 jours, jusqu'au 2026-12-24) : impressions 169 contre 135, clics 1 contre 0.
 
@@ -27,7 +27,7 @@ Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-27 au 2026-12-24 
 
 - Visibilité en hausse : 169 impressions sur les 14 derniers jours contre 135 avant.
 - 29 pages principales indexées : `/`, `/archives.html`, `/actualite.html`, `/guide-pedagogique.html`, `/le-projet.html`, `/sources.html`.
-- 13 éditions indexées par Google.
+- 12 éditions indexées par Google.
 - Plan du site `/sitemap.xml` lu par Google sans erreur (230 adresses envoyées).
 - Plan du site `/sitemap-news.xml` lu par Google sans erreur (5 adresses envoyées).
 
@@ -140,6 +140,7 @@ Prochain contrôle : 2026-12-14.
 - `/le-projet.html` : ok
 - `/sources.html` : ok
 - `/glossaire.html` : ok
+- `/archives/2026-12-27.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 0 j
 - `/archives/2026-12-26.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 1 j
 - `/archives/2026-12-25.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 2 j
 - `/archives/2026-12-24.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 3 j
@@ -159,7 +160,6 @@ Prochain contrôle : 2026-12-14.
 - `/archives/2026-12-10.html` : ok, publiée il y a 17 j
 - `/archives/2026-12-09.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 18 j
 - `/archives/2026-12-08.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 19 j
-- `/archives/2026-12-07.html` : ok, publiée il y a 20 j
 - `/dossiers/asie.html` : ok
 - `/dossiers/autres-sports.html` : ok
 - `/dossiers/budget-de-la-france.html` : ok
