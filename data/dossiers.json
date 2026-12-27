@@ -23,25 +23,6 @@
      "edition": null
     },
     {
-     "id": "israel-targets-senior-hezbollah-commander-in-strike-on-beiru",
-     "date": "2026-12-27",
-     "titre": "Israël cible un haut commandant du Hezbollah lors d'une frappe sur une banlieue de Beyrouth",
-     "en_clair": "Le 27 décembre 2026, l'armée israélienne a mené une frappe aérienne sur la banlieue de Beyrouth, visant Bilal Abu Issa, identifié comme le chef d'état-major militaire du Hezbollah.",
-     "liens": [
-      {
-       "source": "Washington Post",
-       "url": "https://www.washingtonpost.com/world/2026/12/26/israel-targets-senior-hezbollah-commander-strike-beirut-suburb/"
-      },
-      {
-       "source": "BBC News",
-       "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss"
-      }
-     ],
-     "medias": 12,
-     "note": 4,
-     "edition": null
-    },
-    {
      "id": "israeli-strikes-in-gaza-kill-eight-people-palestinian-offici",
      "date": "2026-12-27",
      "titre": "Des frappes israéliennes à Gaza tuent huit personnes, selon des responsables palestiniens",
@@ -53,6 +34,44 @@
       }
      ],
      "medias": 7,
+     "note": 4,
+     "edition": null
+    },
+    {
+     "id": "liban-le-hezbollah-annonce-la-mort-de-son-chef-militaire-dan",
+     "date": "2026-12-27",
+     "titre": "Liban : le Hezbollah annonce la mort de son chef militaire dans une frappe israélienne",
+     "en_clair": "Le Hezbollah a annoncé la mort de son chef militaire, Bilal Abu Issa, dans une frappe israélienne au sud de Beyrouth. Cette frappe, la première visant un haut responsable du Hezbollah sous la nouvelle direction israélienne, menace la trêve fragile au Liban.",
+     "liens": [
+      {
+       "source": "The Guardian",
+       "url": "https://www.theguardian.com/world/2026/dec/26/israel-hits-military-target-near-beirut-in-worst-breach-of-june-ceasefire"
+      },
+      {
+       "source": "Washington Post",
+       "url": "https://www.washingtonpost.com/world/2026/12/26/israel-targets-senior-hezbollah-commander-strike-beirut-suburb/"
+      }
+     ],
+     "medias": 20,
+     "note": 4,
+     "edition": null
+    },
+    {
+     "id": "liban-le-hezbollah-intensifie-les-blocages-a-beyrouth-et-pro",
+     "date": "2026-12-27",
+     "titre": "Liban : le Hezbollah intensifie les blocages à Beyrouth et promet de poursuivre la mobilisation",
+     "en_clair": "Le Hezbollah a repris sa mobilisation et bloqué les accès à l'aéroport de Beyrouth après la trêve de Noël. Le mouvement avait suspendu les manifestations les 24 et 25 décembre par égard pour ses concitoyens, mais avertit que la mobilisation continue.",
+     "liens": [
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/international/article/2026/12/26/au-liban-le-hezbollah-reprend-sa-mobilisation-et-bloque-les-acces-a-l-aeroport-de-beyrouth-apres-la-treve-de-noel_6825501_3210.html"
+      },
+      {
+       "source": "France 24",
+       "url": "https://www.france24.com/fr/moyen-orient/20261226-au-liban-le-hezbollah-bloque-l-a%C3%A9roport-de-beyrouth-en-pleine-affluence-des-f%C3%AAtes"
+      }
+     ],
+     "medias": 16,
      "note": 4,
      "edition": null
     },
@@ -78,19 +97,34 @@
     {
      "id": "en-israel-benyamin-netanyahou-appelle-a-une-nouvelle-manifes",
      "date": "2026-12-27",
-     "titre": "En Israël, Benyamin Nétanyahou appelle à une nouvelle manifestation contre le gouvernement de Gadi Eisenkot",
-     "en_clair": "L'ancien Premier ministre donne rendez-vous à ses partisans pour protester contre le soutien de députés arabes israéliens à la coalition conduite par Gadi Eisenkot.",
+     "titre": "En Israël, Benyamin Nétanyahou appelle à manifester contre le gouvernement de Gadi Eisenkot",
+     "en_clair": "L'ancien Premier ministre israélien Benyamin Nétanyahou a appelé ses partisans à manifester contre le gouvernement dirigé par Gadi Eisenkot. Des heurts ont éclaté entre manifestants de droite et police lors d'un rassemblement.",
      "liens": [
       {
-       "source": "France Info",
-       "url": "https://www.franceinfo.fr/monde/israel/benyamin-netanyahou-appelle-a-une-nouvelle-manifestation-contre-le-nouveau-gouvernement-israelien_8345264.html#xtor=RSS-3-[lestitres]"
-      },
-      {
-       "source": "Le Monde",
-       "url": "https://www.lemonde.fr/international/article/2026/12/27/israel-heurts-entre-policiers-et-manifestants-lors-d-un-nouveau-rassemblement-a-tel-aviv-contre-le-gouvernement-eisenkot_6825498_3211.html"
+       "source": "New York Times",
+       "url": "https://www.nytimes.com/2026/12/26/world/middleeast/israel-protests-netanyahu-eisenkot.html"
       }
      ],
      "medias": 16,
+     "note": 3,
+     "edition": null
+    },
+    {
+     "id": "israeli-forces-kill-11-in-gaza-including-top-hamas-official",
+     "date": "2026-12-27",
+     "titre": "Gaza : les forces israéliennes tuent 11 personnes, dont un haut responsable du Hamas",
+     "en_clair": "Les forces israéliennes ont tué 11 personnes à Gaza, dont Shakeeb Owewi, le chef de la branche militaire du Hamas en Cisjordanie. Depuis l'arrivée du nouveau gouvernement israélien le 10 décembre, au moins 78 Palestiniens ont été tués.",
+     "liens": [
+      {
+       "source": "Japan Times",
+       "url": "https://www.japantimes.co.jp/news/2026/12/27/world/israel-gaza-kill-top-hamas-official/"
+      },
+      {
+       "source": "Straits Times",
+       "url": "https://www.straitstimes.com/world/middle-east/israeli-strikes-in-gaza-kill-eight-people-palestinian-officials-say"
+      }
+     ],
+     "medias": 5,
      "note": 3,
      "edition": null
     },
@@ -1272,6 +1306,25 @@
   "Présidentielle 2027": {
    "entrees": [
     {
+     "id": "vie-chere-eau-insecurite-au-programme-de-la-visite-de-teddy-",
+     "date": "2026-12-27",
+     "titre": "Teddy Riner tient son premier meeting de campagne présidentielle en Guadeloupe",
+     "en_clair": "Le champion olympique de judo Teddy Riner a organisé samedi en Guadeloupe son premier meeting de campagne pour l'élection présidentielle de 2027.",
+     "liens": [
+      {
+       "source": "France Info",
+       "url": "https://la1ere.franceinfo.fr/guadeloupe/vie-chere-eau-insecurite-au-programme-de-la-visite-de-teddy-riner-en-guadeloupe-ce-week-end-1770848.html#xtor=RSS-3-[lestitres]"
+      },
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/election-presidentielle-2027/article/2026/12/27/presidentielle-2027-teddy-riner-en-guadeloupe-pour-relancer-sa-campagne_6825757_6205049.html"
+      }
+     ],
+     "medias": 8,
+     "note": 4,
+     "edition": null
+    },
+    {
      "id": "presidentielle-2027-les-dates-de-l-election-avancees-aux-11-",
      "date": "2026-12-26",
      "titre": "Les dates de l'élection présidentielle 2027 avancées d'une semaine en France",
@@ -1941,8 +1994,8 @@
     {
      "id": "retraites-securite-sociale-carte-invalidite-5-gros-changemen",
      "date": "2026-12-25",
-     "titre": "Retraites, Sécurité sociale, carte invalidité… 5 gros changements pour vos finances le 1er janvier",
-     "en_clair": "De grosses évolutions sont à prévoir pour la nouvelle année.",
+     "titre": "Cinq gros changements pour vos finances le 1er janvier, dont retraites et Sécurité sociale",
+     "en_clair": "Plusieurs évolutions importantes entrent en vigueur le 1er janvier, concernant les retraites, la Sécurité sociale et la carte invalidité. Ces mesures visent à réduire le déficit de la Sécurité sociale.",
      "liens": [
       {
        "source": "Presse-Citron",
@@ -2669,17 +2722,21 @@
       {
        "source": "Le Monde",
        "url": "https://www.lemonde.fr/international/article/2026/12/26/cuba-l-armee-americaine-repositionne-des-avions-ravitailleurs-en-floride_6825526_3210.html"
+      },
+      {
+       "source": "Japan Times",
+       "url": "https://www.japantimes.co.jp/news/2026/12/26/world/us-warship-cuba-military-strike/"
       }
      ],
-     "medias": 20,
-     "note": 4,
+     "medias": 33,
+     "note": 5,
      "edition": null
     },
     {
      "id": "four-killed-including-three-children-in-stabbing-in-florida-",
      "date": "2026-12-27",
-     "titre": "États-Unis : un homme poignarde à mort une femme et trois enfants en Floride",
-     "en_clair": "Un homme a poignardé à mort une femme et trois enfants dans un appartement en Floride, avant de tenter de se suicider. Deux autres enfants ont survécu et sont hospitalisés.",
+     "titre": "Trois enfants et une femme tués dans une attaque au couteau en Floride",
+     "en_clair": "Un homme a poignardé à mort trois enfants et une femme dans un appartement de St. Petersburg, en Floride, avant de tenter de se suicider. Deux autres enfants ont survécu et sont hospitalisés.",
      "liens": [
       {
        "source": "The Hindu",
@@ -4591,6 +4648,21 @@
   "Asie": {
    "entrees": [
     {
+     "id": "unrest-grows-in-bangladesh-border-town-ahead-of-sheikh-hasin",
+     "date": "2026-12-27",
+     "titre": "Bangladesh : des heurts dans une ville frontalière avant le retour prévu de l'ex-première ministre",
+     "en_clair": "Des militants du parti de l'ex-première ministre Sheikh Hasina ont érigé des barricades dans une ville frontalière du Bangladesh. La police a renforcé la sécurité avant son retour prévu, ce qui fait craindre de nouvelles tensions.",
+     "liens": [
+      {
+       "source": "BBC News",
+       "url": "https://www.bbc.co.uk/news/articles/cqrkk011ggjno?at_medium=RSS&at_campaign=rss"
+      }
+     ],
+     "medias": 5,
+     "note": 4,
+     "edition": null
+    },
+    {
      "id": "pakistan-closes-al-jazeera-s-islamabad-bureau-over-regulator",
      "date": "2026-12-27",
      "titre": "Le Pakistan interdit la chaîne Al Jazeera sur son territoire",
@@ -4607,6 +4679,25 @@
      ],
      "medias": 7,
      "note": 2,
+     "edition": null
+    },
+    {
+     "id": "japanese-scientists-discover-a-powerful-anti-aging-compound-",
+     "date": "2026-12-27",
+     "titre": "Des scientifiques japonais découvrent un composé anti-âge puissant dans l'ail vieilli",
+     "en_clair": "Des scientifiques japonais ont découvert qu'un composé naturel présent dans l'extrait d'ail vieilli active une voie biologique reliant les tissus adipeux, le cerveau et les muscles. Ce composé a amélioré la force musculaire et la course chez des sujets testés.",
+     "liens": [
+      {
+       "source": "ScienceDaily",
+       "url": "https://www.sciencedaily.com/releases/2026/12/261218015847.htm"
+      },
+      {
+       "source": "Japan Times",
+       "url": "https://www.japantimes.co.jp/business/2026/12/27/companies/japan-power-gas-rates-down-january/"
+      }
+     ],
+     "medias": 2,
+     "note": 1,
      "edition": null
     },
     {
@@ -4644,21 +4735,6 @@
       }
      ],
      "medias": 5,
-     "note": 4,
-     "edition": null
-    },
-    {
-     "id": "unrest-grows-in-bangladesh-border-town-ahead-of-sheikh-hasin",
-     "date": "2026-12-26",
-     "titre": "Les troubles s'intensifient dans une ville frontalière du Bangladesh avant le retour prévu de Sheikh Hasina",
-     "en_clair": "Le 27 décembre 2026, des troubles ont éclaté dans une ville frontalière du Bangladesh avant le retour prévu de l'ancienne Première ministre Sheikh Hasina le 28 décembre.",
-     "liens": [
-      {
-       "source": "BBC News",
-       "url": "https://www.bbc.co.uk/news/articles/cqrkk011ggjno?at_medium=RSS&at_campaign=rss"
-      }
-     ],
-     "medias": 4,
      "note": 4,
      "edition": null
     },
@@ -6869,7 +6945,7 @@
        "url": "https://www.theguardian.com/science/2026/dec/24/doctors-ai-abandon-medical-advice-patients"
       }
      ],
-     "medias": 4,
+     "medias": 3,
      "note": 4,
      "edition": null
     },
@@ -8134,6 +8210,25 @@
      "edition": null
     },
     {
+     "id": "attaque-raciste-contre-des-enfants-a-lisieux-pas-vu-a-la-tel",
+     "date": "2026-12-26",
+     "titre": "Attaque raciste contre trois enfants noirs à Lisieux : les médias pointent un silence",
+     "en_clair": "Trois enfants noirs ont été agressés le 15 décembre à Lisieux, dans le Calvados. Des médias estiment que cet acte raciste est trop peu relayé et qu'il reflète un racisme d'atmosphère entretenu par l'extrême droite.",
+     "liens": [
+      {
+       "source": "Arrêt sur images",
+       "url": "https://www.arretsurimages.net/chroniques/sur-le-gril/attaque-raciste-contre-des-enfants-a-lisieux-pas-vu-a-la-tele"
+      },
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/idees/article/2026/12/26/apres-l-attentat-de-trappes-le-poison-du-racisme-a-lisieux_6825487_3232.html"
+      }
+     ],
+     "medias": 5,
+     "note": 2,
+     "edition": null
+    },
+    {
      "id": "en-suede-des-centristes-font-de-la-resistance-contre-la-deci",
      "date": "2026-12-24",
      "titre": "En Suède, des centristes font de la résistance contre la décision de leur parti de collaborer avec l'extrême droite",
@@ -8632,6 +8727,25 @@
   "Cybersécurité": {
    "entrees": [
     {
+     "id": "hackers-exploit-coinbase-deposit-processing-bug-to-steal-cor",
+     "date": "2026-12-27",
+     "titre": "Coinbase : des pirates ont exploité un bug pour voler de l'argent de l'entreprise",
+     "en_clair": "Des pirates ont exploité un bug dans le traitement des dépôts de Coinbase pour voler de l'argent de l'entreprise. La plateforme d'échange de cryptomonnaies a corrigé le bug et parle d'une perte modeste.",
+     "liens": [
+      {
+       "source": "The Hacker News (cybersécurité)",
+       "url": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html"
+      },
+      {
+       "source": "Investing.com",
+       "url": "https://www.investing.com/news/stock-market-news/coinbase-says-hackers-exploited-bug-to-steal-corporate-cash-5104169"
+      }
+     ],
+     "medias": 4,
+     "note": 2,
+     "edition": null
+    },
+    {
      "id": "cybersecurite-alerte-au-ministere-de-l-interieur-qui-confirm",
      "date": "2026-12-26",
      "titre": "Le ministère de l'Intérieur confirme des connexions suspectes malveillantes détectées par l'ANSSI",
@@ -8729,7 +8843,7 @@
        "url": "https://www.liberation.fr/economie/economie-numerique/le-cabinet-davocat-de-nicolas-sarkozy-et-de-pavel-durov-victime-dune-cyberattaque-20261226_N5RKD7M2NNGIZOJUB6T3GTXS4Y/"
       }
      ],
-     "medias": 6,
+     "medias": 5,
      "note": 2,
      "edition": null
     },
@@ -9387,8 +9501,8 @@
     {
      "id": "maroc-le-rappeur-franco-marocain-maes-interpelle-suspecte-d-",
      "date": "2026-12-26",
-     "titre": "Le rappeur franco-marocain Maes interpellé au Maroc, soupçonné d'avoir commandité des assassinats en France",
-     "en_clair": "Le rappeur Maes a été interpellé à Marrakech, au Maroc, soupçonné d'avoir commandité des assassinats en France. Cette nouvelle arrestation, un mois après sa sortie de prison, relance l'enquête sur des faits graves.",
+     "titre": "Le rappeur franco-marocain Maes interpellé au Maroc, suspecté d'avoir commandité des assassinats en France",
+     "en_clair": "Le rappeur Maes, qui compte plus de 2,3 millions d'abonnés sur YouTube, a été interpellé à Marrakech, soupçonné d'avoir commandité des assassinats en France. Il était sorti de prison au Maroc en novembre après avoir purgé une peine pour tentative d'enlèvement.",
      "liens": [
       {
        "source": "RFI",
@@ -9399,7 +9513,7 @@
        "url": "https://www.lemonde.fr/societe/article/2026/12/25/le-rappeur-maes-soupconne-d-avoir-commandite-des-assassinats-de-nouveau-interpelle-au-maroc-un-mois-apres-sa-sortie-de-prison_6825295_3224.html"
       }
      ],
-     "medias": 9,
+     "medias": 8,
      "note": 2,
      "edition": null
     },
@@ -9682,7 +9796,7 @@
      "id": "missile-strikes-reported-in-kyiv-moments-after-christmas-cea",
      "date": "2026-12-27",
      "titre": "Des frappes de missiles signalées à Kiev juste après la trêve de Noël",
-     "en_clair": "La Russie a repris ses frappes sur plusieurs villes ukrainiennes, dont Kiev, une heure après l'expiration de la trêve de Noël. L'attaque a fait au moins un mort et des dizaines de blessés, et privé 3 000 immeubles de chauffage.",
+     "en_clair": "Le président ukrainien Volodymyr Zelensky a appelé à la désescalade après de nouvelles frappes russes qui ont suivi la fin de la trêve de Noël. Plus de 3 000 immeubles à Kiev sont privés de chauffage, et un drone russe s'est écrasé en Pologne.",
      "liens": [
       {
        "source": "BBC News",
@@ -9693,15 +9807,15 @@
        "url": "https://www.lemonde.fr/international/live/2026/12/26/en-direct-guerre-en-ukraine-des-explosions-entendues-a-kiev-a-peine-une-heure-apres-la-fin-de-la-treve-de-noel_6823647_3210.html"
       }
      ],
-     "medias": 43,
+     "medias": 44,
      "note": 4,
      "edition": null
     },
     {
      "id": "donald-tusk-annonce-qu-un-drone-probablement-russe-a-viole-l",
      "date": "2026-12-27",
-     "titre": "La Pologne annonce qu'un drone russe a violé son espace aérien et s'est écrasé sur son territoire",
-     "en_clair": "L'armée polonaise a annoncé qu'un drone russe a violé son espace aérien et s'est écrasé sur son territoire. Cet incident ravive les craintes que la guerre en Ukraine ne déborde sur le territoire de l'Otan.",
+     "titre": "Un drone russe s'écrase dans le sud-est de la Pologne",
+     "en_clair": "Un drone russe s'est écrasé dans le sud-est de la Pologne, selon les autorités polonaises. L'incident alimente les craintes que la guerre en Ukraine ne déborde sur le territoire de l'OTAN.",
      "liens": [
       {
        "source": "South China Morning Post",
@@ -9712,15 +9826,34 @@
        "url": "https://www.japantimes.co.jp/news/2026/12/27/world/poland-russian-drone-crash/"
       }
      ],
-     "medias": 32,
+     "medias": 33,
      "note": 4,
      "edition": null
     },
     {
-     "id": "en-direct-guerre-en-ukraine-moscou-a-utilise-des-missiles-balistiques-nord-coree",
+     "id": "russia-launches-101-attacks-on-ukrainian-forces-despite-chri",
      "date": "2026-12-27",
-     "titre": "Moscou a utilisé des missiles balistiques nord-coréens contre une centrale électrique à Kiev",
-     "en_clair": "Le président ukrainien Volodymyr Zelensky a déclaré que la Russie a utilisé des missiles balistiques nord-coréens contre une centrale électrique à Kiev. Cette information montre l'implication de la Corée du Nord dans le conflit ukrainien.",
+     "titre": "Russie : 101 attaques contre les forces ukrainiennes malgré la trêve de Noël",
+     "en_clair": "L'armée ukrainienne a annoncé que la Russie avait lancé 101 attaques contre ses forces le 25 décembre, malgré une trêve de Noël déclarée. Une frappe sur Kiev après la fin de la trêve a tué une personne et blessé 13 autres.",
+     "liens": [
+      {
+       "source": "Kyiv Independent",
+       "url": "https://kyivindependent.com/russia-launches-101-attacks-on-ukrainian-forces-despite-christmas-ceasefire-general-staff-says/"
+      },
+      {
+       "source": "Straits Times",
+       "url": "https://www.straitstimes.com/world/europe/mayor-says-missiles-struck-kyiv-after-christmas-ceasefire"
+      }
+     ],
+     "medias": 4,
+     "note": 3,
+     "edition": null
+    },
+    {
+     "id": "guerre-en-ukraine-moscou-a-utilise-des-missiles-balistiques-nord-coreens-contre-",
+     "date": "2026-12-27",
+     "titre": "Ukraine : Volodymyr Zelensky accuse Moscou d'avoir utilisé des missiles balistiques nord-coréens contre une centrale électrique à Kiev",
+     "en_clair": "Le président ukrainien Volodymyr Zelensky affirme que la Russie a utilisé des missiles balistiques nord-coréens pour attaquer une centrale électrique à Kiev. Cette information intervient dans le cadre des informations du 20 au 26 décembre.",
      "liens": [],
      "medias": 0,
      "note": 0,
@@ -9764,6 +9897,25 @@
       }
      ],
      "medias": 4,
+     "note": 4,
+     "edition": null
+    },
+    {
+     "id": "apres-un-probable-missile-un-avion-militaire-russe-aurait-vi",
+     "date": "2026-12-26",
+     "titre": "La Finlande soupçonne un avion militaire russe d'avoir violé son espace aérien",
+     "en_clair": "La Finlande a annoncé qu'un avion militaire russe est soupçonné d'avoir violé son espace aérien au large de Porvoo. L'ambassadeur russe a été convoqué après cette nouvelle incursion, qualifiée de « grave violation ».",
+     "liens": [
+      {
+       "source": "France Info",
+       "url": "https://www.franceinfo.fr/monde/russie/la-finlande-suspecte-la-russie-d-une-nouvelle-violation-de-son-espace-aerien_8344979.html#xtor=RSS-3-[lestitres]"
+      },
+      {
+       "source": "France 24",
+       "url": "https://www.france24.com/fr/vid%C3%A9o/20261226-la-finlande-suspecte-une-nouvelle-violation-russe-de-son-espace-a%C3%A9rien"
+      }
+     ],
+     "medias": 14,
      "note": 4,
      "edition": null
     },
@@ -10798,6 +10950,21 @@
      "edition": null
     },
     {
+     "id": "researchers-calculate-how-flying-focus-laser-pulses-can-incr",
+     "date": "2026-12-24",
+     "titre": "Des chercheurs modélisent des impulsions laser pour augmenter le rendement en rayons gamma",
+     "en_clair": "Des chercheurs ont développé un modèle mathématique pour évaluer l'efficacité d'impulsions laser dites « flying-focus ». Ce modèle pourrait aider à créer des sources compactes de rayons X et gamma pour la médecine et l'industrie.",
+     "liens": [
+      {
+       "source": "Phys.org",
+       "url": "https://phys.org/news/2026-12-flying-focus-laser-pulses-gamma.html"
+      }
+     ],
+     "medias": 1,
+     "note": 1,
+     "edition": null
+    },
+    {
      "id": "spacex-rattrape-le-deuxieme-etage-de-sa-fusee-starship-une-d",
      "date": "2026-12-23",
      "titre": "SpaceX réussit la double récupération de Starship et de son booster",
@@ -11403,9 +11570,9 @@
    "entrees": [
     {
      "id": "harry-potter-relance-en-serie-sur-hbo-abracadabra-le-sortile",
-     "date": "2026-12-26",
-     "titre": "La série « Harry Potter » sur HBO Max propose un retour à Poudlard avec un casting convaincant",
-     "en_clair": "Les deux premiers épisodes de la série « Harry Potter » sont mis en ligne le 25 décembre sur HBO Max. Cette adaptation longue et soignée ne trahit pas l'œuvre originale et séduit par sa mise en scène.",
+     "date": "2026-12-27",
+     "titre": "La série Harry Potter de HBO est disponible depuis le 25 décembre",
+     "en_clair": "Les deux premiers épisodes de la nouvelle série Harry Potter sont sortis le 25 décembre sur HBO Max, suscitant des questions éthiques chez les fans en raison des positions transphobes de l'autrice J.K. Rowling.",
      "liens": [
       {
        "source": "20 Minutes",
@@ -12136,18 +12303,14 @@
      "id": "l-epidemie-d-ebola-a-fait-plus-de-7-000-morts-en-republique-",
      "date": "2026-12-27",
      "titre": "L'épidémie d'Ebola a fait plus de 7 000 morts en République démocratique du Congo",
-     "en_clair": "L'épidémie d'Ebola en République démocratique du Congo a causé plus de 7 000 décès. La flambée, qui a débuté à la mi-mai, présente un taux de létalité de 50 %.",
+     "en_clair": "L'épidémie d'Ebola en République démocratique du Congo a dépassé les 7 000 morts, avec un taux de létalité de 50 %. Cette flambée, qui a débuté à la mi-mai, montre la gravité de la maladie et la nécessité de renforcer les mesures sanitaires.",
      "liens": [
       {
        "source": "France Info",
        "url": "https://www.franceinfo.fr/sante/maladie/ebola/l-epidemie-d-ebola-a-fait-plus-de-7-000-morts-en-republique-democratique-du-congo_8345450.html#xtor=RSS-3-[lestitres]"
-      },
-      {
-       "source": "La Libre (Belgique)",
-       "url": "https://www.lalibre.be/planete/sante/2026/12/26/ebola-plus-de-7000-morts-en-republique-democratique-du-congo-un-bilan-sans-precedent-dans-le-pays-PKJAQVARSZHURFZFSIQAIYIJBM/"
       }
      ],
-     "medias": 17,
+     "medias": 14,
      "note": 4,
      "edition": null
     },
@@ -12389,8 +12552,8 @@
     {
      "id": "en-equateur-au-moins-17-morts-apres-des-inondations-et-des-g",
      "date": "2026-12-27",
-     "titre": "Équateur : au moins 17 morts dans des glissements de terrain liés au phénomène El Niño",
-     "en_clair": "Des glissements de terrain provoqués par des pluies diluviennes ont fait au moins 17 morts en Équateur. Ces intempéries, aggravées par le phénomène El Niño, ont causé plus d'une centaine de morts dans plusieurs pays d'Amérique latine.",
+     "titre": "El Niño : le Paraguay évacue des habitants cernés par les eaux ; au moins 17 morts dans un éboulement en Équateur",
+     "en_clair": "Le Paraguay a décrété l'état de « catastrophe climatique » et évacue des habitants cernés par les eaux. En Équateur, un éboulement a fait au moins 17 morts.",
      "liens": [
       {
        "source": "Le Monde",

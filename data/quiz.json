@@ -4,9 +4,213 @@
  "questions": [
   {
    "jour": "2026-12-27",
-   "src": "donald-tusk-annonce-qu-un-drone-probablement-russe-a-viole-l",
+   "src": "liban-le-hezbollah-annonce-la-mort-de-son-chef-militaire-dan",
+   "n": 1,
+   "s": "Le Hezbollah annonce la mort de son chef militaire",
+   "q": "Quel pays a mené la frappe qui a tué le chef militaire du Hezbollah ?",
+   "c": [
+    "Israël",
+    "États-Unis",
+    "France",
+    "Iran"
+   ],
+   "b": 0,
+   "x": "Israël a mené la frappe qui a tué Bilal Abu Issa, chef militaire du Hezbollah.",
+   "lien": "actualite.html#n-liban-le-hezbollah-annonce-la-mort-de-son-chef-militaire-dan",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "liban-le-hezbollah-annonce-la-mort-de-son-chef-militaire-dan",
    "n": 2,
-   "s": "Incursion d’un drone russe en Pologne",
+   "s": "Le Hezbollah annonce la mort de son chef militaire",
+   "q": "Quel groupe armé soutient le Hezbollah au Liban ?",
+   "c": [
+    "Iran",
+    "Arabie saoudite",
+    "États-Unis",
+    "Russie"
+   ],
+   "b": 0,
+   "x": "Le Hezbollah est un groupe armé soutenu par l’Iran.",
+   "lien": "actualite.html#n-liban-le-hezbollah-annonce-la-mort-de-son-chef-militaire-dan",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "en-israel-benyamin-netanyahou-appelle-a-une-nouvelle-manifes",
+   "n": 2,
+   "s": "Benyamin Nétanyahou appelle à manifester contre le gouvernement",
+   "q": "Quel parti politique Nétanyahou dirige-t-il ?",
+   "c": [
+    "Likoud",
+    "Yesh Atid",
+    "Parti travailliste",
+    "Shas"
+   ],
+   "b": 0,
+   "x": "Benyamin Nétanyahou est le chef du parti Likoud.",
+   "lien": "actualite.html#n-en-israel-benyamin-netanyahou-appelle-a-une-nouvelle-manifes",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "en-israel-benyamin-netanyahou-appelle-a-une-nouvelle-manifes",
+   "n": 3,
+   "s": "Benyamin Nétanyahou appelle à manifester contre le gouvernement",
+   "q": "Quel poste Nétanyahou a-t-il occupé avant de devenir chef de l’opposition ?",
+   "c": [
+    "Premier ministre",
+    "Président",
+    "Ministre de la Défense",
+    "Chef d’état-major"
+   ],
+   "b": 0,
+   "x": "Benyamin Nétanyahou a été Premier ministre d’Israël pendant plusieurs mandats.",
+   "lien": "actualite.html#n-en-israel-benyamin-netanyahou-appelle-a-une-nouvelle-manifes",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "liban-le-hezbollah-intensifie-les-blocages-a-beyrouth-et-pro",
+   "n": 1,
+   "s": "Le Hezbollah intensifie les blocages à Beyrouth",
+   "q": "Quel site le Hezbollah a-t-il bloqué à Beyrouth ?",
+   "c": [
+    "L’aéroport",
+    "Le port",
+    "Le Parlement",
+    "L’ambassade américaine"
+   ],
+   "b": 0,
+   "x": "Le Hezbollah a bloqué les accès à l’aéroport de Beyrouth.",
+   "lien": "actualite.html#n-liban-le-hezbollah-intensifie-les-blocages-a-beyrouth-et-pro",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "liban-le-hezbollah-intensifie-les-blocages-a-beyrouth-et-pro",
+   "n": 2,
+   "s": "Le Hezbollah intensifie les blocages à Beyrouth",
+   "q": "Quelle fête a motivé la suspension temporaire des manifestations ?",
+   "c": [
+    "Noël",
+    "Nouvel An",
+    "Aïd el-Fitr",
+    "Pâques"
+   ],
+   "b": 0,
+   "x": "Le Hezbollah a suspendu les manifestations les 24 et 25 décembre par égard pour Noël.",
+   "lien": "actualite.html#n-liban-le-hezbollah-intensifie-les-blocages-a-beyrouth-et-pro",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "liban-le-hezbollah-intensifie-les-blocages-a-beyrouth-et-pro",
+   "n": 3,
+   "s": "Le Hezbollah intensifie les blocages à Beyrouth",
+   "q": "Quel pays soutient traditionnellement le Hezbollah ?",
+   "c": [
+    "Iran",
+    "Arabie saoudite",
+    "Égypte",
+    "Turquie"
+   ],
+   "b": 0,
+   "x": "L’Iran est le principal soutien du Hezbollah libanais.",
+   "lien": "actualite.html#n-liban-le-hezbollah-intensifie-les-blocages-a-beyrouth-et-pro",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "israel-targets-senior-hezbollah-commander-in-strike-on-beiru",
+   "n": 1,
+   "s": "Israël cible un haut commandant du Hezbollah à Beyrouth",
+   "q": "Quel commandant du Hezbollah a été visé par une frappe israélienne ?",
+   "c": [
+    "Bilal Abu Issa",
+    "Hassan Nasrallah",
+    "Imad Moughnieh",
+    "Mustafa Badreddine"
+   ],
+   "b": 0,
+   "x": "Bilal Abu Issa, chef d’état-major militaire du Hezbollah, a été visé.",
+   "lien": "actualite.html#n-israel-targets-senior-hezbollah-commander-in-strike-on-beiru",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "israel-targets-senior-hezbollah-commander-in-strike-on-beiru",
+   "n": 3,
+   "s": "Israël cible un haut commandant du Hezbollah à Beyrouth",
+   "q": "Quel pays est le principal allié régional du Hezbollah ?",
+   "c": [
+    "Iran",
+    "Syrie",
+    "Irak",
+    "Yémen"
+   ],
+   "b": 0,
+   "x": "L’Iran est le principal soutien et allié du Hezbollah.",
+   "lien": "actualite.html#n-israel-targets-senior-hezbollah-commander-in-strike-on-beiru",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "apres-un-probable-missile-un-avion-militaire-russe-aurait-vi",
+   "n": 1,
+   "s": "La Finlande soupçonne un avion militaire russe de violation d’espace aérien",
+   "q": "Quel pays est soupçonné d’avoir violé l’espace aérien finlandais ?",
+   "c": [
+    "Russie",
+    "Biélorussie",
+    "Ukraine",
+    "Pologne"
+   ],
+   "b": 0,
+   "x": "Un avion militaire russe est soupçonné d’avoir violé l’espace aérien finlandais.",
+   "lien": "actualite.html#n-apres-un-probable-missile-un-avion-militaire-russe-aurait-vi",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "apres-un-probable-missile-un-avion-militaire-russe-aurait-vi",
+   "n": 2,
+   "s": "La Finlande soupçonne un avion militaire russe de violation d’espace aérien",
+   "q": "Quelle ministre finlandaise a convoqué l’ambassadeur russe ?",
+   "c": [
+    "Elina Valtonen",
+    "Sanna Marin",
+    "Tarja Halonen",
+    "Sauli Niinistö"
+   ],
+   "b": 0,
+   "x": "La ministre des Affaires étrangères Elina Valtonen a convoqué l’ambassadeur russe.",
+   "lien": "actualite.html#n-apres-un-probable-missile-un-avion-militaire-russe-aurait-vi",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "apres-un-probable-missile-un-avion-militaire-russe-aurait-vi",
+   "n": 3,
+   "s": "La Finlande soupçonne un avion militaire russe de violation d’espace aérien",
+   "q": "De quelle organisation militaire la Finlande est-elle membre ?",
+   "c": [
+    "OTAN",
+    "Union européenne",
+    "ONU",
+    "OSCE"
+   ],
+   "b": 0,
+   "x": "La Finlande a rejoint l’OTAN en 2023.",
+   "lien": "actualite.html#n-apres-un-probable-missile-un-avion-militaire-russe-aurait-vi",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "suspected-russian-drone-crashes-in-southeast-poland",
+   "n": 2,
+   "s": "Un drone russe s’écrase dans le sud-est de la Pologne",
    "q": "De quelle organisation militaire la Pologne est-elle membre ?",
    "c": [
     "OTAN",
@@ -15,8 +219,263 @@
     "OSCE"
    ],
    "b": 0,
-   "x": "La Pologne est membre de l’OTAN, et cet incident ravive les craintes que la guerre en Ukraine ne déborde sur le territoire de l’Alliance.",
-   "lien": "actualite.html#n-donald-tusk-annonce-qu-un-drone-probablement-russe-a-viole-l",
+   "x": "La Pologne est membre de l’OTAN.",
+   "lien": "actualite.html#n-suspected-russian-drone-crashes-in-southeast-poland",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "suspected-russian-drone-crashes-in-southeast-poland",
+   "n": 3,
+   "s": "Un drone russe s’écrase dans le sud-est de la Pologne",
+   "q": "Quel pays voisin de la Pologne est en guerre avec la Russie ?",
+   "c": [
+    "Ukraine",
+    "Biélorussie",
+    "Lituanie",
+    "Slovaquie"
+   ],
+   "b": 0,
+   "x": "L’Ukraine est en guerre avec la Russie depuis 2022.",
+   "lien": "actualite.html#n-suspected-russian-drone-crashes-in-southeast-poland",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "vie-chere-eau-insecurite-au-programme-de-la-visite-de-teddy-",
+   "n": 3,
+   "s": "Teddy Riner tient son premier meeting de campagne présidentielle",
+   "q": "Dans quelle discipline Teddy Riner est-il champion olympique ?",
+   "c": [
+    "Judo",
+    "Natation",
+    "Athlétisme",
+    "Escrime"
+   ],
+   "b": 0,
+   "x": "Teddy Riner est quintuple champion olympique de judo.",
+   "lien": "actualite.html#n-vie-chere-eau-insecurite-au-programme-de-la-visite-de-teddy-",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "iraq-puts-security-forces-on-highest-alert-after-militia-thr",
+   "n": 1,
+   "s": "L’Irak met ses forces en alerte après une menace de milice",
+   "q": "Quelle milice a menacé l’ambassade américaine à Bagdad ?",
+   "c": [
+    "Kataib Hezbollah",
+    "Hamas",
+    "Hezbollah libanais",
+    "Ansar Allah"
+   ],
+   "b": 0,
+   "x": "La milice Kataib Hezbollah, soutenue par l’Iran, a menacé l’ambassade américaine.",
+   "lien": "actualite.html#n-iraq-puts-security-forces-on-highest-alert-after-militia-thr",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "iraq-puts-security-forces-on-highest-alert-after-militia-thr",
+   "n": 3,
+   "s": "L’Irak met ses forces en alerte après une menace de milice",
+   "q": "Quel pays soutient la milice Kataib Hezbollah ?",
+   "c": [
+    "Iran",
+    "Arabie saoudite",
+    "États-Unis",
+    "Turquie"
+   ],
+   "b": 0,
+   "x": "Kataib Hezbollah est une milice irakienne soutenue par l’Iran.",
+   "lien": "actualite.html#n-iraq-puts-security-forces-on-highest-alert-after-militia-thr",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "ukraine-s-christmas-ceasefire-ends-with-missiles-and-drones",
+   "n": 1,
+   "s": "La trêve de Noël en Ukraine",
+   "q": "Quel pays a lancé des missiles et des drones sur Kyiv après la fin de la trêve de Noël ?",
+   "c": [
+    "La Russie",
+    "La Biélorussie",
+    "L’Iran",
+    "La Chine"
+   ],
+   "b": 0,
+   "x": "La Russie a lancé des missiles et des drones sur Kyiv après la fin de la trêve de Noël.",
+   "lien": "actualite.html#n-ukraine-s-christmas-ceasefire-ends-with-missiles-and-drones",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "ukraine-s-christmas-ceasefire-ends-with-missiles-and-drones",
+   "n": 2,
+   "s": "La trêve de Noël en Ukraine",
+   "q": "Quelle administration a négocié la trêve de Noël entre la Russie et l’Ukraine ?",
+   "c": [
+    "L’administration Trump",
+    "L’administration Biden",
+    "L’administration Obama",
+    "L’administration Bush"
+   ],
+   "b": 0,
+   "x": "La trêve a été négociée par l’administration Trump.",
+   "lien": "actualite.html#n-ukraine-s-christmas-ceasefire-ends-with-missiles-and-drones",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "unrest-grows-in-bangladesh-border-town-ahead-of-sheikh-hasin",
+   "n": 1,
+   "s": "Des heurts dans une ville frontalière du Bangladesh",
+   "q": "Quel parti politique a érigé des barricades dans une ville frontalière du Bangladesh ?",
+   "c": [
+    "La Ligue Awami",
+    "Le Parti nationaliste du Bangladesh",
+    "Le Parti Jatiya",
+    "Le Parti communiste du Bangladesh"
+   ],
+   "b": 0,
+   "x": "Des militants de la Ligue Awami ont érigé des barricades.",
+   "lien": "actualite.html#n-unrest-grows-in-bangladesh-border-town-ahead-of-sheikh-hasin",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "unrest-grows-in-bangladesh-border-town-ahead-of-sheikh-hasin",
+   "n": 2,
+   "s": "Des heurts dans une ville frontalière du Bangladesh",
+   "q": "Quelle ancienne dirigeante du Bangladesh est attendue de retour dans le pays ?",
+   "c": [
+    "Sheikh Hasina",
+    "Khaleda Zia",
+    "Hussain Muhammad Ershad",
+    "Moudud Ahmed"
+   ],
+   "b": 0,
+   "x": "Sheikh Hasina, l’ex-première ministre, est attendue de retour.",
+   "lien": "actualite.html#n-unrest-grows-in-bangladesh-border-town-ahead-of-sheikh-hasin",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "ukraine-zelensky-appelle-a-la-desescalade-des-milliers-d-imm",
+   "n": 2,
+   "s": "Les frappes russes après la trêve de Noël en Ukraine",
+   "q": "Dans quel pays un drone russe s’est-il écrasé ?",
+   "c": [
+    "En Pologne",
+    "En Roumanie",
+    "En Slovaquie",
+    "En Hongrie"
+   ],
+   "b": 0,
+   "x": "Un drone russe s’est écrasé dans le sud-est de la Pologne.",
+   "lien": "actualite.html#n-ukraine-zelensky-appelle-a-la-desescalade-des-milliers-d-imm",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "israeli-forces-kill-11-in-gaza-including-top-hamas-official",
+   "n": 1,
+   "s": "Les forces israéliennes à Gaza",
+   "q": "Quel haut responsable du Hamas a été tué par les forces israéliennes à Gaza ?",
+   "c": [
+    "Shakeeb Owewi",
+    "Ismaël Haniyeh",
+    "Yahya Sinwar",
+    "Khaled Meshaal"
+   ],
+   "b": 0,
+   "x": "Shakeeb Owewi, chef de la branche militaire du Hamas en Cisjordanie, a été tué.",
+   "lien": "actualite.html#n-israeli-forces-kill-11-in-gaza-including-top-hamas-official",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "israeli-forces-kill-11-in-gaza-including-top-hamas-official",
+   "n": 2,
+   "s": "Les forces israéliennes à Gaza",
+   "q": "Depuis l’arrivée de quel nouveau gouvernement israélien les violences ont-elles augmenté ?",
+   "c": [
+    "Gadi Eisenkot",
+    "Benjamin Netanyahu",
+    "Naftali Bennett",
+    "Yair Lapid"
+   ],
+   "b": 0,
+   "x": "Le nouveau gouvernement de Gadi Eisenkot a pris ses fonctions le 10 décembre.",
+   "lien": "actualite.html#n-israeli-forces-kill-11-in-gaza-including-top-hamas-official",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "russia-launches-101-attacks-on-ukrainian-forces-despite-chri",
+   "n": 2,
+   "s": "Les attaques russes malgré la trêve de Noël",
+   "q": "Quelle ville ukrainienne a été frappée après la fin de la trêve de Noël ?",
+   "c": [
+    "Kiev",
+    "Kharkiv",
+    "Odessa",
+    "Lviv"
+   ],
+   "b": 0,
+   "x": "Kiev a été frappée après la fin de la trêve.",
+   "lien": "actualite.html#n-russia-launches-101-attacks-on-ukrainian-forces-despite-chri",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "zelensky-warns-of-potential-massive-russian-strikes-ahead-of",
+   "n": 1,
+   "s": "Les avertissements de Zelensky sur des frappes russes",
+   "q": "Quel président ukrainien a averti de possibles frappes russes massives avant le Nouvel An ?",
+   "c": [
+    "Volodymyr Zelensky",
+    "Petro Porochenko",
+    "Viktor Ianoukovytch",
+    "Oleksandr Tourtchynov"
+   ],
+   "b": 0,
+   "x": "Volodymyr Zelensky a averti de possibles frappes russes massives.",
+   "lien": "actualite.html#n-zelensky-warns-of-potential-massive-russian-strikes-ahead-of",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "guerre-en-ukraine-un-drone-tres-probablement-russe-s-ecrase-",
+   "n": 2,
+   "s": "Un drone russe s’écrase en Pologne",
+   "q": "Quel ministre polonais de la Défense a annoncé l’incident ?",
+   "c": [
+    "Wladyslaw Kosiniak-Kamysz",
+    "Mariusz Blaszczak",
+    "Antoni Macierewicz",
+    "Tomasz Siemoniak"
+   ],
+   "b": 0,
+   "x": "Wladyslaw Kosiniak-Kamysz a annoncé l’incident.",
+   "lien": "actualite.html#n-guerre-en-ukraine-un-drone-tres-probablement-russe-s-ecrase-",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "retraites-securite-sociale-carte-invalidite-5-gros-changemen",
+   "n": 1,
+   "s": "Les changements financiers au 1er janvier",
+   "q": "Quel domaine est concerné par les changements au 1er janvier ?",
+   "c": [
+    "Les retraites",
+    "Les impôts",
+    "Les loyers",
+    "Les transports"
+   ],
+   "b": 0,
+   "x": "Les retraites et la Sécurité sociale sont concernées.",
+   "lien": "actualite.html#n-retraites-securite-sociale-carte-invalidite-5-gros-changemen",
    "date_fait": "2026-12-27"
   },
   {
@@ -7472,6 +7931,24 @@
   "2-women-killed-24-hurt-in-riyadh-by-debris-from-missile-blam": "2026-12-27",
   "houthi-drone-strike-reportedly-kills-seven-at-school-in-yeme": "2026-12-27",
   "el-ni-o-provoque-des-intemperies-meurtrieres-en-equateur-au-": "2026-12-27",
-  "serbie-une-presidentielle-sous-le-choc-des-explosions-meurtr": "2026-12-27"
+  "serbie-une-presidentielle-sous-le-choc-des-explosions-meurtr": "2026-12-27",
+  "liban-le-hezbollah-annonce-la-mort-de-son-chef-militaire-dan": "2026-12-27",
+  "en-israel-benyamin-netanyahou-appelle-a-une-nouvelle-manifes": "2026-12-27",
+  "liban-le-hezbollah-intensifie-les-blocages-a-beyrouth-et-pro": "2026-12-27",
+  "israel-targets-senior-hezbollah-commander-in-strike-on-beiru": "2026-12-27",
+  "apres-un-probable-missile-un-avion-militaire-russe-aurait-vi": "2026-12-27",
+  "suspected-russian-drone-crashes-in-southeast-poland": "2026-12-27",
+  "vie-chere-eau-insecurite-au-programme-de-la-visite-de-teddy-": "2026-12-27",
+  "bebes-defenestres-a-pantin-le-suspect-mis-en-examen-pour-meu": "2026-12-27",
+  "iraq-puts-security-forces-on-highest-alert-after-militia-thr": "2026-12-27",
+  "el-ni-o-le-paraguay-evacue-des-habitants-cernes-par-les-eaux": "2026-12-27",
+  "ukraine-s-christmas-ceasefire-ends-with-missiles-and-drones": "2026-12-27",
+  "unrest-grows-in-bangladesh-border-town-ahead-of-sheikh-hasin": "2026-12-27",
+  "ukraine-zelensky-appelle-a-la-desescalade-des-milliers-d-imm": "2026-12-27",
+  "israeli-forces-kill-11-in-gaza-including-top-hamas-official": "2026-12-27",
+  "russia-launches-101-attacks-on-ukrainian-forces-despite-chri": "2026-12-27",
+  "zelensky-warns-of-potential-massive-russian-strikes-ahead-of": "2026-12-27",
+  "guerre-en-ukraine-un-drone-tres-probablement-russe-s-ecrase-": "2026-12-27",
+  "retraites-securite-sociale-carte-invalidite-5-gros-changemen": "2026-12-27"
  }
 }

@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "b82574efb57e882572b17a9cb328cc862e8005606e6b663edf3447288758edc6"
+    "md_sha256": "92586ac98ed16d7e3598947091430306370d4d1d85cc4981e463109005d2e9e3"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,57 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-la-mort-du-chef-militaire-du-hezbollah-peut",
+          "titre": "La mort du chef militaire du Hezbollah peut-elle briser la trêve au Liban ?",
+          "question": "La frappe israélienne qui a tué le chef militaire du Hezbollah, Bilal Abu Issa, peut-elle conduire à une rupture de la trêve fragile au Liban et à une escalade régionale d'ici fin janvier 2027 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 26 décembre 2026, l'armée israélienne a tué Bilal Abu Issa, chef d'état-major militaire du Hezbollah, lors d'une frappe près de Beyrouth. Le Hezbollah a confirmé sa mort. Israël a déclaré que la frappe visait à éliminer une menace immédiate. Al Jazeera rapporte que cette attaque menace la trêve fragile au Liban. Les partisans du Hezbollah ont repris les manifestations à Beyrouth après l'annonce.",
+          "rationnel": "La question : la frappe israélienne qui a tué le chef militaire du Hezbollah, Bilal Abu Issa, peut-elle conduire à une rupture de la trêve fragile au Liban et à une escalade régionale d'ici fin janvier 2027 ? L'issue est ouverte car la frappe, la première contre un haut responsable du Hezbollah sous la nouvelle direction israélienne, menace la trêve fragile au Liban, selon Al Jazeera. Les forces en présence incluent Israël, qui a mené la frappe en affirmant éliminer une menace immédiate, et le Hezbollah, qui a annoncé la mort de son chef et dont les partisans ont repris les manifestations à Beyrouth. Le scénario favorable verrait le Hezbollah limiter sa réponse pour préserver la trêve, le stable une escalade verbale sans combats majeurs, le dégradé une reprise des hostilités entre Israël et le Hezbollah. L'enjeu pour un lecteur français est la stabilité du Liban et le risque d'embrasement régional impliquant des alliés européens.",
+          "angle": null,
+          "a_verifier": "Réaction officielle du Hezbollah après l'annonce, position du gouvernement libanais, détails de la trêve en vigueur.",
+          "mots_cles": [
+            "Bilal Abu Issa Hezbollah",
+            "frappe israélienne Beyrouth décembre 2026",
+            "trêve Liban fragile",
+            "Hezbollah représailles",
+            "escalade Israël Hezbollah"
+          ],
+          "scenarios": {
+            "favorable": "Le Hezbollah limite sa réponse à des condamnations diplomatiques et des manifestations, la trêve tient, et les deux parties évitent une escalade militaire.",
+            "stable": "Le Hezbollah mène des représailles limitées (tirs de roquettes ciblés) sans rompre la trêve, la situation reste tendue mais sans guerre ouverte.",
+            "degrade": "Le Hezbollah lance une campagne de représailles majeure, la trêve s'effondre, et Israël répond par des frappes intensives, déclenchant un nouveau conflit au Liban."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "The Guardian — Hezbollah says top commander killed in Israeli strike near Beirut",
+              "url": "https://www.theguardian.com/world/2026/dec/26/israel-hits-military-target-near-beirut-in-worst-breach-of-june-ceasefire"
+            },
+            {
+              "titre": "Washington Post — Israel targets senior Hezbollah commander in strike on Beirut suburb",
+              "url": "https://www.washingtonpost.com/world/2026/12/26/israel-targets-senior-hezbollah-commander-strike-beirut-suburb/"
+            },
+            {
+              "titre": "Al Jazeera — Israeli strike targeting Hezbollah commander threatens “fragile” truce",
+              "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/israeli-strike-targeting-hezbollah-commander-threatens-fragile-truce-2?traffic_source=rss"
+            },
+            {
+              "titre": "South China Morning Post — Israel says it killed Hezbollah chief of staff in Lebanon",
+              "url": "https://www.scmp.com/news/world/middle-east/article/3379424/israel-says-it-killed-hezbollah-chief-staff-lebanon"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-27 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 19 média(s) : Al Jazeera, Axios, BBC, BFM TV, Channel NewsAsia, Dawn, Haaretz, Hindustan Times. Pays : CA, FR, GB, HK, IL, IN, KR, PK, QA, SG, US. Registre de veille : geopolitique. Score de priorité 66/100 (rang 39). Titre d'origine : « Liban : le Hezbollah annonce la mort de son chef militaire dans une frappe d’Israël au sud de Beyrouth ». Articles de départ : https://www.theguardian.com/world/2026/dec/26/israel-hits-military-target-near-beirut-in-worst-breach-of-june-ceasefire | https://www.washingtonpost.com/world/2026/12/26/israel-targets-senior-hezbollah-commander-strike-beirut-suburb/ | https://www.aljazeera.com/video/newsfeed/2026/12/27/israeli-strike-targeting-hezbollah-commander-threatens-fragile-truce-2?traffic_source=rss | https://www.scmp.com/news/world/middle-east/article/3379424/israel-says-it-killed-hezbollah-chief-staff-lebanon. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-27",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
@@ -8618,6 +8669,54 @@
       "titre": "Actualité & politique française — mercredi",
       "jour": "mercredi",
       "entrees": [
+        {
+          "type": "sujet",
+          "id": "actualite-francaise-teddy-riner-peut-il-percer-dans-la",
+          "titre": "Teddy Riner peut-il percer dans la présidentielle 2027 après son premier meeting en Guadeloupe ?",
+          "question": "Teddy Riner peut-il transformer son capital sportif en suffrages et se qualifier pour le second tour de la présidentielle 2027, ou restera-t-il un candidat marginal ?",
+          "tag": "Actu. française",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Teddy Riner, quintuple champion olympique de judo, a tenu son premier meeting de campagne pour l'élection présidentielle de 2027 en Guadeloupe le samedi 26 décembre 2026. Il est attendu dans son archipel natal pour une visite de deux jours, avec au programme la vie chère, l'eau et l'insécurité. Les médias qualifient ses débuts de campagne de difficiles et il cherche à remettre sa candidature sur les rails. Moins de quatre mois séparent ce meeting du premier tour de la présidentielle.",
+          "rationnel": "La question : Teddy Riner peut-il transformer son capital sportif en suffrages et se qualifier pour le second tour de la présidentielle 2027, ou restera-t-il un candidat marginal ? L'issue est ouverte car le judoka, quintuple champion olympique, bénéficie d'une notoriété immense mais ses débuts de campagne sont jugés difficiles, sans appareil politique solide. Le premier meeting en Guadeloupe, le 26 décembre 2026, vise à récolter des parrainages et à lancer une dynamique. L'enjeu pour un lecteur français est de savoir si une candidature hors des partis traditionnels peut bousculer la présidentielle à moins de quatre mois du premier tour.",
+          "angle": null,
+          "a_verifier": "Nombre exact de parrainages déjà obtenus ; intentions de vote dans les sondages récents ; calendrier des prochains meetings.",
+          "mots_cles": [
+            "Teddy Riner",
+            "présidentielle 2027",
+            "Guadeloupe",
+            "meeting",
+            "parrainages",
+            "campagne"
+          ],
+          "scenarios": {
+            "favorable": "Teddy Riner capitalise sur sa notoriété et son meeting en Guadeloupe pour obtenir les 500 parrainages nécessaires et atteindre 10-15% d'intentions de vote, devenant un faiseur de roi ou un candidat surprise au second tour.",
+            "stable": "Il obtient les parrainages mais stagne autour de 5% dans les sondages, sans parvenir à percer dans le débat national, restant une candidature d'appoint.",
+            "degrade": "Il échoue à réunir les parrainages ou sa campagne s'effondre après des critiques sur son inexpérience politique, le forçant à se retirer avant le premier tour."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Monde — Présidentielle 2027 : Teddy Riner en Guadeloupe pour relancer sa campagne",
+              "url": "https://www.lemonde.fr/election-presidentielle-2027/article/2026/12/27/presidentielle-2027-teddy-riner-en-guadeloupe-pour-relancer-sa-campagne_6825757_6205049.html"
+            },
+            {
+              "titre": "France Info — Vie chère, eau, insécurité... au programme de la visite de Teddy Riner en Guadeloupe ce week-end",
+              "url": "https://la1ere.franceinfo.fr/guadeloupe/vie-chere-eau-insecurite-au-programme-de-la-visite-de-teddy-riner-en-guadeloupe-ce-week-end-1770848.html#xtor=RSS-3-[lestitres]"
+            },
+            {
+              "titre": "BFM TV — Présidentielle 2027: Teddy Riner défend sa candidature lors de son premier meeting en Guadeloupe",
+              "url": "https://www.bfmtv.com/politique/elections/presidentielle/video-presidentielle-2027-teddy-riner-defend-sa-candidature-lors-de-son-premier-meeting-en-guadeloupe_VN-202612270019.html"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-27 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 8 média(s) : Acrimed, Arrêt sur images, BFM TV, Euronews, France Info, Le Monde, NASA, Vie-publique. Pays : EU, FR, US. Registre de veille : france. Score de priorité 90/100 (rang 5). Titre d'origine : « Vie chère, eau, insécurité... au programme de la visite de Teddy Riner en Guadeloupe ce week-end ». Articles de départ : https://www.lemonde.fr/election-presidentielle-2027/article/2026/12/27/presidentielle-2027-teddy-riner-en-guadeloupe-pour-relancer-sa-campagne_6825757_6205049.html | https://la1ere.franceinfo.fr/guadeloupe/vie-chere-eau-insecurite-au-programme-de-la-visite-de-teddy-riner-en-guadeloupe-ce-week-end-1770848.html#xtor=RSS-3-[lestitres] | https://www.bfmtv.com/politique/elections/presidentielle/video-presidentielle-2027-teddy-riner-defend-sa-candidature-lors-de-son-premier-meeting-en-guadeloupe_VN-202612270019.html. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-27",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
         {
           "type": "sujet",
           "id": "actualite-francaise-la-loi-cybersecurite-francaise-peut-elle",
