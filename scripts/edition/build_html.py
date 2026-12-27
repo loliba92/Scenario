@@ -516,9 +516,8 @@ def _reponse_html(content):
     r = content.get("reponse")
     if not r:
         return ""
-    return (f'\n        <p class="reponse-nette" style="margin:.7rem 0 0;color:#fff;font:700 1.25rem/1.3 Fraunces,Georgia,serif">Notre réponse&nbsp;: '
-            f'<span style="color:var(--gold)">{r["mot"]}, à {r["pct"]}&nbsp;%</span></p>'
-            '\n        <p class="reponse-suite" style="margin:.4rem 0 0;color:#fff;font-size:1rem;line-height:1.45">Voici pourquoi. Démarrons par les faits.</p>')
+    return (f'\n        <p class="reponse-nette"><span class="rn-label">Notre réponse&nbsp;: </span><span class="rn-mot">{r["mot"]}, à {r["pct"]}&nbsp;%</span></p>'
+            '\n        <p class="reponse-suite">Voici pourquoi. Démarrons par les faits.</p>')
 
 
 def _retirer_renvoi_inline(dek_html):
