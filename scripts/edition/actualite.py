@@ -644,7 +644,9 @@ def prompt_explications(lot: list[dict], retours: dict | None = None, prudent: b
         blocs.append(bloc)
     forme = ("- \"en_clair\" : UNE seule phrase courte (180 caractères au plus) qui reformule fidèlement le titre et les extraits, "
              "sans rien ajouter ;\n" if prudent else
-             "- \"en_clair\" : EXACTEMENT deux phrases courtes, 250 caractères au plus en tout. La première dit ce qui s'est passé. "
+             "- \"en_clair\" : EXACTEMENT deux phrases courtes, 250 caractères au plus en tout. Elles s'affichent sous le titre, que le lecteur "
+             "vient de lire : la première ne le répète jamais, même avec d'autres mots ; elle apporte ce qu'il ne dit pas (circonstances, chiffre, acteur, réaction, suite), pris dans les sources. "
+             "Mauvais, sous « Un drone s'écrase en Pologne » : « Un drone s'est écrasé en Pologne, selon les autorités. » Bon : « L'armée polonaise confirme la violation de son espace aérien. » "
              "La seconde dit ce que cela change ou pourquoi cela compte ;\n")
     return (
         "Tu rédiges les fiches d'une page d'actualité française, lue par un public non spécialiste.\n"
@@ -676,6 +678,8 @@ def prompt_explications(lot: list[dict], retours: dict | None = None, prudent: b
         "jamais « Des IA médicales deviennent dangereuses »).\n"
         "- Titre et titre court ne disent jamais plus que les faits : une décision à venir, une menace, un projet ou un soupçon se lit comme tel "
         "(« Cuba : Trump tranchera sur une intervention militaire d'ici quelques semaines », jamais « Trump décidera d'une intervention militaire contre Cuba »).\n"
+        "- Un auteur, une origine ou une cause que les sources disent probable, soupçonné ou présumé (« suspected », « likely ») le reste dans le titre et le titre court "
+        "(« Un drone probablement russe s'écrase en Pologne », jamais « Un drone russe s'écrase en Pologne »).\n"
         "- Si les titres et extraits ne disent pas de quel fait il s'agit (titre d'éditorial, formule, citation, avis d'un journal), "
         "renvoie titre, titre_court et en_clair vides. N'écris jamais « selon un journal » ni « publie un article intitulé ».\n"
         "- Un titre n'est pas une question dont la réponse figure déjà dans les sources : donne la réponse.\n"
@@ -700,7 +704,7 @@ def prompt_verification(lot: list[dict]) -> str:
         "Tu es relecteur factuel. Pour chaque sujet, compare le titre, le titre court et l'explication proposés aux titres de presse.\n"
         "Réponds ok=true UNIQUEMENT si chaque fait (chiffre, nom, lieu, cause, auteur, comparaison) du titre et de l'explication "
         "figure dans les titres ou extraits de presse, ou en est une traduction fidèle. Réponds ok=false dès qu'un fait, un adjectif de "
-        "jugement ou une comparaison n'y figure pas, ou si le sens est déformé, ou si l'explication parle d'un autre événement "
+        "jugement ou une comparaison n'y figure pas, ou si le sens est déformé (un « probablement », « soupçonné » ou « suspected » des sources disparu du titre ou du titre court), ou si l'explication parle d'un autre événement "
         "que celui du premier titre. Nommer le sport d'un sujet sportif, ou expliquer un terme de ce sport, n'est pas un fait ajouté ; "
         "réponds ok=false si un titre de sport ne dit pas de quel sport il s'agit. Réponds aussi ok=false si le titre ne se comprend pas seul pour un lecteur non spécialiste "
         "(nom de produit ou de société inconnu sans précision, sigle ou organisme étranger, personne peu connue en France citée sans sa fonction, jargon, intitulé d'émission daté). "

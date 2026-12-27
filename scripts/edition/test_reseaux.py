@@ -892,7 +892,12 @@ class TexteUtileTest(unittest.TestCase):
         self.assertEqual(r.sans_redite(titre, "La Fédération française des producteurs de lait accuse les États-Unis de vouloir « rayer » la France « aux mille fromages ». " + suite), suite)
         utile = "Le ministère de l'Intérieur a suspendu Hesperis, le système de messagerie des téléphones professionnels de ses agents. Une enquête est ouverte."
         self.assertEqual(r.sans_redite("Cyberattaque au ministère de l'Intérieur", utile), utile)
-        self.assertEqual(r.sans_redite("Les prix du pétrole chutent", "Les prix du pétrole chutent."), "Les prix du pétrole chutent.")
+        self.assertEqual(r.sans_redite("Les prix du pétrole chutent", "Les prix du pétrole chutent."), "")      # rien plutôt qu'une redite
+        drone = "Un drone russe s'écrase dans le sud-est de la Pologne"
+        craintes = "L'incident alimente les craintes que la guerre en Ukraine ne déborde sur le territoire de l'OTAN."
+        self.assertEqual(r.sans_redite(drone, "Un drone russe s'est écrasé dans le sud-est de la Pologne, selon les autorités polonaises. " + craintes), craintes)
+        ebola = "L'épidémie d'Ebola en République démocratique du Congo a dépassé les 7 000 morts, avec un taux de létalité de 50 %."
+        self.assertEqual(r.sans_redite("L'épidémie d'Ebola a fait plus de 7 000 morts en République démocratique du Congo", ebola), ebola)
 
     def test_etiquette_precise_du_scenario(self):
         from unittest import mock
