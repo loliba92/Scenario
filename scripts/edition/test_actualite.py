@@ -1284,6 +1284,7 @@ class DoublonsTest(unittest.TestCase):
         self.assertTrue(a._titre_fidele("SpaceX a limité Starlink", fiche("z", "SpaceX reconnaît avoir limité Starlink", "SpaceX limite Starlink")))
         self.assertTrue(a._doute_perdu("Un rappeur interpellé pour des assassinats", "Un rappeur interpellé, suspecté d'avoir commandité des assassinats"))
         self.assertFalse(a._doute_perdu("Un rappeur soupçonné d'assassinats", "Un rappeur interpellé, suspecté d'avoir commandité des assassinats"))
+        self.assertTrue(a._doute_perdu("Un drone militaire russe s'écrase en Pologne", "Un drone russe s'écrase Suspected Russian drone crashes in Poland"))
         self.assertFalse(a._doute_perdu("Le BHV ferme", "Le BHV ferme ses portes"))
         annee = fiche("w", "Plus de 20 modèles électriques abandonnés cette année", "Plus de 20 modèles électriques abandonnés en 2024")
         self.assertFalse(a._titre_fidele("Voitures : plus de 20 modèles abandonnés en 2024", annee))      # l'année n'est que dans le titre court : inventée
