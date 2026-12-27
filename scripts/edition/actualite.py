@@ -432,10 +432,10 @@ def construire_item(cand: dict, prochains: list[dict], archives: list[dict] | No
         r = re.sub(r"\s+", " ", a.get("resume") or "").strip()
         if r and r not in extraits and not meme_titre(r, a.get("titre") or ""):
             extraits.append(r[:220])
-        if lien_sur(u) and u not in vus:
-            vus.add(u)
+        if lien_sur(u) and u.split("#")[0] not in vus:          # « …html#xtor=RSS-3 » : le même article, pas un second
+            vus.add(u.split("#")[0])
             liens.append({"source": (a.get("source") or "").split(" — ")[0].strip() or "Article", "url": u,
-                          "titre": (a.get("titre") or "").strip()})
+                          "titre": (a.get("titre") or "").strip(), "extrait": r[:60]})
     return {
         "id": cand.get("id") or "",
         "titre": (cand.get("titre_brut") or "").strip(),
@@ -499,6 +499,12 @@ def fusionner(histo: dict, veille: dict, archives: list[dict] | None = None) -> 
     for it in items:      # garde ce qui a déjà été expliqué lors d'un passage précédent du même jour
         ancien = anciens.get(it["id"])
         if ancien:
+            ecartes = set(ancien.get("liens_ecartes") or [])
+            if ecartes:                      # article hors sujet déjà retiré : ni lui ni son extrait ne reviennent
+                it["liens_ecartes"] = ancien["liens_ecartes"]
+                perdus = {l["extrait"] for l in it["liens"] if l["url"] in ecartes}
+                it["liens"] = [l for l in it["liens"] if l["url"] not in ecartes]
+                it["extraits"] = [x for x in it["extraits"] if x[:60] not in perdus]
             memes_liens = [l["url"] for l in ancien.get("liens", [])] == [l["url"] for l in it["liens"]]
             if ancien.get("resume_source"):      # résumé de secours : on laisse le modèle retenter au prochain passage
                 if ancien.get("titre_fr") and not it.get("titre_fr"):
@@ -1278,6 +1284,17 @@ def retirer_liens_hors_sujet(it: dict, numeros) -> bool:
         it.pop("image", None)
         it.pop("image_source", None)
     it["liens"] = gardes
+    it["liens_ecartes"] = (it.get("liens_ecartes") or []) + [liens[n]["url"] for n in sorted(mauvais) if liens[n].get("url")]      # ne reviennent pas au passage suivant
+    # l'extrait d'un article retiré part avec lui (27 décembre 2026 : un extrait sur l'eau sous un titre sur les urgences)
+    extraits = it.get("extraits") or []
+    if all("extrait" in l for l in liens):
+        perdus = {liens[n]["extrait"] for n in mauvais} - {l["extrait"] for l in gardes}
+        it["extraits"] = [x for x in extraits if x[:60] not in perdus]
+    else:                                   # fiche d'avant cette règle : on ne sait pas d'où vient chaque extrait, sauf le premier
+        it["extraits"] = [] if 0 in mauvais else extraits[:1]
+    if it.get("resume_source") and resume_de_secours(it) != it.get("en_clair"):
+        it.pop("en_clair", None)
+        it.pop("resume_source", None)
     return True
 
 
@@ -1887,12 +1904,26 @@ def guillemets(s) -> str:
     return re.sub(r"\s*»", " »", re.sub(r"«\s*", "« ", s))          # « avec espaces » : typo() les rend insécables
 
 
+def _mots_forts(s: str) -> set[str]:
+    sans = unicodedata.normalize("NFD", (s or "").lower())
+    return {m[:8].rstrip("s") for m in re.findall(r"[a-z]{5,}", "".join(c for c in sans if not unicodedata.combining(c)))}
+
+
+def extrait_du_sujet(it: dict, extrait: str) -> bool:
+    """L'extrait du premier article (celui du titre) est toujours bon ; un autre doit partager un mot fort avec le titre."""
+    premier = ((it.get("liens") or [{}])[0] or {}).get("extrait")
+    if premier and extrait.startswith(premier):
+        return True
+    titre = _mots_forts(f"{it.get('titre') or ''} {it.get('titre_fr') or ''}")
+    return not titre or bool(titre & _mots_forts(extrait))
+
+
 def resume_de_secours(it: dict) -> str:
     """Dernier recours, sans modèle : le début de l'extrait de l'article (texte du média lui-même, jamais réécrit),
     coupé à la fin d'une phrase. Vide s'il n'y a aucun extrait exploitable."""
     for x in it.get("extraits") or []:
         t = re.sub(r"\s+", " ", x).strip()
-        if len(t) < 40 or est_anglais(t):          # un extrait en anglais n'est jamais montré tel quel : mieux vaut pas de résumé que le mauvais
+        if len(t) < 40 or est_anglais(t) or not extrait_du_sujet(it, t):          # un extrait en anglais n'est jamais montré tel quel : mieux vaut pas de résumé que le mauvais
             continue
         r = phrases_entieres(t)
         if r:

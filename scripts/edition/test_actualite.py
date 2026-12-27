@@ -663,10 +663,40 @@ class ResumeObligatoireTest(unittest.TestCase):
         return {"genere_le": "2026-12-07", "jours": {"2026-12-07": [it]}}, it
 
     def test_extrait_du_media_sert_de_secours(self):
-        d, it = self.donnees(extraits=["Le gouvernement a présenté hier son projet de budget. Les députés l'examineront la semaine prochaine."])
+        d, it = self.donnees(titre="Budget : le projet présenté", extraits=["Le gouvernement a présenté hier son projet de budget. Les députés l'examineront la semaine prochaine."])
         self.assertEqual(a.toujours_un_resume(d, journal=lambda *_: None), 0)
         self.assertTrue(it["en_clair"].startswith("Le gouvernement"))
         self.assertTrue(it["resume_source"])
+
+    def test_l_extrait_d_un_article_hors_sujet_n_est_jamais_affiche(self):
+        """27 décembre 2026 : « gouvernance de l'eau » sous un titre sur les urgences."""
+        eau = "Sur le plan de la gouvernance de l'eau, cette loi introduit des modifications en faveur des préfets."
+        titre = "Samu-Urgences de France attend toujours des mesures du gouvernement"
+        self.assertEqual(a.resume_de_secours({"titre": titre, "extraits": [eau]}), "")
+        lits = "La porte-parole déplore le nombre insuffisant de lits pour accueillir les patients."
+        it = {"titre": titre, "extraits": [lits, eau], "en_clair": eau, "resume_source": True,
+              "liens": [{"source": "A", "titre": titre, "extrait": lits[:60]}, {"source": "B", "titre": "Loi sur l'eau", "extrait": eau[:60]}]}
+        self.assertTrue(a.retirer_liens_hors_sujet(it, [2]))
+        self.assertEqual(it["extraits"], [lits])
+        self.assertNotIn("en_clair", it)
+        self.assertEqual(a.resume_de_secours(it), lits)
+        ancien = {"titre": titre, "extraits": [lits, eau], "liens": [{"titre": titre}, {"titre": "Loi sur l'eau"}]}
+        a.retirer_liens_hors_sujet(ancien, [2])
+        self.assertEqual(ancien["extraits"], [lits])
+
+    def test_un_article_hors_sujet_retire_ne_revient_pas_au_passage_suivant(self):
+        eau = "La loi agricole modifie la gouvernance de l'eau au profit des préfets de département."
+        arts = [{"source": "A", "titre": "Urgences : la situation reste tendue", "lien": "https://a.fr/1", "resume": "Les lits manquent partout, selon l'association."},
+                {"source": "A", "titre": "Urgences : la situation reste tendue", "lien": "https://a.fr/1#rss", "resume": ""},
+                {"source": "B", "titre": "Situation tendue pour la loi sur l'eau", "lien": "https://b.fr/2", "resume": eau}]
+        veille = {"genere_le": "2026-12-27", "candidats": [{"id": "u", "titre_brut": arts[0]["titre"], "articles": arts}]}
+        h = a.fusionner({}, veille, [])
+        it = h["jours"]["2026-12-27"][0]
+        self.assertEqual(len(it["liens"]), 2)
+        self.assertTrue(a.retirer_liens_hors_sujet(it, [2]))
+        it = a.fusionner(h, veille, [])["jours"]["2026-12-27"][0]
+        self.assertEqual([l["url"] for l in it["liens"]], ["https://a.fr/1"])
+        self.assertNotIn(eau, it["extraits"])
 
     def test_la_consigne_de_doublons_regroupe_les_etapes_d_une_meme_histoire(self):
         p = a.prompt_doublons([{"id": "x", "titre": "Titre un"}, {"id": "y", "titre": "Titre deux"}])
