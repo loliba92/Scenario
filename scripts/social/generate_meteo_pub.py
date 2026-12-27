@@ -381,7 +381,7 @@ body>*{position:relative;flex:none}.ph,.v{position:absolute;inset:0}.ph{backgrou
 .m{display:flex;align-items:center;height:72px;font:700 46px Fraunces,serif;text-shadow:0 2px 14px rgba(0,0,0,.7)}.m img{width:96px;height:96px;margin:-12px -14px -12px -26px}.m b{color:#ffd36b}
 .m .d{margin-left:auto;font:600 30px Inter}
 h1{font:900 64px/1.08 Fraunces,serif;letter-spacing:-.5px;text-shadow:0 3px 24px rgba(0,0,0,.55)}h1 em{font-style:normal;color:#ffd36b}
-h3{font:800 112px/1.08 Inter,sans-serif;letter-spacing:-3px;margin-top:24px;padding-bottom:.12em;text-wrap:balance;text-shadow:0 3px 20px rgba(0,0,0,.7)}
+h3{font:700 78px/1.14 Inter,sans-serif;letter-spacing:-1.5px;margin-top:24px;padding-bottom:.12em;text-wrap:balance;text-shadow:0 3px 20px rgba(0,0,0,.7)}
 .haut{display:flex;align-items:center;gap:20px;font:700 38px/1 Inter}.zone{background:#cf9d4c;color:#101622;border-radius:8px;padding:17px 22px 19px}
 .tps{display:inline-flex;align-items:center;gap:14px;border-radius:60px;padding:7px 30px 7px 20px}
 .pied{margin:auto 0 0;height:100px;display:flex;align-items:center;justify-content:space-between;border-top:2px solid rgba(255,255,255,.2);font:600 30px Inter}
