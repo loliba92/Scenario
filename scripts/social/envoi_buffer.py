@@ -326,7 +326,12 @@ def stories(envois: dict, liste: list[dict], fiches: dict, maintenant: dt.dateti
     choix = []
     for i, (h, m) in enumerate(STORIES):
         suffixe, heure = f"#story-{local:%Y-%m-%d}-{h}h{m}", local.replace(hour=h, minute=m, second=0, microsecond=0)
-        if any(g.endswith(suffixe) for g in envois) or not -RETARD <= heure - local <= AVANCE_STORY:
+        prise = next((g for g in envois if g.endswith(suffixe)), None)
+        if prise and "facebook" not in envois[prise]["reseaux"]:      # à remplacer, ou refusée : la même repart, avec l'image du moment
+            e = next((e for e in liste if e["guid"] == prise.removesuffix(suffixe)), None)
+            choix += [{**e, "guid": prise, "story": True, "fixe": envois[prise]["quand"]}] if e else []
+            continue
+        if prise or not -RETARD <= heure - local <= AVANCE_STORY:
             continue
         if i == 0:
             e = next((e for e in jour if e["categorie"] == EDITION), None)

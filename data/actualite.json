@@ -151,7 +151,14 @@
     "importance": "haute",
     "une": false,
     "en_clair": "« Tout ce qu’on veut pour Noël, c’est un nouveau module de pompe », a plaisanté l’un de leurs collègues avant la sortie des astronautes dans le vide spatial, jeudi.",
-    "resume_source": true
+    "resume_source": true,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 48
+    }
    },
    {
     "id": "guerre-en-ukraine-un-drone-tres-probablement-russe-s-ecrase-",
@@ -283,7 +290,14 @@
     "zone": "international",
     "classe": 1,
     "importance": "haute",
-    "une": false
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 28
+    }
    },
    {
     "id": "plus-de-7000-personnes-sont-mortes-au-congo-lors-de-la-derni",
@@ -493,7 +507,7 @@
    },
    {
     "id": "en-serbie-une-presidentielle-sans-suspense-mais-un-premier-t",
-    "titre": "En Serbie, une présidentielle sans suspense, mais un premier test pour le mouvement étudiant",
+    "titre": "Serbie: la transition démocratique au cœur de l'élection présidentielle",
     "domaine": "politique-institutions",
     "score": 93.0,
     "medias": [
@@ -559,27 +573,34 @@
      "Les Serbes élisent dimanche leur président lors d'un scrutin qui doit confirmer la Liste étudiante, majoritaire au Parlement depuis octobre, malgré les explosions encore inexpliquées du 12 décembre dans une usine d'armem"
     ],
     "contexte": "Le 27 décembre 2026, la Serbie vote pour élire son président. Plus de 6,4 millions d'électeurs sont appelés aux urnes dans quelque 8 300 bureaux de vote.",
-    "recent": "2026-12-28T00:00:00-05:00",
-    "date": "2026-12-28",
+    "recent": "2026-12-27T10:28:03+00:00",
+    "date": "2026-12-27",
     "couverture": {
      "etat": "prevu",
      "date": "2026-12-29",
      "titre": "L'élection présidentielle en Serbie peut-elle confirmer la transition démocratique ?"
     },
     "note": 4,
-    "image": "https://s.france24.com/media/display/1e819226-01df-11f2-a95d-c96e65c7c051/w:1024/p:16x9/2026-12-27T075534Z-2007746649-RC27GPAG67W2-RTRMADP-3-SERBIA-ELECTION-PRESIDENT.jpg",
-    "image_source": "France 24",
-    "titre_fr": "Les Serbes votent pour une présidentielle après une explosion meurtrière dans une usine",
+    "image": "https://s.rfi.fr/media/display/c0eb082e-0141-11f2-aba0-216aed18483f/w:1024/p:16x9/AFP-20261224-E3D483H-v1-HighRes-SerbiaPoliticsElection.jpg",
+    "image_source": "RFI",
+    "titre_fr": "Serbie : une élection présidentielle sous le choc des explosions meurtrières près de Belgrade",
     "titre_relu": "b3922ba6bb",
     "zone": "international",
     "classe": 1,
     "theme": "",
     "theme_origine": "modele",
     "theme_v": 3,
+    "en_clair": "Les Serbes votent dimanche pour une élection présidentielle après la démission de l'ancien président et des explosions meurtrières dans une usine près de Belgrade. Ce scrutin doit confirmer la majorité du mouvement étudiant au Parlement.",
+    "titre_court": "Serbie : une présidentielle sous le choc d'explosions",
     "importance": "haute",
     "une": false,
-    "en_clair": "Les Serbes sont ⁠appelés aux urnes ​dimanche pour une élection présidentielle qui intervient après l'explosion meurtrière survenue ce mois-ci dans une ​usine d'explosifs près de Belgrade.",
-    "resume_source": true
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 92
+    }
    },
    {
     "id": "ousted-pm-hasina-faces-arrest-if-she-returns-bangladesh-pros",
@@ -970,7 +991,14 @@
     "theme": "",
     "theme_v": 3,
     "importance": "normale",
-    "une": false
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 36
+    }
    },
    {
     "id": "je-ne-m-attendais-pas-a-un-tel-accueil-teddy-riner-en-campag",
@@ -1102,7 +1130,14 @@
     "theme": "",
     "theme_v": 3,
     "importance": "normale",
-    "une": false
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 32
+    }
    },
    {
     "id": "donald-trump-a-t-il-pris-sa-decision-concernant-cuba-un-depl",
@@ -1227,9 +1262,11 @@
     "theme_v": 3,
     "importance": "normale",
     "une": false,
+    "climat_ia": true,
     "climat": {
      "sens": "off",
-     "facteur": "krach",
+     "facteur": "avis du modèle",
+     "force": 2,
      "importance": 8
     }
    },
@@ -1279,7 +1316,14 @@
     "image": "https://www.sciencedaily.com/images/1920/fresh-garlic-close.webp",
     "image_source": "ScienceDaily",
     "importance": "normale",
-    "une": false
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 8
+    }
    },
    {
     "id": "ecuador-floods-and-landslides-linked-to-el-ni-o-leave-at-lea",
@@ -1329,7 +1373,14 @@
     "zone": "international",
     "classe": 1,
     "importance": "normale",
-    "une": false
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 8
+    }
    },
    {
     "id": "study-finds-ai-chatbots-abandon-safe-medical-advice-when-use",
@@ -1653,7 +1704,14 @@
     "theme": "",
     "theme_v": 3,
     "importance": "normale",
-    "une": false
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 20
+    }
    },
    {
     "id": "a-reste-tres-tendu-dans-les-h-pitaux-constate-samu-urgences-",
@@ -1711,9 +1769,11 @@
     "une": false,
     "en_clair": "Sur le plan de la gouvernance de l’eau, cette loi introduit des modifications qui risquent de modifier les rapports de force, en accordant notamment davantage de pouvoir aux préfets.",
     "resume_source": true,
+    "climat_ia": true,
     "climat": {
-     "sens": "on",
-     "facteur": "accord",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
      "importance": 8
     }
    },
@@ -1759,7 +1819,14 @@
     "zone": "international",
     "classe": 1,
     "importance": "normale",
-    "une": false
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 8
+    }
    },
    {
     "id": "qui-etait-vraiment-seneque-pour-lui-toute-fin-d-un-monde-en-",
@@ -2077,9 +2144,11 @@
     "classe": 1,
     "importance": "normale",
     "une": false,
+    "climat_ia": true,
     "climat": {
      "sens": "off",
-     "facteur": "deficit",
+     "facteur": "avis du modèle",
+     "force": 2,
      "importance": 8
     }
    },
@@ -2474,6 +2543,8 @@
     "theme": "Espace et astronomie",
     "theme_origine": "modele",
     "theme_v": 3,
+    "image": "https://blog.mondediplo.net/local/cache-vignettes/L800xH420/operation-tramway-mehdi-benallal-600-4f6ea.webp",
+    "image_source": "Blogs du Monde diplomatique",
     "importance": "normale",
     "une": false,
     "en_clair": "Comment être contre ? Elégant, rapide, non-polluant, le tramway se joue des embouteillages.",
@@ -2484,9 +2555,7 @@
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 4
-    },
-    "image": "https://blog.mondediplo.net/local/cache-vignettes/L800xH420/operation-tramway-mehdi-benallal-600-4f6ea.webp",
-    "image_source": "Blogs du Monde diplomatique"
+    }
    },
    {
     "id": "pendant-que-le-monde-regarde-l-ukraine-et-l-iran-ces-trois-c",
@@ -2621,11 +2690,11 @@
     "theme": "",
     "theme_origine": "modele",
     "theme_v": 3,
+    "image": "https://api.arretsurimages.net/api/public/media/2026-11-25-asi-tech_paf3/action/show?format=thumbnail&t=2026-11-25T15:10:00+01:00",
+    "image_source": "Arrêt sur images",
     "incoherent": "ne rapporte aucun fait",
     "importance": "normale",
-    "une": false,
-    "image": "https://api.arretsurimages.net/api/public/media/2026-11-25-asi-tech_paf3/action/show?format=thumbnail&t=2026-11-25T15:10:00+01:00",
-    "image_source": "Arrêt sur images"
+    "une": false
    },
    {
     "id": "divers-aspects-de-la-pensee-contemporaine-emission-du-dimanc",
@@ -2754,7 +2823,14 @@
     "theme_origine": "modele",
     "theme_v": 3,
     "importance": "normale",
-    "une": false
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 4
+    }
    },
    {
     "id": "quand-le-jeu-ouvre-les-portes-de-la-bible",
@@ -2940,7 +3016,14 @@
     "zone": "france",
     "classe": 1,
     "importance": "normale",
-    "une": false
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 12
+    }
    },
    {
     "id": "retour-pour-un-meilleur-futur-fran-ois-hollande-publie-une-v",
@@ -3052,7 +3135,14 @@
     "theme": "",
     "theme_v": 3,
     "importance": "normale",
-    "une": false
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 8
+    }
    },
    {
     "id": "bient-t-des-camemberts-et-du-brie-americains-le-gouvernement",
@@ -3149,7 +3239,14 @@
     "importance": "normale",
     "une": false,
     "en_clair": "De Paris à Marseille, en passant par Bordeaux ou Grenoble, les revenus nécessaires pour se loger varient considérablement d’une ville à l’autre.",
-    "resume_source": true
+    "resume_source": true,
+    "climat_ia": true,
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 8
+    }
    },
    {
     "id": "sebastien-lecornu-se-rendra-en-guyane-le-31-decembre-aupres-",
@@ -3204,7 +3301,14 @@
     "theme_origine": "modele",
     "theme_v": 3,
     "importance": "normale",
-    "une": false
+    "une": false,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 12
+    }
    },
    {
     "id": "a-mossoul-fran-ais-et-irakiens-s-entraident-pour-faire-reviv",
@@ -3255,7 +3359,14 @@
     "importance": "normale",
     "une": false,
     "en_clair": "En 2015, des djihadistes de Daesh saccageaient le musée de Mossoul, en Irak. Des trésors du patrimoine mésopotamien avaient été pulvérisés à coups de masse.",
-    "resume_source": true
+    "resume_source": true,
+    "climat_ia": true,
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 8
+    }
    },
    {
     "id": "le-cabinet-d-avocat-de-nicolas-sarkozy-et-de-pavel-durov-vic",
@@ -3476,13 +3587,15 @@
     "coherence": "a087c495cc30",
     "climat": {
      "sens": "off",
-     "facteur": "bombard, frappe",
+     "facteur": "avis du modèle",
+     "force": 3,
      "importance": 100
     },
     "theme_v": 3,
     "theme": "Proche-Orient",
     "theme_origine": "modele",
-    "titre_relu": "f920b878a1"
+    "titre_relu": "f920b878a1",
+    "climat_ia": true
    },
    {
     "id": "serbie-la-transition-democratique-au-c-ur-de-l-election-pres",
@@ -3652,7 +3765,14 @@
     "coherence": "61d0e46adbf7",
     "theme_v": 3,
     "theme": "Épidémie Ebola en RDC",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 72
+    },
+    "climat_ia": true
    },
    {
     "id": "les-etats-unis-mettent-la-pression-sur-cuba-un-navire-de-gue",
@@ -3975,7 +4095,14 @@
     "theme": "Proche-Orient",
     "theme_origine": "modele",
     "titre_court": "Israël : 100 arrestations lors de manifestations anti-gouvernement",
-    "titre_relu": "25eae9f48a"
+    "titre_relu": "25eae9f48a",
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 96
+    },
+    "climat_ia": true
    },
    {
     "id": "guerre-en-ukraine-des-la-fin-de-la-treve-de-noel-kiev-frappe",
@@ -4061,14 +4188,16 @@
     "coherence": "9493f8ecdf85",
     "climat": {
      "sens": "off",
-     "facteur": "frappe",
+     "facteur": "avis du modèle",
+     "force": 3,
      "importance": 72
     },
     "theme_v": 3,
     "theme": "Ukraine et Russie",
     "theme_origine": "modele",
     "image": "https://static.dw.com/image/80298288_6.jpg",
-    "image_source": "Deutsche Welle"
+    "image_source": "Deutsche Welle",
+    "climat_ia": true
    },
    {
     "id": "fighting-words-why-pakistan-banned-al-jazeera-over-terror-la",
@@ -4174,10 +4303,12 @@
     "ancien_relu": "La reprise du trafic du RER B au sud de Paris repoussée à un",
     "coherence": "0b444c9a73bf",
     "climat": {
-     "sens": "on",
-     "facteur": "reprise",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
      "importance": 12
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "nigeria-at-least-20-women-killed-in-second-christmas-stamped",
@@ -4524,12 +4655,14 @@
     "coherence": "fa672a1c4236",
     "climat": {
      "sens": "off",
-     "facteur": "attaque",
+     "facteur": "avis du modèle",
+     "force": 2,
      "importance": 16
     },
     "theme_v": 3,
     "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "paris-un-grand-cabinet-d-avocats-qui-compte-sarkozy-parmi-se",
@@ -4592,9 +4725,11 @@
     "coherence": "c33ca295bd3e",
     "climat": {
      "sens": "off",
-     "facteur": "cyberattaque",
+     "facteur": "avis du modèle",
+     "force": 2,
      "importance": 16
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "soudan-l-armee-accuse-les-paramilitaires-des-fsr-d-avoir-att",
@@ -4694,12 +4829,14 @@
     "coherence": "61864d3515de",
     "climat": {
      "sens": "on",
-     "facteur": "stabilis",
+     "facteur": "avis du modèle",
+     "force": 1,
      "importance": 8
     },
     "theme_v": 3,
     "theme": "Asie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "apres-l-attentat-de-trappes-le-poison-du-racisme-a-lisieux",
@@ -4803,10 +4940,12 @@
     "coherence": "84321711f59c",
     "climat": {
      "sens": "on",
-     "facteur": "accord",
+     "facteur": "avis du modèle",
+     "force": 2,
      "importance": 8
     },
-    "titre_relu": "547544d496"
+    "titre_relu": "547544d496",
+    "climat_ia": true
    },
    {
     "id": "sebastien-lecornu-passera-le-reveillon-du-nouvel-an-en-guyan",
@@ -4974,7 +5113,14 @@
     "une": false,
     "coherence": "12b476a24c8a",
     "titre_court": "Les États-Unis déploient des avions près de Cuba",
-    "titre_relu": "9cd73290ac"
+    "titre_relu": "9cd73290ac",
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 100
+    },
+    "climat_ia": true
    },
    {
     "id": "l-epidemie-d-ebola-a-fait-plus-de-7-000-morts-en-republique-",
@@ -5139,7 +5285,14 @@
     "theme": "Présidentielle 2027",
     "theme_origine": "modele",
     "coherence": "4a4b83c3c8bc",
-    "titre_relu": "53263c36d4"
+    "titre_relu": "53263c36d4",
+    "climat": {
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "force": 1,
+     "importance": 56
+    },
+    "climat_ia": true
    },
    {
     "id": "suspected-russian-drone-crashes-in-southeast-poland",
@@ -5654,7 +5807,14 @@
     "theme": "Extrême droite en Europe",
     "theme_origine": "modele",
     "coherence": "85c198bc73b8",
-    "titre_relu": "8f41a22ee5"
+    "titre_relu": "8f41a22ee5",
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 20
+    },
+    "climat_ia": true
    },
    {
     "id": "unrest-grows-in-bangladesh-border-town-ahead-of-sheikh-hasin",
@@ -6107,7 +6267,14 @@
     "ancien_relu": "Un incendie dans une maison de retraite au Brésil tue au moi",
     "coherence": "4b68ee9993b1",
     "titre_court": "Brésil : 14 morts dans un incendie dans une maison de retraite à Noël",
-    "titre_relu": "74f7c2eed4"
+    "titre_relu": "74f7c2eed4",
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 3,
+     "importance": 36
+    },
+    "climat_ia": true
    },
    {
     "id": "liban-le-hezbollah-annonce-la-mort-de-son-chef-militaire-dan",
@@ -6297,13 +6464,15 @@
     "classe": 1,
     "climat": {
      "sens": "off",
-     "facteur": "bloque",
+     "facteur": "avis du modèle",
+     "force": 2,
      "importance": 64
     },
     "theme_v": 3,
     "theme": "Proche-Orient",
     "theme_origine": "modele",
-    "coherence": "25e4f2884ac5"
+    "coherence": "25e4f2884ac5",
+    "climat_ia": true
    },
    {
     "id": "en-israel-benyamin-netanyahou-appelle-a-une-nouvelle-manifes",
@@ -6906,7 +7075,8 @@
     "coherence": "c6c6b1c2dd4d",
     "climat": {
      "sens": "off",
-     "facteur": "guerre",
+     "facteur": "avis du modèle",
+     "force": 3,
      "importance": 100
     },
     "theme_v": 3,
@@ -6914,7 +7084,8 @@
     "theme_origine": "modele",
     "titre_court": "Un drone probablement russe s'écrase en Pologne",
     "image": "https://cassette.sphdigital.com.sg/image/straitstimes/181906f7597b796fd2f5a39d2fff4126be723e385708405c614d7e84c3a3d5eb?t=og",
-    "image_source": "Straits Times"
+    "image_source": "Straits Times",
+    "climat_ia": true
    },
    {
     "id": "guerre-en-ukraine-une-heure-apres-la-treve-de-noel-les-bomba",
@@ -7281,7 +7452,14 @@
     "theme_v": 3,
     "theme": "Proche-Orient",
     "theme_origine": "modele",
-    "titre_court": "Alerte maximale en Irak après une menace de milice"
+    "titre_court": "Alerte maximale en Irak après une menace de milice",
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 32
+    },
+    "climat_ia": true
    },
    {
     "id": "israel-targets-senior-hezbollah-commander-in-strike-on-beiru",
@@ -7430,13 +7608,14 @@
     "coherence": "5e876ba41f0f",
     "climat": {
      "sens": "off",
-     "facteur": "frappe",
+     "facteur": "avis du modèle",
      "force": 3,
      "importance": 28
     },
     "theme_v": 3,
     "theme": "Proche-Orient",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "au-liban-le-hezbollah-bloque-l-aeroport-de-beyrouth-en-plein",
@@ -7573,7 +7752,7 @@
     "note": 3,
     "importance": "normale",
     "une": false,
-    "titre_fr": "Yémen : des débris de missile touchent Riyad, deux femmes tuées et 24 blessés",
+    "titre_fr": "Arabie saoudite : les débris d'un missile tuent deux femmes et font 24 blessés à Riyad",
     "en_clair": "Les rebelles houthis ont revendiqué des attaques contre deux centrales électriques. Ce sont les premiers morts à Riyad depuis octobre, alors que les combats s'intensifient au Yémen.",
     "titre_court": "Deux femmes tuées à Riyad par un missile attribué aux Houthis",
     "titre_relu": "caf46959a7",
@@ -7582,14 +7761,16 @@
     "coherence": "baa1dff13f85",
     "climat": {
      "sens": "off",
-     "facteur": "attaque, missile",
+     "facteur": "avis du modèle",
+     "force": 3,
      "importance": 24
     },
     "theme_v": 3,
     "theme": "Proche-Orient",
     "theme_origine": "modele",
     "image": "https://cassette.sphdigital.com.sg/image/straitstimes/e351d48ae984caf650a2bcf6730114189ced85b320944dc82f034a3ebd9ed10c?t=og",
-    "image_source": "Straits Times"
+    "image_source": "Straits Times",
+    "climat_ia": true
    },
    {
     "id": "noel-au-c-ur-de-la-junte-birmane-une-treve-de-36-heures-pour",
@@ -7692,7 +7873,14 @@
     "theme_origine": "modele",
     "en_clair": "La plateforme d'échange de cryptomonnaies a corrigé le bug et parle d'une perte modeste.",
     "titre_court": "Coinbase : des pirates ont exploité un bug pour voler de l'argent",
-    "titre_relu": "9b6c49ac8b"
+    "titre_relu": "9b6c49ac8b",
+    "climat": {
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "force": 2,
+     "importance": 16
+    },
+    "climat_ia": true
    },
    {
     "id": "en-campagne-teddy-riner-candidat-a-l-election-presidentielle",

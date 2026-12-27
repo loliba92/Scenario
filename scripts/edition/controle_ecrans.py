@@ -97,7 +97,8 @@ def controler(accueil: str, fil: str, climat: str) -> list[str]:
     ecarts += sorted({f"Le temps ne correspond pas à la note : {i} pour {g}/10" for i, g in temps
                       if i != ("⛈️" if g < 3 else "🌧️" if g < 5 else "⛅" if g < 6 else "🌤️" if g < 8 else "☀️")})
     # 5. La première actualité de l'accueil figure dans la météo du jour, si elle compte dans le score.
-    premiere = next((c for c in re.findall(r"<article .*?</article>", modele, re.S) if tete and f'data-id="{tete[0]}"' in c), "")
+    #    Si la première carte mène à notre décryptage, c'est lui la tête : rien à comparer (27 décembre 2026).
+    premiere = next((c for c in re.findall(r"<article .*?</article>", modele, re.S) if tete and "#n-" in cartes[0][0] and f'data-id="{tete[0]}"' in c), "")
     if re.search(r'class="nw-rk rk-(?:on|off|n)"', premiere):
         titre = texte(re.search(r'<h3 class="nw-titre">(.*?)</h3>', premiere, re.S)[1])
         serre = lambda t: re.sub(r"\W", "", t)
