@@ -753,7 +753,7 @@
     },
     {
      "id": "at-least-20-dead-as-nigeria-suffers-second-christmas-crush-i",
-     "titre": "Nigeria : des bousculades lors de distributions de Noël font plusieurs dizaines de morts",
+     "titre": "Nigeria : au moins 20 femmes meurent dans une bousculade lors d'une distribution alimentaire de Noël",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 12
@@ -769,7 +769,7 @@
    "cotes": {
     "off": [
      "Au Tchad, une attaque de Boko Haram tue 56 militaires et en blesse 150",
-     "Nigeria : des bousculades lors de distributions de Noël font plusieurs dizaines de morts",
+     "Nigeria : au moins 20 femmes meurent dans une bousculade lors d'une distribution alimentaire de Noël",
      "Bébés défenestrés à Pantin : le suspect mis en examen pour meurtre et placé en détention"
     ],
     "on": [
@@ -791,9 +791,9 @@
    "variation": -12
   },
   "2026-12-27": {
-   "score": 21,
+   "score": 26,
    "etiquette": "Inquiétant",
-   "nb": 45,
+   "nb": 41,
    "cote": "off",
    "facteurs": [
     {
@@ -801,45 +801,46 @@
      "titre": "Le Hezbollah confirme la mort de son chef militaire dans une frappe israélienne",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 6
+     "part": 7
     },
     {
-     "id": "cuba-l-armee-americaine-repositionne-une-vingtaine-d-avions-",
-     "titre": "Les États-Unis déploient une vingtaine d'avions ravitailleurs près de Cuba",
+     "id": "donald-tusk-annonce-qu-un-drone-probablement-russe-a-viole-l",
+     "titre": "Un drone probablement russe s'écrase dans le sud-est de la Pologne",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 6
+     "part": 7
     },
     {
-     "id": "china-securities-group-urges-coordinated-support-to-stabiliz",
-     "titre": "Bourse : un groupe chinois du secteur appelle à une aide coordonnée",
+     "id": "l-epidemie-d-ebola-a-fait-plus-de-7000-morts-en-republique-d",
+     "titre": "L'épidémie d'Ebola a fait plus de 7 000 morts en République démocratique du Congo",
      "sens": "on",
-     "facteur": "stabilis",
-     "part": 1
+     "facteur": "paix",
+     "part": 5
     }
    ],
    "cotes": {
     "off": [
      "Le Hezbollah confirme la mort de son chef militaire dans une frappe israélienne",
-     "Les États-Unis déploient une vingtaine d'avions ravitailleurs près de Cuba",
-     "Un drone probablement russe s'écrase dans le sud-est de la Pologne"
+     "Un drone probablement russe s'écrase dans le sud-est de la Pologne",
+     "Plus de 3 000 immeubles sans chauffage à Kiev après la trêve de Noël"
     ],
     "on": [
-     "Bourse : un groupe chinois du secteur appelle à une aide coordonnée",
-     "L'OSCE s'accorde sur ses présidences malgré les divisions sur l'Ukraine"
+     "L'épidémie d'Ebola a fait plus de 7 000 morts en République démocratique du Congo",
+     "États-Unis : les constructeurs ont abandonné plus de 20 modèles de voitures électriques en un an",
+     "Bourse : un groupe chinois du secteur appelle à une aide coordonnée"
     ]
    },
    "sur": 10,
-   "inquietent": 34,
-   "rassurent": 2,
+   "inquietent": 32,
+   "rassurent": 4,
    "temps": [
-    14,
+    12,
     20,
-    9,
-    2,
+    5,
+    4,
     0
    ],
-   "variation": -7
+   "variation": -2
   }
  }
 }
