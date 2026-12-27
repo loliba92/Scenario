@@ -1,0 +1,309 @@
+{
+  "date": "2026-12-28",
+  "registre": "geopolitique",
+  "sujet": {
+    "titre_propose": "Puces IA : les États-Unis bloquent la Chine",
+    "h1": "Puces IA : les États-Unis bloquent la Chine",
+    "question_posee": "L'Export Controls Modernization Act américain parviendra-t-il à priver la Chine des puces d'IA de pointe d'ici fin 2027 ?",
+    "eyebrow": "Lundi, géopolitique",
+    "angle": "Le Congrès américain a adopté à l'unanimité au Sénat et par 331 voix à zéro à la Chambre l'Export Controls Modernization Act of 2026. Ce texte inscrit dans la loi fédérale l'interdiction des processeurs IA les plus puissants vers Pékin et force l'alignement des alliés industriels.",
+    "tags": [
+      "international",
+      "geopolitique",
+      "technologie",
+      "etats-unis",
+      "chine"
+    ],
+    "domain": "international",
+    "image_keywords": "microchip semiconductor factory",
+    "complexite": 4,
+    "origine_prioritaire": null,
+    "origine_id": null,
+    "point_de_depart": null
+  },
+  "anti_doublon": {
+    "veille_ok": true,
+    "meme_registre_ok": true,
+    "notes": "L'édition de la veille (2026-12-27) portait sur l'attaque de Boko Haram au Tchad. Les dernières éditions géopolitiques/internationales traitaient de la Serbie (26/12), de l'intérim à l'ONU (24/12) et de Cuba face à Trump (22/12). Aucun recoupement avec la guerre technologique sino-américaine récente."
+  },
+  "faits_verifies": [
+    {
+      "affirmation": "Le Sénat américain a adopté à l'unanimité le 20 décembre 2026 et la Chambre des représentants par 331 voix contre 0 le 21 décembre 2026 le projet de loi S.6088 (Export Controls Modernization Act of 2026).",
+      "chiffre": "331-0",
+      "date_du_chiffre": "2026-12-21",
+      "sources": [
+        "src-1",
+        "src-2"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "La loi interdit l'exportation vers la Chine de tout processeur atteignant un score de performance TPP supérieur ou égal à 21 000 ou une bande passante mémoire de 6 500 Go/s, plaçant les puces Nvidia Blackwell (B200/B300) sous embargo total.",
+      "chiffre": "21 000 TPP",
+      "date_du_chiffre": "2026-12-21",
+      "sources": [
+        "src-2",
+        "src-3"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Le texte impose aux pays alliés fournisseurs d'équipements de lithographie (notamment les Pays-Bas avec ASML et le Japon) d'aligner leurs contrôles sous 150 jours sous peine de sanctions extraterritoriales unilatérales.",
+      "chiffre": "150 jours",
+      "date_du_chiffre": "2026-12-21",
+      "sources": [
+        "src-4"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Le plafond des sanctions civiles pour infraction au contrôle des exportations est quadruplé, passant de 300 000 dollars à 1,2 million de dollars ou quatre fois la valeur de la transaction illégale.",
+      "chiffre": "1,2 M$",
+      "date_du_chiffre": "2026-12-21",
+      "sources": [
+        "src-3",
+        "src-4"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Pékin a réagi en dénonçant une mesure hostile et prépare l'élargissement de ses restrictions d'exportation sur les terres rares et métaux stratégiques.",
+      "chiffre": null,
+      "date_du_chiffre": "2026-12-24",
+      "sources": [
+        "src-1"
+      ],
+      "confiance": "haute"
+    }
+  ],
+  "acteurs": [
+    {
+      "nom": "Congrès des États-Unis",
+      "role": "Auteur et législateur de l'Export Controls Modernization Act, imposant un contrôle contraignant au ministère du Commerce"
+    },
+    {
+      "nom": "Donald Trump",
+      "role": "Président des États-Unis, ayant confirmé son refus de veto et la promulgation de la loi"
+    },
+    {
+      "nom": "Ministère du Commerce chinois (MOFCOM)",
+      "role": "Organe de riposte préparant des mesures de représailles sur les terres rares et composants industriels"
+    },
+    {
+      "nom": "Nvidia",
+      "role": "Premier concepteur mondial de puces d'IA, contraint d'annuler ses livraisons de gammes avancées vers la Chine"
+    },
+    {
+      "nom": "ASML",
+      "role": "Constructeur néerlandais de machines de lithographie soumis à l'alignement obligatoire sur les standards américains"
+    }
+  ],
+  "chronologie_cle": [
+    {
+      "date": "2026-12-20",
+      "evenement": "Le Sénat américain adopte à l'unanimité le projet de loi S.6088."
+    },
+    {
+      "date": "2026-12-21",
+      "evenement": "La Chambre des représentants vote le texte par 331 voix contre 0."
+    },
+    {
+      "date": "2026-12-24",
+      "evenement": "Donald Trump confirme à NBC News qu'il promulgue la loi sans y opposer de veto."
+    },
+    {
+      "date": "2027-02-19",
+      "evenement": "Échéance des 60 jours pour la publication des règles sur l'accès distant aux puces via le cloud."
+    },
+    {
+      "date": "2027-05-20",
+      "evenement": "Échéance des 150 jours pour la certification de l'alignement des alliés (ASML/Pays-Bas, Japon)."
+    }
+  ],
+  "scenarios_prospectifs": {
+    "favorable": {
+      "resume": "L'embargo strict et l'alignement obligatoire des alliés sous 150 jours coupent totalement l'accès direct et indirect de la Chine aux processeurs de pointe.",
+      "reponse": "oui",
+      "probabilite_suggeree": 25
+    },
+    "stable": {
+      "resume": "Les livraisons directes cessent, mais des circuits de transit tiers et des alternatives locales permettent à la Chine de maintenir un accès partiel au calcul d'IA.",
+      "reponse": "non",
+      "probabilite_suggeree": 55
+    },
+    "degrade": {
+      "resume": "Les voies de contournement via des pays tiers et les accès distants par le cloud restent massifs, rendant la loi largement inefficace sur le terrain.",
+      "reponse": "non",
+      "probabilite_suggeree": 20
+    }
+  },
+  "pronostic": {
+    "favori": "stable",
+    "echeance": "fin 2027",
+    "raison": "Les restrictions passées ont montré que les filières de redistribution régionales et l'adaptation locale maintiennent toujours un accès effectif aux puces de pointe.",
+    "second": "favorable, car le quadruplement des amendes et l'alignement forcé des alliés sous 150 jours compliquent fortement les contournements.",
+    "contraire": "Une fermeture totale et sans faille de toutes les routes de réexportation combinée à un contrôle parfait des accès cloud.",
+    "precedents": [
+      {
+        "cas": "Restrictions américaines sur les puces Nvidia A100 et H100 (2022-2023)",
+        "issue": "Développement rapide de filières grises via Singapour et montée en puissance de la puce chinoise Huawei Ascend 910B",
+        "source": "src-2"
+      }
+    ],
+    "indecision": ""
+  },
+  "indicateurs_kpi": [
+    {
+      "label": "Seuil d'interdiction TPP",
+      "valeur": "21 000 points",
+      "tendance": "Niveau de performance de calcul entraînant le refus automatique de toute licence d'exportation vers la Chine."
+    },
+    {
+      "label": "Plafond d'amende civile",
+      "valeur": "1,2 M$",
+      "tendance": "Montant maximal par infraction (ou quadruple de la transaction), multiplié par quatre par rapport à 2018."
+    }
+  ],
+  "graphique_dc_chart": {
+    "decision": "non",
+    "raison": "Recherche sur les séries historiques du Bureau of Industry and Security (BIS) : les seuils de performance TPP et de bande passante ont été profondément redéfinis à chaque révision réglementaire (octobre 2022, octobre 2023, décembre 2026), ne constituant pas une série chiffrée continue d'au moins 5 points temporels homogènes.",
+    "serie": null
+  },
+  "graphique_chiffres": {
+    "decision": "oui",
+    "raison": "Comparaison de la bande passante mémoire maximale (en Go/s) des architectures de puces IA et du seuil légal américain de blocage.",
+    "barres": {
+      "aria_label": "Comparaison de la bande passante mémoire des puces IA et du seuil légal américain de blocage",
+      "lead": "Bande passante mémoire maximale (en Go/s) des puces d'IA par rapport au seuil légal américain d'interdiction.",
+      "caption": "Export Controls Modernization Act of 2026 et données constructeurs, décembre 2026",
+      "unite": "Go/s",
+      "valeurs": [
+        {
+          "label": "Nvidia H100",
+          "valeur": 3350,
+          "affichage": "3 350 Go/s",
+          "mis_en_avant": false
+        },
+        {
+          "label": "Nvidia H200",
+          "valeur": 4800,
+          "affichage": "4 800 Go/s",
+          "mis_en_avant": false
+        },
+        {
+          "label": "Seuil légal US",
+          "valeur": 6500,
+          "affichage": "6 500 Go/s",
+          "mis_en_avant": true
+        },
+        {
+          "label": "Nvidia B200 / B300",
+          "valeur": 8000,
+          "affichage": "8 000 Go/s",
+          "mis_en_avant": false
+        }
+      ]
+    }
+  },
+  "encarts_decides": {
+    "comprendre_box": [
+      {
+        "focus": "Le calcul du TPP et le verrouillage de la bande passante mémoire",
+        "rattache_a": "Le seuil légal fixé à 21 000 points TPP et 6 500 Go/s de bande passante pour interdire l'exportation des architectures Blackwell."
+      },
+      {
+        "focus": "Le MATCH Act et l'extraterritorialité imposée aux alliés",
+        "rattache_a": "Le délai de 150 jours accordé aux Pays-Bas et au Japon pour aligner leurs contrôles sur les machines de lithographie avancées."
+      }
+    ],
+    "list_box": null
+  },
+  "elements_incertains": [
+    "L'ampleur exacte des mesures de rétorsion que Pékin prendra sur les exportations de terres rares et de gallium/germanium.",
+    "Le degré d'acceptation par le gouvernement néerlandais des restrictions supplémentaires imposées à ASML sans compensation financière."
+  ],
+  "a_ne_pas_affirmer": [
+    "Ne pas affirmer que Donald Trump a opposé son veto au texte : il a explicitement confirmé le 24 décembre 2026 qu'il le signerait.",
+    "Ne pas affirmer que les puces H200 sont totalement interdites : elles restent soumises à une procédure de licence individuelle avec notification au Congrès."
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "title": "Ukraine, ONU, puces : la revue du 19 au 26 décembre",
+      "source": "Voce Mundi",
+      "url": "https://vocemundi.com/fr/la-semaine-treves-des-fetes-en-ukraine-une-cheffe-interimaire-a-lonu-controle-des-puces/",
+      "image": null,
+      "lang": "fr",
+      "domain": "international",
+      "summary": "Synthèse de l'adoption par le Congrès américain de l'Export Controls Modernization Act et des réactions internationales.",
+      "read_minutes": 4
+    },
+    {
+      "id": "src-2",
+      "title": "Puces IA Chine : Blackwell interdits, H200 sous licence",
+      "source": "InformatiqueNews",
+      "url": "https://www.informatiquenews.fr/puces-ia-controle-exportations-tracabilite-gpu-317462",
+      "image": null,
+      "lang": "fr",
+      "domain": "international",
+      "summary": "Analyse détaillée des seuils techniques TPP et de bande passante mémoire fixés par la loi américaine du 21 décembre 2026.",
+      "read_minutes": 3
+    },
+    {
+      "id": "src-3",
+      "title": "Le Sénat vote sans opposition le Chip Security Act sur les ventes de puces d'IA à la Chine",
+      "source": "MACCUS",
+      "url": "https://maccus.fr/chip-security-act-senat/",
+      "image": null,
+      "lang": "fr",
+      "domain": "international",
+      "summary": "Examen des dispositions législatives S.6088, des amendes civiles et des obligations de traçabilité des processeurs.",
+      "read_minutes": 4
+    },
+    {
+      "id": "src-4",
+      "title": "Congress Sends AI Chip Export Control Package to the President",
+      "source": "Kelley Drye & Warren LLP",
+      "url": "https://www.kelleydrye.com/viewpoints/client-advisories/congress-sends-ai-chip-export-control-package-to-the-president-what-the-export-controls-modernization-act-means-for-your-business",
+      "image": null,
+      "lang": "en",
+      "domain": "international",
+      "summary": "Note juridique sur les implications du MATCH Act, les délais de 60 à 150 jours et l'alignement international obligatoire.",
+      "read_minutes": 5
+    }
+  ],
+  "revue_de_presse": [
+    {
+      "title": "Across the Globe - December 27, 2026",
+      "source": "Council on Foreign Relations",
+      "url": "https://link.cfr.org/public/38735958",
+      "image": null,
+      "lang": "en",
+      "domain": "international",
+      "summary": "Tour d'horizon des pourparlers bilatéraux entre Washington et Moscou sur l'Ukraine et des réactions européennes.",
+      "read_minutes": 3
+    }
+  ],
+  "articles_connexes": [
+    {
+      "date": "2026-10-15",
+      "titre": "Métaux rares : la Chine peut-elle bloquer l'Occident ?",
+      "lien": "Même affrontement stratégique sino-américain portant sur les représailles chinoises par le blocage des métaux critiques."
+    },
+    {
+      "date": "2026-09-21",
+      "titre": "USA-Chine : la trêve commerciale au bord du gouffre",
+      "lien": "Même dynamique de confrontation technologique et tarifaire entre Washington et Pékin."
+    },
+    {
+      "date": "2026-11-19",
+      "titre": "Nvidia : la démission de Jensen Huang fait-elle craquer la bulle de l'IA ?",
+      "lien": "Nvidia au centre des enjeux industriels de puissance de calcul et de régulation géopolitique."
+    }
+  ],
+  "recommandations_redaction": [
+    "Mettre en lumière le caractère bipartisan exceptionnel du vote (331-0 à la Chambre) montrant l'unité totale de Washington contre Pékin.",
+    "Expliquer concrètement au lecteur pourquoi la puissance des puces d'IA conditionne la supériorité militaire et économique de la prochaine décennie.",
+    "Faire le lien avec les éditions précédentes sur les terres rares pour montrer le levier de rétorsion symétrique de la Chine."
+  ]
+}

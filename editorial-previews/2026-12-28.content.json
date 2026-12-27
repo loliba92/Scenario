@@ -1,0 +1,138 @@
+{
+  "h1": "Puces IA : les États-Unis bloquent la Chine",
+  "question_text": "L'Export Controls Modernization Act américain parviendra-t-il à priver la Chine des puces d'IA de pointe d'ici fin 2027 ?",
+  "section_title": "Ce qui attend les puces d'IA",
+  "dek": [
+    "Le Congrès américain a affiché une unité totale face à la Chine. Le Sénat a voté à l'unanimité le 20 décembre 2026, puis la Chambre des représentants a validé le texte le lendemain par <strong>331 voix contre 0</strong>. Ce projet de loi, nommé l'Export Controls Modernization Act of 2026, transforme les simples décrets présidentiels en une loi fédérale permanente. Il interdit de vendre à Pékin les processeurs les plus avancés du monde. Le président américain Donald Trump a confirmé dès le 24 décembre 2026 qu'il promulguerait cette législation sans poser de veto. Pour Washington, l'enjeu consiste à ralentir les progrès technologiques et militaires de son rival géopolitique.",
+    "Pour fabriquer et entraîner une intelligence artificielle moderne, les centres de données utilisent des processeurs graphiques ultra-rapides. La nouvelle loi américaine cible directement ces composants. Elle fixe deux verrous techniques très stricts. D'abord, le score de performance totale de traitement<a class=\"lex-ref\" href=\"#lex-tpp\" aria-label=\"Voir la définition dans le lexique\">*</a> ne doit pas dépasser <strong>21 000 points</strong>. Ensuite, la bande passante mémoire<a class=\"lex-ref\" href=\"#lex-bande-passante-memoire\" aria-label=\"Voir la définition dans le lexique\">*</a> ne doit pas excéder 6 500 gigaoctets par seconde. Ce double plafond place automatiquement sous embargo complet les puces de dernière génération de l'entreprise Nvidia, notamment les modèles Blackwell B200 et B300.",
+    "Ce texte américain ne concerne pas uniquement les entreprises de la Silicon Valley. Il applique aussi des règles d'extraterritorialité<a class=\"lex-ref\" href=\"#lex-extraterritorialite\" aria-label=\"Voir la définition dans le lexique\">*</a> très dures aux partenaires des États-Unis. Les pays alliés qui fabriquent des équipements de lithographie<a class=\"lex-ref\" href=\"#lex-lithographie\" aria-label=\"Voir la définition dans le lexique\">*</a>, indispensables pour graver les puces, doivent aligner leurs propres lois sous <strong>150 jours</strong>. Cela vise en premier lieu l'entreprise néerlandaise ASML et les fabricants japonais de composants. Si ces pays refusent, ils risquent des sanctions financières américaines automatiques. Washington veut ainsi boucher toutes les portes de sortie technologiques vers l'Asie.",
+    "Pour dissuader les intermédiaires de tricher, la législation américaine frappe très fort au portefeuille. Le plafond des sanctions civiles pour violation du contrôle des exportations a été quadruplé. Il passe de 300 000 dollars à <strong>1,2 million de dollars</strong> par infraction constatée, ou quatre fois la valeur financière de la vente illégale. En plus de ces amendes record, la loi impose la mise en place d'audits physiques et de vérifications logicielles régulières. Les fabricants devront désormais vérifier où sont installées leurs puces vendues à l'étranger pour éviter qu'elles ne finissent clandestinement dans des serveurs chinois.",
+    "Face à cette offensive juridique, le ministère du Commerce chinois prépare sa riposte économique. Pékin dénonce une tentative hostile pour freiner son développement industriel et organise déjà l'élargissement de ses restrictions sur les terres rares<a class=\"lex-ref\" href=\"#lex-terres-rares\" aria-label=\"Voir la définition dans le lexique\">*</a> et les métaux stratégiques. La Chine possède un quasi-monopole sur le raffinage de ces minerais indispensables à l'industrie occidentale. Elle pourrait décider de couper les livraisons de gallium et de germanium, des matériaux cruciaux pour fabriquer les composants électroniques américains et européens.",
+    "Malgré la sévérité du texte de loi, bloquer entièrement l'accès chinois au calcul informatique reste très complexe. Les embargos précédents sur les puces A100 et H100 avaient rapidement généré des filières de contrebande via Singapour ou le Moyen-Orient. Par ailleurs, les laboratoires de recherche chinois peuvent encore louer de la puissance de calcul à distance grâce aux services de serveurs en nuage. L'efficacité réelle de ce blocus dépendra donc de la capacité de Washington à surveiller des milliers de transferts numériques d'ici la fin 2027."
+  ],
+  "enjeu_en_clair": {
+    "lead": "Les États-Unis ont voté une loi pour priver définitivement la Chine des puces d'intelligence artificielle les plus puissantes du monde.",
+    "text": "Les puces électroniques de pointe sont devenues le nerf de la guerre moderne. Elles permettent de concevoir des armes intelligentes, de simuler des radars et d'automatiser des industries entières. Washington veut empêcher Pékin d'utiliser cette technologie américaine pour moderniser son armée. Mais la Chine contrôle les métaux indispensables pour fabriquer ces circuits et sait contourner les sanctions. L'affrontement risque de fragmenter le commerce mondial des hautes technologies."
+  },
+  "comprendre_box": [
+    {
+      "lead": "La bande passante mémoire agit comme la largeur d'une autoroute.",
+      "text": "Pour faire fonctionner un modèle d'intelligence artificielle, la puce doit déplacer des milliards de données par seconde entre le processeur et la mémoire. Le seuil de 6 500 Go/s bloque les puces qui calculent trop vite, comme on limiterait le nombre de voies sur une route pour empêcher les camions de circuler rapidement.",
+      "apres_dek_index": 1
+    },
+    {
+      "lead": "L'alignement forcé oblige les alliés à obéir aux mêmes règles.",
+      "text": "Une machine de pointe contient des pièces venues du monde entier. En menaçant de sanctions les entreprises comme le néerlandais ASML sous 150 jours, Washington impose sa loi nationale à ses partenaires pour empêcher que du matériel européen ne remplace le matériel américain en Chine.",
+      "apres_dek_index": 2
+    }
+  ],
+  "list_box": null,
+  "indicators": [
+    {
+      "label": "Seuil d'interdiction TPP",
+      "value": "21 000 points",
+      "delta": "Limite légale de performance entraînant le refus automatique d'exportation vers la Chine"
+    },
+    {
+      "label": "Plafond d'amende civile",
+      "value": "1,2 M$",
+      "delta": "Montant maximal par infraction, quadruplé par rapport au plafond fixé en 2018"
+    }
+  ],
+  "cards": {
+    "favorable": {
+      "pct": 25,
+      "gauge_word": "Peu probable",
+      "h3": "L'embargo strict coupe tout accès à la Chine",
+      "why": [
+        "Les contrôles renforcés et les lourdes amendes bloquent toutes les livraisons. L'alignement imposé aux partenaires sous 150 jours complique fortement les circuits de contrebande."
+      ],
+      "france_line": "Les laboratoires français respectent les règles sans rupture d'approvisionnement en composants.",
+      "france_impact": "favorable"
+    },
+    "stable": {
+      "pct": 55,
+      "gauge_word": "Assez probable",
+      "h3": "La Chine maintient un accès partiel aux puces",
+      "why": [
+        "Les voies de transit régionales et l'accès distant par le cloud évitent l'asphyxie. Les restrictions passées ont montré que les réseaux de redistribution s'adaptent toujours."
+      ],
+      "france_line": "Les entreprises technologiques françaises subissent des contrôles administratifs renforcés sur leurs serveurs.",
+      "france_impact": "degrade"
+    },
+    "degrade": {
+      "pct": 20,
+      "gauge_word": "Peu probable",
+      "h3": "Le contournement massif rend la loi inefficace",
+      "why": [
+        "Les sociétés écrans internationales et la location de serveurs neutralisent le blocus. La surveillance des flux numériques reste trop difficile pour les services douaniers américains."
+      ],
+      "france_line": "L'escalade commerciale bloque les importations européennes de métaux stratégiques chinois.",
+      "france_impact": "degrade"
+    }
+  },
+  "essentiel_box": [
+    "L'Export Controls Modernization Act américain parviendra-t-il à priver la Chine des puces d'IA de pointe d'ici fin 2027 ?",
+    "Le Congrès des États-Unis a voté à l'unanimité au Sénat et par 331 voix à zéro à la Chambre des représentants l'interdiction d'exporter vers la Chine tout processeur dépassant 21 000 points de performance TPP ou 6 500 Go/s de bande passante.",
+    "<strong>Notre réponse :</strong> non, à 75 %. Les restrictions directes arrêtent les ventes officielles de processeurs Nvidia, mais les circuits de transit régionaux et la location de serveurs distants dans le cloud permettent à Pékin de conserver un accès suffisant à la puissance de calcul. Les précédents embargos ont prouvé que les réseaux commerciaux d'Asie s'adaptent très vite aux interdits légaux. <strong>Ce qui nous donnerait tort :</strong> une surveillance absolue de toutes les connexions cloud et un blocage total et sans faille de toutes les réexportations mondiales.",
+    "L'échéance du 20 mai 2027, date limite des 150 jours accordés aux Pays-Bas et au Japon pour aligner officiellement leurs règles d'exportation sur la loi américaine."
+  ],
+  "delta_france": {
+    "kind": "negatif",
+    "score": -0.5,
+    "word": "assez négatif",
+    "text": "Le scénario le plus probable (55 %) impose des audits de sécurité complexes aux entreprises françaises utilisant des puces américaines, tandis que les risques de représailles chinoises menacent l'industrie européenne."
+  },
+  "phrase_a_retenir": "Le Congrès américain a voté par 331 voix contre 0 l'interdiction d'exporter vers la Chine les puces d'intelligence artificielle les plus avancées.",
+  "phrase_a_retenir_stat": "331 voix contre 0",
+  "lexique": [
+    {
+      "slug": "tpp",
+      "terme": "performance totale de traitement",
+      "definition": "Indicateur officiel calculé par les autorités américaines pour mesurer la vitesse de calcul brute d'un processeur."
+    },
+    {
+      "slug": "bande-passante-memoire",
+      "terme": "bande passante mémoire",
+      "definition": "Volume maximal de données numériques qu'une puce électronique peut transférer vers sa mémoire vive en une seconde."
+    },
+    {
+      "slug": "extraterritorialite",
+      "terme": "extraterritorialité",
+      "definition": "Capacité d'une loi nationale à s'appliquer légalement à des entreprises étrangères situées en dehors du pays d'origine."
+    },
+    {
+      "slug": "lithographie",
+      "terme": "lithographie",
+      "definition": "Procédé optique de pointe qui utilise la lumière pour graver des circuits électroniques minuscules sur des galettes de silicium."
+    },
+    {
+      "slug": "terres-rares",
+      "terme": "terres rares",
+      "definition": "Groupe de dix-sept métaux aux propriétés magnétiques uniques, indispensables pour fabriquer des puces, des moteurs et des écrans."
+    }
+  ],
+  "sources_html": [
+    "<a href=\"https://vocemundi.com/fr/la-semaine-treves-des-fetes-en-ukraine-une-cheffe-interimaire-a-lonu-controle-des-puces/\" target=\"_blank\" rel=\"noopener noreferrer\">Voce Mundi — Ukraine, ONU, puces : la revue du 19 au 26 décembre ↗</a>",
+    "<a href=\"https://www.informatiquenews.fr/puces-ia-controle-exportations-tracabilite-gpu-317462\" target=\"_blank\" rel=\"noopener noreferrer\">InformatiqueNews — Puces IA Chine : Blackwell interdits, H200 sous licence ↗</a>",
+    "<a href=\"https://maccus.fr/chip-security-act-senat/\" target=\"_blank\" rel=\"noopener noreferrer\">MACCUS — Le Sénat vote sans opposition le Chip Security Act sur les ventes de puces d'IA à la Chine ↗</a>",
+    "<a href=\"https://www.kelleydrye.com/viewpoints/client-advisories/congress-sends-ai-chip-export-control-package-to-the-president-what-the-export-controls-modernization-act-means-for-your-business\" target=\"_blank\" rel=\"noopener noreferrer\">Kelley Drye & Warren LLP — Congress Sends AI Chip Export Control Package to the President ↗</a>"
+  ],
+  "meta": {
+    "title": "Puces IA : les États-Unis bloquent la Chine — Scénario",
+    "meta_description": "Puces IA : les États-Unis bloquent la Chine 3 scénarios prospectifs pour 2030.",
+    "og_image_alt": "Usine de fabrication de semi-conducteurs et microprocesseurs de pointe sous éclairage industriel",
+    "keywords": [
+      "Chine",
+      "Puces",
+      "Unis"
+    ],
+    "seo_newsarticle_json": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"NewsArticle\",\n  \"mainEntityOfPage\": {\n    \"@type\": \"WebPage\",\n    \"@id\": \"https://lesscenarios.fr/archives/2026-12-28.html\"\n  },\n  \"headline\": \"Puces IA : les États-Unis bloquent la Chine — Scénario\",\n  \"description\": \"Puces IA : les États-Unis bloquent la Chine 3 scénarios prospectifs pour 2030.\",\n  \"image\": [\n    \"https://lesscenarios.fr/assets/social/instagram/2026-12-28.png\"\n  ],\n  \"datePublished\": \"2026-12-28T00:00:00\",\n  \"dateModified\": \"2026-12-28T00:00:00\",\n  \"inLanguage\": \"fr-FR\",\n  \"keywords\": \"Chine, Puces, Unis\",\n  \"author\": {\n    \"@type\": \"Person\",\n    \"name\": \"Olivier Bertrand\"\n  },\n  \"publisher\": {\n    \"@type\": \"Organization\",\n    \"name\": \"Scénario\",\n    \"logo\": {\n      \"@type\": \"ImageObject\",\n      \"url\": \"https://lesscenarios.fr/assets/logo-512.png\",\n      \"width\": 512,\n      \"height\": 512\n    }\n  },\n  \"articleSection\": \"Actualité\"\n}",
+    "seo_breadcrumb_json": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 1,\n      \"name\": \"Scénario\",\n      \"item\": \"https://lesscenarios.fr/\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 2,\n      \"name\": \"Archives\",\n      \"item\": \"https://lesscenarios.fr/archives.html\"\n    },\n    {\n      \"@type\": \"ListItem\",\n      \"position\": 3,\n      \"name\": \"Puces IA : les États-Unis bloquent la Chine\",\n      \"item\": \"https://lesscenarios.fr/archives/2026-12-28.html\"\n    }\n  ]\n}"
+  },
+  "reponse": {
+    "mot": "non",
+    "pct": 75,
+    "raison": "Les restrictions passées ont montré que les filières de redistribution régionales et l'adaptation locale maintiennent toujours un accès effectif aux puces de pointe."
+  }
+}
