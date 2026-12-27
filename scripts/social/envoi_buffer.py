@@ -40,12 +40,12 @@ DECRYPTAGE = "Décryptage"
 CARROUSEL = ROOT / "carrousel.json"
 SITE = "https://lesscenarios.fr/"
 PARIS = ZoneInfo("Europe/Paris")
-VITRINE = [(12, 30), (17, 30)]                   # Instagram et Facebook : une actualité à chacune de ces heures (programme validé par le propriétaire, 25 décembre 2026)
-AVANCE = {(12, 30): dt.timedelta(hours=6), (17, 30): dt.timedelta(hours=3)}      # choisie au passage de 7 h pour midi, de 15 h pour le soir (aucun passage sûr entre 7 h et 13 h)
+VITRINE = [(11, 15), (12, 30), (17, 30), (21, 0)]      # Instagram et Facebook : une actualité à chacune de ces heures (deux le 25 décembre 2026, quatre à la demande du propriétaire le 27)
+AVANCE = {(11, 15): dt.timedelta(hours=5), (12, 30): dt.timedelta(hours=6), (17, 30): dt.timedelta(hours=3), (21, 0): dt.timedelta(hours=3, minutes=30)}      # choisie au passage de 7 h pour midi, de 15 h pour le soir (aucun passage sûr entre 7 h et 13 h)
 RETARD = dt.timedelta(hours=2)                   # rien de choisi à temps : le passage suivant la rattrape, à la prochaine heure libre (26 décembre 2026)
 ATTENTE_MAX = 10                                 # offre gratuite de Buffer : dix publications en attente par réseau
 QUOTA_BAS = 300                                  # et 3 000 appels sur trente jours : alerte quand il en reste moins
-STORIES = [(10, 10), (14, 10), (16, 40), (20, 40)]      # stories de Facebook (demande du propriétaire, 27 décembre 2026) : le scénario, puis des actualités que la page n'a pas montrées
+STORIES = [(10, 10), (14, 10), (16, 40), (20, 40)]      # stories de Facebook et d'Instagram (demandes du propriétaire, 27 décembre 2026) : le scénario, puis des actualités que la page n'a pas montrées
 SANS_APPEL = .892                                       # la part de l'image du scénario au-dessus de cette ligne (1 205 px sur 1 350)
 AVANCE_STORY = dt.timedelta(hours=3, minutes=15)        # choisie au passage qui précède
 HEURES = [(9, 0), (10, 0), (11, 0), (12, 0), (13, 0), (14, 0), (15, 0), (15, 30), (16, 0), (17, 0), (18, 0), (19, 7), (20, 0),
@@ -56,7 +56,8 @@ JOURS_REEL = (0, 2, 4)                           # lundi, mercredi, vendredi : l
 MARGE = dt.timedelta(minutes=5)
 RESEAUX = ("facebook", "threads", "instagram")
 METADONNEES = {"facebook": {"facebook": {"type": "post"}}, "instagram": {"instagram": {"type": "post", "shouldShareToFeed": True}}}
-METADONNEES_STORY = {"facebook": {"facebook": {"type": "story"}}}
+RESEAUX_STORY = ("facebook", "instagram")
+METADONNEES_STORY = {"facebook": {"facebook": {"type": "story"}}, "instagram": {"instagram": {"type": "story", "shouldShareToFeed": False}}}
 RESEAUX_REEL = ("facebook", "instagram")
 METADONNEES_REEL = {"facebook": {"facebook": {"type": "reel"}}, "instagram": {"instagram": {"type": "reel", "shouldShareToFeed": True}}}
 LIMITES = {"facebook": 5000, "threads": 500, "instagram": 2200}
@@ -300,7 +301,7 @@ def vitrine(envois: dict, liste: list[dict], fiches: dict, maintenant: dt.dateti
         deja = next((g for g in envois if g.endswith(suffixe)), None)
         if deja:                                             # déjà choisie : elle ne revient ici que pour un réseau qui l'a refusée
             e = par_guid.get(deja.removesuffix(suffixe))
-        elif -RETARD <= heure - local <= AVANCE[(h, m)]:
+        elif -RETARD <= heure - local <= AVANCE[(h, m)] and not any((h, m) < x <= (local.hour, local.minute) for x in VITRINE):      # deux heures manquées : une seule rattrapée
             libres = [e for e in liste if fiche_de(e).get("phare") and e["quand"].astimezone(PARIS).date() == local.date()
                       and not any(e["guid"] == p["guid"] or fiche_de(e).get("sujet") and fiche_de(e).get("sujet") == fiche_de(p).get("sujet")
                                   or meme_affaire(e["titre"], p["titre"]) for p in prises)
@@ -315,7 +316,7 @@ def vitrine(envois: dict, liste: list[dict], fiches: dict, maintenant: dt.dateti
 
 
 def stories(envois: dict, liste: list[dict], fiches: dict, maintenant: dt.datetime, vitrines: list[dict]) -> list[dict]:
-    """Les stories du jour sur Facebook : le scénario le matin, puis à chaque heure de STORIES une actualité que la page n'a pas reçue
+    """Les stories du jour sur Facebook et Instagram : le scénario le matin, puis à chaque heure de STORIES une actualité que la page n'a pas reçue
     (déjà choisie pour Threads, jamais pour la vitrine). Rien de disponible : pas de story."""
     from reseaux import meme_affaire
     local = maintenant.astimezone(PARIS)
@@ -327,7 +328,9 @@ def stories(envois: dict, liste: list[dict], fiches: dict, maintenant: dt.dateti
     for i, (h, m) in enumerate(STORIES):
         suffixe, heure = f"#story-{local:%Y-%m-%d}-{h}h{m}", local.replace(hour=h, minute=m, second=0, microsecond=0)
         prise = next((g for g in envois if g.endswith(suffixe)), None)
-        if prise and "facebook" not in envois[prise]["reseaux"]:      # à remplacer, ou refusée : la même repart, avec l'image du moment
+        if prise and any(r not in envois[prise]["reseaux"] for r in RESEAUX_STORY):      # à remplacer, ou refusée : la même repart, avec l'image du moment
+            if dt.datetime.fromisoformat(envois[prise]["quand"].replace("Z", "+00:00")) - maintenant < MARGE:
+                continue                       # son heure est passée : jamais une story en retard
             e = next((e for e in liste if e["guid"] == prise.removesuffix(suffixe)), None)
             choix += [{**e, "guid": prise, "story": True, "fixe": envois[prise]["quand"]}] if e else []
             continue
@@ -356,7 +359,7 @@ def envoyer(etat: dict, liste: list[dict], buffer, maintenant: dt.datetime, fich
     fiche_de = lambda e: (fiches or {}).get(e["guid"].removeprefix("reseaux-").split("#")[0], {})
     vitrines = vitrine(envois, liste, fiches or {}, maintenant)
     liste = liste + vitrines + stories(envois, liste, fiches or {}, maintenant, vitrines)
-    permis = {e["guid"]: ("facebook",) if e.get("story") else RESEAUX_REEL if e.get("fixe") else reseaux_de(fiche_de(e), jour) for e in liste}
+    permis = {e["guid"]: RESEAUX_STORY if e.get("story") else RESEAUX_REEL if e.get("fixe") else reseaux_de(fiche_de(e), jour) for e in liste}
     en_attente = lambda r: sum(1 for f in envois.values() if f["reseaux"].get(r, "retirée") != "retirée"
                                and dt.datetime.fromisoformat(f["quand"].replace("Z", "+00:00")) > maintenant)
     nouvelles = [e for e in liste if e["quand"] >= depuis and e["quand"].astimezone(PARIS).date() == jour

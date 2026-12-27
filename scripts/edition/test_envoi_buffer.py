@@ -79,7 +79,7 @@ class EnvoiTest(unittest.TestCase):
         self.assertEqual(etat["envois"]["a"]["quand"], heure)
         self.assertIn("threads", etat["erreurs"][0])
 
-    def test_une_actualite_a_12_h_30_et_une_a_17_h_30_sur_instagram_et_facebook(self):
+    def test_les_actualites_d_instagram_et_facebook_a_heures_fixes(self):
         dix, quinze = (dt.datetime(2026, 12, 24, h, tzinfo=dt.timezone.utc) for h in (9, 14))
         titres = {"a": "Pluies diluviennes à Kinshasa", "b": "Trêve commerciale entre Pékin et Washington", "c": "Séisme majeur au Chili", "d": "Vol de fichiers de journalistes", "e": "Cuba attend une décision américaine"}
         fiches = {k: {"creneau": "matin", "rang": n, "phare": k != "c", "poids": [5 if k == "d" else 4, 20 - n], "sujet": "Chine" if k in "ab" else ""}
@@ -89,14 +89,14 @@ class EnvoiTest(unittest.TestCase):
         liste.append({**self.entree("reseaux-s", self.MATIN), "categorie": b.EDITION, "titre": "Journalistes : que devient le vol de fichiers ?"})
         etat, faux = {"depuis": self.MATIN.isoformat()}, FauxBuffer()
         b.envoyer(etat, liste, faux, self.MATIN, fiches)
-        self.assertEqual([g for g in etat["envois"] if "#2026" in g], ["reseaux-a#2026-12-24-12h30"])       # dès le matin : aucun passage sûr avant midi
+        self.assertEqual([g for g in etat["envois"] if "#2026" in g], ["reseaux-a#2026-12-24-11h15", "reseaux-e#2026-12-24-12h30"])       # dès le matin : aucun passage sûr avant midi
         b.envoyer(etat, liste, faux, dix, fiches)
         b.envoyer(etat, liste, faux, quinze, fiches)
         b.envoyer(etat, liste, faux, quinze, fiches)
         choisies = {g: f for g, f in etat["envois"].items() if "#2026" in g}
-        self.assertEqual({g.split("#")[0]: f["quand"][11:16] for g, f in choisies.items()}, {"reseaux-a": "11:30", "reseaux-e": "16:30"})      # d : le scénario ; b : même sujet
+        self.assertEqual({g.split("#")[0]: f["quand"][11:16] for g, f in choisies.items()}, {"reseaux-a": "10:15", "reseaux-e": "11:30"})      # d : le scénario ; b : même sujet ; plus rien d'inédit à 17 h 30
         self.assertTrue(all(set(f["reseaux"]) == {"facebook", "instagram"} for f in choisies.values()))
-        self.assertEqual(sum(r == "instagram" for r, _ in faux.partis), 3)
+        self.assertEqual(sum(r == "instagram" for r, _ in faux.partis), 6)              # le scénario, deux actualités, trois stories
 
     def test_une_actualite_manquee_est_rattrapee_au_passage_suivant(self):
         """26 décembre 2026 : aucun passage entre 7 h et 13 h, rien n'était parti à 12 h 30."""
@@ -119,17 +119,21 @@ class EnvoiTest(unittest.TestCase):
         fiches = {g[8:]: {"rang": n, "phare": True, "poids": [4, 9 - n]} for n, g in enumerate(titres) if n}
         b.envoyer(etat, liste, faux, self.MATIN, fiches)
         story = lambda: {g.split("#")[0]: (f["quand"][11:16], list(f["reseaux"])) for g, f in etat["envois"].items() if "#story-" in g}
-        self.assertEqual(story(), {"reseaux-s": ("09:10", ["facebook"])})                    # 10 h 10 : le scénario
+        self.assertEqual(story(), {"reseaux-s": ("09:10", ["facebook", "instagram"])})                    # 10 h 10 : le scénario
         b.envoyer(etat, liste, faux, self.MATIN.replace(hour=12), fiches)
-        self.assertEqual(story()["reseaux-b"], ("13:10", ["facebook"]))                      # « a » est déjà sur la page à 12 h 30
+        self.assertEqual(story()["reseaux-c"], ("13:10", ["facebook", "instagram"]))                      # « a » et « b » sont déjà sur la page à 11 h 15 et 12 h 30
         b.envoyer(etat, liste, faux, self.MATIN.replace(hour=14), fiches)
-        self.assertNotIn("reseaux-b#2026-12-24-17h30", etat["envois"])                       # montrée en story : pas reprise sur la page
+        self.assertNotIn("reseaux-c#2026-12-24-17h30", etat["envois"])                       # montrée en story : pas reprise sur la page
         self.assertEqual(sum(g.startswith("reseaux-a#") for g in etat["envois"]), 1)
-        self.assertEqual(len(story()), 2)                                                    # « c » est pour la page : plus rien d'inédit à 16 h 40
-        cle = next(g for g in etat["envois"] if g.startswith("reseaux-b#story-"))
+        self.assertEqual(len(story()), 2)                                                    # plus rien d'inédit à 16 h 40
+        cle = next(g for g in etat["envois"] if g.startswith("reseaux-c#story-"))
         etat["envois"][cle]["reseaux"] = {}                                                  # retirée pour être remplacée (27 décembre 2026 : elle ne revenait pas)
         b.envoyer(etat, liste, faux, self.MATIN.replace(hour=12, minute=0), fiches)
-        self.assertEqual(story()["reseaux-b"], ("13:10", ["facebook"]))                      # même nouvelle, même heure
+        self.assertEqual(story()["reseaux-c"], ("13:10", ["facebook", "instagram"]))                      # même nouvelle, même heure
+        etat["envois"][cle]["reseaux"].pop("instagram")
+        n = len(faux.partis)
+        b.envoyer(etat, liste, faux, self.MATIN.replace(hour=13, minute=20), fiches)
+        self.assertEqual(len(faux.partis), n)                                                # son heure est passée : jamais une story en retard
         n = len(faux.partis)
         b.envoyer(etat, liste, faux, self.MATIN.replace(hour=14, minute=9), fiches)
         self.assertEqual(len(faux.partis), n)
@@ -146,7 +150,7 @@ class EnvoiTest(unittest.TestCase):
         fiches = {str(n): {"creneau": "matin", "rang": n} for n in range(14)}
         self.assertEqual(b.envoyer(etat, liste, faux, self.MATIN, fiches), 10)
         self.assertEqual(b.envoyer(etat, liste, faux, self.MATIN, fiches), 0)
-        self.assertEqual(b.envoyer(etat, liste, faux, self.MATIN + dt.timedelta(hours=5), fiches), 5)         # quatre actualités et une story
+        self.assertEqual(b.envoyer(etat, liste, faux, self.MATIN + dt.timedelta(hours=5), fiches), 6)         # quatre actualités et une story sur deux réseaux
 
     def test_le_decryptage_va_la_ou_le_sujet_n_est_pas_passe(self):
         """26 décembre 2026 : un sujet passé sur Threads seul bloquait l'article sur Instagram et Facebook."""
@@ -156,7 +160,7 @@ class EnvoiTest(unittest.TestCase):
         treize = dt.datetime(2026, 12, 24, 12, 5, tzinfo=dt.timezone.utc)
         envois = {"x": {"quand": "2026-12-24T13:00:00Z", "reseaux": {"instagram": "1"}}}
         self.assertEqual(b.heure_decryptage(treize, envois), "2026-12-24T14:00:00Z")          # à une heure de 14 h et de 17 h 30
-        self.assertEqual(b.heure_decryptage(treize.replace(hour=16), envois), "2026-12-24T20:00:00Z")      # jamais collé à la météo du soir
+        self.assertEqual(b.heure_decryptage(treize.replace(hour=16), envois), "2026-12-24T21:00:00Z")      # jamais collé à la météo du soir, ni à l'actualité de 21 h
 
     def test_threads_garde_tout(self):
         jeudi, vendredi = dt.date(2026, 12, 24), dt.date(2026, 12, 25)
@@ -170,7 +174,7 @@ class EnvoiTest(unittest.TestCase):
         etat, faux = {"depuis": self.MATIN.isoformat()}, FauxBuffer()
         liste = [self.entree("reseaux-a", self.MATIN), {**self.entree("reseaux-b", self.MATIN), "categorie": b.EDITION}]
         fiches = {"a": {"creneau": "matin", "rang": 0}, "b": {"creneau": "edition"}}
-        self.assertEqual(b.envoyer(etat, liste, faux, self.MATIN, fiches), 5)          # dont la story du scénario
+        self.assertEqual(b.envoyer(etat, liste, faux, self.MATIN, fiches), 6)          # dont la story du scénario, sur deux réseaux
         self.assertEqual(etat["envois"]["reseaux-b"]["quand"], "2026-12-24T08:00:00Z")          # 9 h à Paris
         self.assertEqual(etat["envois"]["reseaux-a"]["reseaux"], {"threads": "threads-1"})
         self.assertEqual(b.envoyer(etat, liste, faux, self.MATIN, fiches), 0)
