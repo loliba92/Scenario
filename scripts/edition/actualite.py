@@ -781,6 +781,15 @@ def _titre_fidele(nouveau: str, it: dict) -> bool:
     return not chiffres and casse and all(n[:5] in connu for n in noms)
 
 
+DOUTE = re.compile(r"suspect|soupconn|accus|presum|probabl|possibl|aurai")
+
+
+def _doute_perdu(nouveau: str, ancien: str) -> bool:
+    """« Suspecté d'avoir commandité » ne devient pas « interpellé pour avoir commandité » (27 décembre 2026) : si l'ancien titre porte un
+    doute ou une présomption d'innocence, le nouveau en porte un aussi. Contrôle fixe : le relecteur factuel laissait passer."""
+    return bool(DOUTE.search(norm(ancien))) and not DOUTE.search(norm(nouveau))
+
+
 def relire_titres(donnees: dict, appel=None, journal=print) -> int:
     """Une relecture consacrée aux seuls titres (demande du propriétaire, 25 décembre 2026 : « nous présentons des faits, pas des phrases globales »).
     La relecture des faits, qui vérifie tout à la fois, laissait passer les généralités et le style télégraphique. Chaque titre n'est relu qu'une
@@ -818,7 +827,7 @@ def relire_titres(donnees: dict, appel=None, journal=print) -> int:
                 continue
             for cle, source, maxi in (("titre_fr", "titre", 115), ("titre_court", "titre_court", 75)):
                 t = re.sub(r"\s+", " ", str(e.get(source) or "")).strip().rstrip(".")
-                if 12 <= len(t) <= maxi and t != it.get(cle) and _titre_fidele(t, it):
+                if 12 <= len(t) <= maxi and t != it.get(cle) and _titre_fidele(t, it) and not _doute_perdu(t, fiche["titre_fr"]):
                     it[cle] = t
             s = re.sub(r"\s+", " ", str(e.get("sous_titre") or "")).strip()
             s += "" if not s or s[-1] in ".!?»…" else "."
@@ -846,6 +855,8 @@ def relire_titres(donnees: dict, appel=None, journal=print) -> int:
             for cle, cles in ((f"{it['id']}#titre", ("titre_fr", "titre_court")), (f"{it['id']}#sous-titre", ("en_clair",))):
                 if cle in surs and cle in essais:
                     it.update({c: essais[cle][c] for c in cles if essais[cle].get(c)})
+            if it.get("titre_fr") and it.get("en_clair") and not sans_redite(it["titre_fr"], it["en_clair"]) and sans_redite(avant[0], it["en_clair"]):
+                it["titre_fr"], it["titre_court"] = avant[:2]      # le nouveau titre a pris au sous-titre tout ce qu'il apprenait : l'ancien couple reste
             if it.get("titre_fr") and it.get("en_clair"):          # dernier filet, sans modèle : une première phrase qui répète le titre s'en va
                 it["en_clair"] = sans_redite(it["titre_fr"], it["en_clair"]) or it["en_clair"]
             it.pop("sans_fait", None)
