@@ -675,12 +675,12 @@
     ]
    },
    "sur": 10,
-   "inquietent": 33,
+   "inquietent": 32,
    "rassurent": 21,
    "temps": [
     11,
-    22,
     21,
+    22,
     21,
     0
    ],
@@ -739,9 +739,9 @@
    "variation": -1
   },
   "2026-12-26": {
-   "score": 29,
+   "score": 28,
    "etiquette": "Inquiétant",
-   "nb": 37,
+   "nb": 35,
    "cote": "off",
    "facteurs": [
     {
@@ -749,27 +749,27 @@
      "titre": "Au Tchad, une attaque de Boko Haram tue 56 militaires et en blesse 150",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 14
+     "part": 15
     },
     {
      "id": "at-least-20-dead-as-nigeria-suffers-second-christmas-crush-i",
-     "titre": "Nigeria : au moins 20 femmes tuées dans une bousculade lors d'une distribution alimentaire de Noël",
+     "titre": "Nigeria : des bousculades lors de distributions de Noël font plusieurs dizaines de morts",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 10
+     "part": 12
     },
     {
      "id": "ukraine-guterres-appelle-a-transformer-la-treve-de-noel-en-c",
      "titre": "Le chef de l'ONU appelle à transformer la trêve de Noël en cessez-le-feu",
      "sens": "on",
      "facteur": "avis du modèle",
-     "part": 3
+     "part": 4
     }
    ],
    "cotes": {
     "off": [
      "Au Tchad, une attaque de Boko Haram tue 56 militaires et en blesse 150",
-     "Nigeria : au moins 20 femmes tuées dans une bousculade lors d'une distribution alimentaire de Noël",
+     "Nigeria : des bousculades lors de distributions de Noël font plusieurs dizaines de morts",
      "Bébés défenestrés à Pantin : le suspect mis en examen pour meurtre et placé en détention"
     ],
     "on": [
@@ -779,21 +779,21 @@
     ]
    },
    "sur": 10,
-   "inquietent": 18,
+   "inquietent": 17,
    "rassurent": 3,
    "temps": [
     7,
-    11,
-    16,
+    10,
+    15,
     3,
     0
    ],
-   "variation": -11
+   "variation": -12
   },
   "2026-12-27": {
-   "score": 23,
+   "score": 24,
    "etiquette": "Inquiétant",
-   "nb": 60,
+   "nb": 56,
    "cote": "off",
    "facteurs": [
     {
@@ -801,18 +801,18 @@
      "titre": "Le Hezbollah confirme la mort de son chef militaire dans une frappe israélienne près de Beyrouth",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 6
     },
     {
      "id": "donald-tusk-annonce-qu-un-drone-probablement-russe-a-viole-l",
      "titre": "Un drone russe s'écrase dans le sud-est de la Pologne",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 6
     },
     {
-     "id": "ignazio-cassis-annonce-un-accord-sur-la-presidence-de-l-osce",
-     "titre": "Un accord trouvé sur les prochaines présidences de l'OSCE pour quatre ans",
+     "id": "japanese-scientists-discover-a-powerful-anti-aging-compound-",
+     "titre": "Des scientifiques japonais découvrent une molécule anti-âge dans l'ail vieilli",
      "sens": "on",
      "facteur": "avis du modèle",
      "part": 0
@@ -822,23 +822,24 @@
     "off": [
      "Le Hezbollah confirme la mort de son chef militaire dans une frappe israélienne près de Beyrouth",
      "Un drone russe s'écrase dans le sud-est de la Pologne",
-     "Les États-Unis déploient des avions et un navire de guerre près de Cuba"
+     "L'épidémie d'Ebola a fait plus de 7 000 morts en République démocratique du Congo"
     ],
     "on": [
+     "Des scientifiques japonais découvrent une molécule anti-âge dans l'ail vieilli",
      "Un accord trouvé sur les prochaines présidences de l'OSCE pour quatre ans"
     ]
    },
    "sur": 10,
-   "inquietent": 43,
-   "rassurent": 1,
+   "inquietent": 41,
+   "rassurent": 2,
    "temps": [
-    17,
-    26,
-    16,
-    1,
+    14,
+    27,
+    13,
+    2,
     0
    ],
-   "variation": -6
+   "variation": -4
   }
  }
 }
