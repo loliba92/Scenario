@@ -791,55 +791,56 @@
    "variation": -12
   },
   "2026-12-27": {
-   "score": 24,
+   "score": 26,
    "etiquette": "Inquiétant",
-   "nb": 56,
+   "nb": 37,
    "cote": "off",
    "facteurs": [
     {
+     "id": "sheikh-hasina-has-finalised-date-route-of-her-bangladesh-hom",
+     "titre": "L’ex-première ministre du Bangladesh Sheikh Hasina prévoit de rentrer d’exil",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 6
+    },
+    {
      "id": "le-hezbollah-confirme-la-mort-de-son-chef-militaire-dans-une",
-     "titre": "Le Hezbollah confirme la mort de son chef militaire dans une frappe israélienne près de Beyrouth",
+     "titre": "Le Hezbollah confirme la mort de son chef militaire dans une frappe israélienne",
      "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 6
+     "facteur": "bombard, frappe",
+     "part": 9
     },
     {
-     "id": "donald-tusk-annonce-qu-un-drone-probablement-russe-a-viole-l",
-     "titre": "Un drone russe s'écrase dans le sud-est de la Pologne",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 6
-    },
-    {
-     "id": "japanese-scientists-discover-a-powerful-anti-aging-compound-",
-     "titre": "Des scientifiques japonais découvrent une molécule anti-âge dans l'ail vieilli",
+     "id": "la-reprise-du-trafic-du-rer-b-interrompu-au-sud-de-paris-apr",
+     "titre": "La reprise du trafic du RER B au sud de Paris repoussée sans date après un incendie",
      "sens": "on",
-     "facteur": "avis du modèle",
-     "part": 0
+     "facteur": "reprise",
+     "part": 1
     }
    ],
    "cotes": {
     "off": [
-     "Le Hezbollah confirme la mort de son chef militaire dans une frappe israélienne près de Beyrouth",
-     "Un drone russe s'écrase dans le sud-est de la Pologne",
-     "L'épidémie d'Ebola a fait plus de 7 000 morts en République démocratique du Congo"
+     "L’ex-première ministre du Bangladesh Sheikh Hasina prévoit de rentrer d’exil",
+     "Le Hezbollah confirme la mort de son chef militaire dans une frappe israélienne",
+     "Bébés défenestrés à Pantin : le suspect mis en examen pour meurtre et placé en détention"
     ],
     "on": [
-     "Des scientifiques japonais découvrent une molécule anti-âge dans l'ail vieilli",
-     "Un accord trouvé sur les prochaines présidences de l'OSCE pour quatre ans"
+     "La reprise du trafic du RER B au sud de Paris repoussée sans date après un incendie",
+     "Samu-Urgences de France alerte sur le manque de lits et la hausse des appels",
+     "Un groupe chinois de régulation boursière appelle à une aide coordonnée pour stabiliser la Bourse"
     ]
    },
    "sur": 10,
-   "inquietent": 41,
-   "rassurent": 2,
+   "inquietent": 24,
+   "rassurent": 4,
    "temps": [
-    14,
-    27,
-    13,
-    2,
+    6,
+    18,
+    9,
+    4,
     0
    ],
-   "variation": -4
+   "variation": -2
   }
  }
 }

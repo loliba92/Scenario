@@ -141,26 +141,17 @@
     "note": 2,
     "image": "https://www.franceinfo.fr/pictures/lWnvM33escx2sbZkXKtAjFpxw_o/0x0:2560x1440/432x243/filters:format(jpg)/2026/12/27/6b311095bf7b4773963975.jpg",
     "image_source": "France Info",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Deux astronautes de l'ISS effectuent une sortie spatiale pour réparer le système de refroidissement",
-    "en_clair": "Après une première tentative de six heures la veille de Noël, Anil Meson et Joshua Kutryk poursuivent leurs essais. Le blocage d'un dispositif de fixation a empêché la fin de la réparation du module de pompe.",
-    "titre_court": "Deux astronautes de l'ISS sortent dans l'espace pour une réparation",
-    "titre_relu": "b69d411cc7",
-    "ancien_relu": "Deux astronautes de l'ISS effectuent une sortie spatiale pou",
+    "titre_fr": "Deux astronautes de l'ISS tentent à nouveau de réparer le système de refroidissement",
+    "titre_relu": "c12dab9468",
     "zone": "international",
     "classe": 1,
-    "coherence": "c1e5898ebcb2",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 48
-    },
-    "theme_v": 3,
     "theme": "Espace et astronomie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
+    "en_clair": "« Tout ce qu’on veut pour Noël, c’est un nouveau module de pompe », a plaisanté l’un de leurs collègues avant la sortie des astronautes dans le vide spatial, jeudi.",
+    "resume_source": true
    },
    {
     "id": "guerre-en-ukraine-un-drone-tres-probablement-russe-s-ecrase-",
@@ -217,18 +208,16 @@
     "image": "https://static-content.rtbf.be/article/image/770x433/1/8/7/4708c7ca29487b3c0e6e421994ca0407.jpg",
     "image_source": "RTBF (Belgique)",
     "titre_fr": "Un drone très probablement russe s'écrase en Pologne, selon le ministre de la Défense",
+    "titre_court": "Un drone probablement russe s'écrase dans un champ en Pologne",
+    "en_clair": "L'engin est tombé près du village de Mietkie-Kolonia, à une vingtaine de kilomètres de la frontière ukrainienne. Le ministre polonais de la Défense affirme que le drone a été perturbé par l'armée ukrainienne.",
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele",
     "titre_relu": "51022a3a51",
     "zone": "international",
     "classe": 1,
-    "theme": "Ukraine et Russie",
-    "theme_origine": "modele",
-    "theme_v": 3,
     "doublon_de": "donald-tusk-annonce-qu-un-drone-probablement-russe-a-viole-l",
     "importance": "haute",
-    "une": false,
-    "en_clair": "L'engin est tombé près du village de Mietkie-Kolonia, à une vingtaine de kilomètres de la frontière ukrainienne. Le ministre polonais de la Défense affirme que le drone a été perturbé par l'armée ukrainienne.",
-    "titre_court": "Un drone probablement russe s'écrase dans un champ en Pologne",
-    "coherence": "3d7173a04f33"
+    "une": false
    },
    {
     "id": "pakistan-bans-al-jazeera-from-operating-in-country-in-move-t",
@@ -241,8 +230,6 @@
      "BBC",
      "Hindustan Times",
      "NDTV",
-     "New York Times",
-     "The Globe and Mail",
      "The Guardian",
      "The Hindu"
     ],
@@ -270,11 +257,7 @@
      "https://www.aljazeera.com/news/2026/12/27/why-sheikh-hasina-wants-to-return-to-bangladesh-despite-a-death-sentence?traffic_source=rss",
      "https://www.thehindu.com/news/national/sheikh-hasina-to-arrive-in-kolkata-bangladesh-return-security-updates/article71861428.ece",
      "https://www.hindustantimes.com/world-news/us-warns-citizens-in-bangladesh-of-ieds-urges-caution-ahead-of-sheikh-hasina-planned-return-101798373256861.html",
-     "https://www.ndtv.com/world-news/sheikh-hasina-return-bangladesh-live-updates-awami-league-india-bangladesh-border-dhaka-news-12518197#publisher=newsstand",
-     "https://www.nytimes.com/2026/12/26/world/asia/pakistan-al-jazeera-islamabad-bureau-closed.html",
-     "https://www.aljazeera.com/video/newsfeed/2026/12/26/al-jazeera-responds-to-pakistans-closure-of-its-islamabad-bureau?traffic_source=rss",
-     "https://www.thehindu.com/news/international/pakistan-closes-al-jazeeras-islamabad-bureau-over-regulatory-issues/article71857593.ece",
-     "https://www.theglobeandmail.com/world/article-pakistan-shuts-down-al-jazeera-operations-over-coverage-of-barrick/"
+     "https://www.ndtv.com/world-news/sheikh-hasina-return-bangladesh-live-updates-awami-league-india-bangladesh-border-dhaka-news-12518197#publisher=newsstand"
     ],
     "extraits": [
      "Islamabad bureau closure comes after government anger over broadcaster’s reporting of separatist attack on mining project that killed eight Al Jazeera has said the Pakistani government has closed down its bureau in Islam",
@@ -291,25 +274,16 @@
     "note": 2,
     "image": "https://i.guim.co.uk/img/media/2f5e81fa11dcca25d74843fe33dc58f1768158b3/332_0_1666_1333/master/1666.jpg?width=140&quality=85&auto=format&fit=max&s=a1ace5de71a05b29e91910fa6e36a5e3",
     "image_source": "The Guardian",
-    "importance": "haute",
-    "une": false,
-    "titre_fr": "Le Pakistan ferme le bureau d'Al Jazeera et interdit à la chaîne d'opérer dans le pays",
-    "en_clair": "Le gouvernement pakistanais a ordonné la fermeture du bureau d'Islamabad après un reportage sur une attaque séparatiste contre un projet minier. La chaîne qatarie dénonce une décision qui menace la liberté de la presse.",
-    "titre_court": "Le Pakistan interdit à la chaîne Al Jazeera d'opérer sur son sol",
-    "titre_relu": "91e7c21012",
+    "titre_fr": "Le Pakistan ferme le bureau d'Al Jazeera après un reportage sur une attaque",
+    "titre_court": "Le Pakistan interdit Al Jazeera sur son sol",
+    "en_clair": "La chaîne qatarie dénonce une décision qui menace la liberté de la presse. Le gouvernement pakistanais s'est offusqué du traitement d'une attaque séparatiste contre un projet minier.",
+    "theme": "Asie",
+    "theme_origine": "modele",
+    "titre_relu": "0808961862",
     "zone": "international",
     "classe": 1,
-    "coherence": "3946a2aaca33",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 36
-    },
-    "theme_v": 3,
-    "theme": "Asie",
-    "theme_origine": "modele"
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "plus-de-7000-personnes-sont-mortes-au-congo-lors-de-la-derni",
@@ -367,20 +341,17 @@
     "note": 4,
     "image": "https://img.lemde.fr/2026/12/25/321/0/5472/2736/644/322/60/0/1feafba_ftp-1-3fijej4fq0kf-2026-12-25t122207z-132306580-rc2depa1r985-rtrmadp-3-health-ebola-congo-christmas.JPG",
     "image_source": "Le Monde",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Épidémie d'Ebola en RDC : plus de 7 000 morts, selon un bilan du gouvernement",
-    "en_clair": "Il s'agit de l'épidémie la plus meurtrière jamais enregistrée dans le pays, avec 14 000 cas confirmés. Le directeur général de l'OMS affirme que la paix est nécessaire pour mettre fin à la maladie.",
     "titre_court": "L'épidémie d'Ebola en RDC a fait plus de 7 000 morts",
+    "en_clair": "Il s'agit de l'épidémie la plus meurtrière jamais enregistrée dans le pays, avec 14 000 cas confirmés. Le directeur général de l'OMS affirme que la paix est nécessaire pour mettre fin à la maladie.",
+    "theme": "Épidémie Ebola en RDC",
+    "theme_origine": "modele",
     "titre_relu": "7a8c04419b",
-    "ancien_relu": "Épidémie d'Ebola en RDC : plus de 7 000 morts, selon un bila",
     "zone": "international",
     "classe": 1,
-    "coherence": "964080fd9bce",
     "doublon_de": "l-epidemie-d-ebola-a-fait-plus-de-7000-morts-en-republique-d",
-    "theme_v": 3,
-    "theme": "Épidémie Ebola en RDC",
-    "theme_origine": "modele"
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "apres-un-probable-missile-un-avion-militaire-russe-aurait-vi",
@@ -414,6 +385,11 @@
       "source": "France 24",
       "url": "https://www.france24.com/fr/vid%C3%A9o/20261226-la-finlande-suspecte-une-nouvelle-violation-russe-de-son-espace-a%C3%A9rien",
       "titre": "La Finlande suspecte une nouvelle violation russe de son espace aérien"
+     },
+     {
+      "source": "France 24",
+      "url": "https://www.france24.com/fr/europe/20261226-ukraine-en-direct-kiev-cibl%C3%A9e-frappes-russes-apr%C3%A8s-tr%C3%AAve-no%C3%ABl",
+      "titre": "Guerre en Ukraine : la Pologne annonce qu'un drone russe a violé son espace aérien"
      }
     ],
     "a_lire": [
@@ -459,8 +435,8 @@
     "doublon_de": "finlande-l-engin-volant-abattu-mercredi-etait-probablement-u",
     "importance": "haute",
     "une": false,
-    "en_clair": "L'incident aurait eu lieu vendredi soir au large de Porvoo, en mer Baltique, selon le ministère finlandais de la Défense. La Pologne a également annoncé qu'un drone russe avait violé son espace aérien samedi.",
-    "coherence": "391656eb6116"
+    "en_clair": "Un avion militaire russe est soupçonné d'avoir violé l'espace aérien de Finlande vendredi soir au large de Porvoo, en mer Baltique, a déclaré le ministère de la Défense du pays nordique dans un communiqué.",
+    "resume_source": true
    },
    {
     "id": "le-bhv-marais-ferme-definitivement-ce-dimanche-apres-170-ans",
@@ -475,7 +451,13 @@
      "Le Monde",
      "Nations unies"
     ],
-    "liens": [],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/economie/article/2026/12/26/la-reprise-du-trafic-du-rer-b-interrompu-au-sud-de-paris-apres-un-incendie-repoussee-a-une-date-indeterminee_6825521_3234.html",
+      "titre": "La reprise du trafic du RER B, interrompu au sud de Paris après un incendie, repoussée à une date indéterminée"
+     }
+    ],
     "a_lire": [
      "https://www.lemonde.fr/economie/article/2026/12/26/la-reprise-du-trafic-du-rer-b-interrompu-au-sud-de-paris-apres-un-incendie-repoussee-a-une-date-indeterminee_6825521_3234.html",
      "https://www.20minutes.fr/societe/4272159-20261226-date-reprise-trafic-rer-b-sud-paris-encore-incertaine?at_medium=display&at_campaign=149",
@@ -485,7 +467,9 @@
      "https://www.bfmtv.com/economie/le-bhv-marais-et-le-bhv-parly-2-fermeront-definitivement-le-27-decembre_AD-202612240496.html",
      "https://www.bfmtv.com/economie/le-bhv-marais-et-le-bhv-parly-2-fermeront-definitivement-le-27-decembre_AD-202612240496.html"
     ],
-    "extraits": [],
+    "extraits": [
+     "La RATP avait prévenu, mercredi, que le trafic pourrait reprendre au plus tôt le 28 décembre sur cette portion qui compte sept gares actuellement non desservies en train, dans les Hauts-de-Seine et en Essonne."
+    ],
     "contexte": "",
     "recent": "2026-12-27T08:21:25+00:00",
     "date": "2026-12-27",
@@ -494,18 +478,18 @@
      "raison": "fait"
     },
     "note": 1,
-    "importance": "haute",
-    "une": false,
+    "image": "https://img.lemde.fr/2025/07/30/108/0/6000/3000/644/322/60/0/4c7934d_ftp-import-images-1-5i2fvw3wzxud-5531908-01-06.jpg",
+    "image_source": "Le Monde",
     "titre_fr": "Le BHV Marais ferme définitivement ce dimanche après 170 ans d'existence",
-    "en_clair": null,
-    "titre_court": "Le BHV Marais ferme définitivement ce dimanche",
     "titre_relu": "0a7be73fe0",
     "zone": "france",
     "classe": 1,
-    "incoherent": "L'article proposé parle d'un incendie et de la reprise du RER B, pas de la fermeture du BHV.",
-    "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "incoherent": "L'article proposé parle d'un incendie et de la reprise du RER B, pas de la fermeture du BHV.",
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "en-serbie-une-presidentielle-sans-suspense-mais-un-premier-t",
@@ -585,8 +569,8 @@
     "note": 4,
     "image": "https://s.france24.com/media/display/1e819226-01df-11f2-a95d-c96e65c7c051/w:1024/p:16x9/2026-12-27T075534Z-2007746649-RC27GPAG67W2-RTRMADP-3-SERBIA-ELECTION-PRESIDENT.jpg",
     "image_source": "France 24",
-    "titre_fr": "Les Serbes votent pour une élection présidentielle après une explosion meurtrière",
-    "titre_relu": "e770d7c689",
+    "titre_fr": "Les Serbes votent pour une présidentielle après une explosion meurtrière dans une usine",
+    "titre_relu": "b3922ba6bb",
     "zone": "international",
     "classe": 1,
     "theme": "",
@@ -594,17 +578,8 @@
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "en_clair": "Le scrutin intervient après l'explosion survenue ce mois-ci dans une usine d'explosifs près de Belgrade. Ce vote est un premier test pour le mouvement étudiant, majoritaire au Parlement depuis octobre.",
-    "titre_court": "Les Serbes élisent leur président après une explosion dans une usine",
-    "ancien_relu": "Les Serbes votent pour une élection présidentielle après une",
-    "coherence": "8e3c0969919c",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 92
-    }
+    "en_clair": "Les Serbes sont ⁠appelés aux urnes ​dimanche pour une élection présidentielle qui intervient après l'explosion meurtrière survenue ce mois-ci dans une ​usine d'explosifs près de Belgrade.",
+    "resume_source": true
    },
    {
     "id": "ousted-pm-hasina-faces-arrest-if-she-returns-bangladesh-pros",
@@ -674,13 +649,15 @@
      "raison": "stock"
     },
     "note": 4,
-    "importance": "haute",
-    "une": false,
     "titre_fr": "L’ex-Première ministre Hasina risque une arrestation si elle revient, déclare un procureur bangladais",
     "titre_relu": "60e6d78606",
-    "ancien_relu": "L’ex-Première ministre Hasina risque une arrestation si elle",
     "zone": "international",
     "classe": 1,
+    "theme": "Asie",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -688,9 +665,6 @@
      "force": 2,
      "importance": 60
     },
-    "theme_v": 3,
-    "theme": "Asie",
-    "theme_origine": "modele",
     "image": "https://i.guim.co.uk/img/media/99f1653edf3b97b1bed4d2f8ae16617707ada48f/708_986_2005_1605/master/2005.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=3762109ac28dfda36d271438f887ebbf",
     "image_source": "The Guardian"
    },
@@ -774,19 +748,17 @@
     "note": 5,
     "image": "https://img.lemde.fr/2026/12/26/500/0/6000/3000/644/322/60/0/c66147d_ftp-1-yd1flem5uyhf-d3f9401296f1415abeb224ab9b55b0f3-0-0318308dfe4a4765b6824a4b41722dd8.jpg",
     "image_source": "Le Monde",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Israël tue le chef militaire du Hezbollah au Liban, le président Aoun dénonce une escalade",
-    "en_clair": "Bilal Abou Issa, 55 ans, commandait la branche armée du Hezbollah depuis 2025. Le président libanais fustige une série de violations israéliennes de l'accord-cadre conclu sous l'égide des Nations unies.",
     "titre_court": "Israël tue le chef militaire du Hezbollah dans un bombardement au Liban",
+    "en_clair": "Bilal Abou Issa, 55 ans, commandait la branche armée du Hezbollah depuis 2025. Le président libanais fustige une série de violations israéliennes de l'accord-cadre conclu sous l'égide des Nations unies.",
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
     "titre_relu": "196823c22b",
     "zone": "international",
     "classe": 1,
-    "coherence": "a55684aee53d",
     "doublon_de": "le-hezbollah-confirme-la-mort-de-son-chef-militaire-dans-une",
-    "theme_v": 3,
-    "theme": "Proche-Orient",
-    "theme_origine": "modele"
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "drame-au-cameroun-au-moins-neuf-morts-dans-une-bousculade-av",
@@ -812,7 +784,23 @@
      "South China Morning Post",
      "The Hindu"
     ],
-    "liens": [],
+    "liens": [
+     {
+      "source": "Deutsche Welle",
+      "url": "https://www.dw.com/en/four-killed-in-helicopter-crash-in-nepal/a-80299941?maca=en-rss-en-all-1573-rdf",
+      "titre": "Four killed in helicopter crash in Nepal"
+     },
+     {
+      "source": "South China Morning Post",
+      "url": "https://www.scmp.com/news/asia/south-asia/article/3379459/nepal-helicopter-crash-kills-4",
+      "titre": "Nepal helicopter crash kills 4"
+     },
+     {
+      "source": "The Hindu",
+      "url": "https://www.thehindu.com/news/international/nepal-helicopter-accident-updates/article71861507.ece",
+      "titre": "At least four killed as Simrik Air helicopter crashes in Nepal’s Dolakha"
+     }
+    ],
     "a_lire": [
      "https://www.dw.com/en/four-killed-in-helicopter-crash-in-nepal/a-80299941?maca=en-rss-en-all-1573-rdf",
      "https://www.scmp.com/news/asia/south-asia/article/3379459/nepal-helicopter-crash-kills-4",
@@ -827,7 +815,11 @@
      "https://www.france24.com/fr/vid%C3%A9o/20261227-cameroun-au-moins-neuf-morts-dans-une-bousculade-avant-un-concert",
      "https://www.rfi.fr/fr/musique/20261227-cameroun-plusieurs-morts-dans-un-mouvement-de-foule-avant-un-concert-du-rappeur-fran%C3%A7ais-tiakola"
     ],
-    "extraits": [],
+    "extraits": [
+     "A helicopter carrying equipment for a hydropower project crashed in Nepal's northern Dolakha district, killing all four people on board.",
+     "A helicopter crashed in eastern Nepal on Sunday, killing all four people aboard, including the pilot, police said. Nepal has a woeful track record on aviation safety and the Himalayan republic has suffered a spate of dea",
+     "The helicopter, bearing call sign 9N-AKD, reportedly struck a cable bridge connecting Lamabagar with Riku in Gaurishankar Rural Municipality before crashing. The exact circumstances of the accident have not been establis"
+    ],
     "contexte": "",
     "recent": "2026-12-27T14:48:15+01:00",
     "date": "2026-12-27",
@@ -836,19 +828,18 @@
      "raison": "fait"
     },
     "note": 1,
-    "importance": "haute",
-    "une": false,
+    "image": "https://th-i.thgim.com/public/incoming/dew81l/article71861510.ece/alternates/LANDSCAPE_1200/nepal.jpg",
+    "image_source": "The Hindu",
     "titre_fr": "Cameroun : au moins neuf morts dans une bousculade avant un concert du rappeur Tiakola",
-    "en_clair": null,
-    "titre_court": "Neuf morts dans une bousculade avant un concert au Cameroun",
     "titre_relu": "a949a2e732",
-    "ancien_relu": "Cameroun : au moins neuf morts dans une bousculade avant un ",
     "zone": "international",
     "classe": 1,
-    "incoherent": "Tous les articles proposés parlent d'un crash d'hélicoptère au Népal, pas de la bousculade au Cameroun.",
-    "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "incoherent": "Tous les articles proposés parlent d'un crash d'hélicoptère au Népal, pas de la bousculade au Cameroun.",
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "crowd-crushes-at-christmas-charity-events-kill-dozens-in-nig",
@@ -909,19 +900,17 @@
     "note": 2,
     "image": "https://th-i.thgim.com/public/incoming/itt4u3/article71858330.ece/alternates/LANDSCAPE_1200/2026-12-25T202707Z_1781159866_RC28FPARV4W8_RTRMADP_3_NIGERIA-ACCIDENT.JPG",
     "image_source": "The Hindu",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Nigeria : des bousculades lors de distributions de Noël font plusieurs dizaines de morts",
     "en_clair": "Au moins 20 femmes sont mortes dans une bousculade lors d'une distribution alimentaire dans l'État de Bauchi. La veille, 19 personnes avaient péri dans un incident similaire à Calabar.",
+    "theme_origine": "modele",
     "titre_relu": "a83120ca33",
-    "ancien_relu": "Nigeria : des bousculades lors de distributions de Noël font",
     "zone": "international",
     "classe": 1,
-    "coherence": "6cb6e6be165f",
-    "doublon_de": "at-least-20-dead-as-nigeria-suffers-second-christmas-crush-i",
-    "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_v": 3,
+    "doublon_de": "at-least-20-dead-as-nigeria-suffers-second-christmas-crush-i",
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "le-bhv-emblematique-grand-magasin-parisien-vit-ses-dernieres",
@@ -971,25 +960,17 @@
     "note": 2,
     "image": "https://img.lemde.fr/2026/12/26/102/0/8098/4049/644/322/60/0/455648e_ftp-1-9tsa5ler2uxd-afp-e3ez79f.jpg",
     "image_source": "Le Monde",
-    "titre_fr": "Le BHV, emblématique grand magasin parisien, ferme définitivement après 170 ans",
-    "titre_relu": "e0ed24b93c",
+    "titre_fr": "Le BHV, grand magasin parisien historique, ferme définitivement ses portes dimanche",
+    "titre_court": "Le BHV ferme après 170 ans d'histoire",
+    "en_clair": "L'établissement, héritier du Bazar de l'Hôtel de Ville fondé en 1856, fermera dimanche à 19 heures. Le BHV Parly 2, dans les Yvelines, ferme aussi ce jour-là.",
+    "theme_origine": "modele",
+    "titre_relu": "c52fee3600",
     "zone": "france",
     "classe": 1,
     "theme": "",
-    "theme_origine": "modele",
     "theme_v": 3,
     "importance": "normale",
-    "une": false,
-    "en_clair": "L'établissement, héritier du Bazar de l'Hôtel de Ville fondé en 1856, fermera dimanche à 19 heures. Le BHV Parly 2, dans les Yvelines, ferme également ce jour-là.",
-    "titre_court": "Le BHV, grand magasin parisien, ferme définitivement ses portes",
-    "coherence": "c8f5f148d0c5",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 36
-    }
+    "une": false
    },
    {
     "id": "je-ne-m-attendais-pas-a-un-tel-accueil-teddy-riner-en-campag",
@@ -1047,20 +1028,17 @@
     "note": 4,
     "image": "https://www.franceinfo.fr/pictures/ou_dPLhbNod5zEjArwGTCcDmg4k/0x0:1920x1080/432x243/filters:format(jpg)/2026/12/27/6b3116bb7ab71479669753.jpg",
     "image_source": "France Info",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Teddy Riner en campagne en Guadeloupe pour l'élection présidentielle de 2027",
-    "en_clair": "Le champion olympique, candidat à l'Élysée, a donné son premier meeting samedi dans son archipel natal. Il espère y récolter de nombreux parrainages à moins de quatre mois du premier tour.",
     "titre_court": "Teddy Riner tient son premier meeting de campagne en Guadeloupe",
+    "en_clair": "Le champion olympique, candidat à l'Élysée, a donné son premier meeting samedi dans son archipel natal. Il espère y récolter de nombreux parrainages à moins de quatre mois du premier tour.",
+    "theme": "Présidentielle 2027",
+    "theme_origine": "modele",
     "titre_relu": "d3d8c9d6d1",
-    "ancien_relu": "Teddy Riner en campagne en Guadeloupe pour l'élection présid",
     "zone": "france",
     "classe": 1,
-    "coherence": "2dbc464b43b1",
     "doublon_de": "vie-chere-eau-insecurite-au-programme-de-la-visite-de-teddy-",
-    "theme_v": 3,
-    "theme": "Présidentielle 2027",
-    "theme_origine": "modele"
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "la-maison-du-general-de-gaulle-a-colombey-les-deux-eglises-c",
@@ -1114,25 +1092,17 @@
     "note": 2,
     "image": "https://img.lemde.fr/2010/11/04/434/0/4320/2160/644/322/60/0/ill_1435244_7946_000_par3302967.jpg",
     "image_source": "Le Monde",
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "La maison du général de Gaulle à Colombey-les-Deux-Églises classée monument historique",
-    "en_clair": "Le ministère de la culture a obtenu le classement après des années de discussions avec les héritiers. Le domaine reste la propriété des trois petits-fils, dont deux veulent le vendre.",
+    "titre_fr": "La maison du général de Gaulle à Colombey classée monument historique",
     "titre_court": "La maison de Gaulle classée monument historique",
-    "titre_relu": "0c1f8f49b8",
+    "en_clair": "Le ministère de la culture a obtenu le classement après des années de discussions avec les héritiers. Deux des trois petits-fils veulent vendre le domaine, un troisième entend le conserver.",
+    "theme_origine": "modele",
+    "titre_relu": "8ea9809c17",
     "zone": "france",
     "classe": 1,
-    "coherence": "86f0af87866f",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 32
-    },
-    "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "donald-trump-a-t-il-pris-sa-decision-concernant-cuba-un-depl",
@@ -1197,19 +1167,17 @@
     "note": 4,
     "image": "https://www.franceinfo.fr/pictures/mfWu3oMdQz3plGHDCcnVGNyD10U/0x0:6000x3375/432x243/filters:format(jpg)/2026/12/27/6b30b3061a68b967317530.jpg",
     "image_source": "France Info",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Les États-Unis déploient des avions près de Cuba, le président cubain met en garde",
-    "en_clair": "Plusieurs médias affirment que l'armée américaine a préparé des plans d'intervention sur l'île. Le président cubain prévient que son pays ne se rendra pas en cas d'agression.",
     "titre_court": "Les États-Unis déploient des avions près de Cuba",
+    "en_clair": "Plusieurs médias affirment que l'armée américaine a préparé des plans d'intervention sur l'île. Le président cubain prévient que son pays ne se rendra pas en cas d'agression.",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
     "titre_relu": "e65943cfcc",
     "zone": "international",
     "classe": 1,
-    "coherence": "b2e11276ee56",
     "doublon_de": "cuba-l-armee-americaine-repositionne-une-vingtaine-d-avions-",
-    "theme_v": 3,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "don-t-worry-too-much-about-a-broad-stock-market-crash-but-th",
@@ -1225,6 +1193,11 @@
       "source": "MarketWatch",
       "url": "https://www.marketwatch.com/story/dont-worry-too-much-about-a-broad-stock-market-crash-but-these-two-hot-sectors-are-another-story-8d6a9507?mod=mw_rss_topstories",
       "titre": "Don’t worry too much about a broad stock-market crash. But these two hot sectors are another story."
+     },
+     {
+      "source": "The Economist",
+      "url": "https://www.economist.com/finance-and-economics/2026/12/01/chinas-communists-have-too-much-faith-in-the-stock-market",
+      "titre": "China’s communists have too much faith in the stock market"
      }
     ],
     "a_lire": [
@@ -1245,26 +1218,20 @@
     "note": 2,
     "image": "https://images.mktw.net/im-30282472",
     "image_source": "MarketWatch",
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Deux secteurs boursiers, le pétrole et l'or, menacés par un krach selon une étude",
-    "en_clair": "Une étude montre que les industries pétrolière et aurifère sont particulièrement vulnérables à un effondrement. Le reste du marché boursier ne suscite pas la même inquiétude.",
-    "titre_court": "Pétrole et or menacés par un krach boursier",
-    "titre_relu": "c31a7f0245",
-    "ancien_relu": "Deux secteurs boursiers, le pétrole et l'or, menacés par un ",
+    "titre_fr": "Pétrole et or menacés par un krach boursier, selon une étude",
+    "titre_relu": "e4dac0c938",
     "zone": "international",
     "classe": 1,
-    "coherence": "046b8c18c1f5",
-    "climat_ia": true,
+    "theme": "",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
     "climat": {
      "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
+     "facteur": "krach",
      "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "japanese-scientists-discover-a-powerful-anti-aging-compound-",
@@ -1280,6 +1247,11 @@
       "source": "ScienceDaily",
       "url": "https://www.sciencedaily.com/releases/2026/12/261218015847.htm",
       "titre": "Japanese scientists discover a powerful anti-aging compound in aged garlic"
+     },
+     {
+      "source": "Japan Times",
+      "url": "https://www.japantimes.co.jp/business/2026/12/27/companies/japan-power-gas-rates-down-january/",
+      "titre": "Japanese power and city gas companies to slash rates in January"
      }
     ],
     "a_lire": [
@@ -1307,17 +1279,7 @@
     "image": "https://www.sciencedaily.com/images/1920/fresh-garlic-close.webp",
     "image_source": "ScienceDaily",
     "importance": "normale",
-    "une": false,
-    "en_clair": "La molécule active une voie biologique reliant les tissus gras, le cerveau et les muscles. Elle a nettement amélioré la force musculaire et la résistance lors des tests.",
-    "titre_court": "Une molécule anti-âge découverte dans l'ail vieilli",
-    "coherence": "aa76b7a01598",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 8
-    }
+    "une": false
    },
    {
     "id": "ecuador-floods-and-landslides-linked-to-el-ni-o-leave-at-lea",
@@ -1358,26 +1320,16 @@
     "note": 2,
     "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/ecuador-is-under-a-sta.jpg",
     "image_source": "Phys.org",
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Équateur : au moins 17 morts dans des inondations et glissements de terrain liés à El Niño",
-    "en_clair": "Les pluies torrentielles ont forcé l'arrêt de la plus grande raffinerie du pays. Le Pérou et le Paraguay subissent aussi de graves inondations.",
+    "titre_fr": "Inondations en Équateur : 17 morts et la plus grande raffinerie à l'arrêt",
     "titre_court": "17 morts en Équateur dans des inondations liées à El Niño",
-    "titre_relu": "f9068c3b47",
-    "ancien_relu": "Équateur : au moins 17 morts dans des inondations et glissem",
+    "en_clair": "Les pluies torrentielles ont forcé l'arrêt de la plus grande raffinerie du pays. Le Pérou et le Paraguay subissent aussi de graves inondations.",
+    "theme": "Climat et météo",
+    "theme_origine": "modele",
+    "titre_relu": "7b9ad386ab",
     "zone": "international",
     "classe": 1,
-    "coherence": "8aecd04f9146",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
-     "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "Climat et météo",
-    "theme_origine": "modele"
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "study-finds-ai-chatbots-abandon-safe-medical-advice-when-use",
@@ -1434,7 +1386,6 @@
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "coherence": "e242a76f2d85",
     "en_clair": "Une étude publiée en décembre 2026 a testé plusieurs modèles d'IA et a constaté qu'ils fournissaient des conseils médicaux sûrs lors de la première requête, mais les abandonnaient face à la résistance des utilisateurs.",
     "resume_source": true,
     "climat_ia": true,
@@ -1511,8 +1462,7 @@
     "theme_v": 3,
     "doublon_de": "fire-at-brazil-retirement-home-kills-at-least-14-on-christma",
     "importance": "normale",
-    "une": false,
-    "coherence": "282fb879b0a0"
+    "une": false
    },
    {
     "id": "100-arrested-scores-injured-police-horse-wounded-in-israel-s",
@@ -1542,6 +1492,11 @@
       "source": "Euronews",
       "url": "https://www.euronews.com/2026/12/27/at-least-31-police-officers-injured-as-anti-government-protests-continue-in-israel",
       "titre": "At least 31 police officers injured as anti-government protests continue in Israel"
+     },
+     {
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/videos/cqvgge7yl0x4o?at_medium=RSS&at_campaign=rss",
+      "titre": "Scores injured as pro-Netanyahu protesters clash with Israeli police"
      }
     ],
     "a_lire": [
@@ -1570,21 +1525,18 @@
      "raison": "stock"
     },
     "note": 3,
-    "importance": "normale",
-    "une": false,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/6ece/live/4fb2e660-01cb-11f2-857b-116d6e26972c.jpg",
+    "image_source": "BBC News",
     "titre_fr": "Israël : 100 arrestations et des dizaines de blessés lors de manifestations anti-gouvernement",
-    "en_clair": "Lors de manifestations contre le gouvernement israélien, 100 personnes ont été arrêtées, des dizaines de manifestants et 31 policiers ont été blessés, et un cheval de police a été touché par un objet tranchant.",
-    "titre_court": "Israël : 100 arrestations lors de manifestations anti-gouvernement",
     "titre_relu": "25eae9f48a",
     "zone": "international",
     "classe": 1,
-    "coherence": "24a651aab58c",
-    "doublon_de": "des-milliers-de-manifestants-a-tel-aviv-contre-le-gouverneme",
-    "theme_v": 3,
     "theme": "Proche-Orient",
     "theme_origine": "modele",
-    "image": "https://images.euronews.com/articles/stories/10/04/95/23/1200x675_cmsv2_9af936b6-58b5-509b-9bff-2f7c335330f3-10049523.jpg",
-    "image_source": "Euronews"
+    "theme_v": 3,
+    "doublon_de": "des-milliers-de-manifestants-a-tel-aviv-contre-le-gouverneme",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "au-liban-le-hezbollah-bloque-l-aeroport-de-beyrouth-apres-un",
@@ -1640,19 +1592,17 @@
     "note": 4,
     "image": "https://images.radio-canada.ca/q_auto,w_635/v1/ici-info/16x9/beyrouth-partisans-hezbollah-bloquent-routes-aeroport.jpg",
     "image_source": "Radio-Canada",
+    "titre_fr": "Liban : le Hezbollah bloque à nouveau l'aéroport de Beyrouth après une trêve à Noël",
+    "titre_court": "Le Hezbollah bloque à nouveau l'aéroport de Beyrouth",
+    "en_clair": "Des partisans du Hezbollah brûlent des pneus et bloquent les routes, provoquant l'annulation de vols. Ils protestent contre une décision du gouvernement.",
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
     "titre_relu": "645c4ed1ed",
     "zone": "international",
     "classe": 1,
-    "theme": "Proche-Orient",
-    "theme_origine": "modele",
-    "theme_v": 3,
     "doublon_de": "liban-le-hezbollah-intensifie-les-blocages-a-beyrouth-et-pro",
     "importance": "haute",
-    "une": false,
-    "titre_fr": "Liban : le Hezbollah bloque à nouveau l'aéroport de Beyrouth après une trêve à Noël",
-    "en_clair": "Des partisans du Hezbollah brûlent des pneus et bloquent les routes, provoquant l'annulation de vols. Ils protestent contre une décision du gouvernement.",
-    "titre_court": "Le Hezbollah bloque à nouveau l'aéroport de Beyrouth",
-    "coherence": "09bf5f5880a4"
+    "une": false
    },
    {
     "id": "disparition-de-joy-valentin-en-meurthe-et-moselle-les-recher",
@@ -1693,25 +1643,17 @@
     "note": 1,
     "image": "https://img.lemde.fr/2026/12/26/0/0/4164/2082/644/322/60/0/a723cea_ftp-1-xveawlfndkc5-afp-e3f434j.jpg",
     "image_source": "Le Monde",
-    "titre_fr": "Disparition de Joy Valentin en Meurthe-et-Moselle : les recherches ont repris",
-    "titre_relu": "2ef3cfc3d4",
+    "titre_fr": "Disparition de Joy Valentin : sa trottinette et son téléphone retrouvés près d'un canal",
+    "titre_court": "Les recherches reprennent pour retrouver Joy Valentin",
+    "en_clair": "Les gendarmes ont retrouvé la trottinette, la cigarette électronique et le téléphone de l'adolescente de 15 ans près d'un canal. Le canal est au centre des investigations.",
+    "theme_origine": "modele",
+    "titre_relu": "1427704695",
     "zone": "france",
     "classe": 1,
     "theme": "",
-    "theme_origine": "modele",
     "theme_v": 3,
     "importance": "normale",
-    "une": false,
-    "en_clair": "Les gendarmes ont retrouvé la trottinette, la cigarette électronique et le téléphone de l'adolescente de 15 ans près d'un canal. Le canal est au centre des investigations.",
-    "titre_court": "Les recherches reprennent pour retrouver Joy Valentin",
-    "coherence": "bdfdacf273a7",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 20
-    }
+    "une": false
    },
    {
     "id": "a-reste-tres-tendu-dans-les-h-pitaux-constate-samu-urgences-",
@@ -1732,6 +1674,11 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxONFJsVjhGSVptVVh0eEdvZThiQVVxWDhLNV9yRkFzMmp2dDFtUjJIYkZmenZYVFJxaEYweHgxaGdGc3hWVmhKX0pnQk5Tc0t2TjdBTlA4MG95VVcyNE1vR1RYTWtLWVVBR1pxd3hKWGRCZFptODZKMExyRzEyS2pIZVdKYW42SXNudFd6UXNJajBDb05VaUQ0TEhHYXV1Y3A4cG9Mdk5naGt3YWE2OW1LNEYxWExzdXV3RDEzaTA1Qm9pU3dFUVhkZnhFaERUcjFYTUpXaHlUbjVoNE5xX2lfNzctTVltZkRfSWg5Q3Fjc19Qb21ZYzdncnloR2V6VkQ4Nld3UU55RTZmU0dnWEVz?oc=5",
       "titre": "\"Ça reste très tendu\" dans les hôpitaux, constate Samu-Urgences de France qui \"attend toujours\" des mesures de la part du gouvernement"
+     },
+     {
+      "source": "The Conversation France",
+      "url": "https://theconversation.com/comment-la-loi-durgence-agricole-destabilise-la-gouvernance-participative-de-leau-en-france-297697",
+      "titre": "Comment la loi d’urgence agricole déstabilise la gouvernance participative de l’eau en France"
      }
     ],
     "a_lire": [
@@ -1753,8 +1700,8 @@
     "note": 2,
     "image": "https://www.franceinfo.fr/pictures/MdaCgflKcHkqjbyXUfu_8xLYYCU/0x0:4491x2526/432x243/filters:format(jpg)/2026/12/27/6b30e26d7e116096192289.jpg",
     "image_source": "France Info",
-    "titre_fr": "Samu-Urgences de France juge la situation toujours très tendue dans les hôpitaux",
-    "titre_relu": "d860c5c991",
+    "titre_fr": "Samu-Urgences de France alerte sur le manque de lits et la hausse des appels",
+    "titre_relu": "84f22847cb",
     "zone": "france",
     "classe": 1,
     "theme": "",
@@ -1762,14 +1709,11 @@
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "en_clair": "L'association déplore un manque de lits, une hausse des appels et un déficit d'assistants de régulation. Elle attend toujours des mesures du gouvernement.",
-    "titre_court": "Samu-Urgences de France alerte sur la tension hospitalière",
-    "coherence": "0f0725e5da48",
-    "climat_ia": true,
+    "en_clair": "Sur le plan de la gouvernance de l’eau, cette loi introduit des modifications qui risquent de modifier les rapports de force, en accordant notamment davantage de pouvoir aux préfets.",
+    "resume_source": true,
     "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
+     "sens": "on",
+     "facteur": "accord",
      "importance": 8
     }
    },
@@ -1807,24 +1751,15 @@
     "image": "https://i.insider.com/6b104e9d5b0cf39c646b9940?format=jpeg",
     "image_source": "Business Insider",
     "titre_fr": "États-Unis : plus de 20 modèles de voitures électriques ont été abandonnés par les constructeurs cette année",
-    "titre_court": "États-Unis : plus de 20 modèles électriques abandonnés en 2024",
-    "en_clair": "Les constructeurs automobiles américains ont annulé ou suspendu plus de 20 modèles de voitures électriques cette année. Ils réajustent leur offre dans un contexte de fin des crédits d'impôt fédéraux pour les véhicules électriques.",
+    "titre_court": "États-Unis : plus de 20 modèles électriques abandonnés cette année",
+    "en_clair": "Les constructeurs réajustent leur offre dans un contexte de fin des crédits d'impôt fédéraux pour les véhicules électriques.",
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
-    "titre_relu": "04d4f54438",
+    "titre_relu": "09637a0edc",
     "zone": "international",
     "classe": 1,
     "importance": "normale",
-    "une": false,
-    "ancien_relu": "États-Unis : plus de 20 modèles de voitures électriques ont ",
-    "coherence": "314353d4b642",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 8
-    }
+    "une": false
    },
    {
     "id": "qui-etait-vraiment-seneque-pour-lui-toute-fin-d-un-monde-en-",
@@ -1938,13 +1873,21 @@
      "Schneier on Security",
      "Scientific American"
     ],
-    "liens": [],
+    "liens": [
+     {
+      "source": "Engadget",
+      "url": "https://www.engadget.com/2353313/android-xr-glasses-two-different-types-it-matters-which-you-buy/",
+      "titre": "Android XR is more than just headsets and glasses"
+     }
+    ],
     "a_lire": [
      "https://www.scientificamerican.com/article/anthropic-turns-cryptography-on-its-head-with-more-than-200-new-results/",
      "https://www.engadget.com/2353313/android-xr-glasses-two-different-types-it-matters-which-you-buy/",
      "https://www.schneier.com/blog/archives/2026/12/anthropics-222-cryptography-research-results.html"
     ],
-    "extraits": [],
+    "extraits": [
+     "Google's Android XR comeback covers three very different devices. See how the Galaxy XR headset, Xreal Aura and intelligent eyewear stack up."
+    ],
     "contexte": "",
     "recent": "2026-12-27T13:45:00+00:00",
     "date": "2026-12-27",
@@ -1953,20 +1896,19 @@
      "raison": "stock"
     },
     "note": 2,
-    "importance": "normale",
-    "une": false,
+    "image": "https://www.engadget.com/img/gallery/android-xr-is-more-than-just-headsets-and-glasses/l-intro-1797598715.jpg",
+    "image_source": "Engadget",
     "titre_fr": "Android XR de Google couvre trois types d'appareils : casque, lunettes et monture intelligente",
-    "sans_fait": true,
     "titre_relu": "f917ce6776",
+    "sans_fait": true,
     "zone": "international",
     "classe": 1,
-    "coherence": "bccbc47372e8",
-    "en_clair": null,
-    "titre_court": "Android XR de Google couvre casque, lunettes et monture intelligente",
-    "incoherent": "ne rapporte aucun fait",
-    "theme_v": 3,
     "theme": "Intelligence artificielle",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "incoherent": "ne rapporte aucun fait",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "four-killed-including-three-children-in-stabbing-in-florida-",
@@ -2020,18 +1962,15 @@
     "image": "https://th-i.thgim.com/public/incoming/x4wx85/article71860231.ece/alternates/LANDSCAPE_1200/Pennsylvania_Governor-Arson_22418.jpg",
     "image_source": "The Hindu",
     "titre_fr": "États-Unis : trois enfants et une femme tués dans une attaque au couteau en Floride",
+    "titre_court": "Trois enfants et une femme tués dans une attaque au couteau en Floride",
+    "en_clair": "Un homme d'une quarantaine d'années a appelé la police pour signaler qu'il avait tué sa famille. Deux autres enfants ont survécu et ont été hospitalisés.",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
     "titre_relu": "ee4a93a5e3",
     "zone": "international",
     "classe": 1,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele",
-    "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "en_clair": "Un homme d'une quarantaine d'années a appelé la police pour signaler qu'il avait tué sa famille. Deux autres enfants ont survécu et ont été hospitalisés.",
-    "titre_court": "Trois enfants et une femme tués dans une attaque au couteau en Floride",
-    "ancien_relu": "États-Unis : trois enfants et une femme tués dans une attaqu",
-    "coherence": "58dffbc84a54",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -2049,12 +1988,26 @@
      "Banque des règlements internationaux",
      "Hindustan Times"
     ],
-    "liens": [],
+    "liens": [
+     {
+      "source": "Hindustan Times",
+      "url": "https://www.hindustantimes.com/world-news/us-news/ai-attack-on-central-bank-ubs-in-miami-us-inflation-drop-what-could-shake-global-markets-in-2027-101798369998364.html",
+      "titre": "AI attack on central bank, UBS in Miami, US inflation drop: What could shake global markets in 2027"
+     },
+     {
+      "source": "Banque des règlements internationaux",
+      "url": "https://www.bis.org/publications/working-paper-1407-inflation-households-and-central-banks-around-world",
+      "titre": "Inflation, households, and central banks around the world"
+     }
+    ],
     "a_lire": [
      "https://www.bis.org/publications/working-paper-1407-inflation-households-and-central-banks-around-world",
      "https://www.hindustantimes.com/world-news/us-news/ai-attack-on-central-bank-ubs-in-miami-us-inflation-drop-what-could-shake-global-markets-in-2027-101798369998364.html"
     ],
-    "extraits": [],
+    "extraits": [
+     "AI cyberattacks, a UBS move to Miami, falling US inflation and AI hedge funds feature in Syz Group's outlook for global markets in 2027.",
+     "Which facts about households’ inflation expectations are universal across countries and demographic groups? Using homogeneous survey data from 32,000 respondents in 32 countries, we find substantial heterogeneity in infl"
+    ],
     "contexte": "",
     "recent": "2026-12-27T17:24:43+05:30",
     "date": "2026-12-27",
@@ -2063,19 +2016,17 @@
      "raison": "stock"
     },
     "note": 2,
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Attaque d’IA contre une banque centrale, UBS à Miami, baisse de l’inflation américaine : ce qui pourrait ébranler les marchés mondiaux en 2027",
-    "sans_fait": true,
     "titre_relu": "a70d4d0725",
+    "sans_fait": true,
     "zone": "international",
     "classe": 1,
-    "coherence": "e93b28411fb3",
-    "incoherent": "ne rapporte aucun fait",
-    "en_clair": null,
-    "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "incoherent": "ne rapporte aucun fait",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "retraites-securite-sociale-carte-invalidite-5-gros-changemen",
@@ -2116,23 +2067,19 @@
     "note": 3,
     "image": "https://www.presse-citron.net/app/uploads/2026/11/Carte_mobilite_inclusion-880x587.jpg",
     "image_source": "Presse-Citron",
-    "titre_fr": "Cinq gros changements pour vos finances le 1er janvier, dont retraites et Sécurité sociale",
-    "titre_court": "Cinq gros changements pour vos finances le 1er janvier",
-    "en_clair": "Plusieurs évolutions importantes entrent en vigueur le 1er janvier, concernant les retraites, la Sécurité sociale et la carte invalidité. Ces mesures visent à réduire le déficit de la Sécurité sociale.",
+    "titre_fr": "Retraites, Sécurité sociale, carte invalidité : cinq changements pour vos finances au 1er janvier",
+    "titre_court": "Cinq changements pour vos finances au 1er janvier",
+    "en_clair": "Le gel des allocations familiales, la baisse du remboursement de certains soins et la prorogation de la contribution des complémentaires santé visent à réduire le déficit de la Sécurité sociale.",
     "theme": "Budget de la France",
     "theme_origine": "modele",
-    "titre_relu": "6e86243d0f",
+    "titre_relu": "7fcb8d1263",
     "zone": "france",
     "classe": 1,
     "importance": "normale",
     "une": false,
-    "ancien_relu": "Cinq gros changements pour vos finances le 1er janvier, dont",
-    "coherence": "6dff1ab6430a",
-    "climat_ia": true,
     "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 1,
+     "sens": "off",
+     "facteur": "deficit",
      "importance": 8
     }
    },
@@ -2144,11 +2091,19 @@
     "medias": [
      "Jacobin"
     ],
-    "liens": [],
+    "liens": [
+     {
+      "source": "Jacobin",
+      "url": "https://jacobin.com/2026/12/how-equality-became-egalitarian",
+      "titre": "How Equality Became Egalitarian"
+     }
+    ],
     "a_lire": [
      "https://jacobin.com/2026/12/how-equality-became-egalitarian"
     ],
-    "extraits": [],
+    "extraits": [
+     "Equality was once perfectly compatible with hierarchy. Teresa M. Bejan traces the moment it became a weapon against it."
+    ],
     "contexte": "",
     "recent": "2026-12-27T14:13:01.953000+00:00",
     "date": "2026-12-27",
@@ -2157,20 +2112,19 @@
      "raison": "media"
     },
     "note": 1,
-    "importance": "normale",
-    "une": false,
+    "image": "https://media.jacobin.com/images/2026/12/208398100405.jpg",
+    "image_source": "Jacobin",
     "titre_fr": "Comment l’égalité est devenue égalitaire",
-    "sans_fait": true,
     "titre_relu": "9f74c020ce",
-    "ancien_relu": "Comment l’égalité est devenue égalitaire",
+    "sans_fait": true,
     "zone": "international",
     "classe": 1,
-    "coherence": "c7b261a7589c",
-    "incoherent": "ne rapporte aucun fait",
-    "en_clair": null,
-    "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "incoherent": "ne rapporte aucun fait",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "west-papua-has-never-accepted-indonesia-s-colonial-rule",
@@ -2180,11 +2134,19 @@
     "medias": [
      "Jacobin"
     ],
-    "liens": [],
+    "liens": [
+     {
+      "source": "Jacobin",
+      "url": "https://jacobin.com/2026/12/west-papua-indonesia-colonialism-repression",
+      "titre": "West Papua Has Never Accepted Indonesia’s Colonial Rule"
+     }
+    ],
     "a_lire": [
      "https://jacobin.com/2026/12/west-papua-indonesia-colonialism-repression"
     ],
-    "extraits": [],
+    "extraits": [
+     "2026 was the bloodiest year West Papua has experienced in living memory, as Indonesian state repression escalated. The repression provoked two days of popular unrest earlier this month, and West Papua remains a powder ke"
+    ],
     "contexte": "",
     "recent": "2026-12-27T14:00:00.030119+00:00",
     "date": "2026-12-27",
@@ -2193,20 +2155,19 @@
      "raison": "stock"
     },
     "note": 2,
-    "importance": "normale",
-    "une": false,
+    "image": "https://media.jacobin.com/images/2026/12/227928883625.jpg",
+    "image_source": "Jacobin",
     "titre_fr": "Papouasie occidentale : 2026 a été l'année la plus meurtrière sous la répression indonésienne",
-    "sans_fait": true,
     "titre_relu": "56b9774520",
+    "sans_fait": true,
     "zone": "international",
     "classe": 1,
-    "coherence": "587ea5851872",
-    "en_clair": null,
-    "titre_court": "2026 a été l'année la plus meurtrière en Papouasie occidentale",
-    "incoherent": "ne rapporte aucun fait",
-    "theme_v": 3,
     "theme": "Asie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "incoherent": "ne rapporte aucun fait",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "class-politics-is-vital-for-struggles-against-oppression",
@@ -2216,11 +2177,19 @@
     "medias": [
      "Jacobin"
     ],
-    "liens": [],
+    "liens": [
+     {
+      "source": "Jacobin",
+      "url": "https://jacobin.com/2026/12/socialism-class-capitalism-patriarchy-racism",
+      "titre": "Class Politics Is Vital for Struggles Against Oppression"
+     }
+    ],
     "a_lire": [
      "https://jacobin.com/2026/12/socialism-class-capitalism-patriarchy-racism"
     ],
-    "extraits": [],
+    "extraits": [
+     "Socialist class politics need not imply any devaluation of struggles against racism, sexism, or ecological destruction. In fact, the right kind of class perspective will see those struggles as an integral part of the fig"
+    ],
     "contexte": "",
     "recent": "2026-12-27T13:30:00.073126+00:00",
     "date": "2026-12-27",
@@ -2229,19 +2198,19 @@
      "raison": "fait"
     },
     "note": 1,
-    "importance": "normale",
-    "une": false,
+    "image": "https://media.jacobin.com/images/2026/12/282459865535.jpg",
+    "image_source": "Jacobin",
     "titre_fr": "La politique de classe est vitale pour les luttes contre l’oppression",
-    "sans_fait": true,
     "titre_relu": "c95adb46c2",
+    "sans_fait": true,
     "zone": "international",
     "classe": 1,
-    "coherence": "4af6e59910d4",
-    "incoherent": "ne rapporte aucun fait",
-    "en_clair": null,
-    "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "incoherent": "ne rapporte aucun fait",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "le-petit-mouton-aux-pattes-entravees-de-zurbar-n",
@@ -2251,11 +2220,19 @@
     "medias": [
      "France Culture"
     ],
-    "liens": [],
+    "liens": [
+     {
+      "source": "France Culture",
+      "url": "https://www.radiofrance.fr/franceculture/podcasts/allons-y-voir/le-petit-mouton-aux-pattes-entravees-de-zurbaran-9010990",
+      "titre": "Le petit mouton aux pattes entravées de Zurbarán"
+     }
+    ],
     "a_lire": [
      "https://www.radiofrance.fr/franceculture/podcasts/allons-y-voir/le-petit-mouton-aux-pattes-entravees-de-zurbaran-9010990"
     ],
-    "extraits": [],
+    "extraits": [
+     "Récemment rebaptisé « Borreguillo », après avoir longtemps été intitulé « Agnus Dei », ce petit mouton que Zurbarán peignit plusieurs fois au mitan des années 1630 touche au cœur du génie du peintre. Radicale et ambiguë,"
+    ],
     "contexte": "",
     "recent": "2026-12-27T13:00:00+00:00",
     "date": "2026-12-27",
@@ -2264,20 +2241,19 @@
      "raison": "media"
     },
     "note": 1,
-    "importance": "normale",
-    "une": false,
-    "sans_fait": true,
+    "image": "https://www.radiofrance.fr/pikapi/images/ad7bdbe8-3ea6-4df0-9aab-f5dae3aee073/720x405?webp=false",
+    "image_source": "France Culture",
+    "titre_fr": "Un tableau de Zurbarán représentant un agneau aux pattes liées est rebaptisé « Borreguillo »",
     "titre_relu": "b97614adc3",
+    "sans_fait": true,
     "zone": "international",
     "classe": 1,
-    "coherence": "ba4ea442768f",
-    "titre_fr": "Un tableau de Zurbarán représentant un agneau aux pattes liées est rebaptisé « Borreguillo »",
-    "en_clair": null,
-    "titre_court": "Un tableau de Zurbarán représentant un agneau est rebaptisé",
-    "incoherent": "ne rapporte aucun fait",
-    "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "incoherent": "ne rapporte aucun fait",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "singin-in-the-rain-comment-hollywood-a-invente-la-recette-du",
@@ -2352,17 +2328,16 @@
     "note": 1,
     "image": "https://www.radiofrance.fr/pikapi/images/241280f2-7084-4479-87aa-8c4c82ccb9d8/720x405?webp=false",
     "image_source": "France Culture",
-    "titre_relu": "6fa42b70a0",
-    "sans_fait": true,
+    "titre_fr": "Xavier de Maistre, condamné à 42 jours d'arrêt, écrit un « Voyage autour de ma chambre »",
+    "titre_court": "Xavier de Maistre écrit un voyage dans sa chambre après un duel",
+    "en_clair": "En 1790, le jeune officier Xavier de Maistre est consigné six semaines dans sa chambre à la Citadelle de Turin après un duel. Il en tire un récit intitulé « Voyage autour de ma chambre ».",
     "theme": "Livres et théâtre",
     "theme_origine": "modele",
-    "theme_v": 3,
+    "titre_relu": "6fa42b70a0",
+    "sans_fait": true,
     "incoherent": "ne rapporte aucun fait",
     "importance": "normale",
-    "une": false,
-    "titre_fr": "Xavier de Maistre, condamné à 42 jours d'arrêt, écrit un « Voyage autour de ma chambre »",
-    "en_clair": "En 1790, le jeune officier Xavier de Maistre est consigné six semaines dans sa chambre à la Citadelle de Turin après un duel. Il en tire un récit intitulé « Voyage autour de ma chambre ».",
-    "titre_court": "Xavier de Maistre écrit un voyage dans sa chambre après un duel"
+    "une": false
    },
    {
     "id": "le-consommateur-croit-acquerir-un-pain-de-meilleure-qualite-",
@@ -2406,7 +2381,6 @@
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "coherence": "06a711ed7e7e",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -2446,19 +2420,18 @@
     "note": 1,
     "image": "https://www.radiofrance.fr/pikapi/images/2b968423-52ee-4cdd-a6bb-3866858294f2/720x405?webp=false",
     "image_source": "France Culture",
+    "titre_fr": "Chambord expose des tables dressées de cinq siècles de festins",
+    "titre_court": "Chambord expose des tables de cinq siècles de festins",
+    "en_clair": "Quatre tables dressées retracent l'évolution des repas à Chambord, du XVIe siècle à aujourd'hui. L'exposition montre comment les festins reflètent les rapports sociaux, les goûts et le pouvoir à chaque époque.",
+    "theme": "Livres et théâtre",
+    "theme_origine": "modele",
     "titre_relu": "4f66e217c5",
     "sans_fait": true,
     "zone": "france",
     "classe": 1,
-    "theme": "Livres et théâtre",
-    "theme_origine": "modele",
-    "theme_v": 3,
     "incoherent": "ne rapporte aucun fait",
     "importance": "normale",
-    "une": false,
-    "titre_fr": "Chambord expose des tables dressées de cinq siècles de festins",
-    "en_clair": "Quatre tables dressées retracent l'évolution des repas à Chambord, du XVIe siècle à aujourd'hui. L'exposition montre comment les festins reflètent les rapports sociaux, les goûts et le pouvoir à chaque époque.",
-    "titre_court": "Chambord expose des tables de cinq siècles de festins"
+    "une": false
    },
    {
     "id": "enfant-de-seine-saint-denis-et-ingenieur-dans-le-spatial-all",
@@ -2473,6 +2446,11 @@
       "source": "Google News",
       "url": "https://news.google.com/rss/articles/CBMiswJBVV95cUxOZDZzZm1FZmNpeWhNNld4UnMyc3NPdGt1dzhEOXZZUGdwWU1ZRWJQY0dZcGlrb25FcWlqalduQmFabjJhUTc4NHRDLW9mQVAzOWxkVGJuMFJiYWh0bFprUFZHcUhHWVdQejl4Z1EydTY2VUlvUWMyaGJUT0MxUHhvZUlSN2w5d3lpTmdPNm9CaWVtTUd6SG9xVW1DTVp0aTlqUTJvSkpPampGRjZzXzFYdWdjZ3BPYW9Rd2F0SXlsMDF4VDVyOWpqc21DcUp4VXB3ekZRTDZiaTFvU3FKblBIVUNUSm1rM1pGNDhOeWxyaFVuNmpzbmlhSDE2VEM2cUFPY3VUZjZXUlQzZ1BhRllnNDlwdlRWdVZFUERGeGkyWVVXU2hrYV9ERXNoUFJPVUd3eG5n?oc=5",
       "titre": "Enfant de Seine-Saint-Denis et ingénieur dans le spatial, Allan Petre veut que les jeunes s’autorisent à rêver d’une carrière scientifique - Ouest-France"
+     },
+     {
+      "source": "Blogs du Monde diplomatique",
+      "url": "https://blog.mondediplo.net/seine-saint-denis-ligne-de-vie",
+      "titre": "Seine-saint-denis, ligne de vie"
      }
     ],
     "a_lire": [
@@ -2490,13 +2468,14 @@
      "raison": "fait"
     },
     "note": 1,
-    "importance": "normale",
-    "une": false,
     "titre_relu": "0eebf93e2f",
-    "ancien_relu": "Enfant de Seine-Saint-Denis et ingénieur dans le spatial, Al",
     "zone": "france",
     "classe": 1,
-    "coherence": "a3af351d8f95",
+    "theme": "Espace et astronomie",
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
     "en_clair": "Comment être contre ? Elégant, rapide, non-polluant, le tramway se joue des embouteillages.",
     "resume_source": true,
     "climat_ia": true,
@@ -2506,9 +2485,8 @@
      "force": 1,
      "importance": 4
     },
-    "theme_v": 3,
-    "theme": "Espace et astronomie",
-    "theme_origine": "modele"
+    "image": "https://blog.mondediplo.net/local/cache-vignettes/L800xH420/operation-tramway-mehdi-benallal-600-4f6ea.webp",
+    "image_source": "Blogs du Monde diplomatique"
    },
    {
     "id": "pendant-que-le-monde-regarde-l-ukraine-et-l-iran-ces-trois-c",
@@ -2549,8 +2527,6 @@
     "image_source": "The Conversation France",
     "importance": "normale",
     "une": false,
-    "ancien_relu": "Pendant que le monde regarde l’Ukraine et l’Iran, ces trois ",
-    "coherence": "1423e61d0479",
     "en_clair": "À mesure que les normes du droit international perdent leur emprise, la violence militaire directe entre États pourrait devenir plus fréquente.",
     "resume_source": true,
     "climat_ia": true,
@@ -2603,7 +2579,6 @@
     "image_source": "The Conversation France",
     "importance": "normale",
     "une": false,
-    "coherence": "2a80b3829148",
     "climat_ia": true,
     "climat": {
      "sens": "on",
@@ -2620,7 +2595,13 @@
     "medias": [
      "Arrêt sur images"
     ],
-    "liens": [],
+    "liens": [
+     {
+      "source": "Arrêt sur images",
+      "url": "https://www.arretsurimages.net/emissions/tech-paf/tech-paf-3-de-mai-68-a-octobre-6-7-des-jeunesses-meprisees",
+      "titre": "Tech Paf #3 : \"de mai 68 à octobre 6-7\", des jeunesses méprisées"
+     }
+    ],
     "a_lire": [
      "https://www.arretsurimages.net/emissions/tech-paf/tech-paf-3-de-mai-68-a-octobre-6-7-des-jeunesses-meprisees"
     ],
@@ -2633,18 +2614,18 @@
      "raison": "stock"
     },
     "note": 1,
-    "importance": "normale",
-    "une": false,
-    "sans_fait": true,
     "titre_relu": "f62a9b68a5",
+    "sans_fait": true,
     "zone": "france",
     "classe": 1,
-    "coherence": "e5308aed6f08",
-    "incoherent": "ne rapporte aucun fait",
-    "en_clair": null,
-    "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "incoherent": "ne rapporte aucun fait",
+    "importance": "normale",
+    "une": false,
+    "image": "https://api.arretsurimages.net/api/public/media/2026-11-25-asi-tech_paf3/action/show?format=thumbnail&t=2026-11-25T15:10:00+01:00",
+    "image_source": "Arrêt sur images"
    },
    {
     "id": "divers-aspects-de-la-pensee-contemporaine-emission-du-dimanc",
@@ -2654,7 +2635,13 @@
     "medias": [
      "France Culture"
     ],
-    "liens": [],
+    "liens": [
+     {
+      "source": "France Culture",
+      "url": "https://www.radiofrance.fr/franceculture/podcasts/divers-aspects-de-la-pensee-contemporaine/divers-aspects-de-la-pensee-contemporaine-emission-du-dimanche-27-decembre-2026-9907580",
+      "titre": "DIVERS ASPECTS DE LA PENSEE CONTEMPORAINE, émission du dimanche 27 décembre 2026"
+     }
+    ],
     "a_lire": [
      "https://www.radiofrance.fr/franceculture/podcasts/divers-aspects-de-la-pensee-contemporaine/divers-aspects-de-la-pensee-contemporaine-emission-du-dimanche-27-decembre-2026-9907580"
     ],
@@ -2667,19 +2654,18 @@
      "raison": "media"
     },
     "note": 1,
-    "importance": "normale",
-    "une": false,
-    "sans_fait": true,
+    "image": "https://www.radiofrance.fr/pikapi/images/bb0fb474-9f29-47e4-b44b-71b3f5cff4c7/720x405?webp=false",
+    "image_source": "France Culture",
     "titre_relu": "bbbe6cc917",
-    "ancien_relu": "DIVERS ASPECTS DE LA PENSEE CONTEMPORAINE, émission du diman",
+    "sans_fait": true,
     "zone": "international",
     "classe": 1,
-    "coherence": "173420480df1",
-    "incoherent": "ne rapporte aucun fait",
-    "en_clair": null,
-    "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "incoherent": "ne rapporte aucun fait",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "pascal-bacque-et-le-roman-de-la-creation-2-2-l-art-de-penser",
@@ -2689,11 +2675,19 @@
     "medias": [
      "France Culture"
     ],
-    "liens": [],
+    "liens": [
+     {
+      "source": "France Culture",
+      "url": "https://www.radiofrance.fr/franceculture/podcasts/talmudiques/pascal-bacque-et-le-roman-de-la-creation-2-2-l-art-de-penser-a-deux-5702203",
+      "titre": "Pascal Bacqué et le roman de la Création 2/2 L'art de penser à deux."
+     }
+    ],
     "a_lire": [
      "https://www.radiofrance.fr/franceculture/podcasts/talmudiques/pascal-bacque-et-le-roman-de-la-creation-2-2-l-art-de-penser-a-deux-5702203"
     ],
-    "extraits": [],
+    "extraits": [
+     "Marc-Alain Ouaknin poursuit sa conversation avec Pascal Bacqué autour de ses ouvrages \"Paria\" et \"La guerre de la terre et des hommes\" parus aux édition Eliott."
+    ],
     "contexte": "",
     "recent": "2026-12-27T08:10:00+00:00",
     "date": "2026-12-27",
@@ -2702,18 +2696,18 @@
      "raison": "media"
     },
     "note": 1,
-    "importance": "normale",
-    "une": false,
-    "sans_fait": true,
+    "image": "https://www.radiofrance.fr/pikapi/images/5fe6df29-83c3-4cd1-9511-6f7c97947743/720x405?webp=false",
+    "image_source": "France Culture",
     "titre_relu": "4c713b4ab5",
+    "sans_fait": true,
     "zone": "france",
     "classe": 1,
-    "coherence": "07a48df073ae",
-    "incoherent": "ne rapporte aucun fait",
-    "en_clair": null,
-    "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "incoherent": "ne rapporte aucun fait",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "tade-thompson-chooses-his-favourite-science-fiction-novel",
@@ -2728,6 +2722,11 @@
       "source": "New Scientist",
       "url": "https://www.newscientist.com/article/2604752-tade-thompson-chooses-his-favourite-science-fiction-novel/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS",
       "titre": "Tade Thompson chooses his favourite science-fiction novel"
+     },
+     {
+      "source": "New Scientist",
+      "url": "https://www.newscientist.com/article/2604765-john-scalzi-chooses-his-favourite-science-fiction-novel/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS",
+      "titre": "John Scalzi chooses his favourite science-fiction novel"
      }
     ],
     "a_lire": [
@@ -2747,26 +2746,15 @@
     "note": 1,
     "image": "https://www.newscientist.com/wp-content/uploads/2026/12/SEI323883865.jpg",
     "image_source": "New Scientist",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "L'écrivain Tade Thompson choisit son roman de science-fiction préféré",
-    "en_clair": "L'auteur a été interrogé par le magazine New Scientist. Il s'agit d'un classique du genre.",
-    "titre_court": "Tade Thompson choisit son roman de SF préféré",
     "titre_relu": "0f96c81314",
-    "ancien_relu": "L'écrivain Tade Thompson choisit son roman de science-fictio",
     "zone": "international",
     "classe": 1,
-    "coherence": "1122c63d4b83",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 4
-    },
-    "theme_v": 3,
     "theme": "Livres et théâtre",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "quand-le-jeu-ouvre-les-portes-de-la-bible",
@@ -2776,11 +2764,19 @@
     "medias": [
      "France Culture"
     ],
-    "liens": [],
+    "liens": [
+     {
+      "source": "France Culture",
+      "url": "https://www.radiofrance.fr/franceculture/podcasts/solae-le-rendez-vous-protestant/quand-le-jeu-ouvre-les-portes-de-la-bible-4605780",
+      "titre": "Quand le jeu ouvre les portes de la Bible"
+     }
+    ],
     "a_lire": [
      "https://www.radiofrance.fr/franceculture/podcasts/solae-le-rendez-vous-protestant/quand-le-jeu-ouvre-les-portes-de-la-bible-4605780"
     ],
-    "extraits": [],
+    "extraits": [
+     "La Bible, un jeu d’enfant ?"
+    ],
     "contexte": "",
     "recent": "2026-12-27T07:30:00+00:00",
     "date": "2026-12-27",
@@ -2789,19 +2785,18 @@
      "raison": "media"
     },
     "note": 1,
-    "importance": "normale",
-    "une": false,
-    "sans_fait": true,
+    "image": "https://www.radiofrance.fr/pikapi/images/2c87c8de-54a3-47b8-b36f-c994ad73d53f/720x405?webp=false",
+    "image_source": "France Culture",
     "titre_relu": "85945e3f95",
-    "ancien_relu": "Quand le jeu ouvre les portes de la Bible",
+    "sans_fait": true,
     "zone": "international",
     "classe": 1,
-    "coherence": "0e5a8355e427",
-    "incoherent": "ne rapporte aucun fait",
-    "en_clair": null,
-    "theme_v": 3,
     "theme": "Jeux vidéo",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "incoherent": "ne rapporte aucun fait",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "quand-les-polyphonies-bulgares-rencontrent-les-chants-orient",
@@ -2811,11 +2806,19 @@
     "medias": [
      "France Culture"
     ],
-    "liens": [],
+    "liens": [
+     {
+      "source": "France Culture",
+      "url": "https://www.radiofrance.fr/franceculture/podcasts/chretiens-d-orient/quand-les-polyphonies-bulgares-rencontrent-les-chants-orientaux-avec-milena-jeliazkova-1475566",
+      "titre": "Quand les polyphonies bulgares rencontrent les chants orientaux, avec Milena Jeliazkova"
+     }
+    ],
     "a_lire": [
      "https://www.radiofrance.fr/franceculture/podcasts/chretiens-d-orient/quand-les-polyphonies-bulgares-rencontrent-les-chants-orientaux-avec-milena-jeliazkova-1475566"
     ],
-    "extraits": [],
+    "extraits": [
+     "La compositrice et musicienne Milena Jeliazkova présente l'album \"Mémoire des mers\", un projet artistique du quintet Samanûr, fervent explorateur des rives orientales maritimes, qui fait fusionner chants bulgares et trad"
+    ],
     "contexte": "",
     "recent": "2026-12-27T07:07:00+00:00",
     "date": "2026-12-27",
@@ -2824,18 +2827,18 @@
      "raison": "media"
     },
     "note": 1,
-    "importance": "normale",
-    "une": false,
-    "sans_fait": true,
+    "image": "https://www.radiofrance.fr/pikapi/images/b823c076-8e80-41c6-abfc-c1faf1327659/720x405?webp=false",
+    "image_source": "France Culture",
     "titre_relu": "569c95457f",
+    "sans_fait": true,
     "zone": "international",
     "classe": 1,
-    "coherence": "5e63d32f9648",
-    "incoherent": "ne rapporte aucun fait",
-    "en_clair": null,
-    "theme_v": 3,
     "theme": "Musique",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "incoherent": "ne rapporte aucun fait",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "nous-associations-d-anciens-combattants-issues-de-la-resista",
@@ -2868,25 +2871,23 @@
     "note": 2,
     "image": "https://img.lemde.fr/2026/12/09/296/0/3541/1770/644/322/60/0/8fa7d4c_ftp-1-uprgf5q2whnn-e6d97e212fec41708d25db1e925cdb0b-0-d00f92eb01ff40dcb190578243eb86eb.jpg",
     "image_source": "Le Monde",
-    "importance": "normale",
-    "une": false,
-    "titre_relu": "73b710bab3",
+    "titre_fr": "Des associations de résistants dénoncent la présence du RN à un hommage",
+    "titre_court": "Des associations de résistants dénoncent la présence du RN à un hommage",
+    "en_clair": "Jacques David et Jean-Pierre Raynaud, responsables d'associations mémorielles, s'indignent dans une tribune au Monde. Ils estiment que le parti de Marine Le Pen ne devrait pas participer à l'hommage national à Ginette Kolinka.",
+    "theme": "Extrême droite en Europe",
+    "theme_origine": "modele",
+    "titre_relu": "4d2e161b5e",
     "zone": "france",
     "classe": 1,
-    "coherence": "594b48181048",
-    "titre_fr": "Des associations de résistants dénoncent la présence du RN à un hommage",
-    "en_clair": "Jacques David et Jean-Pierre Raynaud, responsables d'associations mémorielles, s'indignent dans une tribune au Monde. Ils estiment que le parti de Marine Le Pen ne devrait pas participer à l'hommage national à Ginette Kolinka.",
-    "titre_court": "Des associations de résistants dénoncent la présence du RN à un hommage",
+    "importance": "normale",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "Extrême droite en Europe",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "maroc-le-rappeur-franco-marocain-maes-interpelle-suspecte-d-",
@@ -2930,25 +2931,16 @@
     "note": 2,
     "image": "https://s.rfi.fr/media/display/a925b388-cae2-11f0-9f7b-005056a97e36/w:1024/p:16x9/000-1NS1PV.jpg",
     "image_source": "RFI",
-    "titre_fr": "Le rappeur franco-marocain Maes interpellé au Maroc, suspecté d'avoir commandité des assassinats en France",
-    "titre_court": "Le rappeur Maes interpellé au Maroc pour commandite d'assassinats",
-    "en_clair": "Le rappeur Maes, qui compte plus de 2,3 millions d'abonnés sur YouTube, a été interpellé à Marrakech, soupçonné d'avoir commandité des assassinats en France. Il était sorti de prison au Maroc en novembre après avoir purgé une peine pour tentative d'enlèvement.",
+    "titre_fr": "Le rappeur Maes interpellé au Maroc, soupçonné d'avoir commandité des assassinats en France",
+    "titre_court": "Le rappeur Maes soupçonné d'avoir commandité des assassinats",
+    "en_clair": "Il était sorti de prison au Maroc en novembre, après une peine pour tentative d'enlèvement. Il compte plus de 2,3 millions d'abonnés sur YouTube.",
     "theme": "Musique",
     "theme_origine": "modele",
-    "titre_relu": "70b39a6c51",
+    "titre_relu": "3f33446011",
     "zone": "france",
     "classe": 1,
     "importance": "normale",
-    "une": false,
-    "coherence": "1cb5697714bc",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 12
-    },
-    "theme_v": 3
+    "une": false
    },
    {
     "id": "retour-pour-un-meilleur-futur-fran-ois-hollande-publie-une-v",
@@ -2999,19 +2991,17 @@
     "note": 2,
     "image": "https://www.challenges.fr/_ipx/f_jpg&s_1200x630&enlarge_true/cha%2Fstatic%2F2026-12%2F66935.HR_0.jpg%3FVersionId%3D6o5oi1lmmZboHD9VvdlXpnYuDmX37E8_",
     "image_source": "Challenges",
+    "titre_fr": "François Hollande publie une vidéo de vœux aux allures de clip de campagne",
+    "titre_court": "Hollande publie une vidéo de vœux façon clip de campagne",
+    "en_clair": "L'ancien président socialiste se met en scène dans un court métrage généré par IA. Il n'a pas encore annoncé s'il sera candidat à la présidentielle de 2027.",
+    "theme": "Présidentielle 2027",
+    "theme_origine": "modele",
     "titre_relu": "f6b0064c62",
     "zone": "france",
     "classe": 1,
-    "theme": "Présidentielle 2027",
-    "theme_origine": "modele",
-    "theme_v": 3,
     "doublon_de": "presidentielle-2027-fran-ois-hollande-publie-une-video-de-v-",
     "importance": "normale",
-    "une": false,
-    "titre_fr": "François Hollande publie une vidéo de vœux aux allures de clip de campagne",
-    "en_clair": "L'ancien président socialiste se met en scène dans un court métrage généré par IA. Il n'a pas encore annoncé s'il sera candidat à la présidentielle de 2027.",
-    "titre_court": "Hollande publie une vidéo de vœux façon clip de campagne",
-    "coherence": "eb328db4f265"
+    "une": false
    },
    {
     "id": "judge-formally-charges-man-accused-of-throwing-twin-babies-o",
@@ -3052,25 +3042,17 @@
     "note": 2,
     "image": "https://www.rte.ie/images/002592d7-800.jpg",
     "image_source": "RTE (Irlande)",
-    "titre_fr": "Un homme accusé d'avoir jeté des jumeaux par la fenêtre en banlieue parisienne inculpé",
-    "titre_court": "Un homme accusé d'avoir jeté des jumeaux par la fenêtre inculpé",
-    "en_clair": "Un juge a inculpé un homme accusé d'avoir jeté des bébés jumeaux par la fenêtre d'un troisième étage en banlieue parisienne, tuant l'un d'eux et blessant grièvement l'autre. L'accusé, Aboubacar G, nie avoir commis ce crime le 23 décembre.",
+    "titre_fr": "Un homme accusé d'avoir jeté des jumeaux par la fenêtre inculpé en banlieue parisienne",
+    "titre_court": "Un homme accusé d'avoir jeté des jumeaux par la fenêtre",
+    "en_clair": "L'un des bébés est mort, l'autre a été grièvement blessé. L'accusé, Aboubacar G, nie avoir commis ce crime le 23 décembre.",
     "theme_origine": "modele",
-    "titre_relu": "22e938fe00",
+    "titre_relu": "61d9501fcd",
     "zone": "france",
     "classe": 1,
     "theme": "",
     "theme_v": 3,
     "importance": "normale",
-    "une": false,
-    "coherence": "eb3c60c75502",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
-     "importance": 8
-    }
+    "une": false
    },
    {
     "id": "bient-t-des-camemberts-et-du-brie-americains-le-gouvernement",
@@ -3105,19 +3087,18 @@
     "note": 4,
     "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/2NP8taHnHOTWJXghNbLDzM9dcnU=/0x40:768x472/800x0/images/Un-camembert-a-Quimper-le-13-aout-2025-2122422.jpg",
     "image_source": "BFM TV",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Le gouvernement français appelle à une réponse européenne sur les fromages AOP",
-    "en_clair": "Une loi américaine autorise depuis le 23 décembre les agriculteurs locaux à utiliser des noms protégés comme camembert ou brie. Les agriculteurs français réclament déjà des surtaxes.",
     "titre_court": "Paris veut une réponse européenne sur les fromages AOP",
+    "en_clair": "Une loi américaine autorise depuis le 23 décembre les agriculteurs locaux à utiliser des noms protégés comme camembert ou brie. Les agriculteurs français réclament déjà des surtaxes.",
+    "theme_origine": "modele",
     "titre_relu": "d241a5f555",
     "zone": "france",
     "classe": 1,
-    "coherence": "d34e14a0be55",
-    "doublon_de": "ils-sont-en-train-d-essayer-de-voler-notre-gastronomie-la-fe",
-    "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_v": 3,
+    "doublon_de": "ils-sont-en-train-d-essayer-de-voler-notre-gastronomie-la-fe",
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "1-860-euros-pour-louer-un-studio-a-marseille-5-194-euros-pou",
@@ -3133,6 +3114,11 @@
       "source": "Challenges",
       "url": "https://www.challenges.fr/immobilier/1-860-euros-pour-louer-un-studio-a-marseille-5-194-euros-pour-acheter-un-t3-a-la-rochelle-combien-faut-il-gagner-par-mois-pour-se-loger-en-france_647787",
       "titre": "1 860 euros pour louer un studio à Marseille, 5 194 euros pour acheter un T3 à La Rochelle : combien faut-il gagner par mois pour se loger en France ?"
+     },
+     {
+      "source": "Clubic",
+      "url": "https://www.clubic.com/actualite-645853-nouvelles-licornes-en-europe-d-ici-2026-la-tech-accelere-fortement.html",
+      "titre": "En 2026, l'Europe a gagné 57 nouvelles licornes, dont 4 sont françaises"
      }
     ],
     "a_lire": [
@@ -3153,25 +3139,17 @@
     "note": 2,
     "image": "https://www.challenges.fr/_ipx/f_jpg&s_1200x630&enlarge_true/cha%2Fstatic%2F2026-12%2F66927.HR_1.jpg%3FVersionId%3DHjhHpllKGOzG_lxIWyoakTDxw0N8_o5B",
     "image_source": "Challenges",
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Un tableau interactif montre les revenus nécessaires pour se loger en France",
-    "en_clair": "Les montants varient fortement selon les villes, de 1 860 euros pour un studio à Marseille à 5 194 euros pour un T3 à La Rochelle. L'étude permet de comparer les prix entre communes.",
-    "titre_court": "Un tableau montre le salaire nécessaire pour se loger en France",
-    "titre_relu": "1c20dc1e45",
+    "titre_fr": "Se loger en France : le revenu nécessaire varie de 1 860 à 5 194 euros par mois",
+    "titre_relu": "de4579e216",
     "zone": "france",
     "classe": 1,
-    "coherence": "cb1e630768f4",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 8
-    },
-    "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
+    "en_clair": "De Paris à Marseille, en passant par Bordeaux ou Grenoble, les revenus nécessaires pour se loger varient considérablement d’une ville à l’autre.",
+    "resume_source": true
    },
    {
     "id": "sebastien-lecornu-se-rendra-en-guyane-le-31-decembre-aupres-",
@@ -3218,24 +3196,15 @@
     "note": 2,
     "image": "https://img.lemde.fr/2026/12/27/262/0/1800/900/644/322/60/0/156d2da_upload-1-6hzjrabid2ru-afp-20240324-34m37fq-v5-midres-franceoverseasfrenchguianadefencecrime.jpg",
     "image_source": "Le Monde",
-    "importance": "normale",
-    "une": false,
-    "titre_fr": "Sébastien Lecornu se rendra en Guyane le 31 décembre auprès des militaires",
-    "en_clair": "Le ministre des Armées rencontrera des régiments mobilisés contre l'orpaillage illégal. Il se déplacera aussi à Cayenne auprès des pompiers et soignants le soir du Nouvel An.",
-    "titre_court": "Lecornu se rend en Guyane auprès des militaires le 31 décembre",
-    "titre_relu": "5b9a485c0f",
+    "titre_fr": "Sébastien Lecornu passera le réveillon du Nouvel An en Guyane auprès des militaires",
+    "titre_relu": "5069e311f8",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 12
-    },
-    "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "a-mossoul-fran-ais-et-irakiens-s-entraident-pour-faire-reviv",
@@ -3276,7 +3245,8 @@
     "note": 2,
     "image": "https://www.franceinfo.fr/pictures/fjOf95XPvlBzRB0ABw_DvPm0Vfg/0x56:1195x729/432x243/filters:format(jpg)/2026/12/26/6b3032cfee103305084705.jpg",
     "image_source": "France Info",
-    "titre_relu": "7d72494a26",
+    "titre_fr": "Saccagé par les djihadistes, le musée de Mossoul, en Irak, va rouvrir",
+    "titre_relu": "5ce09e37f9",
     "zone": "international",
     "classe": 1,
     "theme": "",
@@ -3284,17 +3254,8 @@
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "titre_fr": "À Mossoul, Français et Irakiens restaurent le patrimoine détruit par Daesh",
-    "en_clair": "En 2015, les djihadistes avaient saccagé le musée de la ville irakienne. Près de douze ans plus tard, le musée s'apprête à rouvrir grâce au travail de restaurateurs français et irakiens.",
-    "titre_court": "Français et Irakiens restaurent le patrimoine détruit par Daesh à Mossoul",
-    "coherence": "228b1e8653c3",
-    "climat_ia": true,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 8
-    }
+    "en_clair": "En 2015, des djihadistes de Daesh saccageaient le musée de Mossoul, en Irak. Des trésors du patrimoine mésopotamien avaient été pulvérisés à coups de masse.",
+    "resume_source": true
    },
    {
     "id": "le-cabinet-d-avocat-de-nicolas-sarkozy-et-de-pavel-durov-vic",
@@ -3335,19 +3296,17 @@
     "note": 2,
     "image": "https://pic.clubic.com/v1/images/2489449/raw",
     "image_source": "Clubic",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Le cabinet d'avocats de Nicolas Sarkozy et Pavel Durov victime d'une cyberattaque",
-    "en_clair": "Le cabinet parisien Darrois Villey Maillot Brochier a confirmé un incident de cybersécurité. Des pirates affirment détenir des documents judiciaires et des contrats confidentiels.",
     "titre_court": "Le cabinet d'avocats de Sarkozy et Durov victime d'une cyberattaque",
+    "en_clair": "Le cabinet parisien Darrois Villey Maillot Brochier a confirmé un incident de cybersécurité. Des pirates affirment détenir des documents judiciaires et des contrats confidentiels.",
+    "theme": "Cybersécurité",
+    "theme_origine": "modele",
     "titre_relu": "cf0a137534",
     "zone": "france",
     "classe": 1,
-    "coherence": "a68af1bcbe5a",
     "doublon_de": "paris-un-grand-cabinet-d-avocats-qui-compte-sarkozy-parmi-se",
-    "theme_v": 3,
-    "theme": "Cybersécurité",
-    "theme_origine": "modele"
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "guerre-en-ukraine-moscou-a-utilise-des-missiles-balistiques-nord-coreens-contre-",
@@ -3373,8 +3332,6 @@
     "note": null,
     "importance": "normale",
     "une": false,
-    "ancien_relu": "Ukraine : Volodymyr Zelensky accuse Moscou d'avoir utilisé d",
-    "coherence": "eb1a258a5dc9",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -3407,8 +3364,7 @@
     "theme_v": 3,
     "doublon_de": "au-tchad-une-attaque-de-boko-haram-fait-56-morts-dans-les-ra",
     "importance": "normale",
-    "une": false,
-    "coherence": "76b479c03116"
+    "une": false
    },
    {
     "id": "le-hezbollah-confirme-la-mort-de-son-chef-militaire-dans-une",
@@ -3511,24 +3467,22 @@
     "image_source": "Le Monde",
     "importance": "haute",
     "une": true,
-    "titre_fr": "Le Hezbollah confirme la mort de son chef militaire dans une frappe israélienne près de Beyrouth",
-    "en_clair": "Bilal Abou Issa, 55 ans, commandait la branche armée du Hezbollah depuis 2025. Le président libanais fustige une série de violations israéliennes de l'accord-cadre conclu sous l'égide des Nations unies.",
+    "titre_fr": "Le Hezbollah confirme la mort de son chef militaire dans une frappe israélienne",
+    "en_clair": "Bilal Abou Issa, 55 ans, commandait la branche armée du Hezbollah depuis 2025. Il a été tué dans un bombardement israélien au sud de Beyrouth.",
     "titre_court": "Le Hezbollah confirme la mort de son chef militaire",
-    "titre_relu": "91430529e9",
     "ancien_relu": "Le Hezbollah confirme la mort de son chef militaire dans une",
     "zone": "international",
     "classe": 1,
     "coherence": "a087c495cc30",
     "climat": {
      "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
+     "facteur": "bombard, frappe",
      "importance": 100
     },
     "theme_v": 3,
     "theme": "Proche-Orient",
     "theme_origine": "modele",
-    "climat_ia": true
+    "titre_relu": "f920b878a1"
    },
    {
     "id": "serbie-la-transition-democratique-au-c-ur-de-l-election-pres",
@@ -3688,24 +3642,17 @@
     "image_source": "Le Monde",
     "importance": "haute",
     "une": false,
-    "titre_fr": "L'épidémie d'Ebola a fait plus de 7 000 morts en République démocratique du Congo",
-    "en_clair": "L'épidémie d'Ebola en République démocratique du Congo a dépassé les 7 000 morts, avec un taux de létalité de 50 %. L'OMS appelle à la paix pour pouvoir endiguer la pire épidémie jamais enregistrée dans le pays.",
-    "titre_court": "Ebola : plus de 7 000 morts en RDC",
+    "titre_fr": "Le virus Ebola a fait plus de 7 000 morts en République démocratique du Congo",
+    "en_clair": "La moitié des malades meurent, selon le bilan du gouvernement. C'est la pire épidémie jamais enregistrée dans le pays.",
+    "titre_court": "Virus Ebola : plus de 7 000 morts en République démocratique du Congo",
     "titre_relu": "b0fe3abf54",
     "ancien_relu": "L'épidémie d'Ebola a fait plus de 7 000 morts en République ",
     "zone": "international",
     "classe": 1,
     "coherence": "61d0e46adbf7",
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
-     "importance": 72
-    },
     "theme_v": 3,
     "theme": "Épidémie Ebola en RDC",
-    "theme_origine": "modele",
-    "climat_ia": true
+    "theme_origine": "modele"
    },
    {
     "id": "les-etats-unis-mettent-la-pression-sur-cuba-un-navire-de-gue",
@@ -3853,7 +3800,7 @@
     "importance": "haute",
     "une": false,
     "titre_fr": "Bangladesh : l'ancienne Première ministre Sheikh Hasina sera arrêtée si elle revient, prévient le procureur",
-    "en_clair": "Le procureur en chef du Bangladesh a prévenu que l'ancienne Première ministre Sheikh Hasina serait arrêtée immédiatement si elle revenait d'exil en Inde. Son parti a annoncé son retour lundi, provoquant des affrontements dans plusieurs districts.",
+    "en_clair": "Son parti a annoncé son retour lundi, provoquant des affrontements dans au moins huit districts et perturbant les routes et le pont Padma.",
     "titre_court": "Sheikh Hasina sera arrêtée si elle revient au Bangladesh",
     "titre_relu": "c9b67692ce",
     "ancien_relu": "Bangladesh : l'ancienne Première ministre Sheikh Hasina sera",
@@ -4020,22 +3967,15 @@
     "importance": "haute",
     "une": false,
     "titre_fr": "Israël : 100 arrestations et des dizaines de blessés lors de manifestations anti-gouvernement",
-    "en_clair": "Lors de manifestations contre le gouvernement israélien, 100 personnes ont été arrêtées, des dizaines de manifestants et 31 policiers ont été blessés, et un cheval de police a été touché par un objet tranchant.",
-    "titre_relu": "3fc97d4f0d",
+    "en_clair": "Des dizaines de manifestants et 31 policiers ont été blessés. Un cheval de police a été touché par un objet tranchant.",
     "zone": "international",
     "classe": 1,
     "coherence": "d2713171976b",
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 96
-    },
     "theme_v": 3,
     "theme": "Proche-Orient",
     "theme_origine": "modele",
     "titre_court": "Israël : 100 arrestations lors de manifestations anti-gouvernement",
-    "climat_ia": true
+    "titre_relu": "25eae9f48a"
    },
    {
     "id": "guerre-en-ukraine-des-la-fin-de-la-treve-de-noel-kiev-frappe",
@@ -4111,26 +4051,24 @@
     "note": 5,
     "importance": "haute",
     "une": false,
-    "titre_fr": "Ukraine : Kiev frappée et sans chauffage après la trêve de Noël, Zelensky appelle à la désescalade",
-    "en_clair": "Des frappes de missiles russes ont coupé le chauffage de plus de 3 000 immeubles à Kiev après la trêve de Noël. Le président Zelensky met en garde contre d'autres frappes massives avant le Nouvel An et appelle à la désescalade.",
-    "titre_court": "Kiev frappée et sans chauffage, Zelensky appelle à la désescalade",
-    "titre_relu": "e52c93d961",
+    "titre_fr": "Plus de 3 000 immeubles sans chauffage à Kiev après la trêve de Noël",
+    "en_clair": "Le président ukrainien a prévenu que des frappes russes « massives » sont possibles avant le Nouvel An. Il appelle à la désescalade.",
+    "titre_court": "Kiev : 3 000 immeubles sans chauffage après la trêve",
+    "titre_relu": "78f60ae8d1",
     "ancien_relu": "Ukraine : Kiev frappée et sans chauffage après la trêve de N",
     "zone": "international",
     "classe": 1,
     "coherence": "9493f8ecdf85",
     "climat": {
      "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
+     "facteur": "frappe",
      "importance": 72
     },
     "theme_v": 3,
     "theme": "Ukraine et Russie",
     "theme_origine": "modele",
     "image": "https://static.dw.com/image/80298288_6.jpg",
-    "image_source": "Deutsche Welle",
-    "climat_ia": true
+    "image_source": "Deutsche Welle"
    },
    {
     "id": "fighting-words-why-pakistan-banned-al-jazeera-over-terror-la",
@@ -4222,11 +4160,11 @@
     "note": 2,
     "image": "https://img.lemde.fr/2025/07/30/108/0/6000/3000/644/322/60/0/4c7934d_ftp-import-images-1-5i2fvw3wzxud-5531908-01-06.jpg",
     "image_source": "Le Monde",
-    "titre_fr": "La reprise du trafic du RER B au sud de Paris repoussée à une date indéterminée après un incendie",
+    "titre_fr": "La reprise du trafic du RER B au sud de Paris repoussée sans date après un incendie",
     "titre_court": "Reprise du RER B au sud de Paris repoussée sans date",
-    "en_clair": "La reprise du trafic du RER B, interrompu au sud de Paris après un incendie, est repoussée à une date indéterminée. La RATP avait prévu une reprise au plus tôt le 28 décembre, mais ce délai n'est plus tenu.",
+    "en_clair": "La RATP avait prévu une reprise au plus tôt le 28 décembre, mais ce délai n'est plus tenu. Sept gares sont actuellement non desservies dans les Hauts-de-Seine et en Essonne.",
     "theme_origine": "modele",
-    "titre_relu": "d8b885b4f4",
+    "titre_relu": "245032c5f4",
     "zone": "france",
     "classe": 1,
     "theme": "",
@@ -4236,12 +4174,10 @@
     "ancien_relu": "La reprise du trafic du RER B au sud de Paris repoussée à un",
     "coherence": "0b444c9a73bf",
     "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
+     "sens": "on",
+     "facteur": "reprise",
      "importance": 12
-    },
-    "climat_ia": true
+    }
    },
    {
     "id": "nigeria-at-least-20-women-killed-in-second-christmas-stamped",
@@ -4579,7 +4515,7 @@
     "importance": "normale",
     "une": false,
     "titre_fr": "Moldavie : trois drones détectés depuis l'Ukraine, une partie de l'espace aérien brièvement fermée",
-    "en_clair": "Trois drones ont été détectés dans le nord de la Moldavie, provoquant la fermeture de l'espace aérien pendant une quinzaine de minutes. Des fragments retrouvés ressemblent à ceux d'un drone d'attaque russe de type Geran, dérivé du Shahed iranien.",
+    "en_clair": "Les fragments retrouvés dans le nord du pays ressemblent à ceux d'un drone d'attaque russe de type Geran, dérivé du Shahed iranien. L'espace aérien a été fermé une quinzaine de minutes.",
     "titre_court": "Moldavie : espace aérien fermé après la détection de drones",
     "titre_relu": "08855377c5",
     "ancien_relu": "Moldavie : trois drones détectés depuis l'Ukraine, une parti",
@@ -4588,14 +4524,12 @@
     "coherence": "fa672a1c4236",
     "climat": {
      "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
+     "facteur": "attaque",
      "importance": 16
     },
     "theme_v": 3,
     "theme": "Ukraine et Russie",
-    "theme_origine": "modele",
-    "climat_ia": true
+    "theme_origine": "modele"
    },
    {
     "id": "paris-un-grand-cabinet-d-avocats-qui-compte-sarkozy-parmi-se",
@@ -4645,12 +4579,12 @@
     "note": 2,
     "image": "https://img.20mn.fr/mhAbrPUlQNypVK-WxgJ7lik/1200x768_illustration-03-decembre-2026-saxe-dresde-illustration-une-personne-pose-ses-mains-sur-le-clavier-d-un-ordinateur-portable-de-nombreux-points-lumineux-sont-reflechis-sur-l-ecran-scene-mise-en-scene-photo-robert-michael-dpa-urn-newsml-dpa-com-20090101-261203-99-469948-robert-michael-dpa-sipa-2612031551",
     "image_source": "20 Minutes",
-    "titre_fr": "Paris : le cabinet d'avocats de Nicolas Sarkozy victime d'une cyberattaque",
+    "titre_fr": "Le cabinet d'avocats de Nicolas Sarkozy victime d'une cyberattaque",
     "titre_court": "Le cabinet d'avocats de Sarkozy victime d'une cyberattaque",
-    "en_clair": "Le cabinet d'avocats parisien Darrois Villey Maillot Brochier, qui compte Nicolas Sarkozy parmi ses clients, a été victime d'une cyberattaque. Les hackers affirment avoir volé des documents confidentiels et menacent de les publier.",
+    "en_clair": "Les hackers affirment avoir volé des documents confidentiels et menacent de les publier mardi 29 décembre. Le cabinet Darrois Villey Maillot Brochier est spécialisé dans les fusions acquisitions.",
     "theme": "Cybersécurité",
     "theme_origine": "modele",
-    "titre_relu": "a92b741410",
+    "titre_relu": "a711549b05",
     "zone": "france",
     "classe": 1,
     "importance": "normale",
@@ -4658,11 +4592,9 @@
     "coherence": "c33ca295bd3e",
     "climat": {
      "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
+     "facteur": "cyberattaque",
      "importance": 16
-    },
-    "climat_ia": true
+    }
    },
    {
     "id": "soudan-l-armee-accuse-les-paramilitaires-des-fsr-d-avoir-att",
@@ -4754,7 +4686,7 @@
     "importance": "normale",
     "une": false,
     "titre_fr": "Un groupe chinois de régulation boursière appelle à une aide coordonnée pour stabiliser la Bourse",
-    "en_clair": "Un groupe chinois de régulation des valeurs mobilières demande un soutien coordonné pour stabiliser le marché boursier, selon un rapport.",
+    "en_clair": "Selon un rapport, le groupe demande un soutien coordonné pour stabiliser le marché boursier.",
     "titre_court": "Un régulateur chinois appelle à stabiliser la Bourse",
     "titre_relu": "ed5d6c2b76",
     "zone": "international",
@@ -4762,14 +4694,12 @@
     "coherence": "61864d3515de",
     "climat": {
      "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 1,
+     "facteur": "stabilis",
      "importance": 8
     },
     "theme_v": 3,
     "theme": "Asie",
-    "theme_origine": "modele",
-    "climat_ia": true
+    "theme_origine": "modele"
    },
    {
     "id": "apres-l-attentat-de-trappes-le-poison-du-racisme-a-lisieux",
@@ -4860,11 +4790,10 @@
     "note": 2,
     "image": "https://img.20mn.fr/1aaVTf9eR1-Pnw4mc89c-yk/1200x768_03-decembre-2026-suisse-lugano-ignazio-cassis-president-en-exercice-de-l-osce-et-conseiller-federal-suisse-ouvre-la-conference-ministerielle-de-l-osce-au-palazzo-dei-congressi-la-suisse-assurera-la-presidence-de-l-organisation-pour-la-securite-et-la-cooperation-en-europe-osce-en-2026-photo-soeren-stache-dpa-ur-newsml-dpa-com-20090101-261204-99-477926-soeren-stache-dpa-sipa-2612041231",
     "image_source": "20 Minutes",
-    "titre_fr": "Un accord trouvé sur les prochaines présidences de l'OSCE pour quatre ans",
-    "titre_court": "Un accord trouvé sur les prochaines présidences de l'OSCE",
-    "en_clair": "Les pays membres de l'OSCE, l'Organisation pour la sécurité et la coopération en Europe, se sont mis d'accord sur les prochaines présidences de l'organisation. La Norvège, l'Azerbaïdjan, l'Autriche et l'Arménie se relaieront à sa tête.",
+    "titre_fr": "L'OSCE s'accorde sur ses présidences malgré les divisions sur l'Ukraine",
+    "titre_court": "L'OSCE trouve un accord sur ses présidences pour quatre ans",
+    "en_clair": "La Norvège, l'Azerbaïdjan, l'Autriche et l'Arménie se relaieront à la tête de l'organisation. La Norvège a été sollicitée par les États-Unis, la France, l'Allemagne et le Royaume-Uni.",
     "theme_origine": "modele",
-    "titre_relu": "ed2db12935",
     "zone": "international",
     "classe": 1,
     "theme": "",
@@ -4874,11 +4803,10 @@
     "coherence": "84321711f59c",
     "climat": {
      "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 2,
+     "facteur": "accord",
      "importance": 8
     },
-    "climat_ia": true
+    "titre_relu": "547544d496"
    },
    {
     "id": "sebastien-lecornu-passera-le-reveillon-du-nouvel-an-en-guyan",
@@ -5036,24 +4964,17 @@
     "note": 5,
     "image": "https://www.franceinfo.fr/pictures/mfWu3oMdQz3plGHDCcnVGNyD10U/0x0:6000x3375/432x243/filters:format(jpg)/2026/12/27/6b30b3061a68b967317530.jpg",
     "image_source": "France Info",
-    "titre_fr": "Les États-Unis déploient des avions près de Cuba, le président cubain met en garde",
+    "titre_fr": "Les États-Unis déploient une vingtaine d'avions ravitailleurs près de Cuba",
     "en_clair": "Plusieurs médias affirment que l'armée américaine a préparé des plans d'intervention sur l'île. Le président cubain prévient que son pays ne se rendra pas en cas d'agression.",
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
-    "titre_relu": "6fb2f32b4c",
     "zone": "international",
     "classe": 1,
     "importance": "haute",
     "une": false,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 100
-    },
     "coherence": "12b476a24c8a",
     "titre_court": "Les États-Unis déploient des avions près de Cuba",
-    "climat_ia": true
+    "titre_relu": "9cd73290ac"
    },
    {
     "id": "l-epidemie-d-ebola-a-fait-plus-de-7-000-morts-en-republique-",
@@ -5110,7 +5031,7 @@
     "note": 4,
     "image": "https://www.franceinfo.fr/pictures/LCNzEleA7m_UFvWMtlukdHvIbG0/0x300:5760x3540/432x243/filters:format(jpg)/2026/12/26/6b301246305b9958978844.jpg",
     "image_source": "France Info",
-    "titre_fr": "L'épidémie d'Ebola a fait plus de 7 000 morts en République démocratique du Congo",
+    "titre_fr": "Le virus Ebola a fait plus de 7 000 morts en République démocratique du Congo",
     "titre_relu": "1e80b19fe2",
     "zone": "international",
     "classe": 1,
@@ -5119,8 +5040,8 @@
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "en_clair": "L'épidémie d'Ebola en République démocratique du Congo a dépassé les 7 000 morts, avec un taux de létalité de 50 %. Cette flambée, qui a débuté à la mi-mai, montre la gravité de la maladie et la nécessité de renforcer les mesures sanitaires.",
-    "titre_court": "Ebola a fait plus de 7 000 morts en RDC",
+    "en_clair": "La moitié des malades meurent, selon le bilan du gouvernement. C'est la pire épidémie jamais enregistrée dans le pays.",
+    "titre_court": "Virus Ebola : plus de 7 000 morts en République démocratique du Congo",
     "ancien_relu": "L'épidémie d'Ebola a fait plus de 7 000 morts en République ",
     "climat_ia": true,
     "climat": {
@@ -5209,23 +5130,16 @@
     "importance": "haute",
     "une": false,
     "titre_fr": "Teddy Riner tient son premier meeting de campagne présidentielle en Guadeloupe",
-    "en_clair": "Le champion olympique, candidat à l'Élysée, a donné son premier meeting samedi dans son archipel natal. Il espère y récolter de nombreux parrainages à moins de quatre mois du premier tour.",
-    "titre_court": "Teddy Riner tient son premier meeting de campagne présidentielle",
-    "titre_relu": "a11c0e3126",
+    "en_clair": "Le champion olympique espère y récolter de nombreux parrainages à moins de quatre mois du premier tour.",
+    "titre_court": "Teddy Riner tient son premier meeting de campagne en Guadeloupe",
     "ancien_relu": "Teddy Riner tient son premier meeting de campagne présidenti",
     "zone": "france",
     "classe": 1,
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 56
-    },
     "theme_v": 3,
     "theme": "Présidentielle 2027",
     "theme_origine": "modele",
     "coherence": "4a4b83c3c8bc",
-    "climat_ia": true
+    "titre_relu": "53263c36d4"
    },
    {
     "id": "suspected-russian-drone-crashes-in-southeast-poland",
@@ -5289,9 +5203,9 @@
     "image_source": "Channel NewsAsia (Singapour)",
     "importance": "haute",
     "une": false,
-    "titre_fr": "Un drone russe s'écrase dans le sud-est de la Pologne",
-    "en_clair": "Un drone russe s'est écrasé dans le sud-est de la Pologne, selon les autorités polonaises. L'incident alimente les craintes que la guerre en Ukraine ne déborde sur le territoire de l'OTAN.",
-    "titre_court": "Un drone russe s'écrase en Pologne",
+    "titre_fr": "Un drone probablement russe s'écrase dans le sud-est de la Pologne",
+    "en_clair": "L'incident alimente les craintes que la guerre en Ukraine ne déborde sur le territoire de l'OTAN.",
+    "titre_court": "Un drone probablement russe s'écrase en Pologne",
     "titre_relu": "c1bcd54061",
     "zone": "international",
     "classe": 1,
@@ -5731,23 +5645,16 @@
     "importance": "normale",
     "une": false,
     "titre_fr": "Attaque raciste contre trois enfants noirs à Lisieux : les médias pointent un silence",
-    "en_clair": "Trois enfants noirs ont été agressés le 15 décembre à Lisieux, dans le Calvados. Des médias estiment que cet acte raciste est trop peu relayé et qu'il reflète un racisme d'atmosphère entretenu par l'extrême droite.",
+    "en_clair": "L'agression a eu lieu le 15 décembre dans le Calvados. Des médias estiment que cet acte raciste est trop peu relayé.",
     "titre_court": "Trois enfants noirs agressés à Lisieux, les médias dénoncent un silence",
-    "titre_relu": "8f41a22ee5",
     "ancien_relu": "Attaque raciste contre trois enfants noirs à Lisieux : les m",
     "zone": "france",
     "classe": 1,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 20
-    },
     "theme_v": 3,
     "theme": "Extrême droite en Europe",
     "theme_origine": "modele",
     "coherence": "85c198bc73b8",
-    "climat_ia": true
+    "titre_relu": "8f41a22ee5"
    },
    {
     "id": "unrest-grows-in-bangladesh-border-town-ahead-of-sheikh-hasin",
@@ -6052,7 +5959,7 @@
     "importance": "normale",
     "une": false,
     "titre_fr": "Russie : 101 attaques contre les forces ukrainiennes malgré la trêve de Noël",
-    "en_clair": "L'armée ukrainienne a annoncé que la Russie avait lancé 101 attaques contre ses forces le 25 décembre, malgré une trêve de Noël déclarée. Une frappe sur Kiev après la fin de la trêve a tué une personne et blessé 13 autres.",
+    "en_clair": "Après la fin de la trêve de 48 heures, une frappe sur Kiev a tué une personne, blessé 13 autres et coupé l'électricité dans une partie de la capitale.",
     "titre_court": "La Russie a lancé 101 attaques en Ukraine malgré la trêve de Noël",
     "titre_relu": "13f93c66e1",
     "ancien_relu": "Russie : 101 attaques contre les forces ukrainiennes malgré ",
@@ -6188,10 +6095,9 @@
     "note": 2,
     "image": "https://newsimg.koreatimes.co.kr/2026/12/27/aff4cbdb-9f84-40db-8b6d-a1da66920a28.jpg",
     "image_source": "Korea Times",
-    "titre_fr": "Brésil : un incendie dans une maison de retraite tue 14 personnes dans le sud du pays",
+    "titre_fr": "Brésil : un incendie dans une maison de retraite tue 14 personnes le jour de Noël",
     "en_clair": "Un incendie s'est déclaré dans une maison de retraite à Porto Belo, dans le sud du Brésil, tuant 14 personnes et en blessant huit autres. Les autorités locales enquêtent sur les causes du sinistre, survenu le jour de Noël.",
     "theme_origine": "modele",
-    "titre_relu": "2b0a5f5f6c",
     "zone": "international",
     "classe": 1,
     "theme": "",
@@ -6199,15 +6105,9 @@
     "importance": "normale",
     "une": false,
     "ancien_relu": "Un incendie dans une maison de retraite au Brésil tue au moi",
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
-     "importance": 36
-    },
     "coherence": "4b68ee9993b1",
-    "titre_court": "Brésil : 14 morts dans un incendie dans une maison de retraite",
-    "climat_ia": true
+    "titre_court": "Brésil : 14 morts dans un incendie dans une maison de retraite à Noël",
+    "titre_relu": "74f7c2eed4"
    },
    {
     "id": "liban-le-hezbollah-annonce-la-mort-de-son-chef-militaire-dan",
@@ -6388,24 +6288,22 @@
     "image_source": "Le Monde",
     "importance": "haute",
     "une": false,
-    "titre_fr": "Liban : le Hezbollah intensifie les blocages à Beyrouth et promet de poursuivre la mobilisation",
-    "en_clair": "Le Hezbollah a repris sa mobilisation et bloqué les accès à l'aéroport de Beyrouth après la trêve de Noël. Le mouvement avait suspendu les manifestations les 24 et 25 décembre par égard pour ses concitoyens, mais avertit que la mobilisation continue.",
-    "titre_court": "Liban : le Hezbollah intensifie les blocages à Beyrouth",
-    "titre_relu": "3a96e36d90",
+    "titre_fr": "Le Hezbollah bloque l'aéroport de Beyrouth après la trêve de Noël",
+    "en_clair": "Le mouvement avait suspendu les manifestations les 24 et 25 décembre par égard pour ses concitoyens, mais avertit que la mobilisation continue.",
+    "titre_court": "Le Hezbollah bloque l'aéroport de Beyrouth",
+    "titre_relu": "541299dc42",
     "ancien_relu": "Liban : le Hezbollah intensifie les blocages à Beyrouth et p",
     "zone": "international",
     "classe": 1,
     "climat": {
      "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
+     "facteur": "bloque",
      "importance": 64
     },
     "theme_v": 3,
     "theme": "Proche-Orient",
     "theme_origine": "modele",
-    "coherence": "25e4f2884ac5",
-    "climat_ia": true
+    "coherence": "25e4f2884ac5"
    },
    {
     "id": "en-israel-benyamin-netanyahou-appelle-a-une-nouvelle-manifes",
@@ -6698,8 +6596,8 @@
     "importance": "normale",
     "une": false,
     "titre_fr": "Gaza : les forces israéliennes tuent 11 personnes, dont un haut responsable du Hamas",
-    "en_clair": "Les forces israéliennes ont tué 11 personnes à Gaza, dont Shakeeb Owewi, le chef de la branche militaire du Hamas en Cisjordanie. Depuis l'arrivée du nouveau gouvernement israélien le 10 décembre, au moins 78 Palestiniens ont été tués.",
-    "titre_relu": "95e4f075c6",
+    "en_clair": "Le responsable tué est Shakeeb Owewi, chef de la branche militaire du Hamas en Cisjordanie. Au moins 78 Palestiniens ont été tués depuis l'arrivée du nouveau gouvernement israélien le 10 décembre.",
+    "titre_relu": "38f5c730f1",
     "zone": "international",
     "classe": 1,
     "climat": {
@@ -6715,7 +6613,8 @@
     "image_source": "Straits Times",
     "coherence": "847fa87bd42a",
     "climat_ia": true,
-    "doublon_de": "israeli-strikes-in-gaza-kill-eight-people-palestinian-offici"
+    "doublon_de": "israeli-strikes-in-gaza-kill-eight-people-palestinian-offici",
+    "titre_court": "Gaza : 11 morts, dont un chef du Hamas"
    },
    {
     "id": "un-homme-soup-onne-d-avoir-assassine-son-ex-compagne-mis-en-",
@@ -6999,25 +6898,23 @@
     "note": 4,
     "importance": "haute",
     "une": false,
-    "titre_fr": "Un drone russe s'écrase dans le sud-est de la Pologne",
-    "en_clair": "Un drone russe s'est écrasé dans le sud-est de la Pologne, selon les autorités polonaises. L'incident alimente les craintes que la guerre en Ukraine ne déborde sur le territoire de l'OTAN.",
+    "titre_fr": "Un drone probablement russe s'écrase dans le sud-est de la Pologne",
+    "en_clair": "L'incident alimente les craintes que la guerre en Ukraine ne déborde sur le territoire de l'OTAN.",
     "titre_relu": "c1bcd54061",
     "zone": "international",
     "classe": 1,
     "coherence": "c6c6b1c2dd4d",
     "climat": {
      "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
+     "facteur": "guerre",
      "importance": 100
     },
     "theme_v": 3,
     "theme": "Ukraine et Russie",
     "theme_origine": "modele",
-    "titre_court": "Un drone russe s'écrase en Pologne",
+    "titre_court": "Un drone probablement russe s'écrase en Pologne",
     "image": "https://cassette.sphdigital.com.sg/image/straitstimes/181906f7597b796fd2f5a39d2fff4126be723e385708405c614d7e84c3a3d5eb?t=og",
-    "image_source": "Straits Times",
-    "climat_ia": true
+    "image_source": "Straits Times"
    },
    {
     "id": "guerre-en-ukraine-une-heure-apres-la-treve-de-noel-les-bomba",
@@ -7373,24 +7270,18 @@
     "image_source": "Korea Times",
     "importance": "haute",
     "une": false,
-    "titre_fr": "L'Irak met ses forces de sécurité en alerte maximale après une menace de milice",
-    "titre_relu": "6aab81cf6f",
+    "titre_fr": "L'Irak met ses forces en alerte maximale après une menace de milice près de l'ambassade américaine",
+    "titre_relu": "953a2da58a",
     "ancien_relu": "L'Irak met ses forces de sécurité en alerte maximale après u",
     "zone": "international",
     "classe": 1,
     "coherence": "7eac85a34b6e",
-    "en_clair": "Le 26 décembre 2026, l'Irak a mis ses forces de sécurité et militaires en alerte maximale après que la milice Kataib Hezbollah, soutenue par l'Iran, a demandé aux habitants proches de l'ambassade américaine à Bagdad de s'éloigner.",
+    "en_clair": "La milice Kataib Hezbollah, soutenue par l'Iran, a demandé aux habitants proches de l'ambassade américaine à Bagdad de s'éloigner.",
     "resume_source": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 32
-    },
     "theme_v": 3,
     "theme": "Proche-Orient",
     "theme_origine": "modele",
-    "climat_ia": true
+    "titre_court": "Alerte maximale en Irak après une menace de milice"
    },
    {
     "id": "israel-targets-senior-hezbollah-commander-in-strike-on-beiru",
@@ -7530,23 +7421,22 @@
     "image_source": "The Hindu",
     "importance": "haute",
     "une": false,
-    "titre_fr": "Des frappes israéliennes à Gaza tuent huit personnes, selon des responsables palestiniens",
-    "en_clair": "Des frappes israéliennes à Gaza ont tué huit personnes, selon des responsables palestiniens. Depuis l'arrivée au pouvoir du nouveau Premier ministre israélien, au moins 57 Palestiniens ont été tués, dont sept enfants et quatre femmes.",
-    "titre_court": "Huit morts dans des frappes israéliennes à Gaza",
-    "titre_relu": "9cd998a502",
+    "titre_fr": "Huit morts dans des frappes israéliennes à Gaza, selon des responsables palestiniens",
+    "en_clair": "Depuis l'arrivée au pouvoir du nouveau Premier ministre israélien, au moins 57 Palestiniens ont été tués, dont sept enfants et quatre femmes, selon les autorités palestiniennes.",
+    "titre_court": "Huit morts dans des frappes à Gaza",
+    "titre_relu": "a95aa50cc4",
     "zone": "international",
     "classe": 1,
     "coherence": "5e876ba41f0f",
     "climat": {
      "sens": "off",
-     "facteur": "avis du modèle",
+     "facteur": "frappe",
      "force": 3,
      "importance": 28
     },
     "theme_v": 3,
     "theme": "Proche-Orient",
-    "theme_origine": "modele",
-    "climat_ia": true
+    "theme_origine": "modele"
    },
    {
     "id": "au-liban-le-hezbollah-bloque-l-aeroport-de-beyrouth-en-plein",
@@ -7684,7 +7574,7 @@
     "importance": "normale",
     "une": false,
     "titre_fr": "Yémen : des débris de missile touchent Riyad, deux femmes tuées et 24 blessés",
-    "en_clair": "Des débris d'un missile intercepté, attribué aux rebelles houthis, ont tué deux femmes et blessé 24 personnes à Riyad, en Arabie saoudite. Ces premiers morts dans la capitale saoudienne depuis octobre montrent l'aggravation du conflit au Yémen voisin.",
+    "en_clair": "Les rebelles houthis ont revendiqué des attaques contre deux centrales électriques. Ce sont les premiers morts à Riyad depuis octobre, alors que les combats s'intensifient au Yémen.",
     "titre_court": "Deux femmes tuées à Riyad par un missile attribué aux Houthis",
     "titre_relu": "caf46959a7",
     "zone": "international",
@@ -7692,16 +7582,14 @@
     "coherence": "baa1dff13f85",
     "climat": {
      "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
+     "facteur": "attaque, missile",
      "importance": 24
     },
     "theme_v": 3,
     "theme": "Proche-Orient",
     "theme_origine": "modele",
     "image": "https://cassette.sphdigital.com.sg/image/straitstimes/e351d48ae984caf650a2bcf6730114189ced85b320944dc82f034a3ebd9ed10c?t=og",
-    "image_source": "Straits Times",
-    "climat_ia": true
+    "image_source": "Straits Times"
    },
    {
     "id": "noel-au-c-ur-de-la-junte-birmane-une-treve-de-36-heures-pour",
@@ -7795,23 +7683,16 @@
     "image_source": "The Hacker News (cybersécurité)",
     "importance": "normale",
     "une": false,
-    "titre_fr": "Coinbase : des pirates ont exploité un bug pour voler de l'argent de l'entreprise",
-    "titre_relu": "50c39f8c4b",
+    "titre_fr": "Coinbase : des pirates exploitent un bug pour voler de l'argent de l'entreprise",
     "zone": "international",
     "classe": 1,
     "coherence": "6dd03ceda018",
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 16
-    },
     "theme_v": 3,
     "theme": "Cybersécurité",
     "theme_origine": "modele",
-    "en_clair": "Des pirates ont exploité un bug dans le traitement des dépôts de Coinbase pour voler de l'argent de l'entreprise. La plateforme d'échange de cryptomonnaies a corrigé le bug et parle d'une perte modeste.",
+    "en_clair": "La plateforme d'échange de cryptomonnaies a corrigé le bug et parle d'une perte modeste.",
     "titre_court": "Coinbase : des pirates ont exploité un bug pour voler de l'argent",
-    "climat_ia": true
+    "titre_relu": "9b6c49ac8b"
    },
    {
     "id": "en-campagne-teddy-riner-candidat-a-l-election-presidentielle",

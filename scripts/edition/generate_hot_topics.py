@@ -344,7 +344,8 @@ def build_prompt(existing_by_registre, priorite_absolue_titles, carte_blanche_ti
         "vide. Ce dossier servira directement à produire l'édition (il guidera la "
         "recherche d'articles), il doit donc être clair pour quelqu'un qui n'a PAS "
         "suivi l'actualité :",
-        "- 'accroche' (obligatoire) : le titre du sujet, une QUESTION claire comprise du premier "
+        "- 'accroche' (obligatoire) : le titre du sujet, une QUESTION claire et accrocheuse (elle part "
+        "de ce qui frappe le plus : le fait le plus fort, un chiffre, la conséquence pour les gens ; jamais exagérée), comprise du premier "
         "coup par quelqu'un qui n'a pas suivi l'actualité, qui sert aussi de base au titre "
         "de l'édition (donc lisible et bien référencé) : 60 à 110 caractères (120 au "
         "maximum) ; le sujet réel (nom propre, pays, objet) dans les premiers mots, tel "

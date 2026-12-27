@@ -55,6 +55,7 @@ MODELE_VERIF = MODELE                     # relecture sur DeepSeek aussi (choix 
 MODELE_DOUBLONS = "google/gemini-3.7-flash"
 MODELE_DEPASSEES = "google/gemini-3.7-flash"      # nouvelles démenties par une plus récente (DeepSeek essayé le 26 décembre : un oubli sur trois, une contradiction inventée)
 LOT = 12                                # sujets expliqués par appel
+LOT_TITRES = 6                          # titres réécrits par appel : à douze, le modèle recopiait les anciens (essai du 27 décembre 2026)
 JOURS_CONSERVES = 7
 MAX_LIENS = 3
 
@@ -670,6 +671,8 @@ def prompt_explications(lot: list[dict], retours: dict | None = None, prudent: b
         "- Titre et titre court : jamais un sigle, un organisme étranger ou une personne peu connue en France sans dire de qui ou de quoi il s'agit. "
         "Remplace-les par leur fonction, avec le pays, si les sources la donnent (« Sénégal : le président de l'Assemblée visé par une enquête anticorruption », "
         "jamais « L'Ofnac enquête sur Ousmane Sonko »). Les noms connus de tous (ONU, SNCF, Trump, Macron) restent tels quels.\n"
+        "- Titre et titre court : une maladie, un virus ou une substance est annoncé par sa nature (« Le virus Ebola a fait plus de 7 000 morts », jamais « Ebola a fait »), "
+        "et un pays par son nom, jamais par un sigle (« en République démocratique du Congo », jamais « en RDC » ; États-Unis, Royaume-Uni).\n"
         "- Titre et titre court rapportent un FAIT précis de l'actualité : quelqu'un a fait, décidé, dit ou découvert quelque chose. Jamais une vérité générale "
         "au présent (« L'IA donne des conseils dangereux », « Les écrans abîment le sommeil »). Une étude ou un test se raconte comme un fait : qui ou quoi a été testé, "
         "et le résultat.\n"
@@ -699,7 +702,13 @@ def prompt_verification(lot: list[dict]) -> str:
     blocs = []
     for it in lot:
         lignes = textes_sources(it)
-        blocs.append(f"[{it['id']}]\nTitres de presse et extraits :\n{lignes}\nTitre proposé : {it['titre_fr']}\nTitre court proposé : {it.get('titre_court') or it['titre_fr']}\nExplication proposée : {it['en_clair']}")
+        titres = f"\nTitre proposé : {it['titre_fr']}\nTitre court proposé : {it.get('titre_court') or it['titre_fr']}"
+        clair = f"\nExplication proposée : {it['en_clair']}"
+        if it.get("relu_seul") == "titre":          # relecture des titres : on ne juge que ce qui vient d'être réécrit
+            clair = "\nExplication : déjà relue, ne la juge pas."
+        elif it.get("relu_seul"):
+            titres = f"\nTitre (déjà relu, ne le juge pas) : {it['titre_fr']}"
+        blocs.append(f"[{it['id']}]\nTitres de presse et extraits :\n{lignes}{titres}{clair}")
     return (
         "Tu es relecteur factuel. Pour chaque sujet, compare le titre, le titre court et l'explication proposés aux titres de presse.\n"
         "Réponds ok=true UNIQUEMENT si chaque fait (chiffre, nom, lieu, cause, auteur, comparaison) du titre et de l'explication "
@@ -723,11 +732,14 @@ def explication_valide(e: dict) -> bool:
             and isinstance(clair, str) and 40 <= len(clair.strip()) <= RESUME_MAX)
 
 
-def prompt_titres(lot: list[dict]) -> str:
+def prompt_titres(lot: list[dict], refus: dict | None = None) -> str:
+    refus = refus or {}
     lignes = "\n\n".join(f"[{it['id']}]\nTitre : {it.get('titre_fr') or it['titre']}\nTitre court : {it.get('titre_court') or it.get('titre_fr') or it['titre']}\n"
-                        f"Médias : {', '.join((it.get('medias') or [])[:3])}\nRésumé : {it.get('en_clair') or '(aucun)'}" for it in lot)
+                        f"Médias : {', '.join((it.get('medias') or [])[:3])}\nSous-titre : {it.get('en_clair') or '(aucun)'}\nCe que disent les sources :\n{textes_sources(it)}"
+                        + (f"\nATTENTION, ta proposition précédente a été refusée : {refus[it['id']]} Recommence sans cet élément, au plus près des sources." if it["id"] in refus else "") for it in lot)
     return (
-        "Tu es secrétaire de rédaction d'un journal français grand public. Tu ne relis que les titres. Le lecteur les voit seuls, sans le résumé.\n\n"
+        "Tu es secrétaire de rédaction d'un journal français grand public. Tu relis les titres, que le lecteur voit souvent seuls, et le sous-titre affiché juste dessous.\n\n"
+        + pedagogie.REGLE_TITRES + "\n\n"
         "Un bon titre :\n"
         "1. rapporte un FAIT précis : quelqu'un a fait, décidé, dit ou subi quelque chose, ou une étude a trouvé quelque chose. "
         "Mauvais : « L'IA donne des conseils dangereux ». Bon : « Des assistants d'IA testés sur la santé ont donné des conseils dangereux » ;\n"
@@ -735,24 +747,32 @@ def prompt_titres(lot: list[dict]) -> str:
         "Bon : « Le Hezbollah suspend les manifestations au Liban pour Noël ». La forme « Lieu ou sujet : fait » est bonne aussi ;\n"
         "3. ne dit pas plus que le résumé. Mauvais : « Trump décidera d'une intervention militaire contre Cuba ». "
         "Bon : « Trump tranchera dans les prochaines semaines sur une intervention à Cuba » ;\n"
-        "4. se comprend seul : on sait qui, quoi et où ; une personne ou un organisme peu connu en France est présenté par sa fonction et son pays ;\n"
+        "4. se comprend seul : on sait qui, quoi et où ; une personne ou un organisme peu connu en France est présenté par sa fonction et son pays ; "
+        "une maladie ou une substance est annoncée par sa nature (« Le virus Ebola », jamais « Ebola » seul) et un pays par son nom, jamais par un sigle (« RDC ») ;\n"
         "5. n'a pas de mot vague ou creux (« suscite des polémiques », « entre tradition et controverse », « retour sur »).\n\n"
         "Pour chaque fiche, renvoie :\n"
         "- \"fait\" : false si la fiche ne rapporte AUCUN événement récent (émission ou journal de radio, extrait ou rediffusion, entretien ou portrait d'une personne, "
         "critique, palmarès, rétrospective, tour d'horizon, généralité, chronique, opinion, album de photos), sinon true. "
         "Une étude, un sondage, une déclaration publique, une enquête qui révèle quelque chose ou une fête en cours sont des faits. Sans résumé, juge sur le titre ; en cas de doute, true ;\n"
-        "- \"titre\" : le titre recopié à l'identique s'il est bon ; sinon corrigé, 110 caractères au plus ;\n"
-        "- \"titre_court\" : de même, 70 caractères au plus.\n"
-        "Corrige le moins possible, et seulement avec ce que disent le titre et le résumé : aucun nom, chiffre, lieu ou fait nouveau. "
+        "- \"frappant\" : le détail le plus fort des sources, en quelques mots : ce qu'un lecteur raconterait à un ami (chiffre, conséquence pour les gens, première fois, contradiction) ;\n"
+        "- \"titre\" : une phrase de 110 caractères au plus, bâtie sur ce détail, avec un verbe d'action. Une seule idée : pas deux nouvelles collées par une virgule. "
+        "Exemple : « Séisme au Chili : des dégâts et des victimes, le président s'exprime » devient « Un séisme prive d'eau un million de Chiliens ». "
+        "Recopie l'ancien titre seulement s'il est déjà bâti ainsi ;\n"
+        "- \"titre_court\" : la même nouvelle en 70 caractères au plus, une phrase complète et juste, sans sigle, le lieu compris ;\n"
+        "- \"nouveau\" : le ou les faits des sources que TON titre ne dit pas et qui aident le plus à comprendre ;\n"
+        "- \"sous_titre\" : une ou deux phrases courtes et complètes, avec leur point final, entre 50 et 240 caractères, écrites UNIQUEMENT avec ces faits nouveaux. Avant de répondre, relis-le juste après ton titre : "
+        "si la première phrase raconte la même chose que le titre, même avec d'autres mots ou plus de détails, supprime-la et commence par la suite. Vide si la fiche n'en a pas.\n"
+        "Tu n'écris que ce que disent la fiche et ses sources : aucun nom, chiffre, lieu, cause ou fait qui n'y est pas. "
         "Garde l'attribution (« selon… », « probablement »). Pas de point final, pas de question.\n\n"
-        "Réponds par un JSON : {\"items\": [{\"id\": \"...\", \"fait\": true, \"titre\": \"...\", \"titre_court\": \"...\"}]}, l'id recopié à l'identique.\n\nFICHES :\n" + lignes)
+        "Réponds par un JSON : {\"items\": [{\"id\": \"...\", \"fait\": true, \"frappant\": \"...\", \"titre\": \"...\", \"titre_court\": \"...\", \"nouveau\": \"...\", \"sous_titre\": \"...\"}]}, l'id recopié à l'identique.\n\nFICHES :\n" + lignes)
 
 
 def _titre_fidele(nouveau: str, it: dict) -> bool:
     """Un titre corrigé n'apporte ni chiffre ni nom propre absents de la fiche (titre, titre court, résumé, titres de presse)."""
     fiche = " ".join([it["titre_fr"], it.get("titre_court") or "", it.get("en_clair") or "", textes_sources(it)])
     connu = norm(fiche)
-    chiffres = set(re.findall(r"\d+", nouveau)) - set(re.findall(r"\d+", connu))
+    # Un chiffre vu dans le seul titre court ne prouve rien : « en 2024 », inventé là, gagnait le titre (27 décembre 2026).
+    chiffres = set(re.findall(r"\d+", nouveau)) - set(re.findall(r"\d+", " ".join([it["titre_fr"], it.get("en_clair") or "", textes_sources(it)])))
     noms = [norm(m) for m in re.findall(r"(?<=[\s'’«(-])[A-ZÀ-Ý][\w-]+", nouveau)]
     mots = lambda texte: re.findall(r"[A-Za-zÀ-ÿ]+", texte)
     ecrits = {m[1:] for m in mots(fiche)}
@@ -761,10 +781,20 @@ def _titre_fidele(nouveau: str, it: dict) -> bool:
     return not chiffres and casse and all(n[:5] in connu for n in noms)
 
 
+DOUTE = re.compile(r"suspect|soupconn|accus|presum|probabl|possibl|aurai")
+
+
+def _doute_perdu(nouveau: str, ancien: str) -> bool:
+    """« Suspecté d'avoir commandité » ne devient pas « interpellé pour avoir commandité » (27 décembre 2026) : si l'ancien titre porte un
+    doute ou une présomption d'innocence, le nouveau en porte un aussi. Contrôle fixe : le relecteur factuel laissait passer."""
+    return bool(DOUTE.search(norm(ancien))) and not DOUTE.search(norm(nouveau))
+
+
 def relire_titres(donnees: dict, appel=None, journal=print) -> int:
     """Une relecture consacrée aux seuls titres (demande du propriétaire, 25 décembre 2026 : « nous présentons des faits, pas des phrases globales »).
     La relecture des faits, qui vérifie tout à la fois, laissait passer les généralités et le style télégraphique. Chaque titre n'est relu qu'une
-    fois ; une correction infidèle à la fiche est ignorée. Renvoie le nombre de titres corrigés."""
+    fois ; une correction infidèle à la fiche est ignorée. Le sous-titre est relu en même temps : il apprend quelque chose de plus que le titre
+    (27 décembre 2026). Tout ce qui est réécrit repasse devant le relecteur factuel ; sans son accord, un seul second essai, puis l'ancien texte reste. Renvoie le nombre de titres corrigés."""
     marque = lambda it: hashlib.sha1(f"{it.get('titre_fr') or it['titre']}|{it.get('titre_court') or ''}".encode()).hexdigest()[:10]
     # Aujourd'hui et hier, avec ou sans résumé (26 décembre 2026 : « Journal de 7 h », sans résumé, échappait à la relecture).
     hier = (date_iso(donnees["genere_le"]) - dt.timedelta(days=1)).isoformat()
@@ -777,32 +807,70 @@ def relire_titres(donnees: dict, appel=None, journal=print) -> int:
         if not cle:
             return 0
         appel = _appel_modele(MODELE_VERIF, cle)
-    corriges = 0
-    for debut in range(0, len(a_faire), LOT):
-        lot = a_faire[debut:debut + LOT]
+    from reseaux import sans_redite          # à l'appel : reseaux importe ce module
+    corriges, refus = set(), {}
+    lots = [a_faire[i:i + LOT_TITRES] for i in range(0, len(a_faire), LOT_TITRES)]
+    premiers = len(lots)
+    for n, lot in enumerate(lots):          # la liste s'allonge à la fin du premier tour : les corrections refusées ont droit à un second essai
         try:
-            par_id = {str(e.get("id")): e for e in elements_reponse(appel(prompt_titres(lot)))}
+            par_id = {str(e.get("id")): e for e in elements_reponse(appel(prompt_titres(lot, refus)))}
         except Exception as err:        # noqa: BLE001 — jamais bloquant : ces titres seront relus au passage suivant
             journal(f"Relecture des titres : lot ignoré ({type(err).__name__})")
             continue
+        for it in lot:                      # un titre court qui porte un chiffre absent de tout le reste est faux : le titre de la page le remplace
+            if it.get("titre_fr") and it.get("titre_court") and set(re.findall(r"\d+", it["titre_court"])) - set(re.findall(r"\d+", " ".join([it["titre_fr"], it.get("en_clair") or "", textes_sources(it)]))):
+                it["titre_court"] = None
+        essais = {}                         # le titre et le sous-titre sont vérifiés chacun de leur côté : le refus de l'un ne coûte pas l'autre
+        for fiche in lot:
+            it, e = dict(fiche), par_id.get(fiche["id"])
+            if not e or not it.get("titre_fr") or not it.get("en_clair"):
+                continue
+            for cle, source, maxi in (("titre_fr", "titre", 115), ("titre_court", "titre_court", 75)):
+                t = re.sub(r"\s+", " ", str(e.get(source) or "")).strip().rstrip(".")
+                if 12 <= len(t) <= maxi and t != it.get(cle) and _titre_fidele(t, it) and not _doute_perdu(t, fiche["titre_fr"]):
+                    it[cle] = t
+            s = re.sub(r"\s+", " ", str(e.get("sous_titre") or "")).strip()
+            s += "" if not s or s[-1] in ".!?»…" else "."
+            if 50 <= len(s) <= RESUME_MAX and s != it["en_clair"] and _titre_fidele(s, it) and sans_redite(it["titre_fr"], s) == s:
+                it["en_clair"] = s
+            for partie, cles in (("titre", ("titre_fr", "titre_court")), ("sous-titre", ("en_clair",))):
+                neuf = {c: it[c] for c in cles if it.get(c) != fiche.get(c)}
+                if neuf:
+                    essais[f"{it['id']}#{partie}"] = {**fiche, **neuf, "id": f"{it['id']}#{partie}", "relu_seul": partie}
+        try:
+            verdicts = {str(v.get("id")): v for v in elements_reponse(appel(prompt_verification(list(essais.values()))))} if essais else {}
+            surs = {i for i, v in verdicts.items() if v.get("ok") is True}
+        except Exception as err:        # noqa: BLE001
+            journal(f"Relecture des titres : corrections non vérifiées ({type(err).__name__})")
+            verdicts, surs = {}, set()
         for it in lot:
             e = par_id.get(it["id"])
             if not e:
                 continue
-            avant = (it.get("titre_fr"), it.get("titre_court"))
-            for cle, source, maxi in (("titre_fr", "titre", 115), ("titre_court", "titre_court", 75)):
-                t = re.sub(r"\s+", " ", str(e.get(source) or "")).strip().rstrip(".")
-                if it.get("titre_fr") and it.get("en_clair") and 12 <= len(t) <= maxi and t != it.get(cle) and _titre_fidele(t, it):
-                    it[cle] = t
+            if n < premiers:
+                motifs = [str(verdicts[c].get("probleme") or "fait absent des sources.")[:200] for c in essais if c.rpartition("#")[0] == it["id"] and c in verdicts and c not in surs]
+                if motifs:
+                    refus[it["id"]] = " ".join(motifs)
+            avant = (it.get("titre_fr"), it.get("titre_court"), it.get("en_clair"))
+            for cle, cles in ((f"{it['id']}#titre", ("titre_fr", "titre_court")), (f"{it['id']}#sous-titre", ("en_clair",))):
+                if cle in surs and cle in essais:
+                    it.update({c: essais[cle][c] for c in cles if essais[cle].get(c)})
+            if it.get("titre_fr") and it.get("en_clair") and not sans_redite(it["titre_fr"], it["en_clair"]) and sans_redite(avant[0], it["en_clair"]):
+                it["titre_fr"], it["titre_court"] = avant[:2]      # le nouveau titre a pris au sous-titre tout ce qu'il apprenait : l'ancien couple reste
+            if it.get("titre_fr") and it.get("en_clair"):          # dernier filet, sans modèle : une première phrase qui répète le titre s'en va
+                it["en_clair"] = sans_redite(it["titre_fr"], it["en_clair"]) or it["en_clair"]
             it.pop("sans_fait", None)
             if e.get("fait") is False:
                 it["sans_fait"] = True
-            if (it.get("titre_fr"), it.get("titre_court")) != avant:
-                corriges += 1
-                journal(f"Titre corrigé : {avant[0][:80]} → {it['titre_fr'][:80]} (court : {str(it.get('titre_court'))[:70]})")
+            if (it.get("titre_fr"), it.get("titre_court"), it.get("en_clair")) != avant:
+                corriges.add(it["id"])
+                journal(f"Titre corrigé : {avant[0][:80]} → {it['titre_fr'][:80]} (court : {str(it.get('titre_court'))[:70]} ; sous-titre : {it['en_clair'][:120]})")
             it["titre_relu"] = marque(it)
-    journal(f"Titres relus : {len(a_faire)}, corrigés : {corriges}")
-    return corriges
+        if n == premiers - 1 and refus:
+            encore = [it for it in a_faire if it["id"] in refus]
+            lots += [encore[i:i + LOT_TITRES] for i in range(0, len(encore), LOT_TITRES)]
+    journal(f"Titres relus : {len(a_faire)}, corrigés : {len(corriges)}")
+    return len(corriges)
 
 
 def deja_parus(it: dict, donnees: dict, editions: list[tuple[str, str]]) -> list[tuple[str, str]]:

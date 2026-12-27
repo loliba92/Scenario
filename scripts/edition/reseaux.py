@@ -164,13 +164,17 @@ PHRASE_IMAGE_MAX = 260     # une phrase entière plus longue ne tient pas : l'im
 def sans_redite(titre: str, texte: str) -> str:
     """L'explication sans sa première phrase quand celle-ci ne fait que répéter le titre : sept de ses mots importants sur dix y sont déjà, ou
     six sur dix avec deux mots nouveaux au plus (27 décembre 2026 : « … selon les autorités polonaises » n'apprenait rien). Un nombre
-    nouveau apprend toujours quelque chose. S'il ne reste rien, le titre suffit : rien plutôt qu'une redite."""
+    nouveau apprend toujours quelque chose ; deux nombres ou plus, tous déjà dans le titre, sont une redite. S'il ne reste rien, le titre suffit : rien plutôt qu'une redite."""
     texte = re.sub(r"\s+", " ", texte or "").strip()
     premiere, suite = (re.split(r"(?<=[.!?])\s+", texte, maxsplit=1) + [""])[:2]
     mots = mots_sujet(premiere)
     nouveaux = mots - mots_sujet(titre)
     part = 1 - len(nouveaux) / len(mots) if mots else 0
-    if not any(m.isdigit() for m in nouveaux) and (part >= .7 or part >= .6 and len(nouveaux) <= 2):
+    nombres = lambda t: set(re.findall(r"\d+", re.sub(r"(?<=\d)[\s\u202f](?=\d{3})", "", t)))
+    repris = nombres(premiere)
+    if repris - nombres(titre):
+        return texte
+    if len(repris) >= 2 or part >= .7 or part >= .6 and len(nouveaux) <= 2:
         return suite
     return texte
 
