@@ -689,7 +689,7 @@
   "2026-12-25": {
    "score": 39,
    "etiquette": "Inquiétant",
-   "nb": 47,
+   "nb": 46,
    "cote": "off",
    "facteurs": [
     {
@@ -727,11 +727,11 @@
     ]
    },
    "sur": 10,
-   "inquietent": 26,
+   "inquietent": 25,
    "rassurent": 8,
    "temps": [
     6,
-    20,
+    19,
     13,
     8,
     0
@@ -739,9 +739,9 @@
    "variation": -2
   },
   "2026-12-26": {
-   "score": 30,
+   "score": 25,
    "etiquette": "Inquiétant",
-   "nb": 55,
+   "nb": 43,
    "cote": "off",
    "facteurs": [
     {
@@ -749,46 +749,96 @@
      "titre": "Des frappes de missiles signalées à Kiev juste après la trêve de Noël",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 6
+     "part": 12
     },
     {
      "id": "au-tchad-une-attaque-de-boko-haram-fait-56-morts-dans-les-ra",
      "titre": "Au Tchad, une attaque de Boko Haram tue 56 militaires et en blesse 150",
      "sens": "off",
-     "facteur": "attaque",
-     "part": 5
+     "facteur": "avis du modèle",
+     "part": 10
     },
     {
-     "id": "droits-de-douane-la-chine-et-les-etats-unis-prolongent-leur-",
-     "titre": "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet",
+     "id": "ukraine-guterres-appelle-a-transformer-la-treve-de-noel-en-c",
+     "titre": "Le chef de l'ONU appelle à transformer la trêve de Noël en cessez-le-feu",
      "sens": "on",
      "facteur": "avis du modèle",
-     "part": 6
+     "part": 1
     }
    ],
    "cotes": {
     "off": [
      "Des frappes de missiles signalées à Kiev juste après la trêve de Noël",
      "Au Tchad, une attaque de Boko Haram tue 56 militaires et en blesse 150",
-     "L’ex-première ministre du Bangladesh Sheikh Hasina prévoit de rentrer d’exil"
+     "Équateur : au moins 17 morts dans des glissements de terrain liés au phénomène El Niño"
     ],
     "on": [
-     "Droits de douane : la Chine et les États-Unis prolongent leur trêve commerciale jusqu'au 10 juillet",
      "Le chef de l'ONU appelle à transformer la trêve de Noël en cessez-le-feu",
+     "Le Kenya déclare la fin de la première épidémie d'Ebola sur son sol, qui a fait deux morts",
      "La France adopte une loi pour renforcer la sécurité des infrastructures critiques et la cybersécurité"
     ]
    },
    "sur": 10,
-   "inquietent": 35,
+   "inquietent": 24,
    "rassurent": 3,
    "temps": [
-    12,
-    23,
-    17,
+    10,
+    14,
+    16,
     3,
     0
    ],
-   "variation": -9
+   "variation": -14
+  },
+  "2026-12-27": {
+   "score": 26,
+   "etiquette": "Inquiétant",
+   "nb": 70,
+   "cote": "off",
+   "facteurs": [
+    {
+     "id": "donald-tusk-annonce-qu-un-drone-probablement-russe-a-viole-l",
+     "titre": "La Pologne annonce qu'un drone russe a violé son espace aérien et s'est écrasé sur son territoire",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 4
+    },
+    {
+     "id": "rdc-au-moins-115-morts-et-12-disparus-apres-des-pluies-diluv",
+     "titre": "RD Congo : au moins 115 morts et 12 disparus après des pluies diluviennes à Kinshasa",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 4
+    },
+    {
+     "id": "ignazio-cassis-annonce-un-accord-sur-la-presidence-de-l-osce",
+     "titre": "Un accord trouvé sur les prochaines présidences de l'OSCE pour quatre ans",
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "part": 0
+    }
+   ],
+   "cotes": {
+    "off": [
+     "La Pologne annonce qu'un drone russe a violé son espace aérien et s'est écrasé sur son territoire",
+     "RD Congo : au moins 115 morts et 12 disparus après des pluies diluviennes à Kinshasa",
+     "Équateur : au moins 17 morts dans des glissements de terrain liés au phénomène El Niño"
+    ],
+    "on": [
+     "Un accord trouvé sur les prochaines présidences de l'OSCE pour quatre ans"
+    ]
+   },
+   "sur": 10,
+   "inquietent": 48,
+   "rassurent": 1,
+   "temps": [
+    17,
+    31,
+    21,
+    1,
+    0
+   ],
+   "variation": 1
   }
  }
 }

@@ -1,7 +1,364 @@
 {
  "version": 2,
- "maj": "2026-12-26",
+ "maj": "2026-12-27",
  "questions": [
+  {
+   "jour": "2026-12-27",
+   "src": "donald-tusk-annonce-qu-un-drone-probablement-russe-a-viole-l",
+   "n": 2,
+   "s": "Incursion d’un drone russe en Pologne",
+   "q": "De quelle organisation militaire la Pologne est-elle membre ?",
+   "c": [
+    "OTAN",
+    "Union européenne",
+    "ONU",
+    "OSCE"
+   ],
+   "b": 0,
+   "x": "La Pologne est membre de l’OTAN, et cet incident ravive les craintes que la guerre en Ukraine ne déborde sur le territoire de l’Alliance.",
+   "lien": "actualite.html#n-donald-tusk-annonce-qu-un-drone-probablement-russe-a-viole-l",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "donald-tusk-annonce-qu-un-drone-probablement-russe-a-viole-l",
+   "n": 3,
+   "s": "Incursion d’un drone russe en Pologne",
+   "q": "Quel est le nom du Premier ministre polonais en poste ?",
+   "c": [
+    "Donald Tusk",
+    "Mateusz Morawiecki",
+    "Andrzej Duda",
+    "Jarosław Kaczyński"
+   ],
+   "b": 0,
+   "x": "Donald Tusk est le Premier ministre polonais depuis décembre 2023.",
+   "lien": "actualite.html#n-donald-tusk-annonce-qu-un-drone-probablement-russe-a-viole-l",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "guerre-en-ukraine-une-heure-apres-la-treve-de-noel-les-bomba",
+   "n": 1,
+   "s": "Reprise des bombardements russes après la trêve de Noël",
+   "q": "Quel pays a repris ses frappes sur l’Ukraine après la trêve de Noël ?",
+   "c": [
+    "Russie",
+    "Biélorussie",
+    "Iran",
+    "Corée du Nord"
+   ],
+   "b": 0,
+   "x": "La Russie a repris ses frappes sur plusieurs villes ukrainiennes, dont Kiev, une heure après l’expiration de la trêve de Noël.",
+   "lien": "actualite.html#n-guerre-en-ukraine-une-heure-apres-la-treve-de-noel-les-bomba",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "guerre-en-ukraine-une-heure-apres-la-treve-de-noel-les-bomba",
+   "n": 2,
+   "s": "Reprise des bombardements russes après la trêve de Noël",
+   "q": "Quel président ukrainien a demandé une aide d’urgence ?",
+   "c": [
+    "Volodymyr Zelensky",
+    "Petro Porochenko",
+    "Viktor Iouchtchenko",
+    "Leonid Kravtchouk"
+   ],
+   "b": 0,
+   "x": "Volodymyr Zelensky, président ukrainien, a demandé une « aide d’urgence supplémentaire » après les frappes.",
+   "lien": "actualite.html#n-guerre-en-ukraine-une-heure-apres-la-treve-de-noel-les-bomba",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "guerre-en-ukraine-une-heure-apres-la-treve-de-noel-les-bomba",
+   "n": 3,
+   "s": "Reprise des bombardements russes après la trêve de Noël",
+   "q": "Quel est le nom du président russe actuel ?",
+   "c": [
+    "Vladimir Poutine",
+    "Dmitri Medvedev",
+    "Mikhaïl Michoustine",
+    "Sergueï Choïgou"
+   ],
+   "b": 0,
+   "x": "Vladimir Poutine est le président de la Russie depuis 2012 (et auparavant de 2000 à 2008).",
+   "lien": "actualite.html#n-guerre-en-ukraine-une-heure-apres-la-treve-de-noel-les-bomba",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "cuba-l-armee-americaine-repositionne-une-vingtaine-d-avions-",
+   "n": 1,
+   "s": "Repositionnement d’avions ravitailleurs américains en Floride",
+   "q": "Quel pays a repositionné des avions ravitailleurs en Floride ?",
+   "c": [
+    "États-Unis",
+    "Cuba",
+    "Canada",
+    "Mexique"
+   ],
+   "b": 0,
+   "x": "L’armée américaine a repositionné une vingtaine d’avions ravitailleurs en Floride.",
+   "lien": "actualite.html#n-cuba-l-armee-americaine-repositionne-une-vingtaine-d-avions-",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "cuba-l-armee-americaine-repositionne-une-vingtaine-d-avions-",
+   "n": 2,
+   "s": "Repositionnement d’avions ravitailleurs américains en Floride",
+   "q": "Quel pays voisin est concerné par les spéculations sur une opération américaine ?",
+   "c": [
+    "Cuba",
+    "Haïti",
+    "Venezuela",
+    "Nicaragua"
+   ],
+   "b": 0,
+   "x": "Les spéculations se multiplient sur une possible opération américaine à Cuba.",
+   "lien": "actualite.html#n-cuba-l-armee-americaine-repositionne-une-vingtaine-d-avions-",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "cuba-l-armee-americaine-repositionne-une-vingtaine-d-avions-",
+   "n": 3,
+   "s": "Repositionnement d’avions ravitailleurs américains en Floride",
+   "q": "Quel est le nom du président cubain actuel ?",
+   "c": [
+    "Miguel Díaz-Canel",
+    "Raúl Castro",
+    "Fidel Castro",
+    "José Ramón Machado Ventura"
+   ],
+   "b": 0,
+   "x": "Miguel Díaz-Canel est le président de Cuba depuis 2018.",
+   "lien": "actualite.html#n-cuba-l-armee-americaine-repositionne-une-vingtaine-d-avions-",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "tchad-56-militaires-tues-dans-des-combats-avec-boko-haram-se",
+   "n": 3,
+   "s": "Combats entre l’armée tchadienne et Boko Haram",
+   "q": "Quel est le nom du président du Tchad ?",
+   "c": [
+    "Mahamat Idriss Déby",
+    "Idriss Déby",
+    "François Tombalbaye",
+    "Hissène Habré"
+   ],
+   "b": 0,
+   "x": "Mahamat Idriss Déby est le président du Tchad depuis 2021.",
+   "lien": "actualite.html#n-tchad-56-militaires-tues-dans-des-combats-avec-boko-haram-se",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "l-epidemie-d-ebola-a-fait-plus-de-7-000-morts-en-republique-",
+   "n": 3,
+   "s": "Épidémie d’Ebola en République démocratique du Congo",
+   "q": "Quel est le nom du président de la République démocratique du Congo ?",
+   "c": [
+    "Félix Tshisekedi",
+    "Joseph Kabila",
+    "Laurent-Désiré Kabila",
+    "Moïse Katumbi"
+   ],
+   "b": 0,
+   "x": "Félix Tshisekedi est le président de la RDC depuis 2019.",
+   "lien": "actualite.html#n-l-epidemie-d-ebola-a-fait-plus-de-7-000-morts-en-republique-",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "au-liban-le-hezbollah-bloque-l-aeroport-de-beyrouth-en-plein",
+   "n": 2,
+   "s": "Blocage de l’aéroport de Beyrouth par le Hezbollah",
+   "q": "Dans quel pays se trouve l’aéroport de Beyrouth ?",
+   "c": [
+    "Liban",
+    "Syrie",
+    "Israël",
+    "Jordanie"
+   ],
+   "b": 0,
+   "x": "L’aéroport de Beyrouth est situé au Liban.",
+   "lien": "actualite.html#n-au-liban-le-hezbollah-bloque-l-aeroport-de-beyrouth-en-plein",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "au-liban-le-hezbollah-bloque-l-aeroport-de-beyrouth-en-plein",
+   "n": 3,
+   "s": "Blocage de l’aéroport de Beyrouth par le Hezbollah",
+   "q": "Quel est le nom du Premier ministre libanais actuel ?",
+   "c": [
+    "Najib Mikati",
+    "Saad Hariri",
+    "Hassan Diab",
+    "Fouad Siniora"
+   ],
+   "b": 0,
+   "x": "Najib Mikati est le Premier ministre du Liban depuis 2021.",
+   "lien": "actualite.html#n-au-liban-le-hezbollah-bloque-l-aeroport-de-beyrouth-en-plein",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "equateur-au-moins-17-morts-dans-des-glissements-de-terrain-l",
+   "n": 3,
+   "s": "Glissements de terrain meurtriers en Équateur",
+   "q": "Quel est le nom du président de l’Équateur ?",
+   "c": [
+    "Daniel Noboa",
+    "Guillermo Lasso",
+    "Lenín Moreno",
+    "Rafael Correa"
+   ],
+   "b": 0,
+   "x": "Daniel Noboa est le président de l’Équateur depuis novembre 2023.",
+   "lien": "actualite.html#n-equateur-au-moins-17-morts-dans-des-glissements-de-terrain-l",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "israeli-strikes-in-gaza-kill-eight-people-palestinian-offici",
+   "n": 3,
+   "s": "Frappes israéliennes à Gaza",
+   "q": "Quel est le nom du président de l’Autorité palestinienne ?",
+   "c": [
+    "Mahmoud Abbas",
+    "Yasser Arafat",
+    "Ismaël Haniyeh",
+    "Mohammed Dahlan"
+   ],
+   "b": 0,
+   "x": "Mahmoud Abbas est le président de l’Autorité palestinienne depuis 2005.",
+   "lien": "actualite.html#n-israeli-strikes-in-gaza-kill-eight-people-palestinian-offici",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "2-women-killed-24-hurt-in-riyadh-by-debris-from-missile-blam",
+   "n": 3,
+   "s": "Débris de missile à Riyad",
+   "q": "Quel est le nom du roi d’Arabie saoudite actuel ?",
+   "c": [
+    "Salmane ben Abdelaziz Al Saoud",
+    "Abdallah ben Abdelaziz Al Saoud",
+    "Fahd ben Abdelaziz Al Saoud",
+    "Mohammed ben Salmane"
+   ],
+   "b": 0,
+   "x": "Salmane ben Abdelaziz Al Saoud est le roi d’Arabie saoudite depuis 2015.",
+   "lien": "actualite.html#n-2-women-killed-24-hurt-in-riyadh-by-debris-from-missile-blam",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "houthi-drone-strike-reportedly-kills-seven-at-school-in-yeme",
+   "n": 2,
+   "s": "Frappe de drone houthie sur une école au Yémen",
+   "q": "Quel groupe armé est accusé d’avoir mené la frappe de drone sur l’école de Taiz ?",
+   "c": [
+    "Al-Qaïda",
+    "Les Houthis",
+    "L’État islamique",
+    "Les forces gouvernementales"
+   ],
+   "b": 1,
+   "x": "La frappe de drone est attribuée aux rebelles houthis, un groupe armé allié de l’Iran.",
+   "lien": "actualite.html#n-houthi-drone-strike-reportedly-kills-seven-at-school-in-yeme",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "houthi-drone-strike-reportedly-kills-seven-at-school-in-yeme",
+   "n": 3,
+   "s": "Frappe de drone houthie sur une école au Yémen",
+   "q": "Quel pays soutient militairement la coalition qui combat les Houthis au Yémen ?",
+   "c": [
+    "Arabie saoudite",
+    "Iran",
+    "États-Unis",
+    "Émirats arabes unis"
+   ],
+   "b": 0,
+   "x": "L’Arabie saoudite dirige une coalition militaire qui intervient au Yémen contre les Houthis depuis 2015.",
+   "lien": "actualite.html#n-houthi-drone-strike-reportedly-kills-seven-at-school-in-yeme",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "el-ni-o-provoque-des-intemperies-meurtrieres-en-equateur-au-",
+   "n": 3,
+   "s": "Intempéries liées à El Niño en Amérique du Sud",
+   "q": "Quel océan est particulièrement concerné par le phénomène El Niño ?",
+   "c": [
+    "Océan Atlantique",
+    "Océan Pacifique",
+    "Océan Indien",
+    "Océan Arctique"
+   ],
+   "b": 1,
+   "x": "El Niño est un phénomène climatique qui se produit dans l’océan Pacifique tropical.",
+   "lien": "actualite.html#n-el-ni-o-provoque-des-intemperies-meurtrieres-en-equateur-au-",
+   "date_fait": "2026-12-26"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "serbie-une-presidentielle-sous-le-choc-des-explosions-meurtr",
+   "n": 1,
+   "s": "Élection présidentielle en Serbie après des explosions",
+   "q": "Quel événement a marqué la campagne présidentielle en Serbie le 12 décembre ?",
+   "c": [
+    "Une attaque terroriste",
+    "Des explosions dans une usine d’armement",
+    "Une inondation",
+    "Une grève générale"
+   ],
+   "b": 1,
+   "x": "Des explosions encore inexpliquées ont eu lieu dans une usine d’armement le 12 décembre, marquant le scrutin.",
+   "lien": "actualite.html#n-serbie-une-presidentielle-sous-le-choc-des-explosions-meurtr",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "serbie-une-presidentielle-sous-le-choc-des-explosions-meurtr",
+   "n": 2,
+   "s": "Élection présidentielle en Serbie après des explosions",
+   "q": "Quelle institution européenne suit de près l’élection présidentielle serbe ?",
+   "c": [
+    "Le Parlement européen",
+    "La Commission européenne",
+    "Les dirigeants européens",
+    "La Banque centrale européenne"
+   ],
+   "b": 2,
+   "x": "Le scrutin est scruté par les dirigeants européens dans un contexte de crise politique.",
+   "lien": "actualite.html#n-serbie-une-presidentielle-sous-le-choc-des-explosions-meurtr",
+   "date_fait": "2026-12-27"
+  },
+  {
+   "jour": "2026-12-27",
+   "src": "serbie-une-presidentielle-sous-le-choc-des-explosions-meurtr",
+   "n": 3,
+   "s": "Élection présidentielle en Serbie après des explosions",
+   "q": "Quel pays voisin de la Serbie a une forte minorité serbe et des tensions avec Belgrade ?",
+   "c": [
+    "Croatie",
+    "Bosnie-Herzégovine",
+    "Kosovo",
+    "Hongrie"
+   ],
+   "b": 2,
+   "x": "Le Kosovo, ancienne province serbe, a déclaré son indépendance en 2008, ce que la Serbie ne reconnaît pas.",
+   "lien": "actualite.html#n-serbie-une-presidentielle-sous-le-choc-des-explosions-meurtr",
+   "date_fait": "2026-12-27"
+  },
   {
    "jour": "2026-12-26",
    "src": "finlande-l-engin-volant-abattu-en-plein-c-ur-du-pays-serait-",
@@ -7102,6 +7459,19 @@
   "abandonment-of-safe-medical-advice-by-llms-under-patient-res": "2026-12-26",
   "afd-takes-power-in-saxony-anhalt-here-s-what-first-far-right": "2026-12-26",
   "forets-du-bassin-du-congo-comment-leur-eviter-le-sort-que-le": "2026-12-26",
-  "coraux-certaines-especes-peuvent-evoluer-rapidement-face-au-": "2026-12-26"
+  "coraux-certaines-especes-peuvent-evoluer-rapidement-face-au-": "2026-12-26",
+  "donald-tusk-annonce-qu-un-drone-probablement-russe-a-viole-l": "2026-12-27",
+  "guerre-en-ukraine-une-heure-apres-la-treve-de-noel-les-bomba": "2026-12-27",
+  "cuba-l-armee-americaine-repositionne-une-vingtaine-d-avions-": "2026-12-27",
+  "tchad-56-militaires-tues-dans-des-combats-avec-boko-haram-se": "2026-12-27",
+  "l-epidemie-d-ebola-a-fait-plus-de-7-000-morts-en-republique-": "2026-12-27",
+  "l-homme-suspecte-d-avoir-defenestre-deux-bebes-a-pantin-mis-": "2026-12-27",
+  "au-liban-le-hezbollah-bloque-l-aeroport-de-beyrouth-en-plein": "2026-12-27",
+  "equateur-au-moins-17-morts-dans-des-glissements-de-terrain-l": "2026-12-27",
+  "israeli-strikes-in-gaza-kill-eight-people-palestinian-offici": "2026-12-27",
+  "2-women-killed-24-hurt-in-riyadh-by-debris-from-missile-blam": "2026-12-27",
+  "houthi-drone-strike-reportedly-kills-seven-at-school-in-yeme": "2026-12-27",
+  "el-ni-o-provoque-des-intemperies-meurtrieres-en-equateur-au-": "2026-12-27",
+  "serbie-une-presidentielle-sous-le-choc-des-explosions-meurtr": "2026-12-27"
  }
 }

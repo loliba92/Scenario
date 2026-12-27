@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "60fc0054ba875d66cc67df5327a1c90b38590e751a8cf442bb289fe4882b50da"
+    "md_sha256": "5a3b26997a7d31a002cbe16b57aed3f20571365cd30077da8c1c1d65d72e3105"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,213 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-le-farm-bill-de-trump-peut-il-voler-nos",
+          "titre": "Le Farm Bill de Trump peut-il voler nos fromages AOP ?",
+          "question": "La nouvelle loi agricole américaine (Farm Bill) va-t-elle permettre aux producteurs américains d'utiliser 53 appellations européennes protégées, et quelles seront les conséquences pour les AOP françaises et italiennes d'ici 2028 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 23 décembre 2026, le président américain Donald Trump a promulgué le Farm Bill, une loi-cadre agricole assortie d'un plan de financement de 1 400 milliards de dollars. Cette loi autorise les producteurs américains à utiliser 53 dénominations alimentaires, dont de nombreuses appellations d'origine protégée (AOP) européennes comme le brie, le camembert, le parmesan, le gorgonzola et la feta. La France et l'Italie sont directement concernées, ainsi que d'autres pays européens. L'UE n'a pas encore annoncé de réponse officielle.",
+          "rationnel": "La question : la nouvelle loi agricole américaine (Farm Bill) promulguée le 23 décembre 2026 autorise les producteurs américains à utiliser 53 dénominations alimentaires, dont des AOP européennes (brie, camembert, parmesan, gorgonzola, feta). L'issue est ouverte car l'UE peut contester cette loi devant l'OMC, négocier des compensations commerciales, ou subir une érosion de ses indications géographiques. L'enjeu pour un lecteur français est direct : la protection des AOP françaises (valeur économique et identité culturelle) est menacée, et le précédent pourrait s'étendre à d'autres produits.",
+          "angle": null,
+          "a_verifier": "Liste exacte des 53 dénominations concernées ; réaction officielle de l'UE (Commission européenne, France, Italie) ; échéances OMC ; impact économique chiffré sur les filières AOP françaises.",
+          "mots_cles": [
+            "Farm Bill",
+            "Trump",
+            "AOP",
+            "indications géographiques",
+            "fromages",
+            "UE",
+            "OMC",
+            "2026"
+          ],
+          "scenarios": {
+            "favorable": "L'UE obtient de l'OMC le retrait des clauses litigieuses ou un accord bilatéral avec les États-Unis. Les AOP restent protégées, et les producteurs américains ne peuvent pas utiliser les noms européens. Les exportations françaises de fromages AOP vers les États-Unis se maintiennent.",
+            "stable": "Des négociations s'engagent entre l'UE et les États-Unis, aboutissant à un compromis : certaines appellations sont autorisées sous conditions (par exemple, 'parmesan' générique, mais 'Parmigiano Reggiano' protégé). Les producteurs français subissent une concurrence accrue mais conservent leurs marchés principaux.",
+            "degrade": "La loi américaine est appliquée sans recours efficace. Les producteurs américains inondent le marché avec des fromages portant des noms d'AOP européennes. Les exportations françaises chutent, et l'UE perd son système de protection des indications géographiques face à un précédent mondial."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Figaro — Brie, camembert, gorgonzola, parmesan… La France et l’Italie sous la menace du «Farm bill» de Donald Trump",
+              "url": "https://www.lefigaro.fr/conjoncture/brie-camembert-gorgonzola-parmesan-la-france-et-l-italie-sous-la-menace-du-farm-bill-de-trump-20261226"
+            },
+            {
+              "titre": "Courrier international — Les États-Unis veulent-ils voler le brie français et le parmesan italien ?",
+              "url": "https://www.courrierinternational.com/article/commerce-les-etats-unis-veulent-ils-voler-le-brie-francais-et-le-parmesan-italien_298092"
+            },
+            {
+              "titre": "RTBF (Belgique) — Bientôt un \"parmesan\" fabriqué aux Etats-Unis? La \"farm bill\" menace nos AOP",
+              "url": "https://www.rtbf.be/article/bientot-un-parmesan-fabrique-aux-etats-unis-la-farm-bill-menace-nos-aop-11834869"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-27 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 3 média(s) : Courrier international, Le Figaro, RTBF. Pays : BE, FR. Registre de veille : geopolitique. Score de priorité 48/100 (rang 779). Titre d'origine : « Brie, camembert, gorgonzola, parmesan… La France et l’Italie sous la menace du «Farm bill» de Donald Trump ». Articles de départ : https://www.lefigaro.fr/conjoncture/brie-camembert-gorgonzola-parmesan-la-france-et-l-italie-sous-la-menace-du-farm-bill-de-trump-20261226 | https://www.courrierinternational.com/article/commerce-les-etats-unis-veulent-ils-voler-le-brie-francais-et-le-parmesan-italien_298092 | https://www.rtbf.be/article/bientot-un-parmesan-fabrique-aux-etats-unis-la-farm-bill-menace-nos-aop-11834869. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-27",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-israel-cible-un-haut-commandant-du-hezbollah-l",
+          "titre": "Israël cible un haut commandant du Hezbollah : l'escalade au Liban va-t-elle s'étendre ?",
+          "question": "La frappe israélienne contre Bilal Abu Issa, chef d'état-major du Hezbollah, va-t-elle provoquer une escalade militaire entre Israël et le Hezbollah au Liban d'ici 2027 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 27 décembre 2026, l'armée israélienne a mené une frappe aérienne sur la banlieue de Beyrouth, visant Bilal Abu Issa, identifié comme le chef d'état-major militaire du Hezbollah. Il s'agit de l'attaque la plus significative contre le Hezbollah depuis l'arrivée au pouvoir de Gadi Eisenkot, début décembre 2026. Le Hezbollah n'a pas encore commenté l'opération, et les médias comme le New York Times et le Washington Post confirment la cible.",
+          "rationnel": "La question : la frappe israélienne contre Bilal Abu Issa, chef d'état-major du Hezbollah, va-t-elle provoquer une escalade militaire entre Israël et le Hezbollah au Liban d'ici 2027 ? L'issue est ouverte car le Hezbollah n'a pas encore réagi officiellement, et la réponse dépend de sa capacité à riposter sans déclencher une guerre généralisée, tandis qu'Israël, sous le nouveau Premier ministre Eisenkot, a montré une volonté d'action plus agressive. L'enjeu pour un lecteur français est la stabilité régionale et les risques d'embrasement au Proche-Orient, avec des conséquences sur la sécurité et les flux migratoires.",
+          "angle": null,
+          "a_verifier": "Confirmer la mort de Bilal Abu Issa, la réaction officielle du Hezbollah, et les capacités militaires exactes des deux parties.",
+          "mots_cles": [
+            "Israël",
+            "Hezbollah",
+            "Bilal Abu Issa",
+            "Beyrouth",
+            "frappe aérienne",
+            "Gadi Eisenkot",
+            "escalade militaire"
+          ],
+          "scenarios": {
+            "favorable": "Le Hezbollah limite sa riposte à des tirs de roquettes ciblés sur le nord d'Israël, sans chercher à ouvrir un front majeur, et les deux camps reviennent à un statu quo sous médiation internationale d'ici mi-2027.",
+            "stable": "Les échanges de tirs s'intensifient pendant plusieurs semaines, avec des frappes israéliennes supplémentaires et des attaques du Hezbollah, mais sans dépasser le seuil d'une guerre ouverte, maintenant une tension élevée mais contenue.",
+            "degrade": "Le Hezbollah lance une campagne de missiles de grande envergure sur les villes israéliennes, provoquant une riposte massive d'Israël et l'ouverture d'un second front au Liban, avec des centaines de morts et un déplacement de populations d'ici fin 2027."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "BBC News — Hezbollah's top military commander targeted in air strike, Israel says",
+              "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss"
+            },
+            {
+              "titre": "BBC World — Hezbollah's top military commander targeted in air strike, Israel says",
+              "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss"
+            },
+            {
+              "titre": "BBC — Hezbollah's top military commander targeted in air strike, Israel says",
+              "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss"
+            },
+            {
+              "titre": "New York Times — Israel Targets Senior Hezbollah Leader in Lebanon",
+              "url": "https://www.nytimes.com/2026/12/26/world/middleeast/israel-hezbollah-lebanon.html"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-27 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 12 média(s) : Al Jazeera, Axios, BBC, Channel NewsAsia, Haaretz, Hindustan Times, Korea Times, New York Times. Pays : GB, HK, IL, IN, KR, QA, SG, US. Registre de veille : geopolitique. Score de priorité 66/100 (rang 31). Titre d'origine : « Israel targets senior Hezbollah commander in strike on Beirut suburb ». Articles de départ : https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss | https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss | https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss | https://www.nytimes.com/2026/12/26/world/middleeast/israel-hezbollah-lebanon.html. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-27",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-l-irak-peut-il-eviter-un-affrontement-avec-la",
+          "titre": "L'Irak peut-il éviter un affrontement avec la milice Kataib Hezbollah ?",
+          "question": "La mise en alerte maximale des forces irakiennes après la menace de Kataib Hezbollah peut-elle désamorcer la crise ou déboucher sur un conflit ouvert entre Bagdad et les milices pro-iraniennes ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 26 décembre 2026, l'Irak a mis ses forces de sécurité et militaires en alerte maximale après que la milice Kataib Hezbollah, soutenue par l'Iran, a demandé aux habitants proches de l'ambassade américaine à Bagdad de s'éloigner. Le ministre de l'Intérieur Yasser al-Maliki a ordonné le déploiement des forces dans la capitale. Le Premier ministre Ali al-Zaidi cherche à réduire l'influence des milices.",
+          "rationnel": "La question : La mise en alerte maximale des forces irakiennes après la menace de Kataib Hezbollah peut-elle désamorcer la crise ou déboucher sur un conflit ouvert entre Bagdad et les milices pro-iraniennes ? L'issue est ouverte car le Premier ministre Ali al-Zaidi tente de reprendre le contrôle des milices armées, mais Kataib Hezbollah, soutenue par l'Iran, a ordonné aux habitants de s'éloigner de l'ambassade américaine à Bagdad. Les forces de sécurité sont déployées dans la capitale. L'enjeu pour un lecteur français est la stabilité de l'Irak et les risques d'escalade régionale impliquant les États-Unis et l'Iran.",
+          "angle": null,
+          "a_verifier": "Nombre exact de forces déployées, réaction de l'Iran et des États-Unis, chronologie précise.",
+          "mots_cles": [
+            "Irak",
+            "Kataib Hezbollah",
+            "alerte maximale",
+            "Bagdad",
+            "ambassade américaine",
+            "Ali al-Zaidi",
+            "milices pro-iraniennes"
+          ],
+          "scenarios": {
+            "favorable": "Le gouvernement irakien parvient à un accord avec Kataib Hezbollah, désamorçant la crise sans violence. Les forces se retirent et la situation se normalise en quelques semaines.",
+            "stable": "Les tensions persistent, avec des manifestations et des accrochages limités, mais sans affrontement majeur. Le statu quo se maintient, avec une méfiance réciproque.",
+            "degrade": "Des affrontements éclatent entre les forces irakiennes et la milice, faisant des victimes. L'ambassade américaine est attaquée, entraînant une intervention américaine et une escalade régionale."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Japan Times — Iraq puts security forces on highest alert after militia threat",
+              "url": "https://www.japantimes.co.jp/news/2026/12/27/world/iraq-alert-militia-threat/"
+            },
+            {
+              "titre": "Straits Times — Iraq puts forces on highest alert after threat from Iran-backed militia",
+              "url": "https://www.straitstimes.com/world/middle-east/iraqs-kataib-hezbollah-warns-residents-near-us-embassy-to-move-away"
+            },
+            {
+              "titre": "Investing.com — Iraq puts security forces on highest alert after militia threat",
+              "url": "https://www.investing.com/news/commodities-news/iraqs-kataib-hezbollah-warns-residents-near-us-embassy-to-move-away-5104146"
+            },
+            {
+              "titre": "Korea Times — Iraq puts security forces on highest alert after militia threat",
+              "url": "https://www.koreatimes.co.kr/world/20261227/iraq-puts-security-forces-on-highest-alert-after-militia-threat?utm_source=rss"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-27 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 6 média(s) : Hindustan Times, Investing.com, Japan Times, Korea Times, Straits Times, The Globe and Mail. Pays : CA, IN, JP, KR, SG, US. Registre de veille : geopolitique. Score de priorité 66/100 (rang 30). Titre d'origine : « Iraq puts security forces on highest alert after militia threat ». Articles de départ : https://www.japantimes.co.jp/news/2026/12/27/world/iraq-alert-militia-threat/ | https://www.straitstimes.com/world/middle-east/iraqs-kataib-hezbollah-warns-residents-near-us-embassy-to-move-away | https://www.investing.com/news/commodities-news/iraqs-kataib-hezbollah-warns-residents-near-us-embassy-to-move-away-5104146 | https://www.koreatimes.co.kr/world/20261227/iraq-puts-security-forces-on-highest-alert-after-militia-threat?utm_source=rss. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-27",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-un-drone-russe-viole-l-espace-aerien-polonais-l",
+          "titre": "Un drone russe viole l'espace aérien polonais : l'OTAN va-t-elle réagir ?",
+          "question": "L'incursion d'un drone russe en Pologne va-t-elle conduire à une escalade militaire entre l'OTAN et la Russie d'ici fin 2027 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 26 décembre 2026, Donald Tusk annonce qu'un drone, probablement russe, a violé l'espace aérien polonais et s'est écrasé sur le territoire. L'armée polonaise confirme l'incursion, attribuée à des mesures de guerre électronique ukrainiennes. Des incursions similaires ont eu lieu de la Finlande à la Roumanie, alimentant les craintes d'un débordement du conflit ukrainien sur le territoire de l'OTAN.",
+          "rationnel": "La question : L'incursion d'un drone russe en Pologne va-t-elle conduire à une escalade militaire entre l'OTAN et la Russie d'ici fin 2027 ? L'issue est ouverte car la Pologne peut soit renforcer sa défense aérienne et demander une réunion de l'OTAN (scénario stable), soit obtenir un déploiement de troupes supplémentaires de l'OTAN (favorable), soit subir de nouvelles incursions sans réponse ferme (dégradé). L'enjeu pour un lecteur français est la sécurité de l'Europe et le risque d'extension du conflit ukrainien.",
+          "angle": null,
+          "a_verifier": "Confirmer la date exacte de l'incursion, le type de drone, et les réactions officielles de l'OTAN et de la Russie.",
+          "mots_cles": [
+            "drone russe Pologne",
+            "incursion espace aérien OTAN",
+            "Donald Tusk",
+            "guerre électronique Ukraine",
+            "sécurité flanc est OTAN"
+          ],
+          "scenarios": {
+            "favorable": "L'OTAN déploie des forces supplémentaires en Pologne et renforce la défense aérienne, dissuadant de nouvelles incursions. D'ici mi-2027, la Pologne obtient un bouclier anti-missile permanent.",
+            "stable": "La Pologne proteste diplomatiquement et renforce ses propres défenses, mais l'OTAN ne prend pas de mesures collectives. Les incursions restent sporadiques sans escalade majeure.",
+            "degrade": "De nouvelles incursions russes se produisent, dont une touche un civil polonais, provoquant une crise diplomatique majeure. L'OTAN active l'article 5, menant à un face-à-face militaire direct avec la Russie."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "South China Morning Post — Poland says Russian drone crashed on its territory",
+              "url": "https://www.scmp.com/news/world/russia-central-asia/article/3379423/poland-says-russian-drone-crashed-its-territory"
+            },
+            {
+              "titre": "Japan Times — Poland says Russian drone crashed on its territory",
+              "url": "https://www.japantimes.co.jp/news/2026/12/27/world/poland-russian-drone-crash/"
+            },
+            {
+              "titre": "Straits Times — Poland says Russian drone crashed on its territory",
+              "url": "https://www.straitstimes.com/world/europe/polands-army-says-airspace-breached-by-russian-drone"
+            },
+            {
+              "titre": "Sky News — Former defence secretary says he was summoned to appear in a Russian court on terrorism charges",
+              "url": "https://news.sky.com/story/sir-ben-wallace-says-he-was-summoned-to-appear-in-a-russian-court-today-on-terrorism-charges-13627177"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-27 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 32 média(s) : 20 Minutes, Al Jazeera, BBC, BFM TV, Channel NewsAsia, Courrier international, Euronews, Foreign Policy. Pays : BE, CA, CH, EU, FR, GB, HK, IE, IN, JP, KR, QA, SG, UA, US. Registre de veille : geopolitique. Score de priorité 100/100 (rang 1). Titre d'origine : « Donald Tusk annonce qu'un drone, \"probablement russe\", a violé l'espace aérien de la Pologne ». Articles de départ : https://www.scmp.com/news/world/russia-central-asia/article/3379423/poland-says-russian-drone-crashed-its-territory | https://www.japantimes.co.jp/news/2026/12/27/world/poland-russian-drone-crash/ | https://www.straitstimes.com/world/europe/polands-army-says-airspace-breached-by-russian-drone | https://news.sky.com/story/sir-ben-wallace-says-he-was-summoned-to-appear-in-a-russian-court-today-on-terrorism-charges-13627177. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-27",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
@@ -5204,7 +5411,7 @@
           "question": "D'ici fin janvier 2027, les trêves de courte durée acceptées par Poutine pour les fêtes de fin d'année déboucheront-elles sur un cessez-le-feu plus large, ou resteront-elles des pauses humanitaires sans suite ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le président américain et le Kremlin ont indiqué que Vladimir Poutine avait accepté deux cessez-le-feu de courte durée 'sur toute la ligne de contact' en Ukraine pendant les fêtes de fin d'année : du 31 décembre au 2 janvier et du 6 au 8 janvier. Une troisième date est en discussion autour de Noël entre la Russie et l'Ukraine. Parallèlement, plus de 3 400 prisonniers pourraient être échangés, selon France Culture. Les contours de ces trêves restent flous.",
           "rationnel": "La question : d'ici fin janvier 2027, les trêves de courte durée acceptées par Poutine pour les fêtes de fin d'année déboucheront-elles sur un cessez-le-feu plus large, ou resteront-elles des pauses humanitaires sans suite ? L'issue est ouverte car Vladimir Poutine a accepté deux cessez-le-feu de courte durée 'sur toute la ligne de contact' en Ukraine pendant les fêtes, du 31 décembre au 2 janvier et du 6 au 8 janvier, et une troisième date est en discussion autour de Noël. Les forces en présence sont le président américain (qui a annoncé l'accord), le Kremlin, et l'Ukraine. Le scénario favorable verrait ces trêves déboucher sur des négociations de paix ; le scénario stable maintiendrait des trêves ponctuelles sans avancée ; le scénario dégradé verrait les trêves violées et les combats reprendre. L'enjeu pour un lecteur français est la stabilité en Europe et l'impact sur la sécurité et l'économie.",
           "angle": null,
@@ -5240,7 +5447,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-12 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 3 média(s) : France 24, France Culture, Le Nouvel Obs. Pays : FR. Registre de veille : geopolitique. Score de priorité 66/100 (rang 36). Titre d'origine : « Ukraine : peut-être plus de 3 400 prisonniers échangés et 2 courtes trêves pour les fêtes ». Articles de départ : https://www.france24.com/fr/vid%C3%A9o/20261212-guerre-en-ukraine-des-tr%C3%AAves-pour-les-f%C3%AAtes-et-un-%C3%A9change-de-prisonniers-en-discussion | https://www.nouvelobs.com/monde/20261212.OBS212355/guerre-en-ukraine-ce-que-l-on-sait-de-la-courte-treve-pour-les-fetes-de-fin-d-annee-aux-contours-encore-flous.html | https://www.radiofrance.fr/franceculture/podcasts/journal-de-8-h/journal-de-8h-du-samedi-12-decembre-2026-4401875. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-12 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 3 média(s) : France 24, France Culture, Le Nouvel Obs. Pays : FR. Registre de veille : geopolitique. Score de priorité 66/100 (rang 36). Titre d'origine : « Ukraine : peut-être plus de 3 400 prisonniers échangés et 2 courtes trêves pour les fêtes ». Articles de départ : https://www.france24.com/fr/vid%C3%A9o/20261212-guerre-en-ukraine-des-tr%C3%AAves-pour-les-f%C3%AAtes-et-un-%C3%A9change-de-prisonniers-en-discussion | https://www.nouvelobs.com/monde/20261212.OBS212355/guerre-en-ukraine-ce-que-l-on-sait-de-la-courte-treve-pour-les-fetes-de-fin-d-annee-aux-contours-encore-flous.html | https://www.radiofrance.fr/franceculture/podcasts/journal-de-8-h/journal-de-8h-du-samedi-12-decembre-2026-4401875. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-27 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-12",
           "publie_le": null,
@@ -5254,7 +5461,7 @@
           "question": "Le bombardement d'une prison au Yémen, attribué aux Houthis à l'Arabie saoudite, va-t-il conduire à une escalade militaire régionale ou au contraire à une pression diplomatique accrue pour un cessez-le-feu ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 12 décembre 2026, le ministère de la santé houthiste annonce que 55 personnes ont été tuées dans le bombardement d'une prison à Sanaa, au Yémen. Les Houthis attribuent ces frappes à l'Arabie saoudite. Une explosion a également été signalée dans la capitale. Le conflit yéménite dure depuis 2014.",
           "rationnel": "La question : le bombardement d'une prison au Yémen, attribué aux Houthis à l'Arabie saoudite, va-t-il conduire à une escalade militaire régionale ou au contraire à une pression diplomatique accrue pour un cessez-le-feu ? L'issue est ouverte car les Houthis ont dénoncé des frappes saoudiennes, mais Riyad n'a pas confirmé. Les forces en présence sont : d'un côté, les Houthis, soutenus par l'Iran, qui contrôlent Sanaa ; de l'autre, la coalition menée par l'Arabie saoudite. L'enjeu pour un lecteur français est indirect mais réel : une escalade au Yémen pourrait déstabiliser le détroit de Bab el-Mandeb et affecter le commerce maritime mondial.",
           "angle": null,
@@ -5290,7 +5497,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-12 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 6 média(s) : France Info, Le Devoir, Le Monde, New York Times, RTS, The Hindu. Pays : CA, CH, FR, IN, US. Registre de veille : geopolitique. Score de priorité 73/100 (rang 16). Titre d'origine : « Au Yémen, 55 morts dans le bombardement d’une prison, selon les houthistes ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/12/au-yemen-55-morts-dans-le-bombardement-d-une-prison-selon-les-houthistes_6821162_3210.html | https://www.franceinfo.fr/monde/proche-orient/yemen/au-yemen-des-frappes-sur-une-prison-font-plus-de-50-morts_8326527.html#xtor=RSS-3-[lestitres] | https://www.nytimes.com/2026/12/12/world/middleeast/yemen-prison-strike-fatalities.html | https://www.thehindu.com/news/international/yemens-houthis-say-55-killed-in-prison-strike/article71808696.ece. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-12 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 6 média(s) : France Info, Le Devoir, Le Monde, New York Times, RTS, The Hindu. Pays : CA, CH, FR, IN, US. Registre de veille : geopolitique. Score de priorité 73/100 (rang 16). Titre d'origine : « Au Yémen, 55 morts dans le bombardement d’une prison, selon les houthistes ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/12/au-yemen-55-morts-dans-le-bombardement-d-une-prison-selon-les-houthistes_6821162_3210.html | https://www.franceinfo.fr/monde/proche-orient/yemen/au-yemen-des-frappes-sur-une-prison-font-plus-de-50-morts_8326527.html#xtor=RSS-3-[lestitres] | https://www.nytimes.com/2026/12/12/world/middleeast/yemen-prison-strike-fatalities.html | https://www.thehindu.com/news/international/yemens-houthis-say-55-killed-in-prison-strike/article71808696.ece. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-27 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-12",
           "publie_le": null,
@@ -5304,7 +5511,7 @@
           "question": "Le dîner bilatéral entre Donald Trump et Xi Jinping le 15 décembre 2026 à Miami permettra-t-il de prolonger la trêve commerciale USA-Chine au-delà de son expiration le 10 janvier 2027, ou les divergences sur les droits de douane et la réciprocité empêcheront-elles un accord durable ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 12 décembre 2026, la Maison Blanche annonce que Donald Trump accueillera Xi Jinping pour un dîner bilatéral le 15 décembre en marge du sommet du G20 à Miami. Aucune annonce majeure n'est attendue, selon la Maison Blanche. La trêve commerciale entre les deux pays expire le 10 janvier 2027. Trump a déclaré vouloir des échanges 'fair and reciprocal'.",
           "rationnel": "La question : le dîner bilatéral entre Donald Trump et Xi Jinping le 15 décembre 2026 à Miami permettra-t-il de prolonger la trêve commerciale USA-Chine au-delà de son expiration le 10 janvier 2027, ou les divergences sur les droits de douane et la réciprocité empêcheront-elles un accord durable ? L'issue est ouverte car la Maison Blanche a annoncé qu'aucune annonce majeure n'est attendue, mais les deux dirigeants discuteront de la prolongation de la trêve qui expire le 10 janvier. Les forces en présence sont : d'un côté, Trump insiste sur des échanges 'fair and reciprocal' ; de l'autre, Xi cherche à éviter une escalade des tarifs. L'enjeu pour un lecteur français est direct : une rupture de la trêve pourrait déclencher une nouvelle guerre commerciale affectant les exportations européennes et la croissance mondiale.",
           "angle": null,
@@ -5340,7 +5547,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-12 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : Hindustan Times, Investing.com, South China Morning Post, Straits Times, Times of India. Pays : HK, IN, SG, US. Registre de veille : geopolitique. Score de priorité 73/100 (rang 15). Titre d'origine : « Trump, Xi Jinping to have dinner after G20 Summit in Miami: White House ». Articles de départ : https://www.scmp.com/news/us/diplomacy/article/3377852/no-announcements-expected-trump-xi-miami-meeting-g20-white-house-says | https://www.straitstimes.com/world/united-states/trump-to-host-xi-for-dinner-at-end-of-g20-summit | https://www.investing.com/news/commodities-news/trump-to-host-xi-fordinner-at-end-of-g20-summit-5083591 | https://timesofindia.indiatimes.com/world/us/fair-and-reciprocal-trump-to-host-xi-for-dinner-after-g20-summit-in-miami/articleshow/136684528.cms. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-12 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : Hindustan Times, Investing.com, South China Morning Post, Straits Times, Times of India. Pays : HK, IN, SG, US. Registre de veille : geopolitique. Score de priorité 73/100 (rang 15). Titre d'origine : « Trump, Xi Jinping to have dinner after G20 Summit in Miami: White House ». Articles de départ : https://www.scmp.com/news/us/diplomacy/article/3377852/no-announcements-expected-trump-xi-miami-meeting-g20-white-house-says | https://www.straitstimes.com/world/united-states/trump-to-host-xi-for-dinner-at-end-of-g20-summit | https://www.investing.com/news/commodities-news/trump-to-host-xi-fordinner-at-end-of-g20-summit-5083591 | https://timesofindia.indiatimes.com/world/us/fair-and-reciprocal-trump-to-host-xi-for-dinner-after-g20-summit-in-miami/articleshow/136684528.cms. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-27 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-12",
           "publie_le": null,
@@ -5354,7 +5561,7 @@
           "question": "La trêve de Noël annoncée par Trump, Poutine et Zelensky pour la fin 2026 peut-elle se prolonger au-delà du 7 janvier 2027 et déboucher sur un cessez-le-feu durable, ou restera-t-elle une pause humanitaire sans suite ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 12 décembre 2026, Trump annonce que Poutine a accepté une trêve de Noël en Ukraine, couvrant le Nouvel An et Noël orthodoxe (7 janvier). Zelensky confirme son soutien après un appel avec Trump. Un échange de prisonniers est également prévu. Les détails de la trêve restent à finaliser.",
           "rationnel": "La question : la trêve de Noël annoncée par Trump, Poutine et Zelensky pour la fin 2026 peut-elle se prolonger au-delà du 7 janvier 2027 et déboucher sur un cessez-le-feu durable, ou restera-t-elle une pause humanitaire sans suite ? L'issue est ouverte car les détails de la trêve ne sont pas encore finalisés, et les positions des belligérants restent éloignées. Les forces en présence sont : Trump, qui a négocié directement avec Poutine ; Zelensky, qui soutient la pause mais n'a pas visité l'Ukraine ; et Poutine, qui a accepté la trêve mais sans garantie de la respecter. L'enjeu pour un lecteur français est majeur : une paix durable en Ukraine réduirait les tensions énergétiques et migratoires en Europe.",
           "angle": null,
@@ -5390,7 +5597,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-12 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 8 média(s) : Deutsche Welle, Financial Times, Japan Times, Kyiv Independent, New York Times, Straits Times, The Globe and Mail, Washington Post. Pays : CA, DE, GB, JP, SG, UA, US. Registre de veille : geopolitique. Score de priorité 73/100 (rang 18). Titre d'origine : « Trump, Putin and Zelenskyy agree to Ukraine ‘holiday ceasefire’ ». Articles de départ : https://www.nytimes.com/2026/12/11/world/europe/trump-putin-russian-journalist-ceasefire.html | https://www.washingtonpost.com/world/2026/12/11/russia-agrees-holiday-ceasefire-ukraine-after-trump-putin-call/ | https://www.dw.com/en/ukraine-zelenskyy-backs-holiday-ceasefires-announced-by-trump/live-80204878?maca=en-rss-en-all-1573-rdf | https://www.japantimes.co.jp/news/2026/12/12/world/russia-putin-holiday-ceasefire-ukraine/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-12 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 8 média(s) : Deutsche Welle, Financial Times, Japan Times, Kyiv Independent, New York Times, Straits Times, The Globe and Mail, Washington Post. Pays : CA, DE, GB, JP, SG, UA, US. Registre de veille : geopolitique. Score de priorité 73/100 (rang 18). Titre d'origine : « Trump, Putin and Zelenskyy agree to Ukraine ‘holiday ceasefire’ ». Articles de départ : https://www.nytimes.com/2026/12/11/world/europe/trump-putin-russian-journalist-ceasefire.html | https://www.washingtonpost.com/world/2026/12/11/russia-agrees-holiday-ceasefire-ukraine-after-trump-putin-call/ | https://www.dw.com/en/ukraine-zelenskyy-backs-holiday-ceasefires-announced-by-trump/live-80204878?maca=en-rss-en-all-1573-rdf | https://www.japantimes.co.jp/news/2026/12/12/world/russia-putin-holiday-ceasefire-ukraine/. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-27 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-12",
           "publie_le": null,
@@ -5404,7 +5611,7 @@
           "question": "Benyamin Nétanyahou, passé dans l'opposition après l'investiture de Gadi Eisenkot, parviendra-t-il à faire tomber la coalition gouvernementale dans les prochains mois ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Gadi Eisenkot a été investi Premier ministre par la Knesset le jeudi 10 décembre, avec 58 voix selon Libération, après avoir évincé Benyamin Nétanyahou. Ce dernier, devenu chef de l'opposition après dix-neuf ans cumulés au pouvoir depuis 1996, a appelé les Israéliens à manifester samedi soir à Tel-Aviv. Le Figaro décrit une guerre d'usure menée sur tous les fronts, manifestations, délégitimation du gouvernement et pressions sur les élus. L'ambassadeur d'Israël aux États-Unis, Yechiel Leiter, proche de Nétanyahou, a démissionné après l'arrivée du nouveau premier ministre.",
           "rationnel": "La question : Benyamin Nétanyahou, passé dans l'opposition après l'investiture de Gadi Eisenkot, parviendra-t-il à faire tomber la coalition gouvernementale dans les prochains mois ? L'issue est ouverte car Nétanyahou a appelé à manifester et mène une guerre d'usure à la Knesset, tandis qu'Eisenkot gouverne avec une coalition hétéroclite allant de l'extrême droite au centre gauche. Une coalition qui tient ferait pencher vers le stable, une chute du gouvernement vers le dégradé. L'enjeu pour un lecteur français est la stabilité d'un partenaire stratégique au Proche-Orient.",
           "angle": null,
@@ -5434,7 +5641,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-12 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 17 média(s) : Challenges, Courrier international, Euronews, France 24, France Culture, France Info, Haaretz, Le Devoir. Pays : BE, CA, CH, EU, FR, IL, IN, US. Registre de veille : geopolitique. Score de priorité 93/100 (rang 4). Titre d'origine : « Qu’adviendra-t-il de Nétanyahou maintenant qu’Eisenkot devient le premier ministre d’Israël﻿? ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/12/l-ambassadeur-d-israel-aux-etats-unis-demissionne-apres-l-arrivee-du-nouveau-premier-ministre-gadi-eisenkot_6820906_3210.html | https://www.lefigaro.fr/international/les-premiers-pas-du-nouveau-premier-ministre-gadi-eisenkot-pour-reparer-israel-20261211. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-12 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 17 média(s) : Challenges, Courrier international, Euronews, France 24, France Culture, France Info, Haaretz, Le Devoir. Pays : BE, CA, CH, EU, FR, IL, IN, US. Registre de veille : geopolitique. Score de priorité 93/100 (rang 4). Titre d'origine : « Qu’adviendra-t-il de Nétanyahou maintenant qu’Eisenkot devient le premier ministre d’Israël﻿? ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/12/l-ambassadeur-d-israel-aux-etats-unis-demissionne-apres-l-arrivee-du-nouveau-premier-ministre-gadi-eisenkot_6820906_3210.html | https://www.lefigaro.fr/international/les-premiers-pas-du-nouveau-premier-ministre-gadi-eisenkot-pour-reparer-israel-20261211. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-27 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-12",
           "publie_le": null,
@@ -5448,7 +5655,7 @@
           "question": "Le gouvernement d'Eisenkot peut-il modifier durablement la politique israélienne vis-à-vis des Palestiniens et de l'Iran d'ici 2028, ou sa coalition fragile va-t-elle retomber dans la ligne de Netanyahu ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Gadi Eisenkot, ancien chef militaire, a été investi Premier ministre d'Israël par 58 voix contre 50, avec 12 abstentions ou absents, selon The Hindu. Le Washington Post rapporte que sa coalition a reçu le soutien de partis arabes condamnés par Benjamin Netanyahu. Le New York Times souligne que le nouveau Premier ministre fait face à une pression pour changer rapidement de cap et que sa coalition pourrait se révéler fragile. Euronews rapporte des célébrations à Tel Aviv après la fin du mandat de Netanyahu.",
           "rationnel": "La question : le gouvernement d'Eisenkot peut-il modifier durablement la politique israélienne vis-à-vis des Palestiniens et de l'Iran d'ici 2028, ou sa coalition fragile va-t-elle retomber dans la ligne de Netanyahu ? L'issue est ouverte car Eisenkot a été investi par 58 voix contre 50 avec le soutien de partis arabes, mais sa coalition est jugée fragile et sous pression pour changer de politique. Pour un lecteur français, cela affecte la stabilité du Moyen-Orient, les relations avec l'Europe et le dossier iranien.",
           "angle": null,
@@ -5485,7 +5692,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-12 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 8 média(s) : Axios, Euronews, Haaretz, Hindustan Times, New York Times, The Globe and Mail, The Hindu, Washington Post. Pays : CA, EU, IL, IN, US. Registre de veille : geopolitique. Score de priorité 73/100 (rang 25). Titre d'origine : « Netanyahu ousted as Israeli prime minister as lawmakers back Gadi Eisenkot ». Articles de départ : https://www.euronews.com/2026/12/11/we-can-breathe-israelis-celebrate-in-tel-aviv-as-eisenkot-sworn-in-as-prime-minister | https://www.nytimes.com/2026/12/11/world/middleeast/israel-new-prime-minister-gadi-eisenkot.html | https://www.washingtonpost.com/world/2026/12/11/israels-new-prime-minister-challenge-is-just-beginning/ | https://www.thehindu.com/news/international/israel-parliament-approves-eisenkot-as-prime-minister-ousting-netanyahu/article71801511.ece. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-12 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 8 média(s) : Axios, Euronews, Haaretz, Hindustan Times, New York Times, The Globe and Mail, The Hindu, Washington Post. Pays : CA, EU, IL, IN, US. Registre de veille : geopolitique. Score de priorité 73/100 (rang 25). Titre d'origine : « Netanyahu ousted as Israeli prime minister as lawmakers back Gadi Eisenkot ». Articles de départ : https://www.euronews.com/2026/12/11/we-can-breathe-israelis-celebrate-in-tel-aviv-as-eisenkot-sworn-in-as-prime-minister | https://www.nytimes.com/2026/12/11/world/middleeast/israel-new-prime-minister-gadi-eisenkot.html | https://www.washingtonpost.com/world/2026/12/11/israels-new-prime-minister-challenge-is-just-beginning/ | https://www.thehindu.com/news/international/israel-parliament-approves-eisenkot-as-prime-minister-ousting-netanyahu/article71801511.ece. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-27 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-12",
           "publie_le": null,
@@ -9572,7 +9779,7 @@
           "question": "La condamnation de Sébastien Delogu à un an d'inéligibilité sans exécution immédiate, dont il a fait appel, aboutira-t-elle à la perte de son mandat de député avant la présidentielle de 2027 ?",
           "tag": "Actu. française",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le tribunal correctionnel de Marseille a condamné vendredi 11 décembre le député LFI Sébastien Delogu à deux ans de prison avec sursis et un an d'inéligibilité sans exécution immédiate. L'élu de Marseille était accusé d'avoir divulgué des documents privés dérobés à un chef d'entreprise, Isidore Aragones, lors d'un conflit social en 2024. Le parquet avait requis cinq ans d'inéligibilité et deux ans de prison. Le tribunal a estimé qu'il « s'est montré indigne, a sali sa fonction » de parlementaire.",
           "rationnel": "La question : la condamnation de Sébastien Delogu à un an d'inéligibilité sans exécution immédiate, dont il a fait appel, aboutira-t-elle à la perte de son mandat de député avant la présidentielle de 2027 ? L'issue est ouverte car l'inéligibilité n'est pas exécutée immédiatement et le parquet avait requis cinq ans ; la confirmation en appel ferait pencher vers la perte du mandat, un pourvoi ou une réduction de peine vers le statu quo. L'enjeu pour un lecteur français est la jurisprudence sur les peines d'inéligibilité des élus et la composition de l'Assemblée.",
           "angle": null,
@@ -9610,7 +9817,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-12 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 9 média(s) : 20 Minutes, Arrêt sur images, Challenges, France Info, LCP, Le Figaro, Le Monde, Libération. Pays : FR. Registre de veille : france. Score de priorité 92/100 (rang 9). Titre d'origine : « Sébastien Delogu condamné à deux ans de prison avec sursis et une inéligibilité d'un an sans exécution immédiate ». Articles de départ : https://www.lemonde.fr/societe/article/2026/12/11/le-depute-lfi-sebastien-delogu-condamne-a-deux-ans-de-prison-avec-sursis-et-une-ineligibilite-d-un-an-sans-execution-immediate_6820708_3224.html | https://www.liberation.fr/societe/police-justice/jugement-attendu-ce-vendredi-pour-le-depute-lfi-sebastien-delogu-qui-risque-cinq-ans-dineligibilite-20261211_VCPYSUOGIJBV5NJKMBRKTOD6II/ | https://www.franceinfo.fr/societe/justice/sebastien-delogu-condamne-a-deux-ans-de-prison-avec-sursis-et-une-ineligibilite-d-un-an-sans-execution-immediate_8325807.html#xtor=RSS-3-%5Bpolitique%5D | https://www.20minutes.fr/justice/4269450-20261211-marseille-depute-lfi-sebastien-delogu-condamne-deux-ans-prison-sursis-an-ineligibilite?at_medium=display&at_campaign=149. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-12 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 9 média(s) : 20 Minutes, Arrêt sur images, Challenges, France Info, LCP, Le Figaro, Le Monde, Libération. Pays : FR. Registre de veille : france. Score de priorité 92/100 (rang 9). Titre d'origine : « Sébastien Delogu condamné à deux ans de prison avec sursis et une inéligibilité d'un an sans exécution immédiate ». Articles de départ : https://www.lemonde.fr/societe/article/2026/12/11/le-depute-lfi-sebastien-delogu-condamne-a-deux-ans-de-prison-avec-sursis-et-une-ineligibilite-d-un-an-sans-execution-immediate_6820708_3224.html | https://www.liberation.fr/societe/police-justice/jugement-attendu-ce-vendredi-pour-le-depute-lfi-sebastien-delogu-qui-risque-cinq-ans-dineligibilite-20261211_VCPYSUOGIJBV5NJKMBRKTOD6II/ | https://www.franceinfo.fr/societe/justice/sebastien-delogu-condamne-a-deux-ans-de-prison-avec-sursis-et-une-ineligibilite-d-un-an-sans-execution-immediate_8325807.html#xtor=RSS-3-%5Bpolitique%5D | https://www.20minutes.fr/justice/4269450-20261211-marseille-depute-lfi-sebastien-delogu-condamne-deux-ans-prison-sursis-an-ineligibilite?at_medium=display&at_campaign=149. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-27 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-12",
           "publie_le": null,
