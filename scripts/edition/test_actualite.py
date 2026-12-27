@@ -1282,6 +1282,8 @@ class DoublonsTest(unittest.TestCase):
         self.assertEqual(len(appels), 1)                                     # un titre n'est relu qu'une fois
         self.assertFalse(a._titre_fidele("Spacex a limité Starlink", fiche("z", "SpaceX reconnaît avoir limité Starlink", "SpaceX limite Starlink")))
         self.assertTrue(a._titre_fidele("SpaceX a limité Starlink", fiche("z", "SpaceX reconnaît avoir limité Starlink", "SpaceX limite Starlink")))
+        annee = fiche("w", "Plus de 20 modèles électriques abandonnés cette année", "Plus de 20 modèles électriques abandonnés en 2024")
+        self.assertFalse(a._titre_fidele("Voitures : plus de 20 modèles abandonnés en 2024", annee))      # l'année n'est que dans le titre court : inventée
         a.controle_fixe(d, lambda *_: None)
         self.assertEqual((x.get("incoherent"), y["incoherent"]), (None, "ne rapporte aucun fait"))      # y quitte le site
 
