@@ -1471,6 +1471,19 @@ class EconomiesTest(unittest.TestCase):
         self.assertEqual((len(ecrit), len(controle)), (1, 1))
         self.assertIn("gemini", a.MODELE_TITRES)
 
+    def test_gemini_reserve_aux_nouvelles_importantes(self):
+        fiche = lambda i, note: {"id": i, "titre": "Séisme au Chili", "titre_fr": "Séisme au Chili", "medias": [], "liens": [], "extraits": [], "note": note,
+                                 "en_clair": "Un hôpital de Santiago a été évacué dans la nuit de samedi."}
+        d = {"genere_le": "2026-12-27", "jours": {"2026-12-27": [fiche("petite", 2), fiche("grande", 3)]}}
+        fort, leger = [], []
+        rep = {"items": [{"id": "petite", "fait": True}, {"id": "grande", "fait": True}]}
+        a.relire_titres(d, lambda p: fort.append(p) or rep, lambda *_: None, controle=lambda p: rep and {"items": [{"id": "petite"}, {"id": "grande"}]},
+                        appel_mineures=lambda p: leger.append(p) or rep)
+        self.assertEqual((len(fort), len(leger)), (1, 1))
+        self.assertIn("[grande]", fort[0])
+        self.assertNotIn("[petite]", fort[0])
+        self.assertIn("[petite]", leger[0])
+
     def test_une_nouvelle_mineure_reste_comparee_aux_arrivantes(self):
         # 27 décembre 2026 : la disparition d'une adolescente affichée deux fois, la première fiche (note 1) n'étant plus jamais comparée.
         fiches = [{"id": "mineure", "titre": "Séisme au Chili : le blog", "note": 1}, {"id": "forte", "titre": "Un séisme secoue le Chili", "note": 4}]
