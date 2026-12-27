@@ -134,18 +134,17 @@
     "note": 4,
     "image": "https://focus.courrierinternational.com/2026/11/27/0/0/5500/3666/644/0/60/0/6b47dcd_ftp-1-qfjommehjgoc-2026-11-27t040316z-1250051116-rc21woazble9-rtrmadp-3-cuba-castro-anniversary.JPG",
     "image_source": "Courrier international",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Cuba ne capitulera pas en cas d'attaque américaine, avertit son président",
-    "en_clair": "Miguel Díaz-Canel s'exprime alors que les États-Unis déploient des avions près de l'île. Des parlementaires américains redoutent une possible intervention militaire.",
     "titre_court": "Cuba ne capitulera pas en cas d'attaque américaine, avertit son président",
+    "en_clair": "Miguel Díaz-Canel s'exprime alors que les États-Unis déploient des avions près de l'île. Des parlementaires américains redoutent une possible intervention militaire.",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
     "titre_relu": "00f5661236",
     "zone": "international",
     "classe": 1,
     "doublon_de": "cuba-l-armee-americaine-repositionne-une-vingtaine-d-avions-",
-    "theme_v": 3,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "sirenes-d-alerte-et-lance-roquettes-comment-cuba-se-prepare-",
@@ -220,7 +219,6 @@
     "classe": 1,
     "importance": "haute",
     "une": false,
-    "ancien_relu": "Un navire de guerre américain a été aperçu au large de Cuba",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -310,26 +308,25 @@
     },
     "note": 4,
     "titre_fr": "En Serbie, le candidat du mouvement étudiant est favori de l'élection présidentielle",
+    "titre_court": "Un candidat étudiant favori de la présidentielle en Serbie",
+    "en_clair": "Les électeurs choisissent un président au rôle surtout protocolaire, après une campagne marquée par l'explosion d'une usine de munitions qui a fait 20 morts près de Belgrade.",
+    "theme_origine": "modele",
     "titre_relu": "cfde515639",
     "zone": "international",
     "classe": 1,
     "theme": "",
-    "theme_origine": "modele",
     "theme_v": 3,
+    "image": "https://static.dw.com/image/80299940_6.jpg",
+    "image_source": "Deutsche Welle",
     "importance": "haute",
     "une": false,
-    "en_clair": "Les électeurs choisissent un président au rôle surtout protocolaire, après une campagne marquée par l'explosion d'une usine de munitions qui a fait 20 morts près de Belgrade.",
-    "titre_court": "Un candidat étudiant favori de la présidentielle en Serbie",
-    "ancien_relu": "En Serbie, le candidat du mouvement étudiant est favori de l",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 80
-    },
-    "image": "https://static.dw.com/image/80299940_6.jpg",
-    "image_source": "Deutsche Welle"
+    }
    },
    {
     "id": "israel-frappe-le-liban-et-tue-le-chef-militaire-du-hezbollah",
@@ -494,17 +491,16 @@
     "image": "https://s.france24.com/media/display/32b6d21c-018d-11f2-92f4-93f4f5b28d02/w:1024/p:16x9/c6527bbd1f6a31308f727db96d73fb9ece6b7c50.jpg",
     "image_source": "France 24",
     "titre_fr": "Israël : heurts violents entre la police et des milliers de manifestants à Tel-Aviv",
+    "titre_court": "Des heurts éclatent entre manifestants et police à Tel-Aviv",
+    "en_clair": "Les partisans de l'ancien Premier ministre Benjamin Netanyahu manifestent contre le nouveau gouvernement de Gadi Eisenkot. La police annonce 31 blessés et une centaine d'arrestations.",
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
     "titre_relu": "c6d7cb4b25",
     "zone": "international",
     "classe": 1,
-    "theme": "Proche-Orient",
-    "theme_origine": "modele",
-    "theme_v": 3,
     "incoherent": "Le titre mentionne une manifestation contre le gouvernement avec 31 policiers blessés, mais le résumé parle d'une manifestation de partisans de Netanyahou et d'une convocation du Conseil de sécurité n",
     "importance": "haute",
-    "une": false,
-    "en_clair": "Les partisans de l'ancien Premier ministre Benjamin Netanyahu manifestent contre le nouveau gouvernement de Gadi Eisenkot. La police annonce 31 blessés et une centaine d'arrestations.",
-    "titre_court": "Des heurts éclatent entre manifestants et police à Tel-Aviv"
+    "une": false
    },
    {
     "id": "au-cameroun-une-bousculade-avant-un-concert-de-tiakola-provo",
@@ -572,17 +568,17 @@
     "image": "https://img.lemde.fr/2026/12/27/375/0/3000/1500/644/322/60/0/c80b802_ftp-1-bo9j6zy6urym-afp-e3fj7gp.jpg",
     "image_source": "Le Monde",
     "titre_fr": "Cameroun : au moins 21 morts dans une bousculade avant un concert du rappeur Tiakola",
+    "titre_court": "Une bousculade avant un concert fait au moins 21 morts au Cameroun",
+    "en_clair": "Le drame s'est produit samedi à Yaoundé, une semaine après l'interruption du précédent spectacle du rappeur français à Abidjan. Les causes exactes de la bousculade ne sont pas encore connues.",
+    "theme_origine": "modele",
     "titre_relu": "f4905d04ac",
     "zone": "international",
     "classe": 1,
     "theme": "",
-    "theme_origine": "modele",
     "theme_v": 3,
     "incoherent": "Tous les articles proposés parlent d'un crash d'hélicoptère au Népal, pas de la bousculade au Cameroun.",
     "importance": "haute",
-    "une": false,
-    "en_clair": "Le drame s'est produit samedi à Yaoundé, une semaine après l'interruption du précédent spectacle du rappeur français à Abidjan. Les causes exactes de la bousculade ne sont pas encore connues.",
-    "titre_court": "Une bousculade avant un concert fait au moins 21 morts au Cameroun"
+    "une": false
    },
    {
     "id": "apres-la-treve-de-noel-la-russie-multiplie-les-frappes-sur-l",
@@ -650,26 +646,23 @@
     "note": 4,
     "image": "https://th-i.thgim.com/public/incoming/gopdo/article71861834.ece/alternates/LANDSCAPE_1200/2026-12-26T124053Z_1316204675_RC2OFPAXSKW5_RTRMADP_3_UKRAINE-CRISIS-ATTACK-ZAPORIZHZHIA.JPG",
     "image_source": "The Hindu",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "La Russie intensifie ses frappes en Ukraine et touche un entrepôt de la Croix-Rouge",
-    "en_clair": "Les autorités ukrainiennes annoncent douze morts, dont quatre dans la région de Donetsk. Un drone russe a partiellement détruit un entrepôt de la Croix-Rouge dans la région d'Odessa.",
     "titre_court": "Les frappes russes tuent douze personnes en Ukraine",
-    "titre_a_revoir": "Le titre « La Russie intensifie ses frappes en Ukraine et touche un entrepôt de la Croix-Rouge » ajoute « intensifie » alors que les sources disent « multiplie » ; remplacer par « multiplie ».",
+    "en_clair": "Les autorités ukrainiennes annoncent douze morts, dont quatre dans la région de Donetsk. Un drone russe a partiellement détruit un entrepôt de la Croix-Rouge dans la région d'Odessa.",
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele",
     "titre_relu": "a07ba9959f",
-    "ancien_relu": "La Russie intensifie ses frappes en Ukraine et touche un ent",
     "zone": "international",
     "classe": 1,
+    "importance": "haute",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
      "importance": 64
-    },
-    "theme_v": 3,
-    "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "sheikh-hasina-set-to-reach-kolkata-today-ahead-of-planned-re",
@@ -729,16 +722,16 @@
      "https://www.channelnewsasia.com/asia/bangladesh-sheikh-hasina-arrest-return-prosecutor-6738281"
     ],
     "titre_fr": "Bangladesh : l'ancienne Première ministre Sheikh Hasina prépare son retour par la route",
+    "titre_court": "Sheikh Hasina prévoit de revenir au Bangladesh par la route",
+    "en_clair": "L'ancienne dirigeante doit rejoindre la frontière lundi, selon un responsable de son parti. Des militants de la Ligue Awami érigent des barricades et la police renforce la sécurité.",
+    "theme": "Asie",
+    "theme_origine": "modele",
     "titre_relu": "9e26e52c83",
     "zone": "international",
     "classe": 1,
-    "theme": "Asie",
-    "theme_origine": "modele",
     "doublon_de": "ousted-pm-hasina-faces-arrest-if-she-returns-bangladesh-pros",
     "importance": "haute",
-    "une": false,
-    "en_clair": "L'ancienne dirigeante doit rejoindre la frontière lundi, selon un responsable de son parti. Des militants de la Ligue Awami érigent des barricades et la police renforce la sécurité.",
-    "titre_court": "Sheikh Hasina prévoit de revenir au Bangladesh par la route"
+    "une": false
    },
    {
     "id": "le-bhv-emblematique-grand-magasin-parisien-vit-ses-dernieres",
@@ -879,25 +872,24 @@
     "note": 2,
     "image": "https://www.lalibre.be/resizer/v2/EORHFIWBE5B7LFXASFDN3GQXCI.jpg?auth=39babe52d8937c8bbf57b1aa0b6fc3bb866fcc357dcc3edfd70f2f01a181159f&smart=true&width=1200&height=800",
     "image_source": "La Libre (Belgique)",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Le crash d'un hélicoptère fait quatre morts dans le nord du Népal",
-    "en_clair": "L'appareil transportait des équipements pour un chantier hydroélectrique dans le district de Dolakha lorsque l'accident s'est produit.",
     "titre_court": "Un crash d'hélicoptère fait quatre morts au Népal",
+    "en_clair": "L'appareil transportait des équipements pour un chantier hydroélectrique dans le district de Dolakha lorsque l'accident s'est produit.",
+    "theme_origine": "modele",
     "titre_relu": "2abc8ccf44",
-    "ancien_relu": "Le crash d'un hélicoptère fait quatre morts dans le nord du ",
     "zone": "international",
     "classe": 1,
+    "theme": "",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 28
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "trois-drones-detectes-en-moldavie-une-partie-de-l-espace-aer",
@@ -957,7 +949,6 @@
     "classe": 1,
     "importance": "normale",
     "une": false,
-    "ancien_relu": "Moldavie : trois drones détectés depuis l'Ukraine, une parti",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -1042,24 +1033,15 @@
     "image": "https://www.franceinfo.fr/pictures/LCNzEleA7m_UFvWMtlukdHvIbG0/0x300:5760x3540/432x243/filters:format(jpg)/2026/12/26/6b301246305b9958978844.jpg",
     "image_source": "France Info",
     "titre_fr": "Le virus Ebola a fait plus de 7 000 morts en République démocratique du Congo",
+    "en_clair": "La moitié des malades meurent, selon le bilan du gouvernement. C'est la pire épidémie jamais enregistrée dans le pays.",
+    "theme": "Épidémie Ebola en RDC",
+    "theme_origine": "modele",
     "titre_relu": "fa5bb3da95",
     "zone": "international",
     "classe": 1,
-    "theme": "Épidémie Ebola en RDC",
-    "theme_origine": "modele",
-    "theme_v": 3,
-    "en_clair": "Avec 14 000 cas confirmés recensés par le gouvernement, le pays affronte la pire épidémie de son histoire, marquée par la progression la plus rapide jamais observée.",
     "titre_court": "Virus Ebola : plus de 7 000 morts en République démocratique du Congo",
     "importance": "haute",
-    "une": false,
-    "ancien_relu": "Le virus Ebola a fait plus de 7 000 morts en République démo",
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
-     "importance": 60
-    }
+    "une": false
    },
    {
     "id": "je-ne-m-attendais-pas-a-un-tel-accueil-teddy-riner-en-campag",
@@ -1124,16 +1106,16 @@
     "image": "https://www.franceinfo.fr/pictures/ou_dPLhbNod5zEjArwGTCcDmg4k/0x0:1920x1080/432x243/filters:format(jpg)/2026/12/27/6b3116bb7ab71479669753.jpg",
     "image_source": "France Info",
     "titre_fr": "Présidentielle 2027 : Teddy Riner tient son premier meeting en Guadeloupe",
+    "titre_court": "Teddy Riner donne son premier meeting de campagne en Guadeloupe",
+    "en_clair": "Le champion olympique de judo, en difficulté dans les sondages, cherche à obtenir des parrainages dans son archipel natal. Il affirme vouloir « une France qui n'oublie aucun de ses territoires ».",
+    "theme": "Présidentielle 2027",
+    "theme_origine": "modele",
     "titre_relu": "d3d8c9d6d1",
     "zone": "france",
     "classe": 1,
-    "theme": "Présidentielle 2027",
-    "theme_origine": "modele",
     "doublon_de": "vie-chere-eau-insecurite-au-programme-de-la-visite-de-teddy-",
     "importance": "normale",
-    "une": false,
-    "en_clair": "Le champion olympique de judo, en difficulté dans les sondages, cherche à obtenir des parrainages dans son archipel natal. Il affirme vouloir « une France qui n'oublie aucun de ses territoires ».",
-    "titre_court": "Teddy Riner donne son premier meeting de campagne en Guadeloupe"
+    "une": false
    },
    {
     "id": "la-maison-du-general-de-gaulle-a-colombey-les-deux-eglises-c",
@@ -1311,27 +1293,26 @@
      "raison": "stock"
     },
     "note": 2,
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Au moins 28 interpellations à Paris après des manifestations sauvages",
-    "en_clair": "Les forces de l'ordre sont intervenues ce samedi à la suite de rassemblements non autorisés relayés sur les réseaux sociaux.",
     "titre_court": "Au moins 28 interpellations à Paris après des manifestations sauvages",
+    "en_clair": "Les forces de l'ordre sont intervenues ce samedi à la suite de rassemblements non autorisés relayés sur les réseaux sociaux.",
+    "theme_origine": "modele",
     "titre_relu": "d077c3fab4",
-    "ancien_relu": "Au moins 28 interpellations à Paris après des manifestations",
     "zone": "france",
     "classe": 1,
+    "theme": "",
+    "theme_v": 3,
+    "image": "https://usbeketrica.com/uploads/media/1200x628/09/135159-uk_rs_ouverture.jpg?v=1-0",
+    "image_source": "Usbek & Rica",
+    "importance": "normale",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 12
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele",
-    "image": "https://usbeketrica.com/uploads/media/1200x628/09/135159-uk_rs_ouverture.jpg?v=1-0",
-    "image_source": "Usbek & Rica"
+    }
    },
    {
     "id": "menaces-russes-en-finlande-apres-avoir-abattu-un-probable-mi",
@@ -1380,15 +1361,15 @@
     "image": "https://img.lemde.fr/2026/12/23/218/0/2599/1299/644/322/60/0/b9bb0e3_ftp-1-zrtpxs2nxnfh-6fe1992c874e46c0ab741f0273fb3a49-0-ca9c01b44db74c1ca1b2988fc8977063.jpg",
     "image_source": "Le Monde",
     "titre_fr": "Finlande : après avoir abattu un probable missile russe, Helsinki dénonce une nouvelle violation",
+    "en_clair": "Quelques heures après avoir attribué à Moscou un missile abattu la veille, Helsinki signale un nouvel incident. C'est la première fois qu'un membre de l'OTAN abat un missile russe.",
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele",
     "titre_relu": "399695597d",
     "zone": "international",
     "classe": 1,
-    "theme": "Ukraine et Russie",
-    "theme_origine": "modele",
     "doublon_de": "finlande-l-engin-volant-abattu-mercredi-etait-probablement-u",
     "importance": "haute",
-    "une": false,
-    "en_clair": "Quelques heures après avoir attribué à Moscou un missile abattu la veille, Helsinki signale un nouvel incident. C'est la première fois qu'un membre de l'OTAN abat un missile russe."
+    "une": false
    },
    {
     "id": "astronauts-to-take-second-spacewalk-to-replace-iss-cooling-p",
@@ -1462,12 +1443,21 @@
      "Foreign Policy",
      "The Guardian"
     ],
-    "liens": [],
+    "liens": [
+     {
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/business/2026/dec/28/dark-clouds-australian-economy-questions-2027-outlook",
+      "titre": "There were dark clouds over Australia’s economy this year. Will the sun finally break through in 2027?",
+      "extrait": "Is a recession on the cards – and where next for house price"
+     }
+    ],
     "a_lire": [
      "https://www.theguardian.com/business/2026/dec/28/dark-clouds-australian-economy-questions-2027-outlook",
      "https://foreignpolicy.com/2026/12/24/protest-cost-living-economic-frustration-youth-europe-france-india/"
     ],
-    "extraits": [],
+    "extraits": [
+     "Is a recession on the cards – and where next for house prices? Let’s unpack the big economy questions for the year ahead Get our breaking news email , free app or daily news podcast One year of angst about the economy en"
+    ],
     "contexte": "",
     "recent": "2026-12-27T14:00:56+00:00",
     "date": "2026-12-27",
@@ -1476,19 +1466,19 @@
      "raison": "stock"
     },
     "note": 2,
-    "coherence": "4a0db3079cb1",
+    "image": "https://i.guim.co.uk/img/media/0b577e128b72e81de03cc7e87858618d058990d7/1604_892_2330_1865/master/2330.jpg?width=140&quality=85&auto=format&fit=max&s=4e371861072bdab47abc6750de21b8aa",
+    "image_source": "The Guardian",
     "titre_fr": "Il y avait des nuages sombres sur l'économie australienne cette année. Le soleil percera-t-il enfin en 2027 ?",
+    "titre_relu": "c21b1c53f9",
+    "sans_fait": true,
     "zone": "international",
     "classe": 1,
     "theme": "",
     "theme_origine": "modele",
     "theme_v": 3,
-    "importance": "normale",
-    "une": false,
-    "sans_fait": true,
-    "titre_relu": "c21b1c53f9",
     "incoherent": "ne rapporte aucun fait",
-    "en_clair": null
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "don-t-worry-too-much-about-a-broad-stock-market-crash-but-th",
@@ -1537,7 +1527,6 @@
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "ancien_relu": "Pétrole et or menacés par un krach boursier, selon une étude",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -1651,25 +1640,23 @@
     "note": 2,
     "image": "https://i.guim.co.uk/img/media/43a5ddd4cc6bebe3b66fe78f2965d2b57f3755ef/160_0_5012_4009/master/5012.jpg?width=140&quality=85&auto=format&fit=max&s=aa700615d0eca8eee876ea7cc14f6b75",
     "image_source": "The Guardian",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Au moins 17 morts en Équateur dans des glissements de terrain provoqués par le phénomène El Niño",
-    "en_clair": "Ces pluies torrentielles frappent toute la région. Au Pérou voisin, des coulées de boue ont déjà fait plus de 70 morts.",
     "titre_court": "En Équateur, des glissements de terrain font au moins 17 morts",
+    "en_clair": "Ces pluies torrentielles frappent toute la région. Au Pérou voisin, des coulées de boue ont déjà fait plus de 70 morts.",
+    "theme": "Climat et météo",
+    "theme_origine": "modele",
     "titre_relu": "ddc219218c",
-    "ancien_relu": "Au moins 17 morts en Équateur dans des glissements de terrai",
     "zone": "international",
     "classe": 1,
+    "importance": "normale",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
      "importance": 12
-    },
-    "theme_v": 3,
-    "theme": "Climat et météo",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "study-finds-ai-chatbots-abandon-safe-medical-advice-when-use",
@@ -1869,18 +1856,17 @@
     "note": 4,
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/2488/live/fe05b970-01f5-11f2-aefa-21b6bf996b48.jpg",
     "image_source": "BBC News",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Un commandant du Hezbollah tué dans une frappe, ses funérailles ont lieu",
-    "en_clair": "Il s'agit de l'opération israélienne la plus marquante contre le groupe armé depuis l'entrée en fonction du Premier ministre Gadi Eisenkot au début du mois.",
     "titre_court": "Un commandant du Hezbollah tué dans une frappe, ses funérailles ont lieu",
+    "en_clair": "Il s'agit de l'opération israélienne la plus marquante contre le groupe armé depuis l'entrée en fonction du Premier ministre Gadi Eisenkot au début du mois.",
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
     "titre_relu": "2789ac5e41",
     "zone": "international",
     "classe": 1,
     "doublon_de": "le-hezbollah-confirme-la-mort-de-son-chef-militaire-dans-une",
-    "theme_v": 3,
-    "theme": "Proche-Orient",
-    "theme_origine": "modele"
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "a-reste-tres-tendu-dans-les-h-pitaux-constate-samu-urgences-",
@@ -2121,12 +2107,28 @@
      "Straits Times",
      "Vie-publique"
     ],
-    "liens": [],
+    "liens": [
+     {
+      "source": "Vie-publique",
+      "url": "https://www.vie-publique.fr/eclairage/23872-parrainage-des-candidats-la-presidentielle-les-500-signatures?egn-publisher=dila_vp&egn-name=informer_rss_actualites",
+      "titre": "Élection présidentielle : les règles pour les parrainages des candidats",
+      "extrait": "Le dispositif de parrainage (les \"500 signatures\") existe de"
+     },
+     {
+      "source": "Straits Times",
+      "url": "https://www.straitstimes.com/world/haiti-omits-former-president-from-candidate-list-for-2027-presidential-election",
+      "titre": "Haiti omits former president from candidate list for 2027 presidential election",
+      "extrait": "PORT-AU-PRINCE, Dec 27 - Haiti's electoral council has exclu"
+     }
+    ],
     "a_lire": [
      "https://www.straitstimes.com/world/haiti-omits-former-president-from-candidate-list-for-2027-presidential-election",
      "https://www.vie-publique.fr/eclairage/23872-parrainage-des-candidats-la-presidentielle-les-500-signatures?egn-publisher=dila_vp&egn-name=informer_rss_actualites"
     ],
-    "extraits": [],
+    "extraits": [
+     "Le dispositif de parrainage (les \"500 signatures\") existe depuis l'élection du président de la République au suffrage universel direct. L'étape des parrainages détermine la capacité d’un candidat à se présenter à l'élect",
+     "PORT-AU-PRINCE, Dec 27 - Haiti's electoral council has excluded former President Michel Martelly and other prominent figures from a list of candidates for next year's presidential election, as the country struggles to re"
+    ],
     "contexte": "",
     "recent": "2026-12-28T00:02:29+08:00",
     "date": "2026-12-27",
@@ -2135,19 +2137,19 @@
      "raison": "stock"
     },
     "note": 2,
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Présidentielle : comment fonctionne le système des 500 parrainages",
-    "en_clair": null,
-    "titre_court": "Le fonctionnement des 500 parrainages pour la présidentielle",
-    "sans_fait": true,
     "titre_relu": "fe4e3f5821",
+    "sans_fait": true,
     "zone": "france",
     "classe": 1,
-    "incoherent": "ne rapporte aucun fait",
-    "theme_v": 3,
     "theme": "Présidentielle 2027",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "incoherent": "ne rapporte aucun fait",
+    "importance": "normale",
+    "une": false,
+    "image": "https://cassette.sphdigital.com.sg/image/straitstimes/93e00815d03fa3459e3b928e24b8725e472053f6f56dc58d60b343992bfadb5d?t=og",
+    "image_source": "Straits Times"
    },
    {
     "id": "ai-attack-on-central-bank-ubs-in-miami-us-inflation-drop-wha",
@@ -2250,24 +2252,23 @@
     "note": 2,
     "image": "https://storage.ghost.io/c/0f/76/0f76b548-bc58-4f25-abc3-3f5ebca07da4/content/images/2026/12/data-src-image-28cf8b50-3ab9-4afd-bcb9-96c87b3b5b8b-1-1.jpeg",
     "image_source": "404 Media",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Des scientifiques découvrent un « anneau géant » de matière dans l'espace",
-    "en_clair": "Cette structure s'étend sur des centaines de millions d'années-lumière. Selon une étude, elle pourrait avoir de profondes implications pour la cosmologie.",
     "titre_court": "Découverte d'un « anneau géant » de matière dans l'espace",
+    "en_clair": "Cette structure s'étend sur des centaines de millions d'années-lumière. Selon une étude, elle pourrait avoir de profondes implications pour la cosmologie.",
+    "theme": "Espace et astronomie",
+    "theme_origine": "modele",
     "titre_relu": "11b99462de",
     "zone": "international",
     "classe": 1,
+    "importance": "normale",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "Espace et astronomie",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "retraites-securite-sociale-carte-invalidite-5-gros-changemen",
@@ -2328,11 +2329,20 @@
     "medias": [
      "Le Monde"
     ],
-    "liens": [],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/idees/article/2026/12/27/il-n-y-a-aucune-raison-de-reserver-a-la-langue-arabe-un-regime-particulier-de-suspicion_6825895_3232.html",
+      "titre": "« Il n’y a aucune raison de réserver à la langue arabe un régime particulier de suspicion »",
+      "extrait": "Le 17 décembre, une annonce de bienvenue en arabe dans un tr"
+     }
+    ],
     "a_lire": [
      "https://www.lemonde.fr/idees/article/2026/12/27/il-n-y-a-aucune-raison-de-reserver-a-la-langue-arabe-un-regime-particulier-de-suspicion_6825895_3232.html"
     ],
-    "extraits": [],
+    "extraits": [
+     "Le 17 décembre, une annonce de bienvenue en arabe dans un train SNCF a suscité un début de polémique. Mohamed Salah Ben Ammar, ancien ministre de la santé tunisien, déplore, dans une tribune au « Monde », que la présence"
+    ],
     "contexte": "",
     "recent": "2026-12-27T18:00:05+01:00",
     "date": "2026-12-27",
@@ -2341,17 +2351,18 @@
      "raison": "stock"
     },
     "note": 1,
-    "importance": "normale",
-    "une": false,
-    "sans_fait": true,
+    "image": "https://img.lemde.fr/2026/02/25/125/0/1500/750/644/322/60/0/10f5d75_upload-1-vkh5yy2ntv4i-frame-835.jpg",
+    "image_source": "Le Monde",
     "titre_relu": "14ce8e2711",
+    "sans_fait": true,
     "zone": "france",
     "classe": 1,
-    "incoherent": "ne rapporte aucun fait",
-    "en_clair": null,
-    "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "incoherent": "ne rapporte aucun fait",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "meurthe-et-moselle-joy-valentin-une-adolescente-de-15-ans-po",
@@ -2398,24 +2409,24 @@
     "note": 2,
     "image": "https://img.lemde.fr/2026/12/26/896/0/1076/538/644/322/60/0/9ef6dc7_ftp-1-3c6b4av4ylc8-afp-e3f7963.jpg",
     "image_source": "Le Monde",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Une adolescente de 15 ans disparaît en Meurthe-et-Moselle, ses affaires retrouvées près d'un canal",
-    "en_clair": "La famille de Joy Valentin a donné l'alerte jeudi matin. Les gendarmes concentrent leurs recherches sur le canal qui traverse la commune de Bauzemont.",
     "titre_court": "Une ado de 15 ans recherchée près d'un canal en Meurthe-et-Moselle",
+    "en_clair": "La famille de Joy Valentin a donné l'alerte jeudi matin. Les gendarmes concentrent leurs recherches sur le canal qui traverse la commune de Bauzemont.",
+    "theme_origine": "modele",
     "titre_relu": "7de7853fbc",
     "zone": "france",
     "classe": 1,
+    "theme": "",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 16
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "hardly-anyone-uses-this-surprisingly-simple-way-to-lower-blo",
@@ -2447,26 +2458,26 @@
      "raison": "stock"
     },
     "note": 1,
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Seuls 2,5 % des adultes américains utilisent un substitut de sel pour faire baisser leur tension",
-    "en_clair": "Selon des chercheurs, ce simple remplacement du sel de table permettrait pourtant à des millions de personnes de mieux contrôler leur pression artérielle.",
     "titre_court": "Peu d'Américains utilisent un substitut de sel pour leur tension",
+    "en_clair": "Selon des chercheurs, ce simple remplacement du sel de table permettrait pourtant à des millions de personnes de mieux contrôler leur pression artérielle.",
+    "theme_origine": "modele",
     "titre_relu": "79f076f0e1",
     "zone": "international",
     "classe": 1,
+    "theme": "",
+    "theme_v": 3,
+    "image": "https://www.sciencedaily.com/images/1920/high-blood-pressure-monitor.webp",
+    "image_source": "ScienceDaily",
+    "importance": "normale",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele",
-    "image": "https://www.sciencedaily.com/images/1920/high-blood-pressure-monitor.webp",
-    "image_source": "ScienceDaily"
+    }
    },
    {
     "id": "comment-les-chercheurs-parviennent-a-dater-l-histoire-du-viv",
@@ -2476,11 +2487,20 @@
     "medias": [
      "Le Monde"
     ],
-    "liens": [],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/sciences/article/2026/12/27/comment-les-chercheurs-parviennent-a-dater-l-histoire-du-vivant-avec-l-adn_6825890_1650684.html",
+      "titre": "Comment les chercheurs parviennent à dater l’histoire du vivant avec l’ADN",
+      "extrait": "Les études utilisant le concept d’horloge moléculaire pour d"
+     }
+    ],
     "a_lire": [
      "https://www.lemonde.fr/sciences/article/2026/12/27/comment-les-chercheurs-parviennent-a-dater-l-histoire-du-vivant-avec-l-adn_6825890_1650684.html"
     ],
-    "extraits": [],
+    "extraits": [
+     "Les études utilisant le concept d’horloge moléculaire pour dater l’apparition de grandes lignées du vivant, des chauves-souris aux crocodiles, se multiplient, car les fossiles ne peuvent pas tout dire."
+    ],
     "contexte": "",
     "recent": "2026-12-27T17:00:16+01:00",
     "date": "2026-12-27",
@@ -2489,19 +2509,19 @@
      "raison": "stock"
     },
     "note": 1,
-    "importance": "normale",
-    "une": false,
+    "image": "https://img.lemde.fr/2026/12/21/612/0/4896/2448/644/322/60/0/b362ddb_upload-1-me1ertc25tb2-afp-20100205-par3039697-v3002-highres.jpg",
+    "image_source": "Le Monde",
     "titre_fr": "Les scientifiques utilisent l'ADN pour dater l'apparition des espèces vivantes",
-    "en_clair": null,
-    "titre_court": "Les chercheurs utilisent l'ADN pour dater les espèces",
-    "sans_fait": true,
     "titre_relu": "38fb1f894c",
+    "sans_fait": true,
     "zone": "international",
     "classe": 1,
-    "incoherent": "ne rapporte aucun fait",
-    "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "incoherent": "ne rapporte aucun fait",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "ella-fitzgerald-1917-1996-chanteuse-etoile",
@@ -2511,11 +2531,20 @@
     "medias": [
      "France Culture"
     ],
-    "liens": [],
+    "liens": [
+     {
+      "source": "France Culture",
+      "url": "https://www.radiofrance.fr/franceculture/podcasts/toute-une-vie/ella-fitzgerald-1917-1996-chanteuse-etoile-9130365",
+      "titre": "Ella Fitzgerald (1917–1996), chanteuse étoile",
+      "extrait": "Première femme afro-américaine à remporter un Grammy Award e"
+     }
+    ],
     "a_lire": [
      "https://www.radiofrance.fr/franceculture/podcasts/toute-une-vie/ella-fitzgerald-1917-1996-chanteuse-etoile-9130365"
     ],
-    "extraits": [],
+    "extraits": [
+     "Première femme afro-américaine à remporter un Grammy Award en 1958, Ella Fitzgerald repousse les frontières sans tumulte et sans porter de bannière, portée par sa seule passion : chanter."
+    ],
     "contexte": "",
     "recent": "2026-12-27T16:00:00+00:00",
     "date": "2026-12-27",
@@ -2524,19 +2553,19 @@
      "raison": "media"
     },
     "note": 1,
-    "importance": "normale",
-    "une": false,
+    "image": "https://www.radiofrance.fr/pikapi/images/30f66066-b36f-4c6e-9ba1-68afff445c67/720x405?webp=false",
+    "image_source": "France Culture",
     "titre_fr": "Ella Fitzgerald est devenue en 1958 la première femme afro-américaine primée aux Grammy Awards",
-    "en_clair": null,
-    "titre_court": "Ella Fitzgerald, première Afro-Américaine primée aux Grammys",
-    "sans_fait": true,
     "titre_relu": "17b6c8394f",
+    "sans_fait": true,
     "zone": "international",
     "classe": 1,
-    "incoherent": "ne rapporte aucun fait",
-    "theme_v": 3,
     "theme": "Musique",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "incoherent": "ne rapporte aucun fait",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "presidentielle-2027-raphael-glucksmann-affirme-que-des-candi",
@@ -2583,24 +2612,22 @@
     "note": 2,
     "image": "https://www.franceinfo.fr/pictures/VDUpAXUYT35WTha96um-LOyGW7w/0x0:3707x2085/432x243/filters:format(jpg)/2026/12/27/6b3123267d433090688769.jpg",
     "image_source": "France Info",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Raphaël Glucksmann accuse des candidats à la présidentielle de vouloir soumettre la France à Vladimir Poutine",
     "en_clair": "Cette déclaration intervient après des violations présumées de l'espace aérien finlandais par la Russie, tandis que les Écologistes dénoncent les risques pris par Moscou avec la sécurité européenne.",
+    "theme": "Présidentielle 2027",
+    "theme_origine": "modele",
     "titre_relu": "9ed92922f5",
-    "ancien_relu": "Raphaël Glucksmann accuse des candidats à la présidentielle ",
     "zone": "france",
     "classe": 1,
+    "importance": "normale",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 16
-    },
-    "theme_v": 3,
-    "theme": "Présidentielle 2027",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "hasina-s-return-will-test-south-asia-s-new-order",
@@ -2632,21 +2659,19 @@
      "raison": "media"
     },
     "note": 4,
-    "importance": "haute",
-    "une": false,
     "titre_fr": "L'ancienne Première ministre Sheikh Hasina annonce son retour malgré une condamnation à mort",
-    "en_clair": "Réfugiée en Inde depuis un soulèvement mené par des étudiants en août 2024, la dirigeante a répété sa promesse de rentrer ce lundi 28 décembre.",
     "titre_court": "Sheikh Hasina annonce son retour malgré une condamnation à mort",
-    "titre_relu": "331ecbea37",
-    "ancien_relu": "L'ancienne Première ministre Sheikh Hasina annonce son retou",
-    "zone": "international",
-    "classe": 1,
-    "doublon_de": "ousted-pm-hasina-faces-arrest-if-she-returns-bangladesh-pros",
-    "theme_v": 3,
+    "en_clair": "Réfugiée en Inde depuis un soulèvement mené par des étudiants en août 2024, la dirigeante a répété sa promesse de rentrer ce lundi 28 décembre.",
     "theme": "Asie",
     "theme_origine": "modele",
+    "titre_relu": "331ecbea37",
+    "zone": "international",
+    "classe": 1,
     "image": "https://asiatimes.com/wp-content/uploads/2026/12/INDRASTRA-CREATIVES-AI202612037-copy.jpg",
-    "image_source": "Asia Times"
+    "image_source": "Asia Times",
+    "doublon_de": "ousted-pm-hasina-faces-arrest-if-she-returns-bangladesh-pros",
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "pedopsychiatrie-nous-assistons-a-la-mise-en-place-d-une-mede",
@@ -3008,23 +3033,22 @@
     "note": 4,
     "image": "https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Embargoed/2026/12/23-12-2026-WFP-South-Sudan-01.jpg/image560x340cropped.jpg",
     "image_source": "Nations unies (en)",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "La famine menace trois régions du Soudan du Sud d'ici mars 2027 selon l'ONU",
-    "en_clair": "L'ONU prévoit une famine dans l'État de Jonglei d'ici la fin mars 2027. Conflits, météo extrême et baisse de l'aide aggravent la faim.",
     "titre_court": "La famine menace trois zones du Soudan du Sud d'ici mars 2027",
+    "en_clair": "L'ONU prévoit une famine dans l'État de Jonglei d'ici la fin mars 2027. Conflits, météo extrême et baisse de l'aide aggravent la faim.",
+    "theme_origine": "modele",
     "titre_relu": "dc17e7627a",
-    "ancien_relu": "La famine menace trois régions du Soudan du Sud d'ici mars 2",
     "zone": "international",
     "classe": 1,
+    "theme": "",
+    "theme_v": 3,
+    "importance": "haute",
+    "une": false,
     "climat": {
      "sens": "off",
      "facteur": "conflit",
      "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "xavier-de-maistre-le-voyageur-immobile",
@@ -3099,19 +3123,19 @@
      "raison": "stock"
     },
     "note": 1,
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Des chercheurs créent un spray anti-incendie inspiré de la peau humaine",
-    "en_clair": "Ce produit imperméable réduit fortement la chaleur dégagée et ralentit la propagation du feu pour mieux protéger les bâtiments.",
     "titre_court": "Un spray anti-incendie s'inspire de la peau humaine",
+    "en_clair": "Ce produit imperméable réduit fortement la chaleur dégagée et ralentit la propagation du feu pour mieux protéger les bâtiments.",
+    "theme_origine": "modele",
     "titre_relu": "968a1fc505",
     "zone": "international",
     "classe": 1,
-    "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele",
+    "theme_v": 3,
     "image": "https://www.sciencedaily.com/images/1920/testing-fire-resistant-material.webp",
-    "image_source": "ScienceDaily"
+    "image_source": "ScienceDaily",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "la-reprise-du-trafic-du-rer-b-interrompu-au-sud-de-paris-apr",
@@ -3159,7 +3183,6 @@
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "ancien_relu": "La reprise du trafic du RER B au sud de Paris repoussée sans",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -3220,21 +3243,20 @@
     "image": "https://s.rfi.fr/media/display/a925b388-cae2-11f0-9f7b-005056a97e36/w:1024/p:16x9/000-1NS1PV.jpg",
     "image_source": "RFI",
     "titre_fr": "Le rappeur Maes arrêté au Maroc, soupçonné d'avoir commandité des assassinats en France",
+    "titre_court": "Le rappeur Maes arrêté au Maroc, soupçonné d'assassinats",
+    "en_clair": "L'artiste de 31 ans a été interpellé à Marrakech sur la base d'un mandat d'arrêt français. Il est mis en cause dans trois attaques ayant fait deux morts en Seine-Saint-Denis.",
+    "theme": "Musique",
+    "theme_origine": "modele",
     "titre_relu": "1fa5643f35",
     "zone": "france",
     "classe": 1,
-    "theme": "Musique",
-    "theme_origine": "modele",
     "importance": "normale",
     "une": false,
-    "en_clair": "L'artiste de 31 ans a été interpellé à Marrakech sur la base d'un mandat d'arrêt français. Il est mis en cause dans trois attaques ayant fait deux morts en Seine-Saint-Denis.",
-    "titre_court": "Le rappeur Maes arrêté au Maroc, soupçonné d'assassinats",
     "climat": {
      "sens": "off",
      "facteur": "attaque",
      "importance": 12
-    },
-    "theme_v": 3
+    }
    },
    {
     "id": "retour-pour-un-meilleur-futur-fran-ois-hollande-publie-une-v",
@@ -3344,17 +3366,17 @@
     "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/2NP8taHnHOTWJXghNbLDzM9dcnU=/0x40:768x472/800x0/images/Un-camembert-a-Quimper-le-13-aout-2025-2122422.jpg",
     "image_source": "BFM TV",
     "titre_fr": "Les États-Unis autorisent des fromages aux noms français, le gouvernement demande une réponse européenne",
+    "titre_court": "Les États-Unis autorisent des fromages aux noms français",
+    "en_clair": "Une loi américaine permet depuis le 23 décembre aux agriculteurs locaux d'utiliser des noms protégés par des AOP, comme le camembert ou le brie. Les agriculteurs français réclament des surtaxes.",
+    "theme_origine": "modele",
     "titre_relu": "d241a5f555",
     "zone": "france",
     "classe": 1,
     "theme": "",
-    "theme_origine": "modele",
     "theme_v": 3,
     "doublon_de": "ils-sont-en-train-d-essayer-de-voler-notre-gastronomie-la-fe",
     "importance": "haute",
-    "une": false,
-    "en_clair": "Une loi américaine permet depuis le 23 décembre aux agriculteurs locaux d'utiliser des noms protégés par des AOP, comme le camembert ou le brie. Les agriculteurs français réclament des surtaxes.",
-    "titre_court": "Les États-Unis autorisent des fromages aux noms français"
+    "une": false
    },
    {
     "id": "1-860-euros-pour-louer-un-studio-a-marseille-5-194-euros-pou",
@@ -3394,17 +3416,17 @@
      "https://www.clubic.com/actualite-645853-nouvelles-licornes-en-europe-d-ici-2026-la-tech-accelere-fortement.html"
     ],
     "titre_fr": "Un tableau interactif révèle les revenus nécessaires pour se loger dans chaque ville de France",
+    "titre_court": "Un tableau montre le salaire nécessaire pour se loger en France",
+    "en_clair": "Les revenus exigés pour louer ou acheter varient fortement selon les villes, de Marseille à Paris. L'outil permet à chacun de savoir quel logement il peut envisager.",
+    "theme_origine": "modele",
     "titre_relu": "08045ceeed",
     "zone": "france",
     "classe": 1,
     "theme": "",
-    "theme_origine": "modele",
     "theme_v": 3,
     "incoherent": "Le titre parle de louer un studio à Marseille, le résumé parle d'acheter un trois-pièces à La Rochelle, ce sont deux événements différents.",
     "importance": "normale",
-    "une": false,
-    "en_clair": "Les revenus exigés pour louer ou acheter varient fortement selon les villes, de Marseille à Paris. L'outil permet à chacun de savoir quel logement il peut envisager.",
-    "titre_court": "Un tableau montre le salaire nécessaire pour se loger en France"
+    "une": false
    },
    {
     "id": "sebastien-lecornu-se-rendra-en-guyane-le-31-decembre-aupres-",
@@ -37496,7 +37518,7 @@
     "une": true,
     "titre_fr": "Kiev frappée par la Russie avant une trêve de Noël",
     "en_clair": "La Russie a lancé des frappes sur Kiev, faisant des morts et des coupures de courant. Une trêve de 48 heures a ensuite débuté pour Noël.",
-    "titre_court": "Des frappes russes font 20 morts en Ukraine avant Noël",
+    "titre_court": "Des frappes russes font au moins 20 morts en Ukraine avant Noël",
     "matiere_modele": "international",
     "coherence": "6c2ed4430baf",
     "climat": {
@@ -37510,7 +37532,7 @@
     "theme_origine": "modele",
     "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b2c276a8861-1798055786.jpg?resize=1920%2C1440",
     "image_source": "Al Jazeera",
-    "titre_relu": "9a5cc0bd75",
+    "titre_relu": "749dd4e830",
     "zone": "international",
     "classe": 1,
     "climat_ia": true
@@ -46098,7 +46120,7 @@
     "une": false,
     "titre_fr": "Raphaël Glucksmann acte le ralliement d'Amine Kessaci à Marseille pour lutter contre le narcotrafic",
     "en_clair": "Raphaël Glucksmann a acté le ralliement d'Amine Kessaci, adjoint au maire de Marseille, pour lutter contre le narcotrafic. Ce ralliement pourrait donner une dynamique à sa campagne présidentielle.",
-    "titre_court": "Amine Kessaci rejoint Raphaël Glucksmann",
+    "titre_court": "Amine Kessaci, militant contre le narcotrafic, rejoint Raphaël Glucksmann",
     "matiere_modele": "politique-institutions",
     "coherence": "967c56832caf",
     "climat": {
@@ -46112,6 +46134,7 @@
     "theme_origine": "modele",
     "zone": "france",
     "classe": 1,
+    "titre_relu": "9232295a97",
     "climat_ia": true
    },
    {

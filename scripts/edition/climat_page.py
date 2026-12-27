@@ -360,7 +360,9 @@ def donnees_domaines(donnees: dict, nouvelles: int = 3) -> dict:
     for j in sorted(par_jour, reverse=True)[:JOURS_DOMAINES + 1]:      # un jour de plus : la tendance du septième
         jour = {}
         for cle, _ in DOMAINES_METEO:
-            its = _du_domaine(par_jour[j], cle)
+            # France et Monde se partagent exactement les nouvelles de la note générale, qui tombe donc toujours entre les deux
+            # (27 décembre 2026 : France 5, Monde 5, mais 4 pour l'ensemble).
+            its = _du_domaine(climat._fenetre(donnees, j) if cle in a.ZONES else par_jour[j], cle)
             if not _assez(its):
                 continue
             its.sort(key=lambda it: -_poids(it))
