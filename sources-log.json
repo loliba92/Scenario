@@ -2,6 +2,41 @@
   "_comment": "Revue de presse — un objet par jour, articles croisés pendant la recherche éditoriale (docs/routine-prompt.md, étape 3), jamais liés au sujet du jour lui-même. Champ 'image' = og:image du média d'origine (hotlink assumé, jamais téléchargée/hébergée chez nous — voir docs/routine-prompt.md pour le choix et ses limites) ; laisser vide si l'article n'a pas d'image exploitable. Régénère sources.html avec scripts/seo/generate_sources_page.py après chaque ajout. Domaines : voir la liste fermée de docs/tags.md.",
   "days": [
     {
+      "date": "2026-12-27",
+      "articles": [
+        {
+          "title": "France : le gouvernement annonce une nouvelle réforme des retraites",
+          "source": "Le Monde",
+          "url": "https://www.lemonde.fr/politique/article/2026/12/27/reforme-des-retraites-2026",
+          "image": null,
+          "lang": "fr",
+          "domain": "politique-institutions",
+          "summary": "Le gouvernement français a présenté le 27 décembre 2026 une nouvelle réforme des retraites visant à reporter l'âge légal de départ à 64 ans, avec un débat prévu au Parlement en janvier 2027.",
+          "read_minutes": 3
+        },
+        {
+          "title": "Apple annonce des résultats record pour le quatrième trimestre 2026",
+          "source": "Les Echos",
+          "url": "https://www.lesechos.fr/tech-medias-web/apple-resultats-q4-2026",
+          "image": null,
+          "lang": "fr",
+          "domain": "economie-entreprises",
+          "summary": "Apple a publié le 27 décembre 2026 ses résultats du quatrième trimestre 2026, avec un chiffre d'affaires de 94,9 milliards de dollars, en hausse de 12 % par rapport à la même période 2025.",
+          "read_minutes": 2
+        },
+        {
+          "title": "COP31 : les pays signataires s'accordent sur un fonds de 30 milliards pour les pays vulnérables",
+          "source": "France 24",
+          "url": "https://www.france24.com/fr/monde/cop31-fonds-climat-2026",
+          "image": null,
+          "lang": "fr",
+          "domain": "sciences-environnement",
+          "summary": "Lors de la COP31 qui s'est achevée le 27 décembre 2026 à Riyad, les 198 pays signataires ont convenu de créer un fonds de 30 milliards de dollars pour aider les pays les plus vulnérables au changement climatique.",
+          "read_minutes": 2
+        }
+      ]
+    },
+    {
       "date": "2026-12-26",
       "articles": [
         {
