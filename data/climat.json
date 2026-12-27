@@ -793,7 +793,7 @@
   "2026-12-27": {
    "score": 26,
    "etiquette": "Inquiétant",
-   "nb": 49,
+   "nb": 48,
    "cote": "off",
    "facteurs": [
     {
@@ -801,14 +801,14 @@
      "titre": "Un drone probablement russe s'écrase dans le sud-est de la Pologne",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 6
+     "part": 7
     },
     {
      "id": "le-hezbollah-confirme-la-mort-de-son-chef-militaire-dans-une",
      "titre": "Le Hezbollah confirme la mort de son chef militaire dans une frappe israélienne",
      "sens": "off",
      "facteur": "frappe",
-     "part": 6
+     "part": 7
     },
     {
      "id": "the-ev-graveyard-claimed-over-20-electric-vehicles-in-the-us",
@@ -831,10 +831,10 @@
     ]
    },
    "sur": 10,
-   "inquietent": 40,
+   "inquietent": 39,
    "rassurent": 3,
    "temps": [
-    11,
+    10,
     29,
     6,
     3,
