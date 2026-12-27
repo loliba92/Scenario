@@ -598,7 +598,7 @@ def bloc_accueil(donnees: dict, histo: dict | None = None) -> str:
     return (f'{themes.START_ACCUEIL}\n<section class="mh" id="themes-accueil" aria-labelledby="t-thh"><div class="wrap">\n'
             '<div class="hp-entete"><h2 class="section-label" id="t-thh">La météo de l’actu</h2>'
             '<a class="hp-tout" href="climat.html#domaines">Voir la météo →</a></div>\n' + general +
-            f'<ul class="mh-l mh-{len(cles)}">{"".join(map(tuile, cles))}</ul>\n{echelle(ico) if d else ""}</div></section>\n{themes.END_ACCUEIL}')
+            f'<ul class="mh-l mh-{len(cles)}">{"".join(map(tuile, cles))}</ul>\n</div></section>\n{themes.END_ACCUEIL}')
 
 
 def sept_jours(donnees: dict, histo: dict | None = None) -> str:

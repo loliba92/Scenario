@@ -8,9 +8,9 @@
  * que depuis archives/, hebdo/ ou en/.
  *
  * 4 onglets directs en français (Accueil, Actualité, Éditions, Météo) + « Plus » (5 éléments ; 4 onglets + « Plus » en anglais)
- * qui ouvre un petit panneau (Revue de presse, Newsletter, Contact, Nous suivre, Soutenir).
+ * qui ouvre un petit panneau (Glossaire, Le projet, Revue de presse, Newsletter, Spotify, Soutenir).
  * Sur mobile, le menu du haut est masqué pour éviter un double menu ;
- * sur ordinateur, rien ne change.
+ * sur ordinateur, en français, le menu du haut reprend les mêmes entrées.
  */
 /*
  * Bouton « Retour » (9 décembre 2026) : dans l'application installée, il n'y a ni barre d'adresse ni bouton retour du
@@ -128,7 +128,7 @@
   if (file.indexOf(".") === -1) file += ".html";
   var inArchives = /\/archives\//.test(path) || file === "archives.html";
   var active = "";
-  if (file === "index.html" && !inArchives && !/\/(hebdo|themes|suivi)\//.test(path)) active = "home";
+  if (file === "index.html" && !inArchives && !/\/(hebdo|themes|suivi|decryptages)\//.test(path)) active = "home";
   else if (inArchives || /\/(hebdo|themes|suivi)\//.test(path)) active = "archives";
   else if (file === "recherche.html") active = "archives";  // la recherche se lance depuis « Éditions »
   else if (file === "a-venir.html" && LANG === "fr") active = "upcoming";
@@ -160,9 +160,9 @@
     LANG === "fr" ? { id: "project", href: root + "le-projet.html", label: T.project } : null,
     { id: "press", href: root + "sources.html", label: T.press },
     { id: "newsletter", href: root + "newsletter.html", label: T.newsletter },
-    { id: "contact", href: root + "contact.html", label: T.contact },
-    { id: "follow", href: root + "index.html#nous-suivre", label: T.follow },
-    { id: "revised", href: root + "archives.html?tag=revise", label: T.revised },
+    LANG === "fr" ? null : { id: "contact", href: root + "contact.html", label: T.contact },
+    LANG === "fr" ? null : { id: "follow", href: root + "index.html#nous-suivre", label: T.follow },
+    LANG === "fr" ? null : { id: "revised", href: root + "archives.html?tag=revise", label: T.revised },
     { id: "spotify", href: "https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ", label: T.spotify, external: true },
     { id: "private", href: root + "dashboard.html", label: T.private },
     { id: "support", href: "https://buymeacoffee.com/scenario", label: T.support, external: true, gold: true }
@@ -173,6 +173,14 @@
     "#bottom-nav,#bottom-nav-sheet,#bottom-nav-backdrop{display:none}" +
     // Menu du haut sur ordinateur : texte seul, sans icônes, pour que toutes les entrées tiennent sur une ligne.
     "@media (min-width:721px){nav.topnav a svg{display:none!important}}" +
+    "@media (min-width:721px){nav.topnav.menu-court{overflow:visible}nav.topnav.menu-court::after{content:none}nav.topnav.menu-court .wrap{overflow:visible;padding-right:24px}" +
+    ".menu-plus{position:relative;margin-left:auto}.menu-plus summary{cursor:pointer;list-style:none;font:inherit;color:#a9a89c;white-space:nowrap}.menu-plus summary::-webkit-details-marker{display:none}" +
+    ".menu-plus summary::after{content:' \\25BE'}.menu-plus[open] summary,.menu-plus summary:hover{color:#ece7da}" +
+    ".menu-plus-l{position:absolute;right:0;top:calc(100% + 12px);z-index:60;min-width:230px;padding:6px;background:#1a212b;border:1px solid #2c3644;border-top:3px solid #cf9d4c;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.5)}" +
+    "nav.topnav.menu-court .wrap .menu-plus summary{font:500 .72rem/1.2 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;padding-top:2px}" +
+    "nav.topnav.menu-court .menu-plus-l a,.menu-plus-l button{display:block;width:100%;box-sizing:border-box;margin:0;padding:11px 12px;border:0;background:none;color:#ece7da;font:500 .9rem/1.3 Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none;text-align:left;text-decoration:none;cursor:pointer}" +
+    "nav.topnav.menu-court .menu-plus-l a:hover,.menu-plus-l button:hover{color:#cf9d4c}" +
+    ".marque nav.menu-court{display:flex;align-items:center;gap:18px}.marque nav.menu-court>a{margin-left:0}.marque nav.menu-court .menu-plus{font-size:14px}nav.topnav.menu-court>a[aria-current],nav.topnav.menu-court .wrap>a[aria-current]{color:#cf9d4c}}" +
     "@media (max-width:720px){" +
     "html.has-bottom-nav nav.topnav{display:none}" +
     "html.has-bottom-nav body{padding-bottom:calc(96px + var(--bn-safe,0px))}" +
@@ -219,6 +227,22 @@
   function tabHtml(t) {
     return '<a href="' + t.href + '"' + (active === t.id ? ' aria-current="page"' : "") + ">" +
            ICONS[t.id] + '<span class="bn-label">' + t.label + "</span></a>";
+  }
+
+  // Ordinateur, en français : le même menu que sur téléphone (4 entrées et « Plus »), sur toutes les pages.
+  var haut = document.querySelector("nav.topnav");
+  if (haut && LANG === "fr") {
+    var boite = haut.querySelector(".wrap") || haut, plus = haut.querySelector("details"), garde = [];
+    if (plus) garde = Array.prototype.filter.call(plus.querySelectorAll("#recap-link,#print-page"), Boolean);
+    var p2 = document.createElement("details"); p2.className = "menu-plus";
+    p2.innerHTML = "<summary>" + T.more + '</summary><div class="menu-plus-l">' + more.map(function (t) {
+      return '<a href="' + t.href + '"' + (t.external ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" + t.label + "</a>"; }).join("") + "</div>";
+    garde.forEach(function (n) { p2.lastChild.appendChild(n); });
+    boite.innerHTML = tabs.map(function (t) { return '<a href="' + t.href + '"' + (active === t.id ? ' aria-current="page"' : "") + ">" + t.label + "</a>"; }).join("");
+    boite.appendChild(p2); if (plus) plus.remove();
+    haut.classList.add("menu-court");
+    document.addEventListener("click", function (e) { if (!p2.contains(e.target)) p2.open = false; });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") p2.open = false; });
   }
 
   var nav = document.createElement("nav");

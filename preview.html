@@ -2569,6 +2569,13 @@
   .ac-home .ach-sc.ach-dec::before{ display:none; }
   .ac-home .ach-sc::before{ content:""; flex:none; width:6px; height:6px; border-radius:50%; background:currentColor; }
   .ac-home .ach-sc[class*="sc-"]{ align-self:start; justify-self:start; padding:3px 9px; border-radius:99px; background:color-mix(in srgb,var(--sc) 20%,var(--surface)); color:var(--sc); }
+  /* « Lire notre décryptage » : un lien à part, sous le titre de la carte */
+  .ac-home .ach-liste li:has(.ach-dl){ position:relative; }
+  .home-duo .ac-home .ach-liste li:has(.ach-dl) > a:first-child{ padding-bottom:54px !important; }
+  .ac-home .ach-liste a.ach-dl{ position:absolute; left:44px; bottom:4px; z-index:3; display:flex; align-items:center; min-height:44px; padding:0; border:0;
+    background:none; overflow:visible; font:600 .86rem/1.2 Inter,system-ui,sans-serif; color:var(--gold); text-decoration:underline; text-underline-offset:3px; }
+  .ac-home .ach-liste a.ach-dl::before{ content:none; }
+  @media (min-width:761px){ .ac-home .ach-liste a.ach-dl{ left:54px; } }
   .ac-home .sc-favorable{ --sc:var(--favorable); } .ac-home .sc-stable{ --sc:var(--stable); } .ac-home .sc-degrade{ --sc:var(--degrade); }
 
   /* ---- Accueil : « Les thèmes du moment », barres cliquables ---- */
@@ -2650,9 +2657,6 @@
   .mh-gen > span:first-child{ font-size:1.9rem; line-height:1; }
   .mh-gen small{ display:block; font-weight:400; font-size:.76rem; color:var(--paper-dim); }
   .mh-gen b{ font:700 2.2rem/1 "Fraunces",Georgia,serif; }
-  .md-ech{ display:grid; grid-template-columns:repeat(5,1fr); gap:4px; list-style:none; margin:14px 0 0; padding:0; text-align:center; }
-  .md-ech li{ display:flex; flex-direction:column; padding:5px 0; border:1px solid transparent; border-radius:10px; opacity:.7; } .md-ech li.ici{ opacity:1; border-color:var(--gold); }
-  .md-ech span{ font-size:1.15rem; line-height:1.3; } .md-ech b{ font-size:.72rem; } .md-ech small{ font-size:.66rem; white-space:nowrap; color:var(--paper-dim); }
   .mh-l{ list-style:none; margin:0; padding:0; display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:10px; }
   .mh-t{ display:grid; grid-template-columns:auto 1fr; column-gap:10px; align-items:center; height:100%; box-sizing:border-box; padding:12px 14px; border-radius:14px;
     background:var(--surface); border:1px solid var(--hairline); color:var(--paper); text-decoration:none; transition:border-color .15s; }
@@ -2662,9 +2666,8 @@
   .mh-t .mt-t{ grid-column:1 / -1; font:700 .72rem "JetBrains Mono",monospace; } .mh-t .mt-t i{ font-style:normal; font-weight:400; opacity:.7; }
   .mt-haut{ color:#ff6b5b; } .mt-bas{ color:#6f9dff; }
 
-  /* Le quiz et « On rembobine », sous les signaux */
-  /* « On rembobine » et « Le quiz », sous le titre « L'actualité » : mis en valeur, sans second bouton doré plein */
-  .home-jeux{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:6px 0 14px; }
+  /* « On rembobine » et « Le quiz », sous les trois nouvelles : mis en valeur, sans second bouton doré plein */
+  .home-jeux{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0 0; }
   .home-jeux a{ display:flex; align-items:center; gap:12px; min-width:0; min-height:64px; box-sizing:border-box; padding:10px 14px; border:1px solid color-mix(in srgb,var(--gold) 55%,transparent); border-radius:14px; background:color-mix(in srgb,var(--gold) 13%,var(--surface)); color:var(--paper); text-decoration:none; transition:background .15s, border-color .15s; }
   .home-jeux a:hover, .home-jeux a:focus-visible{ border-color:var(--gold); background:color-mix(in srgb,var(--gold) 22%,var(--surface)); }
   .home-jeux svg{ flex:none; width:38px; height:38px; padding:9px; box-sizing:border-box; border-radius:50%; background:var(--gold); fill:none; stroke:var(--ink,#0f141a); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
@@ -2741,6 +2744,10 @@
     .hs-corps{ text-shadow:0 1px 8px rgba(0,0,0,.6); } .hs-corps .hs-cta{ text-shadow:none; } .hs-meta{ color:var(--paper); } .hs-q .hs-q-lab{ color:#f0c478; } .hs-q{ margin-bottom:18px; font-size:1rem; line-height:1.45; } .hs-corps .hs-lab{ color:#f0c478; }
   }
   @media (prefers-reduced-motion:reduce){ .mh-l .mh-t::before, .matieres .matiere-tile::before{ transition:none; } }
+
+  /* Téléphone : l'actualité arrive plus vite */
+  @media (max-width:640px){ .hs-une{ min-height:0 !important; padding-top:64px !important; } .home-h1{ padding-top:12px !important; padding-bottom:12px !important; }
+    section.featured-article#dernier-scenario{ padding-bottom:8px !important; } section.home-duo{ padding-top:20px !important; } }
   /* accueil-editorial:end */
 </style>
 </head>
@@ -2803,7 +2810,7 @@
 <img alt="" aria-hidden="true" class="intro-banner-icon" src="assets/logo.svg"/>
 <div>
 <p class="intro-banner-lead">L'actu, oui. Et après&nbsp;?</p>
-<p class="intro-banner-text">Chaque jour, un sujet qui compte, décortiqué en trois scénarios chiffrés, avec une probabilité pour chacun. Jamais figée&nbsp;: elle évolue si la situation change.</p>
+<p class="intro-banner-text">Chaque jour, un sujet d’actualité et trois suites possibles, chiffrées.</p>
 </div>
 </div>
 </div>
@@ -2823,6 +2830,7 @@
         <h1>Puces IA&nbsp;: les États-Unis bloquent la Chine</h1>
         <p class="question-text">L'Export Controls Modernization Act américain parviendra-t-il à priver la Chine des puces d'IA de pointe d'ici fin 2027&nbsp;?</p>
         <p class="reponse-nette" style="margin:.7rem 0 0;color:#fff;font:700 1.25rem/1.3 Fraunces,Georgia,serif">Notre réponse&nbsp;: <span style="color:var(--gold)">non, à 75&nbsp;%</span></p>
+        <p class="d-ou" style="margin:.35rem 0 0;color:#fff;font-size:.9rem;line-height:1.45">Stable 55&nbsp;% + dégradé 20&nbsp;%. Une estimation, pas une certitude&nbsp;: <a href="guide-pedagogique.html#probabilite" style="color:var(--gold)">comment la lire</a></p>
         <p class="pubdate">Publié le 28 décembre 2026</p>
       </div>
     </div>
@@ -2842,102 +2850,9 @@
 
     <nav class="toc" aria-label="Sommaire de l'édition">
       <a href="#scenarios">Scénarios</a>
-      <a href="#essentiel">L'essentiel</a>
-      <a href="#lexique">Référence</a>
+      <a href="#faits">Les faits</a>
+      <a href="#lexique">Lexique</a>
     </nav>
-
-    <p class="section-label">Les faits</p>
-
-    <div class="enjeu-box">
-  <span class="enjeu-label">L'enjeu en clair</span>
-  <p class="enjeu-lead">Les États-Unis ont voté une loi pour priver définitivement la Chine des puces d'intelligence artificielle les plus puissantes du monde.</p>
-  <p class="enjeu-text">Les puces électroniques de pointe sont devenues le nerf de la guerre moderne. Elles permettent de concevoir des armes intelligentes, de simuler des radars et d'automatiser des industries entières. Washington veut empêcher Pékin d'utiliser cette technologie américaine pour moderniser son armée. Mais la Chine contrôle les métaux indispensables pour fabriquer ces circuits et sait contourner les sanctions. L'affrontement risque de fragmenter le commerce mondial des hautes technologies.</p>
-</div>
-
-    <p class="dek">Le Congrès américain a affiché une unité totale face à la Chine. Le Sénat a voté à l'unanimité le 20 décembre 2026, puis la Chambre des représentants a validé le texte le lendemain par <strong>331 voix contre 0</strong>. Ce projet de loi, nommé l'Export Controls Modernization Act of 2026, transforme les simples décrets présidentiels en une loi fédérale permanente. Il interdit de vendre à Pékin les processeurs les plus avancés du monde. Le président américain Donald Trump a confirmé dès le 24 décembre 2026 qu'il promulguerait cette législation sans poser de veto. Pour Washington, l'enjeu consiste à ralentir les progrès technologiques et militaires de son rival géopolitique.</p>
-
-<p class="dek">Pour fabriquer et entraîner une intelligence artificielle moderne, les centres de données utilisent des processeurs graphiques ultra-rapides. La nouvelle loi américaine cible directement ces composants. Elle fixe deux verrous techniques très stricts. D'abord, le score de performance totale de traitement<a class="lex-ref" href="#lex-tpp" aria-label="Voir la définition dans le lexique">*</a> ne doit pas dépasser <strong>21 000 points</strong>. Ensuite, la bande passante mémoire<a class="lex-ref" href="#lex-bande-passante-memoire" aria-label="Voir la définition dans le lexique">*</a> ne doit pas excéder 6 500 gigaoctets par seconde. Ce double plafond place automatiquement sous embargo complet les puces de dernière génération de l'entreprise Nvidia, notamment les modèles Blackwell B200 et B300.</p>
-
-<div class="comprendre-box">
-  <span class="comprendre-label">Comprendre</span>
-  <p class="comprendre-lead">La bande passante mémoire agit comme la largeur d'une autoroute.</p>
-  <p class="comprendre-text">Pour faire fonctionner un modèle d'intelligence artificielle, la puce doit déplacer des milliards de données par seconde entre le processeur et la mémoire. Le seuil de 6 500 Go/s bloque les puces qui calculent trop vite, comme on limiterait le nombre de voies sur une route pour empêcher les camions de circuler rapidement.</p>
-</div>
-
-<p class="rappel-edition"><span class="rappel-edition-label">Déjà abordé sur Scénario</span> <a href="archives/2026-10-15.html">Métaux rares&nbsp;: la Chine peut-elle bloquer l'Occident&nbsp;?</a> <span class="rappel-edition-date">(15 octobre)</span></p>
-
-<p class="dek">Ce texte américain ne concerne pas uniquement les entreprises de la Silicon Valley. Il applique aussi des règles d'extraterritorialité<a class="lex-ref" href="#lex-extraterritorialite" aria-label="Voir la définition dans le lexique">*</a> très dures aux partenaires des États-Unis. Les pays alliés qui fabriquent des équipements de lithographie<a class="lex-ref" href="#lex-lithographie" aria-label="Voir la définition dans le lexique">*</a>, indispensables pour graver les puces, doivent aligner leurs propres lois sous <strong>150 jours</strong>. Cela vise en premier lieu l'entreprise néerlandaise ASML et les fabricants japonais de composants. Si ces pays refusent, ils risquent des sanctions financières américaines automatiques. Washington veut ainsi boucher toutes les portes de sortie technologiques vers l'Asie.</p>
-
-<div class="comprendre-box">
-  <span class="comprendre-label">Comprendre</span>
-  <p class="comprendre-lead">L'alignement forcé oblige les alliés à obéir aux mêmes règles.</p>
-  <p class="comprendre-text">Une machine de pointe contient des pièces venues du monde entier. En menaçant de sanctions les entreprises comme le néerlandais ASML sous 150 jours, Washington impose sa loi nationale à ses partenaires pour empêcher que du matériel européen ne remplace le matériel américain en Chine.</p>
-</div>
-
-<p class="dek">Pour dissuader les intermédiaires de tricher, la législation américaine frappe très fort au portefeuille. Le plafond des sanctions civiles pour violation du contrôle des exportations a été quadruplé. Il passe de 300 000 dollars à <strong>1,2 million de dollars</strong> par infraction constatée, ou quatre fois la valeur financière de la vente illégale. En plus de ces amendes record, la loi impose la mise en place d'audits physiques et de vérifications logicielles régulières. Les fabricants devront désormais vérifier où sont installées leurs puces vendues à l'étranger pour éviter qu'elles ne finissent clandestinement dans des serveurs chinois.</p>
-
-<p class="rappel-edition"><span class="rappel-edition-label">Déjà abordé sur Scénario</span> <a href="archives/2026-09-21.html">USA-Chine&nbsp;: la trêve commerciale au bord du gouffre</a> <span class="rappel-edition-date">(21 septembre)</span></p>
-
-<p class="dek">Face à cette offensive juridique, le ministère du Commerce chinois prépare sa riposte économique. Pékin dénonce une tentative hostile pour freiner son développement industriel et organise déjà l'élargissement de ses restrictions sur les terres rares<a class="lex-ref" href="#lex-terres-rares" aria-label="Voir la définition dans le lexique">*</a> et les métaux stratégiques. La Chine possède un quasi-monopole sur le raffinage de ces minerais indispensables à l'industrie occidentale. Elle pourrait décider de couper les livraisons de gallium et de germanium, des matériaux cruciaux pour fabriquer les composants électroniques américains et européens.</p>
-
-<p class="dek">Malgré la sévérité du texte de loi, bloquer entièrement l'accès chinois au calcul informatique reste très complexe. Les embargos précédents sur les puces A100 et H100 avaient rapidement généré des filières de contrebande via Singapour ou le Moyen-Orient. Par ailleurs, les laboratoires de recherche chinois peuvent encore louer de la puissance de calcul à distance grâce aux services de serveurs en nuage. L'efficacité réelle de ce blocus dépendra donc de la capacité de Washington à surveiller des milliers de transferts numériques d'ici la fin 2027.</p>
-
-    
-
-    <div class="indicator-strip">
-      <div class="indicator">
-  <span class="label">Seuil d'interdiction TPP</span>
-  <span class="value">21 000 points <span class="delta">Limite légale de performance entraînant le refus automatique d'exportation vers la Chine</span></span>
-</div>
-<div class="indicator">
-  <span class="label">Plafond d'amende civile</span>
-  <span class="value">1,2 M$ <span class="delta">Montant maximal par infraction, quadruplé par rapport au plafond fixé en 2018</span></span>
-</div>
-    </div>
-
-
-    <div class="dc-chart-box">
-      <span class="dc-chart-label">Les chiffres</span>
-      <p class="dc-chart-lead">Bande passante mémoire maximale (en Go/s) des puces d'IA par rapport au seuil légal américain d'interdiction.</p>
-      <div class="dc-bars" role="img" aria-label="Comparaison de la bande passante mémoire des puces IA et du seuil légal américain de blocage">
-        <div class="dc-bar-row"><span class="dc-bar-label">Nvidia H100</span><div class="dc-bar-line"><span class="dc-bar" style="width:30.2%"></span><span class="dc-bar-value">3 350 Go/s</span></div></div>
-        <div class="dc-bar-row"><span class="dc-bar-label">Nvidia H200</span><div class="dc-bar-line"><span class="dc-bar" style="width:43.2%"></span><span class="dc-bar-value">4 800 Go/s</span></div></div>
-        <div class="dc-bar-row"><span class="dc-bar-label">Seuil légal US</span><div class="dc-bar-line"><span class="dc-bar is-highlight" style="width:58.5%"></span><span class="dc-bar-value">6 500 Go/s</span></div></div>
-        <div class="dc-bar-row"><span class="dc-bar-label">Nvidia B200 / B300</span><div class="dc-bar-line"><span class="dc-bar" style="width:72.0%"></span><span class="dc-bar-value">8 000 Go/s</span></div></div>
-      </div>
-      <p class="dc-chart-caption">Export Controls Modernization Act of 2026 et données constructeurs, décembre 2026</p>
-    </div>
-
-  </div>
-</section>
-
-<section class="related-articles">
-  <div class="wrap">
-    <p class="section-label">À approfondir</p>
-    <h2 class="section-title">Articles connexes</h2>
-    <ul class="related-articles-list">
-      <li><a href="archives/2026-10-15.html" class="related-articles-item">
-        <img class="related-articles-image" loading="lazy" decoding="async" src="assets/social/topic-images/2026-10-15.jpg" alt="Métaux rares : la Chine peut-elle bloquer l'Occident ?">
-        <div class="related-articles-content">
-          <span class="related-articles-date">15 oct.</span>
-          <span class="related-articles-title">Métaux rares&nbsp;: la Chine peut-elle bloquer l'Occident&nbsp;?</span>
-        </div>
-      </a></li>
-      <li><a href="archives/2026-09-21.html" class="related-articles-item">
-        <img class="related-articles-image" loading="lazy" decoding="async" src="assets/social/topic-images/2026-09-21.jpg" alt="USA-Chine : la trêve commerciale au bord du gouffre">
-        <div class="related-articles-content">
-          <span class="related-articles-date">21 sept.</span>
-          <span class="related-articles-title">USA-Chine&nbsp;: la trêve commerciale au bord du gouffre</span>
-        </div>
-      </a></li>
-      <li><a href="archives/2026-11-19.html" class="related-articles-item">
-        <img class="related-articles-image" loading="lazy" decoding="async" src="assets/social/topic-images/2026-11-19.jpg" alt="Nvidia : la démission de Jensen Huang fait-elle craquer la bulle de l'IA ?">
-        <div class="related-articles-content">
-          <span class="related-articles-date">19 nov.</span>
-          <span class="related-articles-title">Nvidia&nbsp;: la démission de Jensen Huang fait-elle craquer la bulle de l'IA&nbsp;?</span>
-        </div>
-      </a></li>
-    </ul>
   </div>
 </section>
 
@@ -3031,16 +2946,83 @@
       </div>
     </div>
 
-    <div class="retenir-box" id="retenir" data-stat="331 voix contre 0">
+    <div class="retenir-box" id="retenir" style="display:none" data-stat="331 voix contre 0">
       <span class="retenir-label">Si tu devais retenir 1 chose</span>
       <p class="retenir-text">Le Congrès américain a voté par <strong>331 voix contre 0</strong> l'interdiction d'exporter vers la Chine les puces d'intelligence artificielle les plus avancées.</p>
     </div>
 
     <div class="follow-inline">
-      <p class="follow-inline-text">Ne rate pas la prochaine édition&nbsp;:</p>
+      <p class="follow-inline-text">Ne manquez pas la prochaine édition&nbsp;:</p>
       <div class="follow-inline-actions">
         <button type="button" class="onesignal-subscribe-btn btn-outline"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10.5a6 6 0 0 1 12 0c0 3.2 1 4.7 1.5 5.3H4.5C5 15.2 6 13.7 6 10.5Z"/><path d="M10.3 18.5a1.8 1.8 0 0 0 3.4 0"/></svg> <span class="btn-label">Activer les notifications</span></button>
       </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="hero les-faits" id="faits" style="padding-top:36px">
+  <div class="wrap">
+    <p class="section-label">Les faits</p>
+
+    <div class="enjeu-box">
+  <span class="enjeu-label">L'enjeu en clair</span>
+  <p class="enjeu-lead">Les États-Unis ont voté une loi pour priver définitivement la Chine des puces d'intelligence artificielle les plus puissantes du monde.</p>
+  <p class="enjeu-text">Les puces électroniques de pointe sont devenues le nerf de la guerre moderne. Elles permettent de concevoir des armes intelligentes, de simuler des radars et d'automatiser des industries entières. Washington veut empêcher Pékin d'utiliser cette technologie américaine pour moderniser son armée. Mais la Chine contrôle les métaux indispensables pour fabriquer ces circuits et sait contourner les sanctions. L'affrontement risque de fragmenter le commerce mondial des hautes technologies.</p>
+</div>
+
+    <p class="dek">Le Congrès américain a affiché une unité totale face à la Chine. Le Sénat a voté à l'unanimité le 20 décembre 2026, puis la Chambre des représentants a validé le texte le lendemain par <strong>331 voix contre 0</strong>. Ce projet de loi, nommé l'Export Controls Modernization Act of 2026, transforme les simples décrets présidentiels en une loi fédérale permanente. Il interdit de vendre à Pékin les processeurs les plus avancés du monde. Le président américain Donald Trump a confirmé dès le 24 décembre 2026 qu'il promulguerait cette législation sans poser de veto. Pour Washington, l'enjeu consiste à ralentir les progrès technologiques et militaires de son rival géopolitique.</p>
+
+<p class="dek">Pour fabriquer et entraîner une intelligence artificielle moderne, les centres de données utilisent des processeurs graphiques ultra-rapides. La nouvelle loi américaine cible directement ces composants. Elle fixe deux verrous techniques très stricts. D'abord, le score de performance totale de traitement<a class="lex-ref" href="#lex-tpp" aria-label="Voir la définition dans le lexique">*</a> ne doit pas dépasser <strong>21 000 points</strong>. Ensuite, la bande passante mémoire<a class="lex-ref" href="#lex-bande-passante-memoire" aria-label="Voir la définition dans le lexique">*</a> ne doit pas excéder 6 500 gigaoctets par seconde. Ce double plafond place automatiquement sous embargo complet les puces de dernière génération de l'entreprise Nvidia, notamment les modèles Blackwell B200 et B300.</p>
+
+<div class="comprendre-box">
+  <span class="comprendre-label">Comprendre</span>
+  <p class="comprendre-lead">La bande passante mémoire agit comme la largeur d'une autoroute.</p>
+  <p class="comprendre-text">Pour faire fonctionner un modèle d'intelligence artificielle, la puce doit déplacer des milliards de données par seconde entre le processeur et la mémoire. Le seuil de 6 500 Go/s bloque les puces qui calculent trop vite, comme on limiterait le nombre de voies sur une route pour empêcher les camions de circuler rapidement.</p>
+</div>
+
+<p class="rappel-edition"><span class="rappel-edition-label">Déjà abordé sur Scénario</span> <a href="archives/2026-10-15.html">Métaux rares&nbsp;: la Chine peut-elle bloquer l'Occident&nbsp;?</a> <span class="rappel-edition-date">(15 octobre)</span></p>
+
+<p class="dek">Ce texte américain ne concerne pas uniquement les entreprises de la Silicon Valley. Il applique aussi des règles d'extraterritorialité<a class="lex-ref" href="#lex-extraterritorialite" aria-label="Voir la définition dans le lexique">*</a> très dures aux partenaires des États-Unis. Les pays alliés qui fabriquent des équipements de lithographie<a class="lex-ref" href="#lex-lithographie" aria-label="Voir la définition dans le lexique">*</a>, indispensables pour graver les puces, doivent aligner leurs propres lois sous <strong>150 jours</strong>. Cela vise en premier lieu l'entreprise néerlandaise ASML et les fabricants japonais de composants. Si ces pays refusent, ils risquent des sanctions financières américaines automatiques. Washington veut ainsi boucher toutes les portes de sortie technologiques vers l'Asie.</p>
+
+<div class="comprendre-box">
+  <span class="comprendre-label">Comprendre</span>
+  <p class="comprendre-lead">L'alignement forcé oblige les alliés à obéir aux mêmes règles.</p>
+  <p class="comprendre-text">Une machine de pointe contient des pièces venues du monde entier. En menaçant de sanctions les entreprises comme le néerlandais ASML sous 150 jours, Washington impose sa loi nationale à ses partenaires pour empêcher que du matériel européen ne remplace le matériel américain en Chine.</p>
+</div>
+
+<p class="dek">Pour dissuader les intermédiaires de tricher, la législation américaine frappe très fort au portefeuille. Le plafond des sanctions civiles pour violation du contrôle des exportations a été quadruplé. Il passe de 300 000 dollars à <strong>1,2 million de dollars</strong> par infraction constatée, ou quatre fois la valeur financière de la vente illégale. En plus de ces amendes record, la loi impose la mise en place d'audits physiques et de vérifications logicielles régulières. Les fabricants devront désormais vérifier où sont installées leurs puces vendues à l'étranger pour éviter qu'elles ne finissent clandestinement dans des serveurs chinois.</p>
+
+<p class="rappel-edition"><span class="rappel-edition-label">Déjà abordé sur Scénario</span> <a href="archives/2026-09-21.html">USA-Chine&nbsp;: la trêve commerciale au bord du gouffre</a> <span class="rappel-edition-date">(21 septembre)</span></p>
+
+<p class="dek">Face à cette offensive juridique, le ministère du Commerce chinois prépare sa riposte économique. Pékin dénonce une tentative hostile pour freiner son développement industriel et organise déjà l'élargissement de ses restrictions sur les terres rares<a class="lex-ref" href="#lex-terres-rares" aria-label="Voir la définition dans le lexique">*</a> et les métaux stratégiques. La Chine possède un quasi-monopole sur le raffinage de ces minerais indispensables à l'industrie occidentale. Elle pourrait décider de couper les livraisons de gallium et de germanium, des matériaux cruciaux pour fabriquer les composants électroniques américains et européens.</p>
+
+<p class="dek">Malgré la sévérité du texte de loi, bloquer entièrement l'accès chinois au calcul informatique reste très complexe. Les embargos précédents sur les puces A100 et H100 avaient rapidement généré des filières de contrebande via Singapour ou le Moyen-Orient. Par ailleurs, les laboratoires de recherche chinois peuvent encore louer de la puissance de calcul à distance grâce aux services de serveurs en nuage. L'efficacité réelle de ce blocus dépendra donc de la capacité de Washington à surveiller des milliers de transferts numériques d'ici la fin 2027.</p>
+
+    
+
+    <div class="indicator-strip">
+      <div class="indicator">
+  <span class="label">Seuil d'interdiction TPP</span>
+  <span class="value">21 000 points <span class="delta">Limite légale de performance entraînant le refus automatique d'exportation vers la Chine</span></span>
+</div>
+<div class="indicator">
+  <span class="label">Plafond d'amende civile</span>
+  <span class="value">1,2 M$ <span class="delta">Montant maximal par infraction, quadruplé par rapport au plafond fixé en 2018</span></span>
+</div>
+    </div>
+
+
+    <div class="dc-chart-box">
+      <span class="dc-chart-label">Les chiffres</span>
+      <p class="dc-chart-lead">Bande passante mémoire maximale (en Go/s) des puces d'IA par rapport au seuil légal américain d'interdiction.</p>
+      <div class="dc-bars" role="img" aria-label="Comparaison de la bande passante mémoire des puces IA et du seuil légal américain de blocage">
+        <div class="dc-bar-row"><span class="dc-bar-label">Nvidia H100</span><div class="dc-bar-line"><span class="dc-bar" style="width:30.2%"></span><span class="dc-bar-value">3 350 Go/s</span></div></div>
+        <div class="dc-bar-row"><span class="dc-bar-label">Nvidia H200</span><div class="dc-bar-line"><span class="dc-bar" style="width:43.2%"></span><span class="dc-bar-value">4 800 Go/s</span></div></div>
+        <div class="dc-bar-row"><span class="dc-bar-label">Seuil légal US</span><div class="dc-bar-line"><span class="dc-bar is-highlight" style="width:58.5%"></span><span class="dc-bar-value">6 500 Go/s</span></div></div>
+        <div class="dc-bar-row"><span class="dc-bar-label">Nvidia B200 / B300</span><div class="dc-bar-line"><span class="dc-bar" style="width:72.0%"></span><span class="dc-bar-value">8 000 Go/s</span></div></div>
+      </div>
+      <p class="dc-chart-caption">Export Controls Modernization Act of 2026 et données constructeurs, décembre 2026</p>
     </div>
 
   </div>

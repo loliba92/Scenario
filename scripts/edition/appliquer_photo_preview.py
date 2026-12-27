@@ -56,7 +56,7 @@ def main():
     photo = construire_photo(credits, d, content["h1"])
     shell = build_html.extract_shell((REPO_ROOT / "index.html").read_text(encoding="utf-8"))
     html_text, numero = build_html.assemble_index_html(shell, content, brief, d, photo=photo)
-    html_text = gde.convert_markdown_bold_in_html(html_text)
+    html_text = gde.insecables_paragraphes(gde.convert_markdown_bold_in_html(html_text))
     erreurs = gde.validate_assembled_html(html_text, content)
     if erreurs:
         raise SystemExit("validation du HTML assemblé échouée :\n  - " + "\n  - ".join(erreurs))

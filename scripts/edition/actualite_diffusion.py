@@ -86,6 +86,13 @@ CSS_ACCUEIL = """  /* ---- Accueil : « L'actualité », les 5 plus importantes 
   .ac-home .ach-sc.ach-dec::before{ display:none; }
   .ac-home .ach-sc::before{ content:""; flex:none; width:6px; height:6px; border-radius:50%; background:currentColor; }
   .ac-home .ach-sc[class*="sc-"]{ align-self:start; justify-self:start; padding:3px 9px; border-radius:99px; background:color-mix(in srgb,var(--sc) 20%,var(--surface)); color:var(--sc); }
+  /* « Lire notre décryptage » : un lien à part, sous le titre de la carte */
+  .ac-home .ach-liste li:has(.ach-dl){ position:relative; }
+  .home-duo .ac-home .ach-liste li:has(.ach-dl) > a:first-child{ padding-bottom:54px !important; }
+  .ac-home .ach-liste a.ach-dl{ position:absolute; left:44px; bottom:4px; z-index:3; display:flex; align-items:center; min-height:44px; padding:0; border:0;
+    background:none; overflow:visible; font:600 .86rem/1.2 Inter,system-ui,sans-serif; color:var(--gold); text-decoration:underline; text-underline-offset:3px; }
+  .ac-home .ach-liste a.ach-dl::before{ content:none; }
+  @media (min-width:761px){ .ac-home .ach-liste a.ach-dl{ left:54px; } }
   .ac-home .sc-favorable{ --sc:var(--favorable); } .ac-home .sc-stable{ --sc:var(--stable); } .ac-home .sc-degrade{ --sc:var(--degrade); }
 """
 
@@ -106,16 +113,14 @@ def _marque_scenario(it: dict, aujourdhui: dt.date) -> str:
     c = a.verdict(it, aujourdhui)
     if c["etat"] in ("traite", "deja"):
         return "Scénario publié"
-    if c["etat"] == "prevu" and c.get("date"):
-        return f"Scénario en préparation pour le {a.date_iso(c['date']).day} {a.MOIS[a.date_iso(c['date']).month - 1]}"
-    if c["etat"] == "file":
+    if c["etat"] in ("prevu", "file"):                # sans date : le sujet peut encore changer
         return "Scénario en préparation"
     return ""
 
 
 # ---------------------------------------------------------------- encadré de l'accueil
 
-# Deux façons de revenir sur l'actualité, au-dessus des trois cartes (demande du propriétaire, 24 décembre 2026).
+# Deux façons de revenir sur l'actualité, sous les trois cartes (demande du propriétaire, 24 décembre 2026).
 JEUX = ('<div class="home-jeux"><a href="actualite.html?rembobine=1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 6v12L2.5 12zM21.5 6v12L13 12z"/></svg>'
         '<span><strong>On rembobine</strong><small>La semaine</small></span></a>'
         '<a href="quiz.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17v.1"/></svg>'
@@ -147,23 +152,23 @@ def bloc_accueil(donnees: dict) -> str:
                 marque = f"{marque} · {sp[1]} {sp[2]}\u00a0%"
             fig = a.photo(it, a.verdict(it, aujourdhui))
             notre = decryptage_publication.article_du_sujet(dict(it, date=a.date_de(it) or donnees["genere_le"]), articles)
-            cible = notre["chemin"] if notre else f'actualite.html#n-{it["id"]}'      # notre article d'abord, sinon la carte du fil
             if notre:
-                marque, sp = "Lire notre décryptage →", None
+                marque = ""
                 montres.add(notre["nom"])
             lis.append(
-                f'<li><a href="{a.e(cible)}">{fig}'
+                f'<li><a href="actualite.html#n-{a.e(it["id"])}">{fig}'
                 f'<span class="ach-tag">{a.picto(it["domaine"])}{a.e(a.nom_domaine(it))}</span>'
                 f'<span class="ach-titre">{a.typo(it.get("titre_fr") or it["titre"])}</span>'
                 f'<span class="ach-resume">{a.typo(it["en_clair"])}</span>'
-                + (f'<span class="ach-sc{" sc-" + sp[0] if sp else " ach-dec" if notre else ""}">{a.e(marque)}</span>' if marque else "") + "</a></li>")
+                + (f'<span class="ach-sc{" sc-" + sp[0] if sp else ""}">{a.e(marque)}</span>' if marque else "") + "</a>"
+                + (f'<a class="ach-dl" href="{a.e(notre["chemin"])}">Lire notre décryptage →</a>' if notre else "") + "</li>")
         du_jour = next((d for d in reversed(articles) if d["jour"] == donnees["genere_le"] and d["nom"] not in montres), None)
         if du_jour:                                  # notre article du jour n'est pas parmi les trois : il prend la dernière place
             lis[-1] = _carte_article(du_jour)
         return (f'{START}\n<section class="ac-home" id="actualite-accueil" aria-labelledby="t-ac"><div class="wrap">\n'
                 f'<div class="ach-entete"><h2 class="section-label" id="t-ac">L\'actualité<span class="ach-sous"> · les {len(items)} du jour</span></h2>'
                 '<a class="ach-tout" href="actualite.html">Toute l’actualité →</a></div>\n'
-                +                f'{JEUX}\n<ol class="ach-liste">{"".join(lis)}</ol>\n</div></section>\n{a.JS_CADRAGE}\n{END}')
+                +                f'<ol class="ach-liste">{"".join(lis)}</ol>\n{JEUX}\n</div></section>\n{a.JS_CADRAGE}\n{END}')
     except Exception as err:  # noqa: BLE001 — l'accueil ne doit jamais dépendre de ce bloc
         print(f"[actualite] encadré d'accueil ignoré : {err}", file=sys.stderr)
         return ""
@@ -189,9 +194,14 @@ def bloc_themes_depuis_fichier() -> str:
 
 
 def injecter_themes(index_html: str, bloc_html: str) -> str:
-    """Remplace le bloc « thèmes » sur place ; sinon l'insère juste après « Le dernier scénario » (avant le duo actualité | signaux)."""
+    """Place le bloc météo juste après l'actualité ; à défaut, le remplace sur place ou l'insère après « Le dernier scénario »."""
     d, f = a.themes.START_ACCUEIL, a.themes.END_ACCUEIL
     motif = re.compile(re.escape(d) + r".*?" + re.escape(f), re.S)
+    duo = r'<section class="home-duo".*?<!-- a-venir:end -->\s*</div>\s*</div>\s*</section>'
+    if re.search(duo, index_html, re.S):
+        sans = re.sub(r"\s*" + motif.pattern + r"\s*", "\n\n", index_html, flags=re.S)
+        fin = re.search(duo, sans, re.S).end()
+        return sans[:fin] + "\n\n" + (bloc_html or f"{d}\n{f}") + "\n\n" + sans[fin:].lstrip("\n")
     if motif.search(index_html):
         return motif.sub(lambda _: bloc_html or f"{d}\n{f}", index_html, count=1)
     if not bloc_html:

@@ -1,7 +1,9 @@
 import json
 import datetime as dt
 import os
+import re
 import sys
+import tempfile
 import unittest
 import unittest.mock
 from pathlib import Path
@@ -373,26 +375,56 @@ class RenduTest(unittest.TestCase):
         self.assertIn("<h1>L'actualité</h1>", page)
         for ancien in ('id="f-nouv"', 'class="puce"', 'id="tab-jour"'):
             self.assertNotIn(ancien, page)                     # plus d'onglets ni de filtres : un seul fil
-        self.assertIn("On rembobine</button>", page)             # le lecteur reste accessible par son bouton
+        self.assertNotIn("On rembobine</button>", page)          # le lecteur s'ouvre depuis l'accueil (?rembobine=1)
+        self.assertIn("rembobine=1", page)
         source = page[page.index('<template id="liste-semaine">'):page.index("</template>")]
         self.assertIn('class="nw-resume"', source)               # cartes complètes pour le lecteur, rangées hors de la page
         self.assertNotIn('id="n-', source)                       # sans ancre : les liens #n-… arrivent sur le fil
         self.assertIn("liste.content", page)
         self.assertEqual(page.count('class="fl fl-grande"'), 1)  # une grande carte en tête du jour
-        self.assertIn("var PAS = %d" % a.FIL_PAS, page)          # chargement progressif
-        self.assertIn("IntersectionObserver", page)
+        self.assertIn("var PAS = %d" % a.FIL_PAS, page)          # la suite de chaque jour sur demande
+        for ancien in ("fil-leg", "fl-rep", "articles lus", "Touchez une actualité"):
+            self.assertNotIn(ancien, page)
 
-    def test_carte_ouvre_le_premier_article(self):
+    def test_carte_se_deplie_puis_mene_a_l_article(self):
         d = self.donnees()
         it = d["jours"]["2026-12-06"][0]
         carte = a.carte_fil(it, a.dt.date(2026, 12, 6))
         self.assertIn(f'id="n-{it["id"]}"', carte)
         self.assertIn(f'href="{it["liens"][0]["url"]}" target="_blank" rel="noopener noreferrer"', carte)
+        self.assertLess(carte.index("<summary"), carte.index('class="fl-res"'))     # le résumé d'abord, l'article ensuite
+        self.assertLess(carte.index('class="fl-res"'), carte.index('class="fl-lire"'))
         self.assertIn("(nouvel onglet)", carte)                 # annoncé aux lecteurs d'écran, pas affiché
         self.assertEqual(a.carte_fil(dict(it, liens=[], couverture={"etat": "non"}), a.dt.date(2026, 12, 6)), "")   # sans article ni édition, pas de carte
         traite = a.carte_fil(dict(it, liens=[], couverture={"etat": "traite", "date": "2026-12-02", "titre": "x"}), a.dt.date(2026, 12, 6))
         self.assertIn('href="archives/2026-12-02.html" aria-label=', traite)          # sujet déjà traité : la carte mène à l'édition
         self.assertNotIn("_blank", traite)
+        brute = a.carte_fil(dict(it, en_clair=""), a.dt.date(2026, 12, 6))            # sans résumé : lien direct, jamais un volet vide
+        self.assertNotIn("<details", brute)
+        self.assertIn('class="fl-a" href="' + it["liens"][0]["url"], brute)
+
+    def test_autres_medias_et_langue(self):
+        lien = lambda s: {"source": s, "url": "https://exemple.fr/" + s.replace(" ", "-")}
+        it = dict(self.donnees()["jours"]["2026-12-06"][0], liens=[lien(s) for s in ("Libération", "BBC News", "France Info", "Le Monde")])
+        carte = a.carte_fil(it, a.dt.date(2026, 12, 6))
+        ligne = re.sub(r"<.*?>", "", carte[carte.index('class="fl-aussi">'):])
+        self.assertIn("Aussi\u00a0: France Info, ", ligne)                              # l'accès libre d'abord
+        self.assertIn("; en anglais\u00a0: BBC News", ligne)
+        seul = a.carte_fil(dict(it, liens=[lien("BBC News")]), a.dt.date(2026, 12, 6))
+        self.assertIn("Lire sur BBC News, en anglais\u00a0↗", seul)
+
+    def test_la_reponse_n_apparait_jamais_sans_sa_question(self):
+        page = ('<section id="contexte"><h1>Le Sahel s’embrase-t-il ?</h1>{q}<p class="reponse-nette">Notre réponse&nbsp;: <span>oui, à 75&nbsp;%</span></p></section>')
+        with tempfile.TemporaryDirectory() as d:
+            racine = Path(d)
+            (racine / "archives").mkdir()
+            (racine / "archives" / "2026-12-05.html").write_text(page.format(q=""), encoding="utf-8")
+            (racine / "archives" / "2026-12-06.html").write_text(page.format(q='<p class="question-text">Le Sahel peut-il tenir ?</p>'), encoding="utf-8")
+            sans, avec = (a.boite_scenario(j, racine=racine) for j in ("2026-12-05", "2026-12-06"))
+            self.assertNotIn("Notre réponse", sans)
+            self.assertLess(avec.index("peut-il tenir"), avec.index("Notre réponse"))
+            self.assertEqual(a.derniere_edition("2026-12-05", racine), "2026-12-05")
+            self.assertEqual(a.boite_scenario("2026-12-09", racine=racine), "")
 
     def test_le_titre_court_suit_le_titre_long(self):
         vieux = {"id": "zita-test", "recent": "2026-12-23T08:00:00+00:00", "titre_fr": "Alerte rouge en Polynésie", "titre_court": "Polynésie en alerte rouge"}
@@ -401,14 +433,6 @@ class RenduTest(unittest.TestCase):
         self.assertEqual((vieux["titre_fr"], vieux["titre_court"]), ("Alerte levée en Polynésie", "Alerte levée"))
         a._rafraichir_date(vieux, dict(neuf, recent="2026-12-25T08:00:00+00:00"))
         self.assertNotIn("titre_court", vieux)
-
-    def test_le_temps_seul_est_pose_sur_la_photo(self):
-        it = dict(self.donnees()["jours"]["2026-12-06"][0], note=5, domaine="economie-entreprises", climat={"sens": "off"})
-        carte = a.carte_fil(it, a.dt.date(2026, 12, 6))
-        rep = carte[carte.index('class="fl-rep'):carte.index("</figure>")]   # dans la figure : aucune ligne de plus
-        self.assertIn('<span aria-hidden="true">🌧️</span><span class="visually-hidden">Inquiétant, 3 sur 10</span>', rep)
-        self.assertNotIn("/10", rep)
-        self.assertNotIn("fl-rep", a.carte_fil(dict(it, domaine="sport"), a.dt.date(2026, 12, 6)))
 
     def test_les_cartes_portent_les_noms_de_la_meteo(self):
         nom = lambda titre, dom="international": a.nom_domaine({"id": "x", "titre": titre, "titre_fr": titre, "domaine": dom})
@@ -421,26 +445,18 @@ class RenduTest(unittest.TestCase):
         self.assertEqual(a.titre_sans_piege("Vigilance rouge levée dans le Var"), "Fin de la vigilance rouge dans le Var")
         self.assertEqual(a.titre_sans_piege("Alerte cyclonique en Polynésie"), "Alerte cyclonique en Polynésie")
 
-    def test_la_legende_reste_sous_le_menu(self):
+    def test_choix_de_la_rubrique(self):
         page = a.rendre_page(self.donnees())
-        debut = page[page.index('<div class="fil-leg">'):page.index('class="hero actu-hero"')]     # avant tout le reste du fil
-        for mot in ("Alarmant", "Inquiétant", "Mitigé", "Rassurant", "Excellent"):
-            self.assertIn(mot, debut)
-        self.assertRegex(page, r"\.fil-leg\{ position:sticky; top:0")
-
-    def test_les_icones_filtrent_le_fil(self):
-        it = dict(self.donnees()["jours"]["2026-12-06"][0], note=5, domaine="economie-entreprises", climat={"sens": "off"})
-        self.assertIn(' data-temps="inquietant"', a.carte_fil(it, a.dt.date(2026, 12, 6)))
-        self.assertNotIn("data-temps", a.carte_fil(dict(it, domaine="sport"), a.dt.date(2026, 12, 6)))     # sans icône : jamais dans un filtre
-        page = a.rendre_page(self.donnees())
-        for temps in ("alarmant", "inquietant", "mitige", "rassurant", "excellent"):                       # mêmes noms sur les boutons et sur les cartes
-            self.assertIn(f'<button type="button" data-temps="{temps}" aria-pressed="false">', page)
-        self.assertIn('id="fil-tri" hidden', page)
+        choix = page[page.index('<select id="fil-rub"'):page.index("</select>")]
+        rubriques = {r for x in re.findall(r' data-rub="([^"]*)"', page) for r in x.split()}
+        self.assertIn('<option value="">Tous les sujets</option>', choix)
+        for r in re.findall(r'<option value="([^"]+)"', choix):
+            self.assertIn(r, rubriques)                          # jamais une rubrique vide
 
     def test_drapeaux_et_blocs(self):
         page = a.rendre_page(self.donnees())
         for attendu in ('rel="canonical" href="https://lesscenarios.fr/actualite.html"', "CollectionPage", "BreadcrumbList",
-                        'class="fl-jour"', 'href="climat.html"', 'id="fil-fin"', "Lire les scénarios", "<main"):
+                        'class="fl-jour"', 'href="climat.html"', 'class="fil-fin"', "Notre scénario du", "<main"):
             self.assertIn(attendu, page)
 
     def test_au_dela_de_sept_jours_rien_n_est_affiche(self):
