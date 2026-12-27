@@ -1,3 +1,4 @@
+import json
 import datetime as dt
 import os
 import sys
@@ -1260,10 +1261,20 @@ class DoublonsTest(unittest.TestCase):
         d = {"genere_le": "2026-12-25", "jours": {"2026-12-25": [x, y]}}
         appels = []
         def appel(p):
+            if "relecteur factuel" in p:                                    # tout ce qui est réécrit est revérifié
+                return {"items": [{"id": "x#titre", "ok": accord}, {"id": "x#sous-titre", "ok": accord}]}
             appels.append(p)
-            return {"items": [{"id": "x", "fait": True, "titre": "Le Hezbollah suspend 12 manifestations à Damas", "titre_court": "Le Hezbollah suspend ses manifestations"},
+            return {"items": [{"id": "x", "fait": True, "titre": "Le Hezbollah suspend 12 manifestations à Damas", "titre_court": "Le Hezbollah suspend ses manifestations",
+                               "sous_titre": "Elles reprendront après les fêtes de Noël. Le pays espère quelques jours de calme."},
                               {"id": "y", "fait": False, "titre": y["titre_fr"], "titre_court": y["titre_court"]}]}
+        accord, copie = False, json.loads(json.dumps(d))
+        self.assertEqual(a.relire_titres(copie, appel, lambda *_: None), 0)      # le relecteur refuse : rien ne change
+        self.assertEqual(copie["jours"]["2026-12-25"][0]["titre_court"], "Hezbollah suspend manifestations")
+        accord = True
+        appels.clear()
         self.assertEqual(a.relire_titres(d, appel, lambda *_: None), 1)
+        self.assertEqual(x["en_clair"], "Elles reprendront après les fêtes de Noël. Le pays espère quelques jours de calme.")
+        self.assertIn("n'est JAMAIS une redite", appels[0])
         self.assertEqual(x["titre_fr"], "Le Hezbollah suspend ses manifestations au Liban")      # chiffre et lieu inventés : correction ignorée
         self.assertEqual(x["titre_court"], "Le Hezbollah suspend ses manifestations")
         self.assertEqual((bool(x.get("sans_fait")), y.get("sans_fait")), (False, True))

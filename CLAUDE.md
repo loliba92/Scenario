@@ -8,6 +8,13 @@ Site lesscenarios.fr : une édition par jour, un podcast quotidien (flux `podcas
 - Quand je dis « je vérifierai » (plus tard, ce soir, demain), je pose réellement un rappel (`send_later`) et je donne l'heure ; sans rappel posé, je ne le dis pas. Le rappel ne se déclenche que si la session reste ouverte : le préciser.
 - Typographie : jamais de « : », « ; », « ? » ou « ! » en début de ligne ; espace insécable avant ces signes dans les textes et les images.
 
+## Titres et sous-titres (règle permanente du propriétaire, 27 décembre 2026)
+S'applique à tout ce que j'écris moi-même et à tout ce que les programmes écrivent (site, images, réseaux, podcast, lettre). Texte de référence, repris par les programmes : `REGLE_TITRES` dans `scripts/edition/pedagogie.py`.
+- **Titre très accrocheur** : le fait le plus fort d'abord (chiffre, conséquence pour les gens), verbe d'action, phrase courte. Accrocheur, jamais exagéré ni racoleur.
+- **Le sous-titre n'est jamais une redite ni une paraphrase du titre** : il apporte un fait de plus (pourquoi, combien, ce que cela change, la suite). Une formule creuse compte comme une redite. Rien à ajouter : pas de sous-titre.
+- **Extrêmement simple** : tout le monde comprend à la première lecture ; ni sigle, ni jargon, ni nom inconnu sans explication (« le virus Ebola », « République démocratique du Congo »).
+- Toute nouvelle consigne donnée à un modèle qui écrit un titre reprend `REGLE_TITRES`.
+
 ## Éditions
 - Les éditions passées sont figées : on ne change que l'édition du jour et les futures.
   Les pages vivantes (accueil, Éditions, matières, projet, contact…) peuvent évoluer.

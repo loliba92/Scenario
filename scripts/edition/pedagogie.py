@@ -2,7 +2,20 @@
 « les articles de Scénario sont super pédagogiques et simples à comprendre »). Une seule version, reprise par les éditions
 (generate_daily_edition.py), les décryptages (decryptage.py) et les résumés de l'actualité (actualite.py)."""
 
-REGLE = """PÉDAGOGIE (règle commune à tout Scénario)
+# Demande du propriétaire, 27 décembre 2026 : « des titres très accrocheurs », un sous-titre qui n'est « pas une paraphrase du titre », et
+# « extrêmement simple, pédagogique, pour que tout le monde comprenne ». Règle permanente, reprise dans REGLE et dans la relecture des titres.
+REGLE_TITRES = """TITRE ET SOUS-TITRE (règle permanente de Scénario)
+- Le titre donne envie de lire. Il ouvre sur ce qui frappe le plus : le fait le plus fort, le chiffre qui étonne, la conséquence pour les gens. Un verbe d'action, des mots concrets, une phrase courte.
+  Plat : « Une étude examine les fausses informations médicales ». Accrocheur : « Neuf Français sur dix ont déjà été exposés à une fausse information médicale ».
+- Accrocheur ne veut pas dire exagéré : jamais « choc », « incroyable », « vous n'allez pas le croire », jamais une information cachée pour faire cliquer, jamais plus que ce que disent les sources.
+- Un enfant de douze ans comprend le titre seul, à la première lecture : pas de sigle, pas de jargon, pas de nom inconnu sans dire qui ou quoi (« Le virus Ebola », jamais « Ebola » seul ; « en République démocratique du Congo », jamais « en RDC »).
+- Le sous-titre (résumé, chapeau ou première phrase sous le titre) n'est JAMAIS une redite ni une paraphrase du titre. Le lecteur vient de lire le titre : dis-lui ce qu'il ne sait pas encore. Le plus utile d'abord : pourquoi c'est arrivé, combien, ce que cela change, ce qui va suivre.
+  Titre : « Un drone probablement russe s'écrase en Pologne ». Mauvais sous-titre : « Un drone est tombé en Pologne, selon les autorités. » Bon : « L'appareil n'était pas armé. La Pologne craint que la guerre en Ukraine ne déborde chez elle. »
+- Un sous-titre creux est aussi mauvais qu'une redite : jamais « cela soulève des questions », « l'enjeu est de taille », « cela montre l'importance de ». Un fait ou une conséquence précise, sinon rien."""
+
+REGLE = REGLE_TITRES + """
+
+PÉDAGOGIE (règle commune à tout Scénario)
 - Écris pour quelqu'un qui découvre le sujet : il doit tout comprendre à la première lecture, sans chercher un mot ni relire.
 - Dis d'abord de quoi on parle et à quoi cela sert, puis ce qui se passe, puis pourquoi cela compte pour les gens.
 - Chaque personne, organisme, sigle, lieu peu connu ou mot technique est présenté en quelques mots dès sa première apparition.
