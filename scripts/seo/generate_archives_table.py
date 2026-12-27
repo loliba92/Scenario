@@ -1020,9 +1020,7 @@ def extract_revised(text):
     Convention : <meta name="revised-on" content="AAAA-MM-JJ"> dans le <head>
     de l'archive concernée — posée par la routine de détection/révision au
     moment où elle met à jour un article déjà publié (voir docs/routine-prompt.md).
-    Alimente le filtre "Sujet révisé" du nav (lien historique vers
-    archives.html?tag=revise, cassé depuis la restructuration du 9 septembre
-    tant que ce champ n'est pas relu ici).
+    Alimente l'étiquette « Révisé » de la liste.
     """
     m = re.search(r'<meta name="revised-on" content="([^"]+)">', text)
     if m:
@@ -1316,7 +1314,7 @@ def render_table_row(article, featured=False):
     france_html = render_france_scale(article["france_css_class"], article["france_label"])
 
     # Badge "Révisé" : discret, pas d'emoji (règle du site) — visible directement
-    # sur la ligne, sans attendre que le lecteur clique le filtre "Sujet révisé".
+    # sur la ligne.
     # Lien vers la page de suivi quand elle existe (donnée à jour du tableau) ;
     # sinon simple indicateur (révision signalée à la main, sans suivi dédié).
     revised_on = article["revised_on"]
@@ -1331,7 +1329,7 @@ def render_table_row(article, featured=False):
     # Tooltip natif au survol du titre = la problématique de l'édition
     question_attr = f' title="{html.escape(article["question"])}"' if article["question"] else ""
 
-    # data-domain/scenario/france/revised : lus par le JS de filtre (voir render_page)
+    # data-domain/scenario/france : lus par le JS de filtre (voir render_page)
     # data-date : lu par le JS de lectures (voir reads_script) pour associer chaque
     # ligne à sa clé dans assets/data/reads.json, sans reparser le lien/l'affichage.
     # data-label sur chaque <td> : utilisé par la vue carte mobile (voir CSS @media)
@@ -1347,7 +1345,7 @@ def render_table_row(article, featured=False):
     )
     question_html = f'\n        <span class="card-q">{html.escape(article["question"])}</span>' if article["question"] else ""
     feat_cls = ' class="is-featured"' if featured else ""
-    return f"""    <tr data-domain="{article["domain"] or ''}" data-scenario="{kind or ''}" data-france="{article["france_group"] or ''}" data-revised="{'true' if revised_on else 'false'}" data-date="{article["iso_date"]}"{feat_cls}>
+    return f"""    <tr data-domain="{article["domain"] or ''}" data-scenario="{kind or ''}" data-france="{article["france_group"] or ''}" data-date="{article["iso_date"]}"{feat_cls}>
       {thumb_td}
       <td class="col-date" data-label="Date">{format_date_display(article["iso_date"])}</td>
       <td class="col-title">
@@ -1478,22 +1476,12 @@ def render_page(articles, weekly_recaps, style_block, masthead_nav, follow_foote
         counts_domain[a["domain"]] = counts_domain.get(a["domain"], 0) + 1
     scenarios_present = {a["scenario_kind"] for a in articles if a["scenario_kind"]}
     france_groups_present = {a["france_group"] for a in articles if a["france_group"]}
-    revised_present = {"true"} if any(a["revised_on"] for a in articles) else set()
-
-    # Chip "Révisé" seulement si au moins une édition l'est (sinon chip inutile,
-    # rien à filtrer) — binaire, pas de valeurs multiples comme les 3 autres.
-    revised_filter_html = (
-        chip_group("revised-filters", "Révisé", revised_present, {"true": "Révisé uniquement"}, ["true"])
-        if revised_present else ""
-    )
-
     # Chip "Lectures" (🔥 Les plus lues) : contrairement aux 4 groupes
     # ci-dessus, jamais connue au moment de la génération de cette page — les
     # lectures sont chargées après coup depuis assets/data/reads.json (voir
     # reads_script) et le seuil "les plus lues" (top 25% du moment) est
     # recalculé côté client à chaque chargement, jamais figé ici. Toujours
-    # rendue (contrairement à revised_filter_html, conditionnelle) : on ne
-    # sait pas à l'avance si des lectures seront disponibles.
+    # rendue : on ne sait pas à l'avance si des lectures seront disponibles.
     reads_filter_html = chip_group("reads-filters", "Lectures", {"hot"}, {"hot": "🔥 Les plus lues"}, ["hot"])
 
     matieres_row = (
@@ -1521,7 +1509,6 @@ def render_page(articles, weekly_recaps, style_block, masthead_nav, follow_foote
         <summary>Affiner la liste</summary>
 {chip_group("scenario-filters", "Notre scénario", scenarios_present, scenario_labels, ["favorable", "stable", "degrade"])}
 {chip_group("france-filters", "Impact France", france_groups_present, france_group_labels, ["favorable", "neutre", "degrade"])}
-{revised_filter_html}
 {reads_filter_html}
       </details>
       <p class="no-result" id="archives-no-result">Aucune édition ne correspond à ces filtres.</p>
@@ -1533,9 +1520,9 @@ def render_page(articles, weekly_recaps, style_block, masthead_nav, follow_foote
     if(!table){ return; }
     var rows = Array.prototype.slice.call(table.querySelectorAll('tbody tr'));
     var noResult = document.getElementById('archives-no-result');
-    var active = { domain: 'all', scenario: 'all', france: 'all', revised: 'all', reads: 'all' };
+    var active = { domain: 'all', scenario: 'all', france: 'all', reads: 'all' };
 
-    ['domain-filters', 'scenario-filters', 'france-filters', 'revised-filters', 'reads-filters'].forEach(function(groupId){
+    ['domain-filters', 'scenario-filters', 'france-filters', 'reads-filters'].forEach(function(groupId){
       var box = document.getElementById(groupId);
       if(!box){ return; }
       var field = box.dataset.field;
@@ -1550,28 +1537,12 @@ def render_page(articles, weekly_recaps, style_block, masthead_nav, follow_foote
       });
     });
 
-    // Chip "Révisé" pré-activée si on arrive via ?tag=revise (lien historique
-    // du nav .masthead-right) — même filtre, juste 2 points d'entrée.
-    if(new URLSearchParams(window.location.search).get('tag') === 'revise'){
-      var revisedBox = document.getElementById('revised-filters');
-      if(revisedBox){
-        var revisedChip = revisedBox.querySelector('[data-filter="true"]');
-        if(revisedChip){
-          active.revised = 'true';
-          revisedBox.querySelectorAll('.filter-chip').forEach(function(c){
-            c.classList.toggle('is-active', c === revisedChip);
-          });
-        }
-      }
-    }
-
     function apply(){
       var visible = 0;
       rows.forEach(function(row){
         var show = (active.domain === 'all' || row.dataset.domain === active.domain)
           && (active.scenario === 'all' || row.dataset.scenario === active.scenario)
           && (active.france === 'all' || row.dataset.france === active.france)
-          && (active.revised === 'all' || row.dataset.revised === active.revised)
           && (active.reads === 'all' || row.dataset.reads === active.reads);
         row.classList.toggle('is-hidden', !show);
         if(show){ visible++; }
