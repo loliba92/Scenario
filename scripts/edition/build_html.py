@@ -36,8 +36,6 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
-import pronostic
-
 MOIS_FR = [
     "janvier", "février", "mars", "avril", "mai", "juin",
     "juillet", "août", "septembre", "octobre", "novembre", "décembre",
@@ -519,18 +517,7 @@ def _reponse_html(content):
     if not r:
         return ""
     return (f'\n        <p class="reponse-nette" style="margin:.7rem 0 0;color:#fff;font:700 1.25rem/1.3 Fraunces,Georgia,serif">Notre réponse&nbsp;: '
-            f'<span style="color:var(--gold)">{r["mot"]}, à {r["pct"]}&nbsp;%</span></p>' + _calcul_html(content, r))
-
-
-def _calcul_html(content, r):
-    """Sous la réponse : les scénarios additionnés pour l'obtenir. Rien si le compte n'est pas juste."""
-    noms = {"favorable": "Favorable", "stable": "Stable", "degrade": "Dégradé"}
-    parts = sorted(((content["cards"][k]["pct"], noms[k]) for k in content.get("reponse_scenarios") or []), reverse=True)
-    if not parts or sum(p for p, _ in parts) != r["pct"]:
-        return ""
-    somme = " + ".join(f"{nom if n == 0 else nom.lower()} {p}&nbsp;%" for n, (p, nom) in enumerate(parts))
-    return (f'\n        <p class="d-ou" style="margin:.35rem 0 0;color:#fff;font-size:.9rem;line-height:1.45">{somme}. Une estimation, pas une certitude&nbsp;: '
-            '<a href="guide-pedagogique.html#probabilite" style="color:var(--gold)">comment la lire</a></p>')
+            f'<span style="color:var(--gold)">{r["mot"]}, à {r["pct"]}&nbsp;%</span></p>')
 
 
 def _retirer_renvoi_inline(dek_html):
@@ -566,9 +553,37 @@ def _list_box_html(lb):
     )
 
 
-def build_hero(content, date_str, photo=None):
-    """L'en-tête de l'édition : photo, titre, question et réponse, partage, sommaire. Les faits viennent après les scénarios (build_faits)."""
+def build_hero(content, date_str, photo=None, graphique_dc_chart=None, theme_link_html="", graphique_chiffres=None, rappels=None):
     jour, date_longue = format_date_fr(date_str)
+    dek_blocks = []
+    for i, dek_html in enumerate(content["dek"]):
+        dek_html = _retirer_renvoi_inline(dek_html)
+        dek_blocks.append(f'<p class="dek">{_unwrap_own_tag(dek_html, "p", "dek")}</p>')
+        for box in content.get("comprendre_box") or []:
+            if box.get("apres_dek_index") == i:
+                dek_blocks.append(_comprendre_box_html(box))
+        # un rappel d'article précédent après le 2e paragraphe, un autre après le 4e (si le texte est assez long)
+        for k, r in enumerate(rappels or []):
+            if i == 1 + 2 * k and i < len(content["dek"]) - 1:
+                dek_blocks.append(_rappel_edition_html(r))
+    dek_html_full = "\n\n".join(dek_blocks)
+    enjeu_html = (_enjeu_en_clair_html(content["enjeu_en_clair"]) + "\n\n    ") if content.get("enjeu_en_clair") else ""
+
+    list_box_html = _list_box_html(content["list_box"]) if content.get("list_box") else ""
+    indicators_html = "\n".join(_kpi_indicator_html(ind) for ind in content["indicators"])
+
+    # .dc-chart-box (voir la note au-dessus de _dc_chart_box_html()) —
+    # optionnel, jamais forcé : présent seulement si la recherche a
+    # explicitement décidé "oui" ET fourni une série exploitable (voir
+    # docs/routine-brief-format.md). "serie" reste `null` la plupart des
+    # éditions, jamais une erreur.
+    dc_chart_html = ""
+    if graphique_dc_chart and graphique_dc_chart.get("decision") == "oui" and graphique_dc_chart.get("serie"):
+        dc_chart_html = "\n\n    " + _dc_chart_box_html(graphique_dc_chart["serie"])
+    elif graphique_chiffres and graphique_chiffres.get("decision") == "oui" and _barres_valides(graphique_chiffres.get("barres") or {}):
+        # repli : à défaut de longue série historique, les chiffres réels du sujet (voir _barres_box_html)
+        dc_chart_html = "\n\n    " + _barres_box_html(graphique_chiffres["barres"])
+
     # photo (voir generate_post_edition.py) : dict {"hero_image_url", "alt"}
     # si une photo de sujet a été retenue — sinon repli générique inchangé
     # (comportement historique de la Phase 1 rédaction). Volontairement
@@ -619,46 +634,10 @@ def build_hero(content, date_str, photo=None):
 
     <nav class="toc" aria-label="Sommaire de l'édition">
       <a href="#scenarios">Scénarios</a>
-      <a href="#faits">Les faits</a>
-      <a href="#lexique">Lexique</a>
+      <a href="#essentiel">L'essentiel</a>
+      <a href="#lexique">Référence</a>
     </nav>
-  </div>
-</section>"""
-
-
-def build_faits(content, graphique_dc_chart=None, graphique_chiffres=None, rappels=None):
-    """« Les faits », après les trois scénarios : l'enjeu, le récit, les chiffres, le graphique."""
-    dek_blocks = []
-    for i, dek_html in enumerate(content["dek"]):
-        dek_html = _retirer_renvoi_inline(dek_html)
-        dek_blocks.append(f'<p class="dek">{_unwrap_own_tag(dek_html, "p", "dek")}</p>')
-        for box in content.get("comprendre_box") or []:
-            if box.get("apres_dek_index") == i:
-                dek_blocks.append(_comprendre_box_html(box))
-        # un rappel d'article précédent après le 2e paragraphe, un autre après le 4e (si le texte est assez long)
-        for k, r in enumerate(rappels or []):
-            if i == 1 + 2 * k and i < len(content["dek"]) - 1:
-                dek_blocks.append(_rappel_edition_html(r))
-    dek_html_full = "\n\n".join(dek_blocks)
-    enjeu_html = (_enjeu_en_clair_html(content["enjeu_en_clair"]) + "\n\n    ") if content.get("enjeu_en_clair") else ""
-
-    list_box_html = _list_box_html(content["list_box"]) if content.get("list_box") else ""
-    indicators_html = "\n".join(_kpi_indicator_html(ind) for ind in content["indicators"])
-
-    # .dc-chart-box (voir la note au-dessus de _dc_chart_box_html()) —
-    # optionnel, jamais forcé : présent seulement si la recherche a
-    # explicitement décidé "oui" ET fourni une série exploitable (voir
-    # docs/routine-brief-format.md). "serie" reste `null` la plupart des
-    # éditions, jamais une erreur.
-    dc_chart_html = ""
-    if graphique_dc_chart and graphique_dc_chart.get("decision") == "oui" and graphique_dc_chart.get("serie"):
-        dc_chart_html = "\n\n    " + _dc_chart_box_html(graphique_dc_chart["serie"])
-    elif graphique_chiffres and graphique_chiffres.get("decision") == "oui" and _barres_valides(graphique_chiffres.get("barres") or {}):
-        # repli : à défaut de longue série historique, les chiffres réels du sujet (voir _barres_box_html)
-        dc_chart_html = "\n\n    " + _barres_box_html(graphique_chiffres["barres"])
-
-    return f"""<section class="hero les-faits" id="faits" style="padding-top:36px">
-  <div class="wrap">
+{theme_link_html}
     <p class="section-label">Les faits</p>
 
     {enjeu_html}{dek_html_full}
@@ -769,7 +748,6 @@ def build_scenarios(content):
     # reformulée entre les deux. phrase_a_retenir_stat est mis en évidence
     # (1re occurrence seulement, pour ne pas doubler si le chiffre apparaît
     # deux fois dans la phrase) plutôt que redemandé au modèle en HTML.
-    # Masquée sur la page : seul le visuel du jour la lit (generate_daily_pub.py).
     retenir_text = content["phrase_a_retenir"]
     retenir_stat = content.get("phrase_a_retenir_stat") or ""
     if retenir_stat and retenir_stat in retenir_text:
@@ -809,7 +787,7 @@ def build_scenarios(content):
       </div>
     </div>
 
-    <div class="retenir-box" id="retenir" style="display:none" data-stat="{retenir_stat}">
+    <div class="retenir-box" id="retenir" data-stat="{retenir_stat}">
       <span class="retenir-label">Si tu devais retenir 1 chose</span>
       <p class="retenir-text">{retenir_text}</p>
     </div>
@@ -899,6 +877,55 @@ _INTRO_BANNER_HTML = """<div class="intro-banner" hidden="" id="intro-banner">
 </div>
 </div>
 </div>"""
+
+
+def build_related_articles(brief, repo_root=None):
+    """Génère la section des articles connexes à partir des données du brief.
+    Utilise le titre exact du brief (champ 'titre' des articles_connexes).
+    Retourne une chaîne HTML ou vide si pas d'articles connexes."""
+    articles = brief.get("articles_connexes", [])
+    if not articles or len(articles) == 0:
+        return ""
+
+    articles_html = []
+    for article in articles:
+        article_date = article.get("date", "")
+        if not article_date:
+            continue
+
+        # Utiliser le titre exact du brief
+        title = article.get("titre", "Article")
+
+        # Formater la date (YYYY-MM-DD -> "DD mois.")
+        try:
+            date_parts = article_date.split("-")
+            day = int(date_parts[2])
+            month = int(date_parts[1])
+            formatted_date = f"{day} {MOIS_FR_ABBR[month - 1]}"
+        except Exception:
+            formatted_date = article_date
+
+        article_html = f'''      <li><a href="archives/{article_date}.html" class="related-articles-item">
+        <img class="related-articles-image" loading="lazy" decoding="async" src="assets/social/topic-images/{article_date}.jpg" alt="{title}">
+        <div class="related-articles-content">
+          <span class="related-articles-date">{formatted_date}</span>
+          <span class="related-articles-title">{fr_typo(title)}</span>
+        </div>
+      </a></li>'''
+        articles_html.append(article_html)
+
+    if not articles_html:
+        return ""
+
+    return f'''<section class="related-articles">
+  <div class="wrap">
+    <p class="section-label">À approfondir</p>
+    <h2 class="section-title">Articles connexes</h2>
+    <ul class="related-articles-list">
+{(chr(10)).join(articles_html)}
+    </ul>
+  </div>
+</section>'''
 
 
 def build_theme_more(brief, date_str, repo_root=None):
@@ -1819,11 +1846,14 @@ def assemble_index_html(shell, content, brief, date_str, photo=None):
 
     head_dynamic = build_head_dynamic(content, brief, date_str, canonical_url, photo=photo)
     masthead = build_masthead(shell["masthead_html"], date_str, edition_number)
-    if content.get("reponse"):
-        content["reponse_scenarios"] = pronostic.scenarios_de(brief, content["reponse"]["mot"])
-    hero = build_hero(content, date_str, photo=photo)
-    faits = build_faits(content, graphique_dc_chart=brief.get("graphique_dc_chart"), graphique_chiffres=brief.get("graphique_chiffres"),
-                        rappels=_rappels_depuis_connexes(brief))
+    # Pas de lien « Voir tous les sujets « Domaine » → » dans le hero de l'article : ajouté le 28 septembre 2026,
+    # retiré le 4 octobre 2026 à la demande de l'éditeur (placé juste avant « Les faits », il n'avait pas de sens).
+    # Le lien reste sous la carte mise en avant de la page d'accueil (build_featured_article).
+    theme_link_html = ""
+    hero = build_hero(content, date_str, photo=photo, graphique_dc_chart=brief.get("graphique_dc_chart"),
+                       theme_link_html=theme_link_html, graphique_chiffres=brief.get("graphique_chiffres"),
+                       rappels=_rappels_depuis_connexes(brief))
+    related_articles = build_related_articles(brief)
     theme_more = build_theme_more(brief, date_str)
     scenarios = build_scenarios(content)
     lexique = build_lexique(content)
@@ -1876,9 +1906,9 @@ def assemble_index_html(shell, content, brief, date_str, photo=None):
 
 {hero}
 
-{scenarios}
+{related_articles}
 
-{faits}
+{scenarios}
 
 {lexique}
 

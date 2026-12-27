@@ -57,9 +57,8 @@ class PhotoManuelle(unittest.TestCase):
                  "photographer": CREDITS["photographer"], "pexels_url": CREDITS["source_url"],
                  "source_label": CREDITS["source_label"], "licence": CREDITS["licence"], "licence_url": CREDITS["licence_url"]}
         page, _ = build_html.assemble_index_html(shell, content, brief, date, photo=photo)
-        ordre = [page.index(x) for x in ('id="contexte"', 'id="scenarios"', 'id="faits"', 'id="lexique"', 'id="sources"')]
-        self.assertEqual(ordre, sorted(ordre))                    # la réponse, les scénarios, puis les faits
-        self.assertNotIn(">Articles connexes<", page)
+        ordre = [page.index(x) for x in ('id="contexte"', ">Les faits<", 'id="scenarios"', 'id="lexique"', 'id="sources"')]
+        self.assertEqual(ordre, sorted(ordre))                    # l'article d'abord, puis les scénarios
         credit = re.search(r'<p class="footer-photo-credit">.*?</p>', page, re.S).group(0)
         self.assertIn("Wikimedia Commons ↗", credit)
         self.assertIn("CC BY-SA 2.0", credit)

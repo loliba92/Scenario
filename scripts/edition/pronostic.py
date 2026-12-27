@@ -43,12 +43,6 @@ def reponse(brief):
     return {"mot": mot, "pct": camps[mot], "raison": str((brief.get("pronostic") or {}).get("raison") or "").strip()}
 
 
-def scenarios_de(brief, mot):
-    """Les scénarios qui mènent à cette réponse (« oui » ou « non »)."""
-    sp = brief.get("scenarios_prospectifs") or {}
-    return [k for k in CLES if (sp.get(k) or {}).get("reponse") == mot]
-
-
 def trop_proches(brief, appel, modele, api_key):
     """Second regard, sans les chiffres : deux scénarios peuvent-ils être vrais le même jour ? (25 décembre 2026 : deux des trois issues de la
     présidentielle annonçaient le même second tour.) Renvoie (défauts, coût) ; muet en cas d'échec."""
