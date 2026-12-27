@@ -2145,11 +2145,11 @@
     "theme": "Présidentielle 2027",
     "theme_origine": "modele",
     "theme_v": 3,
+    "image": "https://cassette.sphdigital.com.sg/image/straitstimes/93e00815d03fa3459e3b928e24b8725e472053f6f56dc58d60b343992bfadb5d?t=og",
+    "image_source": "Straits Times",
     "incoherent": "ne rapporte aucun fait",
     "importance": "normale",
-    "une": false,
-    "image": "https://cassette.sphdigital.com.sg/image/straitstimes/93e00815d03fa3459e3b928e24b8725e472053f6f56dc58d60b343992bfadb5d?t=og",
-    "image_source": "Straits Times"
+    "une": false
    },
    {
     "id": "ai-attack-on-central-bank-ubs-in-miami-us-inflation-drop-wha",
@@ -2370,6 +2370,7 @@
     "domaine": "societe",
     "score": 59.2,
     "medias": [
+     "20 Minutes",
      "BFM TV",
      "France Info",
      "Le Monde",
@@ -2393,7 +2394,10 @@
      "https://www.lemonde.fr/societe/article/2026/12/27/disparition-de-joy-valentin-en-meurthe-et-moselle-les-recherches-ont-repris-afin-de-retrouver-l-adolescente-portee-disparue_6825864_3224.html",
      "https://www.liberation.fr/societe/police-justice/meurthe-et-moselle-mobilisation-pour-retrouver-joy-une-adolescente-disparue-la-nuit-de-noel-20261226_HSVFRAXVTVA3ZCD6UEKE5VAIOA/",
      "https://www.franceinfo.fr/faits-divers/enquete-ouverte-battue-organisee-trottinette-retrouvee-ce-que-l-on-sait-de-la-disparition-de-joy-une-adolescente-de-15-ans-en-meurthe-et-moselle_8345102.html#xtor=RSS-3-[lestitres]",
-     "https://www.bfmtv.com/police-justice/trottinette-retrouvee-recherches-autour-du-canal-ce-que-l-on-sait-de-la-disparition-inquietante-de-joy-valentin-15-ans-en-meurthe-et-moselle_AV-202612260079.html"
+     "https://www.bfmtv.com/police-justice/trottinette-retrouvee-recherches-autour-du-canal-ce-que-l-on-sait-de-la-disparition-inquietante-de-joy-valentin-15-ans-en-meurthe-et-moselle_AV-202612260079.html",
+     "https://www.franceinfo.fr/faits-divers/on-sait-que-ce-n-est-pas-une-fugue-affirme-le-pere-de-joy-valentin-l-adolescente-disparue-en-pleine-nuit-en-meurthe-et-moselle_8345906.html#xtor=RSS-3-[lestitres]",
+     "https://news.google.com/rss/articles/CBMiigJBVV95cUxNdXQtV0NjZDdhSWxzak5YdlRRLTdvX1pDLXNKdzF2UEhMZ0xWcnBNWXRyUmVObTI2aXFvNXp4eFp6Q3lYQWNXYU9aS2Y4R1YyZU9haWw0SmRfSV9hcDQ1TWpLY0c3MFg0d2JHdmtNVnpOSGlGYXdkSl9aUlEteVRjNy16S1VPa19pcFhSVXRFOGJTaHNxbm9oU3hLVHg4T1gwM1lVM0hjaXUtejB1STQwNW5RaHA1UUtaYkxoTXV1OXBWSHdQWUlibVNiXzlxWF96a19PWTU1T0xPR04xYWpjWW4yTnZPU01hbTg0NlVOTTVIb0JZanhydTM3U2QtNEx3RHEyUmdoUmYxdw?oc=5",
+     "https://www.20minutes.fr/faits_divers/4272200-20261227-meurthe-moselle-apres-disparition-joy-15-ans-canal-vide-pere-croit-fugue?at_medium=display&at_campaign=149"
     ],
     "extraits": [
      "La famille de la jeune fille a signalé sa disparition jeudi matin. Sa trottinette, sa cigarette électronique et son téléphone ont été retrouvés.",
@@ -2425,7 +2429,7 @@
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
-     "importance": 16
+     "importance": 20
     }
    },
    {
@@ -4180,7 +4184,8 @@
      "force": 2,
      "importance": 20
     },
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "meurthe-et-moselle-joy-valentin-une-adolescente-de-15-ans-po"
    },
    {
     "id": "le-consommateur-croit-acquerir-un-pain-de-meilleure-qualite-",
@@ -63080,45 +63085,6 @@
  },
  "doublons_vus": "5e2968df75be",
  "depassees_vues": "9176f20e14c5",
- "mineures_comparees": [
-  "japanese-scientists-discover-a-powerful-anti-aging-compound-",
-  "il-n-y-a-aucune-raison-de-reserver-a-la-langue-arabe-un-regi",
-  "hardly-anyone-uses-this-surprisingly-simple-way-to-lower-blo",
-  "comment-les-chercheurs-parviennent-a-dater-l-histoire-du-viv",
-  "ella-fitzgerald-1917-1996-chanteuse-etoile",
-  "vanishing-beavers-may-have-helped-spread-the-ancestral-langu",
-  "human-skin-inspires-an-ingenious-new-coating-that-fights-fir",
-  "disparition-de-joy-valentin-en-meurthe-et-moselle-les-recher",
-  "le-consommateur-croit-acquerir-un-pain-de-meilleure-qualite-",
-  "four-killed-including-three-children-in-stabbing-in-florida-",
-  "microsoft-edge-has-a-built-in-feature-that-can-read-your-art",
-  "marion-cotillard-a-l-affiche-dans-roma-elastica-jouer-dans-u",
-  "un-homme-soup-onne-d-avoir-assassine-son-ex-compagne-mis-en-",
-  "comme-les-animaux-les-plantes-peuvent-generer-et-propager-de",
-  "eh-bien-c-est-moi-james-cameron-s-est-inspire-de-lui-meme-po",
-  "jesus-serait-ne-en-moins-7-avant-lui-meme-ou-pourquoi-nous-d",
-  "people-give-up-money-for-a-chance-at-feedback-that-challenge",
-  "computer-simulations-challenge-the-idea-that-the-womb-is-com",
-  "teddy-riner-intervenant-pour-stopper-une-bagarre-en-pleine-r",
-  "honeybees-maintain-cooling-behavior-even-when-some-workers-a",
-  "13-killed-7-injured-in-massive-fire-at-brazil-retirement-hom",
-  "le-top-5-des-films-preferes-des-critiques-du-monde-en-2026",
-  "friday-squid-blogging-el-nino-bringing-more-jumbo-squid-to-c",
-  "fossils-reveal-a-tiny-hoofed-mammal-that-roamed-india-millio",
-  "australia-s-sydney-shivers-through-coldest-christmas-in-year",
-  "le-pere-noel-a-goma-pour-faire-oublier-la-guerre-aux-enfants",
-  "bodies-of-two-men-missing-in-tasmania-boat-accident-found-as",
-  "london-s-biggest-christmas-tradition-is-turning-everything-o",
-  "autorisation-de-survol-stationnement-gratuit-des-tra-neaux-d",
-  "watch-royals-attend-christmas-day-church-service-without-que",
-  "morbihan-deux-personnes-meurent-noyees-emportees-par-la-houl",
-  "truck-driver-accused-in-bengal-school-van-crash-shot-dead-in",
-  "bas-rhin-un-homme-soup-onne-d-avoir-tue-sa-mere-a-l-arme-bla",
-  "ukrainian-front-line-soldiers-welcome-holiday-ceasefire-but-",
-  "dans-maman-j-ai-rate-l-avion-une-succession-de-traumatismes-",
-  "noel-le-dernier-rush-du-reveillon-pour-les-fleuristes",
-  "il-y-a-beaucoup-trop-de-charges-qui-pesent-sur-les-entrepris"
- ],
  "doublons_compares": [
   "sirenes-d-alerte-et-lance-roquettes-comment-cuba-se-prepare-:69b282",
   "en-serbie-une-presidentielle-sans-suspense-mais-un-premier-t:3f7163",

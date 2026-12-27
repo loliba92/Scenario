@@ -1471,24 +1471,19 @@ class EconomiesTest(unittest.TestCase):
         self.assertEqual((len(ecrit), len(controle)), (1, 1))
         self.assertIn("gemini", a.MODELE_TITRES)
 
-    def test_une_nouvelle_mineure_n_est_comparee_qu_une_fois(self):
+    def test_une_nouvelle_mineure_reste_comparee_aux_arrivantes(self):
+        # 27 décembre 2026 : la disparition d'une adolescente affichée deux fois, la première fiche (note 1) n'étant plus jamais comparée.
         fiches = [{"id": "mineure", "titre": "Séisme au Chili : le blog", "note": 1}, {"id": "forte", "titre": "Un séisme secoue le Chili", "note": 4}]
         donnees = {"genere_le": "2026-12-26", "jours": {"2026-12-26": fiches}}
         demandes = []
-        appel = lambda p: demandes.append(p) or {"groupes": []}
-        passe = lambda: a.regrouper_doublons(donnees, appel=appel, journal=lambda *_: None)
+        passe = lambda: a.regrouper_doublons(donnees, appel=lambda p: demandes.append(p) or {"groupes": []}, journal=lambda *_: None)
         passe()
-        self.assertIn("- mineure |", demandes[-1])
         passe()
         self.assertEqual(len(demandes), 1)                       # rien de neuf : pas d'appel
-        fiches.append({"id": "neuve", "titre": "Séisme du Chili, le récit", "note": 1})
+        fiches.append({"id": "neuve", "titre": "Séisme du Chili, le récit", "note": 2})
         passe()
-        self.assertNotIn("- mineure |", demandes[-1])
-        self.assertIn("- neuve |", demandes[-1])
-        self.assertIn("- forte |", demandes[-1])
-        fiches[0].update(note=3, titre_fr="Le blog du séisme au Chili")      # devenue importante et retitrée : comparée de nouveau
-        passe()
-        self.assertIn("- mineure |", demandes[-1])
+        for ident in ("mineure", "neuve", "forte"):
+            self.assertIn(f"- {ident} |", demandes[-1])
 
     def test_consigne_sport(self):
         it = {"id": "x", "titre": "England beat South Africa by 218 runs", "medias": ["BBC"], "liens": []}
