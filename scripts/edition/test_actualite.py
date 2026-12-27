@@ -1438,6 +1438,31 @@ class EconomiesTest(unittest.TestCase):
         self.assertIn("- c |", appels[-1])
         self.assertEqual(len(appels), 3)
 
+    def test_l_article_recu_d_un_doublon_ne_fait_pas_reecrire_la_fiche(self):
+        cand = {"id": "x", "rang": 1, "titre_brut": "Séisme au Chili", "articles": [{"titre": "Séisme au Chili", "lien": "https://un.fr/a", "source": "Un"}]}
+        veille = {"genere_le": "2026-12-27", "candidats": [cand]}
+        d = a.fusionner({}, veille, archives=[])
+        it = d["jours"]["2026-12-27"][0]
+        base = [dict(l) for l in it["liens"]]
+        it.update(titre_fr="Un séisme secoue le Chili", titre_court="Un séisme au Chili", en_clair="Un hôpital a été évacué.",
+                  liens=base + [{"titre": "Chili", "url": "https://deux.fr/b", "source": "Deux"}])
+        it["titre_relu"], it["coherence"] = a.marque_titre(it), a.empreinte_coherence(it)
+        apres = a.fusionner(d, veille, archives=[])["jours"]["2026-12-27"][0]
+        self.assertEqual((apres["en_clair"], apres["titre_court"], len(apres["liens"])), ("Un hôpital a été évacué.", "Un séisme au Chili", len(base) + 1))
+        self.assertEqual(apres["titre_relu"], a.marque_titre(apres))
+        self.assertEqual(apres["coherence"], a.empreinte_coherence(apres))
+        it["liens"] = [{"titre": "Chili", "url": "https://deux.fr/b", "source": "Deux"}]          # un article vraiment nouveau : à réécrire
+        self.assertEqual(len(base), 1)
+        self.assertNotIn("en_clair", a.fusionner(d, veille, archives=[])["jours"]["2026-12-27"][0])
+
+    def test_la_fonction_vient_des_sources(self):
+        src = "Sébastien Lecornu en Guyane. Le cabinet du premier ministre a précisé les rencontres"
+        self.assertTrue(a._fonction_inventee("Le ministre des Armées doit visiter les troupes", src))
+        self.assertFalse(a._fonction_inventee("Le Premier ministre doit visiter les troupes", src))
+        self.assertFalse(a._fonction_inventee("Le ministre de la Défense enquête", "Finland's defence minister said"))
+        self.assertFalse(a._fonction_inventee("Le ministre des Armées l'accompagne", src + " avec la ministre des Armées"))
+        self.assertIn("Sous-titre", a._defaut_fixe({"titre": src, "titre_fr": "Sébastien Lecornu en Guyane", "en_clair": "Le ministre des Armées visitera Cayenne."}))
+
     def test_gemini_ecrit_les_titres_et_l_autre_modele_les_controle(self):
         d = {"genere_le": "2026-12-27", "jours": {"2026-12-27": [{"id": "x", "titre": "Séisme au Chili", "titre_fr": "Séisme au Chili", "medias": [], "liens": [],
              "extraits": [], "en_clair": "Un hôpital de Santiago a été évacué dans la nuit de samedi."}]}}

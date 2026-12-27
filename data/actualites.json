@@ -9,7 +9,11 @@
   "date": "2026-12-27",
   "resume": "",
   "source": "20 Minutes, Al Jazeera, BBC",
-  "liens": [],
+  "liens": [
+   "https://www.france24.com/fr/moyen-orient/20261226-des-milliers-de-manifestants-%C3%A0-tel-aviv-contre-le-gouvernement-violents-heurts-avec-la-police",
+   "https://www.20minutes.fr/monde/israel/4272193-20261227-milliers-manifestants-tel-aviv-contre-gouvernement-violents-heurts-police?at_medium=display&at_campaign=149",
+   "https://www.mediapart.fr/journal/international/271226/des-milliers-de-manifestants-tel-aviv-contre-le-gouvernement-violents-heurts-avec-la-police"
+  ],
   "une": false,
   "importance": "haute",
   "importance_note": 4,
@@ -379,7 +383,11 @@
   "date": "2026-12-27",
   "resume": "",
   "source": "20 Minutes, Al Jazeera, BBC",
-  "liens": [],
+  "liens": [
+   "https://www.dw.com/en/four-killed-in-helicopter-crash-in-nepal/a-80299941?maca=en-rss-en-all-1573-rdf",
+   "https://www.scmp.com/news/asia/south-asia/article/3379459/nepal-helicopter-crash-kills-4",
+   "https://www.thehindu.com/news/international/nepal-helicopter-accident-updates/article71861507.ece"
+  ],
   "une": false,
   "importance": "haute",
   "importance_note": 2,
@@ -477,7 +485,7 @@
  },
  {
   "id": "cuba-l-armee-americaine-repositionne-une-vingtaine-d-avions-",
-  "titre": "Les États-Unis déploient des avions militaires en Floride près de Cuba",
+  "titre": "Les États-Unis déploient une vingtaine d'avions ravitailleurs près de Cuba",
   "titre_presse": "Les États-Unis déploient des avions près de Cuba, accentuant la menace d'une intervention militaire",
   "domaine": "Politique",
   "domaine_slug": "politique-institutions",
@@ -1036,7 +1044,9 @@
   "date": "2026-12-27",
   "resume": "",
   "source": "Challenges, Clubic",
-  "liens": [],
+  "liens": [
+   "https://www.challenges.fr/immobilier/1-860-euros-pour-louer-un-studio-a-marseille-5-194-euros-pour-acheter-un-t3-a-la-rochelle-combien-faut-il-gagner-par-mois-pour-se-loger-en-france_647787"
+  ],
   "une": false,
   "importance": "normale",
   "importance_note": 2,
@@ -1140,7 +1150,7 @@
   "domaine_slug": "politique-institutions",
   "zone": "france",
   "date": "2026-12-27",
-  "resume": "Le ministre des Armées doit visiter les troupes de l'opération Harpie et rencontrer des soignants et des pompiers à Cayenne le soir du 31 décembre.",
+  "resume": "Le Premier ministre doit visiter les régiments de l'opération « Harpie », puis rencontrer des pompiers et des soignants à Cayenne le soir du 31 décembre.",
   "source": "20 Minutes, Le Monde, Ouest-France",
   "liens": [
    "https://www.lemonde.fr/politique/article/2026/12/27/sebastien-lecornu-se-rendra-en-guyane-le-31-decembre-aupres-des-militaires-qui-luttent-contre-l-orpaillage-illegal_6825875_823448.html",
@@ -1276,13 +1286,13 @@
  },
  {
   "id": "l-epidemie-d-ebola-a-fait-plus-de-7000-morts-en-republique-d",
-  "titre": "L'épidémie d'Ebola a fait plus de 7 000 morts en République démocratique du Congo",
+  "titre": "Le virus Ebola a fait plus de 7 000 morts en République démocratique du Congo",
   "titre_presse": "L’épidémie d’Ebola a fait plus de 7000 morts en République démocratique du Congo",
   "domaine": "Sciences",
   "domaine_slug": "sciences-environnement",
   "zone": "international",
   "date": "2026-12-27",
-  "resume": "Le pays enregistre 14 000 cas confirmés et un taux de létalité de 50 %. Le directeur général de l'OMS appelle à la paix pour stopper la pire flambée jamais observée dans le pays.",
+  "resume": "La moitié des malades meurent : c'est la pire épidémie jamais enregistrée dans le pays. Pour l'arrêter, l'Organisation mondiale de la santé appelle à la paix.",
   "source": "20 Minutes, BBC, Deutsche Welle",
   "liens": [
    "https://www.lemonde.fr/afrique/article/2026/12/26/ebola-en-republique-democratique-du-congo-l-epidemie-a-fait-plus-de-7-000-morts-malgre-des-signes-positifs-dans-quatre-provinces_6825496_3212.html",
@@ -1632,13 +1642,13 @@
  },
  {
   "id": "a-mossoul-fran-ais-et-irakiens-s-entraident-pour-faire-reviv",
-  "titre": "Détruit par Daesh à coups de masse, le musée de Mossoul en Irak va rouvrir après douze ans",
+  "titre": "Saccagé par Daesh en 2015, le musée de Mossoul, en Irak, va bientôt rouvrir",
   "titre_presse": "À Mossoul, Français et Irakiens s'entraident pour faire revivre le patrimoine détruit par Daesh",
   "domaine": "Culture",
   "domaine_slug": "culture-divertissement",
   "zone": "international",
   "date": "2026-12-27",
-  "resume": "Une équipe conjointe de restaurateurs français et irakiens a reconstitué les vestiges mésopotamiens pulvérisés par les djihadistes en 2015.",
+  "resume": "Des trésors de l'ancienne Mésopotamie avaient été détruits à coups de masse. Des restaurateurs français et irakiens ont travaillé ensemble pour les faire revivre.",
   "source": "France 24, France Info",
   "liens": [
    "https://www.franceinfo.fr/monde/proche-orient/irak/a-mossoul-francais-et-irakiens-s-entraident-pour-faire-revivre-le-patrimoine-detruit-par-daesh_8345510.html#xtor=RSS-3-%5Bmonde%5D",
@@ -1820,7 +1830,8 @@
   "source": "20 Minutes, France 24, France Culture",
   "liens": [
    "https://www.lemonde.fr/international/article/2026/12/26/au-liban-le-hezbollah-reprend-sa-mobilisation-et-bloque-les-acces-a-l-aeroport-de-beyrouth-apres-la-treve-de-noel_6825501_3210.html",
-   "https://www.france24.com/fr/moyen-orient/20261226-au-liban-le-hezbollah-bloque-l-a%C3%A9roport-de-beyrouth-en-pleine-affluence-des-f%C3%AAtes"
+   "https://www.france24.com/fr/moyen-orient/20261226-au-liban-le-hezbollah-bloque-l-a%C3%A9roport-de-beyrouth-en-pleine-affluence-des-f%C3%AAtes",
+   "https://ici.radio-canada.ca/article/info/2309632/liban-hezbollah-bloque-aeroport-beyrouth-treve-noel"
   ],
   "une": false,
   "importance": "haute",
@@ -1859,7 +1870,7 @@
   "domaine_slug": "sciences-environnement",
   "zone": "international",
   "date": "2026-12-27",
-  "resume": "Un événement climatique survenu il y a 4 200 ans a bouleversé les paysages et les cultures en Eurasie, permettant la propagation précoce des langues ouraliennes ancestrales.",
+  "resume": "Un bouleversement du climat, il y a 4 200 ans, a transformé les paysages d'Europe et d'Asie. Il pourrait expliquer l'expansion précoce de cette famille de langues.",
   "source": "Phys.org",
   "liens": [
    "https://phys.org/news/2026-12-beavers-ancestral-language-finnish-hungarian.html"
@@ -1989,7 +2000,9 @@
   "date": "2026-12-27",
   "resume": "",
   "source": "The Conversation",
-  "liens": [],
+  "liens": [
+   "https://theconversation.com/pendant-que-le-monde-regarde-lukraine-et-liran-ces-trois-conflits-frontaliers-pourraient-eclater-en-2027-299634"
+  ],
   "une": false,
   "importance": "normale",
   "importance_note": 3,
@@ -2091,7 +2104,8 @@
   "source": "20 Minutes, BBC, Dawn",
   "liens": [
    "https://www.dw.com/en/ukraine-zelenskyy-warns-of-large-russian-strikes-before-new-year/live-80297150?maca=en-rss-en-all-1573-rdf",
-   "https://www.straitstimes.com/world/europe/mayor-says-missiles-struck-kyiv-after-christmas-ceasefire"
+   "https://www.straitstimes.com/world/europe/mayor-says-missiles-struck-kyiv-after-christmas-ceasefire",
+   "https://kyivindependent.com/russia-launches-101-attacks-on-ukrainian-forces-despite-christmas-ceasefire-general-staff-says/"
   ],
   "une": false,
   "importance": "haute",
@@ -2298,7 +2312,9 @@
   "resume": "Depuis l'arrivée au pouvoir du nouveau Premier ministre israélien, au moins 57 Palestiniens ont été tués, dont sept enfants et quatre femmes, selon les autorités palestiniennes.",
   "source": "Channel NewsAsia, Haaretz, Hindustan Times",
   "liens": [
-   "https://www.thehindu.com/news/international/israeli-forces-kill-people-in-gaza-civil-defence/article71859466.ece"
+   "https://www.thehindu.com/news/international/israeli-forces-kill-people-in-gaza-civil-defence/article71859466.ece",
+   "https://www.japantimes.co.jp/news/2026/12/27/world/israel-gaza-kill-top-hamas-official/",
+   "https://www.straitstimes.com/world/middle-east/israeli-strikes-in-gaza-kill-eight-people-palestinian-officials-say"
   ],
   "une": false,
   "importance": "haute",
@@ -2380,7 +2396,9 @@
   "date": "2026-12-27",
   "resume": "",
   "source": "New Scientist",
-  "liens": [],
+  "liens": [
+   "https://www.newscientist.com/article/2604752-tade-thompson-chooses-his-favourite-science-fiction-novel/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS"
+  ],
   "une": false,
   "importance": "normale",
   "importance_note": 1,
@@ -2541,7 +2559,9 @@
   "date": "2026-12-27",
   "resume": "",
   "source": "France Culture",
-  "liens": [],
+  "liens": [
+   "https://www.radiofrance.fr/franceculture/podcasts/journal-de-8-h/journal-de-8h-du-dimanche-27-decembre-2026-5680433"
+  ],
   "une": false,
   "importance": "normale",
   "importance_note": 1,
@@ -3189,7 +3209,8 @@
   "source": "BBC, Euractiv, Euronews",
   "liens": [
    "https://www.rts.ch/info/monde/2026/article/finlande-un-avion-militaire-russe-aurait-viole-l-espace-aerien-29459260.html?rts_source=rss_t",
-   "https://www.france24.com/fr/vid%C3%A9o/20261226-la-finlande-suspecte-une-nouvelle-violation-russe-de-son-espace-a%C3%A9rien"
+   "https://www.france24.com/fr/vid%C3%A9o/20261226-la-finlande-suspecte-une-nouvelle-violation-russe-de-son-espace-a%C3%A9rien",
+   "https://fr.euronews.com/2026/12/26/apres-lincident-du-missile-la-finlande-signale-une-nouvelle-incursion-presumee-dun-avion-m"
   ],
   "une": false,
   "importance": "haute",
@@ -4017,7 +4038,10 @@
   "date": "2026-12-25",
   "resume": "",
   "source": "Presse-Citron, Vie-publique",
-  "liens": [],
+  "liens": [
+   "https://www.presse-citron.net/retraites-securite-sociale-carte-invalidite-5-gros-changements-pour-vos-finances-le-1er-janvier/",
+   "https://www.vie-publique.fr/loi/305082-projet-de-loi-de-financement-de-la-securite-sociale-pour-plfss-2027?egn-publisher=dila_vp&egn-name=informer_rss_lois"
+  ],
   "une": false,
   "importance": "normale",
   "importance_note": 3,
