@@ -2180,10 +2180,7 @@ def statut_scenario(c: dict) -> str:
                 f'<a class="st-q" href="archives/{e(c["date"])}.html">{t or "Lire le scénario"}</a></div>')
     if etat == "deja":
         return '<div class="st st-publie"><span class="st-l">Déjà traité sur Scénario</span></div>'
-    if etat == "prevu":
-        return (f'<div class="st st-prevu"><span class="st-l">Scénario en préparation pour le {e(jour_long(date_iso(c["date"])))}</span>'
-                + (f'<span class="st-q">{t}</span>' if t else "") + "</div>")
-    if etat == "file":
+    if etat in ("prevu", "file"):                              # sans date : le sujet peut encore changer
         return '<div class="st st-file"><span class="st-l">Scénario en préparation</span>' + (f'<span class="st-q">{t}</span>' if t else "") + "</div>"
     if etat == "ancien":       # édition de plus de 30 jours : pas associée, simple renvoi sans son titre
         return (f'<div class="st st-ancien"><span class="st-l">Nouveau développement</span>'
@@ -2838,7 +2835,7 @@ def rendre_contenu(donnees: dict, histo_themes: dict | None = None, registre_the
 # et dans chaque jour les actualités de la plus à la moins importante. Toucher une carte ouvre l'article du média.
 # Plus d'onglets, de filtres ni de lecteur « On rembobine » sur cette page.
 
-FIL_PAS = 12          # cartes affichées d'un coup ; les suivantes arrivent en faisant défiler
+FIL_PAS = 10          # nouvelles montrées par jour ; la suite sur demande
 
 
 def edition_de(it: dict) -> str:
@@ -2857,9 +2854,61 @@ def titre_sans_piege(titre: str) -> str:
     return f"Fin de {'l’alerte' if m[1] == 'Alerte' else 'la vigilance'}{m[2]}{re.sub(r' (?:face à|malgré|après) .*', '', m[3])}"
 
 
+LIBRES = ("France Info", "France 24", "RFI", "Radio-Canada", "20 Minutes", "RTS", "RTBF")       # articles en accès libre, cités d'abord
+CHEVRON = '<svg class="fl-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
+RUBRIQUES = (("france", "France"), ("monde", "Monde"), ("politique-institutions", "Politique"), ("economie-entreprises", "Économie"), ("societe", "Société"),
+             ("sciences-environnement", "Sciences"), ("tech-numerique", "Tech"), ("culture-divertissement", "Culture"), ("sport", "Sport"))
+
+
+@functools.lru_cache(maxsize=None)
+def lire_edition(date: str, racine: Path | None = None) -> dict | None:
+    """Titre, question et réponse d'une édition publiée. La réponse n'existe jamais sans sa question."""
+    import build_html
+    try:
+        page = ((racine or ROOT) / "archives" / f"{date_iso(date).isoformat()}.html").read_text(encoding="utf-8")
+        titre = html.unescape(re.sub(r"<.*?>", "", re.search(r"<h1>(.*?)</h1>", page[page.index('id="contexte"'):], re.S)[1])).strip()
+    except (OSError, ValueError, TypeError):
+        return None
+    question, reponse = build_html.extract_problematique(page), build_html.extract_reponse(page)
+    return {"titre": titre, "question": question if question and reponse else "", "reponse": reponse if question else None}
+
+
+def derniere_edition(jour: str = "", racine: Path | None = None) -> str:
+    """Date de la dernière édition publiée, au plus tard `jour`."""
+    dates = [f.stem for f in ((racine or ROOT) / "archives").glob("????-??-??.html")]
+    return max((d for d in dates if not jour or d <= jour), default="")
+
+
+def boite_scenario(date: str, prefixe: str = "", liee: bool = False, racine: Path | None = None) -> str:
+    """L'encadré « Notre scénario du… » : titre, question, réponse. `liee` : il porte sur la nouvelle qui le précède. "" si l'édition manque."""
+    x = lire_edition(date, racine)
+    if not x:
+        return ""
+    r = x["reponse"]
+    return (f'<a class="ap" href="{prefixe}archives/{e(date)}.html"><span class="ap-l">{"Et après\u00a0? " if liee else ""}Notre scénario du {e(date_sans_annee(date))}</span>'
+            f'<b>{typo(x["titre"])}</b>'
+            + (f'<span class="ap-q">{typo(x["question"])}</span><span class="ap-r">Notre réponse\u00a0: <i>{e(r["mot"])}, à {r["pct"]}\u00a0%</i></span>' if r else "") + "</a>")
+
+
+def langue_source(source: str, avant: str) -> str:
+    """« en anglais » après le nom d'un média qui n'est pas en français (rien si son nom le dit déjà)."""
+    return "" if est_francophone(source) or "anglais" in source else avant + "en anglais"
+
+
+def aussi_sur(liens: list[dict]) -> str:
+    """Les autres médias : en français d'abord, puis en anglais."""
+    tries = sorted(liens, key=lambda l: l.get("source") not in LIBRES)
+    noms = lambda fr: ", ".join(f'<a href="{e(l["url"])}" target="_blank" rel="noopener noreferrer">{e(l["source"])}</a>'
+                                for l in tries if l.get("source") and est_francophone(l["source"]) == fr)
+    fr, en = noms(True), noms(False)
+    if not fr and not en:
+        return ""
+    return ('<p class="fl-aussi">' + (f"Aussi\u00a0: {fr}" if fr else "") + ((("\u00a0; " if fr else "Aussi, ") + f"en anglais\u00a0: {en}") if en else "") + "</p>")
+
+
 def carte_fil(it: dict, aujourdhui: dt.date, grande: bool = False) -> str:
-    """Une carte du fil : photo, titre, média et heure. Toute la carte est un lien vers l'article du média ;
-    sans article, vers l'édition de Scénario qui a traité le sujet ; sinon pas de carte."""
+    """Une carte du fil : photo, titre, média. Elle se déplie : résumé, scénario lié, article à lire. Sans résumé, elle mène
+    à l'article ; sans article, à l'édition de Scénario qui a traité le sujet ; sinon pas de carte."""
     vus, uniques = set(), []
     for l in it.get("liens") or []:
         if isinstance(l, dict) and l.get("url") and l.get("source") not in vus:
@@ -2870,33 +2919,26 @@ def carte_fil(it: dict, aujourdhui: dt.date, grande: bool = False) -> str:
             return ""
         uniques = [{"url": edition_de(it), "source": "Scénario", "interne": True}]
     l = lien_principal(uniques)
-    titre = it.get("titre_fr") or it["titre"]
-    quand = it.get("recent") or it.get("date") or ""
+    titre, source, c = it.get("titre_fr") or it["titre"], l.get("source") or "le site du média", verdict(it, aujourdhui)
     theme = f' data-theme="{themes.slug(it["theme"])}"' if it.get("theme") else ""
     autres = len(uniques) - 1
-    n = climat.note_montree(it)
-    temps = f' data-temps="{themes.slug(climat.meteo(n * 10)[1])}"' if n is not None else ""       # lu par le filtre des icônes
-    return (f'<article class="fl{" fl-grande" if grande else ""}" id="n-{e(it["id"])}" data-date="{e(date_de(it))}"{theme}{temps}>'
-            + (f'<a class="fl-a" href="{e(l["url"])}" aria-label="{e(titre)}, l’édition de Scénario">' if l.get("interne") else
-               f'<a class="fl-a" href="{e(l["url"])}" target="_blank" rel="noopener noreferrer" aria-label="{e(titre)}, sur {e(l.get("source") or "le site du média")} (nouvel onglet)">')
-            + repere_fil(photo(it, verdict(it, aujourdhui), alt=titre), it)
-            + f'<div class="fl-txt"><h3 class="fl-t">{typo(guillemets(titre))}</h3>'
-            f'<p class="fl-src"><b>{e(l.get("source") or "")}</b>'
-            + (f'<span class="fl-plus"> et {autres}\u00a0autre{"s" if autres > 1 else ""}</span>' if autres else "")
-            + (f' · <time datetime="{e(quand)}">{e(anciennete(it, aujourdhui))}</time>' if quand else "")
-            + '</p></div></a></article>')
-
-
-def repere_fil(fig: str, it: dict) -> str:
-    """Le temps de la nouvelle, seul, en bas de la photo (demande du propriétaire, 25 décembre 2026 : barres, icône et note y étaient illisibles).
-    Rien en culture et en sport."""
-    n = climat.note_montree(it)
-    if n is None:
-        return fig
-    ico, mot, _ = climat.meteo(n * 10)
-    tags = (f'<span class="fl-rep" title="{mot}, {n} sur 10"><span aria-hidden="true">{climat.icone(ico)}</span>'
-            f'<span class="visually-hidden">{mot}, {n} sur 10</span></span>')
-    return fig[:-len("</figure>")] + tags + "</figure>" if fig.endswith("</figure>") else fig + tags
+    fig = photo(it, c, alt=titre)
+    deplie = bool(it.get("en_clair")) and not l.get("interne")
+    ligne = (f'<p class="fl-src"><b>{e(source)}</b>' + (f'<span class="fl-plus"> et {autres}\u00a0autre{"s" if autres > 1 else ""}</span>' if autres else ""))
+    texte = lambda fin: f'{fig}<div class="fl-txt"><h3 class="fl-t">{typo(guillemets(titre))}</h3>{ligne}{fin}</p></div>'
+    tete = (f'<article class="fl{" fl-grande" if grande else ""}" id="n-{e(it["id"])}" data-date="{e(date_de(it))}"{theme} '
+            f'data-rub="{"france" if zone_de(it) == "france" else "monde"} {e(it["domaine"])}">')
+    if l.get("interne"):
+        return f'{tete}<a class="fl-a" href="{e(l["url"])}" aria-label="{e(titre)}, l’édition de Scénario">{texte("")}</a></article>'
+    if not deplie:
+        return (f'{tete}<a class="fl-a" href="{e(l["url"])}" target="_blank" rel="noopener noreferrer" aria-label="{e(titre)}, sur {e(source)} (nouvel onglet)">'
+                + texte(langue_source(source, " · ") + "\u00a0↗") + "</a></article>")
+    scenario = boite_scenario(c["date"], liee=True) if c["etat"] in ("traite", "deja", "ancien") and c.get("date") else ""
+    credit = re.search(r"<figcaption>(.*?)</figcaption>", fig, re.S)
+    return (f'{tete}<details><summary class="fl-a">{texte(CHEVRON)}</summary><div class="fl-d"><p class="fl-res">{typo(it["en_clair"])}</p>{scenario}'
+            f'<p class="fl-lire"><a href="{e(l["url"])}" target="_blank" rel="noopener noreferrer" aria-label="Lire sur {e(source)}{langue_source(source, ", ")} (nouvel onglet)">Lire sur {e(source)}{langue_source(source, ", ")}\u00a0↗</a></p>'
+            + aussi_sur([x for x in uniques if x is not l])
+            + (f'<p class="fl-cr">{credit[1]}</p>' if credit and not grande else "") + "</div></details></article>")
 
 
 def entete_jour(jour: str, histo: dict) -> str:
@@ -2912,11 +2954,16 @@ def entete_jour(jour: str, histo: dict) -> str:
 def carte_maison(d: dict) -> str:
     """L'article de Scénario dans le fil : encadré, placé haut dans sa journée (demande du propriétaire, 24 décembre 2026)."""
     theme = f' data-theme="{themes.slug(d["theme"])}"' if d.get("theme") else ""
-    return (f'<article class="fl fl-maison" id="n-dc-{e(d["nom"])}" data-date="{e(d["jour"])}"{theme}>'
-            '<p class="fl-sign">Décryptage · Scénario</p>'
+    rub = next((s for s, nom in DOMAINES.items() if d.get("domaine") in (s, nom)), "monde" if d.get("domaine") == "International" else "")
+    try:
+        lecture = re.search(r"\d+ min de lecture", (ROOT / d["chemin"]).read_text(encoding="utf-8"))[0] + ", "
+    except (OSError, TypeError):
+        lecture = "À lire "
+    return (f'<article class="fl fl-maison" id="n-dc-{e(d["nom"])}" data-date="{e(d["jour"])}"{theme} data-rub="{rub}">'
+            '<p class="fl-sign">Notre décryptage</p>'
             f'<a class="fl-a" href="{e(d["chemin"])}"><figure class="nw-fig"><img src="{e(d["image"])}" alt="{e(d["titre"])}" loading="lazy" decoding="async">'
             f'<figcaption>Photo&nbsp;: {e(d["credit"])} / Pexels</figcaption></figure>'
-            f'<div class="fl-txt"><h3 class="fl-t">{typo(guillemets(d["titre"]))}</h3><p class="fl-src"><b>Scénario</b> · à comprendre</p></div></a></article>')
+            f'<div class="fl-txt"><h3 class="fl-t">{typo(guillemets(d["titre"]))}</h3><p class="fl-src">{lecture}sur Scénario</p></div></a></article>')
 
 
 def carte_maison_lecteur(d: dict) -> str:
@@ -2929,39 +2976,30 @@ def carte_maison_lecteur(d: dict) -> str:
             f'<button type="button" class="nw-part" data-url="{e(d["chemin"])}" data-titre="{e(titre)}" aria-label="Partager : {e(titre)}">{ICONE_PARTAGE}<span class="nw-part-t">Partager</span></button></div></article>')
 
 
-def legende_fil() -> str:
-    """Ce que disent les icônes des photos, sous le menu et toujours visible quand on fait défiler (demande du propriétaire, 25 décembre 2026).
-    Toucher une icône ne garde que ses actualités, sur tous les jours ; la toucher de nouveau les remet toutes (26 décembre 2026)."""
-    cases = "".join(f'<li><button type="button" data-temps="{themes.slug(m[2])}" aria-pressed="false"><span aria-hidden="true">{climat.icone(m[1])}</span>{m[2]}</button></li>'
-                    for m in climat.METEO)
-    return (f'<div class="fil-leg"><div class="wrap"><ul aria-label="Filtrer les actualités par icône">{cases}</ul>'
-            '<p class="fil-tri" id="fil-tri" hidden><span role="status"></span> <button type="button">Tout afficher</button></p></div></div>')
+def choix_rubrique(presentes: set[str]) -> str:
+    """La liste des rubriques qui ont au moins une nouvelle. Affichée par le script, qui fait le tri."""
+    options = "".join(f'<option value="{k}">{nom}</option>' for k, nom in RUBRIQUES if k in presentes)
+    return ('<label class="fil-rub" hidden><select id="fil-rub" aria-label="Choisir une rubrique">'
+            f'<option value="">Tous les sujets</option>{options}</select></label>')
 
 
 def rendre_fil(donnees: dict, histo_climat: dict | None = None) -> str:
     aujourdhui = date_iso(donnees["genere_le"])
     histo = histo_climat if histo_climat is not None else climat.charger()
-    sources = donnees.get("sources") or {}
     par_jour: dict[str, list[dict]] = {}
     for it in semaine_affichee(donnees)[0]:            # même ordre que l'accueil et « On rembobine »
         par_jour.setdefault(date_de(it) or donnees["genere_le"], []).append(it)
-    h = ['<main id="contenu" class="fil">',
-         legende_fil(),
-         '<section class="hero actu-hero"><div class="wrap">',
-         f'<p class="actu-label"><time datetime="{e(donnees["genere_le"])}">{e(jour_complet(aujourdhui).replace(f" {aujourdhui.year}", ""))}</time> · '
-         f'{e(f"{int(sources.get("articles_lus") or 0):,}".replace(",", "\u00a0"))}\u00a0articles lus</p>',
-         "<h1>L'actualité</h1>",
-         '<p class="actu-sous">Touchez une actualité pour lire l’article.</p>',
-         BOUTON_REMBOBINE,
-         "</div></section>",
-         '<div class="wrap fil-z"><p class="fil-theme" id="fil-theme" hidden>Thème : <strong></strong> <a href="actualite.html">Tout afficher</a></p>']
+    h = []
     for jour in sorted(par_jour, reverse=True):
         cartes = [c for c in (carte_fil(it, aujourdhui, grande=(k == 0)) for k, it in enumerate(par_jour[jour])) if c]
         if cartes:
             cartes[1:1] = [carte_maison(d) for d in decryptage_publication.index() if d["jour"] == jour]   # juste après la une
             h.append(f'<section class="fl-j" data-jour="{e(jour)}">' + entete_jour(jour, histo) + "".join(cartes) + "</section>")
-    h.append('<p class="fil-fin" id="fil-fin" hidden>Vous êtes à jour. <a href="archives.html">Lire les scénarios</a></p>'
-             '<div id="fil-suite" aria-hidden="true"></div></div></main>')
+    presentes = {r for x in re.findall(r' data-rub="([^"]*)"', "".join(h)) for r in x.split()}
+    h.insert(0, '<main id="contenu" class="fil"><section class="hero actu-hero"><div class="wrap"><div class="fil-tete"><h1>L\'actualité</h1>'
+             + choix_rubrique(presentes) + '</div></div></section>\n'
+             '<div class="wrap fil-z"><p class="fil-theme" id="fil-theme" hidden>Thème : <strong></strong> <a href="actualite.html">Tout afficher</a></p>')
+    h.append('<div class="fil-fin">' + (boite_scenario(derniere_edition(donnees["genere_le"][:10])) or '<a href="archives.html">Lire les scénarios</a>') + "</div></div></main>")
     h.append(source_rembobine(donnees))
     h.append(climat_pour_lecteur(donnees=donnees))
     h.append(JS_FIL)
@@ -2971,8 +3009,6 @@ def rendre_fil(donnees: dict, histo_climat: dict | None = None) -> str:
 
 
 REMBOBINE_PAR_JOUR = 20        # comme MAX_JOUR du lecteur
-BOUTON_REMBOBINE = ('<p class="lect-zone"><button type="button" class="lect-ouvrir" id="lect-ouvrir" aria-haspopup="dialog" hidden>'
-                    '<svg class="lect-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 6v12L2.5 12zM21.5 6v12L13 12z"/></svg>On rembobine</button></p>')
 
 
 def source_rembobine(donnees: dict) -> str:
@@ -3001,87 +3037,101 @@ def source_rembobine(donnees: dict) -> str:
 
 JS_FIL = """<script>
 (function () {
-  // Fil sans fin : FIL_PAS cartes d'abord, les suivantes quand on approche du bas. Tout est déjà dans la page (lisible sans JavaScript).
-  var PAS = %d, cartes = Array.prototype.slice.call(document.querySelectorAll('.fil .fl')), n = 0;
-  var jours = Array.prototype.slice.call(document.querySelectorAll('.fil .fl-j')), fin = document.getElementById('fil-fin');
-  var m = /[?&]theme=([a-z0-9-]+)/.exec(location.search), theme = m ? m[1] : '';
-  function montrer(k) {
-    n = Math.min(cartes.length, k);
-    cartes.forEach(function (c, i) { c.hidden = i >= n; });
-    jours.forEach(function (j) { j.hidden = !j.querySelector('.fl:not([hidden])'); });
-    if (fin) fin.hidden = n < cartes.length;
-  }
-  if (theme) {                                   // lien « thème » de l'accueil : seulement les actualités de ce thème
-    cartes = cartes.filter(function (c) { var ok = c.getAttribute('data-theme') === theme; if (!ok) c.remove(); return ok; });
-    var b = document.getElementById('fil-theme');
-    if (b) { b.hidden = false; b.querySelector('strong').textContent = theme.replace(/-/g, ' '); }
-  }
-  var toutes = cartes, bas = document.getElementById('fil-suite');
-  function remplir() {                           // la suite, tant que le bas de la liste est proche de l'écran
-    while (n < cartes.length && bas.getBoundingClientRect().top < innerHeight + 900) montrer(n + PAS);
-  }
-  var cible = location.hash && document.getElementById(location.hash.slice(1));   // lien vers une actualité précise : on l'affiche
-  var k0 = cible ? cartes.indexOf(cible) + 1 : 0;
-  montrer(Math.max(PAS, k0));
-  if (cible) setTimeout(function () { cible.scrollIntoView(); }, 50);
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) { if (es[0].isIntersecting) remplir(); }, { rootMargin: '900px 0px' }).observe(bas);
-  } else montrer(cartes.length);
-
-  // Filtre des icônes : la même liste, jour par jour, réduite au temps choisi. On reste au jour que l'on était en train de lire.
-  var barre = document.querySelector('.fil-leg'), tri = document.getElementById('fil-tri'), choisi = '';
-  var boutons = Array.prototype.slice.call(barre.querySelectorAll('button[data-temps]'));
-  function de(t) { return toutes.filter(function (c) { return c.getAttribute('data-temps') === t; }); }
-  function filtrer(t) {
-    var haut = barre.getBoundingClientRect().bottom, dansLaListe = jours[0] && jours[0].getBoundingClientRect().top < haut;
-    var lue = cartes.filter(function (c) { return !c.hidden && c.getBoundingClientRect().bottom > haut + 8; })[0] || cartes[n - 1];
-    choisi = t === choisi ? '' : t;
-    toutes.forEach(function (c) { c.hidden = true; });
-    cartes = choisi ? de(choisi) : toutes;
-    boutons.forEach(function (x) { x.setAttribute('aria-pressed', String(!!choisi && x.getAttribute('data-temps') === choisi)); });
-    barre.classList.toggle('filtre', !!choisi);
-    tri.hidden = !choisi;
-    tri.firstElementChild.textContent = choisi ? cartes.length + (cartes.length > 1 ? ' actualités' : ' actualité') + ' sur ' + jours.length + ' jours' : '';
-    // La carte lue si elle reste, sinon la première du même jour, sinon du jour d'avant le plus proche.
-    var jour = lue ? lue.getAttribute('data-date') : '', k = cartes.indexOf(lue);
-    for (var i = 0; k < 0 && i < cartes.length; i++) if (cartes[i].getAttribute('data-date') <= jour) k = i;
-    if (k < 0) k = cartes.length - 1;
-    montrer(k + PAS);
-    if (dansLaListe && cartes[k]) {
-      var c = cartes[k], premiere = k === 0 || cartes[k - 1].parentNode !== c.parentNode;
-      scrollTo({ top: (premiere ? c.parentNode : c).getBoundingClientRect().top + scrollY - barre.offsetHeight, behavior: 'instant' });
+  // Le fil : 10 nouvelles par jour, la suite sur demande ; les jours passés sont repliés. Sans JavaScript, tout est visible.
+  var PAS = %d, choix = document.getElementById('fil-rub'), rub = '', th = (/[?&]theme=([a-z0-9-]+)/.exec(location.search) || [])[1] || '';
+  var jours = Array.prototype.map.call(document.querySelectorAll('.fl-j'), function (s, k) {
+    var j = { s: s, ouvert: !k, tout: false, cartes: Array.prototype.slice.call(s.querySelectorAll('.fl')) }, h = s.querySelector('.fl-jour');
+    if (k) {                                      // le titre du jour devient un bouton
+      var nom = h.querySelector('.fl-jour-d').textContent;
+      h.innerHTML = '<button type="button" class="fl-jour-b"><span class="fl-jour-d"></span><span class="fl-nb"></span><svg class="fl-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>';
+      h.querySelector('.fl-jour-d').textContent = k === 1 ? 'Hier, ' + nom.toLowerCase() : nom;
+      j.b = h.firstChild;
+      j.b.addEventListener('click', function () { j.ouvert = !j.ouvert; if (!j.ouvert) j.tout = false; rendre(); });
     }
-    remplir();
-  }
-  boutons.forEach(function (x) {
-    x.disabled = !de(x.getAttribute('data-temps')).length;
-    x.addEventListener('click', function () { filtrer(x.getAttribute('data-temps')); });
+    j.p = document.createElement('button'); j.p.type = 'button'; j.p.className = 'fl-suite';
+    j.p.addEventListener('click', function () {
+      var v = visibles(j)[PAS]; j.tout = true; rendre();
+      var f = v && v.querySelector('summary,a'); if (f) f.focus({ preventScroll: true });
+    });
+    s.appendChild(j.p);
+    return j;
   });
-  tri.querySelector('button').addEventListener('click', function () { filtrer(choisi); });
+  function garde(c) { return (!rub || (' ' + (c.getAttribute('data-rub') || '') + ' ').indexOf(' ' + rub + ' ') >= 0) && (!th || c.getAttribute('data-theme') === th); }
+  function visibles(j) { return j.cartes.filter(garde); }
+  function rendre() {
+    jours.forEach(function (j) {
+      var v = visibles(j), n = !j.ouvert ? 0 : j.tout ? v.length : v.length <= PAS + 2 ? v.length : PAS;
+      j.cartes.forEach(function (c) { var i = v.indexOf(c); c.hidden = i < 0 || i >= n; });
+      j.s.hidden = !v.length;
+      j.p.hidden = !j.ouvert || n >= v.length;
+      j.p.textContent = 'Voir les ' + (v.length - n) + ' autres nouvelles' + (j.b ? ' de ce jour' : ' du jour');
+      if (j.b) { j.b.setAttribute('aria-expanded', String(j.ouvert)); j.b.querySelector('.fl-nb').textContent = v.length + (v.length > 1 ? ' nouvelles' : ' nouvelle'); }
+    });
+  }
+  function ouvrirPremier() { if (!jours.some(function (j) { return j.ouvert && visibles(j).length; })) { var p = jours.filter(function (j) { return visibles(j).length; })[0]; if (p) p.ouvert = true; } }
+  choix.parentNode.hidden = false; choix.value = '';
+  choix.addEventListener('change', function () { rub = choix.value; jours.forEach(function (j, k) { j.ouvert = !k; j.tout = false; }); ouvrirPremier(); rendre(); });
+  if (th) { var b = document.getElementById('fil-theme'); b.hidden = false; b.querySelector('strong').textContent = th.replace(/-/g, ' '); ouvrirPremier(); }
+
+  // Une nouvelle à montrer : son jour s'ouvre, elle se déplie, placée en haut de l'écran.
+  function detail(id) { var c = id && document.getElementById(id); return c && c.querySelector('details'); }
+  function ouverts() { return Array.prototype.map.call(document.querySelectorAll('.fl details[open]'), function (d) { return d.closest('.fl').id; }); }
+  function placer(c) { scrollTo({ top: c.getBoundingClientRect().top + scrollY - 12, behavior: 'instant' }); }
+  function deplier(ids) {
+    ids.forEach(function (id) {
+      var c = document.getElementById(id); if (!c) return;
+      var j = jours.filter(function (x) { return x.cartes.indexOf(c) >= 0; })[0];
+      if (j) { j.ouvert = true; if (visibles(j).indexOf(c) >= PAS) j.tout = true; }
+      if (detail(id)) detail(id).open = true;
+    });
+    rendre();
+  }
+  function manuel(oui) { if ('scrollRestoration' in history) history.scrollRestoration = oui ? 'manual' : 'auto'; }
+  var ici = location.pathname + location.search, etat = history.state && history.state.fil ? history.state : null;
+  var ancre = /^#n-/.test(location.hash) ? decodeURIComponent(location.hash.slice(1)) : '', cible = ancre && document.getElementById(ancre);
+  deplier((etat ? etat.base.concat(etat.fil) : []).concat(cible ? [ancre] : []));
+  var base = etat ? etat.base : ouverts();       // nouvelles déjà dépliées à l'arrivée
+  if (cible) { manuel(true); placer(cible); addEventListener('load', function () { placer(cible); }, { once: true }); }
+
+  // Bouton « retour » du téléphone : il replie d'abord. Une seule entrée d'historique, quel que soit le nombre de nouvelles dépliées.
+  var derniere = ancre;
+  document.querySelector('.fil').addEventListener('click', function (x) {
+    var c = x.target.closest('.fl'), a = x.target.closest('a[href]'); if (!c) return;
+    if (a) {                                      // départ vers une page du site : le retour ramène à cette carte
+      if (!a.target) { manuel(true); history.replaceState(history.state, '', ici + '#' + c.id); }
+      return;
+    }
+    if (!x.target.closest('summary')) return;
+    setTimeout(function () {
+      var f = ouverts().filter(function (id) { return base.indexOf(id) < 0; }), dans = history.state && history.state.fil;
+      if (detail(c.id).open) derniere = c.id;
+      if (f.length) {
+        var e = { fil: f, base: base }, u = ici + '#' + (f.indexOf(derniere) >= 0 ? derniere : f[f.length - 1]);
+        if (dans) history.replaceState(e, '', u); else { manuel(true); history.pushState(e, '', u); }
+      } else if (dans) history.back();            // tout est replié à la main : l'entrée ajoutée s'en va
+    }, 0);
+  });
+  addEventListener('popstate', function (x) {
+    if (x.state && x.state.fil) {                 // « avancer » : on déplie de nouveau
+      base = x.state.base; deplier(x.state.fil); derniere = location.hash.slice(1);
+      var c = document.getElementById(derniere); if (c) placer(c);
+      return;
+    }
+    var id = location.hash.slice(1);
+    if (/^n-/.test(id) && detail(id) && !detail(id).open) { deplier([id]); base = ouverts(); placer(document.getElementById(id)); return; }
+    var lue = document.getElementById(derniere), y = lue && lue.getBoundingClientRect().top;
+    ouverts().forEach(function (i) { if (base.indexOf(i) < 0) detail(i).open = false; });
+    if (lue && y !== null) { if (y < 0) placer(lue); else scrollBy({ top: lue.getBoundingClientRect().top - y, behavior: 'instant' }); }
+  });
 })();
 </script>""" % FIL_PAS
 
 
 CSS_FIL = """
-  .fil-leg{ position:sticky; top:0; z-index:20; background:var(--ink); border-bottom:1px solid var(--hairline,rgba(255,255,255,.1)); }
-  .fil-leg ul{ max-width:760px; display:flex; justify-content:space-between; gap:4px; margin:0; padding:7px 0; list-style:none; }
-  .fil-leg li{ margin:0; }
-  .fil-leg li button{ display:flex; align-items:center; gap:7px; margin:0; padding:4px 6px; border:0; border-bottom:2px solid transparent; background:none; cursor:pointer;
-    font:500 .82rem/1.2 Inter,system-ui,sans-serif; color:var(--paper); white-space:nowrap; transition:opacity .15s; }
-  .fil-leg li button > span{ font-size:1.15rem; line-height:1.2; }
-  .fil-leg li button[aria-pressed="true"]{ color:var(--gold); border-bottom-color:var(--gold); }
-  .fil-leg.filtre li button[aria-pressed="false"]{ opacity:.45; }
-  .fil-leg li button:disabled{ opacity:.3; cursor:default; }
-  .fil-leg button:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; border-radius:6px; }
-  .fil-tri{ max-width:760px; display:flex; justify-content:space-between; align-items:center; gap:12px; margin:0; padding:0 0 8px; font:500 .82rem/1.2 Inter,system-ui,sans-serif; color:var(--paper-dim); }
-  .fil-tri[hidden]{ display:none; }
-  .fil-tri button{ margin:0; padding:6px 0 6px 12px; border:0; background:none; cursor:pointer; font:inherit; color:var(--gold); text-decoration:underline; text-underline-offset:3px; }
-  .fl{ scroll-margin-top:64px; }
-  @media (max-width:699px){ .fil-leg ul{ gap:0; } .fil-leg li button{ flex-direction:column; gap:2px; padding:4px 2px; font-size:.72rem; } }
+  .fl{ scroll-margin-top:12px; }
   .fil .fl.fl-maison{ border:1.5px solid var(--gold); border-radius:14px; padding:12px; margin:14px 0; background:rgba(207,157,76,.07); }
   .fil .fl-maison .fl-a{ padding:0; }
   .fil .fl-sign{ margin:0 0 8px; color:var(--gold); font:600 .72rem/1.2 Inter,system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
-  .fil .actu-hero h1{ margin-bottom:4px; }
   .fil-z > *{ max-width:760px; }
   .fil-theme{ margin:0 0 14px; color:var(--paper-dim); } .fil-theme strong{ color:var(--paper); text-transform:capitalize; } .fil-theme a{ color:var(--gold); margin-left:8px; }
   .fl-j{ margin:0 0 8px; }
@@ -3101,10 +3151,6 @@ CSS_FIL = """
   .fl .nw-repli .dm-ic{ width:34px; height:34px; }
   .fl .nw-fig img + figcaption, .fl .nw-fig:has(img) .nw-repli{ display:none; }
   .fl-txt{ grid-area:txt; min-width:0; }
-  .fl-rep{ position:absolute; left:6px; bottom:6px; z-index:1; display:inline-flex; align-items:center; padding:3px 6px; border-radius:7px;
-    background:rgba(10,9,7,.72); font-size:1.05rem; line-height:1.2; }
-  .fl-rep .visually-hidden{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
-  .fl-grande .fl-rep{ left:10px; bottom:10px; font-size:1.35rem; padding:4px 8px; }
   .fl-t{ margin:0 0 8px; font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:1.08rem; line-height:1.3; color:var(--paper); }
   .fl-src{ margin:0; font-size:.82rem; color:var(--paper-dim); }
   .fl-src b{ color:var(--paper); font-weight:600; }
@@ -3113,9 +3159,32 @@ CSS_FIL = """
   .fl-grande .nw-fig figcaption{ display:block; position:absolute; right:8px; bottom:8px; font-family:"JetBrains Mono",monospace; font-size:.58rem; color:#fff;
     background:rgba(0,0,0,.55); padding:2px 6px; border-radius:4px; }
   .fl-grande .fl-t{ font-size:1.42rem; line-height:1.22; }
-  .fil-fin{ text-align:center; color:var(--paper-dim); margin:28px 0 40px; } .fil-fin a{ color:var(--gold); }
   @media (min-width:700px){ .fl-a{ grid-template-columns:minmax(0,1fr) 150px; } .fl .nw-fig{ width:150px; aspect-ratio:4/3; } .fl-grande .nw-fig{ width:100%; aspect-ratio:16/7; }
     .fl-t{ font-size:1.16rem; } .fl-grande .fl-t{ font-size:1.7rem; } }
+  .fil .fil-tete{ max-width:760px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .fil .actu-hero h1{ margin:0; }
+  @media (hover:none){ .fl-a:hover .fl-t{ color:var(--paper); } }
+  .fil-rub{ position:relative; flex:none; } .fil-rub[hidden]{ display:none; }
+  .fil-rub select{ appearance:none; -webkit-appearance:none; min-height:44px; max-width:100%; padding:0 34px 0 14px; border:1px solid var(--hairline,#2c3644); border-radius:999px; background:var(--surface); color:var(--paper); font:500 1rem/1.2 Inter,system-ui,sans-serif; font-size:16px; cursor:pointer; }
+  .fil-rub::after{ content:""; position:absolute; right:15px; top:50%; width:7px; height:7px; margin-top:-6px; border:solid var(--gold); border-width:0 2px 2px 0; transform:rotate(45deg); pointer-events:none; }
+  .fil-rub select:focus-visible, .fl-suite:focus-visible, .fl-jour-b:focus-visible, .fl-d a:focus-visible, .fil .ap:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  .fil [hidden]{ display:none !important; }
+  .fil summary{ list-style:none; cursor:pointer; -webkit-tap-highlight-color:transparent; } .fil summary::-webkit-details-marker{ display:none; }
+  .fl-src{ display:flex; align-items:center; flex-wrap:wrap; gap:0 .3em; }
+  .fl-ch{ width:18px; height:18px; margin-left:4px; fill:none; stroke:var(--gold); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; transition:transform .15s; flex:none; }
+  details[open] .fl-ch, [aria-expanded="true"] .fl-ch{ transform:rotate(180deg); }
+  .fl-d{ padding:0 0 20px; }
+  .fl-d p{ margin:0; } .fl-d .fl-res{ font-size:1.02rem; line-height:1.55; color:var(--paper); margin-bottom:14px; }
+  .fl-d .fl-lire a{ display:inline-flex; align-items:center; min-height:44px; box-sizing:border-box; padding:8px 18px; border:1px solid var(--gold); border-radius:22px; color:var(--gold); font-weight:600; font-size:.92rem; line-height:1.3; text-decoration:none; }
+  .fl-d .fl-aussi{ margin-top:8px; font-size:.86rem; line-height:2; color:var(--paper-dim); } .fl-aussi a{ padding:6px 0; color:var(--paper); text-decoration:underline; text-underline-offset:3px; }
+  .fl-d .fl-cr{ margin-top:10px; font-size:.72rem; color:var(--paper-dim); }
+  .ap{ display:block; margin:0 0 16px; padding:14px 16px; border-left:3px solid var(--gold); border-radius:0 10px 10px 0; background:var(--surface); color:var(--paper); text-decoration:none; }
+  .ap-l{ display:block; margin-bottom:5px; color:var(--gold); font-size:.84rem; font-weight:600; } .ap b{ display:block; font:600 1.08rem/1.3 Fraunces,Georgia,serif; } .ap-q{ display:block; margin-top:8px; font-size:.95rem; line-height:1.45; } .ap-r{ display:block; margin-top:5px; font-size:.92rem; } .ap-r i{ font-style:normal; font-weight:600; color:var(--gold); } .ap:hover b{ color:var(--gold); }
+  .fl-jour-b{ display:flex; align-items:center; gap:8px; width:100%; min-height:52px; margin:0; padding:0; border:0; background:none; color:inherit; font:inherit; letter-spacing:inherit; text-transform:inherit; text-align:left; cursor:pointer; }
+  .fl-jour:has(.fl-jour-b){ padding:0; } .fl-nb{ margin-left:auto; font:500 .84rem/1.2 Inter,system-ui,sans-serif; letter-spacing:0; text-transform:none; color:var(--paper-dim); white-space:nowrap; }
+  .fl-suite{ display:block; width:100%; min-height:48px; margin:16px 0 14px; padding:0 14px; border:1px solid var(--hairline,#2c3644); border-radius:12px; background:var(--surface); color:var(--paper); font:600 .95rem/1.2 Inter,system-ui,sans-serif; cursor:pointer; }
+  .fil .fil-fin{ margin:28px 0 36px; text-align:left; } .fil .fil-fin a{ color:var(--paper); } .fil .fil-fin .ap{ margin:0; }
+  .fl-j{ margin:0; }
 """
 
 
@@ -3260,7 +3329,8 @@ JS_LECTEUR = """<script>
 (function () {
   // Mode lecture : les actualités importantes des 7 jours, une par une, dans l'ordre de la liste (déjà classée par importance).
   var ouvrir = document.getElementById('lect-ouvrir'), aide = document.getElementById('lect-aide'), liste = document.getElementById('liste-semaine');
-  if (!ouvrir || !liste) return;
+  if (!liste) return;
+  if (!ouvrir) ouvrir = document.createElement('button');      // sans bouton sur la page : ouvert par ?rembobine=1
   if (liste.content) liste = liste.content;          // page « fil » : les cartes du lecteur sont rangées dans un <template>
   var MAX = 120, MIN_JOUR = 10, MAX_JOUR = 20, sens = 0, cartes = [], i = 0, couche = null, avant = null, x0 = null, y0 = null;
   // Dégressif : tout le jour même, puis un seuil d'importance (indice de 0 à 100 : note du modèle × médias) qui monte avec

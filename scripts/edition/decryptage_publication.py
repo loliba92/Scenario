@@ -46,6 +46,10 @@ dt{color:var(--gold);font-weight:600;font-size:15px}dd{margin:4px 0 0;font-size:
 ul{padding-left:20px;margin:8px 0}li{margin:0 0 10px}li time{color:var(--dim);font-size:14px;display:block}
 footer a{display:inline-block;padding:4px 0}
 """
+# La suite de la lecture : le scénario du jour, puis la lettre.
+CSS_SUITE = """.ap{display:block;margin:30px 0 0;padding:16px 18px;border-left:3px solid var(--gold);border-radius:0 10px 10px 0;background:var(--surface);color:var(--paper);text-decoration:none}.ap-l{display:block;margin-bottom:5px;color:var(--gold);font-size:14px;font-weight:600}.ap b{display:block;font:600 20px/1.3 Fraunces,serif}.ap-q{display:block;margin-top:8px;font-size:16px;line-height:1.5}.ap-r{display:block;margin-top:6px;font-size:16px}.ap-r i{font-style:normal;font-weight:600;color:var(--gold)}
+.qui{color:var(--dim);font-size:13px;line-height:1.45;margin:-12px 0 18px;text-wrap:balance}.demain{margin:16px 0 0;font-size:15px}.demain a{color:var(--gold)}
+"""
 # La liste : des cartes avec photo ; en nombre impair, la plus récente prend toute la largeur (jamais de carte isolée).
 CSS_LISTE = """main{max-width:920px}.intro{color:var(--dim);font-size:18px;margin:0 0 24px}
 .liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px}.liste li{margin:0}
@@ -173,6 +177,8 @@ def page(fiche: dict, precedents: list[dict] = ()) -> str:
                          for u in fiche["sources"])
     suite = "".join(f'<li><a href="{e(p["nom"])}.html">{e(p["titre"])}</a></li>' for p in precedents)
     suite = f"<h2>À lire aussi</h2><ul>{suite}</ul>" if suite else ""
+    import actualite                              # actualite importe ce module : import au moment de l'appel
+    scenario = actualite.boite_scenario(actualite.derniere_edition(fiche["jour"]), prefixe="../")
     minutes = max(1, round(len(re.findall(r"\w+", " ".join(p["texte"] for s in a["sections"] for p in s["paragraphes"]))) / 200))
     return f"""<!doctype html>
 <html lang="fr">
@@ -191,11 +197,12 @@ def page(fiche: dict, precedents: list[dict] = ()) -> str:
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-{CSS}</style>
+{CSS}{CSS_SUITE}</style>
 </head>
 <body>
 <main>
 {ENTETE}
+<p class="qui">L’actualité expliquée simplement, et ce qui peut arriver ensuite.</p>
 <article>
 <p class="sur">Décryptage · {e(fiche['domaine'])}</p>
 <h1>{e(a['titre'])}</h1>
@@ -205,10 +212,12 @@ def page(fiche: dict, precedents: list[dict] = ()) -> str:
 {corps}
 <h2>Les mots pour comprendre</h2>
 <dl>{lexique}</dl>
+{scenario}
+<p class="demain">Un nouveau scénario chaque jour. <a href="../newsletter.html">Le recevoir par e-mail</a></p>
 <p class="src">Sources\u00a0: {sources}</p>
 {suite}
 </article>
-<footer><a href="./">Tous les décryptages</a><a href="../actualite.html">L'actualité</a><a href="../glossaire.html">Glossaire</a><a href="../le-projet.html">Le projet</a><a href="../mentions-legales.html">Mentions légales</a></footer>
+<footer><a href="./">Tous les décryptages</a><a href="../mentions-legales.html">Mentions légales</a></footer>
 </main>
 <script data-goatcounter="https://scenario.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script defer src="../assets/bottom-nav.js"></script>
