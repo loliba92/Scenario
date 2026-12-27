@@ -793,51 +793,51 @@
   "2026-12-27": {
    "score": 26,
    "etiquette": "Inquiétant",
-   "nb": 41,
+   "nb": 49,
    "cote": "off",
    "facteurs": [
-    {
-     "id": "le-hezbollah-confirme-la-mort-de-son-chef-militaire-dans-une",
-     "titre": "Le Hezbollah confirme la mort de son chef militaire dans une frappe israélienne",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 7
-    },
     {
      "id": "donald-tusk-annonce-qu-un-drone-probablement-russe-a-viole-l",
      "titre": "Un drone probablement russe s'écrase dans le sud-est de la Pologne",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 7
+     "part": 6
     },
     {
-     "id": "l-epidemie-d-ebola-a-fait-plus-de-7000-morts-en-republique-d",
-     "titre": "Le virus Ebola a fait plus de 7 000 morts en République démocratique du Congo",
+     "id": "le-hezbollah-confirme-la-mort-de-son-chef-militaire-dans-une",
+     "titre": "Le Hezbollah confirme la mort de son chef militaire dans une frappe israélienne",
+     "sens": "off",
+     "facteur": "frappe",
+     "part": 6
+    },
+    {
+     "id": "the-ev-graveyard-claimed-over-20-electric-vehicles-in-the-us",
+     "titre": "États-Unis : les constructeurs ont abandonné plus de 20 modèles de voitures électriques en un an",
      "sens": "on",
-     "facteur": "paix",
-     "part": 5
+     "facteur": "accord",
+     "part": 1
     }
    ],
    "cotes": {
     "off": [
-     "Le Hezbollah confirme la mort de son chef militaire dans une frappe israélienne",
      "Un drone probablement russe s'écrase dans le sud-est de la Pologne",
+     "Le Hezbollah confirme la mort de son chef militaire dans une frappe israélienne",
      "Plus de 3 000 immeubles sans chauffage à Kiev après la trêve de Noël"
     ],
     "on": [
-     "Le virus Ebola a fait plus de 7 000 morts en République démocratique du Congo",
      "États-Unis : les constructeurs ont abandonné plus de 20 modèles de voitures électriques en un an",
-     "Bourse : un groupe chinois du secteur appelle à une aide coordonnée"
+     "Bourse : un groupe chinois du secteur appelle à une aide coordonnée",
+     "L'OSCE s'accorde sur ses présidences malgré les divisions sur l'Ukraine"
     ]
    },
    "sur": 10,
-   "inquietent": 32,
-   "rassurent": 4,
+   "inquietent": 40,
+   "rassurent": 3,
    "temps": [
-    12,
-    20,
-    5,
-    4,
+    11,
+    29,
+    6,
+    3,
     0
    ],
    "variation": -2

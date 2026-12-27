@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "c60027d1b0e742f66cc51390d761108496cbfc61e15adb056a1d59ee7eb3f949"
+    "md_sha256": "91414777becf6fdd2069493d0a356ac23e151f8ea832873a79cc1e373ae9776a"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,55 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-les-fromages-aop-francais-menaces-par-une-loi",
+          "titre": "Les fromages AOP français menacés par une loi américaine : l'Europe va-t-elle riposter ?",
+          "question": "La réponse européenne aux États-Unis sur les appellations fromagères peut-elle protéger les AOP françaises d'ici fin 2027 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Une loi américaine sur l'agriculture, entrée en vigueur le 23 décembre 2026, autorise les agriculteurs américains à utiliser des noms protégés par des AOP, notamment des fromages français comme le camembert et le brie. Le gouvernement français a appelé à une réponse européenne. Les agriculteurs français réclament déjà des surtaxes.",
+          "rationnel": "La question : la réponse européenne aux États-Unis sur les appellations fromagères peut-elle protéger les AOP françaises d'ici fin 2027 ? L'issue est ouverte car une loi américaine autorise depuis le 23 décembre 2026 les agriculteurs locaux à utiliser des noms protégés par des AOP (camembert, brie, etc.), ce que le gouvernement français conteste et pour lequel il appelle à une réponse européenne. Les agriculteurs français réclament des surtaxes, mais l'UE doit décider d'une riposte commerciale ou diplomatique. L'enjeu pour un lecteur français est direct : la protection des produits du terroir, un secteur économique et culturel clé.",
+          "angle": null,
+          "a_verifier": "Détails précis de la loi américaine (nom exact, date d'effet), position officielle de l'UE, réactions des autres pays européens, chiffres d'exportation des fromages AOP français.",
+          "mots_cles": [
+            "AOP",
+            "fromages français",
+            "loi américaine agriculture",
+            "réponse européenne",
+            "surtaxes",
+            "camembert",
+            "brie"
+          ],
+          "scenarios": {
+            "favorable": "L'UE obtient des États-Unis le retrait de la clause ou un accord bilatéral protégeant les AOP, maintenant les appellations exclusives aux producteurs français. Les exportations françaises de fromages AOP restent stables.",
+            "stable": "L'UE et les États-Unis engagent des négociations sans résultat immédiat ; les fromages AOP américains coexistent sur le marché mondial, mais les ventes françaises baissent modérément. Un compromis est attendu d'ici 2028.",
+            "degrade": "Aucune riposte européenne efficace n'est adoptée ; les fromages AOP américains inondent le marché, entraînant une chute des exportations françaises de 20 % et une dévalorisation des labels AOP. Les agriculteurs français subissent des pertes durables."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "BFM TV — Bientôt des camemberts et du brie américains: le gouvernement appelle à une \"réponse européenne\" (les agriculteurs français réclament déjà des surtaxes)",
+              "url": "https://www.bfmtv.com/economie/entreprises/agriculture/bientot-des-camemberts-et-du-brie-americains-le-gouvernement-appelle-a-une-reponse-europeenne-les-agriculteurs-francais-reclament-deja-des-surtaxes_AD-202612270144.html"
+            },
+            {
+              "titre": "BFM — Bientôt des camemberts et du brie américains: le gouvernement appelle à une \"réponse européenne\" (les agriculteurs français réclament déjà des surtaxes)",
+              "url": "https://www.bfmtv.com/economie/entreprises/agriculture/bientot-des-camemberts-et-du-brie-americains-le-gouvernement-appelle-a-une-reponse-europeenne-les-agriculteurs-francais-reclament-deja-des-surtaxes_AD-202612270144.html"
+            },
+            {
+              "titre": "Google News — Bientôt des camemberts et du brie américains: le gouvernement appelle à une \"réponse européenne\" (les agriculteurs français réclament déjà des surtaxes)",
+              "url": "https://news.google.com/rss/articles/CBMixgJBVV95cUxOdEMyX0tjMVVGWnRSVTNUZjcwZFJJOTUxM25FZ3lraDhtZ0JpVUd4ak9Gc09SVzUxWTVuSnIzUmZ1TDJTOUdza0gweHZkdnhXTFJDangxZTBpSXFrTmNMVWZPOGdYLWNrWHdacV9UbFdwcjNQRElTbVhkbWVaU3czaXdXU1pjMDh4UEctdU9RcHduUjZDU1ZyaExsbjlVZFpkRVJNVC00SnptLUp6TERHVXROenFsc2lrQy1ZZWZwNW90dXlabEJSWUZpTk9xV0hYUmNiSHZBSTBqMGh3M0gtalRYZ2xvMHNnS3VfN19uZEwxVkdrVVI0djV2MDEzVFE5UDFGLXh4SUNoYlE5Yld4ZHhyYThrMlBPOXJWcTgyeUhQQWtKZ0ZRcFBQY1QtN3h5X1FWbjlBQ1Y3VWRJeWJTd0xYZnUzZw?oc=5"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-27 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : BFM, BFM TV. Pays : FR. Registre de veille : geopolitique. Score de priorité 46/100 (rang 998). Titre d'origine : « Bientôt des camemberts et du brie américains: le gouvernement appelle à une \"réponse européenne\" (les agriculteurs français réclament déjà d ». Articles de départ : https://www.bfmtv.com/economie/entreprises/agriculture/bientot-des-camemberts-et-du-brie-americains-le-gouvernement-appelle-a-une-reponse-europeenne-les-agriculteurs-francais-reclament-deja-des-surtaxes_AD-202612270144.html | https://www.bfmtv.com/economie/entreprises/agriculture/bientot-des-camemberts-et-du-brie-americains-le-gouvernement-appelle-a-une-reponse-europeenne-les-agriculteurs-francais-reclament-deja-des-surtaxes_AD-202612270144.html | https://news.google.com/rss/articles/CBMixgJBVV95cUxOdEMyX0tjMVVGWnRSVTNUZjcwZFJJOTUxM25FZ3lraDhtZ0JpVUd4ak9Gc09SVzUxWTVuSnIzUmZ1TDJTOUdza0gweHZkdnhXTFJDangxZTBpSXFrTmNMVWZPOGdYLWNrWHdacV9UbFdwcjNQRElTbVhkbWVaU3czaXdXU1pjMDh4UEctdU9RcHduUjZDU1ZyaExsbjlVZFpkRVJNVC00SnptLUp6TERHVXROenFsc2lrQy1ZZWZwNW90dXlabEJSWUZpTk9xV0hYUmNiSHZBSTBqMGh3M0gtalRYZ2xvMHNnS3VfN19uZEwxVkdrVVI0djV2MDEzVFE5UDFGLXh4SUNoYlE5Yld4ZHhyYThrMlBPOXJWcTgyeUhQQWtKZ0ZRcFBQY1QtN3h5X1FWbjlBQ1Y3VWRJeWJTd0xYZnUzZw?oc=5. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-27",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
