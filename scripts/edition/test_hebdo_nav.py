@@ -12,7 +12,7 @@ class NavHebdo(unittest.TestCase):
         r = g.mettre_nav_a_jour(t)
         for page in ("actualite.html", "climat.html", "sources.html"):
             self.assertIn(f'href="../{page}"', r)
-        self.assertIn(">Éditions<", r)
+        self.assertIn(">Scénarios<", r)
         self.assertNotIn(">Archives<", r)
         self.assertTrue(r.endswith("<p>x</p>"))
 

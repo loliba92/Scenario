@@ -239,64 +239,29 @@ def _image(src: str, alt: str) -> str:
     return f'\n        <img class="suivi-card-image" src="{_html.escape(src)}" alt="{_html.escape(alt)}" loading="lazy">' if src else ""
 
 
-def carte_suivi(s: dict) -> str:
-    return f"""      <a class="suivi-card" href="suivi/{s['slug']}.html">{_image(s.get('image', ''), s['titre'])}
-        <span class="suivi-card-meta">{_ligne(s, insecable=True)}</span>
-        <span class="suivi-card-title">{_typo(s['titre'])}</span>
-        <span class="suivi-card-text">{_typo(_debut(s['fait'], 170))}</span>{_barres((s.get('probas') or {}).get('apres'), (s.get('probas') or {}).get('avant'))}
-        <span class="suivi-card-cta">Lire le suivi →</span>
-      </a>"""
-
-
 def carte_edition(e: dict) -> str:
-    """Carte de la dernière édition, même gabarit que celle du suivi. e : iso_date, matiere, titre, question, image (optionnelle)."""
+    """Carte de la dernière édition, e : iso_date, matiere, titre, question, image (optionnelle)."""
     jour = date.fromisoformat(e["iso_date"])
     court = f"{jour.day} {MOIS_COURT[jour.month - 1]}"
     question = f'\n        <span class="suivi-card-text">{_typo(e["question"])}</span>' if e.get("question") else ""
     return f"""      <a class="suivi-card" href="archives/{e['iso_date']}.html">{_image(e.get('image', ''), e['titre'])}
-        <span class="suivi-card-meta"><span>{_html.escape(e['matiere'])}</span><span class="nw">édition du {court}</span></span>
+        <span class="suivi-card-meta"><span>{_html.escape(e['matiere'])}</span><span class="nw">{court}</span></span>
         <span class="suivi-card-title">{_typo(e['titre'])}</span>{question}{_barres(e.get('probas'))}
-        <span class="suivi-card-cta">Lire l'édition →</span>
+        <span class="suivi-card-cta">Lire le scénario →</span>
       </a>"""
 
 
-def rendre_suivis_edition(suivis: list[dict], edition: dict | None = None) -> str:
-    """Bande de la page Éditions, au-dessus de la liste. Sans `edition` : le suivi seul (ou « Les derniers suivis »
-    s'il y en a plusieurs). Avec `edition` : la dernière édition et le dernier suivi, côte à côte (10 octobre 2026)."""
-    if edition and suivis:
-        return f"""<section class="suivis-recents" id="suivis">
-  <div class="wrap">
-    <div class="suivis-grid suivis-duo">
-      <div class="suivis-col">
-        <p class="suivis-label">La dernière édition</p>
-{carte_edition(edition)}
-      </div>
-      <div class="suivis-col">
-        <p class="suivis-label">Le dernier suivi</p>
-{carte_suivi(suivis[0])}
-      </div>
-    </div>
-  </div>
-</section>"""
-    cartes = "\n".join(carte_suivi(s) for s in suivis)
-    libelle = "Le dernier suivi" if len(suivis) == 1 else "Les derniers suivis"
-    return f"""<section class="suivis-recents" id="suivis">
-  <div class="wrap">
-    <p class="suivis-label">{libelle}</p>
-    <div class="suivis-grid">
-{cartes}
-    </div>
-  </div>
-</section>"""
-
-
-def bloc_suivis_edition(n: int = 1, edition: dict | None = None) -> str:
-    """Bande pour la page Éditions (dernier suivi, avec la dernière édition si fournie), ou "" au moindre problème."""
+def bloc_dernier_scenario(edition: dict | None) -> str:
+    """Le dernier scénario, au-dessus de la liste de la page « Scénarios ». "" au moindre problème."""
     try:
-        suivis = derniers_suivis(n)
-        return rendre_suivis_edition(suivis, edition) if suivis else ""
+        return f"""<section class="suivis-recents" id="dernier">
+  <div class="wrap">
+    <p class="suivis-label">Le dernier scénario</p>
+{carte_edition(edition)}
+  </div>
+</section>""" if edition else ""
     except Exception as e:  # noqa: BLE001
-        print(f"[suivi_home] bande ignorée : {e}", file=sys.stderr)
+        print(f"[suivi_home] dernier scénario ignoré : {e}", file=sys.stderr)
         return ""
 
 
@@ -324,7 +289,7 @@ def injecter(index_html: str, bloc: str) -> str:
 
 def main(argv=None) -> int:
     """L'accueil n'affiche plus « Le dernier suivi » (remplacé par l'encadré « À venir », scripts/a_venir/accueil.py).
-    Les cartes de la page Éditions (bloc_suivis_edition) restent alimentées par ce module."""
+    La page « Scénarios » prend ici la carte du dernier scénario (bloc_dernier_scenario)."""
     argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter).parse_args(argv)
     print("index.html : plus de bloc « Le dernier suivi » (remplacé par « À venir »), rien à faire")
     return 0

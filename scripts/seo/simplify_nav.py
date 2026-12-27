@@ -16,13 +16,13 @@ ROOT = sp.ROOT
 NAV = re.compile(r'<nav class="topnav".*?</nav>', re.S)
 LINK = re.compile(r'<a href="([^"]*)"([^>]*)>(.*?)</a>', re.S)
 SVG = re.compile(r'<svg.*?</svg>', re.S)
-KEPT = [("index.html", "Accueil"), ("archives.html", "Éditions"), ("glossaire.html", "Glossaire"),
+KEPT = [("index.html", "Accueil"), ("archives.html", "Scénarios"), ("glossaire.html", "Glossaire"),
         ("sources.html", "Revue de presse"), ("le-projet.html", "Le projet"), ("#nous-suivre", "Nous suivre")]
 LOUPE_A = re.compile(r'\n?\s*<a href="[^"]*recherche\.html" aria-label="Recherche"[^>]*>.*?</a>', re.S)
 
 
 def nouveau_menu(nav: str) -> str:
-    if "Éditions" in nav:
+    if "Scénarios" in nav:
         return LOUPE_A.sub("", nav)
     icons, current = {}, set()
     for href, attrs, inner in LINK.findall(nav):

@@ -91,18 +91,13 @@ ARCHIVES_TABLE_CSS = """
     }
   }
 
-  /* ---- Les derniers suivis (bande au-dessus du tableau, 9 octobre 2026) : même vocabulaire que
-     l'accueil — libellé de section doré, cartes sur fond « surface ». Données : suivi_home.py. */
+  /* ---- Le dernier scénario, au-dessus de la liste. Données : suivi_home.py. */
   .suivis-recents { padding: 22px 0 0; }
   .suivis-label {
     font-family: "JetBrains Mono", monospace; font-size: 0.74rem; text-transform: uppercase;
     letter-spacing: 0.14em; color: var(--gold); margin: 0 0 12px;
     border-left: 3px solid var(--gold); padding-left: 10px;
   }
-  .suivis-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-  .suivis-duo { grid-template-columns: 1fr 1fr; gap: 14px 18px; }
-  .suivis-col { display: flex; flex-direction: column; }
-  .suivis-col .suivi-card { flex: 1; }
   .suivi-card {
     display: flex; flex-direction: column; gap: 8px; padding: 16px 18px;
     background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px;
@@ -135,7 +130,11 @@ ARCHIVES_TABLE_CSS = """
   .mini-proba-tick { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--paper); border-radius: 2px; }
   .mini-proba-val { font-family: "JetBrains Mono", monospace; font-size: 0.78rem; color: var(--paper); text-align: right; white-space: nowrap; }
   @media (max-width: 480px) { .mini-proba { grid-template-columns: 4.2rem 1fr 5.6rem; gap: 8px; } }
-  @media (max-width: 860px) { .suivis-grid, .suivis-duo { grid-template-columns: 1fr; } }
+  @media (min-width: 761px) {      /* ordinateur : la photo à gauche, le texte à droite */
+    .suivi-card:has(.suivi-card-image) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; align-content: center; }
+    .suivi-card-image { grid-column: 1; grid-row: 1 / span 5; height: 100%; margin: 0; }
+    .suivi-card:has(.suivi-card-image) > :not(.suivi-card-image) { grid-column: 2; }
+  }
 
   /* ---- Archives table (scripts/seo/generate_archives_table.py) ---- */
   .archives-table {
@@ -1716,10 +1715,10 @@ def render_page(articles, weekly_recaps, style_block, masthead_nav, follow_foote
 </head>
 """
 
-    # Bande « La dernière édition » + « Le dernier suivi » (comme sur l'accueil) : jamais bloquante (voir suivi_home.bloc_suivis_edition).
+    # Le dernier scénario, au-dessus de la liste : jamais bloquant.
     try:
         sys.path.insert(0, str(ROOT / "scripts" / "edition"))
-        from suivi_home import bloc_suivis_edition
+        from suivi_home import bloc_dernier_scenario
         derniere = max(articles, key=lambda a: a["iso_date"]) if articles else None
         edition = ({"iso_date": derniere["iso_date"], "titre": derniere["title"], "question": derniere.get("question") or "",
                     "matiere": MATIERE_SHORT.get(derniere["domain"], DOMAIN_LABELS.get(derniere["domain"], "")),
@@ -1727,9 +1726,9 @@ def render_page(articles, weekly_recaps, style_block, masthead_nav, follow_foote
                     "image": (f"assets/social/topic-images/{derniere['iso_date']}.jpg"
                               if (ROOT / "assets" / "social" / "topic-images" / f"{derniere['iso_date']}.jpg").is_file() else "")}
                    if derniere else None)
-        suivis_html = bloc_suivis_edition(1, edition)
+        suivis_html = bloc_dernier_scenario(edition)
     except Exception as e:  # noqa: BLE001
-        print(f"[archives] bande des suivis ignorée : {e}", file=sys.stderr)
+        print(f"[archives] dernier scénario ignoré : {e}", file=sys.stderr)
         suivis_html = ""
 
     body = f"""<body>
@@ -1738,7 +1737,7 @@ def render_page(articles, weekly_recaps, style_block, masthead_nav, follow_foote
 
 <section class="hero archives-hero">
   <div class="wrap">
-    <h1>Toutes les éditions</h1>
+    <h1>Tous les scénarios</h1>
   </div>
 </section>
 

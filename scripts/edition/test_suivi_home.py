@@ -71,20 +71,15 @@ class TestSuiviHome(unittest.TestCase):
                 (tmp / f"{nom}.html").write_text(PAGE.format(d=jour), encoding="utf-8")
             recents = sh.derniers_suivis(3, tmp)
             self.assertEqual([s["slug"] for s in recents], ["d", "c", "b"])   # du plus récent au plus ancien
-        bande = sh.rendre_suivis_edition([suivi("x", 12), suivi("y", 5)])
-        self.assertEqual(bande.count('class="suivi-card"'), 2)
-        self.assertIn('<span class="nw">mis à jour le 12 sept.</span>', bande)   # la date ne se coupe jamais
-        self.assertIn("&nbsp;?", bande)
-        self.assertIn("Les derniers suivis</p>", bande)
-        seul = sh.rendre_suivis_edition([suivi("x", 12)])   # page Éditions : un seul suivi, libellé au singulier
-        self.assertEqual(seul.count('class="suivi-card"'), 1)
-        self.assertIn("Le dernier suivi</p>", seul)
+
+    def test_page_scenarios_sans_suivi(self):
         edition = {"iso_date": "2026-10-10", "titre": "Art\u00a0: de l'œuvre", "question": "Une question ?", "matiere": "Culture"}
-        duo = sh.rendre_suivis_edition([suivi("x", 12)], edition)   # dernière édition + dernier suivi
-        self.assertEqual(duo.count('class="suivi-card"'), 2)
-        self.assertIn("La dernière édition</p>", duo)
-        self.assertIn('href="archives/2026-10-10.html"', duo)
-        self.assertIn('<span class="nw">édition du 10 oct.</span>', duo)
+        bande = sh.bloc_dernier_scenario(edition)
+        self.assertEqual(bande.count('class="suivi-card"'), 1)
+        self.assertIn("Le dernier scénario</p>", bande)
+        self.assertIn('href="archives/2026-10-10.html"', bande)
+        self.assertNotIn("suivi/", bande)
+        self.assertEqual(sh.bloc_dernier_scenario(None), "")
 
     def test_ne_leve_jamais(self):
         orig = sh.dernier_suivi

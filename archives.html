@@ -441,18 +441,13 @@
     }
   }
 
-  /* ---- Les derniers suivis (bande au-dessus du tableau, 9 octobre 2026) : même vocabulaire que
-     l'accueil — libellé de section doré, cartes sur fond « surface ». Données : suivi_home.py. */
+  /* ---- Le dernier scénario, au-dessus de la liste. Données : suivi_home.py. */
   .suivis-recents { padding: 22px 0 0; }
   .suivis-label {
     font-family: "JetBrains Mono", monospace; font-size: 0.74rem; text-transform: uppercase;
     letter-spacing: 0.14em; color: var(--gold); margin: 0 0 12px;
     border-left: 3px solid var(--gold); padding-left: 10px;
   }
-  .suivis-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-  .suivis-duo { grid-template-columns: 1fr 1fr; gap: 14px 18px; }
-  .suivis-col { display: flex; flex-direction: column; }
-  .suivis-col .suivi-card { flex: 1; }
   .suivi-card {
     display: flex; flex-direction: column; gap: 8px; padding: 16px 18px;
     background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px;
@@ -485,7 +480,11 @@
   .mini-proba-tick { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--paper); border-radius: 2px; }
   .mini-proba-val { font-family: "JetBrains Mono", monospace; font-size: 0.78rem; color: var(--paper); text-align: right; white-space: nowrap; }
   @media (max-width: 480px) { .mini-proba { grid-template-columns: 4.2rem 1fr 5.6rem; gap: 8px; } }
-  @media (max-width: 860px) { .suivis-grid, .suivis-duo { grid-template-columns: 1fr; } }
+  @media (min-width: 761px) {      /* ordinateur : la photo à gauche, le texte à droite */
+    .suivi-card:has(.suivi-card-image) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; align-content: center; }
+    .suivi-card-image { grid-column: 1; grid-row: 1 / span 5; height: 100%; margin: 0; }
+    .suivi-card:has(.suivi-card-image) > :not(.suivi-card-image) { grid-column: 2; }
+  }
 
   /* ---- Archives table (scripts/seo/generate_archives_table.py) ---- */
   .archives-table {
@@ -1204,7 +1203,7 @@
     <a href="/"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9a1 1 0 0 0 1 1h3v-6h4v6h3a1 1 0 0 0 1-1v-9"/></svg> Accueil</a>
 <a href="actualite.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.5" width="16" height="15" rx="2"/><path d="M8 9h8M8 12.5h8M8 16h5"/></svg> Actualité</a>
 <a href="climat.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.2"/></svg> Météo</a>
-    <a href="archives.html" aria-current="page"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.5" width="16" height="4" rx="1"/><path d="M5 8.5v9.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5"/><line x1="10" y1="13" x2="14" y2="13"/></svg> Éditions</a>
+    <a href="archives.html" aria-current="page"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.5" width="16" height="4" rx="1"/><path d="M5 8.5v9.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5"/><line x1="10" y1="13" x2="14" y2="13"/></svg> Scénarios</a>
     <a href="glossaire.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5c-1.6-1.2-3.7-1.7-6-1.7v13c2.3 0 4.4.5 6 1.7 1.6-1.2 3.7-1.7 6-1.7v-13c-2.3 0-4.4.5-6 1.7Z"/><line x1="12" y1="6.5" x2="12" y2="19.5"/></svg> Glossaire</a>
     <a href="sources.html"><svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="14"><rect height="14" rx="1.5" width="13" x="3.5" y="5.5"></rect><path d="M16.5 8.5h2.5a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-13"></path><line x1="7" x2="13" y1="9.5" y2="9.5"></line><line x1="7" x2="13" y1="13" y2="13"></line><line x1="7" x2="11" y1="16.5" y2="16.5"></line></svg> Revue de presse</a>
     <a href="le-projet.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5-8 4.5-8-4.5Z"/><path d="m4 12 8 4.5 8-4.5"/><path d="m4 16.5 8 4.5 8-4.5"/></svg> Le projet</a>
@@ -1214,36 +1213,21 @@
 
 <section class="hero archives-hero">
   <div class="wrap">
-    <h1>Toutes les éditions</h1>
+    <h1>Tous les scénarios</h1>
   </div>
 </section>
 
-<section class="suivis-recents" id="suivis">
+<section class="suivis-recents" id="dernier">
   <div class="wrap">
-    <div class="suivis-grid suivis-duo">
-      <div class="suivis-col">
-        <p class="suivis-label">La dernière édition</p>
+    <p class="suivis-label">Le dernier scénario</p>
       <a class="suivi-card" href="archives/2026-12-27.html">
         <img class="suivi-card-image" src="assets/social/topic-images/2026-12-27.jpg" alt="Tchad : Boko Haram tue 56 soldats, le Sahel s&#x27;embrase-t-il ?" loading="lazy">
-        <span class="suivi-card-meta"><span>International</span><span class="nw">édition du 27 déc.</span></span>
+        <span class="suivi-card-meta"><span>International</span><span class="nw">27 déc.</span></span>
         <span class="suivi-card-title">Tchad&nbsp;: Boko Haram tue 56 soldats, le Sahel s'embrase-t-il&nbsp;?</span>
         <span class="suivi-card-text">L'armée tchadienne contiendra-t-elle les attaques de Boko Haram dans la région du lac Tchad d'ici fin 2027 ?</span>
         <span class="mini-probas is-simple"><span class="mini-probas-legend">Les trois scénarios, à la publication</span><span class="mini-proba" data-kind="favorable"><span class="mini-proba-name">Favorable</span><span class="mini-proba-track" aria-hidden="true"><span class="mini-proba-fill" style="width:20%"></span></span><span class="mini-proba-val">20&nbsp;%</span></span><span class="mini-proba" data-kind="stable"><span class="mini-proba-name">Stable</span><span class="mini-proba-track" aria-hidden="true"><span class="mini-proba-fill" style="width:55%"></span></span><span class="mini-proba-val">55&nbsp;%</span></span><span class="mini-proba" data-kind="degrade"><span class="mini-proba-name">Dégradé</span><span class="mini-proba-track" aria-hidden="true"><span class="mini-proba-fill" style="width:25%"></span></span><span class="mini-proba-val">25&nbsp;%</span></span></span>
-        <span class="suivi-card-cta">Lire l'édition →</span>
+        <span class="suivi-card-cta">Lire le scénario →</span>
       </a>
-      </div>
-      <div class="suivis-col">
-        <p class="suivis-label">Le dernier suivi</p>
-      <a class="suivi-card" href="suivi/taux-marche-arriere.html">
-        <img class="suivi-card-image" src="assets/social/topic-images/suivi-taux-marche-arriere-wide.jpg" alt="Taux : marche arrière" loading="lazy">
-        <span class="suivi-card-meta"><span>Économie</span><span class="nw">mis à jour le 7 déc.</span></span>
-        <span class="suivi-card-title">Taux&nbsp;: marche arrière</span>
-        <span class="suivi-card-text">Depuis le 9 octobre 2026, la Fed a maintenu son taux directeur dans une fourchette de 3,75 % à 4,00 % le 28 octobre, par 10 voix contre 2, et la BCE a laissé ses trois taux inchangés le 29 octobre.</span>
-        <span class="mini-probas"><span class="mini-probas-legend">Barre : aujourd’hui · repère : à l’origine</span><span class="mini-proba" data-kind="favorable"><span class="mini-proba-name">Favorable</span><span class="mini-proba-track" aria-hidden="true"><span class="mini-proba-fill" style="width:2%"></span><span class="mini-proba-tick" style="left:20%"></span></span><span class="mini-proba-val">20&nbsp;→&nbsp;2&nbsp;%</span></span><span class="mini-proba" data-kind="stable"><span class="mini-proba-name">Stable</span><span class="mini-proba-track" aria-hidden="true"><span class="mini-proba-fill" style="width:35%"></span><span class="mini-proba-tick" style="left:50%"></span></span><span class="mini-proba-val">50&nbsp;→&nbsp;35&nbsp;%</span></span><span class="mini-proba" data-kind="degrade"><span class="mini-proba-name">Dégradé</span><span class="mini-proba-track" aria-hidden="true"><span class="mini-proba-fill" style="width:63%"></span><span class="mini-proba-tick" style="left:30%"></span></span><span class="mini-proba-val">30&nbsp;→&nbsp;63&nbsp;%</span></span></span>
-        <span class="suivi-card-cta">Lire le suivi →</span>
-      </a>
-      </div>
-    </div>
   </div>
 </section>
 

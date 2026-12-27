@@ -7,7 +7,7 @@
  * l'adresse de ce fichier, ce qui fonctionne aussi bien depuis la racine
  * que depuis archives/, hebdo/ ou en/.
  *
- * 4 onglets directs en français (Accueil, Actualité, Éditions, Météo) + « Plus » (5 éléments ; 4 onglets + « Plus » en anglais)
+ * 4 onglets directs en français (Accueil, Actualité, Scénarios, Météo) + « Plus » (5 éléments ; 4 onglets + « Plus » en anglais)
  * qui ouvre un petit panneau (Glossaire, Le projet, Revue de presse, Newsletter, Spotify, Soutenir).
  * Sur mobile, le menu du haut est masqué pour éviter un double menu ;
  * sur ordinateur, en français, le menu du haut reprend les mêmes entrées.
@@ -86,7 +86,7 @@
     ? { nav: "Main navigation", home: "Home", archives: "Archives", search: "Search", glossary: "Glossary", project: "The project",
         more: "More", press: "Press review", newsletter: "Newsletter", contact: "Contact", follow: "Follow us", support: "Support us",
         revised: "Updated topic", spotify: "Listen on Spotify", private: "Private access", close: "Close" }
-    : { nav: "Navigation principale", home: "Accueil", archives: "Éditions", search: "Recherche", glossary: "Glossaire", project: "Le projet",
+    : { nav: "Navigation principale", home: "Accueil", archives: "Scénarios", search: "Recherche", glossary: "Glossaire", project: "Le projet",
         more: "Plus", press: "Revue de presse", newsletter: "Newsletter", contact: "Contact", follow: "Nous suivre", support: "Soutenir",
         revised: "Sujet révisé", spotify: "Écouter sur Spotify", private: "Accès privé", close: "Fermer", themes: "Matières", upcoming: "Signaux", news: "Actualité", climate: "Météo" };
 
@@ -130,7 +130,7 @@
   var active = "";
   if (file === "index.html" && !inArchives && !/\/(hebdo|themes|suivi|decryptages)\//.test(path)) active = "home";
   else if (inArchives || /\/(hebdo|themes|suivi)\//.test(path)) active = "archives";
-  else if (file === "recherche.html") active = "archives";  // la recherche se lance depuis « Éditions »
+  else if (file === "recherche.html") active = "archives";  // la recherche se lance depuis « Scénarios »
   else if (file === "a-venir.html" && LANG === "fr") active = "upcoming";
   else if ((file === "actualite.html" || /\/decryptages(\/|$)/.test(path)) && LANG === "fr") active = "news";
   else if (file === "climat.html" && LANG === "fr" && !SIGNAUX) active = "climate";
@@ -139,7 +139,7 @@
   else if (file === "glossaire.html") active = "glossary";
   else if (file === "newsletter.html" || file === "contact.html" || file === "sources.html") active = "more";
 
-  // Français : 5 éléments (Accueil, Actualité, Éditions, Météo, Plus) ; Glossaire et Le projet passent dans « Plus ».
+  // Français : 5 éléments (Accueil, Actualité, Scénarios, Météo, Plus) ; Glossaire et Le projet passent dans « Plus ».
   // Anglais : pas de page « À venir », on garde les 4 onglets d'origine.
   var tabs = LANG === "fr"
     ? [
