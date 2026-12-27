@@ -1261,8 +1261,9 @@ class DoublonsTest(unittest.TestCase):
         d = {"genere_le": "2026-12-25", "jours": {"2026-12-25": [x, y]}}
         appels = []
         def appel(p):
-            if "relecteur factuel" in p:                                    # tout ce qui est réécrit est revérifié
-                return {"items": [{"id": "x#titre", "ok": accord}, {"id": "x#sous-titre", "ok": accord}]}
+            if "dernier contrôle avant publication" in p:                   # tout couple titre et sous-titre passe au contrôle
+                faute = "" if accord else "nombre absent des sources"
+                return {"items": [{"id": i, "titre": faute, "sous_titre": faute} for i in "xy"]}
             appels.append(p)
             return {"items": [{"id": "x", "fait": True, "titre": "Le Hezbollah suspend 12 manifestations à Damas", "titre_court": "Le Hezbollah suspend ses manifestations",
                                "sous_titre": "Elles reprendront après les fêtes de Noël. Le pays espère quelques jours de calme."},
@@ -1270,6 +1271,9 @@ class DoublonsTest(unittest.TestCase):
         accord, copie = False, json.loads(json.dumps(d))
         self.assertEqual(a.relire_titres(copie, appel, lambda *_: None), 0)      # le relecteur refuse : rien ne change
         self.assertEqual(copie["jours"]["2026-12-25"][0]["titre_court"], "Hezbollah suspend manifestations")
+        self.assertEqual(len(appels), a.TOURS_TITRES)                            # il a recommencé, avec le motif du refus
+        self.assertIn("nombre absent des sources", appels[1])
+        self.assertTrue(copie["jours"]["2026-12-25"][0]["titre_a_revoir"])       # toujours douteux : pas de réseaux
         accord = True
         appels.clear()
         self.assertEqual(a.relire_titres(d, appel, lambda *_: None), 1)
@@ -1286,6 +1290,11 @@ class DoublonsTest(unittest.TestCase):
         self.assertFalse(a._doute_perdu("Un rappeur soupçonné d'assassinats", "Un rappeur interpellé, suspecté d'avoir commandité des assassinats"))
         self.assertTrue(a._doute_perdu("Un drone militaire russe s'écrase en Pologne", "Un drone russe s'écrase Suspected Russian drone crashes in Poland"))
         self.assertFalse(a._doute_perdu("Le BHV ferme", "Le BHV ferme ses portes"))
+        self.assertTrue(a._marge_perdue("3 000 immeubles sans chauffage à Kiev", "Kiev : plus de 3 000 immeubles sans chauffage"))
+        self.assertFalse(a._marge_perdue("Plus de 3 000 immeubles sans chauffage", "Kiev : plus de 3 000 immeubles sans chauffage"))
+        self.assertFalse(a._marge_perdue("17 morts en Équateur", "Équateur : 17 morts. Au moins 17 morts"))
+        self.assertEqual(a._vraie_faute("Le titre ne précise pas le lieu de la réunion."), "")
+        self.assertTrue(a._vraie_faute("Le titre omet « au moins » devant 17 morts."))
         annee = fiche("w", "Plus de 20 modèles électriques abandonnés cette année", "Plus de 20 modèles électriques abandonnés en 2024")
         self.assertFalse(a._titre_fidele("Voitures : plus de 20 modèles abandonnés en 2024", annee))      # l'année n'est que dans le titre court : inventée
         a.controle_fixe(d, lambda *_: None)

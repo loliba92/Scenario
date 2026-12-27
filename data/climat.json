@@ -791,56 +791,54 @@
    "variation": -12
   },
   "2026-12-27": {
-   "score": 26,
+   "score": 22,
    "etiquette": "Inquiétant",
-   "nb": 37,
+   "nb": 57,
    "cote": "off",
    "facteurs": [
     {
-     "id": "sheikh-hasina-has-finalised-date-route-of-her-bangladesh-hom",
-     "titre": "L’ex-première ministre du Bangladesh Sheikh Hasina prévoit de rentrer d’exil",
+     "id": "le-hezbollah-confirme-la-mort-de-son-chef-militaire-dans-une",
+     "titre": "Le Hezbollah confirme la mort de son chef militaire dans une frappe israélienne",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 6
     },
     {
-     "id": "le-hezbollah-confirme-la-mort-de-son-chef-militaire-dans-une",
-     "titre": "Le Hezbollah confirme la mort de son chef militaire dans une frappe israélienne",
+     "id": "cuba-l-armee-americaine-repositionne-une-vingtaine-d-avions-",
+     "titre": "Les États-Unis déploient une vingtaine d'avions ravitailleurs près de Cuba",
      "sens": "off",
-     "facteur": "bombard, frappe",
-     "part": 9
+     "facteur": "avis du modèle",
+     "part": 6
     },
     {
-     "id": "la-reprise-du-trafic-du-rer-b-interrompu-au-sud-de-paris-apr",
-     "titre": "La reprise du trafic du RER B au sud de Paris repoussée sans date après un incendie",
+     "id": "ignazio-cassis-annonce-un-accord-sur-la-presidence-de-l-osce",
+     "titre": "L'OSCE s'accorde sur ses présidences malgré les divisions sur l'Ukraine",
      "sens": "on",
-     "facteur": "reprise",
-     "part": 1
+     "facteur": "avis du modèle",
+     "part": 0
     }
    ],
    "cotes": {
     "off": [
-     "L’ex-première ministre du Bangladesh Sheikh Hasina prévoit de rentrer d’exil",
      "Le Hezbollah confirme la mort de son chef militaire dans une frappe israélienne",
-     "Bébés défenestrés à Pantin : le suspect mis en examen pour meurtre et placé en détention"
+     "Les États-Unis déploient une vingtaine d'avions ravitailleurs près de Cuba",
+     "Un drone probablement russe s'écrase dans le sud-est de la Pologne"
     ],
     "on": [
-     "La reprise du trafic du RER B au sud de Paris repoussée sans date après un incendie",
-     "Samu-Urgences de France alerte sur le manque de lits et la hausse des appels",
-     "Un groupe chinois de régulation boursière appelle à une aide coordonnée pour stabiliser la Bourse"
+     "L'OSCE s'accorde sur ses présidences malgré les divisions sur l'Ukraine"
     ]
    },
    "sur": 10,
-   "inquietent": 24,
-   "rassurent": 4,
+   "inquietent": 42,
+   "rassurent": 1,
    "temps": [
-    6,
-    18,
-    9,
-    4,
+    16,
+    26,
+    14,
+    1,
     0
    ],
-   "variation": -2
+   "variation": -6
   }
  }
 }

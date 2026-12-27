@@ -126,6 +126,10 @@ class EnvoiTest(unittest.TestCase):
         self.assertNotIn("reseaux-b#2026-12-24-17h30", etat["envois"])                       # montrée en story : pas reprise sur la page
         self.assertEqual(sum(g.startswith("reseaux-a#") for g in etat["envois"]), 1)
         self.assertEqual(len(story()), 2)                                                    # « c » est pour la page : plus rien d'inédit à 16 h 40
+        cle = next(g for g in etat["envois"] if g.startswith("reseaux-b#story-"))
+        etat["envois"][cle]["reseaux"] = {}                                                  # retirée pour être remplacée (27 décembre 2026 : elle ne revenait pas)
+        b.envoyer(etat, liste, faux, self.MATIN.replace(hour=12, minute=0), fiches)
+        self.assertEqual(story()["reseaux-b"], ("13:10", ["facebook"]))                      # même nouvelle, même heure
         n = len(faux.partis)
         b.envoyer(etat, liste, faux, self.MATIN.replace(hour=14, minute=9), fiches)
         self.assertEqual(len(faux.partis), n)

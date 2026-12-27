@@ -55,6 +55,7 @@ MODELE_VERIF = MODELE                     # relecture sur DeepSeek aussi (choix 
 MODELE_DOUBLONS = "google/gemini-3.7-flash"
 MODELE_DEPASSEES = "google/gemini-3.7-flash"      # nouvelles démenties par une plus récente (DeepSeek essayé le 26 décembre : un oubli sur trois, une contradiction inventée)
 LOT = 12                                # sujets expliqués par appel
+TOURS_TITRES = 4                        # essais au plus pour un titre ou un sous-titre refusé
 LOT_TITRES = 6                          # titres réécrits par appel : à douze, le modèle recopiait les anciens (essai du 27 décembre 2026)
 JOURS_CONSERVES = 7
 MAX_LIENS = 3
@@ -781,13 +782,76 @@ def _titre_fidele(nouveau: str, it: dict) -> bool:
     return not chiffres and casse and all(n[:5] in connu for n in noms)
 
 
-DOUTE = re.compile(r"suspect|soupconn|accus|presum|probabl|possibl|aurai")
+DOUTE = re.compile(r"suspect|soupconn|accus|presum|probabl|possibl|aurai|alleged|reportedly|attribu")
 
 
 def _doute_perdu(nouveau: str, ancien: str) -> bool:
     """« Suspecté d'avoir commandité » ne devient pas « interpellé pour avoir commandité » (27 décembre 2026) : si l'ancien titre porte un
     doute ou une présomption d'innocence, le nouveau en porte un aussi. Contrôle fixe : le relecteur factuel laissait passer."""
-    return bool(DOUTE.search(norm(ancien))) and not DOUTE.search(norm(nouveau))
+    return bool(DOUTE.search(norm(ancien))) and not re.search(DOUTE.pattern + r"|\bselon\b|affirme", norm(nouveau))
+
+
+def _chiffres(texte: str) -> set:
+    return set(re.findall(r"\d+", re.sub(r"(?<=\d)[\s\u202f\xa0](?=\d{3})", "", texte)))
+
+
+def _matiere(it: dict) -> str:
+    """Tout ce que la fiche affirme, hors titre court : la seule preuve admise pour un chiffre."""
+    return " ".join([it.get("titre_fr") or "", it.get("en_clair") or "", textes_sources(it)])
+
+
+MARGE_CHIFFRE = r"(plus de|pres de|environ|au moins|moins de|quelque|une|over|more than|nearly|about|at least|almost|some) "
+
+
+def _marge_perdue(nouveau: str, matiere: str) -> bool:
+    """« Plus de 3 000 immeubles » ne devient pas « 3 000 immeubles » : un nombre que les sources donnent toujours avec une marge la garde."""
+    colle = lambda x: re.sub(r"(?<=\d)[ .,](?=\d{3})", "", norm(x))
+    n, m = colle(nouveau), colle(matiere)
+    for x in set(re.findall(r"\b\d{2,}\b", n)):
+        dans = len(re.findall(rf"\b{x}\b", m))
+        if dans and dans == len(re.findall(rf"{MARGE_CHIFFRE}{x}\b", m)) and not re.search(rf"{MARGE_CHIFFRE}{x}\b", n):
+            return True
+    return False
+
+
+def _defaut_fixe(it: dict) -> str:
+    """Les fautes qu'un calcul suffit à voir, sur le texte neuf comme sur l'ancien : doute disparu, marge d'un chiffre disparue."""
+    presse, sources = it.get("titre") or "", textes_sources({**it, "liens": it.get("liens") or []})
+    pb = []
+    for nom, cle in (("Titre", "titre_fr"), ("Titre court", "titre_court")):
+        if it.get(cle) and _doute_perdu(it[cle], presse):
+            pb.append(f"{nom} : la presse exprime un doute (« {presse[:90]} »), garde-le.")
+        if it.get(cle) and _marge_perdue(it[cle], sources):
+            pb.append(f"{nom} : les sources donnent ce nombre avec une marge (« plus de », « près de », « au moins »), garde-la.")
+    return " ".join(pb)
+
+
+OMISSION = re.compile(r"\b(omet|omis|ne mentionne pas|ne precise pas|n.indique pas|il manque|il faut preciser)\b")
+GRAVE = re.compile(DOUTE.pattern + r"|plus de|pres de|au moins|selon|affirme|coupable|sigle|comprend")
+
+
+def _vraie_faute(motif) -> str:
+    """Un titre ne dit jamais tout : « il ne précise pas que… » n'est une faute que si le manque change le sens (doute, marge, sigle)."""
+    motif = str(motif or "").strip()
+    return "" if OMISSION.search(norm(motif)) and not GRAVE.search(norm(motif)) else motif
+
+
+def prompt_controle_titres(lot: list[dict]) -> str:
+    """Contrôle final du couple titre et sous-titre, par des questions précises : le relecteur général (`prompt_verification`) laissait passer
+    « 3 000 » pour « plus de 3 000 », un accusé devenu coupable ou une cause que personne n'avance (essai à l'aveugle sur 59 titres, 27 décembre 2026)."""
+    blocs = "\n\n".join(f"[{it['id']}]\nSOURCES :\n{textes_sources(it)}\nTITRE : {it['titre_fr']}\nTITRE COURT : {it.get('titre_court') or it['titre_fr']}\nSOUS-TITRE : {it['en_clair'] or '(vide)'}" for it in lot)
+    return (
+        "Tu es le dernier contrôle avant publication. Pour chaque nouvelle, cherche activement une faute dans le titre, le titre court et le sous-titre, en les comparant aux SOURCES.\n"
+        "Dans l'ordre :\n"
+        "1. chaque nombre : le même dans les sources, avec sa marge (« plus de », « près de ») ; une année est écrite dans les sources ;\n"
+        "2. chaque lieu : l'événement s'y est bien passé (un missile venu du Yémen qui tombe à Riyad, c'est en Arabie saoudite) ;\n"
+        "3. qui a fait quoi : personne n'est présenté comme coupable s'il est seulement soupçonné, accusé ou poursuivi ; « attribué à », « selon », « probablement », « affirme » restent quand les sources le disent ;\n"
+        "4. chaque cause, but, durée ou qualificatif figure dans les sources ;\n"
+        "5. le sous-titre apprend un fait que le titre ne dit pas, et sa première phrase ne raconte pas la même chose que le titre ;\n"
+        "6. le titre se comprend seul, sans sigle ni nom inconnu non expliqué, et c'est une phrase correcte.\n"
+        "Ne signale que de vraies fautes : un détail omis, un synonyme exact ou une traduction fidèle n'en sont pas.\n\n"
+        "Réponds par un JSON : {\"items\": [{\"id\": \"...\", \"titre\": \"\", \"sous_titre\": \"\"}]}, l'id recopié à l'identique ; « titre » (qui couvre aussi le titre court) et « sous_titre » restent vides si tout est bon, "
+        "sinon la faute et comment la corriger, en une phrase.\n\nNOUVELLES :\n" + blocs)
 
 
 def relire_titres(donnees: dict, appel=None, journal=print) -> int:
@@ -808,68 +872,85 @@ def relire_titres(donnees: dict, appel=None, journal=print) -> int:
             return 0
         appel = _appel_modele(MODELE_VERIF, cle)
     from reseaux import sans_redite          # à l'appel : reseaux importe ce module
-    corriges, refus = set(), {}
-    lots = [a_faire[i:i + LOT_TITRES] for i in range(0, len(a_faire), LOT_TITRES)]
-    premiers = len(lots)
-    for n, lot in enumerate(lots):          # la liste s'allonge à la fin du premier tour : les corrections refusées ont droit à un second essai
-        try:
-            par_id = {str(e.get("id")): e for e in elements_reponse(appel(prompt_titres(lot, refus)))}
-        except Exception as err:        # noqa: BLE001 — jamais bloquant : ces titres seront relus au passage suivant
-            journal(f"Relecture des titres : lot ignoré ({type(err).__name__})")
-            continue
-        for it in lot:                      # un titre court qui porte un chiffre absent de tout le reste est faux : le titre de la page le remplace
-            if it.get("titre_fr") and it.get("titre_court") and set(re.findall(r"\d+", it["titre_court"])) - set(re.findall(r"\d+", " ".join([it["titre_fr"], it.get("en_clair") or "", textes_sources(it)]))):
-                it["titre_court"] = None
-        essais = {}                         # le titre et le sous-titre sont vérifiés chacun de leur côté : le refus de l'un ne coûte pas l'autre
-        for fiche in lot:
-            it, e = dict(fiche), par_id.get(fiche["id"])
-            if not e or not it.get("titre_fr") or not it.get("en_clair"):
+    CLES = ("titre_fr", "titre_court", "en_clair")
+    corriges, refus, restants, defauts = set(), {}, a_faire, {}
+    for tour in range(TOURS_TITRES):         # on recommence, avec le motif du refus, tant qu'un texte n'est pas bon (propriétaire : « 100 % de succès »)
+        encore = []
+        for lot in [restants[i:i + LOT_TITRES] for i in range(0, len(restants), LOT_TITRES)]:
+            try:
+                par_id = {str(e.get("id")): e for e in elements_reponse(appel(prompt_titres(lot, refus)))}
+            except Exception as err:        # noqa: BLE001 — jamais bloquant : ces titres seront relus au passage suivant
+                journal(f"Relecture des titres : lot ignoré ({type(err).__name__})")
                 continue
-            for cle, source, maxi in (("titre_fr", "titre", 115), ("titre_court", "titre_court", 75)):
-                t = re.sub(r"\s+", " ", str(e.get(source) or "")).strip().rstrip(".")
-                if 12 <= len(t) <= maxi and t != it.get(cle) and _titre_fidele(t, it) and not _doute_perdu(t, f"{fiche['titre_fr']} {fiche['titre']}"):
-                    it[cle] = t
-            s = re.sub(r"\s+", " ", str(e.get("sous_titre") or "")).strip()
-            s += "" if not s or s[-1] in ".!?»…" else "."
-            if 50 <= len(s) <= RESUME_MAX and s != it["en_clair"] and _titre_fidele(s, it) and sans_redite(it["titre_fr"], s) == s:
-                it["en_clair"] = s
-            for partie, cles in (("titre", ("titre_fr", "titre_court")), ("sous-titre", ("en_clair",))):
-                neuf = {c: it[c] for c in cles if it.get(c) != fiche.get(c)}
-                if neuf:
-                    essais[f"{it['id']}#{partie}"] = {**fiche, **neuf, "id": f"{it['id']}#{partie}", "relu_seul": partie}
-        try:
-            verdicts = {str(v.get("id")): v for v in elements_reponse(appel(prompt_verification(list(essais.values()))))} if essais else {}
-            surs = {i for i, v in verdicts.items() if v.get("ok") is True}
-        except Exception as err:        # noqa: BLE001
-            journal(f"Relecture des titres : corrections non vérifiées ({type(err).__name__})")
-            verdicts, surs = {}, set()
-        for it in lot:
-            e = par_id.get(it["id"])
-            if not e:
-                continue
-            if n < premiers:
-                motifs = [str(verdicts[c].get("probleme") or "fait absent des sources.")[:200] for c in essais if c.rpartition("#")[0] == it["id"] and c in verdicts and c not in surs]
-                if motifs:
-                    refus[it["id"]] = " ".join(motifs)
-            avant = (it.get("titre_fr"), it.get("titre_court"), it.get("en_clair"))
-            for cle, cles in ((f"{it['id']}#titre", ("titre_fr", "titre_court")), (f"{it['id']}#sous-titre", ("en_clair",))):
-                if cle in surs and cle in essais:
-                    it.update({c: essais[cle][c] for c in cles if essais[cle].get(c)})
-            if it.get("titre_fr") and it.get("en_clair") and not sans_redite(it["titre_fr"], it["en_clair"]) and sans_redite(avant[0], it["en_clair"]):
-                it["titre_fr"], it["titre_court"] = avant[:2]      # le nouveau titre a pris au sous-titre tout ce qu'il apprenait : l'ancien couple reste
-            if it.get("titre_fr") and it.get("en_clair"):          # dernier filet, sans modèle : une première phrase qui répète le titre s'en va
-                it["en_clair"] = sans_redite(it["titre_fr"], it["en_clair"]) or it["en_clair"]
-            it.pop("sans_fait", None)
-            if e.get("fait") is False:
-                it["sans_fait"] = True
-            if (it.get("titre_fr"), it.get("titre_court"), it.get("en_clair")) != avant:
-                corriges.add(it["id"])
-                journal(f"Titre corrigé : {avant[0][:80]} → {it['titre_fr'][:80]} (court : {str(it.get('titre_court'))[:70]} ; sous-titre : {it['en_clair'][:120]})")
-            it["titre_relu"] = marque(it)
-        if n == premiers - 1 and refus:
-            encore = [it for it in a_faire if it["id"] in refus]
-            lots += [encore[i:i + LOT_TITRES] for i in range(0, len(encore), LOT_TITRES)]
-    journal(f"Titres relus : {len(a_faire)}, corrigés : {len(corriges)}")
+            essais = {}
+            for fiche in lot:
+                it, e = dict(fiche), par_id.get(fiche["id"])
+                if not e:
+                    continue
+                if tour == 0:
+                    fiche.pop("sans_fait", None)
+                    if e.get("fait") is False:
+                        fiche["sans_fait"] = True
+                if not it.get("titre_fr") or not it.get("en_clair"):
+                    fiche["titre_relu"] = marque(fiche)
+                    continue
+                if it.get("titre_court") and _chiffres(it["titre_court"]) - _chiffres(_matiere(it)):
+                    it["titre_court"] = it["titre_fr"] if len(it["titre_fr"]) <= 75 else None      # chiffre absent de tout le reste : titre court faux
+                presse = f"{fiche['titre_fr']} {fiche['titre']}"
+                for cle, source, maxi in (("titre_fr", "titre", 115), ("titre_court", "titre_court", 75)):
+                    x = re.sub(r"\s+", " ", str(e.get(source) or "")).strip().rstrip(".")
+                    if 12 <= len(x) <= maxi and _titre_fidele(x, it) and not _doute_perdu(x, presse) and not _marge_perdue(x, _matiere(fiche)):
+                        it[cle] = x
+                s = re.sub(r"\s+", " ", str(e.get("sous_titre") or "")).strip()
+                s += "" if not s or s[-1] in ".!?»…" else "."
+                if 40 <= len(s) <= RESUME_MAX and _titre_fidele(s, it) and sans_redite(it["titre_fr"], s) == s and not _marge_perdue(s, _matiere(fiche)):
+                    it["en_clair"] = s
+                it["en_clair"] = sans_redite(it["titre_fr"], it["en_clair"])
+                essais[it["id"]] = it
+            try:                            # le contrôle juge tout le couple, même un texte ancien resté tel quel
+                verdicts = {str(v.get("id")): v for v in elements_reponse(appel(prompt_controle_titres([it for it in essais.values()])))} if essais else {}
+            except Exception as err:        # noqa: BLE001
+                journal(f"Relecture des titres : contrôle impossible ({type(err).__name__})")
+                verdicts = {}
+            for fiche in lot:
+                it, v = essais.get(fiche["id"]), verdicts.get(fiche["id"])
+                if not it or not v:
+                    continue
+                v = {**v, "titre": _vraie_faute(v.get("titre")), "sous_titre": _vraie_faute(v.get("sous_titre"))}
+                fixe = _defaut_fixe(it)
+                if fixe:
+                    v["titre"] = f"{fixe} {v.get('titre') or ''}".strip()
+                pb = " ".join(str(v.get(c) or "").strip() for c in ("titre", "sous_titre")).strip()
+                if not it["en_clair"]:
+                    pb = f"{pb} Sous-titre : il répétait le titre.".strip()
+                if pb:
+                    refus[fiche["id"]] = pb[:400]
+                    defauts[fiche["id"]] = (fiche, it, v)
+                    encore.append(fiche)
+                    continue
+                defauts.pop(fiche["id"], None)
+                fiche.pop("titre_a_revoir", None)
+                avant = tuple(fiche.get(c) for c in CLES)
+                fiche.update({c: it[c] for c in CLES if it.get(c)})
+                if not it.get("titre_court"):
+                    fiche.pop("titre_court", None)
+                if tuple(fiche.get(c) for c in CLES) != avant:
+                    corriges.add(fiche["id"])
+                    journal(f"Titre corrigé : {avant[0][:80]} → {it['titre_fr'][:80]} (court : {str(it.get('titre_court'))[:70]} ; sous-titre : {it['en_clair'][:120]})")
+                fiche["titre_relu"] = marque(fiche)
+        restants = encore
+        if not restants:
+            break
+    for fiche, it, v in defauts.values():    # jamais validé : la partie sans reproche est prise, l'autre garde l'ancien texte ; une redite s'en va toujours
+        if not str(v.get("titre") or "").strip() and sans_redite(it["titre_fr"], fiche["en_clair"]):
+            fiche.update({c: it[c] for c in ("titre_fr", "titre_court") if it.get(c)})
+        if not str(v.get("sous_titre") or "").strip() and it["en_clair"] and sans_redite(fiche["titre_fr"], it["en_clair"]) == it["en_clair"]:
+            fiche["en_clair"] = it["en_clair"]
+        fiche["en_clair"] = sans_redite(fiche["titre_fr"], fiche["en_clair"]) or fiche["en_clair"]
+        fiche["titre_a_revoir"] = refus[fiche["id"]][:200]      # tant qu'il est douteux, il ne part pas sur les réseaux (reseaux.py)
+        fiche["titre_relu"] = marque(fiche)
+        journal(f"Titre à revoir : {fiche['titre_fr'][:80]} — {refus[fiche['id']][:200]}")
+    journal(f"Titres relus : {len(a_faire)}, corrigés : {len(corriges)}, validés : {len(a_faire) - len(defauts)}, à revoir : {len(defauts)}")
     return len(corriges)
 
 

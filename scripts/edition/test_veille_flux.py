@@ -390,6 +390,15 @@ class DatesNeRapprochentPasTest(unittest.TestCase):
 
 
 
+class DateFutureTest(unittest.TestCase):
+    def test_un_article_date_de_demain_est_d_aujourd_hui(self):
+        from datetime import datetime, timedelta, timezone
+        maintenant = datetime.now(timezone.utc)
+        self.assertEqual(vf._date((maintenant + timedelta(days=1)).isoformat()).date(), maintenant.date())
+        hier = maintenant - timedelta(days=1)
+        self.assertEqual(vf._date(hier.isoformat()), hier)
+
+
 class PlacesFranceTest(unittest.TestCase):
     def test_un_sujet_francais_entre_avec_un_score_plus_bas(self):
         def g(titre, score, medias=2):

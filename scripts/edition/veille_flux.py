@@ -123,6 +123,9 @@ def _date(txt):
             return None
     if d.tzinfo is None:
         d = d.replace(tzinfo=timezone.utc)
+    maintenant = datetime.now(timezone.utc)
+    if d > maintenant + timedelta(hours=1):          # article daté de demain par son site (27 décembre 2026) : il est d'aujourd'hui, sans passer devant tout le monde
+        d = maintenant.replace(hour=0, minute=0, second=0, microsecond=0)
     return d
 
 
