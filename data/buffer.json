@@ -352,7 +352,9 @@
   },
   "reseaux-2026-12-27-l-epidemie-d-ebola-a-fait-plus-de-7-000-morts-en-republique-.jpg#story-2026-12-27-16h40": {
    "quand": "2026-12-27T15:40:00Z",
-   "reseaux": {}
+   "reseaux": {
+    "facebook": "6b312201becfa982017c7f92"
+   }
   },
   "reseaux-2026-12-27-des-milliers-de-manifestants-a-tel-aviv-contre-le-gouverneme.jpg": {
    "quand": "2026-12-27T14:30:00Z",
@@ -451,12 +453,20 @@
    "quand": "2026-12-27T14:22:52.000Z",
    "reseau": "facebook",
    "titre": "Teddy Riner tient son premier meeting de campagne présidentielle en Guadeloupe",
-   "statut": "scheduled"
+   "statut": "sent",
+   "lien": "https://facebook.com/stories/122104949025418626/UzpfSVNDOjExNzkwMjcyNzQ4NzA4MTA=/?view_single=1"
   },
   {
    "quand": "2026-12-27T14:30:00.000Z",
    "reseau": "threads",
-   "titre": "Israël : 100 arrestations et des dizaines de blessés lors de manifestations anti",
+   "titre": "Israël : 100 arrestations et des dizaines de blessés lors de manifestations anti",
+   "statut": "sent",
+   "lien": "https://www.threads.com/@scenarios.actu/post/DhdJXcaFcc0"
+  },
+  {
+   "quand": "2026-12-27T15:40:00.000Z",
+   "reseau": "facebook",
+   "titre": "L'épidémie d'Ebola a fait plus de 7 000 morts en République démocratique du Cong",
    "statut": "scheduled"
   },
   {
@@ -472,5 +482,5 @@
    "statut": "scheduled"
   }
  ],
- "quota": 2602
+ "quota": 2596
 }
