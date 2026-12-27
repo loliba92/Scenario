@@ -59,6 +59,7 @@ class PhotoManuelle(unittest.TestCase):
         page, _ = build_html.assemble_index_html(shell, content, brief, date, photo=photo)
         ordre = [page.index(x) for x in ('id="contexte"', ">Les faits<", 'id="scenarios"', 'id="lexique"', 'id="sources"')]
         self.assertEqual(ordre, sorted(ordre))                    # l'article d'abord, puis les scénarios
+        self.assertEqual("Voici pourquoi." in page, bool(content.get("reponse")))
         credit = re.search(r'<p class="footer-photo-credit">.*?</p>', page, re.S).group(0)
         self.assertIn("Wikimedia Commons ↗", credit)
         self.assertIn("CC BY-SA 2.0", credit)
