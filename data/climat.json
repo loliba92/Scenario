@@ -793,7 +793,7 @@
   "2026-12-27": {
    "score": 21,
    "etiquette": "Inquiétant",
-   "nb": 56,
+   "nb": 45,
    "cote": "off",
    "facteurs": [
     {
@@ -811,11 +811,11 @@
      "part": 6
     },
     {
-     "id": "ignazio-cassis-annonce-un-accord-sur-la-presidence-de-l-osce",
-     "titre": "L'OSCE s'accorde sur ses présidences malgré les divisions sur l'Ukraine",
+     "id": "china-securities-group-urges-coordinated-support-to-stabiliz",
+     "titre": "Bourse : un groupe chinois du secteur appelle à une aide coordonnée",
      "sens": "on",
-     "facteur": "avis du modèle",
-     "part": 0
+     "facteur": "stabilis",
+     "part": 1
     }
    ],
    "cotes": {
@@ -825,17 +825,18 @@
      "Un drone probablement russe s'écrase dans le sud-est de la Pologne"
     ],
     "on": [
+     "Bourse : un groupe chinois du secteur appelle à une aide coordonnée",
      "L'OSCE s'accorde sur ses présidences malgré les divisions sur l'Ukraine"
     ]
    },
    "sur": 10,
-   "inquietent": 41,
-   "rassurent": 1,
+   "inquietent": 34,
+   "rassurent": 2,
    "temps": [
-    16,
-    25,
     14,
-    1,
+    20,
+    9,
+    2,
     0
    ],
    "variation": -7
