@@ -296,7 +296,8 @@
     "extraits": [
      "The presidential vote is seen as important for Serbia's student movement as it assumes control over the country's administration after toppling the government of strongman Aleksandar Vucic following 14 years of his party",
      "Radomir Saicic, a prominent figure in the student protest movement, is widely seen as the frontrunner for the presidency.",
-     "BELGRADE, Dec 27 - Serbians were voting on Sunday to choose their next president, a largely ceremonial role, after a campaign overshadowed by a massive explosion at a munitions plant near Belgrade that killed 20 people a"
+     "BELGRADE, Dec 27 - Serbians were voting on Sunday to choose their next president, a largely ceremonial role, after a campaign overshadowed by a massive explosion at a munitions plant near Belgrade that killed 20 people a",
+     "The frontrunner in Sunday's vote is Radomir Saičić, a 65-year-old chemistry professor with no experience of politics."
     ],
     "contexte": "Le 27 décembre 2026, la Serbie vote pour élire son président. Plus de 6,4 millions d'électeurs sont appelés aux urnes dans quelque 8 300 bureaux de vote.",
     "recent": "2026-12-27T16:14:53+00:00",
@@ -307,11 +308,11 @@
      "titre": "L'élection présidentielle en Serbie peut-elle confirmer la transition démocratique ?"
     },
     "note": 4,
-    "titre_fr": "En Serbie, le candidat du mouvement étudiant est favori de l'élection présidentielle",
-    "titre_court": "Un candidat étudiant favori de la présidentielle en Serbie",
-    "en_clair": "Les électeurs choisissent un président au rôle surtout protocolaire, après une campagne marquée par l'explosion d'une usine de munitions qui a fait 20 morts près de Belgrade.",
+    "titre_fr": "Un professeur de chimie sans expérience politique est favori pour devenir président de la Serbie",
+    "titre_court": "En Serbie, un professeur de chimie est favori pour devenir président",
+    "en_clair": "Radomir Saicic, 65 ans, est le candidat du mouvement étudiant, qui a gagné les législatives d'octobre. Les bureaux de vote ont fermé dimanche soir.",
     "theme_origine": "modele",
-    "titre_relu": "cfde515639",
+    "titre_relu": "8cf9b6e392",
     "zone": "international",
     "classe": 1,
     "theme": "",
@@ -319,14 +320,7 @@
     "image": "https://static.dw.com/image/80299940_6.jpg",
     "image_source": "Deutsche Welle",
     "importance": "haute",
-    "une": false,
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 80
-    }
+    "une": false
    },
    {
     "id": "israel-frappe-le-liban-et-tue-le-chef-militaire-du-hezbollah",
