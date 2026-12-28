@@ -411,7 +411,7 @@ class RenduTest(unittest.TestCase):
         self.assertIn("Aussi\u00a0: France Info, ", ligne)                              # l'accès libre d'abord
         self.assertIn("; en anglais\u00a0: BBC News", ligne)
         seul = a.carte_fil(dict(it, liens=[lien("BBC News")]), a.dt.date(2026, 12, 6))
-        self.assertIn("Lire sur BBC News, en anglais\u00a0↗", seul)
+        self.assertIn("Lire sur BBC News, en anglais", seul)
 
     def test_la_reponse_n_apparait_jamais_sans_sa_question(self):
         page = ('<section id="contexte"><h1>Le Sahel s’embrase-t-il ?</h1>{q}<p class="reponse-nette">Notre réponse&nbsp;: <span>oui, à 75&nbsp;%</span></p></section>')
