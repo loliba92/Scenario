@@ -176,7 +176,7 @@ details[open]>summary .fl-ch::before,[aria-expanded=true] .fl-ch::before{content
 .fl-d{padding:0 0 18px;max-width:62ch}
 .fl-res{font-size:17px;line-height:1.45}
 .fl-lire a{display:inline-block;font-weight:700;padding:9px 0;margin-top:3px;text-decoration:underline;text-decoration-color:var(--trait);text-decoration-thickness:2px;text-underline-offset:5px}
-.fl-aussi{color:var(--gris);font-size:15px;line-height:1.7}.fl-aussi a{text-decoration:underline;text-underline-offset:3px;color:var(--encre)}
+.fl-abo{display:block;color:var(--gris);font-size:15px;margin-top:-5px;padding-bottom:4px}.fl-aussi{color:var(--gris);font-size:15px;line-height:1.7}.fl-aussi a{text-decoration:underline;text-underline-offset:3px;color:var(--encre)}
 .ap{display:block;border-left:3px solid var(--trait);padding:2px 0 2px 14px;margin:14px 0 6px}
 .ap-l{display:block;color:var(--ocre);font-weight:700;font-size:14px}
 .ap b{display:block;font-weight:700;font-stretch:75%;font-size:21px;line-height:1.12}
