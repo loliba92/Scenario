@@ -268,7 +268,7 @@
     var aValider = aTraiter.filter(function (s) { return s.e.validation === "a_valider"; });
     var incomplets = aTraiter.filter(function (s) { return s.manque.length; });
     if (aValider.length) {
-      items.push("<li><b>" + plur(aValider.length, "sujet") + " à valider.</b> Ouvrez la fiche, lisez-la, puis appuyez sur « ✓ Valider ce sujet ».<br>" +
+      items.push("<li><b>" + plur(aValider.length, "sujet") + " à valider.</b> Ouvrez la fiche, lisez-la, puis appuyez sur « Valider ce sujet ».<br>" +
         '<button type="button" class="btn" data-voir="a_valider">Voir ' + (aValider.length > 1 ? "ces sujets" : "ce sujet") + "</button></li>");
     }
     if (incomplets.length) {
@@ -317,7 +317,7 @@
     var badges = '<span class="badge">' + esc(nomSection(s.sec)) + "</span>";
     if (s.jourPrevu && document.getElementById("f-statut").value === "prochains") badges = '<span class="badge next">' + esc(s.jourPrevu) + "</span>" + badges;
     else if (s.prochain) badges += '<span class="badge next">Prochain</span>';
-    if (e.validation === "a_valider") badges += '<span class="badge warn">🔍 À valider</span>';
+    if (e.validation === "a_valider") badges += '<span class="badge warn">À valider</span>';
     if (e.statut === "publie") badges += '<span class="badge ok">Publié' + (e.edition ? " le " + esc(fmtDate(e.edition)) : "") + "</span>";
     if (s.manque.length && e.statut === "a_traiter") badges += '<span class="badge inc">Incomplet · ' + esc(s.manque.join(", ")) + "</span>";
 
@@ -354,10 +354,10 @@
     return '<details class="sj" data-id="' + esc(e.id) + '"><summary><div class="badges">' + badges + '</div><div class="titre">' + typo(e.titre) +
       '</div></summary><div class="corps">' + corps +
       '<div class="meta">' + meta + '<div class="actions">' +
-      (e.validation === "a_valider" && e.statut === "a_traiter" ? '<button type="button" class="btn btn-valider" data-action="valider" data-id="' + esc(e.id) + '">✓ Valider ce sujet</button>' : "") +
-      (e.statut === "a_traiter" && s.sec.cle !== "priorite_absolue" && !s.prochain && cibleMonter(s) ? '<button type="button" class="btn btn-prio" data-action="monter" data-id="' + esc(e.id) + '">⬆ Passer au prochain tour · ' + esc(nomCourt(cibleMonter(s))) + " · " + esc(prochaineEdition(cibleMonter(s).cle)) + "</button>" : "") +
+      (e.validation === "a_valider" && e.statut === "a_traiter" ? '<button type="button" class="btn btn-valider" data-action="valider" data-id="' + esc(e.id) + '">Valider ce sujet</button>' : "") +
+      (e.statut === "a_traiter" && s.sec.cle !== "priorite_absolue" && !s.prochain && cibleMonter(s) ? '<button type="button" class="btn btn-prio" data-action="monter" data-id="' + esc(e.id) + '">Passer au prochain tour · ' + esc(nomCourt(cibleMonter(s))) + " · " + esc(prochaineEdition(cibleMonter(s).cle)) + "</button>" : "") +
       (e.statut === "a_traiter" && s.sec.cle === "priorite_absolue" && sectionOrigine(e.id) ? '<button type="button" class="btn" data-action="deprioriser" data-id="' + esc(e.id) + '">Retirer de la priorité</button>' : "") +
-      (e.statut === "a_traiter" ? '<button type="button" class="btn btn-retirer" data-action="retirer" data-id="' + esc(e.id) + '">✕ Retirer ce sujet</button>' : "") +
+      (e.statut === "a_traiter" ? '<button type="button" class="btn btn-retirer" data-action="retirer" data-id="' + esc(e.id) + '">Retirer ce sujet</button>' : "") +
       "</div></div></div></details>";
   }
 

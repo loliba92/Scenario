@@ -44,6 +44,50 @@ Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-28 au 2026-12-25 
 - Faites de même pour les pages principales « détectées, non indexées » (guide pédagogique, par exemple).
 - Relisez les recommandations des agents avant de valider tout changement de titres ou de contenu.
 
+## Conclusions des agents — 28 décembre 2026 : état de toutes les éditions ; parutions annoncées tout de suite à Google
+
+**Verdict** : 158 éditions vérifiées une à une : 115 indexées, 25 lues mais non retenues, 18 inconnues de Google. Les décryptages récents sont trouvés en quelques heures, les éditions depuis le 24 décembre ne le sont pas encore.
+**Agents** : aucun (mesure directe dans Search Console).
+
+- [Corrigé] **Éditions du jour découvertes lentement** (mesuré (cause probable, non prouvée)) — Exploration rare ; pages d'édition bien plus lourdes que les décryptages (environ 160 Ko contre 18) ; plans du site redonnés à Google une seule fois par jour. **Action** : Pages allégées à environ 33 Ko ; plans du site redonnés après chaque parution (gsc_sync.py --annoncer).
+- [Corrigé] **Heure de parution fausse en hiver** (certain) — Minuit à l'heure d'été était écrit dans la page : la veille au soir pour Google. **Action** : Heure réelle de Paris pour les prochaines éditions.
+- [Vous] **Adresse des éditions sans mot du sujet** (certain (effet non mesuré)) — L'adresse ne contient que la date. **Action** : Décider si les prochaines adresses contiennent les mots du sujet.
+
+À faire par le propriétaire :
+- Demander l'indexation de l'accueil, de /archives.html, puis de l'édition du jour dans Search Console.
+
+Ce que l'on ne sait pas encore :
+- Si les décryptages indexés très vite l'ont été après une demande manuelle.
+
+Prochain contrôle : 2027-01-04.
+
+## Conclusions des agents — 28 décembre 2026 : exploration en reprise partielle ; dossiers mieux reliés entre eux, répétitions retirées
+
+**Verdict** : Rapport critique par son seuil (4 éditions de plus de 7 jours inconnues), mais aucun défaut trouvé sur ces pages. L'exploration reprend en partie : 13 pages inspectées lues entre le 21 et le 24 décembre, éditions des 10, 11 et 12 désormais indexées. L'accueil, Éditions et L'actualité n'ont pas été relus depuis les 11, 9 et 7 décembre : Google n'a pas encore vu leur nouvelle présentation. Le point corrigé concerne les dossiers : 14 sur 22 n'étaient cités par aucun autre dossier, dont les deux que Google a écartés.
+**Agents** : gsc-expert, seo-technical, seo-sitemap, seo-content.
+
+- [Vous] **Éditions des 8, 9, 19 et 20 décembre inconnues de Google** (mesuré (cause probable, non prouvée)) — Exploration rare. Pages en ligne, présentes dans le plan du site, liées depuis l'accueil et Éditions, sans différence trouvée avec leurs voisines indexées. **Action** : Demander l'indexation dans Search Console.
+- [À faire] **Dossiers « Énergie et nucléaire » et « Musique » lus mais non indexés** (mesuré (cause non prouvée)) — Google les a lus les 17 et 18 décembre, avec environ 6 actualités chacun ; ils en ont maintenant 15 et 16. Des dossiers aussi courts sont indexés : la longueur n'explique pas tout. **Action** : Pages améliorées (voir ci-dessous) ; demander l'indexation, puis vérifier au prochain contrôle.
+- [Corrigé] **Quatorze dossiers cités par aucun autre dossier** (certain (mesuré)) — Le bas de page proposait toujours les huit dossiers les plus fournis. **Action** : dossiers.py : chaque dossier est maintenant cité par au moins quatre autres.
+- [Corrigé] **Même nouvelle répétée le même jour dans un dossier** (certain (mesuré)) — Les fiches sorties de l'actualité échappaient à la recherche de doublons (mort de Frankie Valli racontée trois fois). **Action** : dossiers.py : 12 répétitions retirées ; bilans révisés et étapes d'un autre jour conservés.
+- [Corrigé] **Descriptions des dossiers promettant des scénarios absents, ou trop longues** (certain (mesuré)) — Texte unique pour tous les dossiers, coupé parfois au milieu d'un mot. **Action** : 160 caractères au plus, sans mot coupé ; les scénarios ne sont annoncés que si une édition est liée.
+- [Vous] **Trois titres de plus de 82 caractères (8, 15 et 24 décembre)** (certain (mesuré)) — Le générateur garde entiers les titres longs, par choix. **Action** : Non modifié : la règle attend votre décision depuis le 14 décembre. Des titres courts sont proposés dans le journal.
+- [Vous] **Aucun lien de L'actualité vers les dossiers** (certain (code lu)) — Seule la page Météo mène aux 22 dossiers. **Action** : Ajouter une liste « Dossiers » au bas de L'actualité : changement visuel à décider.
+- [Écarté] **Édition du 10 septembre vue 11 fois sans clic** (certain (calcul)) — Trop peu d'affichages pour conclure. **Action** : Rien.
+- [Corrigé] **Page Météo absente du suivi Search Console** (certain (code lu)) — Elle ne figurait pas dans la liste des pages inspectées. **Action** : Ajoutée dans gsc_sync.py.
+
+À faire par le propriétaire :
+- Dans Search Console, demander l'indexation dans cet ordre : /archives.html, l'accueil, les éditions des 20, 19, 9 et 8 décembre, l'édition du jour, puis /dossiers/energie-et-nucleaire.html et /dossiers/musique.html (quota quotidien).
+- Ouvrir Paramètres, puis Statistiques sur l'exploration : relever le nombre de requêtes par jour depuis le 1er décembre.
+- Décider : règle des titres longs, liste des dossiers au bas de L'actualité.
+
+Ce que l'on ne sait pas encore :
+- Cause du ralentissement de l'exploration (statistiques non accessibles par l'API).
+- Si les indexations des 21 et 24 décembre viennent de vos demandes manuelles.
+- Raison exacte du refus des deux dossiers par Google.
+
+Prochain contrôle : 2027-01-04.
+
 ## Conclusions des agents — 21 décembre 2026 : éditions des 8 au 12 décembre inconnues de Google ; aucun défaut du site trouvé
 
 **Verdict** : Rapport critique, mais aucun défaut technique : les éditions des 8 au 12 sont identiques à leurs voisines indexées (canonique, robots, plan du site, liens à un clic depuis l'accueil et Éditions). Google a presque cessé de revenir sur le site depuis le 8 décembre (accueil lu le 11, Éditions le 9) ; les éditions des 13 à 15 semblent indexées grâce à des demandes manuelles. Les éditions du 16 au 20 ont moins de 7 jours selon le retard de Google. Aucune correction de code n'a été jugée utile.
@@ -65,52 +109,6 @@ Ce que l'on ne sait pas encore :
 - État des éditions antérieures au 1er décembre.
 
 Prochain contrôle : 2026-12-28.
-
-## Conclusions des agents — 14 décembre 2026 : pas de blocage ; version anglaise retirée, liens vers /index.html d'origine trouvée
-
-**Verdict** : Aucun problème critique. Les pages anglaises du rapport n'existent plus (version anglaise retirée en décembre) : elles expliquent une part des impressions en baisse. L'adresse /index.html est découverte par des liens internes : l'origine est trouvée (gabarits hebdo et suivi, et le menu du bas assets/bottom-nav.js) ; les gabarits sont corrigés. Le titre de 87 caractères de l'édition du 8 décembre vient d'une règle du générateur qui garde en entier les titres de 60 à 90 caractères ; la règle est à arbitrer par le propriétaire.
-**Agents** : gsc-expert, seo-technical, seo-content.
-
-- [Corrigé] **Pages anglaises du rapport supprimées** (certain (documentation du dépôt)) — La version anglaise a été retirée ; le rapport comptait encore ses adresses. Une relecture des éditions françaises de mêmes dates par seo-content a été écartée (mauvaises pages). **Action** : Le rapport ignore désormais les adresses /en/ dans « sans clic » (gsc_report.py).
-- [Corrigé] **Liens vers /index.html** (certain (code lu)) — hebdo et suivi recopient un gabarit avec ../index.html ; assets/bottom-nav.js (199 pages) pointe aussi vers index.html. **Action** : Gabarit suivi et générateur hebdo corrigés (« / »). bottom-nav.js non modifié : fichier partagé, comportement de l'application installée et onglet anglais à décider.
-- [Vous] **Titre de 87 caractères (édition du 8 décembre)** (certain (mesuré)) — titre_depuis_h1 garde entier un h1 de 71 à 90 caractères, sans la marque ; le rapport signale au-delà de 82. **Action** : Non modifié : choix de règle à faire par le propriétaire (titre court rédigé à part ou titre long). Proposition pour le 8 décembre : « Ukraine-Russie : un accord de paix à Abou Dhabi ? — Scénario ».
-- [Corrigé] **Légende « Agents » illisible dans le rapport** (certain) — Chaîne traitée comme une liste. **Action** : Corrigé dans gsc_report.py.
-
-À faire par le propriétaire :
-- Dans Search Console, demander l'indexation de /archives.html puis de l'édition du jour ; inspecter /archives/2026-11-22.html.
-- Décider de la règle des titres (59 caractères avec la marque, ou titres longs) et du titre de l'édition du 8 décembre.
-- Décider si le menu du bas (bottom-nav.js) doit pointer vers « / » ; confirmer que les récapitulatifs hebdomadaires du 22 novembre au 6 décembre manquants étaient voulus.
-
-Ce que l'on ne sait pas encore :
-- Date exacte du retrait de l'anglais et part de la baisse qui lui revient.
-- État d'indexation de l'édition du 22 novembre (hors échantillon).
-
-Prochain contrôle : 2026-12-21.
-
-## Conclusions des agents — 7 décembre 2026 : une seule édition ancienne inconnue de Google (22 novembre), sans blocage technique
-
-**Verdict** : L'édition du 22 novembre (15 jours) n'a jamais été traitée par Google, alors que ses voisines des 21 et 23 sont indexées. Rien ne l'explique côté site : même gabarit, canonique correcte, présente dans le plan du site, à un clic de l'accueil et de la page Éditions, aucune consigne de blocage. La cause la plus probable est la rareté des explorations d'un site jeune. Aucune correction n'est justifiée ; seule une demande d'indexation dans Search Console peut débloquer la situation.
-**Agents** : gsc-expert, seo-technical, seo-sitemap.
-
-- [Vous] **Édition du 22 novembre inconnue de Google (« Google ne reconnaît pas cette URL »)** (mesuré ; cause probable, non prouvée) — Aucun défaut relevé : balises, canonique, plan du site, liens internes et poids identiques aux éditions voisines indexées. Exploration rare d'un site jeune et peu cité. **Action** : Demande d'indexation dans Search Console (édition figée, rien à modifier sur la page).
-- [Écarté] **Édition du 5 décembre inconnue de Google** (mesuré) — Publiée il y a deux jours : délai normal. **Action** : Rien ; à revérifier au prochain contrôle.
-- [Écarté] **Plan du site : « 0 page indexée » dans le champ de l'API** (faible) — Ce champ ne correspond pas aux 24 éditions que l'inspection d'adresses donne comme indexées ; les plans sont lus sans erreur (279 et 4 adresses). **Action** : Se fier à l'inspection d'adresses, pas à ce compteur.
-- [À faire] **Dates lastmod et lignes changefreq/priority du plan du site** (moyenne) — Quelques dates anglaises ou de pages vivantes ne suivent pas la vraie modification ; changefreq et priority sont ignorés par Google. **Action** : Non modifié : gain nul pour l'indexation, risque de brouiller le plan que Google lit sans erreur. À décider avec le propriétaire.
-- [À faire] **Liens vers /index.html dans les gabarits hebdo et suivi** (certain) — Déjà signalé le 16 novembre ; l'accueil n'en contient aucun et sa canonique est correcte. **Action** : Impact faible, pages à venir seulement ; non traité ce jour.
-- [Vous] **Liens « Sources » en redirection temporaire (Google) sur les éditions des 12, 22 et 25 novembre** (certain (pages relues)) — Adresses de redirection du moteur de recherche recopiées au lieu de l'adresse réelle ; les éditions du 1er au 6 décembre n'en contiennent plus. **Action** : Éditions figées : non modifiées. Sans lien avec l'absence d'indexation.
-- [Vous] **Aucun récapitulatif hebdomadaire depuis le 15 novembre** (mesuré (cause inconnue)) — Dernier fichier hebdo/2026-11-15.html ; arrêt voulu ou panne du workflow hebdo.yml, non vérifié. **Action** : À confirmer par le propriétaire avant toute relance.
-- [Vous] **/archives.html non relue par Google depuis le 17 novembre** (mesuré) — Google n'a pas vu le lien vers l'édition du 22 novembre placé sur cette page. **Action** : Demander l'indexation de /archives.html en premier.
-
-À faire par le propriétaire :
-- Dans Search Console, demander l'indexation de /archives.html, puis de /archives/2026-11-22.html, puis de l'édition du jour.
-- Dire si les récapitulatifs hebdomadaires sont arrêtés volontairement depuis le 15 novembre.
-- Décider si le plan du site doit être allégé (changefreq, priority) et ses dates alignées.
-
-Ce que l'on ne sait pas encore :
-- Pourquoi Google a ignoré uniquement le 22 novembre parmi ses voisines.
-- Effet du titre et de la description de l'accueil (décision du 23 novembre toujours ouverte).
-
-Prochain contrôle : 2026-12-14.
 
 ## Requêtes principales
 

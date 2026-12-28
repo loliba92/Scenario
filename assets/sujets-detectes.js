@@ -88,7 +88,7 @@
     var el = document.getElementById("panne");
     if (panne.length) {
       el.hidden = false;
-      el.innerHTML = "<b>" + plur(panne.length, "source muette") + "</b> sur " + (src.configurees || "?") + " : " + esc(panne.join(", ")) + ".";
+      el.innerHTML = "<b>" + plur(panne.length, "source muette", "sources muettes") + "</b> sur " + (src.configurees || "?") + " : " + esc(panne.join(", ")) + ".";
     }
   }
 
@@ -166,7 +166,7 @@
     h += '<div class="f"><h3>Note détaillée</h3>' + barres(c.score) + '</div>';
     var recent = fmtRecent(c.date_la_plus_recente);
     if (recent) h += '<div class="f"><h3>Dernier article</h3><p>' + esc(recent) + '</p></div>';
-    if (retenu) h += '<a class="btn-file" href="file-sujets.html">Voir dans la file de sujets →</a>';
+    if (retenu) h += '<a class="btn-file" href="file-sujets.html">Voir dans la file de sujets</a>';
     return h + '</div></details>';
   }
 
@@ -192,7 +192,7 @@
     var ecart = ok.filter(function (c) { return c.decision !== "ajouté"; });
     var h = "";
     if (ret.length) h += '<h2 class="groupe">Retenus pour la file (' + ret.length + ')</h2>' + ret.map(carte).join("");
-    if (ecart.length) h += '<h2 class="groupe">Écartés (' + ecart.length + ') — du mieux noté au moins bien noté</h2>' + ecart.map(carte).join("");
+    if (ecart.length) h += '<h2 class="groupe">Écartés (' + ecart.length + '), du mieux noté au moins bien noté</h2>' + ecart.map(carte).join("");
     liste.innerHTML = h;
   }
 

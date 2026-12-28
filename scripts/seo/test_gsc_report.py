@@ -155,12 +155,15 @@ class TestConclusions(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
+    def test_ponctuation_jamais_en_debut_de_ligne(self):
+        self.assertEqual(r._code("a ; b « c » ?"), "a\u00a0; b «\u00a0c\u00a0»\u00a0?")
+
     def test_rendu_page_et_texte(self):
         A = r.analyser(self.root / "d", AUJOURDHUI, self.root)
         page = r.rendre_html(A, "{{CONTENT}}")
         for morceau in ("Conclusions des agents", "Audit du 11 octobre 2026", "Pas de blocage technique.", "Corrigé", "Vous", "Maillage",
                         "25 octobre 2026", "Erreur serveur ?", "À faire par vous"):
-            self.assertIn(morceau, page)
+            self.assertIn(morceau, page.replace("\u00a0", " "))
         md = r.rendre_md(A)
         self.assertIn("## Conclusions des agents — 11 octobre 2026", md)
         self.assertIn("[Corrigé] **Maillage**", md)

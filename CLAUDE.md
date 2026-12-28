@@ -38,6 +38,8 @@ Toute modification visuelle se vérifie à l'écran avant de la livrer, pas seul
 - Une seule police (Archivo), des filets, pas de cadres, d'émojis, de pictogrammes, de flèches (seule exception : la barre du bas sur téléphone, un dessin au trait et son libellé) ni de visuel de remplacement ; titres de section dans la couleur du texte, ocre pour les petits libellés.
 - `index.html` garde le gabarit des éditions, inactif, dans `<template id="gabarit-editions">` : ne pas le retirer. Refaire l'accueil sans refaire d'édition : `python3 scripts/edition/refaire_accueil.py`.
 - Jamais de petite photo étirée, ni de grand vide entre deux colonnes ou sous un article (retours du propriétaire) : mesurer le blanc sous chaque texte, photos chargées, avant de montrer une image.
+- Accueil : deux panneaux jamais mélangés, L'actualité (avec la météo, « On rembobine » et le quiz), puis Scénarios précédents ; aucune ligne étirée pour combler une hauteur (retours du 28 décembre 2026).
+- Pages privées (`dashboard.html`, `seo.html`, `file-sujets.html`, `sujets-detectes.html`) : même présentation ; `assets/prive.css` complète la feuille commune pour les trois dernières.
 - `archives.html` et `glossaire.html` sont lus par la recherche et plusieurs programmes : après toute retouche de leur structure, essayer une recherche (« retraite » doit trouver des scénarios).
 - Récap de la semaine (`hebdo/`, `scripts/hebdo/generate_weekly_recap.py`) : même présentation ; chaque sujet raconté une seule fois (photo, titre, un ou deux faits, le scénario le plus probable). Les récaps d'avant le 27 décembre 2026 gardent l'ancien style.
 - Revue de presse : seuls les articles vérifiés (`verifie`, `source_links.article_verifie`) sont publiés.
