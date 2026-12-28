@@ -3,14 +3,32 @@
   "h1": "Argentine : le FMI peut-il éviter un nouveau défaut ?",
   "question_text": "Milei peut-il tenir ses réformes jusqu'aux élections sans que l'Argentine fasse défaut sur sa dette ?",
   "section_title": "Réserves négatives, FMI sous tension : quel scénario pour l'Argentine ?",
-  "intertitres": [{"avant": 2, "titre": "Le risque pays grimpe à 850 points"}, {"avant": 3, "titre": "L'inflation retombe à 35 %"}, {"avant": 4, "titre": "Les Argentins votent le 26 octobre"}],
+  "intertitres": [
+    {
+      "avant": 4,
+      "titre": "Le risque pays grimpe à 850 points"
+    },
+    {
+      "avant": 6,
+      "titre": "L'inflation retombe à 35 %"
+    },
+    {
+      "avant": 8,
+      "titre": "Les Argentins votent le 26 octobre"
+    }
+  ],
   "dek": [
-    "Le 15 septembre 2026, le Fonds monétaire international a décaissé une nouvelle tranche de <strong>4 milliards de dollars</strong> en faveur de l'Argentine, dans le cadre du programme de 20 milliards signé en avril avec le président <strong>Javier Milei</strong>, arrivé au pouvoir fin 2023 avec un programme d'austérité. Ce versement aurait dû rassurer les marchés. Il a plutôt ravivé une inquiétude plus ancienne : les réserves nettes de la banque centrale argentine (BCRA<a class=\"lex-ref\" href=\"#lex-bcra\" aria-label=\"Voir la définition dans le lexique\">*</a>) restent négatives d'environ <strong>8 milliards de dollars</strong>, malgré cet apport d'argent frais.",
-    "Un pays peut recevoir l'aide du FMI et voir malgré tout ses réserves se dégrader, parce qu'une grande partie de cet argent sert à honorer des engagements déjà pris — des swaps de change<a class=\"lex-ref\" href=\"#lex-swap-de-change\" aria-label=\"Voir la définition dans le lexique\">*</a> avec d'autres banques centrales, notamment chinoise — plutôt qu'à reconstituer un vrai coussin de devises disponible. En juin 2026, ces mêmes réserves nettes s'établissaient à -3 milliards de dollars. La dégradation, en trois mois, dépasse donc les 5 milliards de dollars, alors même que le programme FMI est censé stabiliser la situation.",
-    "Le risque pays argentin, mesuré par l'indice EMBI+<a class=\"lex-ref\" href=\"#lex-embi\" aria-label=\"Voir la définition dans le lexique\">*</a>, a suivi cette dégradation : il atteint désormais <strong>environ 850 points</strong> le 14 septembre 2026, en hausse constante depuis le mois d'août. Concrètement, plus cet indice grimpe, plus il coûte cher à l'État argentin d'emprunter de nouveau sur les marchés internationaux — un cercle qui se referme sur lui-même si la confiance des investisseurs continue de s'éroder, puisqu'un coût d'emprunt plus élevé complique encore la reconstitution des réserves.",
-    "Le paradoxe est là : sur un autre plan, le programme de Javier Milei tient ses promesses. L'inflation annuelle est retombée à <strong>environ 35 %</strong> fin août 2026, contre plus de 200 % au pic de la crise en 2024 — une baisse spectaculaire que le gouvernement met en avant comme la preuve que l'austérité fonctionne. Pendant ce temps, le front des réserves se dégrade en parallèle : deux indicateurs qui, d'ordinaire, évoluent dans le même sens quand un programme de stabilisation réussit, mais qui divergent nettement ici.",
-    "Le calendrier politique complique la donne. Des élections législatives de mi-mandat sont prévues le 26 octobre 2026. Le gouvernement a donc intérêt à éviter tout ajustement brutal — une dévaluation du peso, une nouvelle coupe budgétaire visible — avant ce scrutin, alors même que les réserves négatives poussent en sens inverse vers une action rapide pour rassurer les marchés et le FMI lui-même. Un précédent pèse sur les esprits : en 2023, un ajustement tardif et mal préparé avait déclenché un accès de fièvre sur le peso, en pleine campagne électorale, laissant un souvenir amer dans l'équipe économique actuelle.",
-    "Le FMI, de son côté, a construit son programme autour de conditions précises sur le niveau des réserves nettes. Une prochaine tranche est attendue en décembre 2026, mais son montant exact n'a pas encore été confirmé publiquement — un flou que les marchés surveillent de près, puisqu'un décaissement réduit ou repoussé serait immédiatement lu comme un signal d'alarme sur la trajectoire du programme argentin. Le FMI a déjà, par le passé, ajusté ses propres exigences en cours de programme quand la conjoncture politique locale rendait un objectif intenable — une flexibilité qui joue aujourd'hui à la fois pour et contre l'Argentine, selon l'angle depuis lequel on regarde ce précédent."
+    "Le 15 septembre 2026, le Fonds monétaire international a décaissé une nouvelle tranche de <strong>4 milliards de dollars</strong> en faveur de l'Argentine, dans le cadre du programme de 20 milliards signé en avril avec le président <strong>Javier Milei</strong>, arrivé au pouvoir fin 2023 avec un programme d'austérité. Ce versement aurait dû rassurer les marchés.",
+    "Il a plutôt ravivé une inquiétude plus ancienne : les réserves nettes de la banque centrale argentine (BCRA<a class=\"lex-ref\" href=\"#lex-bcra\" aria-label=\"Voir la définition dans le lexique\">*</a>) restent négatives d'environ <strong>8 milliards de dollars</strong>, malgré cet apport d'argent frais.",
+    "Un pays peut recevoir l'aide du FMI et voir malgré tout ses réserves se dégrader, parce qu'une grande partie de cet argent sert à honorer des engagements déjà pris — des swaps de change<a class=\"lex-ref\" href=\"#lex-swap-de-change\" aria-label=\"Voir la définition dans le lexique\">*</a> avec d'autres banques centrales, notamment chinoise — plutôt qu'à reconstituer un vrai coussin de devises disponible. En juin 2026, ces mêmes réserves nettes s'établissaient à -3 milliards de dollars.",
+    "La dégradation, en trois mois, dépasse donc les 5 milliards de dollars, alors même que le programme FMI est censé stabiliser la situation.",
+    "Le risque pays argentin, mesuré par l'indice EMBI+<a class=\"lex-ref\" href=\"#lex-embi\" aria-label=\"Voir la définition dans le lexique\">*</a>, a suivi cette dégradation : il atteint désormais <strong>environ 850 points</strong> le 14 septembre 2026, en hausse constante depuis le mois d'août.",
+    "Concrètement, plus cet indice grimpe, plus il coûte cher à l'État argentin d'emprunter de nouveau sur les marchés internationaux — un cercle qui se referme sur lui-même si la confiance des investisseurs continue de s'éroder, puisqu'un coût d'emprunt plus élevé complique encore la reconstitution des réserves.",
+    "Le paradoxe est là : sur un autre plan, le programme de Javier Milei tient ses promesses. L'inflation annuelle est retombée à <strong>environ 35 %</strong> fin août 2026, contre plus de 200 % au pic de la crise en 2024 — une baisse spectaculaire que le gouvernement met en avant comme la preuve que l'austérité fonctionne.",
+    "Pendant ce temps, le front des réserves se dégrade en parallèle : deux indicateurs qui, d'ordinaire, évoluent dans le même sens quand un programme de stabilisation réussit, mais qui divergent nettement ici.",
+    "Le calendrier politique complique la donne. Des élections législatives de mi-mandat sont prévues le 26 octobre 2026. Le gouvernement a donc intérêt à éviter tout ajustement brutal — une dévaluation du peso, une nouvelle coupe budgétaire visible — avant ce scrutin, alors même que les réserves négatives poussent en sens inverse vers une action rapide pour rassurer les marchés et le FMI lui-même.",
+    "Un précédent pèse sur les esprits : en 2023, un ajustement tardif et mal préparé avait déclenché un accès de fièvre sur le peso, en pleine campagne électorale, laissant un souvenir amer dans l'équipe économique actuelle.",
+    "Le FMI, de son côté, a construit son programme autour de conditions précises sur le niveau des réserves nettes. Une prochaine tranche est attendue en décembre 2026, mais son montant exact n'a pas encore été confirmé publiquement — un flou que les marchés surveillent de près, puisqu'un décaissement réduit ou repoussé serait immédiatement lu comme un signal d'alarme sur la trajectoire du programme argentin."
   ],
   "enjeu_en_clair": {
     "lead": "L'Argentine reçoit de l'argent, mais ses réserves continuent de baisser.",
@@ -20,7 +38,7 @@
     {
       "lead": "Un pays peut recevoir des milliards du FMI et voir ses réserves nettes rester négatives, si cet argent sert surtout à honorer des engagements déjà pris.",
       "text": "Les réserves nettes ne comptent que les devises vraiment disponibles, une fois soustraits les engagements comme les swaps de change avec d'autres banques centrales. L'Argentine a beaucoup utilisé ce mécanisme avec la Chine ces dernières années. Résultat : les réserves brutes peuvent sembler correctes, alors que les réserves nettes, le vrai coussin de sécurité, restent dans le rouge.",
-      "apres_dek_index": 1
+      "apres_dek_index": 3
     }
   ],
   "list_box": null,
