@@ -1461,7 +1461,7 @@ def build_dernier_scenario(article, theme_link_base=None):
 
 
 # Deux façons de revenir sur l'actualité (demande du propriétaire, 24 décembre 2026).
-JEUX = ('<div class="home-jeux"><a href="actualite.html?rembobine=1"><strong>On rembobine</strong><small>La semaine</small></a>'
+JEUX = ('<div class="home-jeux"><a href="actualite.html?rembobine=1"><strong>On rembobine</strong><small>L’actualité, jour par jour</small></a>'
         '<a href="quiz.html"><strong>Le quiz</strong><small>10 questions</small></a></div>')
 
 
