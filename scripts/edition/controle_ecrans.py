@@ -87,8 +87,8 @@ def controler(accueil: str, fil: str, climat: str) -> list[str]:
         ecarts.append("Note du jour différente selon l'écran : " + ", ".join(f"{k} {v}" for k, v in connues.items()))
     if cartes and dernier and notes["Météo"] is not None and notes["accueil"] is None:
         ecarts.append("Accueil : la note du jour est introuvable")
-    par_domaine = {texte(n): ("🌤️" if 'class="brume"' in i else i, int(g)) for n, i, g in re.findall(
-        r'<a class="mh-t"[^>]*><strong>(.*?)</strong><span class="mh-i"[^>]*>(.*?)</span><b>(\d+)<', accueil, re.S)}
+    par_domaine = {texte(n): (i, int(g)) for n, i, g in re.findall(
+        r'<a class="mh-t"[^>]*><strong>(.*?)</strong><span class="mh-i"[^>]*data-temps="([^"]*)".*?<b>(\d+)<', accueil, re.S)}
     for d in dernier.get("d") or []:
         if len(d) > 2 and d[0] in par_domaine and par_domaine[d[0]][1] != d[2]:
             ecarts.append(f"Note « {d[0]} » : {par_domaine[d[0]][1]} à l'accueil, {d[2]} dans On rembobine")

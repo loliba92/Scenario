@@ -1,0 +1,197 @@
+/* Présentation « journal » (28 décembre 2026) : une police, des filets, aucune boîte. Claire ou sombre selon le réglage de l'appareil.
+   Feuille commune des pages vivantes : la balise <html class="journal"> l'active. Les éditions déjà parues gardent leur propre style. */
+@font-face{font-family:Archivo;src:url(polices/archivo-ext.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Archivo;src:url(polices/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Fraunces;src:url(polices/fraunces-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Fraunces;src:url(polices/fraunces-500-italique.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+
+:root{color-scheme:light dark;--fond:#fff;--encre:#121212;--gris:#595959;--fin:#d8d8d8;--ocre:#99600b;--trait:#b8781a;--autre:#9b9b9b;--police:Archivo,"Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--fond:#151515;--encre:#f3f3f1;--gris:#aaaaa6;--fin:#373737;--ocre:#dfaa55;--trait:#dfaa55;--autre:#858585}}
+
+/* ---------- Socle ---------- */
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{background:var(--fond);color:var(--encre);font:400 16px/1.42 var(--police);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none;padding:0}
+img{display:block;width:100%;object-fit:cover}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+[hidden]{display:none!important}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--trait);outline-offset:3px}
+.wrap{max-width:1060px;margin:auto;padding:0 20px}
+h1,h2,h3{font-stretch:75%;text-wrap:balance}
+h2,h2.section-label,.section-title{font-weight:800;font-size:28px;line-height:1.1}
+.suite{font-weight:700;text-decoration:underline;text-decoration-color:var(--trait);text-decoration-thickness:2px;text-underline-offset:5px;display:inline-block;padding:9px 0}
+
+/* ---------- En-tête et menu du haut ---------- */
+.masthead{padding-top:env(safe-area-inset-top,0px)}
+.masthead .brand{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0 10px;border-bottom:3px solid var(--encre)}
+.brand-row{display:flex;align-items:center;flex:none}
+.brand-mark{width:36px;margin:-4px 4px 0 -8px}
+.wordmark{font:700 26px/1 Fraunces,Georgia,serif}
+.wordmark span{color:var(--ocre)}
+.edition{color:var(--gris);font-size:13px;line-height:1.3;text-align:right;text-wrap:balance}
+nav.topnav svg{display:none}
+nav.topnav .wrap{display:flex;flex-wrap:wrap;gap:0 24px;font-weight:600}
+nav.topnav .wrap>a{padding:12px 0}
+nav.topnav .wrap>a[aria-current]{box-shadow:inset 0 -3px var(--trait)}
+
+/* Bandeau du récap de la semaine */
+.weekly-banner-inner{display:flex;align-items:center;gap:12px}
+.weekly-banner-link{flex:1;font-weight:600;font-size:15px;line-height:1.3;padding:11px 0;text-decoration:underline;text-decoration-color:var(--trait);text-underline-offset:3px}
+.weekly-banner-link svg,.weekly-banner-cta{display:none}
+.weekly-banner-close{width:44px;height:44px;display:grid;place-items:center;margin-right:-12px;color:var(--gris)}
+
+/* ---------- Accueil : le scénario du jour ---------- */
+.home-h1 h1{font-weight:400;font-stretch:100%;font-size:16px;line-height:1.35;color:var(--gris);padding:11px 0 13px}
+.hs-une{padding-bottom:18px;position:relative}
+.hs-une::after{content:"";position:absolute;inset:auto 20px 0;border-bottom:1px solid var(--encre)}
+.hs-img img{aspect-ratio:16/9;margin-bottom:14px}
+.hs-titre{font-weight:800;font-size:clamp(36px,11vw,43px);line-height:1;letter-spacing:-.2px;margin-bottom:10px;overflow-wrap:break-word}
+.hs-q{font-size:clamp(17px,4.6vw,18px);line-height:1.38}
+.eventail{display:block;width:100%;margin:12px 0 4px}
+.eventail path{fill:none;stroke-width:1.7;stroke:var(--autre)}
+.eventail .ev-r{stroke:var(--trait)}
+.eventail text{font:600 17px var(--police);fill:var(--gris)}
+.eventail text.ev-r{font-weight:800;font-size:20px;fill:var(--encre);stroke:none}
+.hs-actions{display:flex;flex-wrap:wrap;gap:0 24px}
+
+/* ---------- Accueil : l'actualité ---------- */
+.home-duo,.home-prec,.matieres,.editions-mois,.related-articles{padding-top:22px}
+.editions-mois{padding-top:0}
+.ac-home .wrap,.mh .wrap{padding:0;max-width:none}
+.ach-liste li{border-top:1px solid var(--fin);padding:14px 0}
+.ach-liste li:first-child{border:0;padding-top:12px}
+.ach-liste a{display:block}
+.ach-liste a.suite{display:inline-block}
+.ach-tag{color:var(--ocre);font-weight:700;font-size:14px;display:block;margin-bottom:2px}
+.ach-titre{display:block;font-weight:700;font-stretch:75%;font-size:22px;line-height:1.12;text-wrap:balance}
+.ach-resume{display:none;color:var(--gris);font-size:15px;margin-top:5px}
+.ach-sc{display:block;color:var(--gris);font-size:14px;margin-top:4px}
+.ach-dl,.ach-dec{font-size:15px;color:var(--encre);padding:6px 0 0}
+.nw-fig{--cx:50%;--cy:42%}
+.nw-fig img{aspect-ratio:1}
+.nw-fig figcaption{color:var(--gris);font-size:12px;line-height:1.25;padding-top:4px;text-wrap:balance}
+.ach-liste a:has(>.nw-fig){display:grid;grid-template-columns:minmax(0,1fr) 104px;column-gap:14px;grid-auto-rows:min-content}
+.ach-liste a:has(>.nw-fig)>*{grid-column:1}
+.ach-liste a:has(>.nw-fig)>.nw-fig{grid-column:2;grid-row:1/9}
+.ach-liste li:first-child .ach-titre{font-size:29px;line-height:1.06}
+.ach-liste li:first-child .ach-resume{display:block}
+.ach-liste li:first-child a:has(>.nw-fig:not(.petite)){display:block}
+.ach-liste li:first-child .nw-fig:not(.petite){margin-bottom:8px}
+.ach-liste li:first-child .nw-fig:not(.petite) img{aspect-ratio:3/2}
+.home-jeux{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--encre);border-bottom:1px solid var(--encre);margin-top:12px}
+.home-jeux a{padding:12px 0}
+.home-jeux a+a{border-left:1px solid var(--fin);padding-left:18px}
+.home-jeux strong{display:block;font-weight:800;font-stretch:75%;font-size:22px;line-height:1.15}
+.home-jeux small{color:var(--gris);font-size:15px}
+.home-cote{display:flex;flex-direction:column}
+.home-cote .home-jeux{order:-1}
+
+/* ---------- Accueil : la météo de l'actu ---------- */
+.mh{padding-top:22px}
+.mh-gen{padding:2px 0 10px}
+.mh-gen b{font-weight:700}
+.mh-l{border-bottom:1px solid var(--fin);margin-bottom:4px}
+.mh-t{display:grid;grid-template-columns:minmax(0,1fr) 34px 88px 48px;align-items:center;border-top:1px solid var(--fin);min-height:46px}
+.mh-t strong{font-weight:400}
+.mh-i svg{width:28px;height:28px;display:block}
+.mh-t em{font-style:normal;color:var(--gris)}
+.mh-t b{text-align:right;font-weight:800;font-stretch:75%;font-size:23px}
+.mh-t b i{font:500 14px var(--police)!important;font-stretch:100%!important;color:var(--gris);opacity:1!important}
+.mh-gen b i{font:inherit!important;opacity:1!important}
+
+/* ---------- Accueil : scénarios précédents, mois, matières ---------- */
+.hp-liste,.related-articles-list{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px;padding:12px 0 6px}
+.hp-liste img,.related-articles-image{aspect-ratio:3/2;margin-bottom:8px}
+.hp-m,.related-articles-date{color:var(--gris);font-size:14px;display:block}
+.hp-t,.related-articles-title{font-weight:700;font-stretch:75%;font-size:clamp(16px,4.9vw,20px);line-height:1.12;display:block;overflow-wrap:break-word}
+.editions-mois summary{list-style:none;cursor:pointer}
+.editions-mois summary::-webkit-details-marker{display:none}
+.editions-mois-list a{display:grid;grid-template-columns:66px minmax(0,1fr);padding:10px 0;border-top:1px solid var(--fin)}
+.editions-mois-date{color:var(--gris)}
+.matiere-tiles{display:flex;flex-wrap:wrap;gap:0 24px;padding-top:6px}
+.matiere-tile{display:block;padding:10px 0;font-weight:600}
+.matiere-tile svg{display:none}
+
+/* ---------- Nous suivre et pied de page ---------- */
+.share-block{margin-top:28px}
+.share-block .wrap::before{content:"";display:block;border-top:3px solid var(--encre);margin-bottom:18px}
+.share-block .section-label,.share-block svg{display:none}
+.share-row{display:flex;flex-wrap:wrap;gap:0 20px}
+.share-row>*,.share-cafe a{display:block;padding:9px 0;font-weight:600;text-align:left}
+footer .footer-bottom{border-top:1px solid var(--fin);margin-top:10px;padding:14px 0 26px}
+.devise-footer{font:italic 500 20px Fraunces,Georgia,serif;color:var(--ocre)}
+.legal-links{display:flex;flex-wrap:wrap;gap:0 20px;font-size:14px;color:var(--gris);padding-top:4px}
+.legal-links-label{width:100%;padding-top:4px}
+.legal-links a{padding:8px 0}
+.ach-liste a:hover .ach-titre,.hp-liste a:hover .hp-t,.hs-titre a:hover,.matiere-tile:hover,.share-row>*:hover,.legal-links a:hover,.editions-mois-list a:hover span+span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+
+/* ---------- Barre du bas, menu « Plus », bandeau d'installation (assets/bottom-nav.js, assets/pwa-install.css) ---------- */
+@media (max-width:720px){
+  html.journal.has-bottom-nav body{padding-bottom:calc(66px + var(--bn-safe,0px))}
+  html.journal #bottom-nav{left:0;right:0;bottom:0;height:auto;padding:0 0 var(--bn-safe,0px);gap:0;border:0;border-top:1px solid var(--encre);border-radius:0;background:var(--fond);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;font-family:var(--police)}
+  html.journal #bottom-nav :is(a,button){flex:1 1 auto;height:53px;border-radius:0;border-top:3px solid transparent;margin-top:-1px;padding:0 4px;color:var(--encre)}
+  html.journal #bottom-nav svg{display:none}
+  html.journal #bottom-nav .bn-label{font-size:14px;font-weight:600;letter-spacing:0;overflow:visible}
+  html.journal #bottom-nav :is([aria-current="page"],button[aria-expanded="true"]){color:var(--ocre);border-top-color:var(--trait);background:none}
+  html.journal #bottom-nav.is-open a[aria-current="page"]{color:var(--encre);border-top-color:transparent}
+  html.journal #bottom-nav-sheet{left:0;right:0;bottom:calc(53px + var(--bn-safe,0px));max-height:calc(100dvh - 70px);overflow-y:auto;background:var(--fond);border:0;border-top:3px solid var(--encre);border-radius:0;padding:4px 20px 8px;box-shadow:none;font-family:var(--police)}
+  html.journal #bottom-nav-sheet svg{display:none}
+  html.journal #bottom-nav-sheet a{padding:12px 0;font-size:17px;font-weight:600;color:var(--encre)}
+  html.journal #bottom-nav-sheet a+a{border-top:1px solid var(--fin)}
+  html.journal #bottom-nav-sheet a:active{background:none}
+  html.journal .pwa-install-banner{margin-bottom:calc(66px + var(--bn-safe,0px))}
+}
+html.journal .pwa-install-banner{background:var(--fond);border:1px solid var(--encre);border-top:3px solid var(--encre);border-radius:0;box-shadow:none;font-family:var(--police)}
+html.journal .pwa-install-title{font-family:inherit;font-weight:700;color:var(--encre)}
+html.journal :is(.pwa-install-text,.pwa-install-dismiss){color:var(--gris)}
+html.journal .pwa-install-text strong{color:var(--encre)}
+html.journal .pwa-install-btn{font:700 15px var(--police);letter-spacing:0;text-transform:none;border-radius:0;color:var(--fond);background:var(--encre);border-color:var(--encre)}
+
+@media (min-width:721px) and (max-width:920px){html.journal nav.topnav .wrap{column-gap:12px;font-size:14px}}
+@media (min-width:721px){
+  html.journal nav.topnav .wrap{padding:0 20px;position:relative}
+  html.journal nav.topnav .wrap::after{content:"";position:absolute;inset:auto 20px 0;border-bottom:1px solid var(--fin)}
+  html.journal nav.topnav.menu-court .wrap>a[aria-current]{color:var(--encre)}
+  html.journal nav.topnav.menu-court .wrap .menu-plus{padding:12px 0}
+  html.journal nav.topnav.menu-court .wrap .menu-plus summary{font:inherit;letter-spacing:0;text-transform:none;color:var(--encre);padding:0}
+  html.journal .menu-plus summary::after{content:none}
+  html.journal .menu-plus-l{top:100%;background:var(--fond);border:1px solid var(--encre);border-top:3px solid var(--encre);border-radius:0;box-shadow:none;padding:4px 16px}
+  html.journal nav.topnav.menu-court .menu-plus-l :is(a,button){font:600 16px/1.3 var(--police);color:var(--encre);padding:11px 0}
+  html.journal nav.topnav.menu-court .menu-plus-l :is(a,button)+:is(a,button){border-top:1px solid var(--fin)}
+  html.journal nav.topnav.menu-court .menu-plus-l :is(a,button):hover{color:var(--ocre)}
+}
+
+/* ---------- Ordinateur ---------- */
+@media (min-width:800px){
+  .wrap,html.journal nav.topnav .wrap,html.journal nav.topnav.menu-court .wrap{padding:0 30px}
+  html.journal nav.topnav .wrap::after,.hs-une::after{left:30px;right:30px}
+  .masthead .brand{padding:20px 0 14px}
+  .wordmark{font-size:36px}.brand-mark{width:48px}.edition{font-size:15px}
+  .home-h1 h1{font-size:19px;padding:18px 0}
+  h2,h2.section-label,.section-title{font-size:32px}
+  .hs-une{display:grid;grid-template-columns:1.14fr 1fr;gap:0 36px;padding-bottom:28px}
+  .hs-img{min-height:440px}
+  .hs-img img{height:100%;aspect-ratio:auto;margin:0;max-height:520px}
+  .hs-titre{font-size:clamp(44px,5.3vw,58px)}
+  .hs-q{font-size:20px}
+  .home-duo,.home-prec,.matieres,.related-articles{padding-top:28px}
+  .home-duo-grille{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:46px}
+  /* la nouvelle principale sur toute la largeur, photo à gauche ; les quatre autres dessous, deux par deux */
+  .ach-liste{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 30px;margin-top:2px}
+  .ach-liste li{padding:16px 0}
+  .ach-liste li:first-child{grid-column:1/3;padding:12px 0 20px}
+  .ach-liste li:first-child a:has(>.nw-fig:not(.petite)){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:30px;align-content:start}
+  .ach-liste li:first-child a:has(>.nw-fig:not(.petite))>*{grid-column:2}
+  .ach-liste li:first-child a:has(>.nw-fig:not(.petite))>.nw-fig{grid-column:1;grid-row:1/9;margin:0}
+  .ach-liste li:first-child .ach-titre{font-size:34px}
+  .ach-liste li:first-child .ach-resume{font-size:16px;margin-top:9px}
+  .mh{padding-top:0}.mh-gen{padding:4px 0 11px}
+  .home-cote .home-jeux{order:0;margin-top:26px}
+  .hp-liste{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+  .editions-mois-list{columns:2;column-gap:36px}.editions-mois-list li{break-inside:avoid}
+  .matiere-tiles{flex-wrap:nowrap;justify-content:space-between;gap:14px;border-top:1px solid var(--fin);border-bottom:1px solid var(--fin);margin-top:12px;padding:0}
+  .matiere-tile{padding:13px 0}
+}
+@media print{nav.topnav,.weekly-banner,.home-jeux,.share-block,.hs-actions{display:none}body{background:#fff;color:#000}}

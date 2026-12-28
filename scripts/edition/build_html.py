@@ -27,6 +27,7 @@ Limites connues, assumées pour la Phase 1 (prototype, voir
 Ces limites sont un choix explicite du prototype, pas un oubli — à traiter
 séparément si la Phase 1 est validée.
 """
+import hashlib
 import html
 import unicodedata
 import re
@@ -125,9 +126,12 @@ def extract_shell(index_html_text):
     head = soup.select_one("head")
     if head is None:
         raise ShellError("aucun <head> dans le gabarit source")
-    head_static_tags = [str(t) for t in head.find_all(recursive=False) if not _is_per_day(t)]
+    # Depuis le 28 décembre 2026, l'accueil a sa propre présentation (assets/journal.css) et garde celle des éditions, inactive,
+    # dans <template id="gabarit-editions"> : c'est là que le gabarit se lit.
+    source = head.select_one("template#gabarit-editions") or head
+    head_static_tags = [str(t) for t in source.find_all(recursive=False) if not _is_per_day(t) and t.name not in ("style", "template")]
 
-    style_tag = soup.select_one("style")
+    style_tag = source.select_one("style")
     if style_tag is None:
         raise ShellError("aucun <style> dans le gabarit source")
 
@@ -1269,7 +1273,7 @@ def build_editions_du_mois(articles, lang="fr"):
     return f'''<section class="editions-mois" id="editions-du-mois">
   <div class="wrap">
     <details class="editions-mois-details">
-      <summary><span class="section-label">Les éditions du mois</span><span class="editions-mois-sum">Voir les {len(articles)} éditions des 30 derniers jours</span></summary>
+      <summary><span class="suite">Voir les {len(articles)} éditions des 30 derniers jours</span></summary>
       <ul class="editions-mois-list">
 {items}
       </ul>
@@ -1417,45 +1421,62 @@ def theme_slug_du_domaine(domain):
     return None
 
 
+def eventail(reponse):
+    """La réponse dessinée : vingt traits de 5 % chacun, qui partent ensemble et se séparent entre « oui » et « non »."""
+    mot, pct = reponse["mot"], reponse["pct"]
+    autre = "oui" if mot == "non" else "non"
+    nb = max(1, min(19, round(pct / 5)))
+    haut, pas, y0 = 20 - nb, 4.4, 8
+    bas = y0 + (haut - 1) * pas + 34                 # premier trait de la réponse
+    traits = ""
+    for i in range(20):
+        dep = y0 + 62 + (i - 9.5) * 1.1
+        arr = y0 + i * pas if i < haut else bas + (i - haut) * pas
+        traits += f'<path{"" if i < haut else ' class="ev-r"'} d="M0,{dep:.1f} C115,{dep:.1f} 140,{arr:.1f} 232,{arr:.1f}"/>'
+    ya, yr = y0 + (haut - 1) * pas / 2 + 6, bas + (nb - 1) * pas / 2 + 7
+    return (f'<svg class="eventail" viewBox="0 0 345 136" role="img" aria-label="Notre réponse\u00a0: {mot}, à {pct}\u00a0%">{traits}'
+            f'<text x="243" y="{ya:.0f}">{autre} {100 - pct}\u00a0%</text><text class="ev-r" x="243" y="{yr:.0f}">{mot} {pct}\u00a0%</text></svg>')
+
+
 def build_dernier_scenario(article, theme_link_base=None):
-    """Accueil FR (proposition A, 7 décembre 2026) : « Le dernier scénario ». Image à gauche ; à droite le domaine,
-    le titre, la question à laquelle l'édition répond (24 décembre 2026, à la place des barres de probabilité), et « Lire le scénario ».
-    Garde la balise <section class="featured-article"> : les encadrés de l'accueil s'y repèrent."""
+    """Accueil FR : le scénario du jour. L'image, le titre, la question à laquelle l'édition répond et notre réponse dessinée
+    (28 décembre 2026). Garde la balise <section class="featured-article"> : les encadrés de l'accueil s'y repèrent."""
     lien = f'archives/{article.get("edition_id", article["date_str"])}.html'
-    meta = (display_domain(article["domain"]) + " · " if article.get("domain") else "") + _format_date_short(article["date_str"], "fr")
-    q = article.get("problematique")
-    entier = mots_entiers
-    question = (f'\n      <div class="hs-q"><p class="hs-q-lab">Ce qu’on cherche à comprendre</p><p>{entier(fr_typo(q))}</p></div>'
-                if q else "")
-    r = article.get("reponse")
-    if q and r:      # la question et notre réponse, avant tout le reste (26 décembre 2026)
-        question = (f'\n      <div class="hs-q"><p>{entier(fr_typo(q))}</p>'
-                    f'<p class="hs-rep">Notre réponse&nbsp;: <b>{r["mot"]}, à {r["pct"]}&nbsp;%</b></p></div>')
+    q, r = article.get("problematique"), article.get("reponse")
+    question = f'\n      <p class="hs-q">{mots_entiers(fr_typo(q))}</p>' if q else ""
+    if q and r:
+        question += "\n      " + eventail(r)
     return f'''<section class="featured-article" id="dernier-scenario">
   <div class="wrap hs-une">
     <a class="hs-img" href="{lien}" tabindex="-1" aria-hidden="true"><img src="{article["image_url"]}" alt="" fetchpriority="high"></a>
     <div class="hs-corps">
-      <h2 class="section-label hs-lab">Le dernier scénario</h2>
-      <p class="hs-meta">{meta}</p>
-      <h3 class="hs-titre"><a href="{lien}">{fr_typo(article["title"])}</a></h3>{question}
-      <div class="hs-actions"><a class="hs-cta" href="{lien}">Lire le scénario <span aria-hidden="true">→</span></a><a class="hs-spot" href="https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ" target="_blank" rel="noopener noreferrer" aria-label="Écouter sur Spotify (nouvel onglet)"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg> Écouter sur Spotify</a></div>
+      <h2 class="hs-titre"><a href="{lien}">{mots_entiers(fr_typo(article["title"]))}</a></h2>{question}
+      <div class="hs-actions"><a class="suite" href="{lien}">Lire le scénario</a><a class="suite" href="https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ" target="_blank" rel="noopener noreferrer">Écouter sur Spotify</a></div>
     </div>
   </div>
 </section>'''
 
 
-def build_duo(bloc_actualite, bloc_signaux):
-    """Accueil FR : « L'actualité » et « Calendrier des signaux » l'un sous l'autre (actualité d'abord, signaux dessous).
+# Deux façons de revenir sur l'actualité (demande du propriétaire, 24 décembre 2026).
+JEUX = ('<div class="home-jeux"><a href="actualite.html?rembobine=1"><strong>On rembobine</strong><small>La semaine</small></a>'
+        '<a href="quiz.html"><strong>Le quiz</strong><small>10 questions</small></a></div>')
+
+
+def build_duo(bloc_actualite, bloc_signaux, bloc_meteo=""):
+    """Accueil FR : l'actualité, et à côté (dessous sur téléphone) les signaux, la météo de l'actu, « On rembobine » et le quiz.
     Chaque encadré garde ses repères : ses scripts le remplacent sur place (actualite_diffusion.py, a_venir/accueil.py)."""
-    gauche = bloc_actualite or "<!-- actualite:start -->\n<!-- actualite:end -->"
-    droite = bloc_signaux or "<!-- a-venir:start -->\n<!-- a-venir:end -->"
+    actu = bloc_actualite or "<!-- actualite:start -->\n<!-- actualite:end -->"
+    signaux = bloc_signaux or "<!-- a-venir:start -->\n<!-- a-venir:end -->"
+    meteo = bloc_meteo or "<!-- themes:start -->\n<!-- themes:end -->"
     return f'''<section class="home-duo" aria-label="L'actualité">
   <div class="wrap home-duo-grille">
 <div class="home-duo-col">
-{gauche}
+{actu}
 </div>
-<div class="home-duo-col">
-{droite}
+<div class="home-duo-col home-cote">
+{signaux}
+{meteo}
+{JEUX}
 </div>
   </div>
 </section>'''
@@ -1468,27 +1489,34 @@ def build_precedents(articles):
     cartes = "".join(
         f'''<li><a href="archives/{a.get("edition_id", a["date_str"])}.html"><img src="{a["image_url"]}" alt="" loading="lazy" decoding="async">
       <span class="hp-m">{(MATIERE_SHORT.get(theme_slug_du_domaine(a["domain"])) or display_domain(a["domain"])) + " · " if a.get("domain") else ""}{_format_date_short(a["date_str"], "fr")}</span>
-      <span class="hp-t">{fr_typo(a["title"])}</span></a></li>''' for a in articles)
+      <span class="hp-t">{mots_entiers(fr_typo(a["title"]))}</span></a></li>''' for a in articles)
     return f'''<section class="home-prec" id="dernieres-editions" aria-labelledby="t-prec">
   <div class="wrap">
-    <div class="hp-entete"><h2 class="section-label" id="t-prec">Les scénarios précédents</h2><a class="hp-tout" href="archives.html">Tous les scénarios →</a></div>
+    <h2 id="t-prec">Les scénarios précédents</h2>
     <ul class="hp-liste">{cartes}</ul>
+    <a class="suite" href="archives.html">Tous les scénarios</a>
   </div>
 </section>'''
 
 
-ACCUEIL_CSS_START, ACCUEIL_CSS_END = "/* accueil-editorial:start */", "/* accueil-editorial:end */"
+JOURNAL_CSS = Path(__file__).resolve().parents[2] / "assets" / "journal.css"
 
 
-def injecter_css_accueil(style_block):
-    """Place la feuille de style de l'accueil éditorial (accueil_editorial.css) dans le <style>, une seule fois."""
-    css = (Path(__file__).resolve().parent / "accueil_editorial.css").read_text(encoding="utf-8")
-    nouveau = f"  {ACCUEIL_CSS_START}\n{css.rstrip()}\n  {ACCUEIL_CSS_END}\n"
-    motif = re.compile(r"[ \t]*" + re.escape(ACCUEIL_CSS_START) + r".*?" + re.escape(ACCUEIL_CSS_END) + r"\n", re.S)
-    if motif.search(style_block):
-        return motif.sub(lambda _: nouveau, style_block, count=1)
-    i = style_block.rindex("</style>")
-    return style_block[:i] + nouveau + style_block[i:]
+def tete_journal(prefixe=""):
+    """Ce que toute page « journal » met dans son <head> : couleurs claire et sombre, icônes, feuille de style commune.
+    L'empreinte dans l'adresse de la feuille change avec son contenu : le lecteur ne garde jamais une ancienne version."""
+    version = hashlib.sha256(JOURNAL_CSS.read_bytes()).hexdigest()[:8]
+    return f'''<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="{prefixe}assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="{prefixe}manifest.webmanifest">
+<link rel="apple-touch-icon" href="{prefixe}assets/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Scénario">
+<link rel="preload" href="{prefixe}assets/polices/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{prefixe}assets/pwa-install.css">
+<link rel="stylesheet" href="{prefixe}assets/journal.css?v={version}">'''
 
 
 MATIERE_ICONS = {
@@ -1561,19 +1589,10 @@ def build_home_hero():
 
 HOME_H1 = "L'actualité expliquée simplement, et ce qui peut arriver ensuite."
 
-# Deux petites tuiles sous les signaux (24 décembre 2026) : le quiz et le lecteur « On rembobine ». Les grands boutons placés en tête
-# de page ont été retirés : le contenu du jour passe d'abord. CSS : accueil_editorial.css (.home-jeux).
-# « Bonjour » ou « Bonsoir » et le jour de la semaine, à l'heure du lecteur ; sans script, la phrase reste juste.
-JS_BONJOUR = """<script>
-(function(){ var p=document.getElementById('home-bonjour'), d=new Date(), h=d.getHours();
-  if(p) p.textContent=(h>=18||h<5?'Bonsoir':'Bonjour')+', voici l’essentiel de ce '+['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'][d.getDay()]; })();
-</script>"""
-
 
 def build_home_h1():
     """Accueil FR : l'unique <h1> de la page, sur une ligne (le grand bloc de slogans a été retiré le 9 décembre 2026)."""
-    return (f'<section class="home-h1" aria-label="Présentation"><div class="wrap"><p class="home-bonjour" id="home-bonjour">Bonjour, voici l’essentiel du jour</p>'
-            f'<h1>{HOME_H1}</h1></div></section>\n{JS_BONJOUR}')
+    return f'<section class="home-h1" aria-label="Présentation"><div class="wrap"><h1>{HOME_H1}</h1></div></section>'
 
 
 def build_home_matieres():
@@ -1597,7 +1616,7 @@ def build_home_head(date_str, edition_number):
 <meta name="description" content="{description}">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="language" content="fr-FR">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Scénario">
 <meta property="og:locale" content="fr_FR">
@@ -1764,7 +1783,7 @@ def assemble_home_page(shell, date_str, edition_number, repo_root, today_entry=N
             themes_home = bloc_themes_depuis_fichier()
         except Exception as e:  # noqa: BLE001
             print(f"[build_html] bloc « Les thèmes du moment » ignoré : {e}", file=sys.stderr)
-        dernier_suivi = build_duo(actu, signaux)
+        dernier_suivi = build_duo(actu, signaux, themes_home)
     also_today = build_home_cards(
         other_today, lang, section_id="aussi-aujourdhui",
         section_label="Le même jour", section_title="Aussi aujourd'hui",
@@ -1783,22 +1802,22 @@ def assemble_home_page(shell, date_str, edition_number, repo_root, today_entry=N
 
     # Ordre : FR éditorial = scénario du jour, actualité | signaux + quiz, météo, aussi aujourd'hui, scénarios précédents, éditions du
     # mois, matières (24 décembre 2026) ; EN = ancien ordre.
-    if editorial:
-        milieu = "\n\n".join(x for x in (build_home_h1(), featured, dernier_suivi, themes_home, also_today, cards) if x)
-        style_block = injecter_css_accueil(shell["style_block"])
+    if editorial:      # la présentation « journal » ; celle des éditions reste dans la page, inactive (voir extract_shell)
+        milieu = "\n\n".join(x for x in (build_home_h1(), featured, dernier_suivi, also_today, cards) if x)
+        masthead = re.sub(r"(?<=Édition du )(.*?)(?=N°)", lambda m: m.group(1).replace(" ", "\u00a0"), masthead, count=1)      # la date ne se coupe pas
+        tete = f'{tete_journal()}\n<template id="gabarit-editions">\n{shell["head_static"]}\n{shell["style_block"]}\n</template>'
     else:
         milieu = "\n\n".join(x for x in (featured, dernier_suivi, hero, also_today, cards) if x)
-        style_block = shell["style_block"]
+        tete = f'{shell["head_static"]}\n{shell["style_block"]}'
     footer_html = f'<footer>\n  <div class="wrap">\n    <div class="footer-bottom">\n      <p class="devise-footer">Rien n\'est écrit à l\'avance.</p>\n      {shell["legal_links_html"]}\n    </div>\n  </div>\n</footer>'
 
     html_result = f"""<!DOCTYPE html>
-<html lang="{lang}">
+<html lang="{lang}"{' class="journal"' if editorial else ''}>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 {head_dynamic}
-{shell['head_static']}
-{style_block}
+{tete}
 </head>
 <body>
 

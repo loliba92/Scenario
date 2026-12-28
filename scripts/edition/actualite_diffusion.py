@@ -31,7 +31,7 @@ FLUX_URL = "https://lesscenarios.fr/feed-actualite.xml"
 SITE = "https://lesscenarios.fr/"
 START, END = "<!-- actualite:start -->", "<!-- actualite:end -->"
 CSS_START, CSS_END = "/* actualite-accueil:start */", "/* actualite-accueil:end */"
-NB_ACCUEIL = 3
+NB_ACCUEIL = 5
 MIN_ACCUEIL = 3
 NB_JOURS_FLUX = 7
 
@@ -113,26 +113,37 @@ def _marque_scenario(it: dict, aujourdhui: dt.date) -> str:
     c = a.verdict(it, aujourdhui)
     if c["etat"] in ("traite", "deja"):
         return "Scénario publié"
-    if c["etat"] in ("prevu", "file"):                # sans date : le sujet peut encore changer
-        return "Scénario en préparation"
     return ""
 
 
 # ---------------------------------------------------------------- encadré de l'accueil
 
-# Deux façons de revenir sur l'actualité, sous les trois cartes (demande du propriétaire, 24 décembre 2026).
-JEUX = ('<div class="home-jeux"><a href="actualite.html?rembobine=1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 6v12L2.5 12zM21.5 6v12L13 12z"/></svg>'
-        '<span><strong>On rembobine</strong><small>La semaine</small></span></a>'
-        '<a href="quiz.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17v.1"/></svg>'
-        '<span><strong>Le quiz</strong><small>10 questions</small></span></a></div>')
-
-
 def _carte_article(d: dict) -> str:
     slug = next((s for s, nom in a.DOMAINES.items() if nom == d.get("domaine") or s == d.get("domaine")), "international")
     return (f'<li><a href="{a.e(d["chemin"])}"><figure class="nw-fig"><img src="{a.e(d["image"])}" alt="" loading="lazy" decoding="async">'
             f'<figcaption>Photo : {a.e(d["credit"])} / Pexels</figcaption></figure>'
-            f'<span class="ach-tag">{a.picto(slug)}{a.e(a.DOMAINES[slug])}</span><span class="ach-titre">{a.typo(d["titre"])}</span>'
-            f'<span class="ach-resume">{a.typo(d["chapeau"])}</span><span class="ach-sc ach-dec">Lire notre décryptage →</span></a></li>')
+            f'<span class="ach-tag">{a.e(a.DOMAINES[slug])}</span><span class="ach-titre">{a.typo(d["titre"])}</span>'
+            f'<span class="ach-resume">{a.typo(d["chapeau"])}</span><span class="ach-dec"><span class="suite">Lire notre décryptage</span></span></a></li>')
+
+
+def _photo(it: dict, c: dict, grande: bool) -> str:
+    """La photo de la nouvelle ; `grande` : la version large, quand le média la propose. Sans photo : rien, le titre reste seul."""
+    if grande:
+        from reseaux import photo_grande
+        it = dict(it, image=photo_grande(it.get("image") or ""))
+    fig = a.photo(it, c)
+    if "<img" not in fig:
+        return ""
+    fig = re.sub(r'<span class="nw-repli".*?</span>', "", fig, flags=re.S)
+    return re.sub(r'onerror="[^"]*"', 'onerror="this.parentNode.remove()"', fig)
+
+
+# Une photo trop petite pour la largeur d'affichage serait floue : elle passe alors en vignette.
+JS_PHOTOS = """<script>
+(function(){ var f=document.querySelector('.ach-liste li:first-child .nw-fig'), i=f&&f.querySelector('img'); if(!i) return; i.loading='eager';
+  function voir(){ if(i.naturalWidth && i.naturalWidth<i.clientWidth*.9) f.classList.add('petite'); }
+  if(i.complete) voir(); else i.addEventListener('load', voir); })();
+</script>"""
 
 
 def bloc_accueil(donnees: dict) -> str:
@@ -150,25 +161,24 @@ def bloc_accueil(donnees: dict) -> str:
             sp = a.scenario_probable(c["date"]) if c["etat"] == "traite" and c.get("date") else None
             if sp:
                 marque = f"{marque} · {sp[1]} {sp[2]}\u00a0%"
-            fig = a.photo(it, a.verdict(it, aujourdhui))
+            fig = _photo(it, c, grande=not lis)
             notre = decryptage_publication.article_du_sujet(dict(it, date=a.date_de(it) or donnees["genere_le"]), articles)
             if notre:
                 marque = ""
                 montres.add(notre["nom"])
             lis.append(
                 f'<li><a href="actualite.html#n-{a.e(it["id"])}">{fig}'
-                f'<span class="ach-tag">{a.picto(it["domaine"])}{a.e(a.nom_domaine(it))}</span>'
+                f'<span class="ach-tag">{a.e(a.nom_domaine(it))}</span>'
                 f'<span class="ach-titre">{a.typo(it.get("titre_fr") or it["titre"])}</span>'
                 f'<span class="ach-resume">{a.typo(it["en_clair"])}</span>'
                 + (f'<span class="ach-sc{" sc-" + sp[0] if sp else ""}">{a.e(marque)}</span>' if marque else "") + "</a>"
-                + (f'<a class="ach-dl" href="{a.e(notre["chemin"])}">Lire notre décryptage →</a>' if notre else "") + "</li>")
+                + (f'<a class="ach-dl suite" href="{a.e(notre["chemin"])}">Lire notre décryptage</a>' if notre else "") + "</li>")
         du_jour = next((d for d in reversed(articles) if d["jour"] == donnees["genere_le"] and d["nom"] not in montres), None)
         if du_jour:                                  # notre article du jour n'est pas parmi les trois : il prend la dernière place
             lis[-1] = _carte_article(du_jour)
         return (f'{START}\n<section class="ac-home" id="actualite-accueil" aria-labelledby="t-ac"><div class="wrap">\n'
-                f'<div class="ach-entete"><h2 class="section-label" id="t-ac">L\'actualité<span class="ach-sous"> · les {len(items)} du jour</span></h2>'
-                '<a class="ach-tout" href="actualite.html">Toute l’actualité →</a></div>\n'
-                +                f'<ol class="ach-liste">{"".join(lis)}</ol>\n{JEUX}\n</div></section>\n{a.JS_CADRAGE}\n{END}')
+                '<h2 id="t-ac">L’actualité</h2>\n'
+                f'<ol class="ach-liste">{"".join(lis)}</ol>\n<a class="suite" href="actualite.html">Toute l’actualité</a>\n</div></section>\n{JS_PHOTOS}\n{a.JS_CADRAGE}\n{END}')
     except Exception as err:  # noqa: BLE001 — l'accueil ne doit jamais dépendre de ce bloc
         print(f"[actualite] encadré d'accueil ignoré : {err}", file=sys.stderr)
         return ""
@@ -194,14 +204,9 @@ def bloc_themes_depuis_fichier() -> str:
 
 
 def injecter_themes(index_html: str, bloc_html: str) -> str:
-    """Place le bloc météo juste après l'actualité ; à défaut, le remplace sur place ou l'insère après « Le dernier scénario »."""
+    """Remplace le bloc météo sur place (à côté de l'actualité) ; à défaut, l'insère après le scénario du jour."""
     d, f = a.themes.START_ACCUEIL, a.themes.END_ACCUEIL
     motif = re.compile(re.escape(d) + r".*?" + re.escape(f), re.S)
-    duo = r'<section class="home-duo".*?<!-- a-venir:end -->\s*</div>\s*</div>\s*</section>'
-    if re.search(duo, index_html, re.S):
-        sans = re.sub(r"\s*" + motif.pattern + r"\s*", "\n\n", index_html, flags=re.S)
-        fin = re.search(duo, sans, re.S).end()
-        return sans[:fin] + "\n\n" + (bloc_html or f"{d}\n{f}") + "\n\n" + sans[fin:].lstrip("\n")
     if motif.search(index_html):
         return motif.sub(lambda _: bloc_html or f"{d}\n{f}", index_html, count=1)
     if not bloc_html:

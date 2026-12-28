@@ -25,10 +25,10 @@ class AccueilTest(unittest.TestCase):
     def test_trois_actualites_les_plus_importantes_avec_resume(self):
         bloc = d.bloc_accueil(donnees(item("a", 1), item("b", 5, "politique-institutions"), item("c", 4, "sport"), item("e", 3, "economie-entreprises"),
                                       item("f", 3, "culture-divertissement"), item("g", 2, "tech-numerique")))
-        self.assertEqual(bloc.count("<li>"), 3)
-        for attendu in ("n-b", "n-c", "n-e", "ach-resume", "Toute l’actualité →", "les 3 du jour", "<ol"):
+        self.assertEqual(bloc.count("<li>"), 5)
+        for attendu in ("n-b", "n-c", "n-e", "n-f", "n-g", "ach-resume", "Toute l’actualité", "<ol"):
             self.assertIn(attendu, bloc)
-        for absent in ("n-a", "n-f", "n-g"):
+        for absent in ("n-a\"", "→"):
             self.assertNotIn(absent, bloc)
         self.assertLess(bloc.index("n-b"), bloc.index("n-c"))
 
@@ -42,7 +42,7 @@ class AccueilTest(unittest.TestCase):
         pre = item("a", 5, couverture={"etat": "prevu", "date": "2026-12-09", "titre": "x"})
         pub = item("b", 4, "sport", liens=[], couverture={"etat": "traite", "date": "2026-12-05", "titre": "y"})
         bloc = d.bloc_accueil(donnees(pre, pub, item("c", 3, "economie-entreprises")))
-        self.assertIn("Scénario en préparation", bloc)
+        self.assertNotIn("en préparation", bloc)         # rien à lire encore : on n’en parle pas
         self.assertNotIn("9 décembre", bloc)              # jamais de date promise
         self.assertIn("Scénario publié", bloc)
 
@@ -50,18 +50,18 @@ class AccueilTest(unittest.TestCase):
         self.assertEqual(d.bloc_accueil(donnees(item("a", 5), item("b", 4, "sport"))), "")
         self.assertEqual(d.bloc_accueil(donnees(item("a", 5), item("b", 4, "sport"), item("c", 3, en_clair=""))), "")
 
-    def test_l_accueil_reprend_les_trois_premieres_de_la_page_dans_le_meme_ordre(self):
+    def test_l_accueil_reprend_les_cinq_premieres_de_la_page_dans_le_meme_ordre(self):
         """Avant : l'accueil limitait à 2 par rubrique, la page à 3 ; la 3e actualité de la page (12 décembre) manquait à l'accueil."""
         donnees_ = donnees(item("a", 5), item("b", 5), item("x", 5), item("c", 4, "sport"), item("e", 3, "economie-entreprises"),
                            item("f", 2, "culture-divertissement"), item("g", 1, "tech-numerique"))
         page = [it["id"] for it in d.a.semaine_affichee(donnees_)[0]]
         bloc = d.bloc_accueil(donnees_)
         import re
-        self.assertEqual(re.findall(r'#n-([\w-]+)"', bloc), page[:3])
+        self.assertEqual(re.findall(r'#n-([\w-]+)"', bloc), page[:5])
         self.assertEqual({"a", "b", "x"}, set(page[:3]))        # trois de la même rubrique : la page les montre, l'accueil aussi
 
     def test_alignement_dans_tous_les_cas(self):
-        """Quelles que soient les données (rubriques, notes, « Une », jours), l'accueil = les trois premières de la page."""
+        """Quelles que soient les données (rubriques, notes, « Une », jours), l'accueil = les cinq premières de la page."""
         import random
         import re
         doms = ["international", "sport", "economie-entreprises", "culture-divertissement", "sciences-environnement", "politique-institutions"]
@@ -74,7 +74,7 @@ class AccueilTest(unittest.TestCase):
             page = [it["id"] for it in d.a.semaine_affichee(donnees_)[0]]
             bloc = d.bloc_accueil(donnees_)
             if bloc:
-                self.assertEqual(re.findall(r'#n-([\w-]+)"', bloc), page[:3], f"essai {essai}")
+                self.assertEqual(re.findall(r'#n-([\w-]+)"', bloc), page[:5], f"essai {essai}")
 
     def test_injection_apres_a_venir_et_idempotente(self):
         bloc = d.bloc_accueil(donnees(item("a", 5), item("b", 4, "sport"), item("c", 3, "economie-entreprises")))
@@ -107,13 +107,12 @@ class AccueilTest(unittest.TestCase):
         bloc = d.bloc_accueil(donnees(item("a", 5), item("b", 4, "sport"), item("c", 3, "economie-entreprises")))
         self.assertIn('id="actualite-accueil"', bloc)
         self.assertIn('aria-labelledby="t-ac"', bloc)
-        self.assertIn("les 3 du jour", bloc)
-        self.assertEqual(bloc.count("Toute l’actualité →"), 1)
+        self.assertEqual(bloc.count("Toute l’actualité"), 1)
 
-    def test_jamais_plus_de_trois(self):
+    def test_jamais_plus_de_cinq(self):
         dom = ["international", "sport", "economie-entreprises", "culture-divertissement", "tech-numerique", "politique-institutions"]
         bloc = d.bloc_accueil(donnees(*[item(f"x{i}", 5 - i % 5, dom[i % 6]) for i in range(12)]))
-        self.assertEqual(bloc.count("<li>"), 3)
+        self.assertEqual(bloc.count("<li>"), 5)
 
     def test_la_une_passe_en_premier(self):
         bloc = d.bloc_accueil(donnees(item("a", 5), item("b", 2, "sport", une=True), item("c", 4, "economie-entreprises")))
@@ -126,8 +125,8 @@ class AccueilTest(unittest.TestCase):
 
 
 class AccueilVisibleSurLaPageTest(unittest.TestCase):
-    def test_la_page_montre_les_memes_trois_que_l_accueil(self):
-        """Les trois actualités de l'accueil existent sur la page actualité, une seule fois chacune (les liens #n-… y arrivent)."""
+    def test_la_page_montre_les_memes_cinq_que_l_accueil(self):
+        """Les cinq actualités de l'accueil existent sur la page actualité, une seule fois chacune (les liens #n-… y arrivent)."""
         doms = ["sport", "international", "economie-entreprises", "culture-divertissement", "tech-numerique", "autre"]
         autres = [item(f"i{n}", 1 + n % 3, doms[n % 6], recent=f"2026-12-07T{10 + n:02d}:00:00Z") for n in range(12)]
         vedette = item("vedette", 1, "culture-divertissement", recent="2026-12-07T01:00:00Z", une=True)
@@ -137,7 +136,7 @@ class AccueilVisibleSurLaPageTest(unittest.TestCase):
         page = d.a.rendre_page(donnees_)
         import re
         sur_accueil = re.findall(r'#n-([\w-]+)"', bloc)
-        self.assertEqual(len(set(sur_accueil)), 3)
+        self.assertEqual(len(set(sur_accueil)), 5)
         for i in sur_accueil:
             self.assertEqual(page.count(f'id="n-{i}"'), 1)          # présente, jamais répétée
 
@@ -178,11 +177,11 @@ if __name__ == "__main__":
 
 
 class PictoTest(unittest.TestCase):
-    def test_picto_devant_la_matiere_sur_l_accueil(self):
+    def test_matiere_sans_picto_sur_l_accueil(self):
         bloc = d.bloc_accueil(donnees(item("a", 5), item("b", 4, "sport"), item("c", 3, "economie-entreprises")))
-        self.assertEqual(bloc.count('class="dm-ic"'), 6)        # une fois devant la matière, une fois dans le visuel de repli
-        self.assertIn('aria-hidden="true" focusable="false">', bloc)
-        self.assertRegex(bloc, r'<span class="ach-tag"><svg class="dm-ic"[^>]*>.*?</svg>Monde</span>')
+        self.assertIn('<span class="ach-tag">Monde</span>', bloc)
+        self.assertNotIn("dm-ic", bloc)                        # ni pictogramme ni visuel de repli : sans photo, le titre reste seul
+        self.assertNotIn("nw-fig", bloc.split("<script>")[0])
 
     def test_picto_de_chaque_matiere_et_de_repli(self):
         from build_html import MATIERE_ICONS
@@ -336,12 +335,10 @@ class PhotoAccueilTest(unittest.TestCase):
         bloc = d.bloc_accueil(donnees(item("a", 5, image="https://img/a.jpg", image_source="Le Monde"), item("b", 4, "sport"),
                                       item("c", 3, "economie-entreprises")))
         self.assertEqual(bloc.count("<img"), 1)                     # seul le sujet qui a une photo en montre une
-        self.assertEqual(bloc.count("sans-photo"), 2)               # les deux autres ont le visuel de repli de leur matière
-        self.assertRegex(bloc, r'<a href="actualite.html#n-a"><figure class="nw-fig"><span class="nw-repli"[^>]*>.*?</span><img src="https://img/a.jpg"')
+        self.assertNotIn("nw-repli", bloc)                          # les deux autres : le titre seul, sans visuel de remplacement
+        self.assertRegex(bloc, r'<a href="actualite.html#n-a"><figure class="nw-fig"><img src="https://img/a.jpg"')
+        self.assertIn('onerror="this.parentNode.remove()"', bloc)
         self.assertIn("Photo&nbsp;: Le Monde", bloc)
-        self.assertIn(":has(> .nw-fig)", d.CSS_ACCUEIL)
-        self.assertIn("position:absolute; z-index:0; inset:0 0 0 auto", d.CSS_ACCUEIL)   # photo à droite de la carte
-        self.assertIn("linear-gradient(90deg, rgba(26,33,43,1.000) 0%", d.CSS_ACCUEIL)    # fondu long et doux (courbe en cosinus)
 
 
 class ResumeCompletAccueilTest(unittest.TestCase):

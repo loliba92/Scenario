@@ -35,13 +35,12 @@ class TestBlocs(unittest.TestCase):
     def test_dernier_scenario(self):
         h = b.build_dernier_scenario(ARTICLE, theme_link_base="themes/")
         self.assertIn('<section class="featured-article" id="dernier-scenario">', h)
-        self.assertIn("Le dernier scénario", h)
-        self.assertIn("Ce qu’on cherche à comprendre", h)
+        self.assertNotIn("eventail", h)            # pas de réponse chiffrée : la question seule
         self.assertIn('Que <span style="white-space:nowrap">va-t-il</span> se passer&nbsp;?', h)
         self.assertNotIn("Favorable", h)
         self.assertIn('href="archives/2026-12-06.html"', h)
         self.assertIn("Lire le scénario", h)
-        self.assertIn('class="hs-spot" href="https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ"', h)
+        self.assertIn('href="https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ"', h)
         self.assertIn("Écouter sur Spotify", h)
 
     def test_un_mot_a_traits_d_union_ne_se_coupe_pas(self):
@@ -50,8 +49,15 @@ class TestBlocs(unittest.TestCase):
 
     def test_dernier_scenario_avec_reponse(self):
         h = b.build_dernier_scenario(dict(ARTICLE, reponse=b.extract_reponse(b._reponse_html({"reponse": {"mot": "non", "pct": 75}}))))
-        self.assertIn("Notre réponse&nbsp;: <b>non, à 75&nbsp;%</b>", h)
-        self.assertNotIn("Ce qu’on cherche à comprendre", h)
+        self.assertIn('aria-label="Notre réponse\u00a0: non, à 75\u00a0%"', h)
+        self.assertIn("oui 25\u00a0%", h)
+
+    def test_eventail_un_trait_pour_cinq_pour_cent(self):
+        for mot, pct, attendu in (("non", 75, 15), ("oui", 50, 10), ("oui", 63, 13), ("non", 100, 19), ("oui", 0, 1)):
+            h = b.eventail({"mot": mot, "pct": pct})
+            self.assertEqual((h.count("<path"), h.count('<path class="ev-r"')), (20, attendu))
+
+    def test_ancienne_edition_sans_reponse(self):
         self.assertIsNone(b.extract_reponse("<p>ancienne édition</p>"))
 
     def test_dernier_scenario_sans_question(self):
@@ -65,7 +71,9 @@ class TestBlocs(unittest.TestCase):
         for repere in ("<!-- actualite:start -->", "<!-- actualite:end -->", "<!-- a-venir:start -->", "<!-- a-venir:end -->"):
             self.assertIn(repere, h)
         self.assertLess(h.index("actualite:start"), h.index("a-venir:start"))
-        self.assertIn("ACTU", b.build_duo("ACTU", "SIG"))
+        duo = b.build_duo("ACTU", "SIG", "METEO")
+        self.assertLess(duo.index("ACTU"), duo.index("METEO"))
+        self.assertEqual(duo.count("home-jeux"), 1)
 
     def test_precedents(self):
         self.assertEqual(b.build_precedents([]), "")
@@ -74,13 +82,11 @@ class TestBlocs(unittest.TestCase):
         self.assertIn('id="dernieres-editions"', h)
         self.assertIn('href="archives.html"', h)
 
-    def test_css_une_seule_fois(self):
-        style = "<style>\nbody{}\n</style>"
-        un = b.injecter_css_accueil(style)
-        deux = b.injecter_css_accueil(un)
-        self.assertEqual(un, deux)
-        self.assertEqual(deux.count(b.ACCUEIL_CSS_START), 1)
-        self.assertTrue(deux.rstrip().endswith("</style>"))
+    def test_tete_journal(self):
+        h = b.tete_journal("../")
+        self.assertRegex(h, r'href="\.\./assets/journal\.css\?v=[0-9a-f]{8}"')
+        for schema in ("light", "dark"):
+            self.assertIn(f"(prefers-color-scheme: {schema})", h)
 
 
 class TestScenariosDuJour(unittest.TestCase):
@@ -123,12 +129,6 @@ class TestDetailsDesBlocs(unittest.TestCase):
         self.assertNotIn(" · ", h.split('class="hp-m">')[1].split("</span>")[0])
         self.assertIn('loading="lazy"', h)
 
-    def test_ancres_sous_l_en_tete_collant(self):
-        css = (Path(b.__file__).resolve().parent / "accueil_editorial.css").read_text(encoding="utf-8")
-        self.assertIn("scroll-margin-top:124px", css)
-        for ancre in ("#dernier-scenario", "#actualite-accueil", "#a-venir", "#dernieres-editions"):
-            self.assertIn(ancre, css.split("scroll-margin-top:124px")[0])
-
 
 class TestAccueilAssemble(unittest.TestCase):
     """La vraie page d'accueil, assemblée à partir de index.html et des archives du dépôt."""
@@ -141,7 +141,7 @@ class TestAccueilAssemble(unittest.TestCase):
 
     def test_ordre_des_sections(self):
         p = self.page
-        positions = [p.index(x) for x in ('id="dernier-scenario"', 'class="home-duo"', 'class="ach-liste"', 'class="home-jeux"', 'id="themes-accueil"', 'id="dernieres-editions"', 'id="matieres"')]
+        positions = [p.index(x) for x in ('id="dernier-scenario"', 'class="home-duo"', 'class="ach-liste"', 'id="themes-accueil"', 'class="home-jeux"', 'id="dernieres-editions"', 'id="matieres"')]
         self.assertEqual(positions, sorted(positions))
 
     def test_actualite_avant_signaux_dans_le_duo(self):
@@ -150,7 +150,7 @@ class TestAccueilAssemble(unittest.TestCase):
 
     def test_un_seul_bloc_de_chaque(self):
         p = self.page
-        for unique in ('id="dernier-scenario"', 'class="home-duo"', 'id="dernieres-editions"', b.ACCUEIL_CSS_START,
+        for unique in ('id="dernier-scenario"', 'class="home-duo"', 'id="dernieres-editions"', '<template id="gabarit-editions">', "assets/journal.css",
                        "<!-- actualite:start -->", "<!-- a-venir:start -->"):
             self.assertEqual(p.count(unique), 1, unique)
 
@@ -161,10 +161,18 @@ class TestAccueilAssemble(unittest.TestCase):
         self.assertNotIn("archives/2026-12-07.html", prec)
 
     def test_rembobine_et_quiz_avec_l_actualite(self):
-        import actualite_diffusion
-        self.assertIn("actualite.html?rembobine=1", actualite_diffusion.JEUX)
-        self.assertIn("quiz.html", actualite_diffusion.JEUX)
-        self.assertNotIn("home-jeux", b.build_duo("", ""))
+        self.assertIn("actualite.html?rembobine=1", b.JEUX)
+        self.assertIn("quiz.html", b.JEUX)
+
+    def test_le_gabarit_des_editions_survit_a_l_accueil(self):
+        """L'accueil sert de gabarit aux éditions suivantes : reconstruit deux fois, il rend exactement les mêmes morceaux."""
+        un = b.extract_shell(self.page)
+        racine = Path(b.__file__).resolve().parents[2]
+        deux = b.extract_shell(b.assemble_home_page(un, "2026-12-07", 137, racine, theme_link_base="themes/"))
+        self.assertEqual({k: v for k, v in un.items()}, {k: v for k, v in deux.items()})
+        self.assertIn("--ink", un["style_block"])
+        self.assertIn("fonts.googleapis.com", un["head_static"])
+        self.assertNotIn("journal.css", un["head_static"] + un["style_block"])
 
     def test_problematique_courte(self):
         q = lambda t: b.extract_problematique(f'<p class="question-text">{t}</p>')

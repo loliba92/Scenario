@@ -409,5 +409,15 @@ class PlacesFranceTest(unittest.TestCase):
         self.assertEqual(len(vf.places_france(classes, 1, 0)), 1)
 
 
+
+class LargeurImageTest(unittest.TestCase):
+    def test_la_plus_grande_version_de_la_meme_photo(self):
+        media = lambda u, l: f'<media:content url="{u}" width="{l}"/>'
+        flux = ('<rss xmlns:media="http://search.yahoo.com/mrss/"><channel><item><title>T</title><link>https://x/a</link>'
+                + media("https://i/p/1.jpg?width=140", 140) + media("https://i/p/1.jpg?width=700", 700) + media("https://i/autre/2.jpg", 900)
+                + "</item></channel></rss>").encode()
+        self.assertEqual(vf.parser_flux(flux)[0]["image"], "https://i/p/1.jpg?width=700")
+
+
 if __name__ == "__main__":
     unittest.main()

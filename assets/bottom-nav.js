@@ -165,6 +165,10 @@
     { id: "private", href: root + "dashboard.html", label: T.private },
     { id: "support", href: "https://buymeacoffee.com/scenario", label: T.support, external: true, gold: true }
   ].filter(Boolean);
+  // Pages « journal » (assets/journal.css) : le quiz ouvre « Plus » ; sur ordinateur, les pages principales restent visibles dans le menu.
+  var JOURNAL = document.documentElement.classList.contains("journal"), EN_VUE = 0;
+  if (JOURNAL && LANG === "fr") { more.unshift({ id: "quiz", href: root + "quiz.html", label: "Le quiz" }); EN_VUE = 5; }
+  ICONS.quiz = "";
 
   var css =
     (SIGNAUX ? "" : "nav.topnav a[href$='a-venir.html']{display:none!important}") +   // éditions passées : leur fichier ne change pas
@@ -233,10 +237,10 @@
     var boite = haut.querySelector(".wrap") || haut, plus = haut.querySelector("details"), garde = [];
     if (plus) garde = Array.prototype.filter.call(plus.querySelectorAll("#recap-link,#print-page"), Boolean);
     var p2 = document.createElement("details"); p2.className = "menu-plus";
-    p2.innerHTML = "<summary>" + T.more + '</summary><div class="menu-plus-l">' + more.map(function (t) {
+    p2.innerHTML = "<summary>" + T.more + '</summary><div class="menu-plus-l">' + more.slice(EN_VUE).map(function (t) {
       return '<a href="' + t.href + '"' + (t.external ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" + t.label + "</a>"; }).join("") + "</div>";
     garde.forEach(function (n) { p2.lastChild.appendChild(n); });
-    boite.innerHTML = tabs.map(function (t) { return '<a href="' + t.href + '"' + (active === t.id ? ' aria-current="page"' : "") + ">" + t.label + "</a>"; }).join("");
+    boite.innerHTML = tabs.concat(more.slice(0, EN_VUE)).map(function (t) { return '<a href="' + t.href + '"' + (active === t.id ? ' aria-current="page"' : "") + ">" + t.label + "</a>"; }).join("");
     boite.appendChild(p2); if (plus) plus.remove();
     haut.classList.add("menu-court");
     document.addEventListener("click", function (e) { if (!p2.contains(e.target)) p2.open = false; });
