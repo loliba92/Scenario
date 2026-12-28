@@ -45,7 +45,8 @@ Cherche seulement des erreurs réelles :
 - ce que seule une partie affirme et qui n'est pas attribué ;
 - incohérence entre la réponse, les pourcentages et les trois scénarios.
 Un fait absent des articles reçus n'est pas forcément faux (certains sont illisibles) : vérifie par une recherche web, trois au plus, les faits les plus importants.
-Un fait que rien ne confirme se retire ou se remplace par un fait prouvé. Les estimations de l'édition (scénarios, probabilités) sont des jugements : ne les corrige pas.
+Chiffre ou citation que rien ne confirme : à retirer ou à remplacer par un fait prouvé.
+Position d'un pays ou d'une personne que tu ne retrouves pas : cherche-la nommément ; toujours introuvable, ne la retire pas, écris-la dans « a_signaler » (seule une source contraire permet de la corriger). Les estimations de l'édition (scénarios, probabilités) sont des jugements : ne les corrige pas.
 
 Une correction : « chemin » exact, « ancien » = un extrait recopié à la lettre du champ (balises comprises), le plus court possible mais présent une seule fois,
 « nouveau » = le texte qui le remplace, « raison » = une phrase simple avec la source. Corrige le même fait partout où il apparaît. Ne réécris jamais une phrase juste.
@@ -173,7 +174,9 @@ def main() -> int:
     if not avis:
         print("::error::Réponse de Claude sans liste de corrections.")
         return 1
-    apres = fenetres(ev)
+    apres = (None, None)
+    with contextlib.suppress(RuntimeError, subprocess.TimeoutExpired):      # le chiffre envoyé pendant l'appel date de son début
+        apres = fenetres(claude("Réponds seulement : OK", MODELE_SONDE, "--tools", "", delai=120))
     if None not in apres:
         print(f"Part du forfait prise par cette relecture : {apres[0] - avant[0]:.1f} point(s) de la semaine, {apres[1] - avant[1]:.1f} point(s) de la tranche de cinq heures")
     fichier = ROOT / "editorial-previews" / f"{date}.content.json"
