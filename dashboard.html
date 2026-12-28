@@ -1,443 +1,167 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="journal">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Tableau de bord — Scénario</title>
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Scénario">
+<link rel="preload" href="assets/polices/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/pwa-install.css">
+<link rel="stylesheet" href="assets/journal.css?v=223c766f">
 <style>
-  :root{
-    --ink: #10151c;
-    --surface: #1a212b;
-    --surface-2: #212a35;
-    --hairline: #2c3644;
-    --paper: #ece7da;
-    --paper-dim: #a9a89c;
-    --gold: #cf9d4c;
-    --favorable: #5e9c78;
-    --stable: #6f8fae;
-    --degrade: #bd6248;
-  }
-  *,*::before,*::after{ box-sizing: border-box; }
-  /* [hidden] doit gagner sur n'importe quelle règle display posée plus bas
-     (.gate{display:flex}) — sans ce !important, la feuille de style auteur
-     l'emporte sur le display:none par défaut du navigateur pour [hidden],
-     et l'élément reste visible malgré la propriété .hidden mise à true en
-     JS. Bug réel rencontré et corrigé à la vérification Playwright de
-     cette page (2 septembre) : le code correct déverrouillait bien le
-     dashboard en JS (gate.hidden === true confirmé), mais restait affiché
-     à l'écran tant que cette règle manquait. */
-  [hidden]{ display: none !important; }
-  body{
-    margin:0;
-    background: var(--ink);
-    color: var(--paper);
-    font-family: "Inter", system-ui, sans-serif;
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-  }
-  .wrap{ max-width: 920px; margin: 0 auto; padding: 0 20px; }
+:root{--ink:var(--fond);--surface:var(--fond);--surface-2:light-dark(#f4f2ee,#212121);--hairline:var(--fin);--paper:var(--encre);--paper-dim:var(--gris);--gold:var(--ocre);
+  --favorable:light-dark(#2f7350,#6fb38c);--stable:light-dark(#3d6a92,#7fa6c9);--degrade:light-dark(#b04a2c,#dc7f64)}
+/* Porte d'accès : protection légère (page statique, le contenu reste dans le code de la page) ; le code saisi est comparé à une empreinte. */
+.gate{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:var(--fond);padding:20px}
+.gate-box{width:100%;max-width:340px}
+.gate-label{font-weight:800;font-size:28px;font-stretch:75%;margin:6px 0 14px}
+.gate-box input{width:100%;font:inherit;color:var(--encre);background:none;border:0;border-bottom:2px solid var(--encre);border-radius:0;padding:10px 0;margin-bottom:16px}
+.gate-box button{width:100%;min-height:46px;font-weight:700;background:var(--encre);color:var(--fond)}
+.gate-error{color:var(--degrade);font-size:15px;margin-top:12px}
 
-  /* ---------- Porte d'accès ---------- */
-  /* Protection légère, pas une vraie sécurité : page 100% statique (même
-     principe zéro-backend que le reste du site, voir docs/ARCHITECTURE.md),
-     donc pas de moyen de cacher le contenu côté serveur. Le code saisi est
-     comparé à un hash SHA-256 (jamais le mot de passe en clair dans ce
-     fichier), mais le contenu du tableau de bord reste techniquement présent
-     dans le HTML envoyé au navigateur — un visiteur qui irait lire le
-     code source contournerait la porte. Suffisant pour dissuader un
-     passage accidentel (lien non listé nulle part, exclu de robots.txt/
-     sitemap.xml) ou une simple curiosité au clic, pas pour protéger une
-     vraie donnée sensible. Voir docs/BACKLOG.md, entrée « Dashboard de
-     pilotage interne ». */
-  .gate{
-    position: fixed; inset: 0; z-index: 10;
-    display: flex; align-items: center; justify-content: center;
-    background: var(--ink);
-    padding: 20px;
-  }
-  .gate-box{
-    width: 100%; max-width: 340px;
-    background: var(--surface);
-    border: 1px solid var(--hairline);
-    border-radius: 10px;
-    padding: 28px 26px;
-    text-align: center;
-  }
-  .gate-label{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--gold);
-    margin: 0 0 14px;
-  }
-  .gate-box input{
-    width: 100%;
-    background: var(--surface-2);
-    border: 1px solid var(--hairline);
-    color: var(--paper);
-    border-radius: 6px;
-    padding: 10px 12px;
-    font-size: 0.95rem;
-    font-family: inherit;
-    margin-bottom: 12px;
-  }
-  .gate-box input:focus{ outline: 2px solid var(--gold); border-color: var(--gold); }
-  .gate-box button{
-    width: 100%;
-    background: var(--gold);
-    color: var(--ink);
-    border: none;
-    border-radius: 6px;
-    padding: 10px 12px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    font-family: inherit;
-    cursor: pointer;
-  }
-  .gate-box button:hover{ opacity: 0.9; }
-  .gate-error{
-    color: var(--degrade);
-    font-size: 0.82rem;
-    margin: 12px 0 0;
-  }
+/* En-tête */
+#dashboard{padding-bottom:64px}
+.dash-back{display:inline-block;font-weight:600;font-size:15px;padding:12px 0;text-decoration:underline;text-decoration-color:var(--trait);text-decoration-thickness:2px;text-underline-offset:5px}
+.masthead .dash-back{padding:4px 0}
+.dash-title{font-weight:800;font-size:clamp(34px,8vw,44px);line-height:1;margin:20px 0 8px}
+.dash-meta{color:var(--gris);font-size:15px}
+.dact{display:flex;flex-wrap:wrap;gap:0 24px;margin:6px 0 18px}
+.dbtn{font-weight:700;padding:10px 0;text-decoration:underline;text-decoration-color:var(--trait);text-decoration-thickness:2px;text-underline-offset:5px}
 
-  /* ---------- Contenu ---------- */
-  #dashboard{ padding: 48px 0 64px; }
+/* Sections repliables : un filet, un titre */
+.chk,.dsec{border-top:1px solid var(--encre)}
+#dashboard details:last-of-type{border-bottom:1px solid var(--encre)}
+.chk-sum,.dsec>summary{display:flex;align-items:center;gap:12px;min-height:58px;padding:10px 0;cursor:pointer;list-style:none}
+.chk-sum::-webkit-details-marker,.dsec>summary::-webkit-details-marker{display:none}
+.chk-t{display:grid;flex:1}
+.chk-e{color:var(--ocre);font-weight:700;font-size:14px}
+.chk-s,.dsec-t,.dsec>summary .chart-label{font-weight:800;font-size:22px;line-height:1.15;font-stretch:75%;color:var(--encre);margin:0}
+.dsec-info{flex:1;text-align:right;color:var(--gris);font-size:15px}
+.dsec-info[data-state="alerte"]{color:var(--degrade)}
+.dsec-info[data-state="attention"]{color:var(--ocre)}
+.dsec-f{position:relative;width:14px;height:14px;flex:none;margin-left:auto}
+.dsec-f::before,.dsec-f::after{content:"";position:absolute;background:var(--trait);left:0;top:6px;width:14px;height:2px}
+.dsec-f::after{transform:rotate(90deg)}
+details[open]>summary>.dsec-f::after{display:none}
+.dsec-info+.dsec-f{margin-left:0}
+.dsec-body{padding:2px 0 24px}
+.pt{width:10px;height:10px;flex:none;border-radius:50%;background:var(--gris)}
+.pt-ok{background:var(--favorable)}.pt-warn{background:var(--trait)}.pt-ko{background:var(--degrade)}
+.pt-run{background:var(--trait);animation:dpouls 1.2s ease-in-out infinite}
+@keyframes dpouls{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.pt-run{animation:none}}
+.chk-l{padding-bottom:12px}
+.chk-l a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:12px;min-height:46px;padding:7px 0;border-top:1px solid var(--fin)}
+.chk-n{font-weight:600}
+.chk-q{color:var(--gris);font-size:15px;text-align:right}
+.chk-ko .chk-q{color:var(--degrade)}.chk-warn .chk-q{color:var(--ocre)}
 
-  .dash-header{ margin-bottom: 32px; }
-  .dash-eyebrow{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--gold);
-    margin: 0 0 8px;
-  }
-  .dash-title{
-    font-family: "Fraunces", serif;
-    font-size: 1.7rem;
-    font-weight: 600;
-    margin: 0 0 6px;
-  }
-  .dash-meta{ color: var(--paper-dim); font-size: 0.88rem; margin: 0; }
+/* Chiffres */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 28px;margin-bottom:22px}
+.kpi-grid:last-child{margin-bottom:0}
+.kpi-card{display:block}
+.kpi-card-wide{grid-column:1/-1}
+.kpi-label{color:var(--ocre);font-weight:700;font-size:14px;line-height:1.3;margin-bottom:6px}
+.kpi-value-row{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.kpi-value{font-weight:800;font-size:40px;line-height:1;font-stretch:75%}
+.kpi-sub{font-size:15px;line-height:1.4;color:var(--gris);margin-top:7px}
+.kpi-sub.is-up{color:var(--favorable)}.kpi-sub.is-down{color:var(--degrade)}
+.kpi-sub a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.kpi-spark{display:block;width:84px;height:26px;flex:none}
+.kpi-meter{height:5px;background:var(--fin);margin-top:10px}
+.kpi-meter-fill{height:100%;background:var(--trait)}
+.kpi-breakdown{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 14px;margin-top:12px;padding-top:12px;border-top:1px solid var(--fin)}
+.kpi-breakdown-4col{grid-template-columns:repeat(4,1fr)}
+.kpi-breakdown-item{display:flex;flex-direction:column}
+.kpi-breakdown-item span{font-size:14px;color:var(--gris)}
+.kpi-breakdown-item strong{font-size:18px;font-variant-numeric:tabular-nums}
+.kpi-go{font-weight:700;margin-top:14px;text-decoration:underline;text-decoration-color:var(--trait);text-decoration-thickness:2px;text-underline-offset:5px}
 
-  .kpi-grid{
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 14px;
-    margin-bottom: 36px;
-  }
-  @media (max-width: 760px){
-    .kpi-grid{ grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
-  }
-  .kpi-card{
-    position: relative;
-    background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
-    border: 1px solid var(--hairline);
-    border-radius: 10px;
-    padding: 18px 18px 16px;
-    transition: border-color .15s ease;
-  }
-  .kpi-card:hover{ border-color: var(--gold); }
-  /* Fine barre d'accent en haut de carte — juste assez de couleur pour
-     distinguer les deux familles de KPI (trafic/coûts) sans repeindre
-     toute la carte : un repère silencieux, pas une bannière. */
-  .kpi-card::before{
-    content: ""; position: absolute; top: 0; left: 14px; right: 14px; height: 2px;
-    background: var(--gold); border-radius: 0 0 2px 2px; opacity: .55;
-  }
-  .kpi-card-cost::before{ background: var(--stable); }
-  .kpi-card-seo{ display:block; text-decoration:none; color:inherit; }
-  .kpi-card-seo::before{ background: var(--stable); }
-  .kpi-card-seo.is-critique::before{ background: var(--degrade); }
-  .kpi-card-seo.is-moyen::before{ background: var(--gold); }
-  .kpi-card-seo.is-bon::before{ background: var(--favorable); }
-  .kpi-card-seo:hover{ border-color: var(--gold); }
-  .kpi-card-seo .kpi-go{ font-family:"JetBrains Mono",monospace; font-size:.82rem; color:var(--gold); margin:14px 0 0; }
-  .kpi-label{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--paper-dim);
-    margin: 2px 0 10px;
-  }
-  .kpi-value-row{ display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
-  .kpi-value{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 2.1rem;
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.01em;
-  }
-  .clics-table{width:100%;border-collapse:collapse;margin:4px 0 10px;font-size:.9rem}.clics-table :is(th,td){text-align:left;padding:8px 0;border-bottom:1px solid var(--hairline);vertical-align:top}.clics-table :is(th,td)+:is(th,td){text-align:right;width:70px;white-space:nowrap;font-variant-numeric:tabular-nums}.clics-barre{display:block;height:5px;margin-top:6px;border-radius:0 3px 3px 0;background:var(--gold,#b7791f)}.clics-tous td{font-weight:700}@media(max-width:520px){.clics-table{font-size:.82rem}.clics-table :is(th,td)+:is(th,td){width:48px;padding-left:8px;white-space:normal}.clics-table td:first-child{overflow-wrap:anywhere}}
-  .kpi-sub{ font-size: 0.8rem; color: var(--paper-dim); margin: 8px 0 0; }
-  .kpi-sub.is-up{ color: var(--favorable); }
-  .kpi-sub.is-down{ color: var(--degrade); }
-  /* Sparkline de tendance — 12 derniers points, teinte discrète, seul le
-     dernier point est accentué (voir dataviz skill, contrat "stat tile"). */
-  .kpi-spark{ display: block; width: 84px; height: 26px; flex-shrink: 0; }
-  /* Petite jauge de proportion (ex. part des lectures totales sur 30j) —
-     le remplissage porte la valeur, le rail est un cran plus clair du
-     même dégradé, jamais une couleur distincte. */
-  .kpi-meter{
-    height: 5px; border-radius: 3px; background: var(--surface-2);
-    margin-top: 10px; overflow: hidden;
-  }
-  .kpi-meter-fill{ height: 100%; background: var(--gold); border-radius: 3px; }
-  /* Petit résumé secondaire dans une carte KPI déjà porteuse d'un chiffre
-     principal (ex. moyenne/édition all-time + semaine/mois, ou coût
-     cumulé + détail par période) — jamais une carte à part, pour rester
-     consolidé et lisible d'un coup d'œil (même carte pour tout, retour
-     utilisateur du 18 septembre 2026 : « la carte moyenne par édition
-     est top, réplique la même pour les autres »). Grille 2 colonnes
-     plutôt qu'une rangée : jusqu'à 4 mini-stats (coûts) sans déborder.
-  */
-  .kpi-breakdown{
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 14px;
-    margin-top: 12px; padding-top: 12px;
-    border-top: 1px dashed var(--hairline);
-  }
-  .kpi-card-wide{ grid-column: 1 / -1; }
-  .kpi-breakdown-4col{ grid-template-columns: repeat(4, 1fr); }
-  @media (max-width: 560px){
-    .kpi-breakdown-4col{ grid-template-columns: repeat(2, 1fr); }
-  }
-  .kpi-breakdown-item{ display: flex; flex-direction: column; gap: 2px; }
-  .kpi-breakdown-item span{ font-size: 0.72rem; color: var(--paper-dim); }
-  .kpi-breakdown-item strong{
-    font-family: "JetBrains Mono", monospace; font-size: 0.98rem;
-    color: var(--paper); font-weight: 700;
-  }
+/* La frise : d'où partent les lecteurs, où ils vont */
+.frise svg{display:block;width:100%;height:auto;overflow:visible}
+.frise .fr-tel{display:none}
+.frise text{font:400 15px var(--police);fill:var(--gris)}
+.frise .fr-n{font-weight:700;fill:var(--encre)}
+.frise .fr-t{font-weight:700;font-size:14px;fill:var(--ocre)}
+.fr-r{fill:var(--autre);opacity:.3}.fr-r.or{fill:var(--trait);opacity:.38}
+.fr-b{fill:var(--autre)}.fr-b.or{fill:var(--trait)}.fr-b.fr-tout{fill:var(--encre)}
+.fr-r:hover{opacity:.62}
+.fr-vide{fill:none;stroke:var(--trait);stroke-width:1.5;stroke-dasharray:4 5}
+.sous-t{font-weight:800;font-size:19px;margin:26px 0 4px}
 
-  .chart-box{
-    background: var(--surface);
-    border: 1px solid var(--hairline);
-    border-radius: 8px;
-    padding: 22px 24px;
-    margin-bottom: 24px;
-  }
-  .chart-label{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--gold);
-    display: block;
-    margin-bottom: 10px;
-  }
-  .chart-lead{ font-size: 0.88rem; color: var(--paper-dim); margin: 0 0 16px; }
-  .chart-wrap{ position: relative; }
-  #weekly-svg, #cumul-svg{ width: 100%; height: auto; display: block; }
-  .bar-fill{ fill: var(--gold); cursor: pointer; }
-  .bar-fill.is-partial{ fill: var(--surface-2); stroke: var(--gold); stroke-width: 1.5; stroke-dasharray: 3 3; }
-  .bar-hit{ fill: transparent; cursor: pointer; }
-  .axis-label{ font-size: 9px; fill: var(--paper-dim); font-family: "JetBrains Mono", monospace; }
-  .axis-label-y{ font-size: 9px; fill: var(--paper-dim); font-family: "JetBrains Mono", monospace; }
-  .bar-value{ font-size: 9px; fill: var(--paper); font-family: "JetBrains Mono", monospace; font-weight: 700; }
-  .dc-gridline{ stroke: var(--hairline); stroke-width: 1; stroke-dasharray: 2 3; }
-  .dc-axis{ stroke: var(--hairline); stroke-width: 1; }
-  .dc-line{ fill: none; stroke: var(--favorable); stroke-width: 2; stroke-linejoin: round; }
-  .dc-dot{ fill: var(--ink); stroke: var(--favorable); stroke-width: 2; }
-  .dc-dot.is-highlight{ fill: var(--favorable); stroke: var(--paper); stroke-width: 1.5; }
-  .dc-point-label{ font-size: 11px; font-family: "JetBrains Mono", monospace; font-weight: 700; fill: var(--favorable); }
-  /* Crosshair + tooltip au survol — ajoutés le 26 septembre 2026 (retour
-     utilisateur : "les graphes manquent d'info") : la courbe cumulative
-     n'affichait qu'un seul point labellisé (le dernier), impossible de lire
-     une valeur intermédiaire sans deviner sur l'axe. Même mécanique pour le
-     graphique hebdo (survol d'une barre). Overlay HTML, pas SVG : plus
-     simple à positionner/styler qu'un <foreignObject>. */
-  .dc-crosshair{ stroke: var(--paper-dim); stroke-width: 1; stroke-dasharray: 2 2; pointer-events: none; opacity: 0; }
-  .chart-tooltip{
-    position: absolute;
-    pointer-events: none;
-    background: var(--ink);
-    border: 1px solid var(--hairline);
-    border-radius: 6px;
-    padding: 6px 10px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.74rem;
-    white-space: nowrap;
-    opacity: 0;
-    transition: opacity .1s ease;
-    transform: translate(-50%, -100%);
-    z-index: 2;
-  }
-  .chart-tooltip.is-visible{ opacity: 1; }
-  .chart-tooltip-date{ color: var(--paper-dim); margin: 0 0 2px; }
-  .chart-tooltip-value{ color: var(--paper); font-weight: 700; }
+/* Graphiques et tableaux */
+.dsec-plain{padding-top:14px}
+.chart-label{display:block;color:var(--ocre);font-weight:700;font-size:14px;margin-bottom:8px}
+.chart-lead{color:var(--gris);font-size:15px;margin-bottom:12px}
+.chart-lead strong{color:var(--encre);font-size:17px}
+.chart-lead:empty{display:none}
+.chart-wrap{position:relative}
+#weekly-svg,#cumul-svg,.cost-chart svg{display:block;width:100%;height:auto}
+.chart-wrap text,.cost-chart svg text{font:400 12px var(--police);fill:var(--gris)}
+.chart-wrap .bar-value,.chart-wrap .dc-point-label{font-weight:700;fill:var(--encre)}
+.chart-wrap .dc-point-label{font-size:14px}
+.bar-fill{fill:var(--trait);cursor:pointer}
+.bar-fill.is-partial{fill:var(--surface-2);stroke:var(--trait);stroke-width:1.5;stroke-dasharray:3 3}
+.bar-hit{fill:transparent;cursor:pointer}
+.dc-gridline,.dc-axis{stroke:var(--fin)}
+.dc-line{fill:none;stroke:var(--trait);stroke-width:2;stroke-linejoin:round}
+.dc-dot{fill:var(--trait);stroke:var(--fond);stroke-width:2}
+.dc-crosshair{stroke:var(--gris);pointer-events:none;opacity:0}
+.chart-tooltip{position:absolute;pointer-events:none;background:var(--encre);color:var(--fond);padding:6px 10px;font-size:14px;white-space:nowrap;opacity:0;transform:translate(-50%,-100%);z-index:2}
+.chart-tooltip.is-visible{opacity:1}
+.chart-tooltip-value{font-weight:700}
+.cost-legende{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 8px;font-size:15px;color:var(--gris)}
+.cost-legende span::before{content:"";display:inline-block;width:14px;margin-right:7px;vertical-align:middle}
+.cl-moy::before{height:3px;background:var(--trait)}.cl-jour::before{height:10px;background:var(--gris);opacity:.35}
+.clics-table,.rank-table{width:100%;border-collapse:collapse;font-size:15.5px;font-variant-numeric:tabular-nums}
+.clics-table :is(th,td),.rank-table :is(th,td){text-align:left;padding:9px 0;border-bottom:1px solid var(--fin);vertical-align:top}
+.clics-table th,.rank-table th{color:var(--gris);font-weight:600;font-size:14px}
+.clics-table :is(th,td)+:is(th,td){text-align:right;width:84px;padding-left:8px}
+.clics-tous td{font-weight:700}
+.rank-table :is(th,td):nth-child(2){text-align:right;width:110px;padding-right:34px;font-weight:700}
 
-  table.rank-table{ width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-  table.rank-table th{
-    text-align: left;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.68rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--paper-dim);
-    font-weight: 500;
-    padding: 0 10px 8px 0;
-    border-bottom: 1px solid var(--hairline);
-  }
-  table.rank-table td{ padding: 8px 10px 8px 0; border-bottom: 1px solid var(--hairline); }
-  table.rank-table td.num{ font-family: "JetBrains Mono", monospace; font-weight: 700; text-align: right; white-space: nowrap; }
-  table.rank-table tr:last-child td{ border-bottom: none; }
-  /* Colonne texte libre (pas un chiffre) : contrairement à .num, doit
-     pouvoir revenir à la ligne — sinon la table déborde sur mobile et
-     force tout le body à scroller horizontalement (bug remonté le 3
-     septembre, table «Suivis actifs»). */
-  table.rank-table td.echeance{ text-align: left; white-space: normal; }
-
-
-  .agenda-grid{
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 10px;
-  }
-  .agenda-card{
-    background: var(--surface-2);
-    border: 1px solid var(--hairline);
-    border-radius: 6px;
-    padding: 12px 13px;
-  }
-  .agenda-card.is-today{ border-color: var(--gold); }
-  .agenda-day{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: var(--gold);
-    margin: 0 0 2px;
-  }
-  .agenda-registre{ font-size: 0.72rem; color: var(--paper-dim); margin: 0 0 8px; }
-  .agenda-topic{ font-size: 0.82rem; line-height: 1.4; margin: 0; }
-
-  .agenda-later-list{ list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
-  .agenda-later-list li{ font-size: 0.82rem; line-height: 1.4; }
-  .agenda-later-tag{
-    display: inline-block;
-    font-size: 0.68rem;
-    font-weight: 700;
-    color: var(--gold);
-    border: 1px solid var(--hairline);
-    border-radius: 4px;
-    padding: 1px 6px;
-    margin-right: 8px;
-  }
-  .agenda-later-empty{ color: var(--paper-dim); font-style: italic; }
-
-  .dash-note{
-    font-size: 0.84rem;
-    color: var(--paper-dim);
-    border-left: 3px solid var(--hairline);
-    padding: 4px 0 4px 14px;
-    margin-top: 32px;
-  }
-  .dash-note a{ color: var(--gold); }
-
-  .preview-btn{
-    display: inline-block;
-    background: var(--gold);
-    color: var(--ink);
-    padding: 10px 16px;
-    border-radius: 6px;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.9rem;
-    margin-bottom: 20px;
-    transition: opacity 0.15s ease;
-  }
-  .preview-btn:hover{ opacity: 0.9; }
-  .preview-btn svg{ display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; }
-
-  /* Bouton retour, ajouté le 3 septembre (retour utilisateur : "sur l'appli
-     j'ai rien et suis coincé") — cette page n'a ni topnav ni masthead
-     complet (outil interne, pas une page éditoriale), donc rien pour
-     revenir en arrière si le navigateur/l'app n'a pas de bouton précédent
-     visible (PWA en plein écran par ex.). Toujours visible, avant même le
-     titre, jamais dépendant du chrome du navigateur. */
-  .dash-back{
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--paper-dim);
-    text-decoration: none;
-    font-size: 0.86rem;
-    margin-bottom: 16px;
-  }
-  .dash-back:hover{ color: var(--gold); }
-  .dash-back svg{ display: block; }
-  /* ---------- Points de vérification et sections repliables ---------- */
-  .dact{ display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
-  .dbtn{ display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:0 14px; border:1px solid var(--hairline); border-radius:6px; background:var(--surface); color:var(--paper); text-decoration:none; font-weight:600; font-size:.88rem; }
-  .dbtn:hover{ border-color:var(--gold); }
-  .dbtn svg{ width:14px; height:14px; flex:none; }
-  .dbtn-main{ background:var(--gold); border-color:var(--gold); color:var(--ink); }
-  .dbtn-main:hover{ opacity:.9; }
-  .chart-box.dsec{ padding:0; }
-  .chk, .dsec{ background:var(--surface); border:1px solid var(--hairline); border-radius:8px; margin:0 0 12px; }
-  .chk-sum, .dsec > summary{ display:flex; align-items:center; gap:12px; min-height:52px; padding:8px 16px; cursor:pointer; list-style:none; }
-  .chk-sum::-webkit-details-marker, .dsec > summary::-webkit-details-marker{ display:none; }
-  .chk-t{ display:grid; gap:1px; min-width:0; flex:1; }
-  .chk-e, .dsec-t{ font-family:"JetBrains Mono",monospace; font-size:.74rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); font-weight:600; }
-  .chk-s{ font-weight:600; font-size:.95rem; line-height:1.3; }
-  .dsec > summary .chart-label{ margin:0; }
-  .dsec-info{ flex:1; min-width:0; text-align:right; color:var(--paper-dim); font-size:.84rem; }
-  .dsec-info[data-state="alerte"]{ color:var(--degrade); }
-  .dsec-info[data-state="attention"]{ color:var(--gold); }
-  .dsec-f{ width:9px; height:9px; flex:none; margin:0 4px 3px 0; border:solid var(--paper-dim); border-width:0 2px 2px 0; transform:rotate(45deg); transition:transform .2s; }
-  details[open] > summary > .dsec-f{ transform:rotate(-135deg); margin-bottom:-3px; }
-  .chk-sum:focus-visible, .dsec > summary:focus-visible, .chk-l a:focus-visible, .dbtn:focus-visible{ outline:3px solid var(--gold); outline-offset:2px; }
-  .dsec-body{ padding:4px 16px 16px; }
-  .dsec-body .kpi-grid{ grid-template-columns:repeat(4,1fr); }
-  @media (max-width:760px){ .dsec-body .kpi-grid{ grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); } }
-  .dsec-body .kpi-grid:last-child{ margin-bottom:0; }
-  .dsec-body .chart-box.dsec-plain{ border:0; background:none; padding:12px 0 0; margin:0; }
-  .cost-chart{ margin-top:14px; }
-  .cost-chart svg{ display:block; width:100%; height:auto; }
-  .cost-chart svg text{ fill:var(--paper-dim); font-size:11px; font-family:"JetBrains Mono",monospace; }
-  .cost-legende{ display:flex; flex-wrap:wrap; gap:4px 18px; margin:0 0 8px; font-size:.82rem; color:var(--paper-dim); }
-  .cost-legende span::before{ content:""; display:inline-block; width:14px; margin-right:7px; vertical-align:middle; }
-  .cl-moy::before{ height:3px; background:var(--gold); }
-  .cl-jour::before{ height:10px; background:var(--paper-dim); opacity:.35; }
-  @media (max-width:760px){ .cost-chart svg text{ font-size:20px; } }
-  .dsec-body .chart-lead:empty{ display:none; }
-  .pt{ width:10px; height:10px; flex:none; border-radius:50%; background:var(--paper-dim); }
-  .pt-ok{ background:#4cc16f; } .pt-warn{ background:#e0a23c; } .pt-ko{ background:#e0604f; }
-  .pt-run{ background:var(--gold); animation:dpouls 1.2s ease-in-out infinite; }
-  @keyframes dpouls{ 50%{ opacity:.35; } }
-  .chk-l{ list-style:none; margin:0; padding:0 6px 6px; border-top:1px solid var(--hairline); }
-  .chk-l li{ margin:0; }
-  .chk-l a{ display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; column-gap:10px; min-height:44px; padding:6px 10px; border-radius:4px; color:var(--paper); text-decoration:none; font-size:.9rem; }
-  .chk-l a:hover{ background:var(--surface-2); }
-  .chk-n{ font-weight:600; }
-  .chk-q{ color:var(--paper-dim); font-size:.84rem; text-align:right; }
-  .chk-ko .chk-q{ color:#f2a0a8; } .chk-warn .chk-q{ color:#e8b86b; }
-  @media (max-width:560px){
-    .chk-l a{ grid-template-columns:auto minmax(0,1fr); row-gap:0; }
-    .chk-q{ grid-column:2; text-align:left; }
-    .dsec-info{ display:none; }
-    .dsec-body{ padding:4px 12px 14px; }
-  }
-  .ht-actions{ display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-  .ht-btn{ font: inherit; font-size: 0.72rem; line-height: 1.2; padding: 4px 9px; border-radius: 999px;
-    border: 1px solid var(--hairline); background: var(--surface-2); color: var(--paper); cursor: pointer; }
-  .ht-btn:hover{ border-color: var(--gold); color: var(--gold); }
-  .ht-btn:disabled{ opacity: 0.5; cursor: default; }
-  .ht-msg{ font-size: 0.78rem; color: var(--paper-dim); margin: 8px 0 0; min-height: 1em; }
-  .ht-msg.is-erreur{ color: var(--degrade); }
+/* File de sujets */
+.agenda-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.agenda-card{display:grid;grid-template-columns:150px 1fr;gap:0 14px;padding:11px 0;border-bottom:1px solid var(--fin)}
+.agenda-day{font-weight:700}
+.agenda-registre{grid-column:1;color:var(--gris);font-size:14px}
+.agenda-topic{grid-column:2;grid-row:1/3}
+.agenda-later-list li{padding:11px 0;border-bottom:1px solid var(--fin)}
+.agenda-later-tag{display:block;color:var(--ocre);font-weight:700;font-size:14px}
+.agenda-later-empty{color:var(--gris)}
+.ht-actions{display:flex;flex-wrap:wrap;gap:0 20px}
+.ht-btn{font-size:15px;font-weight:600;padding:9px 0 5px;text-decoration:underline;text-decoration-color:var(--trait);text-underline-offset:4px}
+.ht-btn:disabled{opacity:.5;cursor:default}
+.ht-msg{font-size:15px;color:var(--gris);margin-top:8px;min-height:1em}
+.ht-msg.is-erreur{color:var(--degrade)}
+@media (max-width:760px){
+.kpi-grid{grid-template-columns:1fr 1fr;gap:22px 20px}
+.kpi-spark{display:none}
+.kpi-breakdown-4col{grid-template-columns:1fr 1fr}
+.agenda-grid{grid-template-columns:1fr}
+.agenda-card{grid-template-columns:104px 1fr}
+.cost-chart svg text{font-size:21px}
+.frise .fr-ord{display:none}.frise .fr-tel{display:block}
+.dsec-info{display:none}.dsec-info+.dsec-f{margin-left:auto}
+.chk-l a{grid-template-columns:auto minmax(0,1fr)}.chk-q{grid-column:2;text-align:left}
+.clics-table{font-size:15px}.clics-table :is(th,td)+:is(th,td){width:62px;white-space:nowrap}.clics-table th{font-size:13px}
+.rank-table :is(th,td):nth-child(2){width:78px;padding-right:18px}
+}
 </style>
 </head>
 <body>
 
 <div class="gate" id="gate">
   <div class="gate-box">
-    <a class="dash-back" href="/"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg> Retour au site</a>
+    <a class="dash-back" href="/">Retour au site</a>
     <p class="gate-label">Accès restreint</p>
     <form id="gate-form">
       <input id="gate-input" type="password" placeholder="Code d'accès" autocomplete="off" autofocus>
@@ -448,16 +172,18 @@
 </div>
 
 <main id="dashboard" hidden>
+  <header class="masthead"><div class="wrap"><div class="brand">
+    <div class="brand-row"><img class="brand-mark" src="assets/logo.svg" alt=""><span class="wordmark">Scéna<span>rio</span></span></div>
+    <a class="dash-back" href="/">Retour au site</a>
+  </div></div></header>
   <div class="wrap">
     <div class="dash-header">
-      <a class="dash-back" href="/"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg> Retour au site</a>
-      <p class="dash-eyebrow">Usage interne</p>
-      <h1 class="dash-title">Tableau de bord Scénario</h1>
+      <h1 class="dash-title">Tableau de bord</h1>
       <p class="dash-meta">Données au 28 décembre 2026 — mesure d'audience GoatCounter, mise à jour chaque jour par un GitHub Action.</p>
     </div>
 
     <div class="dact">
-      <a class="dbtn dbtn-main" href="preview.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Ouvrir le preview</a>
+      <a class="dbtn" href="preview.html">Aperçu de la prochaine édition</a>
       <a class="dbtn" href="seo.html">Analyse SEO</a>
       <a class="dbtn" href="file-sujets.html">File de sujets</a>
       <a class="dbtn" href="sujets-detectes.html">Sujets détectés</a>
@@ -469,6 +195,15 @@
       <ul class="chk-l" id="chk-l"></ul>
     </details>
     
+    <!-- trafic -->
+    <details class="dsec" open><summary><span class="dsec-t">Le parcours des lecteurs</span><span class="dsec-info">30 derniers jours</span><span class="dsec-f" aria-hidden="true"></span></summary><div class="dsec-body">
+      <div class="frise"><svg class="fr-ord" viewBox="0 0 1000 395" role="img" aria-label="Visites : Actualité 208, Accueil 137, Scénarios 25, Météo 24, Quiz 6, Autres pages 28. Clics vers les journaux : aucun clic pour le moment."><path class="fr-r or" d="M7 95.7C164 95.7 164 34.0 320 34.0V145.8C164 145.8 164 207.5 7 207.5Z"><title>Actualité : 208 visites</title></path><path class="fr-r" d="M7 207.5C164 207.5 164 145.8 320 145.8V219.4C164 219.4 164 281.1 7 281.1Z"><title>Accueil : 137 visites</title></path><path class="fr-r" d="M7 281.1C164 281.1 164 233.7 320 233.7V247.1C164 247.1 164 294.5 7 294.5Z"><title>Scénarios : 25 visites</title></path><path class="fr-r" d="M7 294.5C164 294.5 164 275.9 320 275.9V288.8C164 288.8 164 307.4 7 307.4Z"><title>Météo : 24 visites</title></path><path class="fr-r" d="M7 307.4C164 307.4 164 322.8 320 322.8V326.0C164 326.0 164 310.7 7 310.7Z"><title>Quiz : 6 visites</title></path><path class="fr-r" d="M7 310.7C164 310.7 164 358.9 320 358.9V373.9C164 373.9 164 325.7 7 325.7Z"><title>Autres pages : 28 visites</title></path><rect class="fr-r or" x="327" y="34.0" width="193" height="111.8"/><path class="fr-vide" d="M520 89.9H837"/><text class="fr-t" x="0" y="14">428 visites</text><rect class="fr-b or" x="320" y="34.0" width="7" height="111.8"/><text class="fr-n" x="335" y="87.9">Actualité</text><text x="335" y="104.9">208 visites</text><rect class="fr-b" x="320" y="145.8" width="7" height="73.6"/><text class="fr-n" x="335" y="180.6">Accueil</text><text x="335" y="197.6">137 visites</text><rect class="fr-b" x="320" y="233.7" width="7" height="13.4"/><text class="fr-n" x="335" y="238.4">Scénarios</text><text x="335" y="255.4">25 visites</text><rect class="fr-b" x="320" y="275.9" width="7" height="12.9"/><text class="fr-n" x="335" y="280.4">Météo</text><text x="335" y="297.4">24 visites</text><rect class="fr-b" x="320" y="322.8" width="7" height="3.2"/><text class="fr-n" x="335" y="322.4">Quiz</text><text x="335" y="339.4">6 visites</text><rect class="fr-b" x="320" y="358.9" width="7" height="15.0"/><text class="fr-n" x="335" y="364.4">Autres pages</text><text x="335" y="381.4">28 visites</text><rect class="fr-b fr-tout" x="0" y="95.7" width="7" height="230.0"/><text class="fr-t" x="845" y="14">0 clic</text><text x="845" y="85.9">Les journaux</text><text x="845" y="103.9">s’afficheront ici</text></svg><svg class="fr-tel" viewBox="0 0 350 395" role="img" aria-label="Visites : Actualité 208, Accueil 137, Scénarios 25, Météo 24, Quiz 6, Autres pages 28. Clics vers les journaux : aucun clic pour le moment."><path class="fr-r or" d="M7 95.7C32 95.7 32 34.0 58 34.0V145.8C32 145.8 32 207.5 7 207.5Z"><title>Actualité : 208 visites</title></path><path class="fr-r" d="M7 207.5C32 207.5 32 145.8 58 145.8V219.4C32 219.4 32 281.1 7 281.1Z"><title>Accueil : 137 visites</title></path><path class="fr-r" d="M7 281.1C32 281.1 32 233.7 58 233.7V247.1C32 247.1 32 294.5 7 294.5Z"><title>Scénarios : 25 visites</title></path><path class="fr-r" d="M7 294.5C32 294.5 32 275.9 58 275.9V288.8C32 288.8 32 307.4 7 307.4Z"><title>Météo : 24 visites</title></path><path class="fr-r" d="M7 307.4C32 307.4 32 322.8 58 322.8V326.0C32 326.0 32 310.7 7 310.7Z"><title>Quiz : 6 visites</title></path><path class="fr-r" d="M7 310.7C32 310.7 32 358.9 58 358.9V373.9C32 373.9 32 325.7 7 325.7Z"><title>Autres pages : 28 visites</title></path><rect class="fr-r or" x="65" y="34.0" width="93" height="111.8"/><path class="fr-vide" d="M158 89.9H214"/><text class="fr-t" x="0" y="14">428 visites</text><rect class="fr-b or" x="58" y="34.0" width="7" height="111.8"/><text class="fr-n" x="73" y="87.9">Actualité</text><text x="73" y="104.9">208 visites</text><rect class="fr-b" x="58" y="145.8" width="7" height="73.6"/><text class="fr-n" x="73" y="180.6">Accueil</text><text x="73" y="197.6">137 visites</text><rect class="fr-b" x="58" y="233.7" width="7" height="13.4"/><text class="fr-n" x="73" y="238.4">Scénarios</text><text x="73" y="255.4">25 visites</text><rect class="fr-b" x="58" y="275.9" width="7" height="12.9"/><text class="fr-n" x="73" y="280.4">Météo</text><text x="73" y="297.4">24 visites</text><rect class="fr-b" x="58" y="322.8" width="7" height="3.2"/><text class="fr-n" x="73" y="322.4">Quiz</text><text x="73" y="339.4">6 visites</text><rect class="fr-b" x="58" y="358.9" width="7" height="15.0"/><text class="fr-n" x="73" y="364.4">Autres pages</text><text x="73" y="381.4">28 visites</text><rect class="fr-b fr-tout" x="0" y="95.7" width="7" height="230.0"/><text class="fr-t" x="222" y="14">0 clic</text><text x="222" y="85.9">Les journaux</text><text x="222" y="103.9">s’afficheront ici</text></svg></div>
+      <p class="kpi-sub">À gauche, plus la bande est large, plus la partie est visitée. À droite, la bande de L’actualité se partage entre les journaux ouverts, selon leur part des clics. Clics comptés depuis le 28 décembre 2026.</p>
+      <h3 class="sous-t">Ce que lisent les visiteurs</h3>
+      <table class="clics-table"><thead><tr><th>Partie du site</th><th>7 jours</th><th>30 jours</th><th>Total</th></tr></thead><tbody><tr><td>Actualité</td><td>70</td><td>208</td><td>230</td></tr><tr><td>Accueil</td><td>33</td><td>137</td><td>642</td></tr><tr><td>Scénarios</td><td>4</td><td>25</td><td>1 280</td></tr><tr><td>Météo</td><td>21</td><td>24</td><td>24</td></tr><tr><td>Quiz</td><td>5</td><td>6</td><td>6</td></tr><tr><td>Autres pages</td><td>9</td><td>28</td><td>333</td></tr><tr class="clics-tous"><td>Tout le site</td><td>142</td><td>428</td><td>2 515</td></tr></tbody></table>
+      <p class="kpi-sub">Visites comptées depuis le 29 juillet 2026. Une même personne peut compter dans plusieurs parties.</p>
+    </div></details>
+    <!-- /trafic -->
     <details class="chart-box dsec"><summary><span class="dsec-t">Audience</span><span class="dsec-info" data-info="aud"></span><span class="dsec-f" aria-hidden="true"></span></summary><div class="dsec-body"><div class="kpi-grid">
       <div class="kpi-card">
         <p class="kpi-label">Lectures d'éditions cumulées</p>
@@ -484,12 +219,12 @@
           <div class="kpi-value">0</div>
           <span class="kpi-spark-wrap-week"><svg class="kpi-spark" viewBox="0 0 84 26" preserveAspectRatio="none" aria-hidden="true"><path d="M3.0,3.0 L11.7,18.0 L20.3,14.7 L29.0,9.7 L37.7,14.7 L46.3,19.7 L55.0,19.7 L63.7,19.7 L72.3,23.0 L81.0,23.0" fill="none" stroke="var(--paper-dim)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="81.0" cy="23.0" r="2.4" fill="var(--gold)"/></svg></span>
         </div>
-        <p class="kpi-sub is-down">↓ -2 vs les 7 jours précédents (2)</p>
+        <p class="kpi-sub is-down">-2 vs les 7 jours précédents (2)</p>
       </div>
       <div class="kpi-card">
         <p class="kpi-label">30 derniers jours (glissant)</p>
         <div class="kpi-value">7</div>
-        <p class="kpi-sub">≈ 1 % des lectures totales — ↓ -15 vs les 30 jours précédents (22)</p>
+        <p class="kpi-sub">≈ 1 % des lectures totales — -15 vs les 30 jours précédents (22)</p>
         <div class="kpi-meter"><div class="kpi-meter-fill share30-fill" style="width:1%"></div></div>
       </div>
       <div class="kpi-card">
@@ -516,16 +251,6 @@
         <div class="chart-tooltip" id="cumul-tooltip"><p class="chart-tooltip-date"></p><p class="chart-tooltip-value"></p></div>
       </div>
     </div></div></details>
-    <!-- trafic -->
-    <details class="chart-box dsec"><summary><span class="dsec-t">Ce que lisent les visiteurs</span><span class="dsec-f" aria-hidden="true"></span></summary><div class="dsec-body">
-      <table class="clics-table"><thead><tr><th>Partie du site</th><th>Part</th><th>7 jours</th><th>30 jours</th><th>Total</th></tr></thead><tbody><tr><td>Actualité<span class="clics-barre" style="width:100%"></span></td><td>49 %</td><td>70</td><td>208</td><td>230</td></tr><tr><td>Accueil<span class="clics-barre" style="width:66%"></span></td><td>32 %</td><td>33</td><td>137</td><td>642</td></tr><tr><td>Autres pages<span class="clics-barre" style="width:13%"></span></td><td>7 %</td><td>9</td><td>28</td><td>333</td></tr><tr><td>Scénarios<span class="clics-barre" style="width:12%"></span></td><td>6 %</td><td>4</td><td>25</td><td>1280</td></tr><tr><td>Météo<span class="clics-barre" style="width:12%"></span></td><td>6 %</td><td>21</td><td>24</td><td>24</td></tr><tr><td>Quiz<span class="clics-barre" style="width:3%"></span></td><td>1 %</td><td>5</td><td>6</td><td>6</td></tr><tr class="clics-tous"><td>Tout le site</td><td></td><td>142</td><td>428</td><td>2515</td></tr></tbody></table>
-      <p class="kpi-sub">Pages vues, comptées depuis le 29 juillet 2026. Une même personne peut compter dans plusieurs parties. La part porte sur les 30 derniers jours.</p>
-    </div></details>
-    <details class="chart-box dsec"><summary><span class="dsec-t">Vers quels journaux ils partent</span><span class="dsec-f" aria-hidden="true"></span></summary><div class="dsec-body">
-      <p class="kpi-sub">Aucun clic relevé pour le moment.</p>
-      <p class="kpi-sub">Clics depuis la page L'actualité, comptés depuis le 28 décembre 2026.</p>
-    </div></details>
-    <!-- /trafic -->
     <details class="chart-box dsec"><summary><span class="dsec-t">Coûts</span><span class="dsec-info" data-info="cout"></span><span class="dsec-f" aria-hidden="true"></span></summary><div class="dsec-body"><div class="kpi-grid">
       <div class="kpi-card kpi-card-cost kpi-card-wide">
         <p class="kpi-label">Coût OpenRouter cumulé</p>
@@ -550,7 +275,7 @@
           <div class="kpi-breakdown-item"><span>Pages indexées</span><strong>39 / 49</strong></div>
           <div class="kpi-breakdown-item"><span>Problèmes à résoudre</span><strong>3</strong></div>
         </div>
-        <p class="kpi-go">Ouvrir l'analyse SEO →</p>
+        <p class="kpi-go">Ouvrir l'analyse SEO</p>
       </a>
     </div>
     <!-- SEO-CARD:END --></div></details>
@@ -592,7 +317,7 @@
           <p class="agenda-topic">Un rapport secret de l'US Air Force révèle des lacunes dans la guerre…</p>
         </div>
       </div>
-      <p class="kpi-sub" style="margin-top:12px;">🔥 Priorité absolue : aucun sujet en file d'urgence actuellement — la routine suit l'ordre normal des registres ci-dessus.</p>
+      <p class="kpi-sub" style="margin-top:12px;">Priorité absolue : aucun sujet en file d'urgence actuellement — la routine suit l'ordre normal des registres ci-dessus.</p>
 
       <p class="chart-lead" style="margin-top:18px;"><strong>Ensuite</strong></p>
       <ul class="agenda-later-list">
@@ -605,7 +330,7 @@
         <li><span class="agenda-later-tag">Sport</span>Rugby français&nbsp;: le salary cap fait-il vraiment ses preuves malgré les affaires du Stade toulousain&nbsp;?</li>
       </ul>
     </div></details>
-    <details class="chart-box dsec"><summary><span class="chart-label">🔥 Derniers sujets identifiés</span><span class="dsec-info" data-info="veille"></span><span class="dsec-f" aria-hidden="true"></span></summary><div class="dsec-body">
+    <details class="chart-box dsec"><summary><span class="chart-label">Derniers sujets identifiés</span><span class="dsec-info" data-info="veille"></span><span class="dsec-f" aria-hidden="true"></span></summary><div class="dsec-body">
       <p class="chart-lead">Dernier passage : <!-- HOT-TOPICS:DATE_START -->28 décembre 2026<!-- HOT-TOPICS:DATE_END --><!-- HOT-TOPICS:STALE_START --><!-- HOT-TOPICS:STALE_END --></p>
       <ul class="agenda-later-list">
         <!-- HOT-TOPICS:LIST_START -->
@@ -627,8 +352,8 @@
       <table class="rank-table">
         <thead><tr><th>Registre</th><th>Non cochés</th><th>Autonomie</th></tr></thead>
         <tbody>
-          <tr><td>Carte blanche</td><td class="num">1</td><td class="echeance" style="color:var(--degrade)">⚠️ épuisée la semaine prochaine</td></tr>
-          <tr><td>Sport</td><td class="num">3</td><td class="echeance" style="color:var(--degrade)">⚠️ ~3 semaines</td></tr>
+          <tr><td>Carte blanche</td><td class="num">1</td><td class="echeance" style="color:var(--degrade)">épuisée la semaine prochaine</td></tr>
+          <tr><td>Sport</td><td class="num">3</td><td class="echeance" style="color:var(--degrade)">~3 semaines</td></tr>
           <tr><td>Culture</td><td class="num">11</td><td class="echeance" style="color:var(--favorable)">confortable</td></tr>
           <tr><td>Sciences</td><td class="num">31</td><td class="echeance" style="color:var(--favorable)">confortable</td></tr>
           <tr><td>Actu. française</td><td class="num">38</td><td class="echeance" style="color:var(--favorable)">confortable</td></tr>
@@ -636,7 +361,7 @@
           <tr><td>Géopolitique</td><td class="num">125</td><td class="echeance" style="color:var(--favorable)">confortable</td></tr>
         </tbody>
       </table>
-      <p class="kpi-sub" style="margin-top:12px;">Carte blanche (⚠️ épuisée la semaine prochaine), Sport (⚠️ ~3 semaines) : relayer les suggestions des lecteurs (<a href="mailto:scenariocontact75@gmail.com" style="color:var(--paper-dim)">scenariocontact75@gmail.com</a>) reste le moyen normal de réalimenter ce(s) registre(s).</p>
+      <p class="kpi-sub" style="margin-top:12px;">Carte blanche (épuisée la semaine prochaine), Sport (~3 semaines) : relayer les suggestions des lecteurs (<a href="mailto:scenariocontact75@gmail.com" style="color:var(--paper-dim)">scenariocontact75@gmail.com</a>) reste le moyen normal de réalimenter ce(s) registre(s).</p>
     </div></details>
   </div>
 </main>
@@ -731,6 +456,13 @@
 
   // ---------- Graphiques ----------
   var NS = 'http://www.w3.org/2000/svg';
+  // Le dessin prend la largeur réelle de la colonne : les textes gardent leur taille, sur téléphone comme sur ordinateur.
+  function largeur(svg, h) {
+    var w = Math.max(300, document.querySelector('#dashboard .dact').clientWidth);
+    svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    return w;
+  }
+  window.addEventListener('resize', function () { if (!document.getElementById('dashboard').hidden) renderCharts(); });
   function svgEl(tag, attrs) {
     var e = document.createElementNS(NS, tag);
     for (var k in attrs) e.setAttribute(k, attrs[k]);
@@ -774,7 +506,7 @@
       ['2026-12-21', 0],
       ['2026-12-28', 0]
     ];
-    var W = 700, H = 200, padL = 30, padR = 12, padT = 14, padB = 28;
+    var W = largeur(svg, 200), H = 200, padL = 30, padR = 12, padT = 22, padB = 28;
     var yMax = 50;
     var n = weekly.length;
     var slot = (W - padL - padR) / n;
@@ -834,11 +566,11 @@
         rx: 3, class: 'bar-fill' + (isPartial ? ' is-partial' : '')
       }));
       var val = svgEl('text', { x: x + barW / 2, y: y - 6, class: 'bar-value', 'text-anchor': 'middle' });
-      val.textContent = d[1] + (isLast ? ' (en cours)' : isFirst ? ' (lancement)' : '');
+      val.textContent = d[1];
       svg.appendChild(val);
       var lbl = svgEl('text', { x: x + barW / 2, y: H - padB + 14, class: 'axis-label', 'text-anchor': 'middle' });
       lbl.textContent = mondayLabel;
-      svg.appendChild(lbl);
+      if (slot > 44 || (weekly.length - 1 - i) % 2 === 0) svg.appendChild(lbl);     // téléphone : une date sur deux
 
       // Zone de survol invisible plus large que la barre elle-même — plus
       // facile à viser qu'une fine colonne, surtout sur les semaines à
@@ -929,7 +661,7 @@
     // graphique".
     var totalEditions = 158;
 
-    var W = 700, H = 172, padL = 30, padR = 12, padT = 24, padB = 22;
+    var W = largeur(svg, 200), H = 200, padL = 30, padR = 12, padT = 24, padB = 22;
     var yMax = 950;
     function xPos(i) { return padL + i / (data.length - 1) * (W - padL - padR); }
     function yPos(v) { return padT + (1 - v / yMax) * (H - padT - padB); }
