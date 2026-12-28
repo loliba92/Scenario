@@ -478,6 +478,16 @@ footer .caveat{color:var(--gris);font-size:14px;margin-bottom:8px}
 .edition-nav-dir{display:block;color:var(--gris);font-size:14px}.edition-nav-title{font-weight:700;font-stretch:75%;font-size:20px;line-height:1.12}.edition-nav{padding-bottom:22px}
 
 /* ---------- Barre du bas, menu « Plus », bandeau d'installation (assets/bottom-nav.js, assets/pwa-install.css) ---------- */
+/* Accueil sur téléphone : « Lire le scénario » visible dès l'ouverture, au-dessus de la barre du bas (propriétaire, 28 décembre 2026).
+   La photo prend la hauteur que l'écran laisse au titre, à la question et au graphique, sans jamais dépasser 16/9. */
+@media (max-width:720px) and (orientation:portrait){
+  .weekly-banner-link{padding:8px 0}.weekly-banner-close{height:36px}
+  .hs-une{padding-top:8px}
+  .hs-img img{aspect-ratio:auto;height:clamp(104px,calc(100svh - 552px),56.25vw);margin-bottom:12px}
+  .hs-titre{font-size:clamp(33px,10vw,41px);margin-bottom:8px}
+  .hs-q{font-size:17px;line-height:1.34}
+  .hs-corps .eventail{max-width:276px;margin:8px 0 0}
+}
 @media (max-width:720px){
   html.journal.has-bottom-nav body{padding-bottom:calc(72px + var(--bn-safe,0px))}
   html.journal #bottom-nav{left:0;right:0;bottom:0;height:auto;padding:0 0 var(--bn-safe,0px);gap:0;border:0;border-top:1px solid var(--encre);border-radius:0;background:var(--fond);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;font-family:var(--police)}

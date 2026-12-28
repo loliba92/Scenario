@@ -58,6 +58,11 @@
   .headline:empty{ display:none; }
   .fiche .headline, .fiche .headline.long{ font-size:58px; line-height:1.16; }
   .fiche .resume{ font-size:40px; line-height:1.36; }
+  /* Décryptage : pas de pourcentage à montrer, le texte prend la place (28 décembre 2026) */
+  .explique .headline, .explique .headline.long{ font-size:78px; line-height:1.1; }
+  .explique .resume{ font-size:52px; line-height:1.38; }
+  .explique .photo{ inset:0 !important; width:100% !important; height:100% !important; filter:blur(9px) brightness(.4); -webkit-mask-image:none; mask-image:none; }
+  .insecable{ white-space:nowrap; }
   .contexte .resume{ font-size:47px; line-height:1.42; }
   .pct{ font-weight:900; font-size:220px; line-height:.9; letter-spacing:-.04em; }
   .jauge{ width:100%; height:16px; border-radius:8px; background:rgba(255,255,255,.2); overflow:hidden; }

@@ -112,5 +112,16 @@ class ArticleComplet(unittest.TestCase):
         self.assertEqual(len(lus), d.SOURCES_MAX)
         self.assertEqual(lus[0]["url"], liens[-1])
 
+    def test_cartes_des_reseaux_recopiees_mot_pour_mot(self):
+        """Le carrousel explicatif ne contient que des phrases de l'article, dans l'ordre de l'article (28 décembre 2026)."""
+        import decryptage as d
+        une, deux = "Le port a été visé par des avions partis de la côte voisine, au milieu de la nuit.", "Le commerce entre les deux pays reste interdit depuis plus de soixante ans."
+        art = {"sections": [{"intertitre": "Une nuit", "paragraphes": [{"texte": une, "faits": [1]}]},
+                            {"intertitre": "Un blocage", "paragraphes": [{"texte": deux, "faits": [2]}]}]}
+        self.assertEqual([c["titre"] for c in d.cartes_valables([{"titre": "Un blocage", "texte": deux}, {"titre": "Une nuit", "texte": une}], art)], ["Une nuit", "Un blocage"])
+        self.assertEqual(d.cartes_valables([{"titre": "Une nuit", "texte": deux}, {"titre": "Inventé", "texte": une},
+                                            {"titre": "Un blocage", "texte": deux.replace("soixante", "cent")}, None], art), [])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -936,7 +936,7 @@ def ajouter_decryptage(etat: dict, quand: dt.datetime, generer=None, articles: l
         memes = [e for e in recents if e.get("id") == d.get("sujet") or set(e.get("urls") or ()) & set(d.get("liens") or ())
                  or any(meme_sujet(t, e.get("titre") or "") for t in (d["titre"], d.get("sujet_titre") or "") if t)]
         pris = set().union(*(reseaux_servis(nom, e) for nom, e in etat.items() if e in memes)) if memes else set()
-        libres = [r for r in ("facebook", "threads", "instagram") if r not in pris]
+        libres = [r for r in ("facebook", "threads", "instagram") if r not in pris or d.get("demande")]
         if libres and (fichier := _ajouter_un_decryptage(etat, quand, jour, d, generer)):
             etat[fichier.name]["reseaux"] = libres
             faits.append(fichier)
@@ -954,8 +954,11 @@ def _ajouter_un_decryptage(etat: dict, quand: dt.datetime, jour: str, d: dict, g
         photo = ROOT / d["image"]
         DOSSIER.mkdir(parents=True, exist_ok=True)
         try:
+            for n, c in enumerate(d.get("cartes") or [], 2):          # le carrousel explicatif : envoi_buffer.py joint ces images dans l'ordre
+                generer({"style": "actu", "fiche": True, "explique": True, "rubrique": RUBRIQUE_DECRYPTAGE, "tag": f"{n - 1}/{len(d['cartes'])}", "title": c["titre"],
+                         "resume": c["texte"], "credit": ""}, fichier.with_name(f"{fichier.stem}-{n}.jpg"), photo if photo.exists() else None)
             generer({"style": "actu", "title": d["titre"], "rubrique": RUBRIQUE_DECRYPTAGE, "tag": d["domaine"], "resume": d["chapeau"],
-                     "credit": f"{d['credit']} / Pexels"}, fichier, photo if photo.exists() else None)
+                     "credit": f"{d['credit']} / Pexels", "appel": f"Comprendre en {len(d['cartes'])} cartes" if d.get("cartes") else ""}, fichier, photo if photo.exists() else None)
         except Exception as err:  # noqa: BLE001
             print(f"[reseaux] image du décryptage non produite ({type(err).__name__})")
             return None
