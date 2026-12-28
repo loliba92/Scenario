@@ -1,129 +1,16 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="journal">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>File de sujets — Scénario</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#10151c">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --ink: #10151c;
-    --surface: #1a212b;
-    --surface-2: #212a35;
-    --hairline: #2c3644;
-    --paper: #ece7da;
-    --paper-dim: #a9a89c;
-    --gold: #cf9d4c;
-    --favorable: #5e9c78;
-    --stable: #6f8fae;
-    --degrade: #bd6248;
-  }
-  *,*::before,*::after{ box-sizing: border-box; }
-  [hidden]{ display: none !important; }
-  body{
-    margin: 0; background: var(--ink); color: var(--paper);
-    font-family: "Inter", system-ui, sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased;
-  }
-  .wrap{ max-width: 920px; margin: 0 auto; padding: 0 20px; }
-  a{ color: var(--gold); }
-  .back{ display: inline-block; margin: 22px 0 6px; font-family: "JetBrains Mono", monospace; font-size: .78rem; letter-spacing: .04em; text-decoration: none; }
-  h1{ font-family: "Fraunces", Georgia, serif; font-size: 2rem; line-height: 1.15; margin: 6px 0 8px; }
-  .lead{ color: var(--paper-dim); margin: 0 0 22px; max-width: 62ch; }
-
-  .locked{ min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; }
-  .locked p{ color: var(--paper-dim); max-width: 36ch; }
-
-  /* Résumé */
-  .stats{ display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 14px; }
-  .stat{ background: var(--surface); border: 1px solid var(--hairline); border-radius: 10px; padding: 12px 14px; }
-  .stat b{ display: block; font-family: "Fraunces", Georgia, serif; font-size: 1.7rem; line-height: 1.1; }
-  .stat span{ font-size: .74rem; color: var(--paper-dim); font-family: "JetBrains Mono", monospace; letter-spacing: .04em; text-transform: uppercase; }
-  .bar{ height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin: 4px 0 6px; }
-  .bar > i{ display: block; height: 100%; background: var(--favorable); border-radius: 99px; }
-  .bar-note{ font-size: .82rem; color: var(--paper-dim); margin: 0 0 16px; }
-  .registres{ width: 100%; border-collapse: collapse; font-size: .84rem; margin-bottom: 22px; }
-  .registres th, .registres td{ text-align: right; padding: 7px 6px; border-bottom: 1px solid var(--hairline); }
-  .registres th:first-child, .registres td:first-child{ text-align: left; }
-  .registres th{ font-family: "JetBrains Mono", monospace; font-size: .68rem; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--paper-dim); }
-  .registres .bad{ color: var(--degrade); }
-  .table-scroll{ overflow-x: auto; }
-
-  /* Filtres */
-  .controls{ display: grid; gap: 10px; margin-bottom: 10px; }
-  .controls input[type=search], .controls select{
-    width: 100%; font: inherit; color: var(--paper); background: var(--surface);
-    border: 1px solid var(--hairline); border-radius: 10px; padding: 11px 14px;
-  }
-  .controls input:focus, .controls select:focus{ outline: 2px solid var(--gold); outline-offset: 2px; }
-  .row{ display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-  .count{ font-size: .85rem; color: var(--paper-dim); margin: 12px 0; min-height: 1.3em; }
-
-  /* Cartes */
-  .groupe{ font-family: "JetBrains Mono", monospace; font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin: 26px 0 8px; }
-  .groupe-note{ margin: 0 0 12px; font-size: .84rem; line-height: 1.5; color: var(--paper-dim); }
-  details.sj{ background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px; margin: 0 0 10px; }
-  details.sj[open]{ border-color: var(--paper-dim); }
-  details.sj > summary{ list-style: none; cursor: pointer; padding: 14px 16px; }
-  details.sj > summary::-webkit-details-marker{ display: none; }
-  .badges{ display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; }
-  .badge{ font-family: "JetBrains Mono", monospace; font-size: .66rem; letter-spacing: .04em; text-transform: uppercase;
-    border: 1px solid var(--hairline); color: var(--paper-dim); border-radius: 99px; padding: 2px 9px; }
-  .badge.next{ color: var(--ink); background: var(--gold); border-color: var(--gold); font-weight: 700; }
-  .badge.ok{ color: var(--favorable); border-color: var(--favorable); }
-  .badge.warn{ color: var(--gold); border-color: var(--gold); }
-  .badge.inc{ color: var(--degrade); border-color: var(--degrade); }
-  .titre{ font-family: "Fraunces", Georgia, serif; font-size: 1.12rem; line-height: 1.3; }
-  .corps{ padding: 2px 16px 16px; border-top: 1px solid var(--hairline); }
-  .f{ margin-top: 14px; }
-  .f h3{ margin: 0 0 3px; font-family: "JetBrains Mono", monospace; font-size: .7rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
-  .f p{ margin: 0; white-space: pre-line; }
-  .f .vide{ color: var(--degrade); font-style: italic; font-size: .9rem; }
-  .chips{ display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip{ font-size: .8rem; color: var(--paper); text-decoration: none; background: var(--surface-2); border: 1px solid var(--hairline); border-radius: 99px; padding: 3px 11px; }
-  .chip:hover{ border-color: var(--gold); }
-  .scen{ display: grid; gap: 8px; }
-  .scen div{ border-left: 3px solid var(--hairline); padding: 6px 12px; background: var(--surface-2); border-radius: 0 8px 8px 0; font-size: .92rem; }
-  .scen b{ display: block; font-family: "JetBrains Mono", monospace; font-size: .66rem; letter-spacing: .06em; text-transform: uppercase; }
-  .scen .favorable{ border-color: var(--favorable); } .scen .favorable b{ color: var(--favorable); }
-  .scen .stable{ border-color: var(--stable); } .scen .stable b{ color: var(--stable); }
-  .scen .degrade{ border-color: var(--degrade); } .scen .degrade b{ color: var(--degrade); }
-  .meta{ margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--hairline); font-size: .78rem; color: var(--paper-dim); }
-  .meta code{ font-family: "JetBrains Mono", monospace; font-size: .74rem; word-break: break-all; }
-  .actions{ margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
-  .actions:empty{ display: none; }
-  .btn{ font: inherit; font-size: .8rem; color: var(--paper); background: transparent; border: 1px solid var(--hairline); border-radius: 99px; padding: 5px 13px; cursor: pointer; }
-  .btn:hover{ border-color: var(--gold); color: var(--gold); }
-  .note{ color: var(--paper-dim); font-size: .88rem; }
-  .btn-valider{ color: var(--favorable); border-color: var(--favorable); }
-  .btn-valider:hover{ background: var(--favorable); color: var(--ink); border-color: var(--favorable); }
-  .btn-prio{ color: var(--gold); border-color: var(--gold); }
-  .btn-prio:hover{ background: var(--gold); color: var(--ink); border-color: var(--gold); }
-  .btn-retirer{ color: var(--degrade); border-color: var(--degrade); }
-  .btn-retirer:hover{ background: var(--degrade); color: var(--ink); border-color: var(--degrade); }
-  .btn:disabled{ opacity: .5; cursor: default; }
-  .action-statut{ margin: 0 0 12px; padding: 10px 14px; border: 1px solid var(--favorable); border-radius: 10px; background: var(--surface); font-size: .9rem; }
-  .action-statut.erreur{ border-color: var(--degrade); color: var(--degrade); }
-  .vide-liste{ text-align: center; color: var(--paper-dim); padding: 36px 0; }
-  .pied{ margin: 34px 0 60px; padding-top: 18px; border-top: 1px solid var(--hairline); font-size: .86rem; color: var(--paper-dim); }
-  .titre-section{ font-family: "JetBrains Mono", monospace; font-size: .76rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin: 26px 0 8px; }
-  .afaire{ margin-bottom: 6px; }
-  .afaire ul{ list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-  .afaire li{ background: var(--surface); border: 1px solid var(--hairline); border-left: 4px solid var(--gold); border-radius: 10px; padding: 12px 14px; line-height: 1.5; }
-  .afaire li.ok{ border-left-color: var(--favorable); }
-  .afaire li .btn{ margin-top: 8px; display: inline-block; }
-  .fige{ background: var(--surface); border: 1px solid var(--favorable); border-radius: 12px; margin: 0 0 10px; padding: 14px 16px; }
-  details.plus{ margin-top: 16px; border-top: 1px solid var(--hairline); padding-top: 4px; }
-  details.plus > summary{ cursor: pointer; padding: 10px 0; color: var(--paper-dim); font-size: .92rem; }
-  details.plus[open] > summary{ color: var(--paper); }
-  details.plus .controls{ margin-top: 6px; }
-  details.plus p{ font-size: .9rem; line-height: 1.55; }
-  @media (max-width: 560px){ h1{ font-size: 1.65rem; } .wrap{ padding: 0 16px; } }
-</style>
+<link rel="preload" href="assets/polices/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/journal.css?v=ffdeaeef">
+<link rel="stylesheet" href="assets/prive.css?v=136aa163">
 </head>
 <body>
 
@@ -136,8 +23,11 @@
 </div>
 
 <main id="app" hidden>
+<header class="masthead"><div class="wrap"><div class="brand">
+  <a class="brand-row" href="/"><img class="brand-mark" src="assets/logo.svg" alt=""><span class="wordmark">Scéna<span>rio</span></span></a>
+  <a class="retour" href="dashboard.html">Tableau de bord</a>
+</div></div></header>
   <div class="wrap">
-    <a class="back" href="dashboard.html">← Tableau de bord</a>
     <h1>Prochains sujets</h1>
     <p class="lead">Ce que Scénario publiera dans les prochains jours, et ce que vous avez à faire.</p>
 
@@ -169,7 +59,7 @@
             <option value="tous">Dossiers : tous</option>
             <option value="incomplet">Incomplets seulement</option>
             <option value="complet">Complets seulement</option>
-            <option value="a_valider">À valider (🔍)</option>
+            <option value="a_valider">À valider</option>
           </select>
         </div>
       </section>
@@ -183,8 +73,8 @@
 
     <details class="plus">
       <summary>Comment valider ou compléter un sujet</summary>
-      <p><strong>Valider ou reprioriser un sujet :</strong> ouvrez la fiche du sujet, puis appuyez sur « ✓ Valider ce sujet » (sujet 🔍),
-      « ⬆ Passer en tête de son registre » ou « Retirer de la priorité ». Cela lance le workflow
+      <p><strong>Valider ou reprioriser un sujet :</strong> ouvrez la fiche du sujet, puis appuyez sur « Valider ce sujet » (sujet à valider),
+      « Passer au prochain tour » ou « Retirer de la priorité ». Cela lance le workflow
       <a href="https://github.com/loliba92/Scenario/actions/workflows/valider-sujets.yml" rel="noopener">« Valider ou prioriser des sujets »</a>.
       La première fois, un jeton GitHub personnel vous est demandé ; il reste dans ce navigateur uniquement.
       <span id="jeton-zone" hidden>Un jeton est enregistré ici — <button type="button" class="btn" id="oublier-jeton">l'effacer</button></span></p>

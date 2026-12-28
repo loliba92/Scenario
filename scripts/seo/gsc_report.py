@@ -347,7 +347,7 @@ def _conclusions_md(A):
 
 
 def _code(s):
-    return re.sub(r"`([^`]+)`", r"<code>\1</code>", _h.escape(s))
+    return re.sub(r"`([^`]+)`", r"<code>\1</code>", re.sub(r" (?=[:;?!»%])|(?<=«) ", "\u00a0", _h.escape(s)))
 
 
 def rendre_html(A, tpl=None):
@@ -423,20 +423,20 @@ def rendre_html(A, tpl=None):
         for cle, titre in (("proprietaire", "À faire par vous"), ("inconnu", "Ce que l’on ne sait pas encore")):
             if audit.get(cle):
                 listes += f'<div class="col {"is-bad" if cle == "proprietaire" else "is-unknown"}"><h3>{titre}</h3><ul>' + "".join(f"<li>{_code(x)}</li>" for x in audit[cle]) + "</ul></div>"
-        controle = f'<p style="margin-top:14px">Prochain contrôle : <strong>{e(audit["prochain_controle"])}</strong>.</p>' if audit.get("prochain_controle") else ""
+        controle = f'<p class="mt">Prochain contrôle : <strong>{e(audit["prochain_controle"])}</strong>.</p>' if audit.get("prochain_controle") else ""
         concl += (f'<section class="block"><div class="wrap"><p class="label">Conclusions des agents</p><h2>Audit du {e(date_fr(audit.get("date", "")))} : {e(audit.get("titre", ""))}</h2>'
                   f'<div class="verdict is-moyen"><span class="verdict-tag">Verdict</span><p>{_code(audit.get("verdict", ""))}</p></div>'
                   f'<p class="stamp">Agents consultés : {e(audit["agents"] if isinstance(audit.get("agents"), str) else ", ".join(audit.get("agents") or []))}</p>'
-                  f'<div class="todo" style="margin-top:16px">{cartes}</div>'
-                  f'<div class="duo" style="margin-top:16px">{listes}</div>{controle}</div></section>')
+                  f'<div class="todo mt">{cartes}</div>'
+                  f'<div class="duo mt">{listes}</div>{controle}</div></section>')
     moi = ""
     if A.get("a_faire_par_vous"):
         moi = ('<section class="block"><div class="wrap"><p class="label">Votre part</p><h2>Ce que seul vous pouvez faire</h2><div class="todo">'
-               + "".join(f'<div class="todo-item p2"><p class="todo-prio">À faire par vous</p><p>{e(x)}</p></div>' for x in A["a_faire_par_vous"]) + "</div></div></section>")
+               + "".join(f'<div class="todo-item p2"><p class="todo-prio">À faire par vous</p><p>{_code(x)}</p></div>' for x in A["a_faire_par_vous"]) + "</div></div></section>")
     corps = f'''<section class="hero"><div class="wrap">
 <p class="eyebrow">Tableau de bord SEO</p><h1>Où en est le référencement ?</h1>
 <p class="dek">Analyse automatique des données réelles de Google Search Console, mise à jour chaque jour : ce qui est critique, ce qui fonctionne et surtout ce qui ne fonctionne pas.</p>
-<p class="stamp">Données Google du {e(str(A["periode"].get("debut")))} au {e(str(A["periode"].get("fin")))} · synchronisées le {e(A["synchro"])} · ~3 jours de retard côté Google</p>
+<p class="stamp">Données Google du {e(date_fr(A["periode"].get("debut")))} au {e(date_fr(A["periode"].get("fin")))}, relevées le {e(date_fr(A["synchro"][:10]))}. Google les donne avec environ trois jours de retard.</p>
 </div></section>
 <section class="block"><div class="wrap">
 <p class="label">Verdict</p>
@@ -449,11 +449,11 @@ def rendre_html(A, tpl=None):
 <section class="block"><div class="wrap"><p class="label">Bilan</p><h2>Ce qui marche, ce qui ne marche pas</h2>
 <div class="duo">{col(A["fonctionne"], "", "Ce qui fonctionne")}{col(A["ne_fonctionne_pas"], "is-bad", "Ce qui ne fonctionne pas")}</div></div></section>
 <section class="block"><div class="wrap"><p class="label">Indexation</p><h2>Page par page</h2><ul class="list">{lignes or "<li><span>Aucune inspection.</span></li>"}</ul></div></section>
-<section class="block"><div class="wrap"><p class="label">Recherches</p><h2>Requêtes et pages vues</h2>
-<ul class="list">{q}</ul><p style="margin-top:14px"></p><ul class="list">{p}</ul></div></section>
+<section class="block"><div class="wrap"><p class="label">Recherches</p><h2>Ce que les gens ont cherché</h2>
+<ul class="list">{q}</ul><h2 class="mt">Pages vues dans Google</h2><ul class="list">{p}</ul></div></section>
 <section class="block"><div class="wrap"><p class="label">Santé technique</p><h2>Plans du site et balises</h2>
 <ul class="list">{plans}{ctl}</ul>
-<p style="margin-top:14px">Le compteur « indexées » des plans du site est peu fiable : l'inspection page par page ci-dessus fait foi.</p></div></section>'''
+<p class="mt">Le compteur « indexées » des plans du site est peu fiable : l'inspection page par page ci-dessus fait foi.</p></div></section>'''
     return tpl.replace("{{CONTENT}}", corps)
 
 
