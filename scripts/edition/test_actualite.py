@@ -1236,6 +1236,28 @@ class DoublonsTest(unittest.TestCase):
         self.assertEqual((ancienne["en_clair"], ancienne["titre"]), ("Onze morts. Trois jours de deuil.", "Serbie : onze morts, trois jours de deuil"))
         self.assertEqual(a.remonter_dates_doublons(d), 0)             # sans effet la seconde fois
 
+    def test_un_vieil_article_republie_ne_remplace_pas_le_resultat(self):
+        elu = self.fiche("k1", "Un professeur élu président", ["A"], en_clair="Il a gagné.", recent="2026-12-28T03:40:00+00:00", texte_du="2026-12-27T21:00:00+00:00")
+        favori = self.fiche("k2", "Le candidat donné favori", ["B"], en_clair="Le vote a lieu.", recent="2026-12-28T05:57:00+00:00", texte_du="2026-12-27T12:00:00+00:00")
+        a.absorber(elu, favori)
+        self.assertEqual((elu["titre_fr"], elu["en_clair"], elu["recent"]), ("Un professeur élu président", "Il a gagné.", "2026-12-28T05:57:00+00:00"))
+
+    def test_un_resume_de_secours_cede_la_place_a_un_vrai_texte(self):
+        secours = self.fiche("k1", "La CARICOM propose", ["A"], en_clair="Contexte.", recent="2026-12-28T05:57:00+00:00", resume_source=True)
+        relu = self.fiche("k2", "Les Caraïbes proposent", ["B"], en_clair="Un vrai résumé.", recent="2026-12-28T03:57:00+00:00")
+        a.absorber(secours, relu)
+        self.assertEqual((secours["titre_fr"], secours["en_clair"], secours.get("resume_source")), ("Les Caraïbes proposent", "Un vrai résumé.", None))
+
+    def test_la_date_du_texte_vient_des_articles_montres(self):
+        it = a.construire_item({"id": "x", "titre_brut": "Séisme au Chili central", "date_la_plus_recente": "2026-12-28T05:57:00+00:00", "articles": [
+            {"source": "S", "titre": "Séisme au Chili central", "lien": "https://x.fr/1", "date": "2026-12-27T12:00:00+00:00", "resume": "r"}]}, [])
+        self.assertEqual((it["texte_du"], it["recent"]), ("2026-12-27T12:00:00+00:00", "2026-12-28T05:57:00+00:00"))
+
+    def test_un_controle_qui_approuve_n_est_pas_un_refus(self):
+        self.assertEqual(a._vraie_faute("Le sous-titre est correct : il résume les modifications des équilibres locaux."), "")
+        self.assertEqual(a._vraie_faute("Le terme est un synonyme, mais il pourrait être plus précis. Cependant, ce n'est pas une faute grave. Pas de faute majeure."), "")
+        self.assertTrue(a._vraie_faute("Le titre est correct. Le titre court dit « près d'un dépôt », mais le missile volait vers le dépôt. Corrigez le titre court."))
+
     def test_un_doublon_plus_ancien_ne_change_pas_le_resume(self):
         gardee = self.fiche("k1", "Titre récent", ["A"], jour="2026-12-14", en_clair="Résumé à jour.", recent="2026-12-14T08:00:00Z")
         vieux = self.fiche("k2", "Titre ancien", ["B"], jour="2026-12-13", en_clair="Résumé d'hier.", recent="2026-12-13T08:00:00Z")

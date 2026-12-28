@@ -316,7 +316,7 @@ def ecrire_candidats(doc, today, data, maxi=CANDIDATS_A_EXAMINER + vf.PLACES_FRA
     cands = []
     for c in doc["candidats"][:maxi]:
         c = dict(c)
-        c["articles"] = [{**{k: a[k] for k in ("source", "titre", "lien")}, "resume": (a.get("resume") or "")[:220],
+        c["articles"] = [{**{k: a[k] for k in ("source", "titre", "lien")}, "date": a.get("date"), "resume": (a.get("resume") or "")[:220],
                           **({"image": a["image"]} if a.get("image") else {})}       # photo du flux : page « L'actualité »
                          for a in sorted(c["articles"], key=lambda x: x.get("titre") != c.get("titre_brut"))[:3]]      # l'article du titre d'abord : il reste
         cands.append(c)

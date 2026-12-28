@@ -424,7 +424,7 @@ def image_valable(url: str) -> bool:
 
 def construire_item(cand: dict, prochains: list[dict], archives: list[dict] | None = None, jour: str = "") -> dict:
     archives = archives or []
-    liens, vus, extraits, image = [], set(), [], {}
+    liens, vus, extraits, image, texte_du = [], set(), [], {}, ""
     for a in articles_du_sujet(cand):
         if not image and not est_direct(a.get("titre") or "") and image_valable((a.get("image") or "").strip()) and lien_sur(a.get("lien")):
             image = {"image": a["image"].strip(), "image_source": (a.get("source") or "").split(" — ")[0].strip()}
@@ -438,6 +438,7 @@ def construire_item(cand: dict, prochains: list[dict], archives: list[dict] | No
             vus.add(u.split("#")[0])
             liens.append({"source": (a.get("source") or "").split(" — ")[0].strip() or "Article", "url": u,
                           "titre": (a.get("titre") or "").strip(), "extrait": r[:60]})
+            texte_du = max(texte_du, a.get("date") or "", key=lambda d: _instant(d) or dt.datetime.min.replace(tzinfo=dt.timezone.utc))
     return {
         "id": cand.get("id") or "",
         "titre": (cand.get("titre_brut") or "").strip(),
@@ -452,6 +453,7 @@ def construire_item(cand: dict, prochains: list[dict], archives: list[dict] | No
         "date": date_actualite(cand.get("date_la_plus_recente") or "", jour),
         "couverture": couverture(cand, prochains, archives),
         "note": note_importance(cand),
+        **({"texte_du": texte_du} if texte_du else {}),    # date des articles dont vient le texte, à ne pas confondre avec « recent »
         **image,
     }
 
@@ -518,7 +520,7 @@ def fusionner(histo: dict, veille: dict, archives: list[dict] | None = None) -> 
                 if ancien.get("titre_fr") and not it.get("titre_fr"):
                     it["titre_fr"] = ancien["titre_fr"]
             elif ancien.get("en_clair") and len(ancien["en_clair"]) <= RESUME_MAX and memes_liens:
-                for cle in ("titre_fr", "titre_court", "en_clair", "theme", "theme_origine", "titre_relu", "sans_fait"):
+                for cle in ("titre_fr", "titre_court", "en_clair", "theme", "theme_origine", "titre_relu", "sans_fait", "texte_du"):
                     if ancien.get(cle):
                         it[cle] = ancien[cle]
             elif ancien.get("titre_fr") and not it.get("titre_fr"):     # titre traduit seul, sans explication
@@ -778,7 +780,7 @@ def prompt_titres(lot: list[dict], refus: dict | None = None) -> str:
         "- \"sous_titre\" : une ou deux phrases courtes et complètes, avec leur point final, entre 50 et 240 caractères, écrites UNIQUEMENT avec ces faits nouveaux. Avant de répondre, relis-le juste après ton titre : "
         "si la première phrase raconte la même chose que le titre, même avec d'autres mots ou plus de détails, supprime-la et commence par la suite. Vide si la fiche n'en a pas.\n"
         "Tu n'écris que ce que disent la fiche et ses sources : aucun nom, chiffre, lieu, cause ou fait qui n'y est pas. "
-        "Garde l'attribution (« selon… », « probablement »). Pas de point final, pas de question.\n\n"
+        "Garde l'attribution (« selon… », « affirme », « probablement ») et la marge des nombres (« plus de », « près de »), dans le titre court aussi. Pas de point final, pas de question.\n\n"
         "Réponds par un JSON : {\"items\": [{\"id\": \"...\", \"fait\": true, \"frappant\": \"...\", \"titre\": \"...\", \"titre_court\": \"...\", \"nouveau\": \"...\", \"sous_titre\": \"...\"}]}, l'id recopié à l'identique.\n\nFICHES :\n" + lignes)
 
 
@@ -860,9 +862,15 @@ OMISSION = re.compile(r"\b(omet|omis|ne mentionne pas|ne precise pas|n.indique p
 GRAVE = re.compile(DOUTE.pattern + r"|plus de|pres de|au moins|selon|affirme|coupable|sigle|comprend")
 
 
+SANS_FAUTE = re.compile(r"\b(est correct|sont corrects|c.est correct|pas de faute|pas une faute|aucune faute)\b")
+CORRIGER = re.compile(r"\b(corriger|corrigez|corrige|remplacer|remplacez|ecrire|ecrivez|il faudrait|devrait|mais|cependant|toutefois)\b(?!.*\b(pas de faute|pas une faute|aucune faute|c.est correct)\b)")
+
+
 def _vraie_faute(motif) -> str:
     """Un titre ne dit jamais tout : « il ne précise pas que… » n'est une faute que si le manque change le sens (doute, marge, sigle)."""
     motif = str(motif or "").strip()
+    if SANS_FAUTE.search(norm(motif)) and not CORRIGER.search(norm(motif)):      # « Le titre est correct » était compté comme un refus, et réécrit pour rien
+        return ""
     return "" if OMISSION.search(norm(motif)) and not GRAVE.search(norm(motif)) else motif
 
 
@@ -881,7 +889,7 @@ def prompt_controle_titres(lot: list[dict]) -> str:
         "6. le titre se comprend seul, sans sigle ni nom inconnu non expliqué, et c'est une phrase correcte.\n"
         "Ne signale que de vraies fautes : un détail omis, un synonyme exact ou une traduction fidèle n'en sont pas.\n\n"
         "Réponds par un JSON : {\"items\": [{\"id\": \"...\", \"titre\": \"\", \"sous_titre\": \"\"}]}, l'id recopié à l'identique ; « titre » (qui couvre aussi le titre court) et « sous_titre » restent vides si tout est bon, "
-        "sinon la faute et comment la corriger, en une phrase.\n\nNOUVELLES :\n" + blocs)
+        "sinon la faute et comment la corriger, en une phrase. N'écris jamais « le titre est correct » : laisse vide.\n\nNOUVELLES :\n" + blocs)
 
 
 def marque_titre(it: dict) -> str:
@@ -1570,7 +1578,7 @@ def retirer_depassees(donnees: dict, appel=None, journal=print) -> int:
             continue
         vieille, neuve = par_id.get(str(paire.get("ancienne"))), par_id.get(str(paire.get("recente")))
         # Gardes : deux fiches connues, la bonne chronologie, le même sujet, et jamais au profit d'une fiche elle-même retirée.
-        if not vieille or not neuve or vieille.get("doublon_de") or neuve.get("doublon_de") or not _plus_recent(neuve, vieille) or not _se_recoupent(vieille, neuve):
+        if not vieille or not neuve or vieille.get("doublon_de") or neuve.get("doublon_de") or not _texte_plus_recent(neuve, vieille) or not _se_recoupent(vieille, neuve):
             continue
         vieille["doublon_de"], vieille["depassee"] = neuve["id"], True
         n += 1
@@ -1736,6 +1744,13 @@ def _plus_recent(it: dict, gardee: dict) -> bool:
     return (it.get("recent") or "") > (gardee.get("recent") or "")
 
 
+def _texte_plus_recent(it: dict, gardee: dict) -> bool:
+    """L'âge d'un texte est celui des articles dont il vient. « recent » date le dernier article du groupe, même s'il n'a pas servi au texte
+    (28 décembre 2026 : des articles d'avant le vote, dans un groupe rafraîchi à 6 h 57, ont remplacé « élu président » par « donné favori »)."""
+    a, b = _instant(it.get("texte_du")), _instant(gardee.get("texte_du"))
+    return a > b if a and b else _plus_recent(it, gardee)
+
+
 def ids_diffuses() -> set[str]:
     """Identifiants des actualités déjà sorties dans le flux des réseaux : leur titre ne change plus, pour que la page dise ce qu'ont lu les abonnés."""
     try:
@@ -1752,9 +1767,15 @@ def _rafraichir_date(gardee: dict, it: dict) -> None:
     pas ceux de la veille."""
     if (it.get("date") or "") > (gardee.get("date") or ""):
         gardee["date"] = it["date"]
+    # Un résumé de secours (contexte recopié) cède toujours la place à un vrai texte, même un peu plus ancien (28 décembre 2026 : « CARICOM »).
+    texte_neuf = _texte_plus_recent(it, gardee) or bool(gardee.get("resume_source"))
     if _plus_recent(it, gardee):
         gardee["recent"] = it["recent"]
+    if texte_neuf:
         if it.get("en_clair") and not it.get("incoherent") and not it.get("resume_source"):
+            gardee.pop("resume_source", None)
+            if it.get("texte_du"):
+                gardee["texte_du"] = it["texte_du"]
             figees = {"titre", "titre_fr"} if gardee.get("id") in ids_diffuses() else set()
             for cle in ("titre", "titre_fr", "en_clair"):
                 if it.get(cle) and cle not in figees:
