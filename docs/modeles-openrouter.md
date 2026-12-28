@@ -44,6 +44,7 @@ la journée (compteur d'OpenRouter), aucun article n'est écrit. Coût mesuré d
 
 | Workflow | Fréquence | Script | Modèle par défaut | Changeable au run ? |
 | --- | --- | --- | --- | --- |
+| `daily-preview.yml` — rédaction de l'aperçu | quotidien, vers 12 h 15 UTC | `generate_daily_edition.py` | Claude, sur le forfait du propriétaire (`redaction_claude.py`, sa décision du 28 décembre 2026) ; secours `google/gemini-3.7-flash` par OpenRouter | Non |
 | `post-edition.yml` — rédaction | quotidien, 4h30 et 5h30 UTC | `generate_daily_edition.py` | `google/gemini-3.7-flash` | Oui — input `model` ou variable de dépôt `OPENROUTER_MODEL` (à garder hors Claude) |
 | `hot-topics.yml` — cartes du scénario sur les réseaux | une fois par jour | `cartes_scenario.py` | `google/gemini-3.7-flash` (écriture), `deepseek/deepseek-v4-flash` (vérification) ; environ 0,3 centime par jour | Non |
 | `post-edition.yml` — question courte de l'accueil | une fois par jour | `question_accueil.py` | `google/gemini-3.7-flash` (écriture), `deepseek/deepseek-v4-flash` (vérification) ; environ 0,3 à 1,5 centime par jour | Non |

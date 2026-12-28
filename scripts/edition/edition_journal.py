@@ -346,7 +346,7 @@ def contenu(s, date: str) -> str:
         bloc = (f'<div class="{nom}-box">\n  {lab}<p class="{nom}-lead">{dedans(el.select_one(f".{nom}-lead"))}</p>\n'
                 + "".join(f'  <p class="{nom}-text">{dedans(p)}</p>\n' for p in el.select(f".{nom}-text")) + "</div>")
         if nom == "enjeu":
-            enjeu = ouverture_de_contexte(bloc) if echeance else bloc
+            enjeu = (ouverture_de_contexte(bloc) if echeance else bloc).replace('  <p class="enjeu-', '  <p class="enjeu-label">Le contexte</p>\n  <p class="enjeu-', 1)
         else:
             faits.append(("note", bloc, len(texte(el))))
     chiffres = ""
@@ -500,7 +500,8 @@ def convertir(page: str, date: str) -> str:
     corps = corps[corps.index("<body>"):].replace("{{CONTENU}}", "{{CONTENU}}\n" + nav)
     corps = corps.replace("Scéna<span>rio</span></a>\n      </div>", f'Scéna<span>rio</span></a>\n      </div>\n      <div class="edition">{numero}</div>', 1)
     corps = page_journal.en_sous_dossier(corps.replace(nav, "{{NAV}}") if nav else corps).replace("{{NAV}}", nav)
-    corps = corps.replace("{{CONTENU}}", contenu(s, date))
+    # « F-35 », « G-7 » : jamais coupés en fin de ligne (dans le texte seulement, pas dans les adresses)
+    corps = corps.replace("{{CONTENU}}", re.sub(r">[^<]+", lambda m: re.sub(r"\b([A-Z]{1,3})-(?=\d)", "\\1\u2011", m[0]), contenu(s, date)))
     corps = corps.replace("</body>", f'<script defer src="../assets/edition-audio.js"></script>\n{PARTAGE}\n</body>')
     return (f'<!DOCTYPE html>\n<html lang="fr" class="journal">\n<head>\n{tete(page)}\n{build_html.tete_journal("../")}\n</head>\n{corps}')
 

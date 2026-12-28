@@ -465,6 +465,7 @@ footer .caveat{color:var(--gris);font-size:14px;margin-bottom:8px}
 .ed-grille{padding-top:20px;padding-bottom:8px}.ed h2,.ed .section-title{font-weight:800;font-size:28px;line-height:1.08}
 .ed-texte{font-size:17.5px;line-height:1.5}
 .ed-texte strong,.essentiel-text strong{font-weight:700}.retenir-text strong{font:inherit}
+.enjeu-label{color:var(--ocre);font-weight:700;font-size:15px;margin:0 0 5px;grid-column:1/-1}
 .enjeu-lead{font-weight:800;font-stretch:75%;font-size:25px;line-height:1.12;margin-bottom:9px;text-wrap:pretty}
 .ed .dek{font-size:inherit;color:inherit;margin:15px 0 0;max-width:none}
 .ed .dek-titre{font-size:22px;line-height:1.15;margin:26px 0 0}.ed .dek-titre+.dek{margin-top:7px}

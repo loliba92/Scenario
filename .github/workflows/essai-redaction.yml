@@ -1,0 +1,37 @@
+name: Essai de rédaction par Claude
+
+# Écrit une édition à partir d'un dossier existant, sans rien modifier au site : le texte s'affiche dans le journal du passage.
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Date du dossier (AAAA-MM-JJ)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Installer
+        run: |
+          pip install -q beautifulsoup4
+          npm install -g --silent @anthropic-ai/claude-code@2.1.358
+      - name: Écrire
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          DATE: ${{ inputs.date }}
+        run: |
+          [[ "$DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || exit 1
+          python3 scripts/edition/generate_daily_edition.py --brief "editorial-briefs/$DATE.json"
+          cat "_prototype-out/$DATE.content.json"

@@ -816,6 +816,11 @@ def call_openrouter(prompt, model, api_key, temperature=0.45, max_tokens=12000, 
             f"finish_reason={data['choices'][0].get('finish_reason')!r}, "
             f"message={json.dumps(message, ensure_ascii=False)[:3000]}"
         )
+    return lire_json_du_modele(content_str), usage
+
+
+def lire_json_du_modele(content_str):
+    """L'objet JSON d'une réponse, réparé si possible ; lève InvalidModelJSON sinon."""
     stripped = strip_markdown_json_fence(content_str)
     try:
         content = json.loads(stripped)
@@ -830,7 +835,16 @@ def call_openrouter(prompt, model, api_key, temperature=0.45, max_tokens=12000, 
             )
         except json.JSONDecodeError as e:
             raise InvalidModelJSON(f"{e}\n{content_str[:2000]}")
-    return content, usage
+    return content
+
+
+def ecrire_edition(prompt, model, api_key):
+    """Claude sur le forfait du propriétaire ; à défaut OpenRouter (voir redaction_claude.py)."""
+    import redaction_claude
+    reponse = redaction_claude.ecrire(prompt)
+    if reponse is None:
+        return call_openrouter(prompt, model, api_key)
+    return lire_json_du_modele(reponse[0]), reponse[1]
 
 
 _LEXREF_UNESCAPED_RE = re.compile(
@@ -1679,7 +1693,7 @@ def main():
                 # qu'une simple liste d'erreurs à "corriger".
                 prompt = build_retry_reinforcement(errors) + prompt
             try:
-                content, usage = call_openrouter(prompt, args.model, api_key)
+                content, usage = ecrire_edition(prompt, args.model, api_key)
             except InvalidModelJSON as e:
                 # Incident du 14 septembre 2026 (run 34841534063) : cette
                 # erreur remontait jusqu'ici sans jamais passer par
