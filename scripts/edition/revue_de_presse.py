@@ -6,8 +6,8 @@ consacre sa recherche aux faits de l'édition et laisse `revue_de_presse` à `[]
 autorise. Rien ne relançait la recherche : le jour disparaissait de sources.html sans aucun message.
 
 Ici, un appel court et ciblé, avec la recherche web activée, qui ne demande QUE la revue de presse : 3 à 5 articles
-du jour, sur des sujets variés, différents du sujet de l'édition. Chaque lien est contrôlé (source_links) : un lien
-absent des pages réellement consultées par la recherche, ou mort, est écarté. Moins de deux articles valables :
+du jour, sur des sujets variés, différents du sujet de l'édition. Chaque article est contrôlé (source_links.article_verifie) :
+son adresse vient de la recherche, ou sa page s'ouvre et porte ce titre ; sinon il est écarté. Moins de deux articles valables :
 aucune revue (jamais de lien inventé pour remplir). Jamais bloquant : toute erreur renvoie [].
 
 Appelé par generate_post_edition.py à la publication, UNIQUEMENT si le brief n'a pas déjà de revue de presse.
@@ -49,8 +49,8 @@ Réponds UNIQUEMENT avec un objet JSON, sans texte autour :
 
 
 def nettoyer(articles, urls_citees=None, verifier=None) -> list[dict]:
-    """Garde les articles complets, au domaine connu, aux liens valables (voir source_links), sans doublon."""
-    from source_links import find_bad_urls
+    """Garde les articles complets, au domaine connu, dont l'existence est prouvée (source_links.article_verifie), sans doublon."""
+    from source_links import article_verifie
     candidats, vus = [], set()
     for a in articles or []:
         if not isinstance(a, dict):
@@ -68,13 +68,13 @@ def nettoyer(articles, urls_citees=None, verifier=None) -> list[dict]:
         candidats.append({"title": titre, "source": str(a.get("source") or "").strip(), "url": url, "image": None,
                           "lang": a.get("lang") if a.get("lang") in ("fr", "en", "other") else "fr",
                           "domain": a["domain"], "summary": resume[:420], "read_minutes": minutes})
-    if not candidats:
-        return []
-    kwargs = {"status_fn": verifier} if verifier else {}
-    mauvais = find_bad_urls([c["url"] for c in candidats], urls_citees, strict=False, **kwargs)
-    for url, raison in mauvais.items():
-        print(f"[revue-de-presse] lien écarté ({raison}) : {url}", file=sys.stderr)
-    return [c for c in candidats if c["url"] not in mauvais][:MAX_ARTICLES]
+    gardes = []
+    for c in candidats:
+        if article_verifie(c["title"], c["url"], urls_citees, **({"lire_titre": verifier} if verifier else {})):
+            gardes.append({**c, "verifie": True})
+        else:
+            print(f"[revue-de-presse] article écarté, existence non prouvée : {c['title'][:80]} ({c['url']})", file=sys.stderr)
+    return gardes[:MAX_ARTICLES]
 
 
 def rechercher(brief: dict, date_str: str, api_key: str, model: str | None = None, appel=None, verifier=None) -> list[dict]:

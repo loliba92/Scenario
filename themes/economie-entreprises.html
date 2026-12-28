@@ -1,479 +1,37 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="journal">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Économie & entreprises — Scénario</title>
+<title>Économie &amp; entreprises — Scénario</title>
 <link rel="canonical" href="https://lesscenarios.fr/themes/economie-entreprises.html">
-<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
-<link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#10151c">
-<link rel="apple-touch-icon" href="../assets/icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Scénario">
-<link rel="stylesheet" href="../assets/pwa-install.css">
-<meta name="description" content="Toutes les éditions de Scénario sur le thème économie & entreprises : 29 articles, chacun avec 3 scénarios chiffrés (favorable, stable, dégradé).">
+<meta name="description" content="Toutes les éditions de Scénario sur le thème économie &amp; entreprises : 29 articles, chacun avec 3 scénarios chiffrés (favorable, stable, dégradé).">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Scénario">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://lesscenarios.fr/themes/economie-entreprises.html">
-<meta property="og:title" content="Économie & entreprises — Scénario">
-<meta property="og:description" content="Toutes les éditions de Scénario sur le thème économie & entreprises : 29 articles, chacun avec 3 scénarios chiffrés (favorable, stable, dégradé).">
+<meta property="og:title" content="Économie &amp; entreprises — Scénario">
+<meta property="og:description" content="Toutes les éditions de Scénario sur le thème économie &amp; entreprises : 29 articles, chacun avec 3 scénarios chiffrés (favorable, stable, dégradé).">
 <meta property="og:image" content="https://lesscenarios.fr/assets/social/og-image-v2.png">
 <meta property="og:image:width" content="2508">
 <meta property="og:image:height" content="1412">
 <meta property="og:image:alt" content="Scénario — trois scénarios chiffrés pour chaque actualité : favorable, stable, dégradé.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Économie & entreprises — Scénario">
-<meta name="twitter:description" content="Toutes les éditions de Scénario sur le thème économie & entreprises : 29 articles, chacun avec 3 scénarios chiffrés (favorable, stable, dégradé).">
+<meta name="twitter:title" content="Économie &amp; entreprises — Scénario">
+<meta name="twitter:description" content="Toutes les éditions de Scénario sur le thème économie &amp; entreprises : 29 articles, chacun avec 3 scénarios chiffrés (favorable, stable, dégradé).">
 <meta name="twitter:image" content="https://lesscenarios.fr/assets/social/og-image-v2.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --ink: #10151c;
-    --surface: #1a212b;
-    --surface-2: #212a35;
-    --hairline: #2c3644;
-    --paper: #ece7da;
-    --paper-dim: #a9a89c;
-    --gold: #cf9d4c;
-    --favorable: #5e9c78;
-    --stable: #6f8fae;
-    --degrade: #bd6248;
-  }
-
-  *,*::before,*::after{ box-sizing: border-box; }
-
-  html{ scroll-behavior: smooth; }
-
-  body{
-    margin:0;
-    background: var(--ink);
-    color: var(--paper);
-    font-family: "Inter", system-ui, sans-serif;
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  a{ color: inherit; }
-
-  ::selection{ background: var(--gold); color: var(--ink); }
-
-  :focus-visible{
-    outline: 2px solid var(--gold);
-    outline-offset: 3px;
-  }
-
-  .wrap{
-    max-width: 920px;
-    margin: 0 auto;
-    padding: 0 24px;
-  }
-
-  header.masthead{
-    border-bottom: 1px solid var(--hairline);
-    padding: 28px 0 22px;
-  }
-
-  .masthead-row{
-    display:flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .wordmark{
-    font-family: "Fraunces", serif;
-    font-weight: 600;
-    font-size: 1.5rem;
-    letter-spacing: 0.01em;
-    text-decoration: none;
-  }
-
-  .wordmark span{ color: var(--gold); }
-
-  .brand{
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-
-  .brand-row{
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    row-gap: 4px;
-    gap: 11px;
-  }
-
-
-  .brand-mark{
-    width: 30px;
-    height: 30px;
-    display: block;
-    flex: none;
-  }
-
-  nav.topnav{
-    background: var(--surface);
-    border-bottom: 1px solid var(--hairline);
-  }
-
-  nav.topnav .wrap{
-    display: flex;
-    gap: 16px;
-    padding: 12px 24px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  nav.topnav .wrap::-webkit-scrollbar{ display: none; }
-
-  .topnav a{ flex-shrink: 0; }
-
-  .topnav a{
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.76rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--paper-dim);
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-    padding-bottom: 2px;
-  }
-
-  .topnav a svg{ display: block; flex-shrink: 0; }
-
-  .topnav a:hover{ color: var(--paper); }
-
-  .topnav a[aria-current="page"]{
-    color: var(--gold);
-    border-bottom-color: var(--gold);
-  }
-
-  .hero{
-    padding: 64px 0 40px;
-    border-bottom: 1px solid var(--hairline);
-  }
-
-  .eyebrow{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--gold);
-    margin: 0 0 18px;
-  }
-
-  h1{
-    font-family: "Fraunces", serif;
-    font-weight: 600;
-    font-size: clamp(2.1rem, 5vw, 3.4rem);
-    line-height: 1.08;
-    letter-spacing: -0.01em;
-    margin: 0 0 16px;
-  }
-
-  .dek{
-    font-size: 1.1rem;
-    color: var(--paper-dim);
-    max-width: 62ch;
-    margin: 0;
-  }
-
-  section.listing{ padding: 48px 0 64px; }
-
-  /* ---- Outils : recherche + filtres ---- */
-  .glossary-tools{
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin: 0 0 34px;
-  }
-
-  .glossary-search{
-    width: 100%;
-    max-width: 440px;
-    background: var(--surface);
-    border: 1px solid var(--hairline);
-    border-radius: 8px;
-    padding: 11px 14px;
-    color: var(--paper);
-    font-family: "Inter", system-ui, sans-serif;
-    font-size: 0.95rem;
-  }
-  .glossary-search::placeholder{ color: var(--paper-dim); }
-  .glossary-search:focus{ outline: 2px solid var(--gold); outline-offset: 2px; }
-
-  .filter-row{
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .filter-row-label{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--paper-dim);
-  }
-
-  .domain-filters{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .filter-chip{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--paper-dim);
-    background: transparent;
-    border: 1px solid var(--hairline);
-    border-radius: 100px;
-    padding: 4px 12px;
-    cursor: pointer;
-    transition: color .15s, border-color .15s, background .15s;
-  }
-  .filter-chip:hover{ color: var(--paper); border-color: var(--paper-dim); }
-  .filter-chip.is-active{
-    color: var(--ink);
-    background: var(--gold);
-    border-color: var(--gold);
-  }
-
-  /* ---- Entrées du lexique ---- */
-  .lex-list{ margin: 0; padding: 0; }
-
-  .lex-entry{
-    padding: 18px 0;
-    border-bottom: 1px solid var(--hairline);
-  }
-  .lex-entry:first-child{ padding-top: 0; }
-  .lex-entry.is-hidden{ display: none; }
-
-  .lex-term{
-    font-family: "Fraunces", serif;
-    font-weight: 600;
-    font-size: 1.05rem;
-    margin: 0 0 6px;
-    color: var(--paper);
-  }
-
-  .lex-def{
-    margin: 0 0 10px;
-    color: var(--paper-dim);
-    font-size: 0.92rem;
-    line-height: 1.5;
-  }
-
-  .lex-meta{
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .lex-domain{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.66rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    border-radius: 100px;
-    padding: 2px 9px;
-    white-space: nowrap;
-    border: 1px solid var(--gold);
-    color: var(--gold);
-  }
-
-  .lex-source{
-    font-size: 0.78rem;
-    color: var(--paper-dim);
-    text-decoration: none;
-    border-bottom: 1px dotted var(--paper-dim);
-  }
-  .lex-source:hover{ color: var(--paper); border-bottom-color: var(--paper); }
-
-  .no-result{
-    color: var(--paper-dim);
-    font-size: 0.95rem;
-    padding: 10px 0;
-    display: none;
-  }
-  .no-result.is-shown{ display: block; }
-
-  footer{
-    border-top: 1px solid var(--hairline);
-    padding: 32px 0 48px;
-  }
-
-
-  .legal-links{
-    display: flex;
-    gap: 18px;
-    flex-wrap: wrap;
-    margin: 24px 0 0;
-  }
-
-  .legal-links a{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.76rem;
-    color: var(--paper-dim);
-    text-decoration: none;
-    border-bottom: 1px dotted transparent;
-  }
-
-  .legal-links a:hover{ color: var(--paper); border-bottom-color: var(--paper-dim); }
-
-  footer .caveat{
-    font-size: 0.84rem;
-    color: var(--paper-dim);
-    max-width: 62ch;
-    margin: 0;
-  }
-
-  /* ---------- Nous suivre (ancre du menu #nous-suivre) ---------- */
-  section.follow-block{
-    padding: 28px 0 32px;
-    border-top: 1px dashed var(--hairline);
-  }
-  .follow-block-label{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--gold);
-    margin: 0 0 14px;
-  }
-  .follow-block-row{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .follow-btn{
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.74rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    text-decoration: none;
-    color: var(--gold);
-    background: transparent;
-    border: 1px solid var(--gold);
-    border-radius: 100px;
-    padding: 8px 16px;
-    flex-shrink: 0;
-    transition: background .15s, color .15s;
-  }
-  .follow-btn:hover{ background: var(--gold); color: var(--ink); }
-  .follow-btn svg{ display: block; flex-shrink: 0; }
-
-  /* ---- Hero avec photo de fond [AJOUTÉ le 31 août 2026, même traitement que
-     archives.html/le-projet.html] — .glossaire-hero s'ajoute à .hero partagé,
-     ne le modifie pas, donc n'affecte aucune autre page (y compris les pages
-     thématiques, qui extraient aussi ce <style> — voir generate_theme_pages.py).
-     Bibliothèque de recherche du Rijksmuseum, Amsterdam (licence Pexels,
-     crédit dans assets/social/pub-photos/credits.json) — le tiers gauche
-     est déjà noir nativement, dégradé léger seulement. */
-  .hero.glossaire-hero{
-    position: relative;
-    padding: 96px 0 60px;
-    background:
-      linear-gradient(180deg, rgba(16,21,28,0.3) 0%, rgba(16,21,28,0.78) 70%, var(--ink) 100%),
-      url('assets/social/pub-photos/vocabulaire.jpg') left center / cover no-repeat;
-  }
-
-  .hero.glossaire-hero .eyebrow,
-  .hero.glossaire-hero h1,
-  .hero.glossaire-hero .dek{
-    position: relative;
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
-  }
-
-  @media (max-width: 600px){
-    .hero.glossaire-hero{ padding: 64px 0 44px; }
-  }
-
-  /* ---- Devise du site (5 oct. 2026) ---- */
-  .devise-footer{
-    flex: 1 0 100%; margin: 0 0 14px;
-    font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 1.05rem;
-    color: var(--gold, #cf9d4c);
-  }
-
-  /* ---- Pages de thème : sélecteur, édition à la une, cartes (scripts/seo/generate_theme_pages.py) ---- */
-  .theme-chips{ display:flex; flex-wrap:wrap; gap:8px; margin: 22px 0 0; padding:0; list-style:none; }
-  .theme-chip{
-    font-family:"JetBrains Mono", monospace; font-size:0.72rem; letter-spacing:0.03em;
-    padding:7px 13px; border-radius:100px; border:1px solid var(--hairline);
-    color:var(--paper-dim); text-decoration:none; white-space:nowrap;
-  }
-  .theme-chip:hover{ border-color:var(--gold); color:var(--paper); }
-  .theme-chip[aria-current="page"]{ background:var(--gold); border-color:var(--gold); color:var(--ink); font-weight:700; }
-  .theme-chip .n{ opacity:0.6; margin-left:4px; }
-
-  .theme-featured{
-    display:block; text-decoration:none; color:inherit;
-    background:var(--surface); border:1px solid var(--hairline); border-left:3px solid var(--gold);
-    border-radius:10px; padding:22px 24px; margin-bottom:34px;
-    transition:border-color .15s, transform .15s;
-  }
-  .theme-featured:hover{ border-color:var(--gold); transform:translateY(-1px); }
-  .theme-featured-img{ display:block; width:calc(100% + 48px); max-width:none; margin:-22px -24px 18px; aspect-ratio:21/9; object-fit:cover; border-radius:9px 9px 0 0; background:var(--surface-2); }
-  @media (max-width: 480px){ .theme-featured-img{ width:calc(100% + 36px); margin:-18px -18px 14px; aspect-ratio:16/9; } }
-  .theme-featured .kicker{ font-family:"JetBrains Mono", monospace; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--gold); }
-  .theme-featured h2{ font-family:"Fraunces", serif; font-weight:600; font-size:1.45rem; line-height:1.25; margin:8px 0 10px; color:var(--paper); }
-  .theme-featured .q{ color:var(--paper-dim); font-size:0.95rem; line-height:1.55; margin:0 0 14px; }
-  .theme-featured .go{ font-size:0.85rem; color:var(--gold); }
-
-  .theme-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:14px; margin:0; padding:0; list-style:none; }
-  .theme-card{
-    display:flex; gap:14px; align-items:flex-start; text-decoration:none; color:inherit;
-    background:var(--surface); border:1px solid var(--hairline); border-radius:10px; padding:12px;
-    height:100%; transition:border-color .15s, transform .15s;
-  }
-  .theme-card:hover{ border-color:var(--gold); transform:translateY(-1px); }
-  .theme-thumb{ width:72px; height:72px; border-radius:7px; background:var(--surface-2); object-fit:cover; flex-shrink:0; }
-  .theme-card-body{ min-width:0; }
-  .theme-card-date{ font-family:"JetBrains Mono", monospace; font-size:0.68rem; color:var(--paper-dim); }
-  .theme-card-title{ font-family:"Fraunces", serif; font-weight:600; font-size:1rem; line-height:1.3; color:var(--paper); margin:3px 0 8px; }
-  .theme-card:hover .theme-card-title{ text-decoration:underline; text-decoration-color:var(--gold); }
-  .theme-tags{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
-  .theme-badge{ flex:1 0 100%; padding-left:10px; border-left:3px solid var(--hairline); font-size:0.86rem; line-height:1.45; color:var(--paper-dim); }
-  .theme-badge b{ margin-right:5px; font-size:0.95rem; font-weight:600; color:var(--paper); }
-  .theme-badge.favorable{ border-color:var(--favorable); } .theme-badge.stable{ border-color:var(--stable); } .theme-badge.degrade{ border-color:var(--degrade); }
-  .theme-france{ font-size:0.72rem; color:var(--paper-dim); }
-  .theme-section-title{ font-family:"JetBrains Mono", monospace; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--paper-dim); margin:0 0 14px; }
-  @media (max-width: 480px){
-    .theme-featured{ padding:18px; }
-    .theme-featured h2{ font-size:1.2rem; }
-    .theme-chips{ flex-wrap:nowrap; overflow-x:auto; margin-right:-20px; padding-right:20px; scrollbar-width:none; }
-    .theme-chips::-webkit-scrollbar{ display:none; }
-  }
-</style>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "name": "Économie &amp; entreprises — Scénario",
-  "description": "Toutes les éditions de Scénario sur le thème économie &amp; entreprises : 29 articles, chacun avec 3 scénarios chiffrés (favorable, stable, dégradé).",
-  "url": "https://lesscenarios.fr/themes/economie-entreprises.html",
-  "isPartOf": { "@type": "WebSite", "name": "Scénario", "url": "https://lesscenarios.fr/" }
-}
-</script>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Scénario">
+<link rel="preload" href="../assets/polices/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/pwa-install.css">
+<link rel="stylesheet" href="../assets/journal.css?v=2ba295cb">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Économie & entreprises — Scénario", "description": "Toutes les éditions de Scénario sur le thème économie & entreprises : 29 articles, chacun avec 3 scénarios chiffrés (favorable, stable, dégradé).", "url": "https://lesscenarios.fr/themes/economie-entreprises.html", "isPartOf": {"@type": "WebSite", "name": "Scénario", "url": "https://lesscenarios.fr/"}}</script>
 </head>
 <body>
 
@@ -501,273 +59,199 @@
   </div>
 </nav>
 
-<section class="hero">
-  <div class="wrap">
-    <p class="eyebrow">Thème</p>
-    <h1>Économie & entreprises</h1>
-    <p class="dek">29 éditions sur ce thème, chacune avec trois scénarios chiffrés.</p>
-    <ul class="theme-chips" aria-label="Changer de thème">
-      <li><a class="theme-chip" href="economie-entreprises.html" aria-current="page">Économie &amp; entreprises<span class="n">29</span></a></li>
-      <li><a class="theme-chip" href="politique-institutions.html">Politique &amp; institutions<span class="n">26</span></a></li>
-      <li><a class="theme-chip" href="international.html">International<span class="n">34</span></a></li>
-      <li><a class="theme-chip" href="sciences-environnement.html">Sciences &amp; environnement<span class="n">27</span></a></li>
-      <li><a class="theme-chip" href="tech-numerique.html">Tech &amp; numérique<span class="n">4</span></a></li>
-      <li><a class="theme-chip" href="culture-divertissement.html">Culture &amp; divertissement<span class="n">25</span></a></li>
-      <li><a class="theme-chip" href="sport.html">Sport<span class="n">13</span></a></li>
-    </ul>
-  </div>
-</section>
-
-<section class="listing">
-  <div class="wrap">
-    <a class="theme-featured" href="../archives/2026-12-19.html">
-    <img class="theme-featured-img" src="../assets/social/theme-wide/2026-12-19.jpg" alt="" width="720" height="405" onerror="this.remove()">
-    <span class="kicker">Dernière édition · 19.12.2026</span>
-    <h2>UE-Inde : l&#x27;accord de libre-échange face aux droits de douane américains</h2>
-    <p class="q">L&#x27;accord de libre-échange UE-Inde, signé le 18 décembre 2026, sera-t-il ratifié par le Parlement européen et entrera-t-il en vigueur d&#x27;ici 2028, ou restera-t-il lettre morte face aux obstacles politiques et à la guerre tarifaire américaine ?</p>
-    <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> Ratification partielle en 2028 avec exemptions agricoles et industrielles</span><span class="theme-france">Pour la France : assez favorable</span></div>
-    <span class="go">Lire l'édition →</span>
-    </a>
-    <h2 class="theme-section-title">Les éditions précédentes</h2>
-    <ul class="theme-grid">
-      <li><a class="theme-card" href="../archives/2026-12-17.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-12-17.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">17.12.2026</div>
-          <div class="theme-card-title">Chine : le rendement des obligations à 10 ans au plus bas</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> Les rendements s&#x27;ancrent durablement autour de 1,5 % dans une économie sans élan</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-12-10.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-12-10.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">10.12.2026</div>
-          <div class="theme-card-title">Extrêmes météo été 2026 : l&#x27;UE va-t-elle payer 112 milliards d&#x27;euros ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> La facture atteint 112 milliards d&#x27;euros et pèse sur les budgets nationaux</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-12-03.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-12-03.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">03.12.2026</div>
-          <div class="theme-card-title">Bulle immobilière commerciale : va-t-elle éclater en Europe ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> La baisse des prix se poursuit à un rythme modéré sans provoquer de choc financier</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-11-26.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-11-26.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">26.11.2026</div>
-          <div class="theme-card-title">Chine : excédent record et tensions avec l&#x27;UE</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> Des barrières douanières ciblées sans rupture globale</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-11-24.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-11-24.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">24.11.2026</div>
-          <div class="theme-card-title">Productivité : l&#x27;IA peut-elle relancer la croissance ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> Le paradoxe de Solow persiste et confine les gains au secteur technologique</span><span class="theme-france">Pour la France : plutôt défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-11-23.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-11-23.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">23.11.2026</div>
-          <div class="theme-card-title">Méga IPO IA : Anthropic, SpaceX, OpenAI</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> Ajustement des valorisations et sélection rigoureuse selon les bénéfices</span><span class="theme-france">Pour la France : assez favorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-11-19.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-11-19.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">19.11.2026</div>
-          <div class="theme-card-title">Nvidia : la démission de Jensen Huang fait-elle craquer la bulle de l&#x27;IA ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> Les valorisations se tassent sans provoquer d&#x27;effondrement systémique</span><span class="theme-france">Pour la France : plutôt défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-11-18.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-11-18.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">18.11.2026</div>
-          <div class="theme-card-title">SMIC : +1,6 % en décembre, relance ou risque pour l&#x27;emploi ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> Reprise modérée des dépenses et ralentissement ciblé des embauches</span><span class="theme-france">Pour la France : assez favorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-11-12.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-11-12.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">12.11.2026</div>
-          <div class="theme-card-title">Taux en zone euro : la BCE risque-t-elle la récession ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> La BCE applique une hausse finale puis maintient un plateau prolongé</span><span class="theme-france">Pour la France : plutôt défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-11-05.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-11-05.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">05.11.2026</div>
-          <div class="theme-card-title">Assureurs européens : les ratios de solvabilité vont-ils se dégrader ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> Une baisse modérée des ratios de solvabilité sans remise en cause de la sécurité financière</span><span class="theme-france">Pour la France : assez favorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-11-04.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-11-04.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">04.11.2026</div>
-          <div class="theme-card-title">Facturation électronique : les entreprises prêtes pour l&#x27;échéance de décembre ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> Rattrapage progressif au fil de l&#x27;eau malgré des frictions techniques récurrentes</span><span class="theme-france">Pour la France : plutôt défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-10-29.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-10-29.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">29.10.2026</div>
-          <div class="theme-card-title">Bulle de l&#x27;IA : les valorisations tech vont-elles corriger fortement ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> Une respiration modérée des cours technologiques assainit les valorisations</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-10-22.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-10-22.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">22.10.2026</div>
-          <div class="theme-card-title">Inégalités : les écarts sociaux vont-ils exploser ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> Maintien du statu quo fiscal et retouches techniques limitées</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-10-15.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-10-15.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">15.10.2026</div>
-          <div class="theme-card-title">Métaux rares : la Chine peut-elle bloquer l&#x27;Occident ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> Le statu quo sous tension et les licences au compte-gouttes</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-10-08.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-10-08.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">08.10.2026</div>
-          <div class="theme-card-title">Dette mondiale : le FMI appelle à l&#x27;austérité</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> Un compromis budgétaire fragile maintient les taux sous tension</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-10-01.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-10-01.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">01.10.2026</div>
-          <div class="theme-card-title">Bitcoin : le bitcoin devient-il un actif institutionnel ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> Le bitcoin demeure un actif de diversification de niche</span><span class="theme-france">Pour la France : assez favorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-09-24.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-09-24.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">24.09.2026</div>
-          <div class="theme-card-title">Économie mondiale : BCE et Fed face au choc pétrolier</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> Plateau énergétique prolongé et taux directeurs figés à un niveau élevé</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-09-17.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-09-17.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">17.09.2026</div>
-          <div class="theme-card-title">Dollar : la fin du règne ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> Le recul lent du dollar se poursuit sans rupture</span><span class="theme-france">Pour la France : plutôt défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-09-10.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-09-10.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">10.09.2026</div>
-          <div class="theme-card-title">Ces métropoles plus riches que des États</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> Les métropoles gardent l&#x27;avantage, sans nouvelle rupture</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-09-08.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-09-08.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">08.09.2026</div>
-          <div class="theme-card-title">OpenAI : le pari à 1 000 milliards de dollars</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>55 %</b> L&#x27;entrée en Bourse glisse à 2027, sans rien changer au prix</span><span class="theme-france">Pour la France : neutre</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-09-03.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-09-03.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">03.09.2026</div>
-          <div class="theme-card-title">Wall Street : la hausse peut-elle durer ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> Le marché reste cher, mais ne casse pas</span><span class="theme-france">Pour la France : plutôt favorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-08-30.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-08-30.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">30.08.2026</div>
-          <div class="theme-card-title">Ligue 1 : le foot survit-il à la chute des droits TV ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> Ligue 1+ progresse, mais sans rattraper son retard</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-08-27.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-08-27.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">27.08.2026</div>
-          <div class="theme-card-title">Dette américaine : le mur des 40 000 milliards</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> La tension continue, sans rupture</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-08-20.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-08-20.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">20.08.2026</div>
-          <div class="theme-card-title">Taux : marche arrière</div>
-          <div class="theme-tags"><span class="theme-badge degrade" title="Le scénario le plus probable"><b>63 %</b> Une nouvelle vague de hausses</span><span class="theme-france">Pour la France : très défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-08-13.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-08-13.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">13.08.2026</div>
-          <div class="theme-card-title">Inflation : le pétrole rebat les cartes</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> ⚖️ Le statu quo tendu</span><span class="theme-france">Pour la France : neutre</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-08-10.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-08-10.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">10.08.2026</div>
-          <div class="theme-card-title">La croissance mondiale ne tient qu&#x27;à un fil</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>55 %</b> ⚖️ La guerre s&#x27;enlise, le pétrole reste cher</span><span class="theme-france">Pour la France : neutre</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-07-30.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-07-30.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">30.07.2026</div>
-          <div class="theme-card-title">Golf, foot, boxe : l&#x27;Arabie saoudite se retire-t-elle du sport ?</div>
-          <div class="theme-tags"><span class="theme-badge degrade" title="Le scénario le plus probable"><b>75 %</b> 🔥 Le calendrier serré ne tient pas</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-07-28.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-07-28.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">28.07.2026</div>
-          <div class="theme-card-title">Milliardaires : la richesse du monde peut-elle encore se partager ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> ⚖️ La fortune grimpe, la taxe reste bloquée</span><span class="theme-france">Pour la France : neutre</span></div>
-        </div>
-      </a></li>
-    </ul>
-    <p style="margin-top:28px;display:flex;flex-wrap:wrap;gap:8px"><a class="theme-chip" href="../archives.html">Toutes les éditions par date</a><a class="theme-chip" href="../recherche.html?matiere=economie-entreprises">Rechercher dans cette matière</a></p>
-  </div>
-</section>
+<main id="contenu" class="fil">
+<section class="hero"><div class="wrap"><h1>Économie &amp; entreprises</h1></div></section>
+<div class="wrap fil-z"><div class="fil-liste">
+<h2 class="fl-jour"><span class="fl-jour-d">29 scénarios</span></h2>
+<table class="eds" role="presentation"><tbody>
+<tr data-domain="economie-entreprises" data-scenario="stable" data-date="2026-12-19" data-item class="une">
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-12-19.jpg" alt="" width="720" height="405" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">19 décembre</p>
+<h3><a href="../archives/2026-12-19.html" title="L&#x27;accord de libre-échange UE-Inde, signé le 18 décembre 2026, sera-t-il ratifié par le Parlement européen et entrera-t-il en vigueur d&#x27;ici 2028, ou restera-t-il lettre morte face aux obstacles politiques et à la guerre tarifaire américaine ?">UE-⁠Inde : l&#x27;accord de libre-échange face aux droits de douane américains</a></h3>
+<p class="card-q">L&#x27;accord de libre-échange UE-⁠Inde, signé le 18 décembre 2026, sera-⁠t-⁠il ratifié par le Parlement européen et entrera-⁠t-⁠il en vigueur d&#x27;ici 2028, ou restera-⁠t-⁠il lettre morte face aux obstacles politiques et à la guerre tarifaire américaine ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Ratification partielle en 2028 avec exemptions agricoles et industrielles, à 45 %</b></p></td>
+</tr>
+<tr data-domain="economie-entreprises" data-scenario="stable" data-date="2026-12-17" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-12-17.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">17 décembre</p>
+<h3><a href="../archives/2026-12-17.html" title="La chute du rendement des obligations d&#x27;État chinoises à 10 ans à un niveau record en décembre 2026 peut-elle entraîner une déstabilisation du système financier chinois ou une contagion mondiale d&#x27;ici 2028 ?">Chine : le rendement des obligations à 10 ans au plus bas</a></h3>
+<p class="card-q">La chute du rendement des obligations d&#x27;État chinoises à 10 ans à un niveau record en décembre 2026 peut-⁠elle entraîner une déstabilisation du système financier chinois ou une contagion mondiale d&#x27;ici 2028 ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Les rendements s&#x27;ancrent durablement autour de 1,5 % dans une économie sans élan, à 50 %</b></p></td>
+</tr>
+<tr data-domain="economie-entreprises" data-scenario="stable" data-date="2026-12-10" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-12-10.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">10 décembre</p>
+<h3><a href="../archives/2026-12-10.html" title="Les canicules, sécheresses et inondations de l&#x27;été 2026 coûteront-ils 112 milliards d&#x27;euros à l&#x27;économie de l&#x27;UE, ou ce chiffre sera-t-il dépassé ?">Extrêmes météo été 2026 : l&#x27;UE va-⁠t-⁠elle payer 112 milliards d&#x27;euros ?</a></h3>
+<p class="card-q">Les canicules, sécheresses et inondations de l&#x27;été 2026 coûteront-⁠ils 112 milliards d&#x27;euros à l&#x27;économie de l&#x27;UE, ou ce chiffre sera-⁠t-⁠il dépassé ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>La facture atteint 112 milliards d&#x27;euros et pèse sur les budgets nationaux, à 50 %</b></p></td>
+</tr>
+<tr data-domain="economie-entreprises" data-scenario="stable" data-date="2026-12-03" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-12-03.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">3 décembre</p>
+<h3><a href="../archives/2026-12-03.html" title="Les prix des bureaux et centres commerciaux chutent-ils durablement en Europe, et les marchés peuvent-ils absorber la correction sans crise systémique ?">Bulle immobilière commerciale : va-⁠t-⁠elle éclater en Europe ?</a></h3>
+<p class="card-q">Les prix des bureaux et centres commerciaux chutent-⁠ils durablement en Europe, et les marchés peuvent-⁠ils absorber la correction sans crise systémique ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>La baisse des prix se poursuit à un rythme modéré sans provoquer de choc financier, à 50 %</b></p></td>
+</tr>
+<tr data-domain="economie-entreprises" data-scenario="stable" data-date="2026-11-26" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-11-26.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">26 novembre</p>
+<h3><a href="../archives/2026-11-26.html" title="La Chine peut-elle maintenir son excédent commercial record malgré les tensions avec l&#x27;UE ?">Chine : excédent record et tensions avec l&#x27;UE</a></h3>
+<p class="card-q">La Chine peut-⁠elle maintenir son excédent commercial record malgré les tensions avec l&#x27;UE ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Des barrières douanières ciblées sans rupture globale, à 50 %</b></p></td>
+</tr>
+<tr data-domain="economie-entreprises" data-scenario="stable" data-date="2026-11-24" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-11-24.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">24 novembre</p>
+<h3><a href="../archives/2026-11-24.html" title="Après le ralentissement de la productivité depuis 1973, l&#x27;IA générative peut-elle enfin relancer durablement la croissance, ou le paradoxe de Solow se poursuit-il ?">Productivité : l&#x27;IA peut-⁠elle relancer la croissance ?</a></h3>
+<p class="card-q">Après le ralentissement de la productivité depuis 1973, l&#x27;IA générative peut-⁠elle enfin relancer durablement la croissance, ou le paradoxe de Solow se poursuit-⁠il ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Le paradoxe de Solow persiste et confine les gains au secteur technologique, à 45 %</b></p></td>
+</tr>
+<tr data-domain="economie-entreprises" data-scenario="stable" data-date="2026-11-23" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-11-23.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">23 novembre</p>
+<h3><a href="../archives/2026-11-23.html" title="Anthropic, SpaceX et OpenAI préparent ou ont réalisé des introductions en Bourse d&#x27;une taille inédite : ces centaines de milliards de dollars peuvent-ils être absorbés sans éclater la bulle de l&#x27;IA ?">Méga IPO IA : Anthropic, SpaceX, OpenAI</a></h3>
+<p class="card-q">Anthropic, SpaceX et OpenAI préparent ou ont réalisé des introductions en Bourse d&#x27;une taille inédite : ces centaines de milliards de dollars peuvent-⁠ils être absorbés sans éclater la bulle de l&#x27;IA ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Ajustement des valorisations et sélection rigoureuse selon les bénéfices, à 45 %</b></p></td>
+</tr>
+<tr data-domain="economie-entreprises" data-scenario="stable" data-date="2026-11-19" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-11-19.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">19 novembre</p>
+<h3><a href="../archives/2026-11-19.html" title="La démission du PDG de Nvidia, Jensen Huang, marque-t-elle le début de l&#x27;éclatement de la bulle de l&#x27;IA sur les marchés financiers, ou les marchés vont-ils se stabiliser ?">Nvidia : la démission de Jensen Huang fait-⁠elle craquer la bulle de l&#x27;IA ?</a></h3>
+<p class="card-q">La démission du PDG de Nvidia, Jensen Huang, marque-⁠t-⁠elle le début de l&#x27;éclatement de la bulle de l&#x27;IA sur les marchés financiers, ou les marchés vont-⁠ils se stabiliser ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Les valorisations se tassent sans provoquer d&#x27;effondrement systémique, à 45 %</b></p></td>
+</tr>
+<tr data-domain="economie-entreprises" data-scenario="stable" data-date="2026-11-18" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-11-18.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">18 novembre</p>
+<h3><a href="../archives/2026-11-18.html" title="La hausse du SMIC de 1,6 % au 1er décembre 2026, portant le salaire minimum à 1 502 euros, peut-elle relancer la consommation des ménages sans réduire l&#x27;emploi, notamment dans les PME ?">SMIC : +1,6 % en décembre, relance ou risque pour l&#x27;emploi ?</a></h3>
+<p class="card-q">La hausse du SMIC de 1,6 % au 1er décembre 2026, portant le salaire minimum à 1 502 euros, peut-⁠elle relancer la consommation des ménages sans réduire l&#x27;emploi, notamment dans les PME ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Reprise modérée des dépenses et ralentissement ciblé des embauches, à 50 %</b></p></td>
+</tr>
+<tr data-domain="economie-entreprises" data-scenario="stable" data-date="2026-11-12" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-11-12.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">12 novembre</p>
+<h3><a href="../archives/2026-11-12.html" title="La BCE peut-elle maintenir ses taux directeurs au-dessus de 2,5 % pour juguler une inflation à 4 % sans plonger la zone euro dans une récession économique durable ?">Taux en zone euro : la BCE risque-⁠t-⁠elle la récession ?</a></h3>
+<p class="card-q">La BCE peut-⁠elle maintenir ses taux directeurs au-dessus de 2,5 % pour juguler une inflation à 4 % sans plonger la zone euro dans une récession économique durable ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>La BCE applique une hausse finale puis maintient un plateau prolongé, à 50 %</b></p></td>
+</tr>
+<tr data-domain="economie-entreprises" data-scenario="stable" data-date="2026-11-05" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-11-05.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">5 novembre</p>
+<h3><a href="../archives/2026-11-05.html" title="Les ratios de solvabilité des assureurs européens vont-ils se dégrader avant l&#x27;entrée en application de la révision Solvabilité II le 30 janvier 2027 ?">Assureurs européens : les ratios de solvabilité vont-⁠ils se dégrader ?</a></h3>
+<p class="card-q">Les ratios de solvabilité des assureurs européens vont-⁠ils se dégrader avant l&#x27;entrée en application de la révision Solvabilité II le 30 janvier 2027 ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Une baisse modérée des ratios de solvabilité sans remise en cause de la sécurité financière, à 45 %</b></p></td>
+</tr>
+<tr data-domain="economie-entreprises" data-scenario="stable" data-date="2026-11-04" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-11-04.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">4 novembre</p>
+<h3><a href="../archives/2026-11-04.html" title="La réforme de la facturation électronique devient obligatoire en septembre 2026 : les entreprises françaises, surtout les TPE/PME, parviendront-elles à se conformer avant la fin de la période de tolérance en décembre 2026 ?">Facturation électronique : les entreprises prêtes pour l&#x27;échéance de décembre ?</a></h3>
+<p class="card-q">La réforme de la facturation électronique devient obligatoire en septembre 2026 : les entreprises françaises, surtout les TPE/PME, parviendront-⁠elles à se conformer avant la fin de la période de tolérance en décembre 2026 ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Rattrapage progressif au fil de l&#x27;eau malgré des frictions techniques récurrentes, à 45 %</b></p></td>
+</tr>
+<tr data-domain="economie-entreprises" data-scenario="stable" data-date="2026-10-29" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-10-29.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">29 octobre</p>
+<h3><a href="../archives/2026-10-29.html" title="Les valorisations des actions liées à l&#x27;intelligence artificielle vont-elles connaître une correction significative d&#x27;ici fin 2027 ?">Bulle de l&#x27;IA : les valorisations tech vont-⁠elles corriger fortement ?</a></h3>
+<p class="card-q">Les valorisations des actions liées à l&#x27;intelligence artificielle vont-⁠elles connaître une correction significative d&#x27;ici fin 2027 ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Une respiration modérée des cours technologiques assainit les valorisations, à 45 %</b></p></td>
+</tr>
+<tr data-domain="economie-entreprises" data-scenario="stable" data-date="2026-10-22" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-10-22.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">22 octobre</p>
+<h3><a href="../archives/2026-10-22.html" title="En France, le taux de pauvreté monétaire a atteint 15,4 % en 2024 et les 10 % les plus riches détiennent 60 % du patrimoine net : les écarts sociaux vont-ils s&#x27;aggraver jusqu&#x27;à l&#x27;élection présidentielle de 2027, ou un rééquilibrage fiscal est-il possible ?">Inégalités : les écarts sociaux vont-⁠ils exploser ?</a></h3>
+<p class="card-q">En France, le taux de pauvreté monétaire a atteint 15,4 % en 2024 et les 10 % les plus riches détiennent 60 % du patrimoine net : les écarts sociaux vont-⁠ils s&#x27;aggraver jusqu&#x27;à l&#x27;élection présidentielle de 2027, ou un rééquilibrage fiscal est-⁠il possible ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Maintien du statu quo fiscal et retouches techniques limitées, à 45 %</b></p></td>
+</tr>
+<tr data-domain="economie-entreprises" data-scenario="stable" data-date="2026-10-15" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-10-15.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">15 octobre</p>
+<h3><a href="../archives/2026-10-15.html" title="La Chine contrôle 90 % du raffinage des terres rares et 94 % des aimants permanents mondiaux : peut-elle utiliser ce quasi-monopole comme arme de rétorsion contre l&#x27;Europe et les États-Unis ?">Métaux rares : la Chine peut-⁠elle bloquer l&#x27;Occident ?</a></h3>
+<p class="card-q">La Chine contrôle 90 % du raffinage des terres rares et 94 % des aimants permanents mondiaux : peut-⁠elle utiliser ce quasi-monopole comme arme de rétorsion contre l&#x27;Europe et les États-⁠Unis ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Le statu quo sous tension et les licences au compte-gouttes, à 45 %</b></p></td>
+</tr>
+<tr data-domain="economie-entreprises" data-scenario="stable" data-date="2026-10-08" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-10-08.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">8 octobre</p>
+<h3><a href="../archives/2026-10-08.html" title="La dette publique mondiale va dépasser 100 % du PIB, et la France emprunte plus cher que l&#x27;Italie : les États peuvent-ils regagner la confiance des marchés sans sacrifices ?">Dette mondiale : le FMI appelle à l&#x27;austérité</a></h3>
+<p class="card-q">La dette publique mondiale va dépasser 100 % du PIB, et la France emprunte plus cher que l&#x27;Italie : les États peuvent-⁠ils regagner la confiance des marchés sans sacrifices ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Un compromis budgétaire fragile maintient les taux sous tension, à 45 %</b></p></td>
+</tr>
+<tr data-domain="economie-entreprises" data-scenario="stable" data-date="2026-10-01" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-10-01.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">1er octobre</p>
+<h3><a href="../archives/2026-10-01.html" title="Le bitcoin est-il en passe de devenir un actif institutionnel de référence, ou son adoption reste-t-elle un phénomène concentré et fragile ?">Bitcoin : le bitcoin devient-⁠il un actif institutionnel ?</a></h3>
+<p class="card-q">Le bitcoin est-⁠il en passe de devenir un actif institutionnel de référence, ou son adoption reste-⁠t-⁠elle un phénomène concentré et fragile ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Le bitcoin demeure un actif de diversification de niche, à 45 %</b></p></td>
+</tr>
+<tr data-domain="economie-entreprises" data-scenario="stable" data-date="2026-09-24" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-09-24.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">24 septembre</p>
+<h3><a href="../archives/2026-09-24.html" title="Face au Brent à plus de 100 $ et à la menace sur Ormuz, la BCE et la Fed peuvent-elles relâcher leur resserrement, ou le choc pétrolier les force-t-il à maintenir les taux élevés ?">Économie mondiale : BCE et Fed face au choc pétrolier</a></h3>
+<p class="card-q">Face au Brent à plus de 100 $ et à la menace sur Ormuz, la BCE et la Fed peuvent-⁠elles relâcher leur resserrement, ou le choc pétrolier les force-⁠t-⁠il à maintenir les taux élevés ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Plateau énergétique prolongé et taux directeurs figés à un niveau élevé, à 45 %</b></p></td>
+</tr>
+<tr data-domain="economie-entreprises" data-scenario="stable" data-date="2026-09-17" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-09-17.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">17 septembre</p>
+<h3><a href="../archives/2026-09-17.html" title="Face à la dette record et à la ruée vers l&#x27;or des banques centrales, le dollar peut-il perdre son statut de monnaie de réserve mondiale ?">Dollar : la fin du règne ?</a></h3>
+<p class="card-q">Face à la dette record et à la ruée vers l&#x27;or des banques centrales, le dollar peut-⁠il perdre son statut de monnaie de réserve mondiale ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Le recul lent du dollar se poursuit sans rupture, à 50 %</b></p></td>
+</tr>
+<tr data-domain="economie-entreprises" data-scenario="stable" data-date="2026-09-10" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-09-10.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">10 septembre</p>
+<h3><a href="../archives/2026-09-10.html" title="Quelques métropoles mondiales pèsent déjà plus lourd économiquement que des pays entiers : les États peuvent-ils reprendre la main, ou les villes vont-elles concentrer encore plus de pouvoir ?">Ces métropoles plus riches que des États</a></h3>
+<p class="card-q">Quelques métropoles mondiales pèsent déjà plus lourd économiquement que des pays entiers : les États peuvent-⁠ils reprendre la main, ou les villes vont-⁠elles concentrer encore plus de pouvoir ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Les métropoles gardent l&#x27;avantage, sans nouvelle rupture, à 45 %</b></p></td>
+</tr>
+<tr data-domain="economie-entreprises" data-scenario="stable" data-date="2026-09-08" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-09-08.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">8 septembre</p>
+<h3><a href="../archives/2026-09-08.html" title="OpenAI vise 1 000 milliards de dollars pour son entrée en Bourse : ce pari se réalise-t-il, se fait-il au rabais, ou reste-t-il bloqué ?">OpenAI : le pari à 1 000 milliards de dollars</a></h3>
+<p class="card-q">OpenAI vise 1 000 milliards de dollars pour son entrée en Bourse : ce pari se réalise-⁠t-⁠il, se fait-⁠il au rabais, ou reste-⁠t-⁠il bloqué ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>L&#x27;entrée en Bourse glisse à 2027, sans rien changer au prix, à 55 %</b></p></td>
+</tr>
+<tr data-domain="economie-entreprises" data-scenario="stable" data-date="2026-09-03" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-09-03.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">3 septembre</p>
+<h3><a href="../archives/2026-09-03.html" title="Malgré un CAPE ratio au plus haut depuis 1999 et une dette sur marge record, Wall Street enchaîne les records : le rallye tient-il sur des bases solides ?">Wall Street : la hausse peut-⁠elle durer ?</a></h3>
+<p class="card-q">Malgré un CAPE ratio au plus haut depuis 1999 et une dette sur marge record, Wall Street enchaîne les records : le rallye tient-⁠il sur des bases solides ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Le marché reste cher, mais ne casse pas, à 45 %</b></p></td>
+</tr>
+<tr data-domain="economie-entreprises" data-scenario="stable" data-date="2026-08-30" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-08-30.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">30 août</p>
+<h3><a href="../archives/2026-08-30.html" title="Après l&#x27;effondrement des droits TV et la chute continue des ressources des clubs, la Ligue 1 va-t-elle retrouver un modèle économique stable, se maintenir tant bien que mal à ce niveau réduit, ou voir plusieurs clubs sombrer financièrement ?">Ligue 1 : le foot survit-⁠il à la chute des droits TV ?</a></h3>
+<p class="card-q">Après l&#x27;effondrement des droits TV et la chute continue des ressources des clubs, la Ligue 1 va-⁠t-⁠elle retrouver un modèle économique stable, se maintenir tant bien que mal à ce niveau réduit, ou voir plusieurs clubs sombrer financièrement ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Ligue 1+ progresse, mais sans rattraper son retard, à 45 %</b></p></td>
+</tr>
+<tr data-domain="economie-entreprises" data-scenario="stable" data-date="2026-08-27" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-08-27.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">27 août</p>
+<h3><a href="../archives/2026-08-27.html" title="Alors que le taux des emprunts d&#x27;État américains à 30 ans a grimpé à son plus haut niveau depuis 2007 et que les trois grandes agences de notation ont désormais toutes dégradé la note des États-Unis, le marché obligataire le plus important au monde peut-il encaisser cette pression sans faire basculer la dette mondiale dans une vraie crise de confiance ?">Dette américaine : le mur des 40 000 milliards</a></h3>
+<p class="card-q">Alors que le taux des emprunts d&#x27;État américains à 30 ans a grimpé à son plus haut niveau depuis 2007 et que les trois grandes agences de notation ont désormais toutes dégradé la note des États-⁠Unis, le marché obligataire le plus important au monde peut-⁠il encaisser cette pression sans faire basculer la dette mondiale dans une vraie crise de confiance ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>La tension continue, sans rupture, à 50 %</b></p></td>
+</tr>
+<tr data-domain="economie-entreprises" data-scenario="degrade" data-date="2026-08-20" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-08-20.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">20 août · <a href="../suivi/taux-marche-arriere.html">Suivi</a></p>
+<h3><a href="../archives/2026-08-20.html" title="Après huit mois d&#x27;immobilisme à la Fed et une première hausse de la BCE en trois ans, les banques centrales peuvent-elles encore promettre une vraie baisse durable des taux d&#x27;intérêt ?">Taux : marche arrière</a></h3>
+<p class="card-q">Après huit mois d&#x27;immobilisme à la Fed et une première hausse de la BCE en trois ans, les banques centrales peuvent-⁠elles encore promettre une vraie baisse durable des taux d&#x27;intérêt ?</p><p class="col-eval" data-kind="degrade">Notre réponse : <b>Une nouvelle vague de hausses, à 63 %</b></p></td>
+</tr>
+<tr data-domain="economie-entreprises" data-scenario="stable" data-date="2026-08-13" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-08-13.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">13 août</p>
+<h3><a href="../archives/2026-08-13.html" title="❓ Alors que la Fed se prépare à baisser ses taux en septembre et que la BCE, elle, vient de relever les siens pour la première fois en trois ans, le choc pétrolier provoqué par la guerre en Iran va-t-il relancer l&#x27;inflation mondiale, que la Banque mondiale évoquait déjà à 4,5 % dans son pire scénario ?">Inflation : le pétrole rebat les cartes</a></h3>
+<p class="card-q">Alors que la Fed se prépare à baisser ses taux en septembre et que la BCE, elle, vient de relever les siens pour la première fois en trois ans, le choc pétrolier provoqué par la guerre en Iran va-⁠t-⁠il relancer l&#x27;inflation mondiale, que la Banque mondiale évoquait déjà à 4,5 % dans son pire scénario ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Le statu quo tendu, à 45 %</b></p></td>
+</tr>
+<tr data-domain="economie-entreprises" data-scenario="stable" data-date="2026-08-10" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-08-10.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">10 août</p>
+<h3><a href="../archives/2026-08-10.html" title="❓ Alors que la guerre en Iran a fait grimper le baril à plus de 100 dollars cet été et laisse le détroit d&#x27;Ormuz quasiment paralysé, l&#x27;économie mondiale va-t-elle absorber le choc grâce au boom des investissements dans l&#x27;IA, ou la guerre va-t-elle finir par faire basculer la croissance vers la récession ?">La croissance mondiale ne tient qu&#x27;à un fil</a></h3>
+<p class="card-q">Alors que la guerre en Iran a fait grimper le baril à plus de 100 dollars cet été et laisse le détroit d&#x27;Ormuz quasiment paralysé, l&#x27;économie mondiale va-⁠t-⁠elle absorber le choc grâce au boom des investissements dans l&#x27;IA, ou la guerre va-⁠t-⁠elle finir par faire basculer la croissance vers la récession ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>La guerre s&#x27;enlise, le pétrole reste cher, à 55 %</b></p></td>
+</tr>
+<tr data-domain="economie-entreprises" data-scenario="degrade" data-date="2026-07-30" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-07-30.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">30 juillet · <a href="../suivi/arabie-saoudite-sport.html">Suivi</a></p>
+<h3><a href="../archives/2026-07-30.html" title="❓ Après avoir dépensé des dizaines de milliards dans le sport mondial, l&#x27;Arabie saoudite est-elle en train de se retirer, de resserrer son emprise sur le football, ou va-t-elle au contraire l&#x27;étendre partout ?">Golf, foot, boxe : l&#x27;Arabie saoudite se retire-⁠t-⁠elle du sport ?</a></h3>
+<p class="card-q">Après avoir dépensé des dizaines de milliards dans le sport mondial, l&#x27;Arabie saoudite est-⁠elle en train de se retirer, de resserrer son emprise sur le football, ou va-⁠t-⁠elle au contraire l&#x27;étendre partout ?</p><p class="col-eval" data-kind="degrade">Notre réponse : <b>Le calendrier serré ne tient pas, à 75 %</b></p></td>
+</tr>
+<tr data-domain="economie-entreprises" data-scenario="stable" data-date="2026-07-28" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-07-28.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">28 juillet</p>
+<h3><a href="../archives/2026-07-28.html" title="❓ Alors que la fortune des milliardaires bat record sur record — plus de 20 000 milliards de dollars, en hausse de 4 000 milliards en un an —, la concentration des richesses va-t-elle être freinée par de nouveaux impôts, se poursuivre au rythme actuel, ou s&#x27;accélérer encore ?">Milliardaires : la richesse du monde peut-⁠elle encore se partager ?</a></h3>
+<p class="card-q">Alors que la fortune des milliardaires bat record sur record — plus de 20 000 milliards de dollars, en hausse de 4 000 milliards en un an —, la concentration des richesses va-⁠t-⁠elle être freinée par de nouveaux impôts, se poursuivre au rythme actuel, ou s&#x27;accélérer encore ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>La fortune grimpe, la taxe reste bloquée, à 50 %</b></p></td>
+</tr>
+</tbody></table>
+<p><a class="suite" href="../archives.html">Tous les scénarios, par date</a></p>
+</div>
+<aside class="cote"><h2>Par matière</h2><ul class="cote-l"><li><a href="../themes/economie-entreprises.html" aria-current="page"><span>Économie</span><i>29</i></a></li><li><a href="../themes/politique-institutions.html"><span>Politique</span><i>26</i></a></li><li><a href="../themes/international.html"><span>International</span><i>34</i></a></li><li><a href="../themes/sciences-environnement.html"><span>Sciences</span><i>27</i></a></li><li><a href="../themes/tech-numerique.html"><span>Tech</span><i>4</i></a></li><li><a href="../themes/culture-divertissement.html"><span>Culture</span><i>25</i></a></li><li><a href="../themes/sport.html"><span>Sport</span><i>13</i></a></li></ul></aside>
+</div>
+</main>
 
 <section class="follow-block" id="nous-suivre">
   <div class="wrap">
-    <p class="follow-block-label">Nous suivre</p>
     <div class="follow-block-row">
       <a class="follow-btn" href="https://www.facebook.com/share/1DZVhe3KtR/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#000" stroke="currentColor" stroke-width="1"></rect><rect x="10.3" y="9.5" width="2.4" height="9" fill="#fff"></rect><rect x="10.3" y="6" width="4.7" height="2.6" rx="1" fill="#fff"></rect><rect x="7.8" y="11.6" width="6.5" height="2" fill="#fff"></rect></svg> Facebook</a>
       <a class="follow-btn" href="https://www.instagram.com/scenarios.actu/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg> Instagram</a>
       <a class="follow-btn" href="https://www.threads.com/@scenarios.actu" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M16 8v5.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-4 7.5"></path></svg> Threads</a>
       <a class="follow-btn" href="https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M6.8 9.4c3.6-1 7.4-.7 10.6 1"></path><path d="M7.4 12.6c3-.8 6-.5 8.6.9"></path><path d="M8 15.6c2.4-.6 4.7-.4 6.6.7"></path></svg> Spotify</a>
-      <span style="flex-basis:100%" aria-hidden="true"></span>
       <a class="follow-btn" href="../newsletter.html">Newsletter</a>
       <a class="follow-btn" href="https://buymeacoffee.com/scenario" target="_blank" rel="noopener noreferrer">Soutenir</a>
       <a class="follow-btn" href="https://google.com/preferences/source?q=lesscenarios.fr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg> Source préférée Google</a>
@@ -777,6 +261,7 @@
 
 <footer>
   <div class="wrap">
+    <p class="caveat"><strong>Scéna<span class="brand-rio">rio</span></strong> publie une édition chaque jour. Chaque édition reste figée à sa date de publication.</p>
     <p class="devise-footer">Rien n'est écrit à l'avance.</p>
 <div class="legal-links">
       <a href="../contact.html">Contact</a>

@@ -733,6 +733,15 @@ _GLOSSAIRE_ENTRY_RE = re.compile(
 )
 
 
+# Libellés du choix « matière » du glossaire (mêmes mots que le reste du site), anciens codes compris.
+_MATIERES_COURTES = {
+    "economie-entreprises": "Économie", "economie": "Économie", "economie-mondiale": "Économie",
+    "politique-institutions": "Politique", "politique": "Politique", "international": "International", "geopolitique": "International",
+    "sciences-environnement": "Sciences", "sciences": "Sciences", "tech-numerique": "Tech", "tech": "Tech",
+    "culture-divertissement": "Culture", "culture": "Culture", "sport": "Sport",
+}
+
+
 def _normalize_for_sort(text):
     """Tri alphabétique insensible accents/majuscules, voir
     docs/routine-prompt.md étape 6ter."""
@@ -755,7 +764,7 @@ def _build_glossaire_entry(term, domain_label, edition_id, h1):
         f'        <dd class="lex-def">{html.escape(term["definition"])}</dd>\n'
         '        <div class="lex-meta">\n'
         f'          <span class="lex-domain">{html.escape(domain_label)}</span>\n'
-        f'          <a class="lex-source" href="archives/{edition_id}.html">Vu dans : {html.escape(h1)} →</a>\n'
+        f'          <a class="lex-source" href="archives/{edition_id}.html">Vu dans : {html.escape(h1)}</a>\n'
         "        </div>\n"
         "      </div>\n"
     )
@@ -777,7 +786,7 @@ def update_glossaire_html(glossaire_text, content, brief, edition_id):
     start = glossaire_text.index(list_start_marker) + len(list_start_marker)
     end = glossaire_text.index(list_end_marker, start)
 
-    domain_label = DOMAIN_LABELS.get(brief["sujet"]["domain"], brief["sujet"]["domain"])
+    domain_label = _MATIERES_COURTES.get(brief["sujet"]["domain"]) or DOMAIN_LABELS.get(brief["sujet"]["domain"], brief["sujet"]["domain"])
     h1 = content["h1"]
     text = glossaire_text
     added = []
@@ -861,16 +870,25 @@ def rebase_links_for_archive_copy(html_text):
 # à un près (l'"id" du brief, purement interne à faits_verifies[].sources,
 # n'existe pas dans revue_de_presse).
 # ---------------------------------------------------------------------------
-_SOURCES_LOG_ARTICLE_FIELDS = ("title", "source", "url", "image", "lang", "domain", "summary", "read_minutes")
+_SOURCES_LOG_ARTICLE_FIELDS = ("title", "source", "url", "image", "lang", "domain", "summary", "read_minutes", "verifie")
+
+
+def articles_verifies(articles):
+    """Les articles dont l'existence est prouvée (source_links.article_verifie) ; les autres ne sont jamais publiés."""
+    from source_links import article_verifie
+    gardes = []
+    for a in articles or []:
+        if a.get("verifie") or article_verifie(a.get("title") or "", a.get("url") or ""):
+            gardes.append({**a, "verifie": True})
+        else:
+            print(f"[post-edition] revue de presse : article écarté, existence non prouvée : {a.get('title')} ({a.get('url')})")
+    return gardes
 
 
 def build_sources_log_entry(brief):
     """brief["revue_de_presse"][] -> entrée sources-log.json du jour (mêmes
-    champs). N'invente jamais de champ manquant : reprend la liste telle
-    quelle, comme la routine manuelle le faisait pour sources-log.json."""
-    articles = []
-    for src in brief.get("revue_de_presse") or []:
-        articles.append({k: src.get(k) for k in _SOURCES_LOG_ARTICLE_FIELDS})
+    champs, articles déjà passés par articles_verifies())."""
+    articles = [{k: src.get(k) for k in _SOURCES_LOG_ARTICLE_FIELDS} for src in brief.get("revue_de_presse") or []]
     # Le modèle laisse `image` vide : on lit l'og:image de chaque article (voir press_images.py).
     fill_missing_images(articles)
     return {"date": brief["date"], "articles": articles}
@@ -1398,6 +1416,8 @@ def main():
     # la ligne de l'édition IA aurait porté le titre de l'édition à slug.
     shutil.copy(archive_path, mirror_root / "archives" / f"{edition_id}.html")
 
+    # Les copies trouvent ici le cadre commun des pages (page_journal.py), resté dans le vrai dépôt.
+    env_miroir = {**os.environ, "PYTHONPATH": str(REPO_ROOT / "scripts" / "edition")}
     mirrored_script_dir = mirror_root / "scripts" / "seo"
     mirrored_script_dir.mkdir(parents=True, exist_ok=True)
     mirrored_script = mirrored_script_dir / "generate_archives_table.py"
@@ -1405,7 +1425,7 @@ def main():
 
     result = subprocess.run(
         [sys.executable, str(mirrored_script)],
-        capture_output=True, text=True, timeout=60,
+        capture_output=True, text=True, timeout=60, env=env_miroir,
     )
     if result.returncode != 0:
         raise PostEditionError(f"generate_archives_table.py a échoué : {result.stderr[-1000:]}")
@@ -1425,7 +1445,7 @@ def main():
     shutil.copy(SEO_DIR / "generate_theme_pages.py", mirrored_theme_script)
     result = subprocess.run(
         [sys.executable, str(mirrored_theme_script)],
-        capture_output=True, text=True, timeout=60,
+        capture_output=True, text=True, timeout=60, env=env_miroir,
     )
     if result.returncode != 0:
         raise PostEditionError(f"generate_theme_pages.py a échoué : {result.stderr[-1000:]}")
@@ -1448,7 +1468,8 @@ def main():
     # deux fichiers du tout.
     # 10 octobre 2026 : brief sans revue de presse (le modèle de repli la laisse souvent vide) -> recherche web
     # dédiée, voir revue_de_presse.py. Seulement à la publication réelle ; jamais bloquant, jamais de lien inventé.
-    if not brief.get("revue_de_presse") and args.publish and os.environ.get("OPENROUTER_API_KEY"):
+    brief["revue_de_presse"] = articles_verifies(brief.get("revue_de_presse"))
+    if not brief["revue_de_presse"] and args.publish and os.environ.get("OPENROUTER_API_KEY"):
         import revue_de_presse
         brief["revue_de_presse"] = revue_de_presse.rechercher(brief, date_str, os.environ["OPENROUTER_API_KEY"])
         if not brief["revue_de_presse"]:
@@ -1474,7 +1495,7 @@ def main():
         shutil.copy(SEO_DIR / "generate_sources_page.py", mirrored_sources_script)
         result = subprocess.run(
             [sys.executable, str(mirrored_sources_script)],
-            capture_output=True, text=True, timeout=60,
+            capture_output=True, text=True, timeout=60, env=env_miroir,
         )
         if result.returncode != 0:
             raise PostEditionError(f"generate_sources_page.py a échoué : {result.stderr[-1000:]}")
