@@ -60,7 +60,7 @@ REDACTION_PROMPT_PATH = REPO_ROOT / "docs" / "routine-redaction-prompt.md"
 # 25 décembre 2026 : scénarios de 40 mots (titre, un paragraphe, une ligne France), les seuils baissent d'autant.
 MIN_WORDS_PAR_ESSAI = (450, 420, 380)   # texte aéré demandé par le propriétaire le 28 décembre 2026 (650 avant : « trop dense »)
 MAX_WORDS_DEK, MAX_WORDS_PARAGRAPHE = 520, 75   # refus au-delà ; la consigne demande 350 à 450 mots et 60 mots par paragraphe
-INTERTITRES = (3, 5)
+INTERTITRES = (3, 6)
 MAX_WORDS_CARTE = {"h3": 14, "why": 38, "france_line": 18}   # refus au-delà ; la consigne demande 10, 28 et 12
 MIN_WORDS = MIN_WORDS_PAR_ESSAI[0]
 MIN_WORDS_FINAL = MIN_WORDS_PAR_ESSAI[-1]  # seuil du contrôle final du HTML : le plus tolérant, sinon un texte accepté au 3e essai serait refusé après coup
@@ -1173,7 +1173,7 @@ def defauts_d_aeration(content):
         d.append(f"dek : {total} mots, trop dense (350 à 450 attendus) ; retirer les phrases qui n'apportent aucun fait")
     if not INTERTITRES[0] <= n <= INTERTITRES[1]:
         d.append(f"intertitres : {n} valide(s), {INTERTITRES[0]} à {INTERTITRES[1]} attendus, {{\"avant\": index du paragraphe, \"titre\": 3 à 8 mots}}, "
-                 "index croissants, jamais 0, au plus un par paragraphe")
+                 "index croissants, au plus un par paragraphe")
     return d
 
 

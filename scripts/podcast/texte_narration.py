@@ -83,7 +83,7 @@ def fermeture(date_str: str | None = None) -> str:
 EXEMPLE = (Path(__file__).resolve().parents[2] / "podcast" / "textes" / "2026-10-03.txt")
 
 
-ENTETES_SOURCE = {"TITRE", "FAITS", "LES", "POUR", "POSÉE", "DATE", "DE", "LA", "STABLE", "FAVORABLE", "DÉGRADÉ", "SCÉNARIO"}   # intitulés de gp.texte_source
+ENTETES_SOURCE = {"ENJEU", "EN", "CLAIR", "TITRE", "FAITS", "LES", "POUR", "POSÉE", "DATE", "DE", "LA", "STABLE", "FAVORABLE", "DÉGRADÉ", "SCÉNARIO"}   # intitulés de gp.texte_source
 
 
 def noms_propres_article(source: str) -> list[str]:
@@ -94,6 +94,11 @@ def noms_propres_article(source: str) -> list[str]:
         if mot not in ENTETES_SOURCE:
             vus[mot] = None
     return list(vus)
+
+
+def cible_mots(ed: dict) -> int:
+    """Longueur visée : un épisode ne dit jamais plus que son édition (28 décembre 2026 : textes d'édition plus courts, 850 mots auraient poussé à broder)."""
+    return max(MOTS_MIN + 80, min(MOTS_CIBLE, round(len(gp.texte_source(ed).split()) * 0.75 / 10) * 10))
 
 
 def construire_prompt(ed: dict, remarques: list[str] | None = None, refuses: list[str] | None = None, precedent: str = "") -> str:
@@ -154,7 +159,7 @@ RÈGLES ABSOLUES
 - Pas de tableau d'indicateurs : ne récite pas les indicateurs chiffrés des scénarios. Garde peu de chiffres : ceux qui font comprendre le sujet, et les probabilités des scénarios, TOUJOURS dites en fractions parlées : « une chance sur quatre » pour 25 %, « une chance sur deux » pour 50 %, « trois chances sur quatre » pour 75 %, « une chance sur trois », « une chance sur cinq », « une chance sur dix ». JAMAIS « pour cent » ni le signe %, même si l'article donne des pourcentages. Ne les arrondis JAMAIS : les trois probabilités des scénarios doivent faire 100 % ensemble (voir PROBABILITÉS ci-dessous).{bloc_probas}{bloc_noms}
 - Ne dis jamais « selon l'article », ne parle ni de toi ni de l'intelligence artificielle. Pas de « bonjour » ni de « bienvenue » ni d'au revoir : le script ajoute l'accueil avant ton texte et la fermeture après. Ton texte commence par la MISE EN SITUATION (voir STRUCTURE).
 
-STRUCTURE (entre {MOTS_MIN} et {MOTS_MAX} mots, soit 3 à 7 minutes ; vise environ 850 mots : l'épisode idéal dure 6 à 8 minutes, la mise en situation et la phrase finale comptent dans ce total)
+STRUCTURE (entre {MOTS_MIN} et {MOTS_MAX} mots, soit 3 à 7 minutes ; vise environ {cible_mots(ed)} mots, la longueur que permet cet article ; plus court vaut mieux que du remplissage : jamais une phrase sans contenu ni une idée dite deux fois pour faire du volume ; la mise en situation et la phrase finale comptent dans ce total)
 1. La mise en situation, puis la question du jour. D'abord UNE ou DEUX phrases très courtes qui placent l'auditeur dans une scène de sa vie liée au sujet, à la deuxième personne (« Imaginez… », « Vous… »), concrète et sans chiffre ni nom propre, pour qu'il se sente concerné avant de réfléchir (par exemple, pour la pénurie de médecins : « Imaginez : vous êtes malade, vous appelez votre médecin, et personne ne peut vous recevoir. » ; pour la hausse des prix : « Vous remplissez votre caddie, et à la caisse, la note vous surprend. »). La scène est présentée comme imaginée, jamais comme un fait réel, et ne dit rien de faux sur le sujet. Ensuite, la question du jour, en une ou deux phrases.{bloc_annonce} Ton chaleureux, humain, jamais dramatique.
 2. Ce que l'on sait : les faits qui posent la question, avec un ou deux exemples concrets.
 3. Le fond du problème : à quoi cherche-t-on à répondre, et pourquoi la réponse n'est pas évidente.
@@ -409,13 +414,17 @@ def est_pourcentage_probabilite(phrase: str) -> bool:
                 and re.search(r"chance|probab|sc[ée]nario|trajectoire|optimiste|sombre", phrase, re.I))
 
 
-def verifier(texte: str, source: str, dernier_essai: bool = False, probas: list[int] | None = None) -> list[str]:
+def verifier(texte: str, source: str, dernier_essai: bool = False, probas: list[int] | None = None, cible: int | None = None) -> list[str]:
     problemes = []
     texte = "\n\n".join(parties(texte))  # les lignes --- ne sont ni des mots ni du Markdown
     mots = len(texte.split())
     maxi = MOTS_MAX_DERNIER_ESSAI if dernier_essai else MOTS_MAX_TOLERE
+    cible = cible or MOTS_CIBLE
+    plafond = min(MOTS_MAX, round(cible * 1.25))
+    if not dernier_essai:
+        maxi = min(maxi, round(cible * 1.35))
     if mots > maxi:
-        problemes.append(f"{mots} mots : trop long de {mots - MOTS_MAX} mots (maximum {MOTS_MAX}). Réécris plus court, vise environ {MOTS_CIBLE} mots : "
+        problemes.append(f"{mots} mots : trop long de {mots - plafond} mots (maximum {plafond}). Réécris plus court, vise environ {cible} mots : "
                          "garde les trois scénarios et l'idée principale, supprime les détails secondaires et les chiffres en trop")
     elif mots < MOTS_MIN:
         problemes.append(f"{mots} mots (attendu entre {MOTS_MIN} et {MOTS_MAX})")
@@ -481,11 +490,40 @@ def source_controlee(ed: dict) -> str:
     return source
 
 
+JUGE = "google/gemini-3.7-flash"      # environ un centime par épisode
+
+
+def consigne_juge(texte: str, source: str) -> str:
+    return ("Tu vérifies le texte d'un podcast d'actualité avant qu'il soit lu. Il a été écrit à partir du seul ARTICLE ci-dessous : tout fait doit en venir.\n"
+            "Relève chaque phrase du TEXTE qui affirme, sur le sujet, un fait, une cause, une conséquence, une intention, une citation ou un jugement attribué à quelqu'un "
+            "que l'ARTICLE ne dit pas, qu'il contredit, ou qu'il ne donne que comme possible ou selon une seule partie alors que le texte l'affirme.\n"
+            "Ne relève PAS : la scène imaginée du début (« Imaginez… »), les images du quotidien, les questions posées à l'auditeur, les transitions, la dernière phrase, "
+            "l'explication simple et exacte d'un mot, une reformulation fidèle, une probabilité dite en fraction.\n\n"
+            f"ARTICLE\n{source}\n\nTEXTE\n{texte}\n\n"
+            'Réponds uniquement en JSON : {"phrases": [{"phrase": "la phrase entière, recopiée mot pour mot", "raison": "quelques mots"}]} ; liste vide si tout vient de l\'article.')
+
+
+def phrases_sans_source(texte: str, source: str, cle: str, appel=None) -> list[tuple[str, str]]:
+    """(phrase, raison) de ce que l'article ne dit pas (28 décembre 2026). Les contrôles de noms et de nombres ne voient pas une invention sans nom ni chiffre."""
+    if appel is None:
+        from generate_daily_edition import call_openrouter as appel
+    for _ in range(2):
+        try:
+            r, _u = appel(consigne_juge("\n\n".join(parties(texte)), source), JUGE, cle, temperature=0, max_tokens=4000, timeout=120)
+            return [(p, str(x.get("raison") or "")) for x in r["phrases"] if isinstance(x, dict) and len(p := str(x.get("phrase") or "").strip()) > 8 and p in texte]
+        except Exception as err:  # noqa: BLE001 — les autres contrôles restent en place
+            print(f"  relecture des faits impossible : {type(err).__name__}", flush=True)
+    print("::warning::Podcast : le texte n'a pas pu être comparé à l'édition, phrase par phrase", flush=True)
+    return []
+
+
 def generer(ed: dict, modele: str, cle: str, essais: int = 4) -> str:
     import enrich_sujets as en  # relais de modèles gratuits
 
     source = source_controlee(ed)
     probas = probabilites_edition(ed)
+    cible = cible_mots(ed)
+    print(f"  longueur visée : {cible} mots", flush=True)
     remarques: list[str] = []
     texte_precedent = ""
     refuses: list[str] = []   # noms et nombres déjà refusés : rappelés à chaque essai pour éviter qu'ils reviennent
@@ -495,7 +533,7 @@ def generer(ed: dict, modele: str, cle: str, essais: int = 4) -> str:
         texte = re.sub(r"\n{3,}", "\n\n", str((resultat or {}).get("texte", "")).strip())
         texte_precedent = texte
         dernier = n == essais
-        remarques = verifier(texte, source, dernier_essai=dernier, probas=probas)
+        remarques = verifier(texte, source, dernier_essai=dernier, probas=probas, cible=cible)
         remarques += controle_reponse(texte, ed.get("reponse"), ed.get("question") or "")
         refuses += [x for x in [*termes_hors_article(texte, source), *nombres_hors_article(texte, source)] if x not in refuses]
         if remarques and dernier:
@@ -506,6 +544,20 @@ def generer(ed: dict, modele: str, cle: str, essais: int = 4) -> str:
                       f"{'conforme' if not reste else '; '.join(reste)}", flush=True)
                 if not reste and not controle_reponse(nettoye, ed.get("reponse"), ed.get("question") or ""):
                     texte, remarques = nettoye, []
+        if not remarques:                # une phrase sans source est retirée ; si le texte n'y résiste pas, il est réécrit
+            sans_source = phrases_sans_source(texte, source, cle)
+            for ph, raison in sans_source:
+                print(f"  sans source dans l'édition : « {ph[:140]} » ({raison[:100]})", flush=True)
+            if sans_source:
+                nettoye = texte
+                for ph, _r in sans_source:
+                    nettoye = nettoye.replace(ph, "")
+                nettoye = re.sub(r"\n{3,}", "\n\n", re.sub(r"(?m)^ +| +$", "", re.sub(r" {2,}", " ", nettoye))).strip()
+                reste = verifier(nettoye, source, dernier_essai=dernier, probas=probas, cible=cible) + controle_reponse(nettoye, ed.get("reponse"), ed.get("question") or "")
+                if not reste and (dernier or len(sans_source) <= 3):
+                    texte = nettoye
+                else:
+                    remarques = ["phrases que l'article ne dit pas, à retirer ou à remplacer par ce qu'il dit : " + " | ".join(f"« {ph} » ({r})" for ph, r in sans_source)]
         print(f"  essai {n}/{essais} : {len(texte.split())} mots, {'conforme' if not remarques else '; '.join(remarques)}", flush=True)
         if not remarques:
             nb = len(parties(texte))

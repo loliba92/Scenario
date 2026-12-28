@@ -279,6 +279,10 @@ Dépense mesurée dans les journaux du 22 au 26 décembre : environ 0,47 $ par j
   tout appel à Gemini. Essais : 2 faits pour le sujet refusé faute de sources, 7 à 21 pour six autres relevés. Un sujet bien sourcé dont le texte
   échoue au contrôle final reste payé : ce seuil ne peut pas le prévoir.
 
+## Faits du podcast (28 décembre 2026)
+
+Le texte parlé est comparé à l'édition, phrase par phrase, avant la voix : `google/gemini-3.7-flash`, environ un centime par épisode (`texte_narration.phrases_sans_source`).
+
 ## Contrôle de la voix du podcast : service de secours (26 décembre 2026)
 
 Chaque partie lue est transcrite puis comparée au texte. Le service gratuit de Google reste le premier choix, mais une seule fois et 60 secondes

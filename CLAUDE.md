@@ -43,7 +43,7 @@ Toute modification visuelle se vérifie à l'écran avant de la livrer, pas seul
 - Accueil : au moins une nouvelle française parmi les cinq, si une assez importante est parue dans la journée (`actualite.place_france`, 28 décembre 2026).
 - Jamais de petite photo étirée, ni de grand vide entre deux colonnes ou sous un article (retours du propriétaire) : mesurer le blanc sous chaque texte, photos chargées, avant de montrer une image.
 - Accueil : deux panneaux jamais mélangés, L'actualité (avec la météo, « On rembobine » et le quiz), puis Scénarios précédents ; aucune ligne étirée pour combler une hauteur (retours du 28 décembre 2026).
-- Texte d'une édition (28 décembre 2026, « trop dense ») : 7 à 9 paragraphes de 60 mots au plus, 350 à 450 mots, 3 à 5 intertitres qui disent un fait ; pas de phrase creuse. Sous un titre qui est déjà la question, le sous-titre est un fait de plus (`enjeu_en_clair.lead`) et l'échéance est écrite à part (`edition_journal.echeance_si_redite`).
+- Texte d'une édition (28 décembre 2026, « trop dense ») : 7 à 9 paragraphes de 60 mots au plus, 350 à 450 mots, 3 à 6 intertitres qui disent un fait ; une introduction (`enjeu_en_clair.text`) pose d'abord le contexte : qui, depuis quand, pourquoi ; pas de phrase creuse. Sous un titre qui est déjà la question, le sous-titre est un fait de plus (`enjeu_en_clair.lead`) et l'échéance est écrite à part (`edition_journal.echeance_si_redite`).
 - Pages privées (`dashboard.html`, `seo.html`, `file-sujets.html`, `sujets-detectes.html`) : même présentation ; `assets/prive.css` complète la feuille commune pour les trois dernières.
 - `archives.html` et `glossaire.html` sont lus par la recherche et plusieurs programmes : après toute retouche de leur structure, essayer une recherche (« retraite » doit trouver des scénarios).
 - Récap de la semaine (`hebdo/`, `scripts/hebdo/generate_weekly_recap.py`) : même présentation ; chaque sujet raconté une seule fois (photo, titre, un ou deux faits, le scénario le plus probable). Les récaps d'avant le 27 décembre 2026 gardent l'ancien style.
@@ -69,7 +69,7 @@ Toute modification visuelle se vérifie à l'écran avant de la livrer, pas seul
 
 ## Podcast
 - Texte lu à l'oreille : phrases courtes, une idée par phrase, pas de sigles épelés, reformulation « En clair », devise finale « Rien n'est écrit à l'avance ».
-- Longueur du texte : 420 à 1000 mots (« mieux vaut plus que moins »).
+- Longueur du texte : 420 à 1000 mots, visée selon la matière de l'édition (`texte_narration.cible_mots`), jamais de remplissage. Avant la voix, chaque phrase est comparée à l'édition (Gemini) : une phrase que l'édition ne dit pas est retirée ou le texte réécrit.
 - Un épisode manquant le matin : lire le journal du workflow `podcast-quotidien.yml`, corriger la cause, relancer pour la date du jour.
 
 ## Modèles (OpenRouter)
