@@ -40,6 +40,7 @@ Toute modification visuelle se vérifie à l'écran avant de la livrer, pas seul
 - Jamais de petite photo étirée, ni de grand vide entre deux colonnes ou sous un article (retours du propriétaire) : mesurer le blanc sous chaque texte, photos chargées, avant de montrer une image.
 - `archives.html` et `glossaire.html` sont lus par la recherche et plusieurs programmes : après toute retouche de leur structure, essayer une recherche (« retraite » doit trouver des scénarios).
 - Revue de presse : seuls les articles vérifiés (`verifie`, `source_links.article_verifie`) sont publiés.
+- Nos décryptages sont mis en valeur (accueil et L'actualité) : fond doré très clair pleine largeur, grande photo, chapeau, « Lire le décryptage », juste après la une. Seul bloc teinté du site.
 
 ## Décryptages sur les réseaux (28 décembre 2026)
 - Chaque décryptage part sur Instagram, Facebook et Threads (Buffer) en carrousel : une couverture, puis 3 ou 4 cartes explicatives sur fond clair (photo nette en haut, texte noir), une petite flèche en bas à droite sauf sur la dernière. Les phrases sont recopiées mot pour mot de l'article (`decryptage.cartes`), jamais réécrites. Moins de trois cartes valables : la couverture seule.

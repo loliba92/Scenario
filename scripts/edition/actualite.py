@@ -2987,17 +2987,20 @@ def entete_jour(jour: str, histo: dict) -> str:
 
 
 def carte_maison(d: dict) -> str:
-    """L'article de Scénario dans le fil : encadré, placé haut dans sa journée (demande du propriétaire, 24 décembre 2026)."""
+    """L'article de Scénario dans le fil : fond teinté, grande photo et chapeau, haut dans sa journée (propriétaire, 24 et 28 décembre 2026)."""
+    import build_html
     theme = f' data-theme="{themes.slug(d["theme"])}"' if d.get("theme") else ""
     rub = next((s for s, nom in DOMAINES.items() if d.get("domaine") in (s, nom)), "monde" if d.get("domaine") == "International" else "")
     try:
-        lecture = re.search(r"\d+ min de lecture", (ROOT / d["chemin"]).read_text(encoding="utf-8"))[0] + ", "
+        lecture = re.search(r"\d+ min de lecture", (ROOT / d["chemin"]).read_text(encoding="utf-8"))[0]
     except (OSError, TypeError):
-        lecture = "À lire "
+        lecture = ""
+    domaine = DOMAINES.get(d.get("domaine"), d.get("domaine") or "")
     return (f'<article class="fl fl-maison" id="n-dc-{e(d["nom"])}" data-date="{e(d["jour"])}"{theme} data-rub="{rub}">'
             f'<a class="fl-a" href="{e(d["chemin"])}"><figure class="nw-fig"><img src="{e(d["image"])}" alt="{e(d["titre"])}" loading="lazy" decoding="async">'
             f'<figcaption>Photo&nbsp;: {e(d["credit"])} / Pexels</figcaption></figure>'
-            f'<div class="fl-txt"><p class="fl-tag">Notre décryptage</p><h3 class="fl-t">{typo(guillemets(d["titre"]))}</h3><p class="fl-src">{lecture}sur Scénario</p></div></a></article>')
+            f'<div class="fl-txt"><p class="fl-tag">Notre décryptage{" · " + e(domaine) if domaine else ""}</p><h3 class="fl-t">{build_html.mots_entiers(typo(guillemets(d["titre"])))}</h3>'
+            f'<p class="fl-chapo">{typo(d["chapeau"])}</p><p class="fl-src"><span class="suite">Lire le décryptage</span>{lecture}</p></div></a></article>')
 
 
 def carte_maison_lecteur(d: dict) -> str:
