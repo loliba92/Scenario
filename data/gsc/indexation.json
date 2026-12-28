@@ -32,6 +32,16 @@
       "indexation": "INDEXING_ALLOWED"
     },
     {
+      "url": "https://lesscenarios.fr/climat.html",
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-24T01:36:53Z",
+      "canonique_google": "https://lesscenarios.fr/climat.html",
+      "canonique_declaree": "https://lesscenarios.fr/climat.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
+    },
+    {
       "url": "https://lesscenarios.fr/guide-pedagogique.html",
       "verdict": "PASS",
       "etat": "Envoyée et indexée",
@@ -70,6 +80,16 @@
       "canonique_declaree": "https://lesscenarios.fr/glossaire.html",
       "robots": "ALLOWED",
       "indexation": "INDEXING_ALLOWED"
+    },
+    {
+      "url": "https://lesscenarios.fr/archives/2026-12-28.html",
+      "verdict": "NEUTRAL",
+      "etat": "Google ne reconnaît pas cette URL",
+      "derniere_exploration": null,
+      "canonique_google": null,
+      "canonique_declaree": null,
+      "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
+      "indexation": "INDEXING_STATE_UNSPECIFIED"
     },
     {
       "url": "https://lesscenarios.fr/archives/2026-12-27.html",
@@ -262,16 +282,6 @@
       "indexation": "INDEXING_STATE_UNSPECIFIED"
     },
     {
-      "url": "https://lesscenarios.fr/archives/2026-12-08.html",
-      "verdict": "NEUTRAL",
-      "etat": "Google ne reconnaît pas cette URL",
-      "derniere_exploration": null,
-      "canonique_google": null,
-      "canonique_declaree": null,
-      "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
-      "indexation": "INDEXING_STATE_UNSPECIFIED"
-    },
-    {
       "url": "https://lesscenarios.fr/dossiers/asie.html",
       "verdict": "PASS",
       "etat": "Envoyée et indexée",
@@ -333,8 +343,8 @@
     },
     {
       "url": "https://lesscenarios.fr/dossiers/energie-et-nucleaire.html",
-      "verdict": "NEUTRAL",
-      "etat": "Explorée, actuellement non indexée",
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
       "derniere_exploration": "2026-12-17T16:01:25Z",
       "canonique_google": "https://lesscenarios.fr/dossiers/energie-et-nucleaire.html",
       "canonique_declaree": "https://lesscenarios.fr/dossiers/energie-et-nucleaire.html",
@@ -423,8 +433,8 @@
     },
     {
       "url": "https://lesscenarios.fr/dossiers/musique.html",
-      "verdict": "NEUTRAL",
-      "etat": "Explorée, actuellement non indexée",
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
       "derniere_exploration": "2026-12-18T19:01:09Z",
       "canonique_google": "https://lesscenarios.fr/dossiers/musique.html",
       "canonique_declaree": "https://lesscenarios.fr/dossiers/musique.html",

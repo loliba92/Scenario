@@ -2,22 +2,21 @@
 
 Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-28 au 2026-12-25 · synchronisé le 2026-12-28 (les chiffres de Google ont ~3 jours de retard).
 
-**Verdict : CRITIQUE** — 4 éditions de plus de 7 jours sont inconnues de Google (sur 49 pages inspectées). Demander l'indexation dans Search Console, vérifier un lien interne depuis une page déjà indexée, patienter si la page a moins de 7 jours.
+**Verdict : CRITIQUE** — 3 éditions de plus de 7 jours sont inconnues de Google (sur 50 pages inspectées). Demander l'indexation dans Search Console, vérifier un lien interne depuis une page déjà indexée, patienter si la page a moins de 7 jours.
 
 ## Chiffres (28 jours)
 
 - 1 clics, 304 impressions, taux de clic 0,3 %, position moyenne 15,5.
-- Pages indexées : 39 sur 49 inspectées ; éditions inconnues de Google : 8 (dont 4 de plus de 7 jours).
+- Pages indexées : 42 sur 50 inspectées ; éditions inconnues de Google : 8 (dont 3 de plus de 7 jours).
 - Requêtes : 24 (dont 7 avec le nom du site).
 - Tendance (14 jours, jusqu'au 2026-12-25) : impressions 176 contre 128, clics 1 contre 0.
 
 ## À résoudre — critique
 
-- 4 éditions de plus de 7 jours sont inconnues de Google (sur 49 pages inspectées). **Action** : Demander l'indexation dans Search Console, vérifier un lien interne depuis une page déjà indexée, patienter si la page a moins de 7 jours. **Agent à envoyer** : seo-technical + seo-sitemap. **Mission** : Diagnostiquer pourquoi ces éditions restent inconnues de Google : profondeur de clics depuis l'accueil, liens internes vers les éditions récentes, structure et dates du plan du site, robots.txt, vitesse. Rendre un plan correctif chiffré, classé par impact.
+- 3 éditions de plus de 7 jours sont inconnues de Google (sur 50 pages inspectées). **Action** : Demander l'indexation dans Search Console, vérifier un lien interne depuis une page déjà indexée, patienter si la page a moins de 7 jours. **Agent à envoyer** : seo-technical + seo-sitemap. **Mission** : Diagnostiquer pourquoi ces éditions restent inconnues de Google : profondeur de clics depuis l'accueil, liens internes vers les éditions récentes, structure et dates du plan du site, robots.txt, vitesse. Rendre un plan correctif chiffré, classé par impact.
 
 ## À résoudre — important
 
-- 2 pages : Google a lu la page et a décidé de ne pas l'indexer (qualité ou doublon perçu) (`/dossiers/energie-et-nucleaire.html`, `/dossiers/musique.html`). **Action** : Apporter de la valeur propre (analyse, chiffres, sources) et vérifier les doublons. **Agent à envoyer** : seo-content. **Mission** : Comprendre pourquoi Google retient ou écarte ces pages (profondeur, unicité, qualité perçue) et proposer des améliorations de contenu et de liens internes.
 - Éditions en français : 3 titres trop longs. **Action** : Corriger via les générateurs (voir .claude/seo-routage.md). **Mission** : Correction directe dans les générateurs (generate_seo_head.py), puis régénération et tests.
 
 ## À surveiller
@@ -27,21 +26,19 @@ Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-28 au 2026-12-25 
 ## Ce qui fonctionne
 
 - Visibilité en hausse : 176 impressions sur les 14 derniers jours contre 128 avant.
-- 27 pages principales indexées : `/`, `/archives.html`, `/actualite.html`, `/guide-pedagogique.html`, `/le-projet.html`, `/sources.html`.
+- 30 pages principales indexées : `/`, `/archives.html`, `/actualite.html`, `/climat.html`, `/guide-pedagogique.html`, `/le-projet.html`.
 - 12 éditions indexées par Google.
-- Plan du site `/sitemap.xml` lu par Google sans erreur (233 adresses envoyées).
-- Plan du site `/sitemap-news.xml` lu par Google sans erreur (4 adresses envoyées).
+- Plan du site `/sitemap.xml` lu par Google sans erreur (235 adresses envoyées).
+- Plan du site `/sitemap-news.xml` lu par Google sans erreur (5 adresses envoyées).
 
 ## Ce qui ne fonctionne pas
 
 - Presque aucune visite venue de Google : 1 clic en 28 jours.
-- Découverte trop lente : 4 éditions publiées depuis plus d’une semaine ne sont pas connues de Google.
-- Pages principales non indexées : `/dossiers/energie-et-nucleaire.html`, `/dossiers/musique.html`.
+- Découverte trop lente : 3 éditions publiées depuis plus d’une semaine ne sont pas connues de Google.
 
 ## Ce que seul le propriétaire peut faire
 
 - Dans Search Console, collez l'adresse de l'édition du jour dans la barre du haut, puis « Demander une indexation » (quota limité par jour) ; répétez pour les éditions inconnues les plus récentes.
-- Faites de même pour les pages principales « détectées, non indexées » (guide pédagogique, par exemple).
 - Relisez les recommandations des agents avant de valider tout changement de titres ou de contenu.
 
 ## Conclusions des agents — 28 décembre 2026 : état de toutes les éditions ; parutions annoncées tout de suite à Google
@@ -137,10 +134,12 @@ Prochain contrôle : 2026-12-28.
 - `/` : ok
 - `/archives.html` : ok
 - `/actualite.html` : ok
+- `/climat.html` : ok
 - `/guide-pedagogique.html` : ok
 - `/le-projet.html` : ok
 - `/sources.html` : ok
 - `/glossaire.html` : ok
+- `/archives/2026-12-28.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 0 j
 - `/archives/2026-12-27.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 1 j
 - `/archives/2026-12-26.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 2 j
 - `/archives/2026-12-25.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 3 j
@@ -160,14 +159,13 @@ Prochain contrôle : 2026-12-28.
 - `/archives/2026-12-11.html` : ok, publiée il y a 17 j
 - `/archives/2026-12-10.html` : ok, publiée il y a 18 j
 - `/archives/2026-12-09.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 19 j
-- `/archives/2026-12-08.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 20 j
 - `/dossiers/asie.html` : ok
 - `/dossiers/autres-sports.html` : ok
 - `/dossiers/budget-de-la-france.html` : ok
 - `/dossiers/cinema-et-series.html` : ok
 - `/dossiers/climat-et-meteo.html` : ok
 - `/dossiers/cybersecurite.html` : ok
-- `/dossiers/energie-et-nucleaire.html` : exploree (Explorée, actuellement non indexée)
+- `/dossiers/energie-et-nucleaire.html` : ok
 - `/dossiers/epidemie-ebola-en-rdc.html` : ok
 - `/dossiers/espace-et-astronomie.html` : ok
 - `/dossiers/extreme-droite-en-europe.html` : ok
@@ -176,7 +174,7 @@ Prochain contrôle : 2026-12-28.
 - `/dossiers/jeux-video.html` : ok
 - `/dossiers/livres-et-theatre.html` : ok
 - `/dossiers/mouvement-lyceen.html` : ok
-- `/dossiers/musique.html` : exploree (Explorée, actuellement non indexée)
+- `/dossiers/musique.html` : ok
 - `/dossiers/presidentielle-2027.html` : ok
 - `/dossiers/proche-orient.html` : ok
 - `/dossiers/reseaux-sociaux.html` : ok
