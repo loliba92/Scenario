@@ -6,8 +6,8 @@
     {
      "id": "hezbollah-senior-commander-killed-in-israeli-strike-armed-gr",
      "date": "2026-12-28",
-     "titre": "Une frappe israélienne tue un haut commandant du Hezbollah au sud de Beyrouth",
-     "en_clair": "Le mouvement libanais a confirmé la mort d'Abou Issa. L'armée israélienne a ensuite touché des maisons civiles dans la localité de Nabi Sheet.",
+     "titre": "Le Hezbollah promet de poursuivre le combat au Liban après la mort de son commandant tué par Israël",
+     "en_clair": "Des partisans ont bloqué des routes à Beyrouth après les funérailles de Bilal Abou Issa. Le mouvement fait ainsi pression sur le gouvernement libanais, qui souhaite le désarmer.",
      "liens": [
       {
        "source": "Euronews",
@@ -18,7 +18,7 @@
        "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss"
       }
      ],
-     "medias": 27,
+     "medias": 28,
      "note": 4,
      "edition": null
     },
@@ -1313,6 +1313,19 @@
   },
   "Présidentielle 2027": {
    "entrees": [
+    {
+     "id": "presidentielle-2027-la-conversion-de-marine-le-pen-a-la-retraite-par-capitalisat",
+     "date": "2026-12-28",
+     "titre": "Marine Le Pen pour la retraite par capitalisation : des questions en suspens",
+     "en_clair": "Sa conversion à ce système laisse des interrogations. L'enjeu est de savoir comment elle financerait cette réforme sans augmenter les cotisations.",
+     "liens": [],
+     "medias": 0,
+     "note": 0,
+     "edition": {
+      "date": "2026-11-25",
+      "titre": "Retraites : le retour du dossier explosif dans la présidentielle 2027"
+     }
+    },
     {
      "id": "vie-chere-eau-insecurite-au-programme-de-la-visite-de-teddy-",
      "date": "2026-12-27",
@@ -2778,7 +2791,7 @@
      "id": "cuba-l-armee-americaine-repositionne-une-vingtaine-d-avions-",
      "date": "2026-12-28",
      "titre": "Jean-Luc Mélenchon dénonce une possible invasion américaine de Cuba, alors que les États-Unis déploient des avions",
-     "en_clair": "Washington a mobilisé des avions ravitailleurs et un navire porteur d'hélicoptères dans la région. Le président cubain Miguel Díaz-Canel a répliqué qu'il n'y aurait « ni reddition ni surprise ».",
+     "en_clair": "L'armée américaine a repositionné une vingtaine d'avions ravitailleurs en Floride, alimentant l'inquiétude de parlementaires américains face au risque d'une attaque contre l'île.",
      "liens": [
       {
        "source": "Le Monde",
@@ -2791,25 +2804,6 @@
      ],
      "medias": 43,
      "note": 5,
-     "edition": null
-    },
-    {
-     "id": "caribbean-bloc-offers-to-mediate-as-tensions-between-us-and-",
-     "date": "2026-12-28",
-     "titre": "La Caricom propose une médiation entre les États-Unis et Cuba alors que les tensions montent",
-     "en_clair": "Le bloc de 23 pays membres appelle à la retenue et alerte sur les conséquences graves qu'une intervention militaire aurait sur la population civile.",
-     "liens": [
-      {
-       "source": "Straits Times",
-       "url": "https://www.straitstimes.com/world/united-states/caribbean-bloc-offers-to-mediate-as-tensions-between-us-and-cuba-escalate"
-      },
-      {
-       "source": "Al Jazeera",
-       "url": "https://www.aljazeera.com/news/2026/12/27/caricom-offers-to-mediate-between-cuba-and-the-us-amid-rising-tensions?traffic_source=rss"
-      }
-     ],
-     "medias": 7,
-     "note": 4,
      "edition": null
     },
     {
@@ -2827,8 +2821,46 @@
        "url": "https://www.nytimes.com/2026/12/27/us/politics/air-force-iran-war-china.html"
       }
      ],
-     "medias": 5,
+     "medias": 4,
      "note": 4,
+     "edition": null
+    },
+    {
+     "id": "caricom-offers-to-mediate-between-cuba-and-the-us-amid-risin",
+     "date": "2026-12-28",
+     "titre": "La CARICOM propose de servir de médiateur entre Cuba et les États-Unis dans un contexte de tensions croissantes",
+     "en_clair": "Le 27 décembre 2026, la CARICOM a offert sa médiation entre les États-Unis et Cuba, alors que les tensions sont à leur plus haut niveau depuis des décennies.",
+     "liens": [
+      {
+       "source": "Al Jazeera",
+       "url": "https://www.aljazeera.com/news/2026/12/27/caricom-offers-to-mediate-between-cuba-and-the-us-amid-rising-tensions?traffic_source=rss"
+      },
+      {
+       "source": "Straits Times",
+       "url": "https://www.straitstimes.com/world/united-states/explainer-what-to-know-about-rising-tensions-between-the-us-and-cuba"
+      }
+     ],
+     "medias": 7,
+     "note": 4,
+     "edition": null
+    },
+    {
+     "id": "at-least-7-injured-in-shooting-at-california-gurdwara-one-su",
+     "date": "2026-12-28",
+     "titre": "Au moins sept blessés dans une fusillade dans un temple sikh en Californie, un suspect arrêté",
+     "en_clair": "La police du comté de San Joaquin enquête sur la fusillade survenue dans le temple sikh de French Camp. Les autorités cherchent à savoir si d'autres suspects sont en fuite.",
+     "liens": [
+      {
+       "source": "NDTV (Inde)",
+       "url": "https://www.ndtv.com/world-news/california-gurdwara-shooting-7-injured-in-shooting-at-california-gurdwara-suspect-arrested-12519730#publisher=newsstand"
+      },
+      {
+       "source": "The Hindu",
+       "url": "https://www.thehindu.com/news/international/shooting-at-gurdwara-in-california-one-arrested/article71864024.ece"
+      }
+     ],
+     "medias": 4,
+     "note": 2,
      "edition": null
     },
     {
@@ -4828,8 +4860,8 @@
     {
      "id": "ousted-pm-hasina-faces-arrest-if-she-returns-bangladesh-pros",
      "date": "2026-12-28",
-     "titre": "L'ancienne Première ministre du Bangladesh sera arrêtée immédiatement si elle rentre d'exil lundi",
-     "en_clair": "Exilée en Inde depuis un soulèvement populaire en août 2024, Sheikh Hasina prévoit de franchir la frontière terrestre. Le Bangladesh qualifie son retour d'illégal.",
+     "titre": "Bangladesh : un policier tué par balle avant le retour de l'ex-première ministre Sheikh Hasina",
+     "en_clair": "Au moins cinq autres agents ont été blessés par des tirs et des bombes artisanales dans la ville de Jashore. Les partisans de l'ancienne dirigeante ont érigé des barricades.",
      "liens": [
       {
        "source": "The Guardian",
@@ -4840,26 +4872,7 @@
        "url": "https://www.thehindu.com/news/international/bangladesh-tightens-border-security-amid-tensions-over-hasinas-planned-return/article71861318.ece"
       }
      ],
-     "medias": 17,
-     "note": 4,
-     "edition": null
-    },
-    {
-     "id": "police-officer-shot-dead-in-bangladesh-ahead-of-hasina-s-pla",
-     "date": "2026-12-28",
-     "titre": "Bangladesh : un policier tué par balle avant le retour de l'ex-première ministre Sheikh Hasina",
-     "en_clair": "Au moins cinq autres agents ont été blessés par des tirs et des bombes artisanales dans la ville de Jashore. Les partisans de l'ancienne dirigeante ont érigé des barricades.",
-     "liens": [
-      {
-       "source": "The Hindu",
-       "url": "https://www.thehindu.com/news/international/police-officer-shot-dead-in-bangladesh-ahead-of-hasinas-planned-return/article71862933.ece"
-      },
-      {
-       "source": "BBC World",
-       "url": "https://www.bbc.co.uk/news/articles/cqrkk011ggjno?at_medium=RSS&at_campaign=rss"
-      }
-     ],
-     "medias": 7,
+     "medias": 19,
      "note": 4,
      "edition": null
     },
@@ -4867,11 +4880,11 @@
      "id": "japan-executes-2-death-row-inmates-including-2016-care-home-",
      "date": "2026-12-28",
      "titre": "Le Japon exécute deux condamnés à mort, dont l'auteur de la tuerie de 2016 dans une maison de retraite",
-     "en_clair": "Satoshi Uematsu avait tué 19 personnes et blessé 26 autres dans un centre d'accueil près de Tokyo. La justice japonaise a procédé à ces exécutions lundi.",
+     "en_clair": "Satoshi Uematsu, 36 ans, avait tué 19 personnes lors d'une attaque au couteau dans un centre pour personnes handicapées près de Tokyo.",
      "liens": [
       {
        "source": "Korea Times",
-       "url": "https://www.koreatimes.co.kr/world/20261228/japan-executes-2-death-row-inmates-including-2016-care-home-killer?utm_source=rss"
+       "url": "https://www.koreatimes.co.kr/world/20261228/japan-executes-2-death-row-inmates-including-2016-care-home-killer-1?utm_source=rss"
       },
       {
        "source": "Al Jazeera",
@@ -8471,6 +8484,21 @@
   "Extrême droite en Europe": {
    "entrees": [
     {
+     "id": "guillaume-letourneur-politiste-dans-sa-composition-sociale-l",
+     "date": "2026-12-28",
+     "titre": "Guillaume Letourneur, politiste : « Dans sa composition sociale, le RN ne reflète pas complètement la diversité de la France rurale »",
+     "en_clair": "Pour son livre « A la conquête de la “France des oubliés” », le chercheur a enquêté sur le fonctionnement interne du Rassemblement national dans le département de l’Yonne.",
+     "liens": [
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/idees/article/2026/12/28/guillaume-letourneur-politiste-dans-sa-composition-sociale-le-rn-ne-reflete-pas-completement-la-diversite-de-la-france-rurale_6826032_3232.html"
+      }
+     ],
+     "medias": 1,
+     "note": 2,
+     "edition": null
+    },
+    {
      "id": "nous-associations-d-anciens-combattants-issues-de-la-resista",
      "date": "2026-12-27",
      "titre": "Des associations de mémoire de la Résistance refusent la présence du RN à un hommage",
@@ -9021,6 +9049,25 @@
   },
   "Cybersécurité": {
    "entrees": [
+    {
+     "id": "singapore-charges-megaspeed-with-illegally-transferring-nvid",
+     "date": "2026-12-28",
+     "titre": "Singapour inculpe la société Megaspeed pour transfert illégal de puces Nvidia",
+     "en_clair": "C'est la première fois qu'un pays engage des poursuites contre cette entreprise au cœur d'un scandale de contrebande de puces. Les autorités américaines enquêtent depuis 2024 sur d'éventuelles violations des contrôles à l'exportation.",
+     "liens": [
+      {
+       "source": "Al Jazeera",
+       "url": "https://www.aljazeera.com/economy/2026/12/28/singapore-charges-megaspeed-with-illegally-transferring-nvidia-chips?traffic_source=rss"
+      },
+      {
+       "source": "Japan Times",
+       "url": "https://www.japantimes.co.jp/business/2026/12/28/singapore-megaspeed-financial-crime-charge/"
+      }
+     ],
+     "medias": 7,
+     "note": 4,
+     "edition": null
+    },
     {
      "id": "hackers-exploit-coinbase-deposit-processing-bug-to-steal-cor",
      "date": "2026-12-27",
@@ -10102,7 +10149,45 @@
        "url": "https://www.washingtonpost.com/world/2026/12/26/apparent-russian-missile-was-flying-toward-arms-depot-finland-military-says/"
       }
      ],
-     "medias": 15,
+     "medias": 14,
+     "note": 4,
+     "edition": null
+    },
+    {
+     "id": "russian-drone-attacks-kill-1-injure-at-least-5-despite-cease",
+     "date": "2026-12-28",
+     "titre": "Des frappes de drones russes tuent une personne et en blessent au moins cinq en Ukraine malgré la trêve",
+     "en_clair": "Les autorités ukrainiennes dénoncent une violation du cessez-le-feu. Ces attaques montrent que l'accord de trêve ne protège pas les populations civiles.",
+     "liens": [
+      {
+       "source": "The Interpreter (Lowy)",
+       "url": "https://www.lowyinstitute.org/the-interpreter/china-claims-it-can-build-100-000-attack-drones-a-year"
+      },
+      {
+       "source": "Nations unies (en)",
+       "url": "https://news.un.org/feed/view/en/story/2026/12/1169043"
+      }
+     ],
+     "medias": 9,
+     "note": 4,
+     "edition": null
+    },
+    {
+     "id": "volodymyr-zelensky-affirme-que-l-ukraine-a-frappe-une-usine-",
+     "date": "2026-12-28",
+     "titre": "Zelensky affirme que l'Ukraine a frappé une usine en Russie avec son missile balistique FP-7",
+     "en_clair": "C'est la première utilisation annoncée de cette arme sur le sol russe. Kiev cherche des alternatives aux missiles occidentaux et à son système Flamingo, facilement abattu.",
+     "liens": [
+      {
+       "source": "France Info",
+       "url": "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/volodymyr-zelensky-affirme-que-l-ukraine-a-frappe-une-usine-en-russie-pour-la-premiere-fois-avec-son-missile-balistique-fp-7_8346053.html#xtor=RSS-3-[lestitres]"
+      },
+      {
+       "source": "Ouest-France",
+       "url": "https://www.ouest-france.fr/europe/ukraine/guerre-en-ukraine-missile-russe-en-finlande-premier-ministre-slovaque-a-moscou-frappe-sur-une-usine-russe-le-point-sur-la-nuit-da1a9a8e-0273-11f2-8655-5e6c9321deed?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu"
+      }
+     ],
+     "medias": 4,
      "note": 4,
      "edition": null
     },
@@ -10179,6 +10264,40 @@
       }
      ],
      "medias": 17,
+     "note": 4,
+     "edition": null
+    },
+    {
+     "id": "zelensky-warns-that-russia-is-planning-massive-strike-after-",
+     "date": "2026-12-27",
+     "titre": "Volodymyr Zelensky prévient que la Russie prépare des frappes massives avant le Nouvel An",
+     "en_clair": "Le président ukrainien craint des attaques russes avant le Nouvel An, alors que la deuxième des trois trêves de 48 heures doit débuter le 31 décembre. Des frappes de missiles ont déjà coupé le chauffage de plus de 3 000 immeubles à Kiev.",
+     "liens": [
+      {
+       "source": "The Globe and Mail (Canada)",
+       "url": "https://www.theglobeandmail.com/world/article-russia-ukraine-christmas-ceasefire-ends-finland-probe/"
+      },
+      {
+       "source": "Euronews",
+       "url": "https://www.euronews.com/2026/12/27/zelenskyy-warns-of-potential-massive-russian-attack-ahead-of-new-year"
+      }
+     ],
+     "medias": 4,
+     "note": 4,
+     "edition": null
+    },
+    {
+     "id": "2026-the-deadliest-year-for-russian-soldiers",
+     "date": "2026-12-27",
+     "titre": "L'année 2026 est la plus meurtrière pour les soldats russes depuis le début de la guerre",
+     "en_clair": "L'armée russe enregistre un record de pertes militaires. Les civils ukrainiens ont également connu leur bilan le plus lourd depuis le début de l'invasion en 2022.",
+     "liens": [
+      {
+       "source": "Asia Times",
+       "url": "https://asiatimes.com/2026/12/2026-the-deadliest-year-for-russian-soldiers/"
+      }
+     ],
+     "medias": 1,
      "note": 4,
      "edition": null
     },
@@ -10268,6 +10387,25 @@
      "edition": null
     },
     {
+     "id": "ukraine-guterres-appelle-a-transformer-la-treve-de-noel-en-c",
+     "date": "2026-12-26",
+     "titre": "Trêve en Ukraine : Kiev et Moscou s'accusent mutuellement d'avoir violé le cessez-le-feu",
+     "en_clair": "Le secrétaire général de l'ONU exhorte les deux pays à mettre à profit les fêtes de fin d'année pour négocier un arrêt durable des combats.",
+     "liens": [
+      {
+       "source": "Nations unies (fr)",
+       "url": "https://news.un.org/feed/view/fr/story/2026/12/1160060"
+      },
+      {
+       "source": "L'Express",
+       "url": "https://www.lexpress.fr/monde/europe/guerre-en-ukraine-la-treve-de-noel-vole-en-eclats-kiev-et-moscou-saccusent-reciproquement-davoir-GG2A2DLXQZDRLN6UDVDNRQ3MCM/"
+      }
+     ],
+     "medias": 6,
+     "note": 4,
+     "edition": null
+    },
+    {
      "id": "world-news-in-brief-deadly-attacks-in-ukraine-civilians-kill",
      "date": "2026-12-26",
      "titre": "Au moins 20 civils tués en Ukraine lors d’attaques massives sur Kiev et Zaporijjia",
@@ -10336,21 +10474,6 @@
       }
      ],
      "medias": 35,
-     "note": 4,
-     "edition": null
-    },
-    {
-     "id": "ukraine-guterres-appelle-a-transformer-la-treve-de-noel-en-c",
-     "date": "2026-12-25",
-     "titre": "Le chef de l'ONU appelle à transformer la trêve de Noël en cessez-le-feu",
-     "en_clair": "Le secrétaire général de l'ONU, António Guterres, a exhorté l'Ukraine et la Russie à utiliser les trêves de Noël pour négocier un véritable cessez-le-feu. Il a également appelé les donateurs à soutenir cet effort.",
-     "liens": [
-      {
-       "source": "Nations unies (fr)",
-       "url": "https://news.un.org/feed/view/fr/story/2026/12/1160060"
-      }
-     ],
-     "medias": 5,
      "note": 4,
      "edition": null
     },
@@ -11176,7 +11299,7 @@
      "id": "nouvelle-sortie-spatiale-de-deux-astronautes-de-l-iss-pour-e",
      "date": "2026-12-27",
      "titre": "Deux astronautes réparent une panne de l'ISS après un premier essai bloqué",
-     "en_clair": "L'Américain Anil Menon et le Canadien Joshua Kutryk sont sortis dimanche après-midi. Le blocage d'un dispositif de fixation avait empêché la réparation lors de la première tentative.",
+     "en_clair": "L'Américain Anil Meson et le Canadien Joshua Kutryk sont sortis dimanche après-midi. Le blocage d'un dispositif de fixation avait empêché la réparation lors de la première tentative.",
      "liens": [
       {
        "source": "France Info",
@@ -13011,7 +13134,7 @@
      "id": "sex-change-could-protect-anemonefish-populations-against-ext",
      "date": "2026-12-27",
      "titre": "Le changement de sexe des poissons-clowns pourrait les protéger de l'extinction",
-     "en_clair": "Ces poissons vivent en hiérarchie sociale organisée, où seuls les deux individus dominants se reproduisent. Cette capacité à changer de sexe pourrait aider l'espèce à survivre au réchauffement des océans.",
+     "en_clair": "Ces poissons vivent en hiérarchie sociale organisée, où seuls les deux individus dominants se reproduisent.",
      "liens": [
       {
        "source": "Phys.org",
@@ -13853,6 +13976,25 @@
   },
   "Autres sports": {
    "entrees": [
+    {
+     "id": "kao-miura-captures-first-national-title-and-punches-ticket-t",
+     "date": "2026-12-28",
+     "titre": "Patinage artistique : Kao Miura remporte son premier titre national et se qualifie pour les championnats du monde",
+     "en_clair": "Le patineur de 21 ans a totalisé 294,39 points lors de la compétition à Osaka.",
+     "liens": [
+      {
+       "source": "Japan Times",
+       "url": "https://www.japantimes.co.jp/sports/2026/12/28/more-sports/kao-miura-national-title/"
+      },
+      {
+       "source": "Scientific American",
+       "url": "https://www.scientificamerican.com/article/the-worlds-first-nuclear-clock-is-ticking/"
+      }
+     ],
+     "medias": 2,
+     "note": 2,
+     "edition": null
+    },
     {
      "id": "boxe-enorme-cedric-doumbe-le-fran-ais-met-ko-jake-paul-sur-u",
      "date": "2026-12-25",
