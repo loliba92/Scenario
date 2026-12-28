@@ -121,10 +121,10 @@ def _marque_scenario(it: dict, aujourdhui: dt.date) -> str:
 
 def _carte_article(d: dict) -> str:
     slug = next((s for s, nom in a.DOMAINES.items() if nom == d.get("domaine") or s == d.get("domaine")), "international")
-    return (f'<li><a href="{a.e(d["chemin"])}"><figure class="nw-fig"><img src="{a.e(d["image"])}" alt="" loading="lazy" decoding="async">'
+    return (f'<li class="ach-maison"><a href="{a.e(d["chemin"])}"><figure class="nw-fig"><img src="{a.e(d["image"])}" alt="" loading="lazy" decoding="async">'
             f'<figcaption>Photo : {a.e(d["credit"])} / Pexels</figcaption></figure>'
-            f'<span class="ach-tag">{a.e(a.DOMAINES[slug])}</span><span class="ach-titre">{mots_entiers(a.typo(d["titre"]))}</span>'
-            f'<span class="ach-resume">{a.typo(d["chapeau"])}</span><span class="ach-dec"><span class="suite">Lire notre décryptage</span></span></a></li>')
+            f'<span class="ach-tag">Notre décryptage · {a.e(a.DOMAINES[slug])}</span><span class="ach-titre">{mots_entiers(a.typo(d["titre"]))}</span>'
+            f'<span class="ach-resume">{a.typo(d["chapeau"])}</span><span class="ach-dec"><span class="suite">Lire le décryptage</span></span></a></li>')
 
 
 def _photo(it: dict, c: dict, grande: bool) -> str:
@@ -175,8 +175,8 @@ def bloc_accueil(donnees: dict) -> str:
                 + (f'<span class="ach-sc{" sc-" + sp[0] if sp else ""}">{a.e(marque)}</span>' if marque else "") + "</a>"
                 + (f'<a class="ach-dl suite" href="{a.e(notre["chemin"])}">Lire notre décryptage</a>' if notre else "") + "</li>")
         du_jour = next((d for d in reversed(articles) if d["jour"] == donnees["genere_le"] and d["nom"] not in montres), None)
-        if du_jour:                                  # notre article du jour n'est pas parmi les trois : il prend la dernière place
-            lis[-1] = _carte_article(du_jour)
+        if du_jour:                                  # notre article du jour n'est pas déjà signalé : mis en valeur juste après la une
+            lis.insert(1, _carte_article(du_jour))
         return (f'{START}\n<section class="ac-home" id="actualite-accueil" aria-labelledby="t-ac"><div class="wrap">\n'
                 '<div class="bloc-tete"><h2 id="t-ac">L’actualité</h2><a class="suite" href="actualite.html" aria-label="Tout voir : L’actualité">Tout voir</a></div>\n'
                 f'<ol class="ach-liste">{"".join(lis)}</ol>\n</div></section>\n{JS_PHOTOS}\n{a.JS_CADRAGE}\n{END}')
