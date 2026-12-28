@@ -160,7 +160,7 @@ def composer(data: dict, photo: Path | None) -> str:
     else:
         tag_photo, classe = "", "sans-photo"
     if data.get("fiche"):          # carrousel du scénario : texte seul, sur la photo assombrie
-        classe = f"{classe} fiche{'' if data.get('title') else ' contexte'}{' explique' if data.get('explique') else ''}".strip()
+        classe = f"{classe} fiche{'' if data.get('title') else ' contexte'}{' explique' if data.get('explique') else ''}{' suivant' if data.get('suivant') else ''}".strip()
     if actu and tag_photo and (data.get("deces") or est_deces(data.get("title", ""))):    # hommage : noir et blanc, titre centré, sans résumé
         classe = "deces"
         annees = ANNEES.search(f'{data.get("title", "")} {data.get("resume", "")}')       # jamais calculées : seulement si les textes les donnent
