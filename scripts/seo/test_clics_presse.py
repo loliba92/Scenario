@@ -36,8 +36,18 @@ class Trafic(unittest.TestCase):
 
     def test_tableau(self):
         h = u.bloc_trafic(DONNEES, JOUR)
-        self.assertIn("<td>67 %</td><td>4</td><td>4</td><td>4</td>", h)
-        self.assertIn("Aucun clic", u.bloc_trafic({"hits": []}, JOUR))
+        self.assertIn("<td>4</td><td>4</td><td>4</td>", h)
+        self.assertIn("68 visites", h)
+        self.assertIn("6 clics", h)
+        self.assertEqual(h.count("<svg"), 2)                       # un dessin pour l'ordinateur, un pour le téléphone
+        self.assertIn("afficheront ici", u.bloc_trafic({"hits": [x for x in DONNEES["hits"] if x["path"] == "/actualite.html"]}, JOUR))
+        self.assertIn("Aucune visite", u.bloc_trafic({"hits": []}, JOUR))
+
+    def test_beaucoup_de_journaux(self):
+        clics = [{"path": f"clic-presse/site{i}.fr", "stats": [{"day": "2027-02-10", "daily": 20 - i}]} for i in range(12)]
+        h = u.bloc_trafic({"hits": DONNEES["hits"] + clics}, JOUR)
+        self.assertIn(">Autres journaux</text>", h)
+        self.assertEqual(h.count('class="fr-b or"'), 2 * (1 + 8))  # L'actualité et huit lignes au plus, dans chaque dessin
 
     def test_en_place(self):
         for nom in ("actualite.html", "scripts/edition/actualite_gabarit_journal.html"):

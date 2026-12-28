@@ -336,6 +336,7 @@ PARTIES = [(nom, re.compile(motif)) for nom, motif in (
     ("Météo", r"^/climat(\.html)?$"),
     ("Accueil", r"^/(en/)?(index\.html)?$"),
     ("Quiz", r"^/quiz(\.html)?$"),
+    ("Glossaire", r"^/glossaire(\.html)?$"),
     ("Récap de la semaine", r"^/(en/)?hebdo/"))]
 
 
@@ -370,33 +371,114 @@ def clics_par_journal(payload, aujourdhui):
     return compter(payload, aujourdhui, lambda c: (m := CLIC_RE.match(c)) and m.group(1))
 
 
-def tableau_trafic(titre, colonne, lignes, tous, vide, note, maxi=15):
-    """Une section repliable : une barre par ligne (30 derniers jours), sa part, puis 7 jours, 30 jours et total."""
-    if lignes:
+def tableau_trafic(colonne, lignes, tous, maxi=15):
+    """Le détail sous la frise : 7 jours, 30 jours et total."""
+    if len(lignes) > maxi:
         reste = lignes[maxi:]
-        if reste:
-            lignes = lignes[:maxi] + [(f"Autres ({len(reste)})", *(sum(x[k] for x in reste) for k in (1, 2, 3)))]
-        sommes = [sum(x[k] for x in lignes) for k in (1, 2, 3)]
-        grand = max(x[2] for x in lignes)
-        part = lambda n: f"{round(n / sommes[1] * 100)} %" if sommes[1] else "–"
-        barre = lambda n: f'<span class="clics-barre" style="width:{max(1, round(n / grand * 100))}%"></span>' if n else ""
-        corps = (f'<table class="clics-table"><thead><tr><th>{colonne}</th><th>Part</th><th>7 jours</th><th>30 jours</th><th>Total</th></tr></thead><tbody>'
-                 + "".join(f"<tr><td>{html.escape(nom)}{barre(m)}</td><td>{part(m)}</td><td>{s}</td><td>{m}</td><td>{t}</td></tr>" for nom, s, m, t in lignes)
-                 + f'<tr class="clics-tous"><td>{tous}</td><td></td>' + "".join(f"<td>{n}</td>" for n in sommes) + "</tr></tbody></table>")
-    else:
-        corps = f'<p class="kpi-sub">{vide}</p>'
-    return (f'    <details class="chart-box dsec"><summary><span class="dsec-t">{titre}</span><span class="dsec-f" aria-hidden="true"></span></summary>'
-            f'<div class="dsec-body">\n      {corps}\n      <p class="kpi-sub">{note}</p>\n    </div></details>\n')
+        lignes = lignes[:maxi] + [(f"Autres ({len(reste)})", *(sum(x[k] for x in reste) for k in (1, 2, 3)))]
+    rang = lambda nom, v: f"<td>{html.escape(nom)}</td>" + "".join(f"<td>{milliers(n)}</td>" for n in v)
+    return (f'<table class="clics-table"><thead><tr><th>{colonne}</th><th>7 jours</th><th>30 jours</th><th>Total</th></tr></thead><tbody>'
+            + "".join(f"<tr>{rang(nom, v)}</tr>" for nom, *v in lignes)
+            + f'<tr class="clics-tous">{rang(tous, [sum(x[k] for x in lignes) for k in (1, 2, 3)])}</tr></tbody></table>')
 
 
-def bloc_trafic(payload, aujourdhui):
-    return (TRAFIC_DEBUT + "\n"
-            + tableau_trafic("Ce que lisent les visiteurs", "Partie du site", visites_par_partie(payload, aujourdhui), "Tout le site", "Aucune visite relevée.",
-                             f"Pages vues, comptées depuis le {fmt_long(date.fromisoformat(START_DATE))}. Une même personne peut compter dans plusieurs parties. "
-                             "La part porte sur les 30 derniers jours.")
-            + tableau_trafic("Vers quels journaux ils partent", "Journal", clics_par_journal(payload, aujourdhui), "Tous les journaux", "Aucun clic relevé pour le moment.",
-                             f"Clics depuis la page L'actualité, comptés depuis le {fmt_long(date.fromisoformat(CLICS_DEPUIS))}.")
-            + "    " + TRAFIC_FIN)
+def milliers(n):
+    return f"{n:,}".replace(",", "\u202f")
+
+
+def noms_journaux():
+    """« lemonde.fr » devient « Le Monde » : le nom le plus fréquent du site dans nos actualités."""
+    noms = defaultdict(lambda: defaultdict(int))
+    try:
+        jours = json.loads((ROOT / "data" / "actualite.json").read_text(encoding="utf-8")).get("jours") or {}
+    except (OSError, ValueError):
+        return {}
+    for it in (it for items in jours.values() for it in items):
+        for l in it.get("liens") or []:
+            if isinstance(l, dict) and l.get("url") and l.get("source"):
+                hote = re.sub(r"^www\.", "", l["url"].split("/")[2]) if l["url"].count("/") > 1 else ""
+                noms[hote][re.sub(r"\s*(\(.*|— .*)$", "", l["source"])] += 1
+    return {h: max(n, key=n.get) for h, n in noms.items()}
+
+
+def frise(visites, clics, classe, largeur, x_partie, x_depart, x_journal):
+    """Le parcours des lecteurs en un dessin : tout le site, ses parties, puis les journaux ouverts depuis L'actualité.
+    `visites` et `clics` : [(nom, nombre)]. À gauche, l'épaisseur suit le nombre de visites ; à droite, la bande de L'actualité
+    se partage selon la part de chaque journal dans les clics."""
+    B, PAS, HAUT = 7, 42, 34                                  # largeur d'un repère, place d'un libellé sur deux lignes, bande des titres
+    total = sum(n for _, n in visites) or 1
+    k = 230 / total
+    ruban = lambda x0, a0, b0, x1, a1, b1, cl, dit: (
+        f'<path class="fr-r{cl}" d="M{x0} {a0:.1f}C{(x0 + x1) / 2:.0f} {a0:.1f} {(x0 + x1) / 2:.0f} {a1:.1f} {x1} {a1:.1f}V{b1:.1f}'
+        f'C{(x0 + x1) / 2:.0f} {b1:.1f} {(x0 + x1) / 2:.0f} {b0:.1f} {x0} {b0:.1f}Z"><title>{dit}</title></path>')
+    barre = lambda x, a, h, cl="": f'<rect class="fr-b{cl}" x="{x}" y="{a:.1f}" width="{B}" height="{h:.1f}"/>'
+    def libelle(x, milieu, nom, n, unite):
+        return (f'<text class="fr-n" x="{x}" y="{milieu - 2:.1f}">{html.escape(nom)}</text>'
+                f'<text x="{x}" y="{milieu + 15:.1f}">{milliers(n)} {unite}{"s" if n > 1 else ""}</text>')
+    places = lambda hauteurs: [max(h, PAS) for h in hauteurs]
+    h_parties = [max(1.5, n * k) for _, n in visites]
+    act = next((i for i, (nom, _) in enumerate(visites) if nom == "Actualité"), None)
+    tous_clics = sum(n for _, n in clics)
+    h_act = h_parties[act] if act is not None else 0
+    h_clics = [max(1.5, h_act * n / tous_clics) for _, n in clics] if tous_clics and act is not None else []
+    haut_total = max(sum(places(h_parties)), sum(places(h_clics)))
+    H = HAUT + haut_total + 8
+    y_tout = HAUT + (sum(places(h_parties)) - total * k) / 2
+    dessous, dessus = [], [f'<text class="fr-t" x="0" y="14">{milliers(total)} visites</text>']
+    y, source, y_act = HAUT, y_tout, HAUT
+    for i, (nom, n) in enumerate(visites):
+        h, place = h_parties[i], places(h_parties)[i]
+        a, cl = y + (place - h) / 2, " or" if i == act else ""
+        dessous.append(ruban(B, source, source + n * k, x_partie, a, a + h, cl, f"{html.escape(nom)} : {milliers(n)} visites"))
+        dessus += [barre(x_partie, a, h, cl), libelle(x_partie + B + 8, a + h / 2, nom, n, "visite")]
+        if i == act:
+            y_act = a
+        source, y = source + n * k, y + place
+    dessus.append(barre(0, y_tout, total * k, " fr-tout"))
+    if act is not None:
+        droite = x_partie + B
+        dessus.append(f'<text class="fr-t" x="{x_journal}" y="14">{milliers(tous_clics)} clic{"s" if tous_clics > 1 else ""}</text>')
+        if h_clics:
+            dessous.append(f'<rect class="fr-r or" x="{droite}" y="{y_act:.1f}" width="{x_depart - droite}" height="{h_act:.1f}"/>')
+            y, source = HAUT, y_act
+            for (nom, n), h, place in zip(clics, h_clics, places(h_clics)):
+                part = h_act * n / tous_clics
+                a = y + (place - h) / 2
+                dessous.append(ruban(x_depart, source, source + part, x_journal, a, a + h, " or", f"{html.escape(nom)} : {milliers(n)} clics"))
+                dessus += [barre(x_journal, a, h, " or"), libelle(x_journal + B + 8, a + h / 2, nom, n, "clic")]
+                source, y = source + part, y + place
+        else:
+            dessous.append(f'<rect class="fr-r or" x="{droite}" y="{y_act:.1f}" width="{x_depart - droite}" height="{h_act:.1f}"/>'
+                           f'<path class="fr-vide" d="M{x_depart} {y_act + h_act / 2:.1f}H{x_journal - 8}"/>')
+            m = y_act + h_act / 2
+            dessus.append(f'<text x="{x_journal}" y="{m - 4:.1f}">Les journaux</text><text x="{x_journal}" y="{m + 14:.1f}">s’afficheront ici</text>')
+    resume = ", ".join(f"{html.escape(nom)} {milliers(n)}" for nom, n in visites)
+    vers = ", ".join(f"{html.escape(nom)} {milliers(n)}" for nom, n in clics) or "aucun clic pour le moment"
+    return (f'<svg class="{classe}" viewBox="0 0 {largeur} {H:.0f}" role="img" aria-label="Visites : {resume}. Clics vers les journaux : {vers}.">'
+            + "".join(dessous) + "".join(dessus) + "</svg>")
+
+
+def bloc_trafic(payload, aujourdhui, maxi=8):
+    """La section « Le parcours des lecteurs » : la frise sur 30 jours, puis les deux tableaux."""
+    parties = visites_par_partie(payload, aujourdhui)
+    parties.sort(key=lambda x: x[0] == "Autres pages")                       # les autres pages toujours en dernier
+    noms = noms_journaux()
+    journaux = [(noms.get(site, site), *v) for site, *v in clics_par_journal(payload, aujourdhui)]
+    visites = [(nom, m) for nom, _, m, _ in parties if m]
+    clics = [(nom, m) for nom, _, m, _ in journaux if m]
+    if len(clics) > maxi:
+        clics = clics[:maxi - 1] + [("Autres journaux", sum(n for _, n in clics[maxi - 1:]))]
+    corps = ('<p class="kpi-sub">Aucune visite relevée sur les 30 derniers jours.</p>' if not visites else
+             '<div class="frise">' + frise(visites, clics, "fr-ord", 1000, 320, 520, 845) + frise(visites, clics, "fr-tel", 350, 58, 158, 222) + "</div>")
+    return (TRAFIC_DEBUT + '\n    <details class="dsec" open><summary><span class="dsec-t">Le parcours des lecteurs</span><span class="dsec-info">30 derniers jours</span>'
+            '<span class="dsec-f" aria-hidden="true"></span></summary><div class="dsec-body">\n'
+            f"      {corps}\n"
+            '      <p class="kpi-sub">À gauche, plus la bande est large, plus la partie est visitée. À droite, la bande de L’actualité se partage entre les journaux '
+            f"ouverts, selon leur part des clics. Clics comptés depuis le {fmt_long(date.fromisoformat(CLICS_DEPUIS))}.</p>\n"
+            f'      <h3 class="sous-t">Ce que lisent les visiteurs</h3>\n      {tableau_trafic("Partie du site", parties, "Tout le site")}\n'
+            f'      <p class="kpi-sub">Visites comptées depuis le {fmt_long(date.fromisoformat(START_DATE))}. Une même personne peut compter dans plusieurs parties.</p>\n'
+            + (f'      <h3 class="sous-t">Vers quels journaux ils partent</h3>\n      {tableau_trafic("Journal", journaux, "Tous les journaux")}\n' if journaux else "")
+            + f"    </div></details>\n    {TRAFIC_FIN}")
 
 
 def update_trafic(payload, aujourdhui):
@@ -693,9 +775,9 @@ def build_agenda(md_text):
     priority_section = parse_section(md_text, "🔥 Priorité absolue (n'importe quel jour, avant tout le reste)")
     priority_pending = unchecked_items(priority_section)
     if priority_pending:
-        priority_line = f"🔥 Priorité absolue : {short_title(priority_pending[0], max_len=90)}"
+        priority_line = f"Priorité absolue : {short_title(priority_pending[0], max_len=90)}"
     else:
-        priority_line = "🔥 Priorité absolue : aucun sujet en file d'urgence actuellement — la routine suit l'ordre normal des registres ci-dessus."
+        priority_line = "Priorité absolue : aucun sujet en file d'urgence actuellement — la routine suit l'ordre normal des registres ci-dessus."
 
     for i, (heading, label) in enumerate(REGISTRES):
         section = parse_section(md_text, heading)
@@ -729,9 +811,9 @@ def build_autonomy_table(md_text):
         if n == 0:
             text, color = "épuisée", "var(--degrade)"
         elif n == 1:
-            text, color = "⚠️ épuisée la semaine prochaine", "var(--degrade)"
+            text, color = "épuisée la semaine prochaine", "var(--degrade)"
         elif n <= 4:
-            text, color = f"⚠️ ~{n} semaines", "var(--degrade)"
+            text, color = f"~{n} semaines", "var(--degrade)"
         elif n <= 10:
             text, color = f"~{n} semaines", "var(--stable)"
         else:
@@ -949,7 +1031,7 @@ def update_dashboard(cumulative, weekly, kpis, end_date, agenda_cards, agenda_la
         # jour férié ou d'un aléa ponctuel.
         if days_late > 10:
             stale_html = (
-                f' <strong style="color:var(--degrade)">⚠️ {days_late} jours sans passage — '
+                f' <strong style="color:var(--degrade)">{days_late} jours sans passage — '
                 f"voir la tâche « Veille des sujets » en haut de la page</strong>"
             )
     html = re.sub(
@@ -965,12 +1047,12 @@ def update_dashboard(cumulative, weekly, kpis, end_date, agenda_cards, agenda_la
         "cumul": (str(kpis["total"]), f"depuis le {fmt_long(date.fromisoformat(START_DATE))}"),
         "sub_class": "is-up" if kpis["delta7"] > 0 else ("is-down" if kpis["delta7"] < 0 else ""),
     }
-    delta_sign = "↑ +" if kpis["delta7"] > 0 else ("↓ " if kpis["delta7"] < 0 else "→ ")
+    delta_sign = "+" if kpis["delta7"] > 0 else ""
     delta_text = f"{delta_sign}{kpis['delta7']} vs les 7 jours précédents ({kpis['last7'] - kpis['delta7']})"
 
     if kpis["prev30"] is not None:
         d30 = kpis["last30"] - kpis["prev30"]
-        sign30 = "↑ +" if d30 > 0 else ("↓ " if d30 < 0 else "→ ")
+        sign30 = "+" if d30 > 0 else ""
         sub30 = f"≈ {kpis['share30']} % des lectures totales — {sign30}{d30} vs les 30 jours précédents ({kpis['prev30']})"
     else:
         sub30 = (f"≈ {kpis['share30']} % des lectures totales — comparaison au 30j précédents pas encore "

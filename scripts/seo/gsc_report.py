@@ -481,7 +481,7 @@ def maj_dashboard(A, chemin_dash):
           <div class="kpi-breakdown-item"><span>Pages indexées</span><strong>{k.get('indexees', 0)} / {k.get('inspectees', 0)}</strong></div>
           <div class="kpi-breakdown-item"><span>Problèmes à résoudre</span><strong>{n_prob}</strong></div>
         </div>
-        <p class="kpi-go">Ouvrir l'analyse SEO →</p>
+        <p class="kpi-go">Ouvrir l'analyse SEO</p>
       </a>
     </div>
     """
