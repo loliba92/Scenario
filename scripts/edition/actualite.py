@@ -3026,11 +3026,12 @@ def rendre_fil(donnees: dict, histo_climat: dict | None = None) -> str:
     par_jour: dict[str, list[dict]] = {}
     for it in semaine_affichee(donnees)[0]:            # même ordre que l'accueil et « On rembobine »
         par_jour.setdefault(date_de(it) or donnees["genere_le"], []).append(it)
-    h = []
+    h, toutes = [], [dict(it, date=date_de(it) or j) for j, l in donnees["jours"].items() for it in l]
     for jour in sorted(par_jour, reverse=True):
         cartes = [c for c in (carte_fil(it, aujourdhui, grande=(k == 0)) for k, it in enumerate(par_jour[jour])) if c]
         if cartes:
-            cartes[1:1] = [carte_maison(d) for d in decryptage_publication.index() if d["jour"] == jour]   # juste après la une
+            for d in (d for d in decryptage_publication.index() if d["jour"] == jour):      # à sa place, selon son importance
+                cartes.insert(decryptage_publication.place(d, par_jour[jour], toutes), carte_maison(d))
             h.append(f'<section class="fl-j" data-jour="{e(jour)}">' + entete_jour(jour, histo) + "".join(cartes) + "</section>")
     presentes = {r for x in re.findall(r' data-rub="([^"]*)"', "".join(h)) for r in x.split()}
     h.insert(0, '<main id="contenu" class="fil"><section class="hero actu-hero"><div class="wrap"><div class="fil-tete"><h1>L\'actualité</h1>'
