@@ -62,6 +62,8 @@ NOTE_ENJEU_MIN = 4              # sur 5, donnée par le modèle avec une consign
 MIN_CHIFFRES = 2                # nombres distincts dans le contexte : sans chiffre, pas de scénario chiffrable
 PEREMPTION_JOURS = 14             # un sujet des flux non traité depuis ce délai repasse « à valider »
 MIN_MOTS_COMMUNS = 3            # mots-clés identiques avec un sujet déjà connu = même sujet
+JOURS_AFFAIRE = 3               # une même affaire donne un seul sujet sur cette durée, quelle que soit son importance
+NOM_COURANT = 0.02              # nom présent dans plus de 2 % des sujets : trop général pour désigner une affaire
 PREFIXE_PROVENANCE = "Origine : flux RSS"
 REGISTRES_OU_LE_FOND_SUFFIT = {vf.SCIENCES}
 
@@ -98,6 +100,72 @@ def doublon_de_fiche(mots_cles, liens, fiches):
         if liens and liens & f["urls"]:
             return f["titre"], "même article de départ"
     return None
+
+
+def _noms(texte):
+    return {m for m in re.findall(r"\b[A-ZÀ-Ý][\w-]{2,}", texte)}
+
+
+def _texte_fiche(titre, mots_cles):
+    return f"{titre} . " + " . ".join(vf.liste_mots_cles(mots_cles))
+
+
+def noms_courants(data, today):
+    """Noms présents dans plus de NOM_COURANT des sujets plus anciens (France, Chine, Trump…) : ils ne désignent pas une affaire."""
+    debut = (today - timedelta(days=JOURS_AFFAIRE)).isoformat()
+    fiches = [_noms(_texte_fiche(e["titre"], e.get("mots_cles"))) for _, e in sj.sujets(data) if (e.get("ajoute_le") or "") < debut]
+    compte = {}
+    for f in fiches:
+        for n in f:
+            compte[n] = compte.get(n, 0) + 1
+    return {n for n, c in compte.items() if c > max(3, NOM_COURANT * len(fiches))}
+
+
+def affaires_recentes(data, today):
+    """Sujets ajoutés ou publiés depuis JOURS_AFFAIRE jours, pour ne garder qu'un sujet par affaire."""
+    debut = (today - timedelta(days=JOURS_AFFAIRE)).isoformat()
+    return [_texte_fiche(e["titre"], e.get("mots_cles")) for _, e in sj.sujets(data)
+            if (e.get("ajoute_le") or "") >= debut or (e.get("publie_le") or "") >= debut]
+
+
+def voisins(titre, mots_cles, recents, courants):
+    """Sujets récents qui partagent un nom peu courant et deux autres mots : peut-être la même affaire."""
+    texte, out = _texte_fiche(titre, mots_cles), []
+    for r in recents:
+        noms = (_noms(texte) & _noms(r)) - courants
+        if noms and len((ht._racines(texte) & ht._racines(r)) - set().union(*(ht._racines(n) for n in noms))) >= 2:
+            out.append(r.split(" . ")[0])
+    return out
+
+
+def meme_affaire(titre, mots_cles, recents, courants, juge):
+    """Le sujet récent qui raconte la même affaire, sinon None. Le code repère les voisins, `juge` (un modèle) tranche.
+    28 décembre 2026 : neuf sujets sur la même frappe à Cuba, tous « importants », donc hors des limites par thème."""
+    proches = voisins(titre, mots_cles, recents, courants)[-12:]
+    if not proches or juge is None:
+        return None
+    try:
+        n = juge(titre, proches)
+    except Exception as err:  # noqa: BLE001 — sans réponse, on préfère un sujet manquant à une répétition
+        print(f"[même affaire] modèle sans réponse ({type(err).__name__}) : sujet écarté pour ce passage")
+        n = len(proches)
+    return proches[n - 1] if isinstance(n, int) and 1 <= n <= len(proches) else None
+
+
+def juge_affaire(modele, cle):
+    import enrich_sujets as en
+
+    def juger(titre, proches):
+        prompt = ("Un site publie un scénario par jour et ne veut pas proposer deux fois la même affaire en trois jours.\n"
+                  f"NOUVEAU SUJET : {titre}\nSUJETS DÉJÀ PRÉSENTS :\n" + "\n".join(f"{i}. {p}" for i, p in enumerate(proches, 1))
+                  + "\nMême affaire = la même crise en cours ou le même événement, quel que soit l'angle : l'annonce, les raisons, les réactions, les suites possibles, "
+                    "les conséquences dans un autre pays, l'escalade ou la négociation. Exemple : « Séisme au Japon : le pays peut-il se relever ? » et "
+                    "« Le Japon annonce un séisme de magnitude 8 » sont la même affaire. Deux événements sans lien du même pays, de la même personne ou de la même "
+                    "entreprise (une élection et une explosion, par exemple) ne le sont PAS.\n"
+                    'Réponds en JSON : {"meme": numéro du sujet déjà présent le plus proche, ou 0 si aucun}')
+        rep = en._appeler_avec_reprises(prompt, modele, cle, temperature=0, max_tokens=2000, timeout=90)
+        return int(((rep[0] if isinstance(rep, tuple) else rep) or {}).get("meme") or 0)
+    return juger
 
 
 def perimer(data, today, jours=PEREMPTION_JOURS):
@@ -218,6 +286,9 @@ def appliquer_portes(registre, candidat, ctx):
     trouve = doublon_de_fiche(d.get("mots_cles"), liens, ctx.get("fiches", []))
     if trouve:
         return False, f"porte 4 : {trouve[1]} que « {trouve[0][:90]} »"
+    affaire = meme_affaire(d["accroche"], d.get("mots_cles"), ctx.get("affaires", []), ctx.get("noms_courants", set()), ctx.get("juge"))
+    if affaire:
+        return False, f"porte 4 : même affaire que « {affaire[:90]} »"
     theme = vf.theme_de(d["accroche"] + " " + candidat["titre_brut"])
     deja = ctx["themes_recents"].get(theme, 0) + ctx["themes_file"].get(theme, 0) if theme else 0
     if theme and deja >= MAX_PAR_THEME and imp < vf.IMPORTANCE_FORCE:
@@ -300,6 +371,7 @@ def traiter(data, doc, today, dry_run, ctx):
             ctx["connus"].append(d["accroche"])
             ctx["fiches"].append({"titre": d["accroche"], "mots": _mots(d["mots_cles"]),
                                   "urls": {a["lien"] for a in c["articles"] if a.get("lien")}})
+            ctx.setdefault("affaires", []).append(_texte_fiche(d["accroche"], d["mots_cles"]))
             ctx["utilises"].add(c["titre_brut"])
             theme = vf.theme_de(d["accroche"] + " " + c["titre_brut"])
             if theme:
@@ -361,6 +433,8 @@ def main(argv=None):
         "utilises": set(),
         "stocks": {}, "ajouts": {},
         "fiches": fiches_existantes(data),
+        "affaires": affaires_recentes(data, today), "noms_courants": noms_courants(data, today),
+        "juge": juge_affaire(args.model, cle_api),
     }
     # Titres donnés au modèle pour qu'il repère lui-même les doublons : file, éditions publiées, sujets retirés.
     existants = list(dict.fromkeys(t[:110] for t in ctx["connus"]))

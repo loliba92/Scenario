@@ -360,6 +360,24 @@ class PageSeulementTest(unittest.TestCase):
             appel.assert_called_once()
 
 
+class TestMemeAffaire(unittest.TestCase):
+    RECENTS = ["Le Pérou frappe un port de Bolivie : vers une guerre ? . Pérou . Bolivie . frappe . port", "Bolivie : qui gagnera la présidentielle ? . Bolivie . élection"]
+
+    def test_le_code_repere_puis_le_modele_tranche(self):
+        titre, mots = "La frappe du port en Bolivie peut-elle unir le continent ?", ["Bolivie", "frappe", "port", "réactions"]
+        vus = []
+        oui = al.meme_affaire(titre, mots, self.RECENTS, set(), lambda t, p: vus.append(p) or 1)
+        self.assertTrue(oui.startswith("Le Pérou frappe"))
+        self.assertEqual(len(vus[0]), 1)                                       # l'élection, autre sujet du même pays, n'est même pas proposée
+        self.assertIsNone(al.meme_affaire(titre, mots, self.RECENTS, set(), lambda t, p: 0))
+        self.assertIsNone(al.meme_affaire(titre, mots, self.RECENTS, {"Bolivie"}, lambda t, p: 1))      # nom trop courant : pas de rapprochement
+
+    def test_modele_en_panne_pas_de_repetition(self):
+        def panne(t, p):
+            raise TimeoutError
+        self.assertIsNotNone(al.meme_affaire("Frappe du port en Bolivie : quelles suites ?", ["Bolivie", "frappe", "port"], self.RECENTS, set(), panne))
+
+
 if __name__ == "__main__":
     unittest.main()
 

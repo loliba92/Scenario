@@ -293,3 +293,5 @@ Décision du propriétaire : Claude, sur son forfait, relit l'édition (`docs/re
 Tous les appels sauf la voix du podcast notent désormais leur coût ; comparer leur somme à `usage_daily` (`/api/v1/key`).
 
 Secours de la relecture (`relecture_claude.py`, `MODELE_SECOURS`) : `google/gemini-3.7-flash`, seulement si le jeton du forfait est refusé ou si le forfait est trop entamé.
+
+Même affaire (`alimenter_depuis_flux.juge_affaire`) : `deepseek/deepseek-v4-flash`, une question courte seulement quand deux sujets des trois derniers jours se ressemblent (21 fois pour 117 sujets du 17 au 28 décembre 2026).

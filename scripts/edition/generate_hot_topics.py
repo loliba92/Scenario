@@ -655,17 +655,6 @@ def update_dashboard_card(today, history, data=None, maj_date=True):
     if maj_date:        # un simple rafraîchissement (sujet publié, tri) ne change pas la date du dernier passage
         text = date_pattern.sub(lambda m: m.group(1) + fmt_date_fr(today) + m.group(2), text)
 
-    # Un même sujet peut figurer plusieurs fois dans l'historique (passages successifs) :
-    # on n'affiche chaque accroche qu'une fois, la plus récente d'abord.
-    shown, vus = [], set()
-    for r in history:
-        cle = re.sub(r"\W+", " ", r["accroche"].lower()).strip()
-        if cle in vus:
-            continue
-        vus.add(cle)
-        shown.append(r)
-        if len(shown) == 10:
-            break
     # Identifiant de la file pour chaque accroche encore à traiter : sert aux boutons de tri.
     par_titre, publies = {}, {}
     for _, e in (sj.sujets(data) if data is not None else []):
@@ -674,6 +663,18 @@ def update_dashboard_card(today, history, data=None, maj_date=True):
             par_titre[cle] = e["id"]
         elif e.get("statut") == "publie":
             publies[cle] = e.get("edition") or e.get("publie_le") or ""
+
+    # Un même sujet peut figurer plusieurs fois dans l'historique (passages successifs) :
+    # on n'affiche chaque accroche qu'une fois, la plus récente d'abord.
+    shown, vus = [], set()
+    for r in history:
+        cle = re.sub(r"\W+", " ", r["accroche"].lower()).strip()
+        if cle in vus or data is not None and cle not in par_titre and cle not in publies:      # déjà montré, ou retiré de la file
+            continue
+        vus.add(cle)
+        shown.append(r)
+        if len(shown) == 10:
+            break
 
     def fin_de_ligne(accroche):
         """Boutons de tri pour un sujet encore à traiter ; mention « déjà publié » (sans boutons) pour un sujet déjà traité."""
