@@ -65,6 +65,51 @@ class Historique(unittest.TestCase):
         self.assertEqual(d.qualifies(assez), ["T"])
 
 
+class SansRepetition(unittest.TestCase):
+    def entree(self, i, titre, medias, jour="2026-12-21", url="https://x/1", edition=None):
+        return {"id": i, "titre": titre, "date": jour, "liens": [{"source": "Le Monde", "url": url}] if url else [], "medias": medias, "edition": edition}
+
+    def ids(self, *entrees):
+        return sorted(e["id"] for e in d.sans_repetition(list(entrees)))
+
+    def test_meme_nouvelle_une_seule_fiche(self):
+        x = self.entree("x", "Frankie Valli, voix légendaire des Four Seasons, s’éteint à 92 ans", 15, edition={"date": "2026-12-21"})
+        y = self.entree("y", "Mort de Frankie Valli, voix emblématique des Four Seasons, à 92 ans", 22, url="https://x/1?a=b")
+        out = d.sans_repetition([x, y])
+        self.assertEqual([(e["id"], e["edition"]) for e in out], [("y", {"date": "2026-12-21"})])
+
+    def test_ce_qui_reste_separe(self):
+        t = "Mort de Frankie Valli, voix emblématique des Four Seasons"
+        self.assertEqual(self.ids(self.entree("a", t, 2), self.entree("b", t, 1, jour="2026-12-22")), ["a", "b"])       # une étape
+        self.assertEqual(self.ids(self.entree("a", t, 2, url=""), self.entree("b", t, 1, url="")), ["a", "b"])          # aucun lien
+        self.assertEqual(self.ids(self.entree("a", "Équateur : 19 morts dans des inondations liées à El Niño", 2),
+                                  self.entree("b", "Équateur : 21 morts dans des inondations liées à El Niño", 1)), ["a", "b"])
+        self.assertEqual(self.ids(self.entree("a", "La Russie frappe l'Ukraine malgré un échange de prisonniers", 2),
+                                  self.entree("b", "Les émissaires de Trump observent un échange de prisonniers entre la Russie et l'Ukraine", 1)), ["a", "b"])
+
+    def test_la_description_ne_promet_pas_de_scenarios_absents(self):
+        for texte in ("Les chanteurs, les concerts.", "Un mot " * 30):
+            desc = d.description_page("Musique", texte, "2026-12-28", editions=False)
+            self.assertNotIn("scénario", desc.lower())
+            self.assertLessEqual(len(desc), 160)
+
+
+class AutresDossiers(unittest.TestCase):
+    def test_chaque_dossier_est_cite_par_plusieurs_autres(self):
+        publies = [f"T{n}" for n in range(22)]
+        cites = {n: 0 for n in publies}
+        for lib in publies:
+            choix = d.autres_dossiers(lib, publies)
+            self.assertEqual((len(choix), len(set(choix)), lib in choix), (d.AUTRES_MAX, d.AUTRES_MAX, False))
+            for n in choix:
+                cites[n] += 1
+        self.assertGreaterEqual(min(cites.values()), 3)
+
+    def test_peu_de_dossiers(self):
+        self.assertEqual(d.autres_dossiers("A", ["A"]), [])
+        self.assertEqual(d.autres_dossiers("B", ["A", "B", "C"]), ["A", "C"])
+
+
 class Pages(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

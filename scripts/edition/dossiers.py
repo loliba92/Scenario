@@ -35,7 +35,7 @@ MIN_JOURS = 2              # …réparties sur au moins deux jours (un jour char
 CONSERVATION_JOURS = 90
 MAX_ENTREES = 200
 MAX_LIENS = 2              # liens de médias gardés par actualité
-AUTRES_MAX = 8             # autres dossiers proposés en bas de page
+AUTRES_MAX = 8             # autres dossiers proposés en bas de page : la moitié parmi les plus fournis, le reste à tour de rôle
 DIRECTEUR = "Olivier Bertrand"     # éditeur et directeur de la publication (mentions-legales.html) : signature des pages, comme les éditions
 
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
@@ -105,6 +105,48 @@ def _eligible(it: dict) -> bool:
                 and not it.get("doublon_de") and not it.get("incoherent"))
 
 
+def _meme_nouvelle(x: dict, y: dict) -> bool:
+    """Même jour, même premier article, et des titres qui disent la même chose (70 % des mots du plus court). Un article partagé ne suffit
+    pas : il accompagne parfois deux nouvelles voisines. Des chiffres différents (« 19 morts », « 21 morts ») : un bilan révisé, on garde tout."""
+    import actualite as a
+    def article(en):
+        return re.sub(r"[?#].*$", "", (en.get("liens") or [{}])[0].get("url") or "").rstrip("/")
+    if x.get("date") != y.get("date") or not article(x) or article(x) != article(y):
+        return False
+    nx, ny = (set(re.findall(r"\d+", en.get("titre") or "")) for en in (x, y))
+    if nx and ny and nx != ny:
+        return False
+    mx, my = a._mots_titre(x), a._mots_titre(y)
+    return len(mx & my) >= 3 and len(mx & my) >= 0.7 * min(len(mx), len(my))
+
+
+def sans_repetition(entrees: list[dict]) -> list[dict]:
+    """Une nouvelle racontée plusieurs fois le même jour ne garde que sa fiche la plus reprise (28 décembre 2026 : la mort de
+    Frankie Valli racontée trois fois dans « Musique »). Les fiches sorties de l'actualité ne passent plus par la recherche de
+    doublons ; ce filet les rattrape. Des dates différentes restent des étapes de l'affaire."""
+    gardees: list[dict] = []
+    for en in sorted(entrees, key=lambda x: -(x.get("medias") or 0)):
+        jumelle = next((g for g in gardees if _meme_nouvelle(g, en)), None)
+        if jumelle is None:
+            gardees.append(dict(en))
+        elif not jumelle.get("edition"):
+            jumelle["edition"] = en.get("edition")
+    return gardees
+
+
+def autres_dossiers(lib: str, publies: list[str]) -> list[str]:
+    """Dossiers proposés au bas de `lib` : les plus fournis, puis ceux qui le suivent dans la liste, en boucle. Toujours les huit
+    mêmes auparavant : quatorze dossiers n'étaient cités par aucun autre (audit du 28 décembre 2026)."""
+    choix = [n for n in publies if n != lib][:AUTRES_MAX // 2]
+    i = publies.index(lib) if lib in publies else -1
+    for n in publies[i + 1:] + publies[:max(i, 0)]:
+        if len(choix) >= AUTRES_MAX:
+            break
+        if n not in choix and n != lib:
+            choix.append(n)
+    return choix
+
+
 def mettre_a_jour_historique(donnees: dict, histo: dict | None) -> dict:
     """Ajoute (ou met à jour) les actualités rangées dans un thème. Une fiche devenue doublon d'une autre le MÊME jour disparaît ;
     si les dates diffèrent, elle reste : c'est une étape de l'affaire."""
@@ -134,6 +176,7 @@ def mettre_a_jour_historique(donnees: dict, histo: dict | None) -> dict:
             if (_date(en.get("date")) or limite) < limite:
                 continue
             gardees.append(en)
+        gardees = sans_repetition(gardees)
         gardees.sort(key=lambda x: (x["date"], x.get("note") or 0), reverse=True)
         if gardees:
             themes_h[nom]["entrees"] = gardees[:MAX_ENTREES]
@@ -198,9 +241,13 @@ def titre_page(lib: str) -> str:
     return f"{lib}{NBSP}: l'actualité jour après jour — Scénario"
 
 
-def description_page(lib: str, explication: str, maj: str) -> str:
-    base = f"{explication.strip()} Chaque étape datée, avec les médias et, quand il existe, le scénario de Scénario. Mis à jour le {jour_long(maj, True)}."
-    return base if len(base) <= 160 else f"{explication.strip()[:90].rstrip(' ,;.')}… Chaque étape datée et les scénarios de Scénario. Mis à jour le {jour_long(maj, True)}."
+def description_page(lib: str, explication: str, maj: str, editions: bool = True) -> str:
+    """160 caractères au plus, jamais coupée au milieu d'un mot. `editions` : le dossier renvoie à au moins une édition ;
+    sinon, la description ne promet pas de scénarios."""
+    from generate_seo_head import _truncate_at_word_boundary
+    suite = "et les scénarios de Scénario" if editions else ", avec les médias qui en parlent"
+    fin = f" Chaque étape datée{'' if suite[0] == ',' else ' '}{suite}. Mis à jour le {jour_long(maj, True)}."
+    return _truncate_at_word_boundary(explication.strip(), 160 - len(fin)) + fin
 
 
 def _lien_source(l: dict) -> str:
@@ -286,7 +333,7 @@ def rendre_page(lib: str, entrees: list[dict], explication: str, autres: list[st
     url = f"{SITE}/dossiers/{slug(lib)}.html"
     gabarit = GABARIT.read_text(encoding="utf-8")
     page = gabarit
-    for cle, val in (("{{TITRE}}", titre_page(lib)), ("{{DESCRIPTION}}", description_page(lib, explication, maj)), ("{{URL}}", url)):
+    for cle, val in (("{{TITRE}}", titre_page(lib)), ("{{DESCRIPTION}}", description_page(lib, explication, maj, bool(_editions(entrees)))), ("{{URL}}", url)):
         page = page.replace(cle, e(val))
     page = page.replace("{{CSS_PAGE}}", css_page + CSS + climat_page.CSS_METEO_THEME).replace("{{JSONLD}}", json_ld(lib, url, entrees, maj))
     debut = min(en["date"] for en in entrees)
@@ -321,7 +368,7 @@ def rendre_page(lib: str, entrees: list[dict], explication: str, autres: list[st
              'sous supervision humaine ; chaque actualité renvoie vers les articles des médias cités, qui restent la source. '
              'Une erreur à signaler&nbsp;? <a href="contact.html">Écrivez-nous</a>.</p></div></section>')
     temps = tuiles_meteo or {}
-    liens = "".join(f'<li><a href="/dossiers/{slug(n)}.html">{typo(n)}{temps.get(n, "")}</a></li>' for n in autres[:AUTRES_MAX] if n != lib)
+    liens = "".join(f'<li><a href="/dossiers/{slug(n)}.html">{typo(n)}{temps.get(n, "")}</a></li>' for n in autres_dossiers(lib, autres))
     pied = ['<section class="actu-bloc" id="autres-dossiers"><div class="wrap dos-corps">']
     if liens:
         pied.append(f'<h2 class="actu-label">Autres dossiers</h2><ul class="dos-autres">{liens}</ul>')

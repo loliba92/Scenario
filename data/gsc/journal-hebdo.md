@@ -64,3 +64,13 @@
 - À décider par le propriétaire : 7 éditions visibles sur l'accueil ; nettoyage du plan du site (lastmod, changefreq, priority) ; fuseau des futures éditions ; règle des titres ; menu du bas.
 - Pour le propriétaire (Search Console) : demander l'indexation de /archives.html, des éditions des 8 au 12 décembre et de l'édition du jour ; relever les statistiques d'exploration.
 - Prochain contrôle : lundi 28 décembre.
+
+## 2026-12-28 — verdict : critique au sens du rapport, exploration en reprise partielle
+- Chiffres : 1 clic, 304 impressions (28 j) ; 39 pages indexées sur 49 inspectées ; éditions inconnues > 7 j : 4 (8, 9, 19 et 20 décembre).
+- Agents envoyés : gsc-expert, seo-technical, seo-sitemap, seo-content.
+- Constaté : éditions des 10, 11 et 12 décembre débloquées ; aucun défaut trouvé sur les quatre restantes ; accueil, Éditions et L'actualité non relus depuis les 11, 9 et 7 décembre.
+- Corrigé : dossiers reliés entre eux (14 sur 22 n'étaient cités par aucun autre), 12 répétitions retirées, descriptions de 160 caractères au plus et sans promesse de scénarios absents ; page Météo ajoutée au suivi Search Console.
+- À décider par le propriétaire : liste « Dossiers » au bas de L'actualité ; dates du plan du site (sources, thèmes) ; règle des titres longs. Titres courts proposés, à relire avant usage : 8 décembre « Ukraine-Russie : un accord de paix à Abou Dhabi ? » ; 15 décembre « Allemagne : l'extrême droite peut-elle gouverner ailleurs ? » ; 24 décembre « ONU : aucun chef élu après 11 votes, un intérim proposé ».
+- À noter : le test test_en_grand_refuse_flou_sombre_et_logo (test_meteo_pub.py) échoue dans la session de la routine, déjà avant ces changements.
+- Pour le propriétaire (Search Console) : demander l'indexation de /archives.html, de l'accueil, des éditions des 20, 19, 9 et 8 décembre, de l'édition du jour, puis des dossiers Énergie et Musique ; relever les statistiques d'exploration.
+- Prochain contrôle : lundi 4 janvier.
