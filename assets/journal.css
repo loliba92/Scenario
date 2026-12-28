@@ -31,6 +31,7 @@ h2,h2.section-label,.section-title{font-weight:800;font-size:28px;line-height:1.
 .wordmark{font:700 26px/1 Fraunces,Georgia,serif}
 .wordmark span{color:var(--ocre)}
 .edition{color:var(--gris);font-size:13px;line-height:1.3;text-align:right;text-wrap:balance}
+@media (max-width:359px){.wordmark{font-size:22px}.brand-mark{width:30px}.edition{font-size:11.5px}}
 nav.topnav svg{display:none}
 nav.topnav .wrap{display:flex;flex-wrap:wrap;gap:0 24px;font-weight:600}
 nav.topnav .wrap>a{padding:12px 0}
@@ -43,8 +44,8 @@ nav.topnav .wrap>a[aria-current]{box-shadow:inset 0 -3px var(--trait)}
 .weekly-banner-close{width:44px;height:44px;display:grid;place-items:center;margin-right:-12px;color:var(--gris)}
 
 /* ---------- Accueil : le scénario du jour ---------- */
-.home-h1 h1{font-weight:400;font-stretch:100%;font-size:16px;line-height:1.35;color:var(--gris);padding:11px 0 13px}
-.hs-une{padding-bottom:18px;position:relative}
+.home-h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.hs-une{padding-top:14px;padding-bottom:18px;position:relative}
 .hs-une::after{content:"";position:absolute;inset:auto 20px 0;border-bottom:1px solid var(--encre)}
 .hs-img img{aspect-ratio:16/9;margin-bottom:14px}
 .hs-titre{font-weight:800;font-size:clamp(36px,11vw,43px);line-height:1;letter-spacing:-.2px;margin-bottom:10px;overflow-wrap:break-word}
@@ -462,9 +463,8 @@ html.journal .pwa-install-btn{font:700 15px var(--police);letter-spacing:0;text-
   html.journal nav.topnav .wrap::after,.hs-une::after{left:30px;right:30px}
   .masthead .brand{padding:20px 0 14px}
   .wordmark{font-size:36px}.brand-mark{width:48px}.edition{font-size:15px}
-  .home-h1 h1{font-size:19px;padding:18px 0}
   h2,h2.section-label,.section-title{font-size:32px}
-  .hs-une{display:grid;grid-template-columns:1.14fr 1fr;gap:0 36px;padding-bottom:28px}
+  .hs-une{display:grid;grid-template-columns:1.14fr 1fr;gap:0 36px;padding-top:28px;padding-bottom:28px}
   .hs-img{min-height:440px}
   .hs-img img{height:100%;aspect-ratio:auto;margin:0;max-height:520px}
   .hs-titre{font-size:clamp(44px,5.3vw,58px)}
