@@ -137,7 +137,11 @@ _EXT_IMAGE = re.compile(r"\.(?:jpe?g|png|webp|gif)(?:[?#]|$)", re.I)
 
 
 def image_de_l_article(el):
-    """Image jointe à un article de flux (media:content, media:thumbnail ou enclosure de type image), ou ""."""
+    """Image jointe à un article de flux (media:content, media:thumbnail ou enclosure de type image), ou "".
+    Quand le flux propose la même photo en plusieurs largeurs, la plus grande (28 décembre 2026 : la première faisait 140 pixels)."""
+    def largeur(x):
+        return int(x.get("width")) if (x.get("width") or "").isdigit() else 0
+
     for x in el.iter():
         nom, url = _local(x.tag), (x.get("url") or "").strip()
         if not url.startswith(("http://", "https://")):
@@ -147,7 +151,9 @@ def image_de_l_article(el):
             return url
         if nom == "content" and "mrss" in x.tag and (x.get("medium") == "image" or genre.startswith("image/")
                                                        or (not x.get("medium") and not genre and _EXT_IMAGE.search(url))):
-            return url
+            base = url.split("?")[0].rsplit("/", 1)[0]
+            autres = [y for y in el.iter() if y.tag == x.tag and largeur(y) and (y.get("url") or "").strip().startswith(base)]
+            return max(autres, key=largeur).get("url").strip() if autres else url
         if nom == "enclosure" and (genre.startswith("image/") or (not genre and _EXT_IMAGE.search(url))):
             return url
     return ""

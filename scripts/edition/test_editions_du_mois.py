@@ -36,7 +36,7 @@ class TestRendu(unittest.TestCase):
         self.assertIn('href="archives/2026-09-30-extra.html"', html)       # édition supplémentaire du même jour
         self.assertIn("1 oct.", html)
         self.assertIn('id="editions-du-mois"', html)
-        self.assertIn("Les éditions du mois", html)
+        self.assertIn("éditions des 30 derniers jours", html)
         self.assertIn("&nbsp;?", html)                                      # typographie française : « ? » ne reste pas seul
 
     def test_vide_ou_anglais_ne_produit_rien(self):

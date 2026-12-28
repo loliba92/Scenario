@@ -574,9 +574,30 @@ def _ciel(icone: str) -> str:
     return f"assets/meteo/{climat.PHOTOS_METEO[i][0]}.jpg"
 
 
+# Les cinq temps dessinés d'un même trait, pour les pages « journal » : la couleur du texte et l'ocre (assets/journal.css), en clair comme en sombre.
+_NUAGE = '<path d="M7 15.5a4.2 4.2 0 0 1 .5-8.3A5.6 5.6 0 0 1 18.2 8.8 3.4 3.4 0 0 1 17.7 15.5z" fill="currentColor"/>'
+
+
+def _soleil(x: float, y: float, r: float, angles, long: float = 2.4) -> str:
+    rayons = "".join(f'<path d="M{x} {y - r - 1.8:.1f}v-{long}" transform="rotate({g} {x} {y})"/>' for g in angles)
+    return f'<circle cx="{x}" cy="{y}" r="{r}" fill="var(--trait)"/><g stroke="var(--trait)" stroke-width="1.8" stroke-linecap="round">{rayons}</g>'
+
+
+_TRAITS = '<g stroke="currentColor" stroke-width="1.7" stroke-linecap="round">{}</g>'
+TEMPS = {"⛈️": _NUAGE + '<path d="M13 14l-4 5h3l-1.5 4 4.5-6h-3l1.5-3z" fill="var(--trait)"/>',
+         "🌧️": _NUAGE + _TRAITS.format('<path d="M8 17.5l-1.5 4M12.5 17.5l-1.5 4M17 17.5l-1.5 4"/>'),
+         "⛅": _soleil(16.5, 8, 4, (0, 45, 90), 2) + f'<g transform="translate(-1 4)">{_NUAGE}</g>',
+         "🌤️": _soleil(12, 11, 4.6, (-90, -45, 0, 45, 90)) + _TRAITS.format('<path d="M4 17h16M7 21h10"/>'),
+         "☀️": _soleil(12, 12, 5, range(0, 360, 45))}
+
+
+def dessin_temps(ico: str) -> str:
+    return f'<svg viewBox="0 0 24 24" focusable="false">{TEMPS[ico]}</svg>'
+
+
 def bloc_accueil(donnees: dict, histo: dict | None = None) -> str:
     """Bloc de l'accueil (24 décembre 2026, à la place du climat par thème) : « La météo de l'actu », la note générale et
-    une tuile par domaine (France, International, puis les trois qui pèsent le plus). "" sous MIN_TUILES domaines."""
+    une ligne par domaine (France, Monde, puis les trois qui pèsent le plus). "" sous MIN_TUILES domaines."""
     jours = donnees_domaines(donnees)
     if not jours:
         return ""
@@ -588,17 +609,19 @@ def bloc_accueil(donnees: dict, histo: dict | None = None) -> str:
     d = climat.dernier(histo)
     general = ""
     if d:
-        ico, titre, _ = climat.meteo(d[1]["score"])
-        general = (f'<p class="mh-gen"><span aria-hidden="true">{climat.icone(ico)}</span><b>{climat.note_html(d[1]["score"])}</b>'
-                   f'<span>{e(titre)}<small>{e(climat.raison(d[1]))}{" aujourd’hui" if d[1].get("nb") else ""}</small></span></p>\n')
-    def tuile(c: str) -> str:
+        titre = climat.meteo(d[1]["score"])[1]
+        nb = d[1].get("nb")
+        general = (f'<p class="mh-gen">{e(titre)}, <b>{climat.note_html(d[1]["score"])}</b>'
+                   + (f' · {e(climat.raison(d[1]))} aujourd’hui' if nb else "") + "</p>\n")
+    mots = {ico: mot for _, ico, mot, _ in climat.METEO}
+
+    def ligne(c: str) -> str:
         x = jour[c]
-        return (f'<li><a class="mh-t" style="--ph:url({_ciel(x["i"])})" href="climat.html?domaine={c}#domaines"><strong>{e(noms[c])}</strong><span class="mh-i" aria-hidden="true">{climat.icone(x["i"])}</span>'
-                f'<b>{climat.note_html(x["s"])}</b>{_tendance(x["v"])}</a></li>')
+        return (f'<li><a class="mh-t" href="climat.html?domaine={c}#domaines"><strong>{e(noms[c])}</strong>'
+                f'<span class="mh-i" aria-hidden="true" data-temps="{x["i"]}">{dessin_temps(x["i"])}</span><em>{mots[x["i"]]}</em><b>{climat.note_html(x["s"])}</b></a></li>')
     return (f'{themes.START_ACCUEIL}\n<section class="mh" id="themes-accueil" aria-labelledby="t-thh"><div class="wrap">\n'
-            '<div class="hp-entete"><h2 class="section-label" id="t-thh">La météo de l’actu</h2>'
-            '<a class="hp-tout" href="climat.html#domaines">Voir la météo →</a></div>\n' + general +
-            f'<ul class="mh-l mh-{len(cles)}">{"".join(map(tuile, cles))}</ul>\n</div></section>\n{themes.END_ACCUEIL}')
+            '<h2 id="t-thh">La météo de l’actu</h2>\n' + general +
+            f'<ul class="mh-l">{"".join(map(ligne, cles))}</ul>\n<a class="suite" href="climat.html#domaines">Voir la météo</a>\n</div></section>\n{themes.END_ACCUEIL}')
 
 
 def sept_jours(donnees: dict, histo: dict | None = None) -> str:
