@@ -16,6 +16,7 @@ import re
 from pathlib import Path
 
 import actualite as a
+import page_journal
 
 RACINE = Path(__file__).resolve().parents[2]
 SORTIE = RACINE / "quiz.html"
@@ -108,7 +109,7 @@ JS = """<script>
   var zone = document.getElementById('quiz'), questions = [], k = 0, score = 0;
   function melange(t) { t = t.slice(); for (var i = t.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = t[i]; t[i] = t[j]; t[j] = x; } return t; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-  function nb(s) { return esc(s).replace(/ ([:;?!%%»])/g, '\\u00a0$1').replace(/« /g, '«\\u00a0'); }
+  function nb(s) { return esc(s).replace(/ ([:;?!%%»])/g, '\\u00a0$1').replace(/« /g, '«\\u00a0').replace(/-(?=(?:t-)?(?:ils?|elles?|on)\\b)/g, '-\\u2060'); }
   function jour(d) { var p = d.split('-'); return (+p[2] === 1 ? '1er' : +p[2]) + ' ' + MOIS[+p[1] - 1] + ' ' + p[0]; }
   function lexique(item) {
     var autres = melange(B.lex.filter(function (x) { return x.t !== item.t; })).slice(0, 3);
@@ -120,7 +121,7 @@ JS = """<script>
     var ok = item.c[item.b];
     return { genre: 'L’actu', texte: item.q, sujet: item.s || '',
              choix: melange(item.c.map(function (c) { return { l: c, ok: c === ok }; })),
-             apres: esc(item.x) + (item.l ? ' <a href="' + esc(item.l) + '">En savoir plus →</a>' : '') };
+             apres: esc(item.x) + (item.l ? ' <a href="' + esc(item.l) + '">En savoir plus</a>' : '') };
   }
   // Trois niveaux (22 décembre 2026). Aucune question ne revient pendant la visite : chaque partie prend dans ce qui reste
   // du niveau choisi, les questions du jour d'abord.
@@ -151,10 +152,9 @@ JS = """<script>
   function haut() { if (zone.getBoundingClientRect().top < 0) zone.scrollIntoView({ block: 'start' }); }
   function afficher() {
     var q = questions[k];
-    zone.innerHTML = '<p class="qz-cpt"><span>Question ' + (k + 1) + ' sur ' + questions.length + '</span><span>Score : ' + score + '</span></p>'
+    zone.innerHTML = '<p class="qz-cpt"><span>Question ' + (k + 1) + ' sur ' + questions.length + '</span><span>Score\u00a0: ' + score + '</span></p>'
       + '<div class="qz-barre" aria-hidden="true"><span style="width:' + (100 * k / questions.length) + '%%"></span></div>'
-      + '<p class="qz-genre">' + esc(q.genre) + (q.genre === 'L’actu' ? ' · ' + NOMS[niveau] : '') + '</p>'
-      + (q.sujet ? '<p class="qz-sujet">À propos de\u00a0: ' + nb(q.sujet) + '</p>' : '') + '<h2 class="qz-q" tabindex="-1">' + nb(q.texte) + '</h2>'
+      + '<p class="fl-tag">' + (q.sujet ? nb(q.sujet) : esc(q.genre)) + '</p>' + '<h2 class="qz-q" tabindex="-1">' + nb(q.texte) + '</h2>'
       + '<div class="qz-choix">' + q.choix.map(function (c, i) { return '<button type="button" class="qz-c" data-i="' + i + '">' + nb(c.l) + '</button>'; }).join('') + '</div>'
       + '<div class="qz-suite" hidden></div>';
     zone.querySelector('.qz-q').focus({ preventScroll: true }); haut();
@@ -184,7 +184,7 @@ JS = """<script>
         : '<p class="qz-plus" id="qz-rejouer" tabindex="-1">Vous avez vu toutes les questions de ce niveau. De nouvelles arrivent dans la journée.</p>')
       + choixNiveau('Changer de niveau')
       + partage(score + '/' + questions.length + ' au niveau ' + NOMS[niveau].toLowerCase())
-      + '<p class="qz-plus"><a href="glossaire.html">Le lexique</a> · <a href="archives.html">Les éditions</a></p></div>';
+      + '</div>';
     var b = document.getElementById('qz-rejouer'); b.focus({ preventScroll: true }); haut(); if (b.tagName === 'BUTTON') b.addEventListener('click', partie);
     brancherNiveaux();
     var pb = document.getElementById('qz-partager');
@@ -209,66 +209,16 @@ JS = """<script>
 })();
 </script>""" % (PAR_PARTIE, LEXIQUE_MAX, ACTU_MIN)
 
-CSS = """
-  .qz-z{ max-width:720px; scroll-margin-top:90px; }
-  .qz-z .qz-plus a{ color:var(--gold); }
-  .qz-intro p{ color:var(--paper-dim); line-height:1.55; margin:0 0 16px; }
-  .qz-go{ font:inherit; font-weight:600; font-size:.95rem; color:#14110c; background:var(--gold); border:0; border-radius:999px; padding:11px 20px; cursor:pointer; }
-  .qz-go:hover{ filter:brightness(1.08); }
-  .qz-go:focus-visible, .qz-c:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
-  .qz-cpt{ display:flex; justify-content:space-between; margin:0 0 8px; font-family:"JetBrains Mono",monospace; font-size:.7rem; letter-spacing:.06em; text-transform:uppercase; color:var(--paper-dim); }
-  .qz-barre{ height:4px; border-radius:2px; background:var(--surface-2,#1b1813); margin:0 0 22px; overflow:hidden; }
-  .qz-barre span{ display:block; height:100%; background:var(--gold); transition:width .3s; }
-  .qz-genre{ margin:0 0 6px; font-family:"JetBrains Mono",monospace; font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); }
-  .qz-q{ margin:0 0 18px; font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:1.3rem; line-height:1.35; color:var(--paper); outline:none; }
-  .qz-choix{ display:grid; gap:10px; }
-  .qz-c{ display:flex; justify-content:space-between; align-items:center; gap:12px; text-align:left; font:inherit; font-size:.95rem; line-height:1.45; color:var(--paper);
-    background:var(--surface,#16130f); border:1px solid var(--hairline,rgba(255,255,255,.12)); border-radius:12px; padding:13px 16px; cursor:pointer; }
-  .qz-c:hover:not(:disabled){ border-color:var(--gold); }
-  .qz-c:disabled{ cursor:default; opacity:.6; }
-  .qz-c.qz-bon{ opacity:1; border-color:#4caf7a; background:color-mix(in srgb,#4caf7a 14%,var(--surface,#16130f)); }
-  .qz-c.qz-faux{ opacity:1; border-color:#d9574a; background:color-mix(in srgb,#d9574a 14%,var(--surface,#16130f)); }
-  .qz-suite{ margin-top:18px; }
-  .qz-verdict{ margin:0 0 6px; font-weight:600; } .qz-verdict.ok{ color:#6fcf97; } .qz-verdict.ko{ color:#ef8a7e; }
-  .qz-plus{ margin:0 0 14px; color:var(--paper-dim); } .qz-plus a{ color:var(--gold); }
-  .qz-fin{ text-align:center; padding:10px 0 20px; }
-  .qz-score{ margin:4px 0; color:var(--paper-dim); font-family:"JetBrains Mono",monospace; }
-  .qz-score b{ font-family:"Fraunces",Georgia,serif; font-size:3.4rem; color:var(--paper); }
-  .qz-mot{ margin:0 0 18px; font-size:1.1rem; color:var(--paper); }
-  .qz-partage{ margin:24px 0 16px; }
-  .qz-sujet{ margin:0 0 8px; color:var(--paper-dim); font-size:.9rem; line-height:1.45; }
-  .qz-niv{ margin:6px 0 4px; } .qz-fin .qz-niv{ margin-top:24px; }
-  .qz-niv-b{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
-  .qz-n{ font:inherit; display:flex; flex-direction:column; gap:4px; align-items:flex-start; text-align:left; color:var(--paper); cursor:pointer;
-    background:var(--surface,#16130f); border:1px solid var(--hairline,rgba(255,255,255,.12)); border-radius:12px; padding:13px 14px; }
-  .qz-fin .qz-n{ align-items:center; text-align:center; }
-  .qz-n b{ font-family:"Fraunces",Georgia,serif; font-size:1.05rem; } .qz-n small{ color:var(--paper-dim); font-size:.8rem; line-height:1.35; }
-  .qz-n:hover:not(:disabled){ border-color:var(--gold); } .qz-n:disabled{ opacity:.45; cursor:default; }
-  .qz-n:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
-  @media (max-width:520px){ .qz-niv-b{ grid-template-columns:1fr; } .qz-n{ flex-direction:row; justify-content:space-between; align-items:baseline; } .qz-fin .qz-n{ align-items:baseline; } }
-  .qz-res{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
-  .qz-r{ font:inherit; font-family:"JetBrains Mono",monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--gold);
-    background:none; border:1px solid var(--gold); border-radius:999px; padding:8px 14px; cursor:pointer; text-decoration:none; }
-  .qz-r:hover{ background:color-mix(in srgb,var(--gold) 12%,transparent); }
-  @media (max-width:520px){ .qz-q{ font-size:1.15rem; } .qz-c{ padding:12px 14px; font-size:.92rem; } }
-"""
-
-
 def contenu(b: dict) -> str:
     donnees = json.dumps(b, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return "\n".join([
-        '<main id="contenu">',
-        '<section class="hero actu-hero"><div class="wrap">',
-        '<p class="actu-label">Jeu</p>',
-        "<h1>Le quiz de l’actualité</h1>",
-        '<p class="actu-sous">Dix questions tirées au hasard. Sans inscription.</p>',
-        "</div></section>",
-        '<section class="actu-bloc"><div class="wrap qz-z" id="quiz" aria-live="polite">',
-        '<div class="qz-intro"><p>Des questions sur les actualités importantes des derniers jours, à trois niveaux, '
-        'et quelques mots à connaître. Chaque partie tire de nouvelles questions.</p>'
+        '<main id="contenu" class="fil quiz">',
+        '<section class="hero"><div class="wrap"><h1>Le quiz de l’actualité</h1></div></section>',
+        '<div class="wrap"><div class="qz-z" id="quiz" aria-live="polite">',
+        '<div class="qz-intro"><p>Dix questions tirées au hasard sur les actualités importantes des derniers jours.</p>'
         '<div id="qz-depart"></div></div>',
         '<noscript><p>Le quiz a besoin de JavaScript.</p></noscript>',
-        "</div></section>",
+        "</div></div>",
         "</main>",
         f'<script type="application/json" id="quiz-banque">{donnees}</script>',
         JS])
@@ -281,11 +231,7 @@ def json_ld() -> str:
 
 
 def rendre_page(b: dict) -> str:
-    page = a.GABARIT.read_text(encoding="utf-8")
-    for cle, val in (("{{TITRE}}", TITRE), ("{{DESCRIPTION}}", DESCRIPTION), ("{{URL}}", URL)):
-        page = page.replace(cle, e(val))
-    page = page.replace("{{CSS_PAGE}}", a.CSS_PAGE + CSS).replace("{{JSONLD}}", json_ld())
-    return page.replace("{{CONTENU}}", contenu(b))
+    return page_journal.rendre(TITRE, DESCRIPTION, URL, contenu(b), json_ld())
 
 
 def maj_sitemap(texte_: str, jour: str) -> str:

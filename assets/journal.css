@@ -229,6 +229,79 @@ details[open]>summary .fl-ch::before,[aria-expanded=true] .fl-ch::before{content
 .lex-related-title small{display:block;font-weight:400;font-stretch:100%;font-size:15px;color:var(--gris)}
 .lex-entry:target .lex-term{text-decoration:underline;text-decoration-color:var(--trait);text-underline-offset:4px}
 
+/* ---------- La météo de l'actu ---------- */
+.md-jours{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(7,1fr);background:var(--fond);border-bottom:1px solid var(--fin)}
+.md-jours button{padding:7px 0 8px;font-size:14px;line-height:1.2;color:var(--gris)}
+.md-jours b{display:block;font-weight:700;font-stretch:75%;font-size:21px;line-height:1.1;color:var(--encre)}
+.md-jours .ici{color:var(--encre);box-shadow:inset 0 -3px var(--trait)}.md-jours .ici b{font-weight:800}
+.meteo .mh-i{display:block}.meteo .hero .wrap{padding-bottom:8px}
+#domaines{scroll-margin-top:60px}
+.md-gen{display:flex;align-items:center;gap:12px;padding:12px 0 4px;font-weight:700;font-size:19px;line-height:1.25}
+.md-gen svg{width:58px;height:58px;display:block}
+.md-gen>b{font-weight:800;font-stretch:75%;font-size:58px;line-height:1}
+.md-gen>b i,.meteo .mh-t b i{font:500 17px var(--police)!important;font-stretch:100%!important;color:var(--gris);opacity:1!important}
+.meteo .mh-t b i{font-size:14px!important}
+.md-gen small{display:block;font-weight:400;font-size:15px;color:var(--gris)}
+.md-relief{display:block;width:100%;overflow:visible;cursor:pointer}
+.md-relief text{font-family:var(--police);text-anchor:middle;fill:var(--encre)}
+.md-relief .md-rn{font-weight:800;font-stretch:75%;font-size:23px}
+.md-relief .md-rx{font-size:14px;fill:var(--gris)}.md-relief .md-rx.ici{font-weight:800;font-size:17px;fill:var(--ocre)}
+.md-t{fill:none;stroke:var(--encre);stroke-linecap:round}.md-q2{stroke:var(--gris)}.md-q3,.md-q4{stroke:var(--trait)}
+.md-col{outline:none;transition:opacity .2s}.md-col:focus-visible rect{stroke:var(--trait)}
+.md-ech{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--encre);text-align:center}
+.md-ech li{cursor:pointer;padding:7px 0 8px;font-size:14px}.md-ech svg{width:30px;height:30px;display:block;margin:auto}
+.md-ech b{font-weight:500}.md-ech .ici{box-shadow:inset 0 -3px var(--trait)}.md-ech :is(.ici,.choisi) b{font-weight:700}
+.md-regle{color:var(--gris);font-size:15px;padding-top:10px}
+#md-liste-t{font-weight:800;font-size:19px;padding:16px 0 6px}
+.cl-f{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;border-top:1px solid var(--fin);padding:10px 0;line-height:1.35}
+.cl-f svg{width:28px;height:28px;display:block;margin-top:-3px}
+.meteo .mh-t{width:100%;text-align:left;min-height:56px}
+.meteo .mh-t strong{font-weight:600;line-height:1.25}.meteo .mh-t small{display:block;font-weight:400;font-size:14px;color:var(--gris)}
+.md-l .mh-t{grid-template-columns:minmax(0,1fr) 34px 80px 46px 22px}.md-l .fl-ch{text-align:right}.md-l .mh-t:disabled{cursor:default}
+.md-detail{padding:2px 0 14px}.md-detail .fl-tag{padding-top:8px}.md-detail li{padding:6px 0;line-height:1.35}
+.cl-f a:hover,.md-detail a:hover,.th-l a:hover strong,.th-tous a:hover,.md-l .mh-t:not(:disabled):hover strong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.cl-sem{padding-top:14px;padding-bottom:10px}
+.cl-jours{display:flex;gap:30px;padding:12px 0 4px}
+.cl-jours b{display:block;font-weight:800;font-stretch:75%;font-size:40px;line-height:1.1}
+.cl-jours span{display:flex;align-items:center;gap:7px;font-size:15px}.cl-jours i{width:16px;height:4px}
+.cl-ondes{display:block;width:100%;height:auto}
+.cl-savoir{padding-bottom:20px}.cl-savoir>section+section{padding-top:18px}
+.th-tous-t{font-weight:800;font-size:19px;padding:18px 0 4px}.th-tous{columns:2;column-gap:20px}.th-tous li{break-inside:avoid;padding:6px 0;line-height:1.3}
+.cl-met>div{border-bottom:1px solid var(--fin);padding:12px 0}.cl-met dt{font-weight:700}.cl-met dd{max-width:66ch}
+
+/* ---------- Dossiers ---------- */
+.dossier .hero .dek{margin-top:8px}.dossier .mh-i{display:block}
+.dossier .fl{padding:14px 0}.dossier .fl-res{margin-top:5px;font-size:16px;color:var(--gris);max-width:62ch}.dossier .fl-src{margin-top:3px}
+.dossier .fl-src a{color:var(--encre);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--fin)}
+.dossier .mois .fl:last-child{border-color:transparent}
+.dos-sem{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;border-top:1px solid var(--fin);margin:8px 0 6px;padding:9px 0 4px;color:var(--gris);font-size:13px}
+.dos-sem svg{width:28px;height:28px;margin:4px auto 0;display:block;color:var(--encre)}.dos-sem b{display:block;margin-top:auto;font-weight:800;font-stretch:75%;font-size:19px;color:var(--encre)}
+.dos-sem li{display:flex;flex-direction:column}
+.dos-fin{color:var(--gris);font-size:14px;padding:18px 0 6px}.dos-fin a{text-decoration:underline;text-underline-offset:3px}
+.cote-l i:has(svg){display:flex;align-items:center;gap:7px;white-space:nowrap}.cote-l i svg{width:24px;height:24px;display:block;color:var(--encre)}
+.cote-l a.dos-ed{display:block;font-stretch:75%;font-weight:700;font-size:20px;line-height:1.15}.dos-ed time{display:block;font-weight:700;font-stretch:100%;font-size:14px;color:var(--ocre)}
+
+/* ---------- Quiz ---------- */
+.qz-z{scroll-margin-top:16px;padding-bottom:30px}
+.qz-intro>p{font-size:18px;padding-bottom:12px}
+.qz-genre{font-weight:800;font-stretch:75%;font-size:23px;border-bottom:1px solid var(--encre);padding:12px 0 9px}
+.qz-n{display:flex;align-items:baseline;justify-content:space-between;gap:14px;width:100%;text-align:left;border-bottom:1px solid var(--fin);padding:15px 0}
+.qz-n b{font-weight:800;font-stretch:75%;font-size:29px;line-height:1.05}.qz-n small{font-size:16px;color:var(--gris);text-align:right}.qz-n:disabled{opacity:.5;cursor:default}
+.qz-cpt{display:flex;justify-content:space-between;color:var(--gris);font-size:15px;padding-bottom:7px}
+.qz-barre{height:3px;background:var(--fin);margin-bottom:20px}.qz-barre span{display:block;height:100%;background:var(--trait);transition:width .3s}
+.qz-q{font-size:29px;line-height:1.08;outline:none;margin-bottom:14px}
+.qz-choix{border-top:1px solid var(--encre)}
+.qz-c{display:block;width:100%;text-align:left;font-size:17px;line-height:1.35;border-bottom:1px solid var(--fin);padding:14px 0}
+.qz-c:disabled{cursor:default;color:var(--gris)}
+.qz-c:is(.qz-bon,.qz-faux){color:var(--encre);font-weight:700;padding-left:14px;box-shadow:inset 4px 0 #2f8f5b}.qz-c.qz-faux{font-weight:400;box-shadow:inset 4px 0 #cf4a3c}
+.qz-suite{padding-top:16px}.qz-verdict{font-weight:800;font-stretch:75%;font-size:23px}
+.qz-plus{padding:4px 0 14px;font-size:17px;max-width:62ch}.qz-plus a{font-weight:700;text-decoration:underline;text-decoration-color:var(--trait);text-decoration-thickness:2px;text-underline-offset:4px}
+.qz-go{background:var(--encre);color:var(--fond);font-weight:700;font-size:17px;padding:13px 26px}
+.qz-score{font-size:20px;color:var(--gris);padding-top:12px}.qz-score b{font-weight:800;font-stretch:75%;font-size:76px;line-height:1;color:var(--encre)}
+.qz-mot{font-size:18px;padding:2px 0 16px}.qz-fin .qz-niv,.qz-partage{padding-top:20px}
+.qz-res{display:flex;flex-wrap:wrap;gap:0 22px;padding-top:4px}.qz-r{font-weight:600;padding:10px 0}
+.qz-n:not(:disabled):hover b,.qz-c:not(:disabled):hover,.qz-go:hover,.qz-r:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+
 /* ---------- Pages fixes : le projet, contact, mentions légales… ---------- */
 .hero .wrap{padding-top:24px;padding-bottom:22px}
 .hero h1{font-weight:800;font-size:clamp(38px,11vw,46px);line-height:1;letter-spacing:-.2px}
@@ -387,5 +460,20 @@ html.journal .pwa-install-btn{font:700 15px var(--police);letter-spacing:0;text-
   .rp .fl-a>.nw-fig img{aspect-ratio:3/2}
   .lex-entry{display:grid;grid-template-columns:292px minmax(0,1fr);column-gap:46px;padding:16px 0}
   .lex-entry>*{grid-column:2}.lex-entry>.lex-term{grid-column:1;grid-row:1/3}
+}
+@media (min-width:800px){
+  .md-jours{grid-template-columns:repeat(7,88px)}
+  .md-jours button{display:flex;align-items:baseline;gap:7px;justify-content:center;padding:11px 0 12px;font-size:16px}
+  .cote h2~h2,.meteo .cote h2{margin-top:0}
+  .cl-f{padding:11px 0}
+  .cl-sem{display:grid;grid-template-columns:292px minmax(0,1fr);column-gap:46px;padding-top:26px}
+  .cl-sem .fl-jour{grid-column:1/3}.cl-jours{flex-direction:column;gap:22px;padding-top:26px}.cl-jours b{font-size:58px}
+  .cl-ondes text{font-size:19px}
+  .meteo .cote{top:46px;padding-bottom:20px}
+  .qz-q{font-size:36px}.qz-z:has(.qz-choix){max-width:720px}
+  .qz-niv-b{display:grid;grid-template-columns:repeat(3,1fr);gap:46px;padding-top:6px}.qz-n{display:block;border:0}.qz-n b{display:block;font-size:36px}.qz-n small{display:block;text-align:left;margin-top:4px}
+  .dossier .fl-t{font-size:23px}.dossier .hero .dek{font-size:20px}
+  .th-l{display:grid;grid-template-columns:1fr 1fr;column-gap:46px}.th-tous{columns:4;column-gap:30px}
+  .cl-met>div{display:grid;grid-template-columns:292px minmax(0,1fr);column-gap:46px}
 }
 @media print{nav.topnav,.weekly-banner,.home-jeux,.share-block,.hs-actions{display:none}body{background:#fff;color:#000}}
