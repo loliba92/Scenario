@@ -77,7 +77,7 @@ def lire(url: str) -> str | None:
     return "\n".join(l for l in t.split("\n") if len(l) > 80)[:7000] or None
 
 
-def proches(titre: str, donnees: dict, maxi: int = 15) -> list[str]:
+def proches(titre: str, donnees: dict, maxi: int = 40) -> list[str]:
     """Les nouvelles récentes sur le même sujet : c'est là que se voit une question dépassée."""
     def mots(t):
         return {m for m in re.findall(r"[\w-]{4,}", t.lower()) if m not in VIDES}
@@ -87,7 +87,8 @@ def proches(titre: str, donnees: dict, maxi: int = 15) -> list[str]:
             commun = len(cles & mots(f"{it.get('titre_fr') or ''} {it.get('en_clair') or ''}"))
             if commun and it.get("titre_fr"):
                 trouve.append((commun, it.get("recent") or "", f"{it.get('recent') or jour} · {it['titre_fr']} · {it.get('en_clair') or ''}"))
-    return [t for _, _, t in sorted(trouve, key=lambda x: x[:2], reverse=True)[:maxi]]
+    lignes = [t for _, _, t in sorted(trouve, key=lambda x: x[:2], reverse=True)]
+    return list({l.split(' · ')[1]: l for l in reversed(lignes)}.values())[::-1][:maxi]      # un même titre une seule fois
 
 
 def main(argv=None) -> int:
