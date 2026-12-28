@@ -39,6 +39,7 @@ Toute modification visuelle se vérifie à l'écran avant de la livrer, pas seul
 - `index.html` garde le gabarit des éditions, inactif, dans `<template id="gabarit-editions">` : ne pas le retirer. Refaire l'accueil sans refaire d'édition : `python3 scripts/edition/refaire_accueil.py`.
 - Jamais de petite photo étirée, ni de grand vide entre deux colonnes ou sous un article (retours du propriétaire) : mesurer le blanc sous chaque texte, photos chargées, avant de montrer une image.
 - `archives.html` et `glossaire.html` sont lus par la recherche et plusieurs programmes : après toute retouche de leur structure, essayer une recherche (« retraite » doit trouver des scénarios).
+- Récap de la semaine (`hebdo/`, `scripts/hebdo/generate_weekly_recap.py`) : même présentation ; chaque sujet raconté une seule fois (photo, titre, un ou deux faits, le scénario le plus probable). Les récaps d'avant le 27 décembre 2026 gardent l'ancien style.
 - Revue de presse : seuls les articles vérifiés (`verifie`, `source_links.article_verifie`) sont publiés.
 - Nos décryptages : sur l'accueil, une carte comme les autres ; dans L'actualité, fond doré très clair, grande photo, chapeau, « Lire le décryptage » (seul bloc teinté du site). Sur les deux pages, l'actualité la plus importante vient d'abord, puis le décryptage prend sa place selon son importance (`decryptage_publication.place`).
 

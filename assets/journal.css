@@ -302,6 +302,9 @@ details[open]>summary .fl-ch::before,[aria-expanded=true] .fl-ch::before{content
 .art-mots div{border-bottom:1px solid var(--fin);padding:11px 0}.art-mots dt{font-weight:700}.art-mots dd{color:var(--gris);font-size:15px}
 .decs .fl-res{display:none}.decs .fl-grande .fl-res{display:block;margin-top:7px}
 
+/* ---------- Récap de la semaine ---------- */
+.sem .art-date{padding:0 0 8px}.sem .nw-fig img{aspect-ratio:1}
+.sem-corps{grid-column:1/3;margin-top:9px}.sem-prev{margin:8px 0 4px;font-size:16px;line-height:1.42}.sem-prev b{color:var(--ocre)}
 /* ---------- Quiz ---------- */
 .qz-z{scroll-margin-top:16px;padding-bottom:30px}
 .qz-intro>p{font-size:18px;padding-bottom:12px}
@@ -655,6 +658,9 @@ html.journal .pwa-install-btn{font:700 15px var(--police);letter-spacing:0;text-
   .suivi-photo{margin-top:6px}.mini-scenarios{grid-template-columns:repeat(3,1fr);gap:30px}
   .evolution svg{max-width:820px}.evo-axis-label{font-size:13px}.evo-pct-label{font-size:17px}.version-title{font-size:32px;max-width:26em}
   .art .hero h1{font-size:54px}.art-corps h2{font-size:30px}.art .art-date{min-height:58px;padding:22px 0 0}
+  .sem .fl-a:has(>.nw-fig){grid-template-columns:340px minmax(0,1fr);column-gap:34px;grid-template-rows:auto 1fr;padding:22px 0}
+  .sem .fl-a>.nw-fig{grid-column:1;grid-row:1/3}.sem .nw-fig img{aspect-ratio:16/9!important}
+  .sem .fl-a>.fl-txt,.sem-corps{grid-column:2}.sem-corps{margin-top:6px}
   .decs .fl-res{display:block;font-size:16px;margin-top:6px}.decs .fl-a:has(>.nw-fig){grid-template-columns:minmax(0,1fr) 292px;column-gap:46px}
   .decs .fl-grande .fl-a:has(>.nw-fig){grid-template-columns:1.2fr 1fr;column-gap:36px}.decs .fl-grande .fl-res{font-size:18px}
   .qz-q{font-size:36px}.qz-z:has(.qz-choix){max-width:720px}
