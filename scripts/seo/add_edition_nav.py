@@ -81,14 +81,11 @@ def appliquer(texte, date, dates, dossier):
     """Renvoie le texte avec le bloc à jour (ou inchangé si la page n'a pas la structure attendue)."""
     texte = BLOC.sub("", texte)
     html = bloc(date, dates, dossier)
-    journal = 'class="journal' in texte[:200]
-    if journal:   # présentation « journal » : ni flèche, ni petit libellé, et la feuille commune s'occupe du style
-        html = re.sub(r"← | →", "", html).replace('    <p class="section-label">Autres éditions</p>\n', "")
-    ancre = next((a for a in ('<section class="share-block"', '<section class="follow-block"', "<footer") if a in texte), None)
+    ancre = next((a for a in ('<section class="share-block"', "<footer") if a in texte), None)
     if not html or ancre is None:
         return texte
     texte = texte.replace(ancre, html + ancre, 1)
-    if not journal and CSS_ID not in texte and "</head>" in texte:
+    if CSS_ID not in texte and "</head>" in texte:
         texte = texte.replace("</head>", CSS + "</head>", 1)
     return texte
 

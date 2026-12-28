@@ -169,13 +169,6 @@
   var JOURNAL = document.documentElement.classList.contains("journal"), EN_VUE = 0;
   if (JOURNAL && LANG === "fr") { more.unshift({ id: "quiz", href: root + "quiz.html", label: "Le quiz" }); EN_VUE = 5; }
   ICONS.quiz = "";
-  if (JOURNAL) {   // barre du bas : cinq dessins au trait, d'une seule couleur ; les trois branches du logo désignent les scénarios
-    ICONS.home = svg('<path d="M4 11 12 4l8 7v8.5h-5.5v-6h-5v6H4z"/>');
-    ICONS.news = svg('<path d="M4 5h13v14.5H6a2 2 0 0 1-2-2zM17 9h3v8.5a2 2 0 0 1-2 2h-1"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/>');
-    ICONS.archives = svg('<path d="M12 20.5V4.5M12 14.5 5 7.5M12 14.5l7-7"/><path d="M9.4 6.8 12 4.2l2.6 2.6M5 11V7.3h3.7M19 11V7.3h-3.7"/>');
-    ICONS.climate = svg('<path d="M8 19.5h9a3.7 3.7 0 0 0 .5-7.4A5.3 5.3 0 0 0 7.3 13 3.3 3.3 0 0 0 8 19.5z"/><path d="M5.2 11.2a4 4 0 0 1 5.6-4.7M8.6 2.5v1.2M3.4 4.6l.9.9M1.8 9.9H3M13.6 4.8l-.8.8"/>');
-    ICONS.more = svg('<path d="M4 7h16M4 12h16M4 17h16"/>');
-  }
 
   var css =
     (SIGNAUX ? "" : "nav.topnav a[href$='a-venir.html']{display:none!important}") +   // éditions passées : leur fichier ne change pas

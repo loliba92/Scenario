@@ -1587,11 +1587,12 @@ def build_home_hero():
 </section>"""
 
 
-HOME_H1 = "L'actualité expliquée simplement, et ce qui peut arriver ensuite."
+HOME_H1 = "Scénario\u00a0: l'actualité du jour"
 
 
 def build_home_h1():
-    """Accueil FR : l'unique <h1> de la page, sur une ligne (le grand bloc de slogans a été retiré le 9 décembre 2026)."""
+    """Accueil FR : l'unique <h1> de la page, lu par les moteurs et les lecteurs d'écran mais
+    pas affiché (phrase de présentation retirée à la demande du propriétaire le 28 décembre 2026)."""
     return f'<section class="home-h1" aria-label="Présentation"><div class="wrap"><h1>{HOME_H1}</h1></div></section>'
 
 
@@ -1805,6 +1806,7 @@ def assemble_home_page(shell, date_str, edition_number, repo_root, today_entry=N
     if editorial:      # la présentation « journal » ; celle des éditions reste dans la page, inactive (voir extract_shell)
         milieu = "\n\n".join(x for x in (build_home_h1(), featured, dernier_suivi, also_today, cards) if x)
         masthead = re.sub(r"(?<=Édition du )(.*?)(?=N°)", lambda m: m.group(1).replace(" ", "\u00a0"), masthead, count=1)      # la date ne se coupe pas
+        masthead = masthead.replace("Édition du ", "", 1)      # accueil : la date et le numéro suffisent
         tete = f'{tete_journal()}\n<template id="gabarit-editions">\n{shell["head_static"]}\n{shell["style_block"]}\n</template>'
     else:
         milieu = "\n\n".join(x for x in (featured, dernier_suivi, hero, also_today, cards) if x)

@@ -36,11 +36,6 @@ jobs:
           FAILED=0
           for f in index.html archives/*.html; do
             [ -f "$f" ] || continue
-            # Présentation « journal » : le style est dans la feuille commune, plus dans la page.
-            if grep -q 'assets/journal\.css' "$f"; then
-              [ -s assets/journal.css ] || { echo "::error file=$f::Feuille commune assets/journal.css absente ou vide"; FAILED=1; }
-              continue
-            fi
             if ! grep -q '<style' "$f"; then
               echo "::error file=$f::Aucune balise <style — page probablement sans CSS (voir incident du 26 septembre 2026, docs/ARCHITECTURE.md)"
               FAILED=1
