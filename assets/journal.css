@@ -362,6 +362,18 @@ details[open]>summary .fl-ch::before,[aria-expanded=true] .fl-ch::before{content
 .channel-buttons{margin-top:6px}
 .follow-block .wrap::before{content:"";display:block;border-top:3px solid var(--encre);margin-bottom:12px}
 .follow-block-label{display:none}
+/* Nous suivre : le logo de chaque service devant son nom (propriétaire, 28 décembre 2026), dans la couleur du texte. */
+:is(.follow-block-row,.channel-buttons,.share-row,.share-cafe)>:is(a,button){display:flex;align-items:center;gap:7px;white-space:nowrap}
+:is(.follow-block-row,.channel-buttons,.share-row,.share-cafe)>:is(a,button)::before{content:"";flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
+:is(.follow-block-row,.channel-buttons,.share-row,.share-cafe)>a[href*="facebook.com"]{--ico:url(reseaux/facebook.svg)}
+:is(.follow-block-row,.channel-buttons,.share-row,.share-cafe)>a[href*="instagram.com"]{--ico:url(reseaux/instagram.svg)}
+:is(.follow-block-row,.channel-buttons,.share-row,.share-cafe)>a[href*="threads.com"]{--ico:url(reseaux/threads.svg)}
+:is(.follow-block-row,.channel-buttons,.share-row,.share-cafe)>a[href*="spotify.com"]{--ico:url(reseaux/spotify.svg)}
+:is(.follow-block-row,.channel-buttons,.share-row,.share-cafe)>a[href*="google.com/preferences"]{--ico:url(reseaux/google.svg)}
+:is(.follow-block-row,.channel-buttons,.share-row,.share-cafe)>a[href*="newsletter.html"]{--ico:url(reseaux/lettre.svg)}
+:is(.follow-block-row,.channel-buttons,.share-row,.share-cafe)>a[href*="buymeacoffee"]{--ico:url(reseaux/cafe.svg)}
+:is(.follow-block-row,.channel-buttons,.share-row,.share-cafe)>.onesignal-subscribe-btn{--ico:url(reseaux/cloche.svg)}
+@media (max-width:599px){.follow-block-row{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:0 10px}.follow-block-row>:nth-child(7){grid-column:1/-1}.share-reseaux{display:grid;grid-template-columns:1fr 1fr}}
 footer>.wrap{padding-bottom:26px}
 footer>.wrap::before{content:"";display:block;border-top:1px solid var(--fin);margin:10px 0 14px}
 footer:has(.footer-bottom)>.wrap::before{display:none}
