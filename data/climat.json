@@ -841,9 +841,9 @@
    "variation": 2
   },
   "2026-12-28": {
-   "score": 25,
+   "score": 24,
    "etiquette": "Inquiétant",
-   "nb": 59,
+   "nb": 58,
    "cote": "off",
    "facteurs": [
     {
@@ -854,25 +854,25 @@
      "part": 6
     },
     {
-     "id": "le-cameroun-sidere-apres-la-bousculade-meurtriere-lors-d-un-",
-     "titre": "Au Cameroun, une bousculade avant un concert fait au moins 20 morts",
+     "id": "radomir-sai-i-le-nationaliste-orthodoxe-porte-a-la-presidenc",
+     "titre": "Serbie : un professeur de chimie sans expérience politique est élu président",
      "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 5
+     "facteur": "boycott",
+     "part": 6
     },
     {
-     "id": "radomir-sai-i-le-nationaliste-orthodoxe-porte-a-la-presidenc",
-     "titre": "Serbie : le candidat soutenu par les étudiants donné favori de l'élection présidentielle",
-     "sens": "n",
+     "id": "no-colonoscopy-needed-new-stool-test-detects-90-of-colorecta",
+     "titre": "Un test sur les selles détecte 90 % des cancers colorectaux, selon une étude",
+     "sens": "on",
      "facteur": "avis du modèle",
-     "part": 6
+     "part": 0
     }
    ],
    "cotes": {
     "off": [
      "Le Hezbollah promet de poursuivre le combat au Liban après la mort de son commandant tué par Israël",
-     "Au Cameroun, une bousculade avant un concert fait au moins 20 morts",
-     "Nigeria : au moins 20 femmes meurent dans une bousculade lors d'une distribution alimentaire de Noël"
+     "Serbie : un professeur de chimie sans expérience politique est élu président",
+     "Au Cameroun, une bousculade avant un concert fait au moins 20 morts"
     ],
     "on": [
      "Un test sur les selles détecte 90 % des cancers colorectaux, selon une étude",
@@ -880,16 +880,16 @@
     ]
    },
    "sur": 10,
-   "inquietent": 43,
+   "inquietent": 44,
    "rassurent": 2,
    "temps": [
     17,
-    26,
-    14,
+    27,
+    12,
     2,
     0
    ],
-   "variation": -3
+   "variation": -4
   }
  }
 }
