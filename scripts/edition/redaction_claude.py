@@ -27,20 +27,25 @@ _ferme = [False]                      # après un refus ou une panne, le reste d
 
 
 def ecrire(prompt: str):
-    """(texte de la réponse, usage), ou None s'il faut passer par OpenRouter. Ne lève jamais."""
+    """(texte de la réponse, usage), ou None s'il faut passer par OpenRouter. Ne lève jamais, sauf en essai (SANS_SECOURS)."""
     if _ferme[0] or not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN", "").strip():
         return None
     try:
         part = rc.fenetres(rc.claude("Réponds seulement : OK", rc.MODELE_SONDE, "--tools", "", delai=120))
-        if not dossier.peut_relire(*part, dt.datetime.now(dossier.PARIS))[0]:
-            raise RuntimeError("le forfait est à préserver")
+        ok, motif = dossier.peut_relire(*part, dt.datetime.now(dossier.PARIS))
+        if not ok:      # la limite atteinte, jamais le chiffre : le journal est public
+            raise RuntimeError("part du forfait illisible" if "illisible" in motif else
+                               "forfait à préserver (limite des cinq heures)" if "cinq heures" in motif else "forfait à préserver (limite de la semaine)")
         fin = next(e for e in reversed(rc.claude(prompt + FRANCAIS, rc.MODELE, "--tools", "")) if e.get("type") == "result")
         texte = str(fin.get("result") or "")
         if not texte.strip():
             raise RuntimeError("réponse vide")
     except (RuntimeError, OSError, subprocess.TimeoutExpired) as err:
         _ferme[0] = True
-        print(f"::warning::Édition écrite par OpenRouter : {str(err)[:200] if isinstance(err, RuntimeError) else type(err).__name__}", flush=True)
+        motif = str(err)[:200] if isinstance(err, RuntimeError) else type(err).__name__
+        if os.environ.get("SANS_SECOURS"):      # essai : inutile de payer OpenRouter pour un texte qu'on ne cherche pas
+            raise SystemExit(f"::error::Claude n'a pas écrit : {motif}") from None
+        print(f"::warning::Édition écrite par OpenRouter : {motif}", flush=True)
         return None
     u = fin.get("usage") or {}
     print("[edition] écrit par Claude, sur le forfait", flush=True)
