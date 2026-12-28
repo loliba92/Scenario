@@ -326,6 +326,61 @@ def aggregate_per_day(payload):
     return dict(per_day)
 
 
+CLIC_RE = re.compile(r"^/?clic-presse/([a-z0-9.-]+)$")
+ACTUALITE_RE = re.compile(r"^/actualite(?:\.html)?(?:\?.*)?$")
+CLICS_DEBUT, CLICS_FIN = "<!-- clics-presse -->", "<!-- /clics-presse -->"
+CLICS_DEPUIS = "2026-12-28"          # mise en service d'assets/clics-presse.js
+
+
+def aggregate_clics(payload, aujourdhui):
+    """Clics de la page L'actualité vers chaque journal : [(site, 30 derniers jours, total)], du plus au moins cliqué, puis les vues de la page
+    sur les mêmes jours. Ces événements n'entrent jamais dans les lectures d'éditions (PATH_RE)."""
+    borne = max(CLICS_DEPUIS, (aujourdhui - timedelta(days=29)).isoformat())
+    recent, total, vues = defaultdict(int), defaultdict(int), 0
+    for hit in payload.get("hits", []):
+        chemin = hit.get("path", "")
+        clic = CLIC_RE.match(chemin)
+        for s in hit.get("stats", []):
+            n, jour = s.get("daily", 0), s.get("day", "")
+            if clic:
+                total[clic.group(1)] += n
+                recent[clic.group(1)] += n if jour >= borne else 0
+            elif ACTUALITE_RE.match(chemin) and jour >= borne:
+                vues += n
+    return sorted(((s, recent[s], n) for s, n in total.items() if n), key=lambda x: (-x[2], x[0])), vues
+
+
+def bloc_clics(clics, vues):
+    """La section « Lecteurs envoyés aux journaux » du tableau de bord privé : une barre par journal, sa part, 30 jours et total."""
+    recent, total = sum(c[1] for c in clics), sum(c[2] for c in clics)
+    if clics:
+        lignes = "".join(
+            f'<tr><td>{html.escape(s)}<span class="clics-barre" style="width:{max(2, round(n / clics[0][2] * 100))}%"></span></td>'
+            f'<td>{round(n / total * 100)} %</td><td>{r}</td><td>{n}</td></tr>' for s, r, n in clics[:15])
+        reste = clics[15:]
+        if reste:
+            n = sum(c[2] for c in reste)
+            lignes += f'<tr><td>Autres ({len(reste)})</td><td>{round(n / total * 100)} %</td><td>{sum(c[1] for c in reste)}</td><td>{n}</td></tr>'
+        corps = ('<table class="clics-table"><thead><tr><th>Journal</th><th>Part</th><th>30 jours</th><th>Total</th></tr></thead><tbody>'
+                 f'{lignes}<tr class="clics-tous"><td>Tous les journaux</td><td>100 %</td><td>{recent}</td><td>{total}</td></tr></tbody></table>')
+    else:
+        corps = '<p class="kpi-sub">Aucun clic relevé pour le moment.</p>'
+    depuis = f"Clics depuis L'actualité, comptés depuis le {fmt_long(date.fromisoformat(CLICS_DEPUIS))}."
+    return (f'{CLICS_DEBUT}\n    <details class="chart-box dsec"><summary><span class="dsec-t">Lecteurs envoyés aux journaux</span>'
+            f'<span class="dsec-f" aria-hidden="true"></span></summary><div class="dsec-body">\n      {corps}\n'
+            f'      <p class="kpi-sub">{depuis} Sur les 30 derniers jours au plus : {recent} clic{"s" if recent > 1 else ""} '
+            f'pour {vues} visite{"s" if vues > 1 else ""} de la page.</p>\n    </div></details>\n    {CLICS_FIN}')
+
+
+def update_clics(payload, aujourdhui):
+    texte = DASHBOARD.read_text(encoding="utf-8")
+    if CLICS_DEBUT not in texte or CLICS_FIN not in texte:
+        print("[audience] avertissement : repères clics-presse absents du tableau de bord.", file=sys.stderr)
+        return
+    avant, reste = texte.split(CLICS_DEBUT, 1)
+    DASHBOARD.write_text(avant + bloc_clics(*aggregate_clics(payload, aujourdhui)) + reste.split(CLICS_FIN, 1)[1], encoding="utf-8")
+
+
 def build_cumulative(per_day, start_iso, end_date):
     start = date.fromisoformat(start_iso)
     series = []
@@ -1112,6 +1167,7 @@ def main():
 
     update_le_projet(cumulative, x_labels, y_max, kpis, end_date)
     update_dashboard(cumulative, weekly, kpis, end_date, agenda_cards, agenda_later, priority_line, autonomy_rows, openrouter, cost_yesterday, cost_today)
+    update_clics(payload, end_date)
     check_js_syntax(LE_PROJET)
     check_js_syntax(DASHBOARD)
 
