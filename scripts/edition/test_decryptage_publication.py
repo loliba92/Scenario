@@ -181,5 +181,18 @@ class ArticleDuSujetTest(unittest.TestCase):
         self.assertIsNone(f(titre="SpaceX reconnaît avoir limité Starlink en Ukraine", date="2026-11-01"))
 
 
+class PlaceSelonImportance(unittest.TestCase):
+    def test_rang(self):
+        d = {"sujet": "x", "sujet_titre": "", "jour": "2026-12-28", "liens": ["u"]}
+        n = lambda k: {"id": str(k), "note": k, "titre": "", "liens": []}
+        sur = lambda k: [{"id": "x", "note": k, "titre": "", "liens": []}]
+        une = [n(5), n(4), n(2), n(4)]
+        self.assertEqual(p.place(d, une, sur(4)), 2)
+        self.assertEqual(p.place(d, une, sur(5)), 1)       # jamais devant la première actualité
+        self.assertEqual(p.place(d, [n(3), n(3)], sur(5)), 1)
+        self.assertEqual(p.place(d, une, sur(1)), 4)
+        self.assertEqual(p.place(d, une, []), 2)
+
+
 if __name__ == "__main__":
     unittest.main()

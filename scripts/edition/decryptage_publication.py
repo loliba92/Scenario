@@ -65,6 +65,13 @@ def article_du_sujet(it: dict, publies: list[dict]) -> dict | None:
     return None
 
 
+def place(d: dict, items: list[dict], toutes: list[dict]) -> int:
+    """Le rang de notre article parmi `items`, selon son importance : la meilleure note des nouvelles qui parlent du même sujet (3 à défaut).
+    Jamais avant la première actualité, puis juste avant la première nouvelle moins importante que lui (propriétaire, 28 décembre 2026)."""
+    note = max((x.get("note") or 0 for x in toutes if article_du_sujet(x, [d])), default=0) or 3
+    return next((k for k, it in enumerate(items) if k and (it.get("note") or 0) < note), len(items))
+
+
 def alertes_du_jour(jour: str, racine: Path = RACINE) -> list[dict]:
     """Les pannes du dernier essai, pour le tableau de bord (un article refusé par le contrôle n'est pas une panne)."""
     try:
