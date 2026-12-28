@@ -32,6 +32,7 @@ import os
 import re
 import sys
 import unicodedata
+import urllib.parse
 from pathlib import Path
 
 import alertes_pipeline
@@ -2276,10 +2277,29 @@ MEDIAS_DE_REFERENCE = ["le monde", "libération", "liberation", "le figaro", "fr
                        "new york times", "reuters", "afp", "le parisien", "la croix", "courrier international", "euronews", "politico", "financial times"]
 
 
+# Sites dont une partie au moins des articles est réservée aux abonnés (le site le déclare dans ses pages, ou c'est connu de tous).
+# Relevé du 28 décembre 2026 : le propriétaire ne veut plus envoyer les lecteurs dans un cul-de-sac. À compléter ici, par nom de domaine.
+PAYANTS = frozenset("""
+    lemonde.fr liberation.fr lefigaro.fr mediapart.fr lesechos.fr leparisien.fr lepoint.fr lexpress.fr nouvelobs.com challenges.fr marianne.net
+    courrierinternational.com telerama.fr ouest-france.fr sudouest.fr ladepeche.fr lavoixdunord.fr la-croix.com humanite.fr latribune.fr lopinion.fr
+    lequipe.fr alternatives-economiques.fr arretsurimages.net lesjours.fr monde-diplomatique.fr ledevoir.com lalibre.be lesoir.be letemps.ch
+    nytimes.com washingtonpost.com wsj.com ft.com economist.com bloomberg.com theatlantic.com newyorker.com wired.com theverge.com businessinsider.com
+    foreignpolicy.com foreignaffairs.com thediplomat.com scmp.com thehindu.com japantimes.co.jp haaretz.com theglobeandmail.com smh.com.au thetimes.com
+    telegraph.co.uk newscientist.com scientificamerican.com technologyreview.com nature.com science.org rollingstone.com hollywoodreporter.com marketwatch.com
+""".split())
+
+
+def payant(lien: dict) -> bool:
+    """Le lien mène à un site qui réserve des articles à ses abonnés."""
+    hote = (urllib.parse.urlsplit(lien.get("url") or "").hostname or "").lower()
+    return any(hote == d or hote.endswith("." + d) for d in PAYANTS)
+
+
 def lien_principal(uniques: list[dict]) -> dict:
-    """Le lien mis en avant : un média français d'abord (de référence s'il y en a un), sinon un média de référence, sinon le premier."""
+    """Le lien mis en avant : un média français en accès libre d'abord, puis un média français payant, puis un média étranger (libre, puis payant).
+    Dans chaque groupe, un média de référence passe devant."""
     francais = [l for l in uniques if est_francophone(l.get("source"))]
-    for groupe in (francais, uniques):
+    for groupe in ([l for l in francais if not payant(l)], francais, [l for l in uniques if not payant(l)], uniques):
         for ref in MEDIAS_DE_REFERENCE:
             for l in groupe:
                 if (l.get("source") or "").lower().startswith(ref):
@@ -2876,7 +2896,7 @@ def titre_sans_piege(titre: str) -> str:
     return f"Fin de {'l’alerte' if m[1] == 'Alerte' else 'la vigilance'}{m[2]}{re.sub(r' (?:face à|malgré|après) .*', '', m[3])}"
 
 
-LIBRES = ("France Info", "France 24", "RFI", "Radio-Canada", "20 Minutes", "RTS", "RTBF")       # articles en accès libre, cités d'abord
+ABONNES = '<span class="fl-abo">Article parfois réservé aux abonnés</span>'
 PLUS = '<span class="fl-ch" aria-hidden="true"></span>'        # « + » ou « − », dessiné par la feuille de style
 RUBRIQUES = (("france", "France"), ("monde", "Monde"), ("politique-institutions", "Politique"), ("economie-entreprises", "Économie"), ("societe", "Société"),
              ("sciences-environnement", "Sciences"), ("tech-numerique", "Tech"), ("culture-divertissement", "Culture"), ("sport", "Sport"))
@@ -2930,7 +2950,7 @@ def langue_source(source: str, avant: str) -> str:
 
 def aussi_sur(liens: list[dict]) -> str:
     """Les autres médias : en français d'abord, puis en anglais."""
-    tries = sorted(liens, key=lambda l: l.get("source") not in LIBRES)
+    tries = sorted(liens, key=payant)
     noms = lambda fr: ", ".join(f'<a href="{e(l["url"])}" target="_blank" rel="noopener noreferrer">{e(l["source"])}</a>'
                                 for l in tries if l.get("source") and est_francophone(l["source"]) == fr)
     fr, en = noms(True), noms(False)
@@ -2967,10 +2987,10 @@ def carte_fil(it: dict, aujourdhui: dt.date, grande: bool = False) -> str:
         return f'{tete}<a class="fl-a" href="{e(l["url"])}" aria-label="{e(titre)}, l’édition de Scénario">{texte("")}</a></article>'
     if not deplie:
         return (f'{tete}<a class="fl-a" href="{e(l["url"])}" target="_blank" rel="noopener noreferrer" aria-label="{e(titre)}, sur {e(source)} (nouvel onglet)">'
-                + texte(langue_source(source, " · ")) + "</a></article>")
+                + texte(langue_source(source, " · ") + (" · parfois réservé aux abonnés" if payant(l) else "")) + "</a></article>")
     scenario = boite_scenario(c["date"], liee=True) if c["etat"] in ("traite", "deja", "ancien") and c.get("date") else ""
     return (f'{tete}<details><summary class="fl-a">{texte(PLUS)}</summary><div class="fl-d"><p class="fl-res">{typo(it["en_clair"])}</p>{scenario}'
-            f'<p class="fl-lire"><a href="{e(l["url"])}" target="_blank" rel="noopener noreferrer" aria-label="Lire sur {e(source)}{langue_source(source, ", ")} (nouvel onglet)">Lire sur {e(source)}{langue_source(source, ", ")}</a></p>'
+            f'<p class="fl-lire"><a href="{e(l["url"])}" target="_blank" rel="noopener noreferrer" aria-label="Lire sur {e(source)}{langue_source(source, ", ")} (nouvel onglet)">Lire sur {e(source)}{langue_source(source, ", ")}</a>{ABONNES if payant(l) else ""}</p>'
             + aussi_sur([x for x in uniques if x is not l])
             + "</div></details></article>")
 

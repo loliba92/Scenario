@@ -404,11 +404,13 @@ class RenduTest(unittest.TestCase):
         self.assertIn('class="fl-a" href="' + it["liens"][0]["url"], brute)
 
     def test_autres_medias_et_langue(self):
-        lien = lambda s: {"source": s, "url": "https://exemple.fr/" + s.replace(" ", "-")}
-        it = dict(self.donnees()["jours"]["2026-12-06"][0], liens=[lien(s) for s in ("Libération", "BBC News", "France Info", "Le Monde")])
+        sites = {"Libération": "liberation.fr", "Le Monde": "lemonde.fr", "France Info": "franceinfo.fr", "20 Minutes": "20minutes.fr", "BBC News": "bbc.co.uk"}
+        lien = lambda s: {"source": s, "url": f"https://www.{sites[s]}/article"}
+        it = dict(self.donnees()["jours"]["2026-12-06"][0], liens=[lien(s) for s in ("Libération", "BBC News", "France Info", "Le Monde", "20 Minutes")])
         carte = a.carte_fil(it, a.dt.date(2026, 12, 6))
         ligne = re.sub(r"<.*?>", "", carte[carte.index('class="fl-aussi">'):])
-        self.assertIn("Aussi\u00a0: France Info, ", ligne)                              # l'accès libre d'abord
+        self.assertIn("Lire sur France Info</a></p>", carte)                           # l'accès libre d'abord, sans mention d'abonnement
+        self.assertIn("Aussi\u00a0: 20 Minutes, Libération, Le Monde", ligne)
         self.assertIn("; en anglais\u00a0: BBC News", ligne)
         seul = a.carte_fil(dict(it, liens=[lien("BBC News")]), a.dt.date(2026, 12, 6))
         self.assertIn("Lire sur BBC News, en anglais", seul)
@@ -1032,6 +1034,15 @@ class PiedDeCarteTest(unittest.TestCase):
         liens = [{"source": "Toute l'Europe", "url": "https://a"}, {"source": "Libération", "url": "https://b"}, {"source": "Le Monde", "url": "https://c"}]
         self.assertEqual(a.lien_principal(liens)["source"], "Le Monde")
         self.assertEqual(a.lien_principal([{"source": "Inconnu", "url": "https://z"}])["source"], "Inconnu")
+
+    def test_acces_libre_avant_payant(self):
+        monde, info = {"source": "Le Monde", "url": "https://www.lemonde.fr/x"}, {"source": "France Info", "url": "https://www.franceinfo.fr/x"}
+        bbc = {"source": "BBC", "url": "https://www.bbc.co.uk/x"}
+        self.assertEqual(a.lien_principal([monde, bbc, info])["source"], "France Info")
+        self.assertEqual(a.lien_principal([bbc, monde])["source"], "Le Monde")            # en français, même payant : signalé au lecteur
+        self.assertEqual(a.lien_principal([{"source": "New York Times", "url": "https://www.nytimes.com/x"}, bbc])["source"], "BBC")
+        self.assertTrue(a.payant(monde))
+        self.assertFalse(a.payant({"source": "?", "url": "https://pas-lemonde.fr/x"}))
 
     def test_anciennete(self):
         auj = dt.date(2026, 12, 10)
