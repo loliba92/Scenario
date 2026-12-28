@@ -45,6 +45,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 VEILLE = ROOT / "data" / "veille-candidats.json"
 HISTORIQUE = ROOT / "data" / "actualite.json"
 GABARIT = Path(__file__).with_name("actualite_gabarit.html")
+GABARIT_FIL = Path(__file__).with_name("actualite_gabarit_journal.html")          # la page L\'actualité seule ; les autres pages gardent GABARIT
 SORTIE = ROOT / "actualite.html"
 SITEMAP = ROOT / "sitemap.xml"
 URL = "https://lesscenarios.fr/actualite.html"
@@ -2876,7 +2877,7 @@ def titre_sans_piege(titre: str) -> str:
 
 
 LIBRES = ("France Info", "France 24", "RFI", "Radio-Canada", "20 Minutes", "RTS", "RTBF")       # articles en accès libre, cités d'abord
-CHEVRON = '<svg class="fl-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
+PLUS = '<span class="fl-ch" aria-hidden="true"></span>'        # « + » ou « − », dessiné par la feuille de style
 RUBRIQUES = (("france", "France"), ("monde", "Monde"), ("politique-institutions", "Politique"), ("economie-entreprises", "Économie"), ("societe", "Société"),
              ("sciences-environnement", "Sciences"), ("tech-numerique", "Tech"), ("culture-divertissement", "Culture"), ("sport", "Sport"))
 
@@ -2909,6 +2910,17 @@ def boite_scenario(date: str, prefixe: str = "", liee: bool = False, racine: Pat
     return (f'<a class="ap" href="{prefixe}archives/{e(date)}.html"><span class="ap-l">{"Et après\u00a0? " if liee else ""}Notre scénario du {e(date_sans_annee(date))}</span>'
             f'<b>{typo(x["titre"])}</b>'
             + (f'<span class="ap-q">{typo(x["question"])}</span><span class="ap-r">Notre réponse\u00a0: <i>{e(r["mot"])}, à {r["pct"]}\u00a0%</i></span>' if r else "") + "</a>")
+
+
+def scenario_du_jour(date: str) -> str:
+    """À côté du fil (dessous sur téléphone) : la dernière édition, sa question et sa réponse dessinée, comme sur l'accueil."""
+    x = lire_edition(date) if date else None
+    if not x:
+        return '<a class="suite" href="archives.html">Lire les scénarios</a>'
+    import build_html
+    r, lien, mots = x["reponse"], f"archives/{e(date)}.html", build_html.mots_entiers
+    return (f'<h2>Notre scénario du {e(date_sans_annee(date))}</h2><h3 class="ff-t"><a href="{lien}">{mots(typo(x["titre"]))}</a></h3>'
+            + (f'<p>{mots(typo(x["question"]))}</p>{build_html.eventail(r)}' if r else "") + f'<a class="suite" href="{lien}">Lire le scénario</a>')
 
 
 def langue_source(source: str, avant: str) -> str:
@@ -2944,22 +2956,23 @@ def carte_fil(it: dict, aujourdhui: dt.date, grande: bool = False) -> str:
     theme = f' data-theme="{themes.slug(it["theme"])}"' if it.get("theme") else ""
     autres = len(uniques) - 1
     fig = photo(it, c, alt=titre)
+    # Sans photo, le titre reste seul ; une photo qui ne se charge pas disparaît avec sa légende.
+    fig = "" if "<img" not in fig else re.sub(r'onerror="[^"]*"', 'onerror="this.parentNode.remove()"', re.sub(r'<span class="nw-repli".*?</span>', "", fig, flags=re.S))
     deplie = bool(it.get("en_clair")) and not l.get("interne")
     ligne = (f'<p class="fl-src"><b>{e(source)}</b>' + (f'<span class="fl-plus"> et {autres}\u00a0autre{"s" if autres > 1 else ""}</span>' if autres else ""))
-    texte = lambda fin: f'{fig}<div class="fl-txt"><h3 class="fl-t">{typo(guillemets(titre))}</h3>{ligne}{fin}</p></div>'
+    texte = lambda fin: f'{fig}<div class="fl-txt"><p class="fl-tag">{e(nom_domaine(it))}</p><h3 class="fl-t">{typo(guillemets(titre))}</h3>{ligne}{fin}</p></div>'
     tete = (f'<article class="fl{" fl-grande" if grande else ""}" id="n-{e(it["id"])}" data-date="{e(date_de(it))}"{theme} '
             f'data-rub="{"france" if zone_de(it) == "france" else "monde"} {e(it["domaine"])}">')
     if l.get("interne"):
         return f'{tete}<a class="fl-a" href="{e(l["url"])}" aria-label="{e(titre)}, l’édition de Scénario">{texte("")}</a></article>'
     if not deplie:
         return (f'{tete}<a class="fl-a" href="{e(l["url"])}" target="_blank" rel="noopener noreferrer" aria-label="{e(titre)}, sur {e(source)} (nouvel onglet)">'
-                + texte(langue_source(source, " · ") + "\u00a0↗") + "</a></article>")
+                + texte(langue_source(source, " · ")) + "</a></article>")
     scenario = boite_scenario(c["date"], liee=True) if c["etat"] in ("traite", "deja", "ancien") and c.get("date") else ""
-    credit = re.search(r"<figcaption>(.*?)</figcaption>", fig, re.S)
-    return (f'{tete}<details><summary class="fl-a">{texte(CHEVRON)}</summary><div class="fl-d"><p class="fl-res">{typo(it["en_clair"])}</p>{scenario}'
-            f'<p class="fl-lire"><a href="{e(l["url"])}" target="_blank" rel="noopener noreferrer" aria-label="Lire sur {e(source)}{langue_source(source, ", ")} (nouvel onglet)">Lire sur {e(source)}{langue_source(source, ", ")}\u00a0↗</a></p>'
+    return (f'{tete}<details><summary class="fl-a">{texte(PLUS)}</summary><div class="fl-d"><p class="fl-res">{typo(it["en_clair"])}</p>{scenario}'
+            f'<p class="fl-lire"><a href="{e(l["url"])}" target="_blank" rel="noopener noreferrer" aria-label="Lire sur {e(source)}{langue_source(source, ", ")} (nouvel onglet)">Lire sur {e(source)}{langue_source(source, ", ")}</a></p>'
             + aussi_sur([x for x in uniques if x is not l])
-            + (f'<p class="fl-cr">{credit[1]}</p>' if credit and not grande else "") + "</div></details></article>")
+            + "</div></details></article>")
 
 
 def entete_jour(jour: str, histo: dict) -> str:
@@ -2967,8 +2980,9 @@ def entete_jour(jour: str, histo: dict) -> str:
     k = (histo.get("jours") or {}).get(jour)
     meteo = ""
     if k and k.get("score") is not None:
+        import climat_page
         ico, titre, _ = climat.meteo(k["score"])
-        meteo = f'<a class="fl-meteo" href="climat.html"><span aria-hidden="true">{climat.icone(ico)}</span> {e(titre)}</a>'
+        meteo = f'<a class="fl-meteo" href="climat.html"><span aria-hidden="true">{climat_page.dessin_temps(ico)}</span>{e(titre)}</a>'
     return f'<h2 class="fl-jour"><span class="fl-jour-d">{e(jour_long(d)[0].upper() + jour_long(d)[1:])}</span>{meteo}</h2>'
 
 
@@ -2981,10 +2995,9 @@ def carte_maison(d: dict) -> str:
     except (OSError, TypeError):
         lecture = "À lire "
     return (f'<article class="fl fl-maison" id="n-dc-{e(d["nom"])}" data-date="{e(d["jour"])}"{theme} data-rub="{rub}">'
-            '<p class="fl-sign">Notre décryptage</p>'
             f'<a class="fl-a" href="{e(d["chemin"])}"><figure class="nw-fig"><img src="{e(d["image"])}" alt="{e(d["titre"])}" loading="lazy" decoding="async">'
             f'<figcaption>Photo&nbsp;: {e(d["credit"])} / Pexels</figcaption></figure>'
-            f'<div class="fl-txt"><h3 class="fl-t">{typo(guillemets(d["titre"]))}</h3><p class="fl-src">{lecture}sur Scénario</p></div></a></article>')
+            f'<div class="fl-txt"><p class="fl-tag">Notre décryptage</p><h3 class="fl-t">{typo(guillemets(d["titre"]))}</h3><p class="fl-src">{lecture}sur Scénario</p></div></a></article>')
 
 
 def carte_maison_lecteur(d: dict) -> str:
@@ -3019,8 +3032,8 @@ def rendre_fil(donnees: dict, histo_climat: dict | None = None) -> str:
     presentes = {r for x in re.findall(r' data-rub="([^"]*)"', "".join(h)) for r in x.split()}
     h.insert(0, '<main id="contenu" class="fil"><section class="hero actu-hero"><div class="wrap"><div class="fil-tete"><h1>L\'actualité</h1>'
              + choix_rubrique(presentes) + '</div></div></section>\n'
-             '<div class="wrap fil-z"><p class="fil-theme" id="fil-theme" hidden>Thème : <strong></strong> <a href="actualite.html">Tout afficher</a></p>')
-    h.append('<div class="fil-fin">' + (boite_scenario(derniere_edition(donnees["genere_le"][:10])) or '<a href="archives.html">Lire les scénarios</a>') + "</div></div></main>")
+             '<div class="wrap fil-z"><p class="fil-theme" id="fil-theme" hidden>Thème : <strong></strong> <a href="actualite.html">Tout afficher</a></p><div class="fil-liste">')
+    h.append('</div><aside class="fil-fin">' + scenario_du_jour(derniere_edition(donnees["genere_le"][:10])) + "</aside></div></main>")
     h.append(source_rembobine(donnees))
     h.append(climat_pour_lecteur(donnees=donnees))
     h.append(JS_FIL)
@@ -3058,14 +3071,19 @@ def source_rembobine(donnees: dict) -> str:
 
 JS_FIL = """<script>
 (function () {
+  // Une photo trop petite pour la tête du jour reste une vignette, jamais étirée.
+  Array.prototype.forEach.call(document.querySelectorAll('.fl-grande .nw-fig img'), function (i) {
+    function voir() { if (i.naturalWidth && i.naturalWidth < i.clientWidth * .9) i.parentNode.classList.add('petite'); }
+    if (i.complete) voir(); else i.addEventListener('load', voir);
+  });
   // Le fil : 10 nouvelles par jour, la suite sur demande ; les jours passés sont repliés. Sans JavaScript, tout est visible.
   var PAS = %d, choix = document.getElementById('fil-rub'), rub = '', th = (/[?&]theme=([a-z0-9-]+)/.exec(location.search) || [])[1] || '';
   var jours = Array.prototype.map.call(document.querySelectorAll('.fl-j'), function (s, k) {
     var j = { s: s, ouvert: !k, tout: false, cartes: Array.prototype.slice.call(s.querySelectorAll('.fl')) }, h = s.querySelector('.fl-jour');
     if (k) {                                      // le titre du jour devient un bouton
       var nom = h.querySelector('.fl-jour-d').textContent;
-      h.innerHTML = '<button type="button" class="fl-jour-b"><span class="fl-jour-d"></span><span class="fl-nb"></span><svg class="fl-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>';
-      h.querySelector('.fl-jour-d').textContent = k === 1 ? 'Hier, ' + nom.toLowerCase() : nom;
+      h.innerHTML = '<button type="button" class="fl-jour-b"><span class="fl-jour-d"></span><span class="fl-nb"></span><span class="fl-ch" aria-hidden="true"></span></button>';
+      h.querySelector('.fl-jour-d').textContent = k === 1 ? 'Hier, ' + nom.split(' ').slice(1).join(' ') : nom;
       j.b = h.firstChild;
       j.b.addEventListener('click', function () { j.ouvert = !j.ouvert; if (!j.ouvert) j.tout = false; rendre(); });
     }
@@ -3148,65 +3166,6 @@ JS_FIL = """<script>
 </script>""" % FIL_PAS
 
 
-CSS_FIL = """
-  .fl{ scroll-margin-top:12px; }
-  .fil .fl.fl-maison{ border:1.5px solid var(--gold); border-radius:14px; padding:12px; margin:14px 0; background:rgba(207,157,76,.07); }
-  .fil .fl-maison .fl-a{ padding:0; }
-  .fil .fl-sign{ margin:0 0 8px; color:var(--gold); font:600 .72rem/1.2 Inter,system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
-  .fil-z > *{ max-width:760px; }
-  .fil-theme{ margin:0 0 14px; color:var(--paper-dim); } .fil-theme strong{ color:var(--paper); text-transform:capitalize; } .fil-theme a{ color:var(--gold); margin-left:8px; }
-  .fl-j{ margin:0 0 8px; }
-  .fl-jour{ display:flex; align-items:baseline; justify-content:space-between; gap:4px 12px; flex-wrap:wrap;
-    margin:0; padding:18px 0 10px; border-bottom:1px solid var(--hairline,rgba(255,255,255,.1));
-    font-family:"JetBrains Mono",monospace; font-size:.74rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); font-weight:600; }
-  .fl-meteo{ font-family:Inter,system-ui,sans-serif; text-transform:none; letter-spacing:0; font-size:.84rem; font-weight:500; color:var(--paper-dim); text-decoration:none; white-space:nowrap; }
-  .fl-meteo:hover{ color:var(--gold); }
-  .fl{ border-bottom:1px solid var(--hairline,rgba(255,255,255,.08)); }
-  .fl-a{ display:grid; grid-template-columns:minmax(0,1fr) 112px; grid-template-areas:"txt fig"; gap:14px; align-items:start; padding:16px 0; color:inherit; text-decoration:none; }
-  .fl-a:hover .fl-t{ color:var(--gold); }
-  .fl-a:focus-visible{ outline:2px solid var(--gold); outline-offset:4px; border-radius:6px; }
-  .fl .nw-fig{ grid-area:fig; position:relative; margin:0; width:112px; aspect-ratio:1; border-radius:12px; overflow:hidden; background:var(--surface-2,#1b1813); }
-  .fl .nw-fig img{ width:100%; height:100%; object-fit:cover; display:block; }
-  .fl .nw-fig figcaption{ display:none; }
-  .fl .nw-repli{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--gold); opacity:.6; }
-  .fl .nw-repli .dm-ic{ width:34px; height:34px; }
-  .fl .nw-fig img + figcaption, .fl .nw-fig:has(img) .nw-repli{ display:none; }
-  .fl-txt{ grid-area:txt; min-width:0; }
-  .fl-t{ margin:0 0 8px; font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:1.08rem; line-height:1.3; color:var(--paper); }
-  .fl-src{ margin:0; font-size:.82rem; color:var(--paper-dim); }
-  .fl-src b{ color:var(--paper); font-weight:600; }
-  .fl-grande .fl-a{ grid-template-columns:1fr; grid-template-areas:"fig" "txt"; gap:12px; }
-  .fl-grande .nw-fig{ width:100%; aspect-ratio:16/9; border-radius:16px; }
-  .fl-grande .nw-fig figcaption{ display:block; position:absolute; right:8px; bottom:8px; font-family:"JetBrains Mono",monospace; font-size:.58rem; color:#fff;
-    background:rgba(0,0,0,.55); padding:2px 6px; border-radius:4px; }
-  .fl-grande .fl-t{ font-size:1.42rem; line-height:1.22; }
-  @media (min-width:700px){ .fl-a{ grid-template-columns:minmax(0,1fr) 150px; } .fl .nw-fig{ width:150px; aspect-ratio:4/3; } .fl-grande .nw-fig{ width:100%; aspect-ratio:16/7; }
-    .fl-t{ font-size:1.16rem; } .fl-grande .fl-t{ font-size:1.7rem; } }
-  .fil .fil-tete{ max-width:760px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
-  .fil .actu-hero h1{ margin:0; }
-  @media (hover:none){ .fl-a:hover .fl-t{ color:var(--paper); } }
-  .fil-rub{ position:relative; flex:none; } .fil-rub[hidden]{ display:none; }
-  .fil-rub select{ appearance:none; -webkit-appearance:none; min-height:44px; max-width:100%; padding:0 34px 0 14px; border:1px solid var(--hairline,#2c3644); border-radius:999px; background:var(--surface); color:var(--paper); font:500 1rem/1.2 Inter,system-ui,sans-serif; font-size:16px; cursor:pointer; }
-  .fil-rub::after{ content:""; position:absolute; right:15px; top:50%; width:7px; height:7px; margin-top:-6px; border:solid var(--gold); border-width:0 2px 2px 0; transform:rotate(45deg); pointer-events:none; }
-  .fil-rub select:focus-visible, .fl-suite:focus-visible, .fl-jour-b:focus-visible, .fl-d a:focus-visible, .fil .ap:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
-  .fil [hidden]{ display:none !important; }
-  .fil summary{ list-style:none; cursor:pointer; -webkit-tap-highlight-color:transparent; } .fil summary::-webkit-details-marker{ display:none; }
-  .fl-src{ display:flex; align-items:center; flex-wrap:wrap; gap:0 .3em; }
-  .fl-ch{ width:18px; height:18px; margin-left:4px; fill:none; stroke:var(--gold); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; transition:transform .15s; flex:none; }
-  details[open] .fl-ch, [aria-expanded="true"] .fl-ch{ transform:rotate(180deg); }
-  .fl-d{ padding:0 0 20px; }
-  .fl-d p{ margin:0; } .fl-d .fl-res{ font-size:1.02rem; line-height:1.55; color:var(--paper); margin-bottom:14px; }
-  .fl-d .fl-lire a{ display:inline-flex; align-items:center; min-height:44px; box-sizing:border-box; padding:8px 18px; border:1px solid var(--gold); border-radius:22px; color:var(--gold); font-weight:600; font-size:.92rem; line-height:1.3; text-decoration:none; }
-  .fl-d .fl-aussi{ margin-top:8px; font-size:.86rem; line-height:2; color:var(--paper-dim); } .fl-aussi a{ padding:6px 0; color:var(--paper); text-decoration:underline; text-underline-offset:3px; }
-  .fl-d .fl-cr{ margin-top:10px; font-size:.72rem; color:var(--paper-dim); }
-  .ap{ display:block; margin:0 0 16px; padding:14px 16px; border-left:3px solid var(--gold); border-radius:0 10px 10px 0; background:var(--surface); color:var(--paper); text-decoration:none; }
-  .ap-l{ display:block; margin-bottom:5px; color:var(--gold); font-size:.84rem; font-weight:600; } .ap b{ display:block; font:600 1.08rem/1.3 Fraunces,Georgia,serif; } .ap-q{ display:block; margin-top:8px; font-size:.95rem; line-height:1.45; } .ap-r{ display:block; margin-top:5px; font-size:.92rem; } .ap-r i{ font-style:normal; font-weight:600; color:var(--gold); } .ap:hover b{ color:var(--gold); }
-  .fl-jour-b{ display:flex; align-items:center; gap:8px; width:100%; min-height:52px; margin:0; padding:0; border:0; background:none; color:inherit; font:inherit; letter-spacing:inherit; text-transform:inherit; text-align:left; cursor:pointer; }
-  .fl-jour:has(.fl-jour-b){ padding:0; } .fl-nb{ margin-left:auto; font:500 .84rem/1.2 Inter,system-ui,sans-serif; letter-spacing:0; text-transform:none; color:var(--paper-dim); white-space:nowrap; }
-  .fl-suite{ display:block; width:100%; min-height:48px; margin:16px 0 14px; padding:0 14px; border:1px solid var(--hairline,#2c3644); border-radius:12px; background:var(--surface); color:var(--paper); font:600 .95rem/1.2 Inter,system-ui,sans-serif; cursor:pointer; }
-  .fil .fil-fin{ margin:28px 0 36px; text-align:left; } .fil .fil-fin a{ color:var(--paper); } .fil .fil-fin .ap{ margin:0; }
-  .fl-j{ margin:0; }
-"""
 
 
 def export_plat(donnees: dict) -> list[dict]:
@@ -4500,18 +4459,43 @@ CSS_PAGE = """
 """
 
 
+def css_lecteur() -> str:
+    """Les règles de CSS_PAGE utiles à « On rembobine », limitées à sa fenêtre (`:where` ne change pas leur priorité) : la page elle-même
+    suit la feuille commune assets/journal.css. La fenêtre reste sombre, photo en grand, avec la police du site."""
+    def limiter(css: str) -> str:
+        sortie, i = [], 0
+        while (o := css.find("{", i)) >= 0:
+            tete, n, k = css[i:o].strip(), 1, o + 1
+            while n:                                  # l'accolade qui ferme ce bloc
+                n += {"{": 1, "}": -1}.get(css[k], 0)
+                k += 1
+            corps = css[o + 1:k - 1]
+            if tete.startswith(("@media", "@supports")):
+                corps = limiter(corps)
+            elif not tete.startswith("@"):
+                tete = ", ".join(s if ".lect" in s else f":where(.lect) {s}" for s in map(str.strip, re.split(r",(?![^()]*\))", tete)))
+            sortie.append(f"{tete}{{{corps.strip()}}}")
+            i = k
+        return "\n".join(sortie)
+    css = limiter(re.sub(r"/\*.*?\*/", "", CSS_PAGE, flags=re.S))
+    css = re.sub(r'"?(?:Fraunces|Inter|JetBrains Mono)"?(?:\s*,\s*(?:Georgia|system-ui|sans-serif|serif|monospace))*', "var(--police)", css)
+    return (".lect{--ink:#151515;--surface:#1f1f1f;--surface-2:#282828;--hairline:#373737;--paper:#f3f3f1;--paper-dim:#aaaaa6;--gold:#dfaa55;"
+            "--favorable:#6fb38c;--stable:#7fa6c9;--degrade:#dc7f64;color:var(--paper);line-height:1.55;color-scheme:dark}\n" + css)
+
+
 TITRE_PAGE = "L'actualité du jour et ses scénarios — Scénario"      # moins de 60 caractères : Google coupe au-delà
 
 
 def rendre_page(donnees: dict, histo_themes: dict | None = None, registre_themes: dict | None = None) -> str:
-    gabarit = GABARIT.read_text(encoding="utf-8")
+    import build_html
+    gabarit = GABARIT_FIL.read_text(encoding="utf-8").replace("{{TETE}}", build_html.tete_journal())
     d = date_iso(donnees["genere_le"])
     titre = TITRE_PAGE
     description = f"Les actualités du jour en deux phrases, chacune avec son scénario : publié, prévu ou pas encore. Mis à jour le {jour_complet(d)}."
     page = gabarit
     for cle, val in (("{{TITRE}}", titre), ("{{DESCRIPTION}}", description), ("{{URL}}", URL)):
         page = page.replace(cle, e(val))
-    page = page.replace("{{CSS_PAGE}}", CSS_PAGE + CSS_FIL).replace("{{JSONLD}}", json_ld(donnees))
+    page = page.replace("{{CSS_LECTEUR}}", css_lecteur()).replace("{{JSONLD}}", json_ld(donnees))
     return page.replace("{{CONTENU}}", rendre_fil(donnees))
 
 

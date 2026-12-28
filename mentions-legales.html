@@ -1,18 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="journal fiche">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Mentions légales — Scénario</title>
 <link rel="canonical" href="https://lesscenarios.fr/mentions-legales.html">
-<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#10151c">
-<link rel="apple-touch-icon" href="assets/icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Scénario">
-<link rel="stylesheet" href="assets/pwa-install.css">
 <meta name="description" content="Qui édite Scénario, où le site est hébergé, et les règles de propriété intellectuelle.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Scénario">
@@ -28,272 +20,19 @@
 <meta name="twitter:title" content="Mentions légales — Scénario">
 <meta name="twitter:description" content="Qui édite Scénario, où le site est hébergé, et les règles de propriété intellectuelle.">
 <meta name="twitter:image" content="https://lesscenarios.fr/assets/social/og-image-v2.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --ink: #10151c;
-    --surface: #1a212b;
-    --surface-2: #212a35;
-    --hairline: #2c3644;
-    --paper: #ece7da;
-    --paper-dim: #a9a89c;
-    --gold: #cf9d4c;
-    --favorable: #5e9c78;
-    --stable: #6f8fae;
-    --degrade: #bd6248;
-  }
-
-  *,*::before,*::after{ box-sizing: border-box; }
-
-  html{ scroll-behavior: smooth; }
-
-  body{
-    margin:0;
-    background: var(--ink);
-    color: var(--paper);
-    font-family: "Inter", system-ui, sans-serif;
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  a{ color: inherit; }
-
-  ::selection{ background: var(--gold); color: var(--ink); }
-
-  :focus-visible{
-    outline: 2px solid var(--gold);
-    outline-offset: 3px;
-  }
-
-  .wrap{
-    max-width: 920px;
-    margin: 0 auto;
-    padding: 0 24px;
-  }
-
-  header.masthead{
-    border-bottom: 1px solid var(--hairline);
-    padding: 28px 0 22px;
-  }
-
-  .masthead-row{
-    display:flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .wordmark{
-    font-family: "Fraunces", serif;
-    font-weight: 600;
-    font-size: 1.5rem;
-    letter-spacing: 0.01em;
-    text-decoration: none;
-  }
-
-  .wordmark span{ color: var(--gold); }
-
-  .brand-rio{ color: var(--gold); }
-
-  .brand{
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-
-  .brand-row{
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    row-gap: 4px;
-    gap: 11px;
-  }
-
-
-  .brand-mark{
-    width: 30px;
-    height: 30px;
-    display: block;
-    flex: none;
-  }
-
-  nav.topnav{
-    background: var(--surface);
-    border-bottom: 1px solid var(--hairline);
-  }
-
-  nav.topnav .wrap{
-    display: flex;
-    gap: 16px;
-    padding: 12px 24px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  nav.topnav .wrap::-webkit-scrollbar{ display: none; }
-
-  .topnav a{ flex-shrink: 0; }
-
-  .topnav a{
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.76rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--paper-dim);
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-    padding-bottom: 2px;
-  }
-
-  .topnav a svg{ display: block; flex-shrink: 0; }
-
-  .topnav a:hover{ color: var(--paper); }
-
-  .topnav a[aria-current="page"]{
-    color: var(--gold);
-    border-bottom-color: var(--gold);
-  }
-
-  .hero{
-    padding: 64px 0 40px;
-    border-bottom: 1px solid var(--hairline);
-  }
-
-  .eyebrow{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--gold);
-    margin: 0 0 18px;
-  }
-
-  h1{
-    font-family: "Fraunces", serif;
-    font-weight: 600;
-    font-size: clamp(2.1rem, 5vw, 3.4rem);
-    line-height: 1.08;
-    letter-spacing: -0.01em;
-    margin: 0 0 16px;
-  }
-
-  .dek{
-    font-size: 1.1rem;
-    color: var(--paper-dim);
-    max-width: 62ch;
-    margin: 0;
-  }
-
-  section.body-section{ padding: 48px 0; border-bottom: 1px solid var(--hairline); }
-  section.body-section:last-of-type{ border-bottom: none; }
-
-  .section-label{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--paper-dim);
-    margin: 0 0 8px;
-  }
-
-  .section-title{
-    font-family: "Fraunces", serif;
-    font-size: 1.6rem;
-    font-weight: 600;
-    margin: 0 0 20px;
-  }
-
-  .body-section p{
-    max-width: 62ch;
-    color: var(--paper-dim);
-    margin: 0 0 16px;
-  }
-
-  .body-section p:last-child{ margin-bottom: 0; }
-
-  .body-section strong{ color: var(--paper); font-weight: 500; }
-
-  .info-box{
-    background: var(--surface);
-    border: 1px solid var(--hairline);
-    border-radius: 6px;
-    padding: 20px 22px;
-    max-width: 62ch;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .info-box .field-label{
-    display:block;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--gold);
-    margin-bottom: 3px;
-  }
-
-  .info-box .value{
-    font-size: 0.95rem;
-    color: var(--paper-dim);
-  }
-
-  .cross-link{
-    display: inline-block;
-    margin-top: 28px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.82rem;
-    color: var(--gold);
-    text-decoration: none;
-    border-bottom: 1px dotted var(--gold);
-    padding-bottom: 1px;
-  }
-
-  .cross-link:hover{ color: var(--paper); border-bottom-color: var(--paper); }
-
-  footer{
-    border-top: 1px solid var(--hairline);
-    padding: 32px 0 48px;
-  }
-
-  footer .caveat{
-    font-size: 0.84rem;
-    color: var(--paper-dim);
-    max-width: 62ch;
-    margin: 0 0 16px;
-  }
-
-  .legal-links{
-    display: flex;
-    gap: 18px;
-    flex-wrap: wrap;
-  }
-
-  .legal-links a{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.76rem;
-    color: var(--paper-dim);
-    text-decoration: none;
-    border-bottom: 1px dotted transparent;
-  }
-
-  .legal-links a:hover{ color: var(--paper); border-bottom-color: var(--paper-dim); }
-
-
-  /* ---- Devise du site (5 oct. 2026) ---- */
-  .devise-footer{
-    flex: 1 0 100%; margin: 0 0 14px;
-    font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 1.05rem;
-    color: var(--gold, #cf9d4c);
-  }
-</style>
+<!-- journal:start -->
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Scénario">
+<link rel="preload" href="assets/polices/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/pwa-install.css">
+<link rel="stylesheet" href="assets/journal.css?v=ae45764a">
+<!-- journal:end -->
 </head>
 <body>
 
@@ -323,24 +62,21 @@
 
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">Informations légales</p>
     <h1>Mentions légales</h1>
-    <p class="dek">Qui édite ce site, où il est hébergé, et ce que vous pouvez faire (ou non) avec son contenu — en clair, sans jargon.</p>
+    <p class="dek">Qui édite ce site, où il est hébergé, et ce que vous pouvez faire (ou non) avec son contenu.</p>
   </div>
 </section>
 
 <section class="body-section">
   <div class="wrap">
-    <p class="section-label">Ce que vous pouvez faire avec le contenu</p>
     <h2 class="section-title">Propriété intellectuelle</h2>
-    <p>Les textes, analyses et scénarios publiés sur ce site sont des <strong>synthèses originales</strong> — vous pouvez les citer et y renvoyer (un lien, c'est toujours apprécié), mais pas les recopier intégralement ailleurs sans autorisation. Le logo, la mise en page et le nom « Scénario » appartiennent au site.</p>
-    <p>Les sources externes citées dans chaque édition (section « Sources ») appartiennent à leurs auteurs respectifs — on y renvoie, on ne les republie pas.</p>
+    <p>Les textes, analyses et scénarios publiés sur ce site sont des <strong>synthèses originales</strong>. Vous pouvez les citer et y renvoyer (un lien, c'est toujours apprécié), mais pas les recopier intégralement ailleurs sans autorisation. Le logo, la mise en page et le nom « Scénario » appartiennent au site.</p>
+    <p>Les sources externes citées dans chaque édition (section « Sources ») appartiennent à leurs auteurs respectifs : nous y renvoyons, sans les republier.</p>
   </div>
 </section>
 
 <section class="body-section">
   <div class="wrap">
-    <p class="section-label">Qui édite ce site</p>
     <h2 class="section-title">L'éditeur</h2>
     <p>Scéna<span class="brand-rio">rio</span> est un site personnel, édité et publié par <strong>Olivier Bertrand</strong>, à titre individuel (pas une société). Il en est aussi le <strong>directeur de la publication</strong>, responsable du contenu diffusé.</p>
     <div class="info-box">
@@ -354,25 +90,23 @@
 
 <section class="body-section">
   <div class="wrap">
-    <p class="section-label">Comment le contenu est produit</p>
     <h2 class="section-title" id="ia" style="scroll-margin-top:72px">Intelligence artificielle et transparence</h2>
-    <p>Conformément à l'<strong>article 50 du règlement européen sur l'intelligence artificielle</strong> (règlement (UE) 2024/1689), Scénario vous informe que la sélection des sujets, la recherche et la rédaction de ses éditions sont assistées par l'intelligence artificielle.</p>
-    <p>Ce n'est ni une IA qui décide seule, ni un travail seulement humain : c'est une <strong>collaboration entre les deux</strong>, organisée par une <strong>orchestration systématique</strong> — un même cadre de règles éditoriales et techniques, défini et fait évoluer par la même personne au fil du temps, que l'IA exécute ensuite sans s'en écarter. C'est cette orchestration qui permet d'industrialiser une production quotidienne — une édition inédite chaque jour, sept jours sur sept — un rythme hors de portée d'un projet individuel sans cet appui. Le détail de ce cadre reste interne au fonctionnement du site, mais son principe est simple : la rigueur factuelle et la cohérence d'une édition à l'autre priment toujours sur la rapidité.</p>
-    <p><strong>Les limites de ce cadre :</strong> l'IA ne décide jamais seule d'une orientation éditoriale, et certains sujets ou contenus sont explicitement écartés par principe. La ligne du site, l'arbitrage sur les cas sensibles et la responsabilité finale de ce qui est publié restent humains. Chaque article est sous supervision humaine scrupuleuse, avec une relecture et des corrections appliquées au quotidien ; toute erreur repérée par un lecteur peut aussi être signalée via le <a href="contact.html">formulaire de contact</a> — chaque message est lu.</p>
-    <p><strong>Publications automatiques :</strong> les résumés d'actualité, la météo de l'actu et les décryptages sont préparés par une intelligence artificielle et publiés automatiquement, après contrôle des faits et des sources. Une erreur repérée est corrigée.</p>
-    <p>Pour découvrir le site : <a class="cross-link" href="le-projet.html">Le projet →</a></p>
+    <p>La sélection des sujets, la recherche et la rédaction sont assistées par l'intelligence artificielle. Les résumés d'actualité, la météo de l'actu et les décryptages sont publiés automatiquement, après un contrôle des faits et des sources.</p>
+    <p>Les règles du site, les sujets écartés et la responsabilité de tout ce qui est publié reviennent à <strong>Olivier Bertrand</strong>, directeur de la publication.</p>
+    <p>Vous avez repéré une erreur ? Signalez-la par le <a href="contact.html">formulaire de contact</a> : chaque message est lu, chaque erreur vérifiée est corrigée.</p>
+    <p>Cette information est donnée au titre de l'article 50 du règlement européen sur l'intelligence artificielle (règlement (UE) 2024/1689).</p>
+    <p>Pour découvrir le site : <a class="cross-link" href="le-projet.html">Le projet</a></p>
   </div>
 </section>
 
 <section class="body-section">
   <div class="wrap">
-    <p class="section-label">Où le site est hébergé</p>
     <h2 class="section-title">L'hébergeur</h2>
-    <p>Le site est hébergé gratuitement par <strong>GitHub Pages</strong>, un service de GitHub, Inc. — une société américaine.</p>
+    <p>Le site est hébergé gratuitement par <strong>GitHub Pages</strong>, un service de GitHub, Inc., une société américaine.</p>
     <div class="info-box">
       <div>
         <span class="field-label">Hébergeur</span>
-        <span class="value">GitHub, Inc. — 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis</span>
+        <span class="value">GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis</span>
       </div>
     </div>
   </div>
@@ -380,10 +114,9 @@
 
 <section class="body-section">
   <div class="wrap">
-    <p class="section-label">Une précision importante</p>
     <h2 class="section-title">Ce que ce site n'est pas</h2>
-    <p>Les scénarios, probabilités et indicateurs publiés sont des <strong>ordres de grandeur indicatifs</strong>, construits à partir de sources réelles — jamais des prévisions garanties, ni un conseil (financier, juridique ou autre) sur lequel fonder une décision. À chacun de se faire son propre avis, avec ces repères en plus.</p>
-    <a class="cross-link" href="politique-de-confidentialite.html">Comment vos données sont traitées → Politique de confidentialité</a>
+    <p>Les scénarios, probabilités et indicateurs publiés sont des <strong>ordres de grandeur indicatifs</strong>, construits à partir de sources réelles. Ce ne sont ni des prévisions garanties, ni un conseil financier, juridique ou autre.</p>
+    <a class="cross-link" href="politique-de-confidentialite.html">Lire la politique de confidentialité</a>
   </div>
 </section>
 

@@ -1,18 +1,11 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="journal fiche">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Politique de cookies — Scénario</title>
 <link rel="canonical" href="https://lesscenarios.fr/cookies.html">
-<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#10151c">
 <meta name="apple-touch-icon" href="assets/icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Scénario">
-<link rel="stylesheet" href="assets/pwa-install.css">
 <meta name="description" content="Quels services externes chargent des données depuis ce site, et pourquoi.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Scénario">
@@ -28,272 +21,19 @@
 <meta name="twitter:title" content="Politique de cookies — Scénario">
 <meta name="twitter:description" content="Quels services externes chargent des données depuis ce site, et pourquoi.">
 <meta name="twitter:image" content="https://lesscenarios.fr/assets/social/og-image-v2.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --ink: #10151c;
-    --surface: #1a212b;
-    --surface-2: #212a35;
-    --hairline: #2c3644;
-    --paper: #ece7da;
-    --paper-dim: #a9a89c;
-    --gold: #cf9d4c;
-    --favorable: #5e9c78;
-    --stable: #6f8fae;
-    --degrade: #bd6248;
-  }
-
-  *,*::before,*::after{ box-sizing: border-box; }
-
-  html{ scroll-behavior: smooth; }
-
-  body{
-    margin:0;
-    background: var(--ink);
-    color: var(--paper);
-    font-family: "Inter", system-ui, sans-serif;
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  a{ color: inherit; }
-
-  ::selection{ background: var(--gold); color: var(--ink); }
-
-  :focus-visible{
-    outline: 2px solid var(--gold);
-    outline-offset: 3px;
-  }
-
-  .wrap{
-    max-width: 920px;
-    margin: 0 auto;
-    padding: 0 24px;
-  }
-
-  header.masthead{
-    border-bottom: 1px solid var(--hairline);
-    padding: 28px 0 22px;
-  }
-
-  .masthead-row{
-    display:flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .wordmark{
-    font-family: "Fraunces", serif;
-    font-weight: 600;
-    font-size: 1.5rem;
-    letter-spacing: 0.01em;
-    text-decoration: none;
-  }
-
-  .wordmark span{ color: var(--gold); }
-
-  .brand-rio{ color: var(--gold); }
-
-  .brand{
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-
-  .brand-row{
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    row-gap: 4px;
-    gap: 11px;
-  }
-
-  .brand-mark{
-    width: 30px;
-    height: 30px;
-    display: block;
-    flex: none;
-  }
-
-  nav.topnav{
-    background: var(--surface);
-    border-bottom: 1px solid var(--hairline);
-  }
-
-  nav.topnav .wrap{
-    display: flex;
-    gap: 16px;
-    padding: 12px 24px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  nav.topnav .wrap::-webkit-scrollbar{ display: none; }
-
-  .topnav a{ flex-shrink: 0; }
-
-  .topnav a{
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.76rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--paper-dim);
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-    padding-bottom: 2px;
-  }
-
-  .topnav a svg{ display: block; flex-shrink: 0; }
-
-  .topnav a:hover{ color: var(--paper); }
-
-  .topnav a[aria-current="page"]{
-    color: var(--gold);
-    border-bottom-color: var(--gold);
-  }
-
-  .hero{
-    padding: 64px 0 40px;
-    border-bottom: 1px solid var(--hairline);
-  }
-
-  .eyebrow{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--gold);
-    margin: 0 0 18px;
-  }
-
-  h1{
-    font-family: "Fraunces", serif;
-    font-weight: 600;
-    font-size: clamp(2.1rem, 5vw, 3.4rem);
-    line-height: 1.08;
-    letter-spacing: -0.01em;
-    margin: 0 0 16px;
-  }
-
-  .dek{
-    font-size: 1.1rem;
-    color: var(--paper-dim);
-    max-width: 62ch;
-    margin: 0;
-  }
-
-  section.body-section{ padding: 48px 0; border-bottom: 1px solid var(--hairline); }
-  section.body-section:last-of-type{ border-bottom: none; }
-
-  .section-label{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--paper-dim);
-    margin: 0 0 8px;
-  }
-
-  .section-title{
-    font-family: "Fraunces", serif;
-    font-size: 1.6rem;
-    font-weight: 600;
-    margin: 0 0 20px;
-  }
-
-  .body-section p{
-    max-width: 62ch;
-    color: var(--paper-dim);
-    margin: 0 0 16px;
-  }
-
-  .body-section p:last-child{ margin-bottom: 0; }
-
-  .body-section strong{ color: var(--paper); font-weight: 500; }
-
-  .data-card{
-    background: var(--surface);
-    border: 1px solid var(--hairline);
-    border-radius: 6px;
-    padding: 20px 22px;
-    max-width: 62ch;
-    margin: 0 0 14px;
-  }
-
-  .data-card:last-of-type{ margin-bottom: 0; }
-
-  .data-card .kind{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--gold);
-    display: block;
-    margin-bottom: 8px;
-  }
-
-  .data-card p{
-    margin: 0 0 8px;
-    font-size: 0.92rem;
-  }
-
-  .data-card p:last-child{ margin-bottom: 0; }
-
-  .cross-link{
-    display: inline-block;
-    margin-top: 28px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.82rem;
-    color: var(--gold);
-    text-decoration: none;
-    border-bottom: 1px dotted var(--gold);
-    padding-bottom: 1px;
-  }
-
-  .cross-link:hover{ color: var(--paper); border-bottom-color: var(--paper); }
-
-  footer{
-    border-top: 1px solid var(--hairline);
-    padding: 32px 0 48px;
-  }
-
-  footer .caveat{
-    font-size: 0.84rem;
-    color: var(--paper-dim);
-    max-width: 62ch;
-    margin: 0 0 16px;
-  }
-
-  .legal-links{
-    display: flex;
-    gap: 18px;
-    flex-wrap: wrap;
-  }
-
-  .legal-links a{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.76rem;
-    color: var(--paper-dim);
-    text-decoration: none;
-    border-bottom: 1px dotted transparent;
-  }
-
-  .legal-links a:hover{ color: var(--paper); border-bottom-color: var(--paper-dim); }
-
-  /* ---- Devise du site (5 oct. 2026) ---- */
-  .devise-footer{
-    flex: 1 0 100%; margin: 0 0 14px;
-    font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 1.05rem;
-    color: var(--gold, #cf9d4c);
-  }
-</style>
+<!-- journal:start -->
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Scénario">
+<link rel="preload" href="assets/polices/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/pwa-install.css">
+<link rel="stylesheet" href="assets/journal.css?v=ae45764a">
+<!-- journal:end -->
 </head>
 <body>
 
@@ -323,81 +63,76 @@
 
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">Services externes</p>
     <h1>Politique de cookies et traceurs</h1>
-    <p class="dek">Ce site charge très peu de services externes. En voici l'inventaire complet, sans mystère.</p>
+    <p class="dek">Ce site charge très peu de services externes. En voici la liste complète.</p>
   </div>
 </section>
 
 <section class="body-section">
   <div class="wrap">
-    <p class="section-label">Services essentiels</p>
     <h2 class="section-title">Chargement des polices</h2>
-    <p><strong>Google Fonts</strong> fournit trois polices de caractères utilisées sur le site : Fraunces, Inter et JetBrains Mono. Cette ressource est chargée directement depuis les serveurs Google.</p>
+    <p><strong>Google Fonts</strong> fournit trois polices de caractères utilisées sur le site : Fraunces, Inter et JetBrains Mono. Cette ressource est chargée directement depuis les serveurs Google.</p>
     <div class="data-card">
-      <span class="kind">Google Fonts — polices de caractères</span>
-      <p><strong>Données :</strong> votre adresse IP est vue par Google lors du chargement.</p>
-      <p><strong>Pourquoi :</strong> afficher le site avec le design prévu.</p>
-      <p><strong>Consentement requis :</strong> non (Google Fonts ne dépose pas de cookie persistant).</p>
-      <p><strong>Alternatives :</strong> possible dans l'avenir d'auto-héberger ces polices pour éviter tout appel externe.</p>
+      <span class="kind">Google Fonts, polices de caractères</span>
+      <p><strong>Données :</strong> votre adresse IP est vue par Google lors du chargement.</p>
+      <p><strong>Pourquoi :</strong> afficher le site avec le design prévu.</p>
+      <p><strong>Consentement requis :</strong> non (Google Fonts ne dépose pas de cookie persistant).</p>
+      <p><strong>Alternatives :</strong> possible dans l'avenir d'auto-héberger ces polices pour éviter tout appel externe.</p>
     </div>
   </div>
 </section>
 
 <section class="body-section">
   <div class="wrap">
-    <p class="section-label">Services liés aux données</p>
     <h2 class="section-title">Formulaire et analytics</h2>
     <p>Seuls deux services tiers sont liés à la collecte ou l'analyse de données.</p>
     <div class="data-card">
-      <span class="kind">FormSubmit — formulaire de contact</span>
-      <p><strong>Données :</strong> votre nom (optionnel), email, et message (acheminés vers la boîte mail).</p>
-      <p><strong>Cookies :</strong> aucun.</p>
-      <p><strong>Base légale :</strong> votre consentement, exprimé en envoyant le formulaire.</p>
+      <span class="kind">FormSubmit, formulaire de contact</span>
+      <p><strong>Données :</strong> votre nom (optionnel), email, et message (acheminés vers la boîte mail).</p>
+      <p><strong>Cookies :</strong> aucun.</p>
+      <p><strong>Base légale :</strong> votre consentement, exprimé en envoyant le formulaire.</p>
     </div>
     <div class="data-card">
-      <span class="kind">GoatCounter — statistiques anonymes</span>
-      <p><strong>Données :</strong> aucune donnée personnelle — juste des comptages de visites agrégées (pas de profil individuel).</p>
-      <p><strong>Cookies :</strong> aucun — c'est le choix de cet outil.</p>
-      <p><strong>Consentement requis :</strong> non (pas de suivi personnel).</p>
+      <span class="kind">GoatCounter, statistiques anonymes</span>
+      <p><strong>Données :</strong> aucune donnée personnelle, seulement un nombre de visites.</p>
+      <p><strong>Cookies :</strong> aucun.</p>
+      <p><strong>Consentement requis :</strong> non (pas de suivi personnel).</p>
     </div>
   </div>
 </section>
 
 <section class="body-section">
   <div class="wrap">
-    <p class="section-label">Notifications et newsletter</p>
     <h2 class="section-title">Inscription aux mises à jour</h2>
     <p>Deux canaux permettent de recevoir les éditions de Scénario en plus de la visite directe au site.</p>
     <div class="data-card">
-      <span class="kind">OneSignal — notifications push</span>
-      <p><strong>Données :</strong> optionnel — vous choisissez de vous abonner aux notifications du navigateur.</p>
-      <p><strong>Cookies :</strong> oui, un token technique pour gérer votre abonnement.</p>
-      <p><strong>Pour arrêter :</strong> accédez aux paramètres de notifications de votre navigateur et refusez Scénario.</p>
+      <span class="kind">OneSignal, notifications push</span>
+      <p><strong>Données :</strong> facultatif, vous choisissez de vous abonner aux notifications du navigateur.</p>
+      <p><strong>Cookies :</strong> oui, un token technique pour gérer votre abonnement.</p>
+      <p><strong>Pour arrêter :</strong> accédez aux paramètres de notifications de votre navigateur et refusez Scénario.</p>
     </div>
     <div class="data-card">
-      <span class="kind">Buttondown — newsletter email</span>
-      <p><strong>Données :</strong> votre adresse email (si vous vous abonnez).</p>
-      <p><strong>Cookies :</strong> aucun (les emails n'en peuvent pas déposer).</p>
-      <p><strong>Pour arrêter :</strong> lien de désinscription en un clic, présent en bas de chaque email.</p>
+      <span class="kind">Buttondown, envoi de la newsletter</span>
+      <p><strong>Données :</strong> votre adresse email (si vous vous abonnez).</p>
+      <p><strong>Cookies :</strong> aucun (les emails n'en peuvent pas déposer).</p>
+      <p><strong>Pour arrêter :</strong> lien de désinscription en un clic, présent en bas de chaque email.</p>
     </div>
   </div>
 </section>
 
 <section class="body-section">
   <div class="wrap">
-    <p class="section-label">Récapitulatif</p>
-    <h2 class="section-title">Pourquoi pas de bandeau de consentement ?</h2>
-    <p>Legalement, un bandeau de consentement n'est obligatoire que si des <strong>traceurs non essentiels</strong> déposent des cookies. Sur ce site :</p>
-    <ul style="max-width: 62ch; padding: 0 0 0 24px; color: var(--paper-dim);">
+    <h2 class="section-title">Pourquoi pas de bandeau de consentement ?</h2>
+    <p>Légalement, un bandeau de consentement n'est obligatoire que si des <strong>traceurs non essentiels</strong> déposent des cookies. Sur ce site :</p>
+    <ul class="puces">
       <li>GoatCounter n'utilise aucun cookie (statistiques anonymes uniquement).</li>
       <li>Google Fonts ne dépose pas de cookie persistant (chargement d'une ressource, c'est tout).</li>
       <li>FormSubmit transmet votre message mais ne stocke rien.</li>
       <li>OneSignal est optionnel et ne s'active que si vous acceptez les notifications.</li>
       <li>Buttondown ne pose pas de cookie (vous recevez des emails).</li>
     </ul>
-    <p style="margin-top: 20px;">Il n'y a donc pas de traceur non essentiel sur ce site. Mais cette page existe pour être transparent : la plupart des gens ne savent pas qui se cachent derrière les domaines chargés depuis un site. La clarté est plus importante qu'une case à cocher vide.</p>
-    <a class="cross-link" href="politique-de-confidentialite.html">Tous les détails sur vos données → Politique de confidentialité</a>
+    <p>Il n'y a donc pas de traceur non essentiel sur ce site.</p>
+    <a class="cross-link" href="politique-de-confidentialite.html">Lire la politique de confidentialité</a>
   </div>
 </section>
 

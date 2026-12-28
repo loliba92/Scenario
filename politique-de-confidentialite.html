@@ -1,18 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="journal fiche">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Politique de confidentialité — Scénario</title>
 <link rel="canonical" href="https://lesscenarios.fr/politique-de-confidentialite.html">
-<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#10151c">
-<link rel="apple-touch-icon" href="assets/icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Scénario">
-<link rel="stylesheet" href="assets/pwa-install.css">
 <meta name="description" content="Quelles données Scénario collecte, pourquoi, et comment les supprimer — expliqué simplement.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Scénario">
@@ -28,321 +20,19 @@
 <meta name="twitter:title" content="Politique de confidentialité — Scénario">
 <meta name="twitter:description" content="Quelles données Scénario collecte, pourquoi, et comment les supprimer — expliqué simplement.">
 <meta name="twitter:image" content="https://lesscenarios.fr/assets/social/og-image-v2.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --ink: #10151c;
-    --surface: #1a212b;
-    --surface-2: #212a35;
-    --hairline: #2c3644;
-    --paper: #ece7da;
-    --paper-dim: #a9a89c;
-    --gold: #cf9d4c;
-    --favorable: #5e9c78;
-    --stable: #6f8fae;
-    --degrade: #bd6248;
-  }
-
-  *,*::before,*::after{ box-sizing: border-box; }
-
-  html{ scroll-behavior: smooth; }
-
-  body{
-    margin:0;
-    background: var(--ink);
-    color: var(--paper);
-    font-family: "Inter", system-ui, sans-serif;
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  a{ color: inherit; }
-
-  ::selection{ background: var(--gold); color: var(--ink); }
-
-  :focus-visible{
-    outline: 2px solid var(--gold);
-    outline-offset: 3px;
-  }
-
-  .wrap{
-    max-width: 920px;
-    margin: 0 auto;
-    padding: 0 24px;
-  }
-
-  header.masthead{
-    border-bottom: 1px solid var(--hairline);
-    padding: 28px 0 22px;
-  }
-
-  .masthead-row{
-    display:flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .wordmark{
-    font-family: "Fraunces", serif;
-    font-weight: 600;
-    font-size: 1.5rem;
-    letter-spacing: 0.01em;
-    text-decoration: none;
-  }
-
-  .wordmark span{ color: var(--gold); }
-
-  .brand-rio{ color: var(--gold); }
-
-  .brand{
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-
-  .brand-row{
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    row-gap: 4px;
-    gap: 11px;
-  }
-
-
-  .brand-mark{
-    width: 30px;
-    height: 30px;
-    display: block;
-    flex: none;
-  }
-
-  nav.topnav{
-    background: var(--surface);
-    border-bottom: 1px solid var(--hairline);
-  }
-
-  nav.topnav .wrap{
-    display: flex;
-    gap: 16px;
-    padding: 12px 24px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  nav.topnav .wrap::-webkit-scrollbar{ display: none; }
-
-  .topnav a{ flex-shrink: 0; }
-
-  .topnav a{
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.76rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--paper-dim);
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-    padding-bottom: 2px;
-  }
-
-  .topnav a svg{ display: block; flex-shrink: 0; }
-
-  .topnav a:hover{ color: var(--paper); }
-
-  .topnav a[aria-current="page"]{
-    color: var(--gold);
-    border-bottom-color: var(--gold);
-  }
-
-  .hero{
-    padding: 64px 0 40px;
-    border-bottom: 1px solid var(--hairline);
-  }
-
-  .eyebrow{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--gold);
-    margin: 0 0 18px;
-  }
-
-  h1{
-    font-family: "Fraunces", serif;
-    font-weight: 600;
-    font-size: clamp(2.1rem, 5vw, 3.4rem);
-    line-height: 1.08;
-    letter-spacing: -0.01em;
-    margin: 0 0 16px;
-  }
-
-  .dek{
-    font-size: 1.1rem;
-    color: var(--paper-dim);
-    max-width: 62ch;
-    margin: 0;
-  }
-
-  section.body-section{ padding: 48px 0; border-bottom: 1px solid var(--hairline); }
-  section.body-section:last-of-type{ border-bottom: none; }
-
-  .section-label{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--paper-dim);
-    margin: 0 0 8px;
-  }
-
-  .section-title{
-    font-family: "Fraunces", serif;
-    font-size: 1.6rem;
-    font-weight: 600;
-    margin: 0 0 20px;
-  }
-
-  .body-section p{
-    max-width: 62ch;
-    color: var(--paper-dim);
-    margin: 0 0 16px;
-  }
-
-  .body-section p:last-child{ margin-bottom: 0; }
-
-  .body-section strong{ color: var(--paper); font-weight: 500; }
-
-  .data-card{
-    background: var(--surface);
-    border: 1px solid var(--hairline);
-    border-radius: 6px;
-    padding: 20px 22px;
-    max-width: 62ch;
-    margin: 0 0 14px;
-  }
-
-  .data-card:last-of-type{ margin-bottom: 0; }
-
-  .data-card .kind{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--gold);
-    display: block;
-    margin-bottom: 8px;
-  }
-
-  .data-card p{
-    margin: 0 0 8px;
-    font-size: 0.92rem;
-  }
-
-  .data-card p:last-child{ margin-bottom: 0; }
-
-  .perks{
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    max-width: 62ch;
-    margin: 20px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .perks li{
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    color: var(--paper-dim);
-    font-size: 0.95rem;
-  }
-
-  .perks li::before{
-    content: "✓";
-    color: var(--favorable);
-    font-family: "JetBrains Mono", monospace;
-  }
-
-  .info-box{
-    background: var(--surface);
-    border: 1px solid var(--hairline);
-    border-radius: 6px;
-    padding: 20px 22px;
-    max-width: 62ch;
-  }
-
-  .info-box .field-label{
-    display:block;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--gold);
-    margin-bottom: 3px;
-  }
-
-  .info-box .value{
-    font-size: 0.95rem;
-    color: var(--paper-dim);
-  }
-
-  .cross-link{
-    display: inline-block;
-    margin-top: 28px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.82rem;
-    color: var(--gold);
-    text-decoration: none;
-    border-bottom: 1px dotted var(--gold);
-    padding-bottom: 1px;
-  }
-
-  .cross-link:hover{ color: var(--paper); border-bottom-color: var(--paper); }
-
-  footer{
-    border-top: 1px solid var(--hairline);
-    padding: 32px 0 48px;
-  }
-
-  footer .caveat{
-    font-size: 0.84rem;
-    color: var(--paper-dim);
-    max-width: 62ch;
-    margin: 0 0 16px;
-  }
-
-  .legal-links{
-    display: flex;
-    gap: 18px;
-    flex-wrap: wrap;
-  }
-
-  .legal-links a{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.76rem;
-    color: var(--paper-dim);
-    text-decoration: none;
-    border-bottom: 1px dotted transparent;
-  }
-
-  .legal-links a:hover{ color: var(--paper); border-bottom-color: var(--paper-dim); }
-
-
-  /* ---- Devise du site (5 oct. 2026) ---- */
-  .devise-footer{
-    flex: 1 0 100%; margin: 0 0 14px;
-    font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 1.05rem;
-    color: var(--gold, #cf9d4c);
-  }
-</style>
+<!-- journal:start -->
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Scénario">
+<link rel="preload" href="assets/polices/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/pwa-install.css">
+<link rel="stylesheet" href="assets/journal.css?v=ae45764a">
+<!-- journal:end -->
 </head>
 <body>
 
@@ -372,25 +62,22 @@
 
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">Vos données</p>
     <h1>Politique de confidentialité</h1>
-    <p class="dek">Ce site collecte le moins de données possible. Voici tout ce qu'il y a à savoir, sans jargon juridique.</p>
+    <p class="dek">Ce site collecte le moins de données possible. Voici tout ce qu'il y a à savoir.</p>
   </div>
 </section>
 
 <section class="body-section">
   <div class="wrap">
-    <p class="section-label">Ce que vous pouvez faire avec le contenu</p>
     <h2 class="section-title">Propriété intellectuelle</h2>
-    <p>Les textes, analyses et scénarios publiés sur ce site sont des <strong>synthèses originales</strong> — vous pouvez les citer et y renvoyer (un lien, c'est toujours apprécié), mais pas les recopier intégralement ailleurs sans autorisation. Le logo, la mise en page et le nom « Scénario » appartiennent au site.</p>
-    <p>Les sources externes citées dans chaque édition (section « Sources ») appartiennent à leurs auteurs respectifs — on y renvoie, on ne les republie pas.</p>
-    <a class="cross-link" href="mentions-legales.html">Voir aussi → Mentions légales</a>
+    <p>Les textes, analyses et scénarios publiés sur ce site sont des <strong>synthèses originales</strong>. Vous pouvez les citer et y renvoyer (un lien, c'est toujours apprécié), mais pas les recopier intégralement ailleurs sans autorisation. Le logo, la mise en page et le nom « Scénario » appartiennent au site.</p>
+    <p>Les sources externes citées dans chaque édition (section « Sources ») appartiennent à leurs auteurs respectifs : nous y renvoyons, sans les republier.</p>
+    <a class="cross-link" href="mentions-legales.html">Lire les mentions légales</a>
   </div>
 </section>
 
 <section class="body-section">
   <div class="wrap">
-    <p class="section-label">En résumé</p>
     <h2 class="section-title">Ce qu'il faut retenir</h2>
     <ul class="perks">
       <li>Aucun cookie de traçage, nulle part sur le site</li>
@@ -403,66 +90,61 @@
 
 <section class="body-section">
   <div class="wrap">
-    <p class="section-label">Cas n°1</p>
     <h2 class="section-title">Si vous vous abonnez à la newsletter</h2>
-    <p>Quand vous laissez votre adresse email sur la <a href="newsletter.html">page d'abonnement</a>, elle est utilisée pour une seule chose : vous envoyer l'édition du jour. Elle est stockée chez <strong>Buttondown</strong>, le service qui gère l'envoi des emails (société américaine).</p>
+    <p>Quand vous laissez votre adresse email sur la <a href="newsletter.html">page d'abonnement</a>, elle est utilisée pour une seule chose : vous envoyer l'édition du jour. Elle est stockée chez <strong>Buttondown</strong>, le service qui gère l'envoi des emails (société américaine).</p>
     <div class="data-card">
-      <span class="kind">Buttondown — envoi de la newsletter</span>
-      <p><strong>Donnée collectée :</strong> votre adresse email.</p>
-      <p><strong>Pourquoi :</strong> vous envoyer l'édition quotidienne.</p>
-      <p><strong>Combien de temps :</strong> tant que vous restez abonné.</p>
-      <p><strong>Pour arrêter :</strong> lien de désinscription en un clic, présent en bas de chaque email.</p>
+      <span class="kind">Buttondown, envoi de la newsletter</span>
+      <p><strong>Donnée collectée :</strong> votre adresse email.</p>
+      <p><strong>Pourquoi :</strong> vous envoyer l'édition quotidienne.</p>
+      <p><strong>Combien de temps :</strong> tant que vous restez abonné.</p>
+      <p><strong>Pour arrêter :</strong> lien de désinscription en un clic, présent en bas de chaque email.</p>
     </div>
   </div>
 </section>
 
 <section class="body-section">
   <div class="wrap">
-    <p class="section-label">Cas n°2</p>
     <h2 class="section-title">Si vous écrivez via le formulaire de contact</h2>
     <p>Le <a href="contact.html">formulaire de contact</a> transmet votre nom (si vous le donnez), votre email et votre message à notre boîte mail, via <strong>FormSubmit</strong>, un service tiers qui relaie simplement le message (il ne le conserve pas).</p>
     <div class="data-card">
-      <span class="kind">FormSubmit — formulaire de contact</span>
-      <p><strong>Données collectées :</strong> nom (facultatif), email, contenu du message.</p>
-      <p><strong>Pourquoi :</strong> pouvoir vous répondre.</p>
-      <p><strong>Combien de temps :</strong> le temps de traiter votre message, dans notre boîte mail.</p>
-      <p><strong>Pour supprimer :</strong> demandez-le simplement via le formulaire de contact ci-dessous.</p>
+      <span class="kind">FormSubmit, formulaire de contact</span>
+      <p><strong>Données collectées :</strong> nom (facultatif), email, contenu du message.</p>
+      <p><strong>Pourquoi :</strong> pouvoir vous répondre.</p>
+      <p><strong>Combien de temps :</strong> le temps de traiter votre message, dans notre boîte mail.</p>
+      <p><strong>Pour supprimer :</strong> demandez-le simplement via le formulaire de contact ci-dessous.</p>
     </div>
   </div>
 </section>
 
 <section class="body-section">
   <div class="wrap">
-    <p class="section-label">Cas n°3</p>
     <h2 class="section-title">Mesure d'audience du site</h2>
-    <p>Pour savoir combien de personnes lisent le site, on utilise <strong>GoatCounter</strong> — un outil de statistiques anonymes, sans cookie, qui ne permet pas de vous identifier individuellement. Il compte des visites (pages vues, provenance générale), pas des personnes.</p>
+    <p>Pour savoir combien de personnes lisent le site, on utilise <strong>GoatCounter</strong>, un outil de statistiques anonymes, sans cookie, qui ne permet pas de vous identifier individuellement. Il compte des visites (pages vues, provenance générale), pas des personnes.</p>
     <div class="data-card">
-      <span class="kind">GoatCounter — statistiques de visite</span>
-      <p><strong>Donnée collectée :</strong> aucune donnée personnelle — visites comptées de façon anonyme et agrégée.</p>
-      <p><strong>Pourquoi :</strong> savoir quelles éditions intéressent, sans profiler qui que ce soit.</p>
-      <p><strong>Cookie déposé :</strong> aucun.</p>
+      <span class="kind">GoatCounter, statistiques de visite</span>
+      <p><strong>Donnée collectée :</strong> aucune donnée personnelle : visites comptées de façon anonyme et agrégée.</p>
+      <p><strong>Pourquoi :</strong> savoir quelles éditions intéressent, sans profiler qui que ce soit.</p>
+      <p><strong>Cookie déposé :</strong> aucun.</p>
     </div>
   </div>
 </section>
 
 <section class="body-section">
   <div class="wrap">
-    <p class="section-label">Cas n°4</p>
     <h2 class="section-title">Notifications du navigateur (push)</h2>
     <p>Si vous le souhaitez, vous pouvez recevoir les éditions de Scénario directement dans les notifications de votre navigateur. Cette option utilise <strong>OneSignal</strong>, un service qui gère les abonnements aux notifications push.</p>
     <div class="data-card">
-      <span class="kind">OneSignal — notifications push du navigateur</span>
-      <p><strong>Donnée collectée :</strong> un identifiant technique (token) pour identifier votre inscription aux notifications.</p>
-      <p><strong>Pourquoi :</strong> vous envoyer les éditions du jour si vous l'avez choisi.</p>
-      <p><strong>Cookie déposé :</strong> oui, un cookie technique pour gérer votre abonnement.</p>
-      <p><strong>Pour arrêter :</strong> les paramètres de notification de votre navigateur permettent de refuser Scénario à tout moment (appli → paramètres → notifications).</p>
+      <span class="kind">OneSignal, notifications push du navigateur</span>
+      <p><strong>Donnée collectée :</strong> un identifiant technique (token) pour identifier votre inscription aux notifications.</p>
+      <p><strong>Pourquoi :</strong> vous envoyer les éditions du jour si vous l'avez choisi.</p>
+      <p><strong>Cookie déposé :</strong> oui, un cookie technique pour gérer votre abonnement.</p>
+      <p><strong>Pour arrêter :</strong> les paramètres de notification de votre navigateur permettent de refuser Scénario à tout moment (rubrique « Notifications »).</p>
     </div>
   </div>
 </section>
 
 <section class="body-section">
   <div class="wrap">
-    <p class="section-label">Vos droits</p>
     <h2 class="section-title">Accéder, corriger ou supprimer vos données</h2>
     <p>Conformément au RGPD, vous pouvez à tout moment demander à voir les données vous concernant, les faire corriger, ou les faire supprimer.</p>
     <div class="info-box">
@@ -471,7 +153,7 @@
         <span class="value">Le <a href="contact.html">formulaire de contact</a></span>
       </div>
     </div>
-    <a class="cross-link" href="mentions-legales.html">Qui édite ce site → Mentions légales</a>
+    <a class="cross-link" href="mentions-legales.html">Lire les mentions légales</a>
   </div>
 </section>
 

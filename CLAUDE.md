@@ -33,7 +33,7 @@ Toute modification visuelle se vérifie à l'écran avant de la livrer, pas seul
 7. Vérifier le résultat sur la page réelle générée (accueil, Éditions, édition du jour), puis relire le rendu avant de dire que c'est fait.
 
 ### Présentation « journal » (28 décembre 2026)
-- Choix du propriétaire pour **toutes les pages vivantes, puis les prochaines éditions** ; les éditions parues gardent l'ancien style. En place : l'accueil.
+- Choix du propriétaire pour **toutes les pages vivantes, puis les prochaines éditions** ; les éditions parues gardent l'ancien style. En place : l'accueil, L'actualité, Le projet, contact, mentions légales, confidentialité, cookies. Pages fixes : `python3 scripts/seo/pages_journal.py <pages>` après toute retouche de la feuille commune.
 - Feuille commune : `assets/journal.css`, activée par `<html class="journal">` ; en-tête : `build_html.tete_journal()`. Claire ou sombre selon l'appareil : toujours vérifier les deux.
 - Une seule police (Archivo), des filets, pas de cadres, d'émojis, de pictogrammes, de flèches ni de visuel de remplacement ; titres de section dans la couleur du texte, ocre pour les petits libellés.
 - `index.html` garde le gabarit des éditions, inactif, dans `<template id="gabarit-editions">` : ne pas le retirer. Refaire l'accueil sans refaire d'édition : `python3 scripts/edition/refaire_accueil.py`.

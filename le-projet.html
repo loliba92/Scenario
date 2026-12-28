@@ -1,18 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="journal">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Le projet : l'actualité, les scénarios, les signaux — Scénario</title>
 <link rel="canonical" href="https://lesscenarios.fr/le-projet.html">
-<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#10151c">
-<link rel="apple-touch-icon" href="assets/icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Scénario">
-<link rel="stylesheet" href="assets/pwa-install.css">
 <meta name="description" content="Scénario réunit l'essentiel de l'actualité, trois scénarios chiffrés sur un sujet chaque jour et les signaux à surveiller. Notre méthode expliquée.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Scénario">
@@ -28,577 +20,103 @@
 <meta name="twitter:title" content="Le projet : l'actualité, les scénarios, les signaux — Scénario">
 <meta name="twitter:description" content="Scénario réunit l'essentiel de l'actualité, trois scénarios chiffrés sur un sujet chaque jour et les signaux à surveiller. Notre méthode expliquée.">
 <meta name="twitter:image" content="https://lesscenarios.fr/assets/social/og-image-v2.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- journal:start -->
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Scénario">
+<link rel="preload" href="assets/polices/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/pwa-install.css">
+<link rel="stylesheet" href="assets/journal.css?v=ae45764a">
+<!-- journal:end -->
 <style>
-  :root{
-    --ink: #10151c;
-    --surface: #1a212b;
-    --surface-2: #212a35;
-    --hairline: #2c3644;
-    --paper: #ece7da;
-    --paper-dim: #a9a89c;
-    --gold: #cf9d4c;
-    --favorable: #5e9c78;
-    --stable: #6f8fae;
-    --degrade: #bd6248;
-  }
-
-  *,*::before,*::after{ box-sizing: border-box; }
-
-  html{ scroll-behavior: smooth; }
-
-  body{
-    margin:0;
-    background: var(--ink);
-    color: var(--paper);
-    font-family: "Inter", system-ui, sans-serif;
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  a{ color: inherit; }
-
-  ::selection{ background: var(--gold); color: var(--ink); }
-
-  :focus-visible{
-    outline: 2px solid var(--gold);
-    outline-offset: 3px;
-  }
-
-  .wrap{
-    max-width: 920px;
-    margin: 0 auto;
-    padding: 0 24px;
-  }
-
-  header.masthead{
-    border-bottom: 1px solid var(--hairline);
-    padding: 28px 0 22px;
-  }
-
-  .masthead-row{
-    display:flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .wordmark{
-    font-family: "Fraunces", serif;
-    font-weight: 600;
-    font-size: 1.5rem;
-    letter-spacing: 0.01em;
-    text-decoration: none;
-  }
-
-  .wordmark span{ color: var(--gold); }
-
-  .brand-rio{ color: var(--gold); }
-
-  .brand{
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-
-  .brand-row{
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    row-gap: 4px;
-    gap: 11px;
-  }
-
-
-  .brand-mark{
-    width: 30px;
-    height: 30px;
-    display: block;
-    flex: none;
-  }
-
-  nav.topnav{
-    background: var(--surface);
-    border-bottom: 1px solid var(--hairline);
-  }
-
-  nav.topnav .wrap{
-    display: flex;
-    gap: 16px;
-    padding: 12px 24px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  nav.topnav .wrap::-webkit-scrollbar{ display: none; }
-
-  .topnav a{ flex-shrink: 0; }
-
-  .topnav a{
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.76rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--paper-dim);
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-    padding-bottom: 2px;
-  }
-
-  .topnav a svg{ display: block; flex-shrink: 0; }
-
-  .topnav a:hover{ color: var(--paper); }
-
-  .topnav a[aria-current="page"]{
-    color: var(--gold);
-    border-bottom-color: var(--gold);
-  }
-
-  .hero{
-    padding: 64px 0 40px;
-    border-bottom: 1px solid var(--hairline);
-  }
-
-  .eyebrow{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--gold);
-    margin: 0 0 18px;
-  }
-
-  h1{
-    font-family: "Fraunces", serif;
-    font-weight: 600;
-    font-size: clamp(2.1rem, 5vw, 3.4rem);
-    line-height: 1.08;
-    letter-spacing: -0.01em;
-    margin: 0 0 16px;
-  }
-
-  .dek{
-    font-size: 1.1rem;
-    color: var(--paper-dim);
-    max-width: 62ch;
-    margin: 0;
-  }
-
-  section.body-section{ padding: 48px 0; border-bottom: 1px solid var(--hairline); }
-  section.body-section:last-of-type{ border-bottom: none; }
-
-  .section-label{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--paper-dim);
-    margin: 0 0 8px;
-  }
-
-  .section-title{
-    font-family: "Fraunces", serif;
-    font-size: 1.6rem;
-    font-weight: 600;
-    margin: 0 0 20px;
-  }
-
-  .body-section p{
-    max-width: 62ch;
-    color: var(--paper-dim);
-    margin: 0 0 16px;
-  }
-
-  .body-section p:last-child{ margin-bottom: 0; }
-
-  .body-section strong{ color: var(--paper); font-weight: 500; }
-
-  .rhythm-grid{
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 12px;
-    margin: 24px 0 0;
-    max-width: 62ch;
-  }
-
-  .rhythm-item{
-    background: var(--surface);
-    border: 1px solid var(--hairline);
-    border-radius: 6px;
-    padding: 12px 14px;
-  }
-
-  .rhythm-item .day{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--gold);
-    display: block;
-    margin-bottom: 4px;
-  }
-
-  .rhythm-item .topic{
-    font-size: 0.88rem;
-  }
-
-  .rhythm-item .rhythm-note{
-    display: block;
-    margin-top: 6px;
-    font-size: 0.76rem;
-    color: var(--paper-dim);
-    font-style: italic;
-  }
-
-  .cross-link{
-    display: inline-block;
-    margin-top: 28px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.82rem;
-    color: var(--gold);
-    text-decoration: none;
-    border-bottom: 1px dotted var(--gold);
-    padding-bottom: 1px;
-  }
-
-  .cross-link:hover{ color: var(--paper); border-bottom-color: var(--paper); }
-
-  .toc{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 22px 0 0;
-  }
-
-  .toc a{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--paper-dim);
-    text-decoration: none;
-    border: 1px solid var(--hairline);
-    border-radius: 100px;
-    padding: 6px 12px;
-    transition: color .15s, border-color .15s;
-  }
-
-  .toc a:hover{ color: var(--paper); border-color: var(--paper-dim); }
-
-  .perks{
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    max-width: 62ch;
-    margin: 20px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .perks li{
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    color: var(--paper-dim);
-    font-size: 0.95rem;
-  }
-
-  .perks li::before{
-    content: "✓";
-    color: var(--favorable);
-    font-family: "JetBrains Mono", monospace;
-    flex: none;
-  }
-
-  footer{
-    border-top: 1px solid var(--hairline);
-    padding: 32px 0 48px;
-  }
-
-
-  .legal-links{
-    display: flex;
-    gap: 18px;
-    flex-wrap: wrap;
-    margin: 24px 0 0;
-  }
-
-  .legal-links a{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.76rem;
-    color: var(--paper-dim);
-    text-decoration: none;
-    border-bottom: 1px dotted transparent;
-  }
-
-  .legal-links a:hover{ color: var(--paper); border-bottom-color: var(--paper-dim); }
-
-  footer .caveat{
-    font-size: 0.84rem;
-    color: var(--paper-dim);
-    max-width: 62ch;
-    margin: 0;
-  }
-
-  /* ---------- Nous suivre (ancre du menu #nous-suivre) ---------- */
-  section.follow-block{
-    padding: 28px 0 32px;
-    border-top: 1px dashed var(--hairline);
-  }
-  .follow-block-label{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--gold);
-    margin: 0 0 14px;
-  }
-  .follow-block-row{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .follow-btn{
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.74rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    text-decoration: none;
-    color: var(--gold);
-    background: transparent;
-    border: 1px solid var(--gold);
-    border-radius: 100px;
-    padding: 8px 16px;
-    flex-shrink: 0;
-    transition: background .15s, color .15s;
-  }
-  .follow-btn:hover{ background: var(--gold); color: var(--ink); }
-  .follow-btn svg{ display: block; flex-shrink: 0; }
-
-  /* ---------- Graphique de croissance de l'audience (composant .dc-chart-box,
-     voir docs/routine-prompt.md — variante "favorable" : série positive, pas
-     alarmante comme l'usage d'origine sur l'Horloge de l'Apocalypse) ---------- */
-  .dc-chart-box{
-    background: var(--surface);
-    border-left: 3px solid var(--favorable);
-    border-radius: 4px;
-    padding: 20px 22px 18px;
-    margin: 28px 0 0;
-  }
-  .dc-chart-label{
-    display: block;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--favorable);
-    margin: 0 0 8px;
-  }
-  .dc-chart-lead{
-    font-family: "Fraunces", serif;
-    font-size: 1.05rem;
-    font-weight: 500;
-    line-height: 1.35;
-    margin: 0 0 14px;
-    color: var(--paper);
-  }
-  .dc-chart-box svg{ display: block; width: 100%; height: auto; overflow: visible; }
-  .dc-line{ fill: none; stroke: var(--favorable); stroke-width: 2; stroke-linejoin: round; }
-  .dc-dot{ fill: var(--ink); stroke: var(--favorable); stroke-width: 2; }
-  .dc-dot.is-highlight{ fill: var(--favorable); stroke: var(--paper); stroke-width: 1.5; }
-  .dc-gridline{ stroke: var(--hairline); stroke-width: 1; stroke-dasharray: 2 3; }
-  .dc-axis{ stroke: var(--hairline); stroke-width: 1; }
-  .dc-axis-label{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 9.5px;
-    fill: var(--paper-dim);
-  }
-  .dc-point-label{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 10px;
-    font-weight: 700;
-  }
-  .dc-point-label.is-favorable{ fill: var(--favorable); }
-  .dc-chart-caption{
-    font-size: 0.8rem;
-    color: var(--paper-dim);
-    margin: 12px 0 0;
-    padding-top: 12px;
-    border-top: 1px dashed var(--hairline);
-  }
-
-  /* ---- Hero avec photo de fond [AJOUTÉ le 31 août 2026, retour utilisateur :
-     une image tournée vers le futur, "pour rêver le projet"] — .projet-hero
-     s'ajoute à .hero partagé, ne le modifie pas, donc n'affecte aucune autre
-     page. Voie lactée sur silhouette de montagnes (licence Pexels, crédit dans
-     assets/social/pub-photos/credits.json) — déjà très sombre nativement,
-     dégradé plus léger que sur archives.html pour laisser voir les étoiles
-     tout en gardant le texte et les pastilles du sommaire lisibles. */
-  .hero.projet-hero{
-    position: relative;
-    padding: 96px 0 60px;
-    background:
-      linear-gradient(180deg, rgba(16,21,28,0.25) 0%, rgba(16,21,28,0.7) 70%, var(--ink) 100%),
-      url('assets/social/pub-photos/vision-avenir.jpg') center 65% / cover no-repeat;
-  }
-
-  .hero.projet-hero .eyebrow,
-  .hero.projet-hero h1,
-  .hero.projet-hero .dek{
-    position: relative;
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
-  }
-
-  .hero.projet-hero .toc a{
-    background: rgba(16,21,28,0.55);
-    border-color: rgba(169,168,156,0.4);
-  }
-
-  @media (max-width: 600px){
-    .hero.projet-hero{ padding: 64px 0 44px; }
-  }
-
-  /* ---- Refonte UX de la page projet ---- */
-  section.body-section{ scroll-margin-top: 64px; }
-  .body-section[id]{ scroll-margin-top: 64px; }
-  nav.toc-sticky{
-    position: sticky; top: 0; z-index: 20;
-    background: rgba(16,21,28,0.92); backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--hairline);
-  }
-  nav.toc-sticky .wrap{ display:flex; gap:8px; margin:0; padding-top:10px; padding-bottom:10px; overflow-x:auto; scrollbar-width:none; }
-  nav.toc-sticky .wrap::-webkit-scrollbar{ display:none; }
-  nav.toc-sticky a{ flex-shrink:0; white-space:nowrap; }
-  nav.toc-sticky a[aria-current="true"]{ background:var(--gold); border-color:var(--gold); color:var(--ink); font-weight:700; }
-
-  .bref{ padding: 40px 0 8px; }
-  .bref-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin-top:6px; }
-  .temps{ list-style:none; display:flex; justify-content:space-between; gap:4px; max-width:520px; margin:12px 0; padding:0; }
-  .temps li{ display:flex; flex-direction:column; align-items:center; gap:4px; font-size:.76rem; color:var(--paper); padding:0; border:0; }
-  .temps li span{ font-size:1.6rem; line-height:1.2; }
-  .liens{ display:flex; flex-wrap:wrap; gap:10px 24px; } .liens .go{ color:var(--gold); text-decoration:none; font-weight:500; } .liens .go:hover{ text-decoration:underline; }
-  .chantier{ display:inline-block; margin-left:10px; padding:3px 10px; border:1px solid var(--gold); border-radius:999px; color:var(--gold); font-size:.68rem; letter-spacing:.04em; }
-  /* Refonte du 25 décembre 2026 : un même exemple suivi de l'actualité au scénario, puis au signal. */
-  .body-section .section-title{ font-size:clamp(1.7rem,4.2vw,2.3rem); line-height:1.15; letter-spacing:-.01em; margin-bottom:14px; }
-  .ex-l, .frise small, .plus-l{ font:500 .72rem/1.4 "JetBrains Mono",monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--gold); }
-  .bref .section-title{ font-size:clamp(1.9rem,5vw,2.6rem); line-height:1.15; margin:0 0 10px; } .bref .lead{ margin:0; max-width:60ch; font-size:1.1rem; line-height:1.6; color:var(--paper-dim); }
-  .schema{ margin:30px 0 0; padding:26px 24px; border:1px solid var(--hairline); border-radius:20px; background:var(--surface); } .sch{ display:block; width:100%; height:auto; } .sch-h{ display:none; }
-  .rt{ fill:none; stroke:#3a4656; stroke-width:24; stroke-linecap:round; } .rt-m{ fill:none; stroke:var(--paper); stroke-width:2; stroke-dasharray:10 9; opacity:.55; }
-  .rt.fv{ stroke:var(--favorable); } .rt.sb{ stroke:var(--stable); } .rt.dg{ stroke:var(--degrade); } .sch circle.fv, .sch g .fv{ fill:var(--favorable); } .sch circle.sb, .sch g .sb{ fill:var(--stable); } .sch circle.dg, .sch g .dg{ fill:var(--degrade); }
-  .sch circle.fv, .sch circle.sb, .sch circle.dg{ stroke:var(--surface); stroke-width:5; } .sch g .fv, .sch g .sb, .sch g .dg{ stroke:var(--surface); stroke-width:2; }
-  .nd{ fill:var(--ink); stroke:var(--gold); stroke-width:3; } .nd-i{ fill:none; stroke:var(--gold); stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; } .pt{ stroke:var(--paper); stroke-width:6; stroke-linecap:round; }
-  .sch text{ fill:var(--paper); } .t1{ font:600 23px "Fraunces",serif; } .t2{ font:400 15.5px "Inter",sans-serif; } .sch .t2{ fill:var(--paper-dim); } .t3{ font:600 16px "Inter",sans-serif; } .sch .t3{ fill:var(--gold); } .t4{ font:600 17px "Fraunces",serif; }
-  .fil-rouge{ margin:34px auto 0; text-align:center; font-size:1.05rem; line-height:1.55; color:var(--paper-dim); } .fil-rouge strong{ color:var(--paper); font-weight:600; }
-  .ex-news{ display:grid; grid-template-columns:1.05fr 1fr; margin:26px 0 18px; border:1px solid var(--hairline); border-radius:18px; overflow:hidden; background:var(--surface); }
-  .ex-photo{ position:relative; min-height:260px; } .ex-photo img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-  .ex-ico{ position:absolute; left:14px; bottom:14px; padding:5px 11px; border-radius:12px; background:rgba(10,9,7,.74); font-size:1.8rem; line-height:1.2; }
-  .ex-txt{ padding:24px; } .body-section p.ex-l{ margin:0 0 8px; color:var(--gold); }
-  .ex-txt h3{ margin:0 0 10px; font:600 1.4rem/1.25 "Fraunces",serif; color:var(--paper); }
-  .ex-txt .temps{ max-width:none; margin:0; } .ex-txt .temps li{ flex:1; padding:6px 0; border-radius:10px; opacity:.5; } .ex-txt .temps li.ici{ opacity:1; background:var(--surface-2); box-shadow:inset 0 0 0 1px var(--gold); }
-  .trois{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-  .tuile{ display:flex; flex-direction:column; gap:6px; padding:0 18px 18px; border:1px solid var(--hairline); border-radius:16px; overflow:hidden; background:var(--surface); color:var(--paper-dim); font-size:.93rem; line-height:1.5; text-decoration:none; transition:border-color .15s; }
-  .tuile:hover{ border-color:var(--gold); } .tuile strong{ font:600 1.15rem/1.3 "Fraunces",serif; color:var(--paper); } .tuile em{ margin-top:auto; padding-top:6px; font-style:normal; font-weight:500; color:var(--gold); }
-  .tu-v{ display:flex; align-items:center; justify-content:center; height:124px; margin:0 -18px 12px; background:var(--surface-2); }
-  .tu-flux{ color:var(--stable); } .tu-flux svg{ width:78%; height:90px; } .tu-or{ fill:var(--gold); } .tu-temps{ gap:9px; font-size:1.95rem; line-height:1.2; } .tu-photo img{ width:100%; height:100%; object-fit:cover; }
-  .arbre{ display:grid; grid-template-columns:minmax(0,250px) 110px minmax(0,1fr); align-items:center; margin:28px 0 18px; }
-  .ar-q{ padding:20px; border:2px solid var(--gold); border-radius:16px; background:var(--surface); } .body-section p.ar-t{ margin:0; font:600 1.25rem/1.3 "Fraunces",serif; color:var(--paper); }
-  .ar-svg{ width:100%; height:100%; align-self:stretch; } .ar-svg path{ fill:none; vector-effect:non-scaling-stroke; }
-  .ar-svg .favorable{ stroke:var(--favorable); } .ar-svg .stable{ stroke:var(--stable); } .ar-svg .degrade{ stroke:var(--degrade); }
-  .ar-b{ list-style:none; margin:0; padding:0; display:grid; grid-auto-rows:1fr; gap:14px; }
-  .ar-b li{ --c:var(--stable); padding:14px 18px; border:1px solid var(--hairline); border-left:5px solid var(--c); border-radius:14px; background:var(--surface); } .ar-b .favorable{ --c:var(--favorable); } .ar-b .degrade{ --c:var(--degrade); }
-  .br-t{ display:flex; align-items:baseline; justify-content:space-between; } .br-t b{ font:600 1.15rem/1.2 "Fraunces",serif; color:var(--paper); } .br-p{ font:600 1.9rem/1 "Fraunces",serif; color:var(--paper); white-space:nowrap; }
-  .body-section .ar-b p{ margin:4px 0 10px; font-size:.93rem; line-height:1.45; } .ar-b i{ display:block; height:6px; border-radius:3px; background:var(--surface-2); overflow:hidden; } .ar-b i::after{ content:""; display:block; width:var(--p); height:100%; border-radius:3px; background:var(--c); }
-  .note-ex a, .fil-rouge a{ color:var(--gold); text-decoration:none; font-weight:500; white-space:nowrap; }
-  .pluie{ display:grid; grid-template-columns:1fr auto; gap:20px 40px; align-items:center; margin:30px 0; padding:24px; border-radius:18px; background:var(--surface); border:1px solid var(--hairline); }
-  .pluie h3{ margin:0 0 8px; font:600 1.3rem/1.3 "Fraunces",serif; color:var(--paper); } .pluie p{ margin:0; line-height:1.6; }
-  .gouttes{ display:grid; grid-template-columns:repeat(5,38px); gap:8px; } .gouttes svg{ width:38px; height:38px; stroke:var(--stable); stroke-width:1.500; fill:none; } .gouttes .oui{ fill:var(--stable); } .gouttes .non{ opacity:.6; stroke-dasharray:2.500 2; }
-  .regles{ list-style:none; margin:0 0 28px; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:16px; } .regles li{ padding:14px 0 0; border-top:2px solid var(--gold); } .regles b{ display:block; font:600 1.1rem/1.3 "Fraunces",serif; color:var(--paper); } .regles span{ font-size:.93rem; color:var(--paper-dim); }
-  .body-section p.plus-l{ margin:0 0 10px; color:var(--gold); } .plus{ display:flex; flex-wrap:wrap; gap:10px; } #scenarios .plus details.more, #scenarios .plus summary{ margin:0; } nav.toc-sticky .wrap{ margin:0 auto; } .plus details[open]{ min-width:0; max-width:100%; flex-basis:100%; }
-  .frise{ list-style:none; margin:30px 0 24px; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
-  .frise li{ position:relative; display:flex; flex-direction:column; gap:4px; padding-top:34px; color:var(--paper-dim); font-size:.95rem; line-height:1.5; }
-  .frise li::before{ content:""; position:absolute; z-index:1; top:4px; left:0; width:16px; height:16px; border-radius:50%; background:var(--gold); } .frise li:not(:last-child)::after{ content:""; position:absolute; top:11px; left:16px; right:-24px; border-top:2px solid var(--hairline); }
-  .frise .guet::before{ background:var(--ink); box-shadow:inset 0 0 0 3px var(--gold),0 0 0 6px rgba(207,157,76,.2); } .frise strong{ font:600 1.2rem/1.3 "Fraunces",serif; color:var(--paper); }
-  .rep i{ display:inline-block; width:10px; height:10px; margin:0 5px 0 0; border-radius:50%; background:var(--paper-dim); } .rep span{ white-space:nowrap; margin-right:8px; } .rep .favorable{ background:var(--favorable); } .rep .degrade{ background:var(--degrade); }
-  .mat-l{ display:flex; gap:10px; margin:18px 0 20px; } .mat-l a{ flex:1; display:flex; flex-direction:column; align-items:center; gap:8px; padding:16px 4px; border:1px solid var(--hairline); border-radius:14px; background:var(--surface); color:var(--paper); font-size:.88rem; text-decoration:none; } .mat-l a:hover{ border-color:var(--gold); } .mat-l svg{ width:28px; height:28px; color:var(--gold); }
-  @media (max-width:699px){
-    .sch-l{ display:none; } .sch-h{ display:block; } .schema{ padding:20px 14px; }
-    .ex-news, .trois, .regles, .pluie{ grid-template-columns:1fr; } .ex-photo{ min-height:200px; } .ex-txt{ padding:18px; } .ex-txt .temps li{ font-size:.66rem; } .regles{ gap:18px; }
-    .arbre{ grid-template-columns:1fr; } .ar-svg{ display:none; } .ar-b{ margin-left:16px; padding:18px 0 0 20px; border-left:2px solid var(--gold); } .ar-b li{ position:relative; } .ar-b li::before{ content:""; position:absolute; left:-26px; top:50%; width:20px; border-top:3px solid var(--c); }
-    .gouttes{ justify-content:start; } .frise{ grid-template-columns:1fr; gap:0; } .frise li{ padding:0 0 26px 34px; } .frise li:not(:last-child)::after{ top:16px; bottom:-4px; left:7px; right:auto; border-top:0; border-left:2px solid var(--hairline); }
-    .mat-l{ flex-wrap:wrap; justify-content:center; } .mat-l a{ flex:0 0 calc(25% - 8px); font-size:.76rem; padding:12px 2px; }
-  }
-  details.more{ scroll-margin-top:72px; }
-  @media (max-width:600px){ #probabilite .rhythm-grid{ grid-template-columns:1fr; } }   /* trois cases empilées, aucune isolée */
-  #scenarios .liens{ margin-top:22px; }
-  .section-label, .body-section p.section-label{ color:var(--gold); }
-  .bref-card{
-    display:flex; flex-direction:column; gap:6px; text-decoration:none; color:var(--paper-dim);
-    background:var(--surface); border:1px solid var(--hairline); border-radius:10px; padding:18px;
-    transition:border-color .15s, transform .15s; font-size:0.92rem; line-height:1.5;
-  }
-  .bref-card:hover{ border-color:var(--gold); transform:translateY(-1px); }
-  .bref-card strong{ font-family:"Fraunces", serif; font-size:1.1rem; color:var(--paper); font-weight:600; }
-  .bref-n{ font-family:"JetBrains Mono", monospace; font-size:0.72rem; color:var(--gold); }
-  .bref-cta{ display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
-  .bref-btn{
-    font-family:"JetBrains Mono", monospace; font-size:0.76rem; text-decoration:none; color:var(--paper);
-    border:1px solid var(--hairline); border-radius:100px; padding:9px 16px;
-  }
-  .bref-btn:hover{ border-color:var(--gold); }
-  .bref-btn.primary{ background:var(--gold); border-color:var(--gold); color:var(--ink); font-weight:700; }
-
-  .trio{ display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin:0 0 22px; }
-  .trio-card{
-    background:var(--surface); border:1px solid var(--hairline); border-top:3px solid var(--stable);
-    border-radius:10px; padding:14px 16px; font-size:0.88rem; line-height:1.5; color:var(--paper-dim);
-    display:flex; flex-direction:column; gap:6px;
-  }
-  .trio-card.favorable{ border-top-color:var(--favorable); }
-  .trio-card.degrade{ border-top-color:var(--degrade); }
-  .trio-name{ font-family:"Fraunces", serif; font-weight:600; font-size:1.05rem; color:var(--paper); }
-
-  details.more{ margin: 4px 0 18px; }
-  details.more > summary{
-    list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:8px;
-    font-family:"JetBrains Mono", monospace; font-size:0.76rem; color:var(--gold);
-    border:1px solid var(--hairline); border-radius:100px; padding:8px 16px; margin-bottom:16px;
-  }
-  details.more > summary::-webkit-details-marker{ display:none; }
-  details.more > summary::after{ content:"+"; font-size:1rem; line-height:1; }
-  details.more[open] > summary::after{ content:"−"; }
-  details.more > summary:hover{ border-color:var(--gold); }
-
-  @media (max-width: 640px){
-    .bref-grid, .trio{ grid-template-columns:1fr; }
-    .bref{ padding-top:28px; }
-  }
-
-  .body-section p.lead{ font-size: 1.05rem; line-height: 1.6; color: var(--paper); max-width: 60ch; }
-  .audiences, .matieres-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin: 18px 0 20px; }
-  .audience-card, .matiere-card{
-    display:flex; flex-direction:column; gap:6px; background:var(--surface); border:1px solid var(--hairline);
-    border-radius:10px; padding:14px 16px; font-size:0.88rem; line-height:1.5; color:var(--paper-dim); text-decoration:none;
-  }
-  .audience-card strong, .matiere-card strong{ font-family:"Fraunces", serif; font-size:1.02rem; font-weight:600; color:var(--paper); }
-  .matiere-card{ transition:border-color .15s, transform .15s; }
-  .matiere-card:hover{ border-color:var(--gold); transform:translateY(-1px); }
-  .matiere-card strong::after{ content:" →"; color:var(--gold); }
-  @media (max-width: 640px){ .audiences, .matieres-grid{ grid-template-columns:1fr; } }
-
-  /* ---- Devise du site (5 oct. 2026) ---- */
-  .devise-footer{
-    flex: 1 0 100%; margin: 0 0 14px;
-    font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 1.05rem;
-    color: var(--gold, #cf9d4c);
+  /* Le projet : schéma, exemples et repères, dans le style commun (assets/journal.css). */
+  :root{--favorable:#3b7a56;--stable:#4a7196;--degrade:#b04c33}
+  @media (prefers-color-scheme:dark){:root{--favorable:#6fb38c;--stable:#7fa6c9;--degrade:#dc7f64}}
+  .lead{max-width:62ch;font-size:18px;line-height:1.45}
+  .body-section{scroll-margin-top:48px}
+  nav.toc-sticky{position:sticky;top:0;z-index:20;background:var(--fond)}
+  nav.toc-sticky .wrap{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+  nav.toc-sticky{box-shadow:inset 0 -1px var(--fin)}
+  nav.toc-sticky .wrap::-webkit-scrollbar{display:none}
+  nav.toc-sticky a{flex:none;padding:11px 0;font-weight:600;font-size:15px}
+  nav.toc-sticky a[aria-current]{box-shadow:inset 0 -3px var(--trait)}
+  .bref{padding:26px 0 34px}.bref .section-title{margin-bottom:8px}
+  .schema{margin:22px 0 6px}.sch{display:block;width:100%;height:auto}.sch-l{display:none}
+  .rt{fill:none;stroke:var(--encre);stroke-width:5;stroke-linecap:round}.rt-m{display:none}
+  .rt.fv{stroke:var(--favorable)}.rt.sb{stroke:var(--stable)}.rt.dg{stroke:var(--degrade)}
+  .sch .fv:not(.rt){fill:var(--favorable)}.sch .sb:not(.rt){fill:var(--stable)}.sch .dg:not(.rt){fill:var(--degrade)}
+  .nd{fill:var(--fond);stroke:var(--encre);stroke-width:3}.nd-i{fill:none;stroke:var(--encre);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .pt{stroke:var(--encre);stroke-width:5;stroke-linecap:round}
+  .sch text{fill:var(--encre);font-family:var(--police)}
+  .sch .t1{font-size:23px;font-weight:800;font-stretch:75%}.sch .t2{font-size:15.5px;fill:var(--gris)}.sch .t3{font-size:16px;font-weight:700;fill:var(--ocre)}.sch .t4{font-size:18px;font-weight:800;font-stretch:75%}
+  .fil-rouge{margin-top:18px}
+  .ex-news{margin:22px 0 26px}.ex-photo img{height:auto;aspect-ratio:16/9;object-position:50% 60%}
+  .ex-cr{color:var(--gris);font-size:12px;margin-top:4px}.ex-txt{padding-top:12px}
+  .ex-l{color:var(--ocre);font-weight:700;font-size:14px}
+  .ex-txt h3{font-weight:700;font-size:27px;line-height:1.08;margin:2px 0 8px}
+  .temps{display:flex;justify-content:space-between;gap:4px;margin-top:14px;border-top:1px solid var(--fin);max-width:440px}
+  .temps li{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0 8px;font-size:13px;color:var(--gris)}
+  .temps svg{width:30px;height:30px;display:block}
+  .temps .ici{color:var(--encre);font-weight:700;box-shadow:inset 0 3px var(--trait)}
+  .tuile>span{display:block}.tuile .tu-v{display:flex}
+  .tuile{display:block;border-top:1px solid var(--fin);padding:14px 0 16px}
+  .tu-v{display:flex;align-items:center;height:104px;margin-bottom:10px}
+  .tu-flux svg{width:210px;height:96px;color:var(--autre)}.tu-or{fill:var(--trait)}
+  .tu-temps{gap:14px}.tu-temps svg{width:38px;height:38px}
+  .tu-photo img{height:100%;width:auto;aspect-ratio:16/9}
+  .tuile strong,.regles b,.frise strong,.audience-card strong{display:block;font-weight:800;font-stretch:75%;font-size:22px;line-height:1.15;margin-bottom:4px}
+  .tuile em,.liens .go{display:inline-block;font-style:normal;font-weight:700;padding:9px 0;text-decoration:underline;text-decoration-color:var(--trait);text-decoration-thickness:2px;text-underline-offset:5px}
+  .arbre{margin:22px 0 16px}.body-section .ar-t{font-weight:700;font-stretch:75%;font-size:27px;line-height:1.1}
+  .ar-svg{display:none}.ar-svg path{fill:none;vector-effect:non-scaling-stroke}.ar-svg .favorable{stroke:var(--favorable)}.ar-svg .stable{stroke:var(--stable)}.ar-svg .degrade{stroke:var(--degrade)}
+  .ar-b{margin-top:14px}.ar-b li{--c:var(--stable);border-top:1px solid var(--fin);padding:12px 0 14px;max-width:none}.ar-b .favorable{--c:var(--favorable)}.ar-b .degrade{--c:var(--degrade)}
+  .br-t{display:flex;align-items:baseline;justify-content:space-between}.br-t b{font-size:19px}.br-p{font-weight:800;font-stretch:75%;font-size:30px;line-height:1}
+  .ar-b p{margin:2px 0 9px}.ar-b i{display:block;height:5px;background:var(--fin)}.ar-b i::after{content:"";display:block;width:var(--p);height:100%;background:var(--c)}
+  .pluie{margin:26px 0 10px;border-top:1px solid var(--encre);padding:18px 0 20px}
+  .pluie h3{font-weight:800;font-size:25px;margin-bottom:6px}
+  .gouttes{display:grid;grid-template-columns:repeat(5,34px);gap:8px;margin-top:16px}.gouttes svg{width:34px;height:34px;stroke:var(--stable);stroke-width:1.5;fill:none}.gouttes .oui{fill:var(--stable)}.gouttes .non{stroke-dasharray:2.5 2}
+  .regles li,.audience-card{border-top:1px solid var(--fin);padding:12px 0 14px}.audience-card span{display:block;line-height:1.5}.audiences{margin-top:18px}
+  .plus-l{font-weight:700;margin-top:22px}
+  details.more{border-top:1px solid var(--fin);scroll-margin-top:56px}
+  details.more>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:14px;font-weight:700;font-size:17px;padding:13px 0}
+  details.more>summary::-webkit-details-marker{display:none}
+  details.more>summary::after{content:"+";font-size:22px;line-height:1;color:var(--ocre)}details.more[open]>summary::after{content:"\2212"}
+  details.more[open]{padding-bottom:18px}
+  .plus{border-bottom:1px solid var(--fin)}.plus+.liens{margin-top:14px}.lead+details.more,.audiences+details.more{margin-top:20px;border-bottom:1px solid var(--fin)}
+  .liens{display:flex;flex-wrap:wrap;gap:0 24px}
+  .rhythm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 24px;margin:14px 0}
+  .rhythm-item{border-top:1px solid var(--fin);padding:9px 0 12px}.rhythm-item .day{display:block;font-weight:700;color:var(--ocre);font-size:15px}.rhythm-note{display:block;color:var(--gris);font-size:15px}
+  .body-section .chantier{margin-top:8px;color:var(--ocre);font-weight:700}
+  .frise{margin:20px 0 0}.frise li{position:relative;padding:0 0 22px 30px;max-width:none}
+  .frise li::before{content:"";position:absolute;z-index:1;top:4px;left:0;width:14px;height:14px;border-radius:50%;background:var(--trait)}
+  .frise .guet::before{background:var(--fond);box-shadow:inset 0 0 0 3px var(--trait)}
+  .frise li:not(:last-child)::after{content:"";position:absolute;top:14px;bottom:-6px;left:6px;border-left:2px solid var(--fin)}
+  .frise small{display:block;color:var(--gris);font-size:14px}.frise li>span{display:block}
+  .rep span{white-space:nowrap;margin-right:10px}.rep i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:50%;background:var(--autre)}.rep .favorable{background:var(--favorable)}.rep .degrade{background:var(--degrade)}
+  .mat-l{display:flex;flex-wrap:wrap;gap:0 24px;margin:12px 0 14px}.mat-l a{padding:10px 0;font-weight:600}
+  .dc-chart-box{margin-top:20px}.dc-chart-label{font-weight:700}.dc-chart-box svg{display:block;width:100%;height:auto;margin:10px 0;overflow:visible}
+  .dc-line{fill:none;stroke:var(--trait);stroke-width:2.5}.dc-dot:not(.is-highlight){display:none}.dc-dot{fill:var(--trait)}
+  .dc-gridline{stroke:var(--fin);stroke-width:1}.dc-axis{stroke:var(--encre);stroke-width:1}
+  .dc-axis-label{font:500 24px var(--police);fill:var(--gris)}.dc-axis-label[text-anchor="middle"]{transform:translateY(9px)}.dc-point-label{font:800 30px var(--police);fill:var(--encre)}
+  .body-section .dc-chart-caption{color:var(--gris);font-size:14px}
+  @media (min-width:800px){
+    .dc-axis-label{font-size:12px}.dc-axis-label[text-anchor="middle"]{transform:none}.dc-point-label{font-size:17px}
+    .body-section .section-title,.bref .section-title{font-size:40px}.lead{font-size:20px}
+    nav.toc-sticky .wrap{padding:0 30px}
+    .sch-l{display:block}.sch-h{display:none}.schema{margin:26px auto 10px;max-width:920px}
+    .ex-photo img{aspect-ratio:3/2}
+    .ex-news{display:grid;grid-template-columns:330px minmax(0,1fr);gap:30px;align-items:start}.ex-txt{padding:0}.ex-txt h3{font-size:32px}
+    .trois,.regles,.audiences{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+    .tuile{display:flex;flex-direction:column;align-items:flex-start}.tuile em{margin-top:auto}
+    .arbre{display:grid;grid-template-columns:270px 100px minmax(0,1fr);gap:0 14px;align-items:center}.ar-svg{display:block;width:100%;height:100%}.ar-b{margin:0}.ar-b li:first-child{border-top:0}
+    .pluie{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:50px;align-items:center;padding:24px 0}.gouttes{margin:0}
+    .frise{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}.frise li{padding:28px 0 0}.frise li:not(:last-child)::after{top:10px;bottom:auto;left:14px;right:-30px;border-left:0;border-top:2px solid var(--fin)}
+    .mat-l{flex-wrap:nowrap;justify-content:space-between;border-top:1px solid var(--fin);border-bottom:1px solid var(--fin)}.mat-l a{padding:13px 0}
+    .plus,.mat-l+details.more,.lead+details.more,.audiences+details.more{max-width:760px}
   }
 </style>
 </head>
@@ -630,7 +148,6 @@
 
 <section class="hero projet-hero">
   <div class="wrap">
-    <p class="eyebrow">Le projet</p>
     <h1>Qu'est-ce que Scéna<span class="brand-rio">rio</span> ?</h1>
     <p class="dek">Comprendre l'actualité, c'est aussi se demander ce qui vient après. <strong>Scéna<span class="brand-rio">rio</span></strong> réunit trois choses : <strong>l'actualité</strong> du jour, <strong>les scénarios</strong> possibles et <strong>les signaux</strong> à surveiller.</p>
   </div>
@@ -660,32 +177,30 @@
 
 <section class="body-section" id="actualite">
   <div class="wrap">
-    <p class="section-label">1 · L'actualité</p>
     <h2 class="section-title">Le fait, puis son décryptage</h2>
     <p class="lead">Plus de 200 sources, françaises et étrangères, sont lues plusieurs fois par jour. Les articles qui parlent du même événement deviennent une seule nouvelle, courte et claire. Quand le sujet est important, un <strong>décryptage</strong> le reprend depuis le début.</p>
     <div class="ex-news">
-      <div class="ex-photo"><img src="assets/social/topic-images/2026-12-23-wide.jpg" alt="Photo d'illustration : une fusée vue d'en bas" width="1600" height="900" loading="lazy"><span class="ex-ico" aria-hidden="true">☀️</span></div>
+      <div class="ex-photo"><img src="assets/projet-starship.jpg" alt="Des prototypes de la fusée Starship sur leur base du Texas" width="1080" height="720" loading="lazy"><p class="ex-cr">Photo&nbsp;: Ocean Camera Space Corp. / Pexels</p></div>
       <div class="ex-txt">
         <p class="ex-l">L'exemple · 23 décembre 2026</p>
         <h3>SpaceX récupère pour la première fois les deux étages de sa fusée Starship</h3>
         <p>29 médias en parlent, une seule nouvelle à lire. L'icône dit si elle inquiète ou si elle rassure :</p>
-        <ul class="temps" aria-label="Les cinq temps de la météo de l'actu"><li><span aria-hidden="true">⛈️</span>Alarmant</li><li><span aria-hidden="true">🌧️</span>Inquiétant</li><li><span aria-hidden="true">⛅</span>Mitigé</li><li><span aria-hidden="true"><svg class="brume" viewBox="0 0 24 24" width="1.2em" height="1.2em" style="display:inline-block;vertical-align:-.22em;overflow:visible" aria-hidden="true" focusable="false"><g stroke="#ffb82e" stroke-width="2" stroke-linecap="round"><path d="M12 1v2.2M4.2 4.2l1.6 1.6M19.8 4.2l-1.6 1.6M1 12h2.2M20.8 12H23"/></g><path d="M5.9 14a6.3 6.3 0 1 1 12.2 0z" fill="#ffb82e"/><g stroke="#c9d3df" stroke-width="2.1" stroke-linecap="round"><path d="M3 17h18M6 20.4h12M9.5 23.6h5"/></g></svg></span>Rassurant</li><li class=ici><span aria-hidden="true">☀️</span>Excellent</li></ul>
+        <ul class="temps" aria-label="Les cinq temps de la météo de l'actu"><li><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 15.5a4.2 4.2 0 0 1 .5-8.3A5.6 5.6 0 0 1 18.2 8.8 3.4 3.4 0 0 1 17.7 15.5z" fill="currentColor"/><path d="M13 14l-4 5h3l-1.5 4 4.5-6h-3l1.5-3z" fill="var(--trait)"/></svg></span>Alarmant</li><li><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 15.5a4.2 4.2 0 0 1 .5-8.3A5.6 5.6 0 0 1 18.2 8.8 3.4 3.4 0 0 1 17.7 15.5z" fill="currentColor"/><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 17.5l-1.5 4M12.5 17.5l-1.5 4M17 17.5l-1.5 4"/></g></svg></span>Inquiétant</li><li><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="16.5" cy="8" r="4" fill="var(--trait)"/><g stroke="var(--trait)" stroke-width="1.8" stroke-linecap="round"><path d="M16.5 2.2v-2" transform="rotate(0 16.5 8)"/><path d="M16.5 2.2v-2" transform="rotate(45 16.5 8)"/><path d="M16.5 2.2v-2" transform="rotate(90 16.5 8)"/></g><g transform="translate(-1 4)"><path d="M7 15.5a4.2 4.2 0 0 1 .5-8.3A5.6 5.6 0 0 1 18.2 8.8 3.4 3.4 0 0 1 17.7 15.5z" fill="currentColor"/></g></svg></span>Mitigé</li><li><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="11" r="4.6" fill="var(--trait)"/><g stroke="var(--trait)" stroke-width="1.8" stroke-linecap="round"><path d="M12 4.6v-2.4" transform="rotate(-90 12 11)"/><path d="M12 4.6v-2.4" transform="rotate(-45 12 11)"/><path d="M12 4.6v-2.4" transform="rotate(0 12 11)"/><path d="M12 4.6v-2.4" transform="rotate(45 12 11)"/><path d="M12 4.6v-2.4" transform="rotate(90 12 11)"/></g><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 17h16M7 21h10"/></g></svg></span>Rassurant</li><li class="ici"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="5" fill="var(--trait)"/><g stroke="var(--trait)" stroke-width="1.8" stroke-linecap="round"><path d="M12 5.2v-2.4" transform="rotate(0 12 12)"/><path d="M12 5.2v-2.4" transform="rotate(45 12 12)"/><path d="M12 5.2v-2.4" transform="rotate(90 12 12)"/><path d="M12 5.2v-2.4" transform="rotate(135 12 12)"/><path d="M12 5.2v-2.4" transform="rotate(180 12 12)"/><path d="M12 5.2v-2.4" transform="rotate(225 12 12)"/><path d="M12 5.2v-2.4" transform="rotate(270 12 12)"/><path d="M12 5.2v-2.4" transform="rotate(315 12 12)"/></g></svg></span>Excellent</li></ul>
       </div>
     </div>
     <div class="trois">
       <a class="tuile" href="actualite.html"><span class="tu-v tu-flux" aria-hidden="true"><svg viewBox="0 0 200 90" preserveAspectRatio="xMidYMid meet"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M14 12C90 12 90 45 150 45M14 28C80 28 90 45 150 45M14 45H150M14 62C80 62 90 45 150 45M14 78C90 78 90 45 150 45"/></g><g fill="currentColor"><circle cx="14" cy="12" r="4"/><circle cx="14" cy="28" r="4"/><circle cx="14" cy="45" r="4"/><circle cx="14" cy="62" r="4"/><circle cx="14" cy="78" r="4"/></g><circle class="tu-or" cx="162" cy="45" r="13"/></svg></span>
-        <strong>Les nouvelles du jour</strong><span>L'essentiel, trié et résumé. « On rembobine » fait revoir la semaine.</span><em>Voir l'actualité →</em></a>
-      <a class="tuile" href="climat.html"><span class="tu-v tu-temps" aria-hidden="true"><span title="Alarmant">⛈️</span><span title="Inquiétant">🌧️</span><span title="Mitigé">⛅</span><span title="Rassurant"><svg class="brume" viewBox="0 0 24 24" width="1.2em" height="1.2em" style="display:inline-block;vertical-align:-.22em;overflow:visible" aria-hidden="true" focusable="false"><g stroke="#ffb82e" stroke-width="2" stroke-linecap="round"><path d="M12 1v2.2M4.2 4.2l1.6 1.6M19.8 4.2l-1.6 1.6M1 12h2.2M20.8 12H23"/></g><path d="M5.9 14a6.3 6.3 0 1 1 12.2 0z" fill="#ffb82e"/><g stroke="#c9d3df" stroke-width="2.1" stroke-linecap="round"><path d="M3 17h18M6 20.4h12M9.5 23.6h5"/></g></svg></span><span title="Excellent">☀️</span></span>
-        <strong>La météo de l'actu</strong><span>Une note sur 10 pour la France, le monde et chaque domaine.</span><em>Voir la météo →</em></a>
+        <strong>Les nouvelles du jour</strong><span>L'essentiel, trié et résumé. « On rembobine » fait revoir la semaine.</span><em>Voir l'actualité</em></a>
+      <a class="tuile" href="climat.html"><span class="tu-v tu-temps" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 15.5a4.2 4.2 0 0 1 .5-8.3A5.6 5.6 0 0 1 18.2 8.8 3.4 3.4 0 0 1 17.7 15.5z" fill="currentColor"/><path d="M13 14l-4 5h3l-1.5 4 4.5-6h-3l1.5-3z" fill="var(--trait)"/></svg><svg viewBox="0 0 24 24" focusable="false"><path d="M7 15.5a4.2 4.2 0 0 1 .5-8.3A5.6 5.6 0 0 1 18.2 8.8 3.4 3.4 0 0 1 17.7 15.5z" fill="currentColor"/><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 17.5l-1.5 4M12.5 17.5l-1.5 4M17 17.5l-1.5 4"/></g></svg><svg viewBox="0 0 24 24" focusable="false"><circle cx="16.5" cy="8" r="4" fill="var(--trait)"/><g stroke="var(--trait)" stroke-width="1.8" stroke-linecap="round"><path d="M16.5 2.2v-2" transform="rotate(0 16.5 8)"/><path d="M16.5 2.2v-2" transform="rotate(45 16.5 8)"/><path d="M16.5 2.2v-2" transform="rotate(90 16.5 8)"/></g><g transform="translate(-1 4)"><path d="M7 15.5a4.2 4.2 0 0 1 .5-8.3A5.6 5.6 0 0 1 18.2 8.8 3.4 3.4 0 0 1 17.7 15.5z" fill="currentColor"/></g></svg><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="11" r="4.6" fill="var(--trait)"/><g stroke="var(--trait)" stroke-width="1.8" stroke-linecap="round"><path d="M12 4.6v-2.4" transform="rotate(-90 12 11)"/><path d="M12 4.6v-2.4" transform="rotate(-45 12 11)"/><path d="M12 4.6v-2.4" transform="rotate(0 12 11)"/><path d="M12 4.6v-2.4" transform="rotate(45 12 11)"/><path d="M12 4.6v-2.4" transform="rotate(90 12 11)"/></g><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 17h16M7 21h10"/></g></svg><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="5" fill="var(--trait)"/><g stroke="var(--trait)" stroke-width="1.8" stroke-linecap="round"><path d="M12 5.2v-2.4" transform="rotate(0 12 12)"/><path d="M12 5.2v-2.4" transform="rotate(45 12 12)"/><path d="M12 5.2v-2.4" transform="rotate(90 12 12)"/><path d="M12 5.2v-2.4" transform="rotate(135 12 12)"/><path d="M12 5.2v-2.4" transform="rotate(180 12 12)"/><path d="M12 5.2v-2.4" transform="rotate(225 12 12)"/><path d="M12 5.2v-2.4" transform="rotate(270 12 12)"/><path d="M12 5.2v-2.4" transform="rotate(315 12 12)"/></g></svg></span>
+        <strong>La météo de l'actu</strong><span>Une note sur 10 pour la France, le monde et chaque domaine.</span><em>Voir la météo</em></a>
       <a class="tuile" href="decryptages/"><span class="tu-v tu-photo" aria-hidden="true"><img src="assets/decryptage/2026-12-24-guerre-en-ukraine-pourquoi-spacex-bride-starlink.jpg" alt="" width="1200" height="675" loading="lazy"></span>
-        <strong>Nos décryptages</strong><span>De petits articles pour comprendre un sujet important, mots difficiles expliqués.</span><em>Lire nos décryptages →</em></a>
+        <strong>Nos décryptages</strong><span>De petits articles pour comprendre un sujet important, mots difficiles expliqués.</span><em>Lire nos décryptages</em></a>
     </div>
   </div>
 </section>
 
 <section class="body-section" id="scenarios">
   <div class="wrap">
-    <p class="section-label">2 · Les scénarios</p>
     <h2 class="section-title">Les scénarios, plusieurs routes possibles</h2>
     <p class="lead">C'est le cœur de <strong>Scéna<span class="brand-rio">rio</span></strong>. Chaque jour, une édition pose une question et étudie <strong>trois suites possibles</strong>, chacune avec sa probabilité. Elle se lit sur le site ou s'écoute en podcast.</p>
     <div class="arbre">
@@ -697,7 +212,7 @@
         <li class="degrade"><div class="br-t"><b>Dégradé</b><span class="br-p">15 %</span></div><p>Des pannes et des retards repoussent le programme au-delà de 2028.</p><i style="--p:15%"></i></li>
       </ul>
     </div>
-    <p class="note-ex">Favorable, stable ou dégradé : ces mots ne désignent jamais un camp. Ils disent comment évolue la question posée. <a href="archives/2026-12-23.html">Lire cette édition →</a></p>
+    <p class="note-ex">Favorable, stable ou dégradé : ces mots ne désignent jamais un camp. Ils disent comment évolue la question posée. <a href="archives/2026-12-23.html">Lire cette édition</a></p>
     <div class="pluie">
       <div><h3>Que veut dire « 70 % » ?</h3><p>Pensez à la météo. « 70 % de chances de pluie », c'est dix journées semblables : il pleut sept fois, il fait sec trois fois. Une probabilité n'est donc jamais une promesse, et elle change quand la situation change.</p></div>
       <div class="gouttes" role="img" aria-label="Dix gouttes : sept pleines, trois vides"><svg viewBox="0 0 24 24" class="oui"><path d="M12 3c4 5 6 7.800 6 11a6 6 0 0 1-12 0c0-3.200 2-6 6-11z"/></svg><svg viewBox="0 0 24 24" class="oui"><path d="M12 3c4 5 6 7.800 6 11a6 6 0 0 1-12 0c0-3.200 2-6 6-11z"/></svg><svg viewBox="0 0 24 24" class="oui"><path d="M12 3c4 5 6 7.800 6 11a6 6 0 0 1-12 0c0-3.200 2-6 6-11z"/></svg><svg viewBox="0 0 24 24" class="oui"><path d="M12 3c4 5 6 7.800 6 11a6 6 0 0 1-12 0c0-3.200 2-6 6-11z"/></svg><svg viewBox="0 0 24 24" class="oui"><path d="M12 3c4 5 6 7.800 6 11a6 6 0 0 1-12 0c0-3.200 2-6 6-11z"/></svg><svg viewBox="0 0 24 24" class="oui"><path d="M12 3c4 5 6 7.800 6 11a6 6 0 0 1-12 0c0-3.200 2-6 6-11z"/></svg><svg viewBox="0 0 24 24" class="oui"><path d="M12 3c4 5 6 7.800 6 11a6 6 0 0 1-12 0c0-3.200 2-6 6-11z"/></svg><svg viewBox="0 0 24 24" class="non"><path d="M12 3c4 5 6 7.800 6 11a6 6 0 0 1-12 0c0-3.200 2-6 6-11z"/></svg><svg viewBox="0 0 24 24" class="non"><path d="M12 3c4 5 6 7.800 6 11a6 6 0 0 1-12 0c0-3.200 2-6 6-11z"/></svg><svg viewBox="0 0 24 24" class="non"><path d="M12 3c4 5 6 7.800 6 11a6 6 0 0 1-12 0c0-3.200 2-6 6-11z"/></svg></div>
@@ -710,23 +225,23 @@
     <p class="plus-l">Pour aller plus loin</p>
     <div class="plus">
     <details class="more" id="principe"><summary>Pourquoi trois scénarios ?</summary>
-    <p>La plupart des supports d'information <strong>décrivent</strong> : ils posent les faits et expliquent où en est un sujet aujourd'hui. <strong>Scéna<span class="brand-rio">rio</span></strong> part du même socle, mais fait un pas de plus — il <strong>regarde vers l'avant</strong>, ou du moins vers ce à quoi la suite pourrait ressembler. Pas de boule de cristal : à partir de la seule information disponible aujourd'hui, on tente d'<strong>extrapoler trois futurs possibles</strong> plutôt que d'en deviner un seul.</p>
-    <p><strong>Scéna<span class="brand-rio">rio</span></strong> décrypte une actualité à forts enjeux et prend le parti de ne jamais prétendre en connaître l'issue à l'avance. Pour chaque sujet, on construit <strong>trois scénarios concrets</strong> — favorable, stable, dégradé — plutôt qu'une prédiction unique, avec à chaque fois une probabilité estimée, des indicateurs chiffrés et ce que ça changerait vraiment en France.</p>
+    <p>La plupart des supports d'information <strong>décrivent</strong> : ils posent les faits et expliquent où en est un sujet aujourd'hui. <strong>Scéna<span class="brand-rio">rio</span></strong> part du même socle, mais il <strong>regarde aussi vers l'avant</strong> : à partir de l'information disponible aujourd'hui, il décrit <strong>trois suites possibles</strong> plutôt que d'en deviner une seule.</p>
+    <p><strong>Scéna<span class="brand-rio">rio</span></strong> décrypte une actualité à forts enjeux et prend le parti de ne jamais prétendre en connaître l'issue à l'avance. Pour chaque sujet, on construit <strong>trois scénarios concrets</strong> (favorable, stable, dégradé) plutôt qu'une prédiction unique, avec à chaque fois une probabilité estimée, des indicateurs chiffrés et ce que ça changerait vraiment en France.</p>
     <p>L'idée : remplacer l'incertitude floue de l'actualité par des repères clairs, sans jamais prétendre à une exactitude qu'aucune actualité en cours ne permet. Chaque coefficient de probabilité reste une estimation qualitative, jamais un calcul garanti.</p>
     </details>
     <details class="more" id="probabilite"><summary>Une probabilité, c'est quoi ?</summary>
     <p>Un chiffre de <strong>0 %</strong> à <strong>100 %</strong> qui dit à quel point un événement est probable, avec ce qu'on sait aujourd'hui. Ni une prédiction, ni une garantie : une estimation, qui change quand la situation change.</p>
-    <p>L'exemple le plus parlant reste la météo : quand un bulletin annonce <strong>« 70 % de chances de pluie demain »</strong>, ça ne veut pas dire qu'il va forcément pleuvoir, ni qu'il pleuvra sur 70 % du territoire. Ça veut dire que dans des conditions très proches, la pluie est arrivée environ <strong>7 fois sur 10</strong> par le passé. Les 30 % restants — un ciel qui reste sec — restent, eux aussi, tout à fait possibles : une probabilité n'élimine jamais l'autre issue, elle la rend juste moins fréquente.</p>
+    <p>L'exemple le plus parlant reste la météo : quand un bulletin annonce <strong>« 70 % de chances de pluie demain »</strong>, ça ne veut pas dire qu'il va forcément pleuvoir, ni qu'il pleuvra sur 70 % du territoire. Ça veut dire que dans des conditions très proches, la pluie est arrivée environ <strong>7 fois sur 10</strong> par le passé. Dans les 30 % restants, le ciel reste sec : c'est moins fréquent, mais tout à fait possible.</p>
     <div class="rhythm-grid">
       <div class="rhythm-item"><span class="day">0 %</span><span class="topic">Impossible</span><span class="rhythm-note">Ça n'arrive jamais, dans ce cadre.</span></div>
       <div class="rhythm-item"><span class="day">50 %</span><span class="topic">Pile ou face</span><span class="rhythm-note">Autant de chances que le contraire se produise.</span></div>
       <div class="rhythm-item"><span class="day">100 %</span><span class="topic">Certain</span><span class="rhythm-note">Rarissime tant qu'une actualité est en cours.</span></div>
     </div>
-    <p>Sur <strong>Scéna<span class="brand-rio">rio</span></strong>, chaque édition affiche trois probabilités — une par scénario — qui s'additionnent toujours autour de <strong>100 %</strong> : plus l'une monte, plus les deux autres redescendent mécaniquement. Un mot d'ambiance accompagne chaque chiffre (<em>peu probable</em>, <em>assez probable</em>, <em>probable</em>) pour une lecture rapide, mais c'est toujours le pourcentage qui fait foi — le mot n'est qu'un raccourci de lecture.</p>
+    <p>Sur <strong>Scéna<span class="brand-rio">rio</span></strong>, chaque édition affiche trois probabilités, une par scénario, qui s'additionnent toujours autour de <strong>100 %</strong> : plus l'une monte, plus les deux autres redescendent mécaniquement. Un mot d'ambiance accompagne chaque chiffre (<em>peu probable</em>, <em>assez probable</em>, <em>probable</em>) pour une lecture rapide, mais c'est toujours le pourcentage qui fait foi.</p>
     </details>
     <details class="more"><summary>Comment on les estime</summary>
-    <p><strong>Favorable</strong> : la tension ou l'incertitude au cœur du sujet se résout plutôt bien — pas forcément sans reste, mais dans le sens d'un apaisement ou d'une clarification. <strong>Stable</strong> : rien ne se résout ni ne s'aggrave nettement, le statu quo se prolonge — ce qui peut avoir un coût réel même sans rupture visible. <strong>Dégradé</strong> : la tension s'aggrave, la situation se complique ou se détériore nettement. Le sens exact de chacun varie d'un sujet à l'autre : c'est justement le rôle de l'encart « Ce qu'on évalue » de le préciser noir sur blanc pour l'édition du jour.</p>
-    <p>La ligne <strong>« Ce que ça change en France »</strong>, à la fin de chaque carte, est le seul endroit où un point de vue localisé est pris — c'est elle qui dit si ce scénario précis serait plutôt positif, négatif ou neutre côté France. Les noms des trois scénarios eux-mêmes restent volontairement génériques, pour garder un sens quel que soit le sujet du jour.</p>
+    <p><strong>Favorable</strong> : la tension ou l'incertitude au cœur du sujet se résout plutôt bien, dans le sens d'un apaisement ou d'une clarification. <strong>Stable</strong> : rien ne se résout ni ne s'aggrave nettement, le statu quo se prolonge, ce qui peut avoir un coût réel même sans rupture visible. <strong>Dégradé</strong> : la tension s'aggrave, la situation se complique ou se détériore nettement. Le sens exact de chacun varie d'un sujet à l'autre : c'est justement le rôle de l'encart « Ce qu'on évalue » de le préciser noir sur blanc pour l'édition du jour.</p>
+    <p>La ligne <strong>« Ce que ça change en France »</strong>, à la fin de chaque carte, est le seul endroit où un point de vue localisé est pris : elle dit si ce scénario précis serait plutôt positif, négatif ou neutre côté France. Les noms des trois scénarios eux-mêmes restent volontairement génériques, pour garder un sens quel que soit le sujet du jour.</p>
     <p>Les probabilités affichées ne sortent pas d'un tirage au hasard : chaque estimation s'appuie sur une méthode propriétaire, appliquée systématiquement à chaque édition, qui croise plusieurs axes :</p>
     <ul class="perks">
       <li>Recoupement de sources récentes</li>
@@ -734,23 +249,23 @@
       <li>Poids des intérêts et contraintes de chaque acteur en présence</li>
       <li>Cohérence d'ensemble entre les trois scénarios, jamais évalués isolément les uns des autres</li>
     </ul>
-    <p>Ce n'est pas un algorithme qui recrache un chiffre : c'est un jugement structuré, appliqué de la même façon à chaque édition, qui pondère ces quatre axes les uns par rapport aux autres. D'où une estimation qualitative assumée comme telle — jamais un calcul garanti, et jamais un pourcentage plus précis que ce que les faits du jour permettent réellement d'affirmer.</p>
-    <p>Cette méthode a une limite structurelle, qu'on préfère nommer plutôt que taire : elle s'appuie sur les sondages et sources déjà publiés, donc sur ce qui a déjà été mesuré. Une hypothèse jamais sondée — une mobilisation populaire, une pression de rue, un raz-de-marée militant — reste par construction invisible dans les probabilités affichées, même quand elle est plausible : ni les candidats ni les médias n'ont intérêt à commander ce genre de sondage hypothétique. Ce n'est pas un choix éditorial de Scénario, c'est un trou dans la donnée disponible.</p>
+    <p>Ces quatre axes sont pesés de la même façon à chaque édition. Le résultat est une estimation, pas un calcul garanti.</p>
+    <p>Cette méthode a une limite : elle s'appuie sur les sondages et sources déjà publiés, donc sur ce qui a déjà été mesuré. Une hypothèse jamais sondée (une mobilisation populaire, une pression de rue, un raz-de-marée militant) reste invisible dans les probabilités affichées, même quand elle est plausible : ni les candidats ni les médias n'ont intérêt à commander ce genre de sondage hypothétique.</p>
     </details>
     <details class="more" id="suivi"><summary>Une édition change-t-elle après sa publication&nbsp;?</summary>
     <p>Non. Ses probabilités disent ce que l'on pouvait estimer ce jour-là, avec les informations disponibles. On peut ainsi les comparer plus tard à ce qui s'est vraiment passé.</p>
     <p>Quelques sujets plus anciens ont aussi une page de suivi, repérable à l'étiquette <strong>«&nbsp;Révisé&nbsp;»</strong> dans la <a href="archives.html">liste des scénarios</a>. Ces pages restent en ligne, mais nous n'en publions plus de nouvelles.</p>
     </details>
     </div>
-    <p class="liens"><a class="go" href="/">Lire l'édition du jour →</a><a class="go" href="archives.html">Toutes les éditions →</a><a class="go" href="sources.html">Nos sources →</a></p>
+    <p class="liens"><a class="go" href="/">Lire l'édition du jour</a><a class="go" href="archives.html">Toutes les éditions</a><a class="go" href="sources.html">Nos sources</a></p>
   </div>
 </section>
 
 <section class="body-section" id="signaux">
   <div class="wrap">
-    <p class="section-label">3 · Les signaux <span class="chantier">En construction</span></p>
     <h2 class="section-title">Les signaux, le sens de la route</h2>
-    <p class="lead">Comme un panneau au bord de la route, un signal montre vers quel scénario on se dirige. C'est un vote, une décision, un chiffre. Cette partie n'est pas encore aboutie : elle va s'enrichir.</p>
+    <p class="lead">Comme un panneau au bord de la route, un signal montre vers quel scénario on se dirige. C'est un vote, une décision, un chiffre.</p>
+    <p class="chantier">Cette partie est en construction.</p>
     <ol class="frise">
       <li><small>23 décembre 2026</small><strong>L'édition paraît</strong><span>Trois scénarios sont posés.</span></li>
       <li class="guet"><small>Au cours de 2027</small><strong>Le signal à surveiller</strong><span>Deux vaisseaux réussissent-ils à se ravitailler en orbite ?</span></li>
@@ -761,7 +276,6 @@
 
 <section class="body-section" id="public">
   <div class="wrap">
-    <p class="section-label">Pour qui</p>
     <h2 class="section-title">À qui s'adresse Scénario ?</h2>
     <p class="lead">À tout le monde qui préfère comprendre l'actualité plutôt que la subir.</p>
     <div class="audiences">
@@ -770,23 +284,22 @@
       <div class="audience-card"><strong>Qui doit anticiper</strong><span>Professionnels, élus, citoyens engagés : comprendre comment une situation peut évoluer avant d'agir.</span></div>
     </div>
     <details class="more"><summary>Chaque public en détail</summary>
-    <p><strong>Aux lycéens et étudiants</strong>, en particulier en HGGSP, en SES ou en culture générale — et à leurs professeurs, qui peuvent y trouver un support de discussion en classe : <strong>Scéna<span class="brand-rio">rio</span></strong> n'apporte pas une réponse toute faite, mais entraîne à raisonner comme on le fait en cours — peser le pour et le contre, mesurer les incertitudes, comprendre quels indicateurs peuvent être impactés, comparer plusieurs issues possibles plutôt qu'en retenir une seule. Une méthode utile bien au-delà d'un seul sujet.</p>
-    <p><strong>À qui veut se faire un avis sans se le faire dicter</strong> par un titre ou un fil d'actualité qui tranche déjà à sa place : chaque édition explique le contexte, présente plusieurs issues possibles avec leurs probabilités, et donne de quoi se faire sa propre opinion — jamais une conclusion imposée.</p>
-    <p><strong>À qui doit anticiper pour agir</strong> — un professionnel, un élu ou un décideur public, un citoyen engagé : comprendre comment une situation peut évoluer si rien ne change est le point de départ pour se positionner en connaissance de cause, que ce soit pour légiférer, entreprendre ou voter — sans jamais indiquer dans quel sens, ce qui rend l'exercice utile quel que soit le bord qu'on défend.</p>
+    <p><strong>Aux lycéens et étudiants</strong>, en particulier en HGGSP, en SES ou en culture générale, et à leurs professeurs, qui peuvent y trouver un support de discussion en classe : <strong>Scéna<span class="brand-rio">rio</span></strong> n'apporte pas une réponse toute faite, mais entraîne à raisonner comme on le fait en cours : peser le pour et le contre, mesurer les incertitudes, comprendre quels indicateurs peuvent être impactés, comparer plusieurs issues possibles plutôt qu'en retenir une seule.</p>
+    <p><strong>À qui veut se faire un avis sans se le faire dicter</strong> par un titre ou un fil d'actualité qui tranche déjà à sa place : chaque édition explique le contexte, présente plusieurs issues possibles avec leurs probabilités, et donne de quoi se faire sa propre opinion.</p>
+    <p><strong>À qui doit anticiper pour agir</strong>, un professionnel, un élu ou un décideur public, un citoyen engagé : comprendre comment une situation peut évoluer si rien ne change est le point de départ pour se positionner en connaissance de cause, que ce soit pour légiférer, entreprendre ou voter. Le site n'indique jamais dans quel sens.</p>
     </details>
-    <a class="cross-link" href="guide-pedagogique.html">Guide pratique : lire un scénario et l'utiliser en classe →</a>
+    <a class="cross-link" href="guide-pedagogique.html">Guide pratique : lire un scénario et l'utiliser en classe</a>
   </div>
 </section>
 
 <section class="body-section" id="equipe">
   <div class="wrap">
-    <p class="section-label">Qui fait Scénario</p>
     <h2 class="section-title">Un projet indépendant</h2>
     <p class="lead"><strong>Scéna<span class="brand-rio">rio</span></strong> est dirigé par <strong>Olivier Bertrand</strong>, directeur technique et éditorial. Sans publicité ni parti pris, avec une seule ambition&nbsp;: rendre l'actualité plus claire.</p>
     <details class="more"><summary>Parcours, indépendance, financement</summary>
     <p>Olivier Bertrand est spécialiste finance, data et assurance dans son activité principale, des métiers où l'on chiffre l'incertitude plutôt que de deviner un seul avenir, exactement l'idée derrière ce projet.</p>
-    <p>Le choix des sujets est une décision <strong>éditoriale, pas politique</strong> : <strong>Scéna<span class="brand-rio">rio</span></strong> ne défend aucun camp. Chaque sujet est retenu parce qu'il pose une vraie question — celle qu'on se pose en lisant l'actualité — jamais pour orienter une opinion.</p>
-    <p><strong>Scéna<span class="brand-rio">rio</span></strong> ne vit d'aucune publicité, d'aucun encart sponsorisé ni d'aucun partenariat commercial. Le seul objectif du projet, c'est de vous aider à mieux comprendre ce qui se joue, sujet après sujet — une aide financière reste toujours appréciée pour continuer ce travail, via notre page <a href="https://buymeacoffee.com/scenario" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a>, si vous le souhaitez.</p>
+    <p>Le choix des sujets est une décision <strong>éditoriale, pas politique</strong> : <strong>Scéna<span class="brand-rio">rio</span></strong> ne défend aucun camp. Chaque sujet est retenu parce qu'il pose une vraie question, jamais pour orienter une opinion.</p>
+    <p><strong>Scéna<span class="brand-rio">rio</span></strong> ne vit d'aucune publicité, d'aucun encart sponsorisé ni d'aucun partenariat commercial. Le seul objectif du projet, c'est de vous aider à mieux comprendre ce qui se joue, sujet après sujet. Une aide financière reste toujours appréciée pour continuer ce travail, via notre page <a href="https://buymeacoffee.com/scenario" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a>, si vous le souhaitez.</p>
     <p>Pour savoir comment les contenus sont produits&nbsp;: <a href="mentions-legales.html#ia">voir les mentions légales</a>.</p>
     </details>
   </div>
@@ -794,58 +307,53 @@
 
 <section class="body-section" id="matieres">
   <div class="wrap">
-    <p class="section-label">Les matières</p>
     <h2 class="section-title">Sept matières, une édition par jour</h2>
     <p class="lead">Chaque édition appartient à une matière. Choisissez la vôtre pour retrouver toutes ses éditions, de la plus récente à la plus ancienne.</p>
-    <div class="mat-l"><a href="themes/economie-entreprises.html"><svg class="dm-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19V5"/><path d="M4 19h16"/><path d="m7 15 4-4 3 3 5-6"/></svg><span>Économie</span></a><a href="themes/politique-institutions.html"><svg class="dm-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9 12 4l9 5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/></svg><span>Politique</span></a><a href="themes/international.html"><svg class="dm-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5Z"/></svg><span>International</span></a><a href="themes/sciences-environnement.html"><svg class="dm-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3h6"/><path d="M10 3v6L5 18a1.5 1.5 0 0 0 1.3 2.2h11.4A1.5 1.5 0 0 0 19 18l-5-9V3"/><path d="M7.5 14h9"/></svg><span>Sciences</span></a><a href="themes/tech-numerique.html"><svg class="dm-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg><span>Tech</span></a><a href="themes/culture-divertissement.html"><svg class="dm-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="m10 9.5 5 2.5-5 2.5Z"/></svg><span>Culture</span></a><a href="themes/sport.html"><svg class="dm-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 4h8v5a4 4 0 0 1-8 0Z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8.5 20h7M10 17h4"/></svg><span>Sport</span></a></div>
+    <div class="mat-l"><a href="themes/economie-entreprises.html"><span>Économie</span></a><a href="themes/politique-institutions.html"><span>Politique</span></a><a href="themes/international.html"><span>International</span></a><a href="themes/sciences-environnement.html"><span>Sciences</span></a><a href="themes/tech-numerique.html"><span>Tech</span></a><a href="themes/culture-divertissement.html"><span>Culture</span></a><a href="themes/sport.html"><span>Sport</span></a></div>
     <details class="more"><summary>Le rythme de la semaine</summary>
     <p>Sept éditions par semaine, chacune ancrée dans un domaine. De quoi retrouver ses repères d'un jour à l'autre, tout en balayant l'essentiel de l'actualité.</p>
     <div class="rhythm-grid">
-      <div class="rhythm-item"><span class="day">Lundi</span><span class="topic">🌍 Géopolitique</span></div>
-      <div class="rhythm-item"><span class="day">Mardi</span><span class="topic">✍️ Carte blanche aux lecteurs</span><span class="rhythm-note">C'est vous qui choisissez le sujet.</span></div>
-      <div class="rhythm-item"><span class="day">Mercredi</span><span class="topic">🇫🇷 Actualité & politique française</span></div>
-      <div class="rhythm-item"><span class="day">Jeudi</span><span class="topic">📈 Économie & finance mondiale</span></div>
-      <div class="rhythm-item"><span class="day">Vendredi</span><span class="topic">🔬 Sciences</span></div>
-      <div class="rhythm-item"><span class="day">Samedi</span><span class="topic">🎭 Culture</span></div>
-      <div class="rhythm-item"><span class="day">Dimanche</span><span class="topic">🏅 Sport</span></div>
+      <div class="rhythm-item"><span class="day">Lundi</span><span class="topic">Géopolitique</span></div>
+      <div class="rhythm-item"><span class="day">Mardi</span><span class="topic">Carte blanche aux lecteurs</span><span class="rhythm-note">C'est vous qui choisissez le sujet.</span></div>
+      <div class="rhythm-item"><span class="day">Mercredi</span><span class="topic">Actualité & politique française</span></div>
+      <div class="rhythm-item"><span class="day">Jeudi</span><span class="topic">Économie & finance mondiale</span></div>
+      <div class="rhythm-item"><span class="day">Vendredi</span><span class="topic">Sciences</span></div>
+      <div class="rhythm-item"><span class="day">Samedi</span><span class="topic">Culture</span></div>
+      <div class="rhythm-item"><span class="day">Dimanche</span><span class="topic">Sport</span></div>
     </div>
     </details>
-    <a class="cross-link" href="contact.html">Une question ou un sujet à proposer ? → Contact</a>
+    <a class="cross-link" href="contact.html">Poser une question ou proposer un sujet</a>
   </div>
 </section>
 
 <section class="body-section" id="glossaire-section">
   <div class="wrap">
-    <p class="section-label">Vocabulaire</p>
     <h2 class="section-title">Un glossaire qui s'enrichit chaque jour</h2>
     <p class="lead">Chaque édition explique ses termes techniques dans un petit lexique en bas de page. Tous rejoignent ensuite un glossaire général, cherchable et filtrable par matière.</p>
-    <a class="cross-link" href="glossaire.html">Consulter le glossaire →</a>
+    <a class="cross-link" href="glossaire.html">Consulter le glossaire</a>
   </div>
 </section>
 
 <section class="body-section" id="audience">
   <div class="wrap">
-    <p class="section-label">La communauté</p>
     <h2 class="section-title">La communauté grandit, jour après jour</h2>
-    <p>Depuis le lancement, la communauté <strong>Scéna<span class="brand-rio">rio</span></strong> s'agrandit chaque semaine — <strong>941 lectures d'éditions cumulées</strong> au 28 décembre 2026, mesurées sans cookie ni profilage (<a href="https://www.goatcounter.com/" target="_blank" rel="noopener noreferrer">GoatCounter</a>), mises à jour chaque jour.</p>
+    <p>Depuis le lancement, la communauté <strong>Scéna<span class="brand-rio">rio</span></strong> s'agrandit chaque semaine : <strong>941 lectures d'éditions cumulées</strong> au 28 décembre 2026, mesurées sans cookie ni profilage (<a href="https://www.goatcounter.com/" target="_blank" rel="noopener noreferrer">GoatCounter</a>), mises à jour chaque jour.</p>
     <div class="dc-chart-box">
       <span class="dc-chart-label">Croissance depuis le lancement</span>
       <p class="dc-chart-lead">Nombre total de lectures d'éditions depuis le lancement, du 29 juillet au 28 décembre 2026.</p>
       <svg id="audience-svg" viewBox="0 0 700 220" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Courbe de croissance des lectures cumulées d'éditions, de 0 le 29 juillet 2026 à 941 le 28 décembre 2026"></svg>
-      <p class="dc-chart-caption">Mesure d'audience GoatCounter (gratuite, sans cookie) — chiffres cumulés sur l'ensemble des éditions publiées, mis à jour chaque jour par un GitHub Action.</p>
+      <p class="dc-chart-caption">Mesure GoatCounter, sans cookie. Chiffres cumulés de toutes les éditions, mis à jour chaque jour.</p>
     </div>
   </div>
 </section>
 
 <section class="follow-block" id="nous-suivre">
   <div class="wrap">
-    <p class="follow-block-label">Nous suivre</p>
     <div class="follow-block-row">
       <a class="follow-btn" href="https://www.facebook.com/share/1DZVhe3KtR/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#000" stroke="currentColor" stroke-width="1"></rect><rect x="10.3" y="9.5" width="2.4" height="9" fill="#fff"></rect><rect x="10.3" y="6" width="4.7" height="2.6" rx="1" fill="#fff"></rect><rect x="7.8" y="11.6" width="6.5" height="2" fill="#fff"></rect></svg> Facebook</a>
       <a class="follow-btn" href="https://www.instagram.com/scenarios.actu/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg> Instagram</a>
       <a class="follow-btn" href="https://www.threads.com/@scenarios.actu" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M16 8v5.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-4 7.5"></path></svg> Threads</a>
       <a class="follow-btn" href="https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M6.8 9.4c3.6-1 7.4-.7 10.6 1"></path><path d="M7.4 12.6c3-.8 6-.5 8.6.9"></path><path d="M8 15.6c2.4-.6 4.7-.4 6.6.7"></path></svg> Spotify</a>
-      <span style="flex-basis:100%" aria-hidden="true"></span>
       <a class="follow-btn" href="newsletter.html">Newsletter</a>
       <a class="follow-btn" href="https://buymeacoffee.com/scenario" target="_blank" rel="noopener noreferrer">Soutenir</a>
       <a class="follow-btn" href="https://google.com/preferences/source?q=lesscenarios.fr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg> Source préférée Google</a>
@@ -955,7 +463,8 @@
       return e;
     }
 
-    for (var m = 50; m <= yMax; m += 50) {
+    var pasY = yMax > 500 ? 250 : 50;
+    for (var m = pasY; m <= yMax; m += pasY) {
       var ly = yPos(m);
       svg.appendChild(svgEl('line', { x1: padL, x2: W - padR, y1: ly, y2: ly, class: 'dc-gridline' }));
       var gLbl = svgEl('text', { x: padL - 6, y: ly + 3, class: 'dc-axis-label', 'text-anchor': 'end' });
