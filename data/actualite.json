@@ -938,7 +938,7 @@
     "image_source": "Le Monde",
     "titre_fr": "Donald Trump salue les frappes américaines à Cuba, qui nie toute arme offensive",
     "titre_relu": "c86efd9fc2",
-    "zone": "france",
+    "zone": "international",
     "classe": 1,
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
@@ -953,7 +953,8 @@
      "facteur": "avis du modèle",
      "force": 3,
      "importance": 100
-    }
+    },
+    "etiquette_relue": "71d8232434-international"
    },
    {
     "id": "trump-says-u-s-strike-on-cuba-targeted-large-accumulation-of",
@@ -1661,7 +1662,8 @@
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 20
-    }
+    },
+    "etiquette_relue": "88a6dc6340-france"
    },
    {
     "id": "the-athlete-who-made-history-11-seconds-too-late",
@@ -2353,7 +2355,8 @@
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 8
-    }
+    },
+    "etiquette_relue": "4bf7d2234a-france"
    },
    {
     "id": "scientists-found-the-missing-nutrients-bees-need-boosting-co",
@@ -3806,7 +3809,8 @@
     },
     "theme_v": 3,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "etiquette_relue": "287001492f-international"
    },
    {
     "id": "transferts-top-14-un-double-champion-du-monde-a-paris-la-pis",
@@ -3929,7 +3933,8 @@
     },
     "theme_v": 3,
     "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "etiquette_relue": "66a089e17d-international"
    },
    {
     "id": "l-ambassadrice-de-cuba-en-france-denonce-l-agression-militai",
@@ -4792,7 +4797,8 @@
     "theme_v": 3,
     "theme": "",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "80b20c43f1-france"
    },
    {
     "id": "trump-says-he-will-not-veto-bill-to-toughen-controls-on-ai-c",
@@ -8585,10 +8591,10 @@
     "texte_du": "2026-12-28T19:58:42+08:00",
     "importance": "haute",
     "une": false,
-    "titre_fr": "Le président cubain rejette les menaces d'attaque de Washington et se dit prêt à riposter",
-    "en_clair": "L'arrivée de 22 avions ravitailleurs américains en Floride et des manœuvres récentes renforcent la crainte d'une intervention militaire.",
-    "titre_court": "Cuba rejette les menaces américaines et se dit prêt à riposter",
-    "titre_relu": "4e5eb8844c",
+    "titre_fr": "Cuba se dit prêt à riposter après les frappes américaines",
+    "en_clair": "Le président Miguel Diaz-Canel assure que l'île n'a aucune arme offensive contre les États-Unis. Il dit aussi vouloir éviter une escalade militaire.",
+    "titre_court": "Cuba se dit prêt à riposter après les frappes",
+    "titre_relu": "9ce34673db",
     "zone": "international",
     "classe": 1,
     "coherence": "cbe3ce4dd57a",
@@ -11823,7 +11829,8 @@
     "image": "https://img.lemde.fr/2024/10/24/187/0/2250/1125/644/322/60/0/d05c97a_1729786778834-frame-161.jpg",
     "image_source": "Le Monde",
     "titre_court": "Une fillette de 6 ans meurt dans un accident de manège à La Grande-Motte",
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "93be56b524-france"
    },
    {
     "id": "caribbean-bloc-offers-to-mediate-as-tensions-between-us-and-",
@@ -13162,7 +13169,8 @@
      "importance": 48
     },
     "titre_court": "Le grand magasin du BHV ferme définitivement",
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "06dd9a9067-france"
    },
    {
     "id": "drame-aerien-au-nepal-quatre-corps-retrouves-apres-le-crash-",
@@ -15103,7 +15111,8 @@
      "force": 2,
      "importance": 4
     },
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "3b0a501632-france"
    },
    {
     "id": "vanishing-beavers-may-have-helped-spread-the-ancestral-langu",
@@ -15923,7 +15932,8 @@
      "force": 2,
      "importance": 8
     },
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "88361e6c62-international"
    },
    {
     "id": "le-cabinet-d-avocat-de-nicolas-sarkozy-et-de-pavel-durov-vic",
@@ -16604,7 +16614,8 @@
      "force": 1,
      "importance": 4
     },
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "dce2c95e04-france"
    },
    {
     "id": "cinq-siecles-de-festins-a-chambord",
@@ -17166,7 +17177,8 @@
      "force": 3,
      "importance": 8
     },
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "cfc1ca1c3b-france"
    },
    {
     "id": "nouvelle-sortie-spatiale-de-deux-astronautes-de-l-iss-pour-e",
@@ -19293,7 +19305,8 @@
      "importance": 8
     },
     "titre_relu": "547544d496",
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "b38620a38a-international"
    },
    {
     "id": "sebastien-lecornu-passera-le-reveillon-du-nouvel-an-en-guyan",
@@ -19443,7 +19456,7 @@
     "en_clair": null,
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
-    "zone": "international",
+    "zone": "france",
     "classe": 1,
     "importance": "normale",
     "une": false,
@@ -20089,7 +20102,8 @@
      "force": 1,
      "importance": 12
     },
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "4d8d8353eb-france"
    },
    {
     "id": "attaque-raciste-contre-des-enfants-a-lisieux-pas-vu-a-la-tel",
@@ -20160,7 +20174,8 @@
      "force": 2,
      "importance": 20
     },
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "16ae2f0c3a-france"
    },
    {
     "id": "unrest-grows-in-bangladesh-border-town-ahead-of-sheikh-hasin",
@@ -20825,7 +20840,8 @@
     "liens_ecartes": [
      "https://www.lemonde.fr/international/article/2026/12/24/liban-le-hezbollah-annonce-la-suspension-des-manifestations-pour-noel_6825065_3210.html"
     ],
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "c169aa2493-international"
    },
    {
     "id": "en-israel-benyamin-netanyahou-appelle-a-une-nouvelle-manifes",
@@ -21265,7 +21281,8 @@
      "importance": 12
     },
     "coherence": "e83fa6852dd8",
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "215b634a9f-international"
    },
    {
     "id": "le-lanceur-d-alerte-cedric-gouagout-qui-denon-ait-les-poussi",
@@ -21323,7 +21340,8 @@
     "coherence": "ae749397c853",
     "titre_fr": "Le lanceur d'alerte Cédric Gouagout meurt d'une maladie respiratoire à 44 ans",
     "titre_court": "Le lanceur d'alerte Cédric Gouagout meurt à 44 ans",
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "464eb6c001-france"
    },
    {
     "id": "donald-tusk-annonce-qu-un-drone-probablement-russe-a-viole-l",
@@ -22665,7 +22683,8 @@
      "importance": 84
     },
     "coherence": "75de19d06360",
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "f167004fc2-international"
    },
    {
     "id": "en-conflit-avec-le-gouvernement-le-hezbollah-bloque-l-acces-",
@@ -23089,7 +23108,8 @@
      "importance": 48
     },
     "titre_court": "Le suspect des bébés défenestrés mis en examen pour meurtre",
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "52636b6cb0-france"
    },
    {
     "id": "sheikh-hasina-vows-to-return-to-bangladesh-says-death-warran",
@@ -24648,7 +24668,8 @@
      "importance": 12
     },
     "coherence": "ebc138d26966",
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "799f79d905-france"
    },
    {
     "id": "le-kenya-declare-la-fin-de-la-premiere-epidemie-d-ebola-sur-",
@@ -25390,7 +25411,8 @@
      "importance": 8
     },
     "coherence": "bc4aa3f4bcfc",
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "2d837ddaee-france"
    },
    {
     "id": "la-reunion-une-enseignante-retrouvee-morte-dans-sa-piscine-s",
@@ -27053,7 +27075,8 @@
      "force": 1,
      "importance": 4
     },
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "4bb3ebedaa-international"
    },
    {
     "id": "des-aliments-conformes-aux-normes-peuvent-contribuer-a-une-e",
@@ -27104,7 +27127,8 @@
      "force": 2,
      "importance": 4
     },
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "1861cef00d-france"
    },
    {
     "id": "qu-y-a-t-il-de-plus-sain-que-les-controverses-politiques-de-",
@@ -30196,7 +30220,8 @@
      "importance": 4
     },
     "coherence": "719a7e4bd6c9",
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "a10c279c2d-france"
    },
    {
     "id": "what-did-thailand-s-war-on-cambodian-scams-achieve",
@@ -34333,7 +34358,8 @@
     "zone": "international",
     "classe": 1,
     "coherence": "c9d0f11a8b47",
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "343b8c6c4c-international"
    },
    {
     "id": "autorisation-de-survol-stationnement-gratuit-des-tra-neaux-d",
@@ -34491,7 +34517,8 @@
     "zone": "international",
     "classe": 1,
     "coherence": "ced6901f1ce8",
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "c1113796aa-international"
    },
    {
     "id": "je-joue-la-comedie-et-je-le-cede-en-cachette-la-revente-de-c",
@@ -36985,7 +37012,8 @@
     },
     "zone": "france",
     "classe": 1,
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "8576e16eb3-france"
    },
    {
     "id": "mythe-carceral-quand-les-medias-vont-dans-le-mur",
@@ -39975,7 +40003,8 @@
     "titre_relu": "fbc64526fb",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "a89ca3a31a-france"
    },
    {
     "id": "une-evolution-favorable-alerte-cyclonique-levee-face-a-l-app",
@@ -41002,7 +41031,8 @@
     "titre_relu": "faef65e194",
     "zone": "international",
     "classe": 1,
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "8ef6e63f22-international"
    },
    {
     "id": "the-most-popular-moneyist-column-of-2026-came-from-a-man-in-",
@@ -42624,7 +42654,8 @@
     "coherence": "e150d7c01ee0",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "c22fc5cd4a-france"
    },
    {
     "id": "molecular-shape-helps-sensor-tell-similar-gas-molecules-apar",
@@ -43461,9 +43492,10 @@
     },
     "coherence": "5542c3c96cea",
     "titre_relu": "10073739e7",
-    "zone": "international",
+    "zone": "france",
     "classe": 1,
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "2e4a9c0b75-france"
    },
    {
     "id": "o-est-le-pere-noel-dans-sa-tournee-de-cadeaux-ces-sites-pour",
@@ -43724,7 +43756,8 @@
     "titre_relu": "19b65dc0b1",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "02ddbd3c93-france"
    },
    {
     "id": "grippe-aviaire-plus-aucun-foyer-en-france-mais-le-risque-res",
@@ -44785,7 +44818,8 @@
     "titre_relu": "5f4e8326bc",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "c8eea88d20-france"
    },
    {
     "id": "l-etat-de-catastrophe-climatique-decrete-au-paraguay-apres-l",
@@ -45060,7 +45094,8 @@
     "image_source": "Arrêt sur images",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "f9fad1fd21-france"
    },
    {
     "id": "sainte-soline-la-prefecture-autorise-le-remplissage-de-la-me",
@@ -45123,7 +45158,8 @@
     "titre_relu": "d3d3453a34",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "eee3301c16-france"
    },
    {
     "id": "android-18-google-veut-son-iphone-handoff-mais-la-france-ris",
@@ -47349,7 +47385,8 @@
     "coherence": "b2a0c3cb8a5a",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "e72079d98c-france"
    },
    {
     "id": "darren-star-realisateur-et-scenariste-avec-emily-in-paris-je",
@@ -47405,7 +47442,8 @@
     "titre_relu": "9c7b167f14",
     "zone": "international",
     "classe": 1,
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "da06741a83-international"
    },
    {
     "id": "gaza-43-palestiniens-evacues-lors-de-la-visite-de-jean-noel-",
@@ -47733,7 +47771,8 @@
     "titre_relu": "f3a72c5b37",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "d55f97e8c9-france"
    },
    {
     "id": "la-fiction-c-est-aussi-de-l-information",
@@ -48106,7 +48145,8 @@
     "titre_relu": "67eee63e27",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "4fcf27c956-france"
    },
    {
     "id": "l-acteur-clint-eastwood-legende-d-hollywood-est-mort-a-l-age",
@@ -49481,7 +49521,8 @@
     "coherence": "c4826d40fa75",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "e17f2f120c-france"
    },
    {
     "id": "apod-2026-december-24-a-christmas-tree-star-cluster-in-x-ray",
@@ -54215,7 +54256,8 @@
     "coherence": "175593fed9b9",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "9872b9a1fb-france"
    },
    {
     "id": "anthropic-peine-a-contr-ler-ses-propres-agents-ia-selon-une-",
@@ -54435,7 +54477,8 @@
     "coherence": "d8bdb8ded534",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "766a65567a-france"
    },
    {
     "id": "a-security-camera-caught-the-ground-splitting-open-in-japan-",
@@ -56172,7 +56215,8 @@
     "coherence": "549afd998684",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "8c71fb766e-france"
    },
    {
     "id": "abracadabra-histoire-de-la-magie-nicolas-flamel-et-la-pierre",
@@ -62081,7 +62125,8 @@
     "zone": "international",
     "classe": 1,
     "titre_court": "Michel Aoun accuse la justice libanaise",
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "49578d8c10-international"
    },
    {
     "id": "onu-la-guyanienne-catherine-pollard-pressentie-pour-succeder",
@@ -64318,7 +64363,8 @@
     "theme_origine": "modele",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "06ddb8cd3a-france"
    },
    {
     "id": "frankie-valli-voix-emblematique-des-four-seasons-interprete-",
@@ -64425,7 +64471,8 @@
     "theme_origine": "modele",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "ffbcd551d1-france"
    },
    {
     "id": "le-danger-principal-ne-vient-pas-de-l-exterieur-cumhuriyet-t",
@@ -65459,7 +65506,8 @@
     "coherence": "2a97ad8bf90a",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "8f3967d7e1-france"
    },
    {
     "id": "abracadabra-histoire-de-la-magie-anges-et-demons-magie-ritue",
@@ -65894,7 +65942,8 @@
     "coherence": "ff04de6182aa",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "1ff8f17657-france"
    },
    {
     "id": "a-flurry-of-new-quantum-computer-designs-has-entered-the-rac",
@@ -66341,7 +66390,8 @@
     "classe": 1,
     "image": "https://img.lemde.fr/2026/12/23/0/302/1992/996/644/322/60/0/89598f2_upload-1-lp1zojttletd-capture-d-e-cran-2026-12-23-a-11-37-26.png",
     "image_source": "Le Monde",
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "be8e71a68e-france"
    },
    {
     "id": "guerre-en-ukraine-la-russie-intensifie-les-transferts-vers-k",
@@ -66754,7 +66804,8 @@
     "coherence": "58b621cb05ec",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true
+    "climat_ia": true,
+    "etiquette_relue": "d3dca31927-france"
    },
    {
     "id": "pourquoi-emmanuel-macron-se-rend-il-au-liban-a-la-rencontre-",

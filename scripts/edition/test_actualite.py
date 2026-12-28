@@ -1411,6 +1411,38 @@ class DoublonsTest(unittest.TestCase):
         a._rafraichir_date(gardee, neuf)
         self.assertEqual((gardee["titre_fr"], gardee["image"], gardee["image_source"]), ("La trêve tient", "https://b.fr/front.jpg", "B"))
 
+    def test_l_etiquette_suit_le_titre(self):
+        gardee = {"id": "reactions", "titre_fr": "La classe politique française condamne", "zone": "france", "domaine": "politique-institutions", "classe": 1, "recent": "2026-12-28T12:14:00+01:00"}
+        neuf = {"id": "n", "titre_fr": "Donald Trump salue les frappes à Cuba", "en_clair": "Il s'est exprimé.", "zone": "international", "domaine": "politique-institutions", "classe": 1,
+                "recent": "2026-12-28T17:41:00+01:00"}
+        a._rafraichir_date(gardee, neuf)
+        self.assertEqual((gardee["titre_fr"], gardee["zone"]), (neuf["titre_fr"], "international"))
+        a._rafraichir_date(gardee, {"id": "m", "titre_fr": "Autre titre", "en_clair": "Un fait.", "recent": "2026-12-28T19:00:00+01:00"})
+        self.assertNotIn("classe", gardee)                                  # jamais classé : relu au passage suivant
+
+    def test_une_etiquette_douteuse_est_relue_une_seule_fois(self):
+        f = lambda i, titre, zone: {"id": i, "titre": titre, "titre_fr": titre, "en_clair": "Un fait.", "note": 3, "date": "2026-12-28", "recent": "2026-12-28T08:00:00+00:00",
+                                    "domaine": "societe", "zone": zone, "classe": 1, "medias": ["A"], "liens": []}
+        d = {"genere_le": "2026-12-28", "jours": {"2026-12-28": [f("cuba", "Donald Trump salue les frappes à Cuba", "france"), f("loi", "La France adopte une loi", "france"),
+                                                                 f("pantin", "Un suspect écroué à Pantin", "france")]}}
+        self.assertEqual({i["id"] for i in a.etiquettes_douteuses(d)}, {"cuba", "pantin"})
+        ordre = [i["id"] for i in a.etiquettes_douteuses(d)]
+        reponse = lambda p: {"items": [{"id": str(n), "zone": "monde" if i == "cuba" else "france"} for n, i in enumerate(ordre)]}
+        self.assertEqual(a.relire_etiquettes(d, appel=reponse, journal=lambda *_: None), 1)
+        self.assertEqual([i["zone"] for i in d["jours"]["2026-12-28"]], ["international", "france", "france"])
+        self.assertEqual(a.etiquettes_douteuses(d), [])
+        d["jours"]["2026-12-28"][2]["titre_fr"] = "Un suspect écroué à Bobigny"                         # titre changé : à relire
+        self.assertEqual([i["id"] for i in a.etiquettes_douteuses(d)], ["pantin"])
+
+    def test_un_titre_change_fait_reclasser(self):
+        it = {"id": "x", "titre": "Un titre", "titre_fr": "Un titre"}
+        d = {"genere_le": "2026-12-28", "jours": {"2026-12-28": [it]}}
+        reponse = lambda p: {"items": [{"id": "x", "zone": "monde", "domaine": "societe"}]}
+        muet = lambda *_: None
+        self.assertEqual([a.classer_nouvelles(d, appel=reponse, journal=muet) for _ in range(2)], [1, 0])
+        it["titre_fr"] = "Un tout autre titre"
+        self.assertEqual(a.classer_nouvelles(d, appel=reponse, journal=muet), 1)
+
     def test_une_fiche_sans_resume_est_relue_aussi(self):
         j = {"id": "j", "titre": "JOURNAL DE 7H, du samedi 26 décembre", "medias": ["France Culture"], "liens": []}
         h = {"id": "h", "titre": "Nos meilleurs profils de 2026", "titre_fr": "Nos meilleurs profils de 2026", "medias": [], "liens": []}

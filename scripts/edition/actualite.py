@@ -532,6 +532,9 @@ def fusionner(histo: dict, veille: dict, archives: list[dict] | None = None) -> 
                     it[cle] = ancien[cle]
             if ancien.get("classe"):                           # zone et domaine déjà lus : on les garde
                 it["domaine"], it["zone"], it["classe"] = ancien["domaine"], ancien["zone"], ancien["classe"]
+                for cle in ("classe_titre", "etiquette_relue"):
+                    if ancien.get(cle):
+                        it[cle] = ancien[cle]
             if "theme" in ancien and "theme" not in it:         # thème déjà attribué (par le modèle ou, à défaut, par mots-clés)
                 it["theme"], it["theme_origine"] = ancien["theme"], ancien.get("theme_origine", "mots-cles")
                 if ancien.get("theme_v"):
@@ -1144,14 +1147,24 @@ ZONES = {"france": "France", "international": "Monde"}
 CLASSEMENT = 1                                   # version : l'augmenter fait relire toute la semaine (environ un centime)
 
 
+CONSIGNE_ZONE = (
+    "\"zone\" :\n"
+    "- \"france\" : le fait se passe en France (outre-mer compris), ou il touche directement des Français, une entreprise française, "
+    "l'État français ou la politique française. Un groupe étranger reste \"monde\", même s'il possède une marque connue en France ;\n"
+    "- \"monde\" : tout le reste, y compris une étude ou une technologie sans lien avec la France, et un fait survenu à l'étranger qu'un dirigeant "
+    "français ne fait que commenter. Si la réaction française est elle-même la nouvelle, c'est \"france\".\n\n")
+
+
+def marque_etiquette(it: dict) -> str:
+    """Le titre pour lequel l'étiquette (zone et domaine) a été choisie : s'il change, elle ne vaut plus rien."""
+    return hashlib.sha1(norm(it.get("titre_fr") or it.get("titre") or "").encode()).hexdigest()[:10]
+
+
 def prompt_classement(lot: list[dict]) -> str:
     blocs = "\n".join(f'[{it["id"]}] {it.get("titre_fr") or it["titre"]}' + (f' — {it["en_clair"]}' if it.get("en_clair") else "") for it in lot)
     return (
         "Range chaque nouvelle dans UNE zone et UN domaine, toujours les deux. Juge le fait lui-même, pas le décor ni le média qui en parle.\n\n"
-        "\"zone\" :\n"
-        "- \"france\" : le fait se passe en France (outre-mer compris), ou il touche directement des Français, une entreprise française, "
-        "l'État français ou la politique française. Un groupe étranger reste \"monde\", même s'il possède une marque connue en France ;\n"
-        "- \"monde\" : tout le reste, y compris une étude ou une technologie sans lien avec la France.\n\n"
+        + CONSIGNE_ZONE +
         "\"domaine\", le premier qui convient :\n"
         "- \"politique-institutions\" : guerre, armée, attentat, diplomatie, gouvernement, élection, loi, dirigeants, manifestation politique ;\n"
         "- \"economie-entreprises\" : entreprises, emploi, prix, commerce, douanes, énergie, finance, budget ;\n"
@@ -1167,7 +1180,8 @@ def classer_nouvelles(donnees: dict, appel=None, journal=print) -> int:
     """Une zone (France ou Monde) et un domaine pour chaque nouvelle de la semaine (demande du propriétaire, 25 décembre 2026 : « Monde »
     était un domaine comme les autres, et 29 nouvelles sur 79 ne comptaient ni pour la France ni pour le Monde). Une seule fois par fiche (`classe`).
     Sans réponse, la fiche garde le classement de la veille et sera relue au passage suivant. Ne lève jamais ; renvoie le nombre de fiches classées."""
-    a_faire = [it for j in sorted(donnees["jours"], reverse=True) for it in donnees["jours"][j] if it.get("classe") != CLASSEMENT and not it.get("incoherent")]
+    a_faire = [it for j in sorted(donnees["jours"], reverse=True) for it in donnees["jours"][j]
+               if not it.get("incoherent") and (it.get("classe") != CLASSEMENT or it.get("classe_titre", marque_etiquette(it)) != marque_etiquette(it))]
     if not a_faire:
         return 0
     if appel is None:
@@ -1187,10 +1201,51 @@ def classer_nouvelles(donnees: dict, appel=None, journal=print) -> int:
             x = par_id.get(it["id"]) or {}
             zone = {"france": "france", "monde": "international"}.get(x.get("zone"))
             if zone and x.get("domaine") in DOMAINES and x["domaine"] not in ("autre", "international"):
-                it["zone"], it["domaine"], it["classe"] = zone, x["domaine"], CLASSEMENT
+                it["zone"], it["domaine"], it["classe"], it["classe_titre"] = zone, x["domaine"], CLASSEMENT, marque_etiquette(it)
                 faits += 1
     journal(f"Zone et domaine : {faits} nouvelles classées sur {len(a_faire)}")
     return faits
+
+
+def etiquettes_douteuses(donnees: dict) -> list[dict]:
+    """Les fiches de la semaine dont l'étiquette contredit les mots du texte : « France » sans rien de français, ou « Monde » qui parle de la France.
+    Une fois relue, une fiche n'y revient que si son titre ou son étiquette change."""
+    from climat_page import parle_de_france
+    return [it for it in la_semaine(donnees) if it.get("classe") and (it.get("zone") == "france") != parle_de_france(it)
+            and it.get("etiquette_relue") != f'{marque_etiquette(it)}-{it["zone"]}']
+
+
+def relire_etiquettes(donnees: dict, appel=None, journal=print) -> int:
+    """Double contrôle (demande du propriétaire, 28 décembre 2026 : « France » sur Trump et Cuba). Une règle gratuite repère les étiquettes douteuses,
+    une seconde lecture les juge sans connaître la première réponse. Ne lève jamais ; renvoie le nombre d'étiquettes corrigées."""
+    lot = etiquettes_douteuses(donnees)[:60]
+    if not lot:
+        return 0
+    if appel is None:
+        cle = os.environ.get("OPENROUTER_API_KEY")
+        if not cle:
+            return 0
+        appel = _appel_modele(MODELE_VERIF, cle)
+    blocs = "\n".join(f'[{n}] {it.get("titre_fr") or it["titre"]}' + (f' — {it["en_clair"]}' if it.get("en_clair") else "") for n, it in enumerate(lot))
+    try:
+        par_n = {str(x.get("id")): x for x in elements_reponse(appel(
+            "Range chaque nouvelle dans UNE zone. Juge le fait lui-même, pas le décor ni le média qui en parle.\n\n" + CONSIGNE_ZONE
+            + "Réponds par un JSON : {\"items\": [{\"id\": \"0\", \"zone\": \"...\"}]}, une réponse par nouvelle.\n\nNOUVELLES :\n" + blocs))}
+    except Exception as err:        # noqa: BLE001 — jamais bloquant
+        journal(f"Étiquettes : relecture ignorée ({type(err).__name__}: {str(err)[:120]})")
+        return 0
+    corrigees = 0
+    for n, it in enumerate(lot):
+        zone = {"france": "france", "monde": "international"}.get((par_n.get(str(n)) or {}).get("zone"))
+        if not zone:
+            continue
+        if zone != it["zone"]:
+            journal(f"Étiquette corrigée, {ZONES[it['zone']]} -> {ZONES[zone]} : {(it.get('titre_fr') or it['titre'])[:90]}")
+            it["zone"] = zone
+            corrigees += 1
+        it["etiquette_relue"] = f"{marque_etiquette(it)}-{zone}"
+    journal(f"Étiquettes : {len(lot)} douteuses relues, {corrigees} corrigées")
+    return corrigees
 
 
 def elements_reponse(rep) -> list:
@@ -1788,6 +1843,12 @@ def _rafraichir_date(gardee: dict, it: dict) -> None:
                 gardee.pop("titre_court", None)
                 if it.get("titre_court"):
                     gardee["titre_court"] = it["titre_court"]
+                # L'étiquette suit le titre (28 décembre 2026 : « France » sur Trump et Cuba, restée d'une fiche sur les réactions françaises).
+                if it.get("classe"):
+                    gardee["zone"], gardee["domaine"], gardee["classe"] = it["zone"], it["domaine"], it["classe"]
+                    gardee["classe_titre"] = marque_etiquette(gardee)
+                else:
+                    gardee.pop("classe", None)                           # titre jamais classé : relu au passage suivant
 
 
 def controle_fixe(donnees: dict, journal=print) -> dict[str, int]:
@@ -4590,6 +4651,9 @@ def main(argv=None) -> int:
     if doublons_evidents(fiches_a_comparer(donnees)):      # filet gratuit, à chaque passage : une nouvelle déjà montrée ne revient pas en « Nouveau »
         remonter_dates_doublons(donnees)
         marquer_importance(donnees["jours"].get(donnees["genere_le"], []), une_forcee())
+    if not args.sans_modele and not args.dry_run:      # après les doublons : une fiche a pu recevoir le titre d'une autre
+        etape_sans_bloquer("Zone et domaine, titres changés", classer_nouvelles, donnees)
+        etape_sans_bloquer("Contrôle des étiquettes", relire_etiquettes, donnees)
     etape_sans_bloquer("Contrôle fixe", controle_fixe, donnees)
     rattacher_scenarios(donnees)
     toujours_un_resume(donnees)
