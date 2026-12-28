@@ -29,6 +29,19 @@ class EditionJournal(unittest.TestCase):
         for bloc in ["t0", "t4", ">n<", ">c<", ">m<"]:
             self.assertEqual(h.count(bloc), 1)
 
+    def test_apercu_a_la_racine(self):
+        """L'aperçu de demain sort dans la présentation du site, avec des adresses depuis la racine ; le relancer ne change rien."""
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "preview.html"
+            f.write_text((ej.ROOT / "archives" / "2026-12-28.html").read_text(encoding="utf-8"), encoding="utf-8")
+            self.assertEqual(ej.apercu(f), 0)
+            une = f.read_text(encoding="utf-8")
+            self.assertNotIn('="../', une)
+            self.assertEqual(ej.apercu(f), 0)
+            self.assertEqual(f.read_text(encoding="utf-8"), une)
+
     def test_phrase_perdue_reperee(self):
         avant = "<main><p>Une première phrase. La seconde manque !</p><script>var x = 'rien';</script></main>"
         self.assertEqual(ej.manques(avant, "<main><p>Une première phrase.</p></main>"), ["La seconde manque !"])

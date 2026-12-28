@@ -85,6 +85,7 @@ jobs:
           TOMORROW=$(date -u -d '+1 day' '+%Y-%m-%d')
           if [ -f "_prototype-out/$TOMORROW.html" ]; then
             cp "_prototype-out/$TOMORROW.html" "preview.html"
+            python3 scripts/edition/edition_journal.py --apercu || echo "::warning::Aperçu gardé dans l'ancienne présentation."
             cp "_prototype-out/$TOMORROW.content.json" ".preview-content.json"
             # Copie persistante datée (jamais écrasée par le run du lendemain,
             # contrairement à .preview-content.json) — c'est celle-ci que
@@ -206,6 +207,7 @@ jobs:
         run: |
           TOMORROW=$(date -u -d '+1 day' '+%Y-%m-%d')
           cp "_prototype-out/$TOMORROW.html" "preview.html"
+          python3 scripts/edition/edition_journal.py --apercu || echo "::warning::Aperçu gardé dans l'ancienne présentation."
           cp "_prototype-out/$TOMORROW.content.json" ".preview-content.json"
           cp "_prototype-out/$TOMORROW.content.json" "editorial-previews/$TOMORROW.content.json"
           git config user.name "Claude Preview Bot"

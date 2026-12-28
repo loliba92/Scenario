@@ -7,6 +7,7 @@ reponse-nette, dek, comprendre-text, card, gauge-num, why, france-line, essentie
 
 Usage : python3 scripts/edition/edition_journal.py 2026-12-28 [2026-12-27 …]
         python3 scripts/edition/edition_journal.py --derniere      (après la publication du jour, voir post-edition.yml)
+        python3 scripts/edition/edition_journal.py --apercu        (preview.html, voir daily-preview.yml)
 Si une seule phrase de l'édition manquait dans la nouvelle page, celle-ci n'est pas écrite.
 Sans danger à relancer : une page déjà convertie n'est pas modifiée, sauf l'adresse de la feuille de style."""
 from __future__ import annotations
@@ -468,7 +469,30 @@ def convertir(page: str, date: str) -> str:
     return (f'<!DOCTYPE html>\n<html lang="fr" class="journal">\n<head>\n{tete(page)}\n{build_html.tete_journal("../")}\n</head>\n{corps}')
 
 
+def apercu(fichier: Path = ROOT / "preview.html") -> int:
+    """La page d'aperçu de demain, dans la même présentation que l'édition publiée (28 décembre 2026 : elle montrait encore l'ancienne)."""
+    avant = fichier.read_text(encoding="utf-8")
+    try:
+        date = re.search(r"archives/(\d{4}-\d\d-\d\d)\.html", avant)[1]
+        apres = re.sub(r'(\b(?:href|src|data-secours|serviceWorkerPath:)[= ]")\.\./', r"\1", convertir(avant, date))          # l'aperçu est à la racine du site
+        photo = re.search(r"https://images\.pexels\.com/[^\"' )]+", avant)
+        if photo and not (ROOT / f"assets/social/topic-images/{date}-wide.jpg").exists():       # la photo n'est enregistrée qu'à la parution
+            large = html.escape(html.unescape(photo[0]).partition("?")[0] + "?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=675")
+            apres = re.sub(rf'src="assets/social/topic-images/{date}-wide\.jpg"([^>]*?) data-secours="[^"]*" onerror="[^"]*"', lambda m: f'src="{large}"{m[1]}', apres)
+        perdus = manques(avant, apres) if '<main class="ed">' not in avant else []
+    except Exception as err:  # noqa: BLE001 — l'aperçu d'origine reste en place
+        apres, perdus = avant, [f"{type(err).__name__} : {err}"]
+    if perdus:
+        print("aperçu gardé tel quel :", " / ".join(perdus)[:400])
+        return 1
+    fichier.write_text(apres, encoding="utf-8")
+    print("aperçu", date, "dans la présentation du site")
+    return 0
+
+
 def main(dates: list[str]) -> int:
+    if dates == ["--apercu"]:
+        return apercu()
     echecs = 0
     if dates == ["--derniere"]:
         dates = [max(f.stem for f in (ROOT / "archives").glob("20??-??-??.html"))]

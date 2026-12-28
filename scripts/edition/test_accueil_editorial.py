@@ -73,6 +73,26 @@ class TestBlocs(unittest.TestCase):
         self.assertNotIn("hs-sc", h)
         self.assertNotIn("hs-q", h)
 
+    def test_la_question_courte_devient_le_grand_titre(self):
+        q = "La loi parviendra-t-elle à tout changer d'ici 2027 ?"
+        a = dict(ARTICLE, problematique=q, reponse={"mot": "non", "pct": 75}, courte={"question": "La loi peut-elle tout changer ?", "echeance": "D'ici 2027", "origine": q})
+        h = b.build_dernier_scenario(a)
+        titre = h[h.index("hs-titre"):h.index("</h2>")]
+        self.assertIn("tout changer", titre)
+        self.assertIn("hs-ech", h)
+        for autre in (dict(a, reponse=None), dict(a, courte=dict(a["courte"], origine="Une autre question ?")), dict(a, courte=None)):
+            self.assertNotIn("hs-ech", b.build_dernier_scenario(autre))         # sans réponse, ou question changée depuis : le titre reste
+
+    def test_question_courte_controlee(self):
+        import question_accueil as qa
+        q = "La nouvelle loi parviendra-t-elle à priver la Chine de puces d'ici fin 2027 ?"
+        bon = {"question": "Les États-Unis peuvent-ils priver la Chine de puces ?", "echeance": "D'ici à la fin de 2027"}
+        self.assertEqual(qa.defaut(bon, q), "")
+        for mauvais in (None, dict(bon, echeance=""), dict(bon, echeance="D'ici 2028"), dict(bon, question="Trop court ?"), dict(bon, question="Une loi contre la Chine")):
+            self.assertTrue(qa.defaut(mauvais, q))
+        self.assertEqual(qa.raccourcir(q, lambda p, m: {"fidele": True} if "Grand titre, avec" in p else bon), bon)
+        self.assertIsNone(qa.raccourcir(q, lambda p, m: {"fidele": False} if "Grand titre, avec" in p else bon))
+
     def test_duo_garde_les_reperes(self):
         h = b.build_duo("", "")
         for repere in ("<!-- actualite:start -->", "<!-- actualite:end -->", "<!-- a-venir:start -->", "<!-- a-venir:end -->"):

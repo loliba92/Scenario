@@ -38,6 +38,8 @@ Toute modification visuelle se vérifie à l'écran avant de la livrer, pas seul
 - Une seule police (Archivo), des filets, pas de cadres, d'émojis, de pictogrammes, de flèches (deux exceptions : la barre du bas sur téléphone, un dessin au trait et son libellé ; les logos de « Nous suivre », `assets/reseaux/`, à sa demande) ni de visuel de remplacement ; titres de section dans la couleur du texte, ocre pour les petits libellés.
 - `index.html` garde le gabarit des éditions, inactif, dans `<template id="gabarit-editions">` : ne pas le retirer. Refaire l'accueil sans refaire d'édition : `python3 scripts/edition/refaire_accueil.py`.
 - « On rembobine » garde son nom (choix du propriétaire, 28 décembre 2026), sous-titre « L’actualité, jour par jour » ; sur téléphone, juste sous la nouvelle principale.
+- Accueil : la question du scénario, courte, en grand titre, l'échéance dessous, puis la réponse dessinée (`question_accueil.py`, 28 décembre 2026). Sans version sûre : le titre de l'édition.
+- `preview.html` (l'aperçu de demain) sort directement dans la présentation du site (`edition_journal.py --apercu`).
 - Accueil : au moins une nouvelle française parmi les cinq, si une assez importante est parue dans la journée (`actualite.place_france`, 28 décembre 2026).
 - Jamais de petite photo étirée, ni de grand vide entre deux colonnes ou sous un article (retours du propriétaire) : mesurer le blanc sous chaque texte, photos chargées, avant de montrer une image.
 - Accueil : deux panneaux jamais mélangés, L'actualité (avec la météo, « On rembobine » et le quiz), puis Scénarios précédents ; aucune ligne étirée pour combler une hauteur (retours du 28 décembre 2026).

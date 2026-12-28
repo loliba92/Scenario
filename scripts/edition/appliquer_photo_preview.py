@@ -61,6 +61,8 @@ def main():
     if erreurs:
         raise SystemExit("validation du HTML assemblé échouée :\n  - " + "\n  - ".join(erreurs))
     (REPO_ROOT / "preview.html").write_text(html_text, encoding="utf-8")
+    import edition_journal
+    edition_journal.apercu()
     print(f"preview.html reconstruit pour {d} (édition N°{numero}), photo : {credits['photographer']}")
 
 
