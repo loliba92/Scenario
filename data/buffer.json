@@ -451,6 +451,25 @@
     "facebook": "6b3235b2566862e1b5bf89ed",
     "instagram": "6b3235b21ba997d5163ecf37"
    }
+  },
+  "reseaux-2026-12-28-attaque-sur-cuba-revendiquee-par-trump.jpg#2026-12-28-12h30": {
+   "quand": "2026-12-28T14:00:00Z",
+   "reseaux": {
+    "facebook": "6b3252b80ccd8b28dfb78e83",
+    "instagram": "6b3252b968f15583ca2a1367"
+   }
+  },
+  "reseaux-2026-12-28-attaque-sur-cuba-revendiquee-par-trump.jpg": {
+   "quand": "2026-12-28T14:00:00Z",
+   "reseaux": {
+    "threads": "6b3252bad281bb90e85bc4b1"
+   }
+  },
+  "reseaux-2026-12-28-paracetamol-les-premieres-bo-tes-du-medicament-fabrique-en-f.jpg": {
+   "quand": "2026-12-28T15:00:00Z",
+   "reseaux": {
+    "threads": "6b3252bbd281bb90e85bc4b4"
+   }
   }
  },
  "erreurs": [],
@@ -486,14 +505,14 @@
   {
    "quand": "2026-12-28T09:10:00.000Z",
    "reseau": "facebook",
-   "titre": "Puces IA : les États-Unis bloquent la Chine",
+   "titre": "",
    "statut": "sent",
    "lien": "https://facebook.com/stories/122104949025418626/UzpfSVNDOjEyMzYyMDU0NDI0MTU5ODU=/?view_single=1"
   },
   {
    "quand": "2026-12-28T09:10:00.000Z",
    "reseau": "instagram",
-   "titre": "Puces IA : les États-Unis bloquent la Chine",
+   "titre": "",
    "statut": "sent",
    "lien": "https://www.instagram.com/stories/scenarios.actu/4062007130810607378"
   },
@@ -528,14 +547,16 @@
   {
    "quand": "2026-12-28T10:15:00.000Z",
    "reseau": "facebook",
-   "titre": "Bangladesh : un policier tué par balle avant le retour de l'ex-première ministre",
-   "statut": "scheduled"
+   "titre": "Bangladesh : un policier tué par balle avant le retour de l'ex-première ministre",
+   "statut": "sent",
+   "lien": "https://www.facebook.com/122104951167418626/posts/122133903459418626"
   },
   {
    "quand": "2026-12-28T10:15:00.000Z",
    "reseau": "instagram",
    "titre": "Bangladesh : un policier tué par balle avant le retour de l'ex-première ministre",
-   "statut": "scheduled"
+   "statut": "sent",
+   "lien": "https://www.instagram.com/p/DhfQ9GAHDpT/"
   },
   {
    "quand": "2026-12-28T13:00:00.000Z",
@@ -566,7 +587,31 @@
    "reseau": "instagram",
    "titre": "Singapour inculpe la société Megaspeed pour transfert illégal de puces Nvidia",
    "statut": "scheduled"
+  },
+  {
+   "quand": "2026-12-28T14:00:00.000Z",
+   "reseau": "facebook",
+   "titre": "Donald Trump affirme avoir détruit un site militaire à Cuba",
+   "statut": "scheduled"
+  },
+  {
+   "quand": "2026-12-28T14:00:00.000Z",
+   "reseau": "instagram",
+   "titre": "Donald Trump affirme avoir détruit un site militaire à Cuba",
+   "statut": "scheduled"
+  },
+  {
+   "quand": "2026-12-28T14:00:00.000Z",
+   "reseau": "threads",
+   "titre": "Donald Trump affirme avoir détruit un site militaire à Cuba",
+   "statut": "scheduled"
+  },
+  {
+   "quand": "2026-12-28T15:00:00.000Z",
+   "reseau": "threads",
+   "titre": "Les premières boîtes de paracétamol fabriqué en France arriveront en pharmacie e",
+   "statut": "scheduled"
   }
  ],
- "quota": 2452
+ "quota": 2443
 }
