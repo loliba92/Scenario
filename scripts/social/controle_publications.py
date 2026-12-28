@@ -187,6 +187,7 @@ def regarder(chemin: Path, titres: list[str], cle: str) -> list[dict] | None:
                                    headers={"Content-Type": "application/json", "Authorization": f"Bearer {cle}"})
         with urllib.request.urlopen(r, timeout=60) as f:
             rep = json.load(f)
+        print(f"[openrouter] appel — modèle {MODELE} · coût ≈ {(rep.get('usage') or {}).get('cost', '?')} $")
         return [d for d in json.loads(rep["choices"][0]["message"]["content"])["defauts"] if d.get("type") in ("logo", "hors_sujet", "texte", "choquante", "vide")]
     except Exception as err:  # noqa: BLE001
         print(f"  {chemin.name} : non relue ({type(err).__name__})")

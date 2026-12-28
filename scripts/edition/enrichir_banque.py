@@ -206,7 +206,9 @@ def passe_partout(im, theme: str) -> bool | None:
         r = urllib.request.Request("https://openrouter.ai/api/v1/chat/completions", data=json.dumps(corps).encode(),
                                    headers={"Content-Type": "application/json", "Authorization": f"Bearer {cle}"})
         with urllib.request.urlopen(r, timeout=60) as f:
-            avis = json.loads(json.load(f)["choices"][0]["message"]["content"])
+            rep = json.load(f)
+            point_focal.noter_cout(rep, MODELE_THEME)
+            avis = json.loads(rep["choices"][0]["message"]["content"])
         print(f"    {'oui' if avis['convient'] else 'non'} : {str(avis.get('raison', ''))[:110]}")
         return bool(avis["convient"])
     except Exception as err:  # noqa: BLE001

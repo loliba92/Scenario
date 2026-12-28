@@ -60,6 +60,12 @@ Toute modification visuelle se vérifie à l'écran avant de la livrer, pas seul
 - Chaque jour vers 18 h 40, une session Claude Code relit les nouvelles du jour, corrige les erreurs et améliore la règle en cause : `docs/controle-du-soir.md`, dossier préparé par `scripts/edition/controle_soir.py`.
 - L'étiquette « France » ou « Monde » est relue deux fois par les programmes (`actualite.relire_etiquettes`) ; une nouvelle française et une nouvelle étrangère ne sont jamais réunies comme doublons.
 
+## Relecture de l'édition et forfait du propriétaire (28 décembre 2026)
+- OpenRouter écrit, Claude vérifie : chaque jour vers 13 h 30, une session Claude Code relit l'édition de demain, fait par fait (`docs/relecture-edition.md`), seulement s'il reste assez du forfait (`relecture_edition.peut_relire`).
+- Textes demandés par le propriétaire en conversation (correction, réécriture, décryptage à la demande) : Claude les écrit et les vérifie lui-même. OpenRouter seulement pour essayer un programme qui en dépend, avec le moins d'essais possible.
+- L'actualité, les réseaux et le podcast automatiques restent sur OpenRouter.
+- Tout appel à OpenRouter note son coût dans le journal : « [openrouter] appel — modèle … · coût ≈ … $ » (`point_focal.noter_cout`).
+
 ## Podcast
 - Texte lu à l'oreille : phrases courtes, une idée par phrase, pas de sigles épelés, reformulation « En clair », devise finale « Rien n'est écrit à l'avance ».
 - Longueur du texte : 420 à 1000 mots (« mieux vaut plus que moins »).
