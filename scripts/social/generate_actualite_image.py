@@ -144,6 +144,11 @@ def est_deces(titre: str) -> bool:
     return bool(age and int(age.group(1)) >= 40) or bool(DECES_NOM.search(t))
 
 
+def mots_entiers(titre: str) -> str:
+    """Un mot composé (« États-Unis ») ne se coupe jamais au trait d'union en fin de ligne."""
+    return re.sub(r"[^\W\d_]{2,12}(?:-[^\W\d_]{1,12}){1,2}", lambda m: f'<span class="insecable">{m.group(0)}</span>', titre)
+
+
 def composer(data: dict, photo: Path | None) -> str:
     actu = data.get("style") == "actu"
     modele = (GABARIT_ACTU if actu else GABARIT).read_text(encoding="utf-8")
@@ -155,7 +160,7 @@ def composer(data: dict, photo: Path | None) -> str:
     else:
         tag_photo, classe = "", "sans-photo"
     if data.get("fiche"):          # carrousel du scénario : texte seul, sur la photo assombrie
-        classe = f"{classe} fiche{'' if data.get('title') else ' contexte'}".strip()
+        classe = f"{classe} fiche{'' if data.get('title') else ' contexte'}{' explique' if data.get('explique') else ''}".strip()
     if actu and tag_photo and (data.get("deces") or est_deces(data.get("title", ""))):    # hommage : noir et blanc, titre centré, sans résumé
         classe = "deces"
         annees = ANNEES.search(f'{data.get("title", "")} {data.get("resume", "")}')       # jamais calculées : seulement si les textes les donnent
@@ -163,8 +168,8 @@ def composer(data: dict, photo: Path | None) -> str:
         data = {**data, "tag": dates or "Disparition", "resume": "", "icone": ""}
     credit = ""        # jamais sur l'image : le crédit est en fin de texte de la publication (envoi_buffer.py, demande du propriétaire)
     return (modele.replace("__PHOTO_TAG__", tag_photo).replace("__CLASSE__", classe).replace("__CREDIT__", credit).replace("__TAG_BLOC__", bloc_tag(data))
-            .replace("__RUBRIQUE__", html.escape(data.get("rubrique", ""))).replace("__TAG__", html.escape(data.get("tag", ""))).replace("__TITLE__", html.escape(fr(data["title"])))
-            .replace("__LONG__", "long" if len(data["title"]) > 70 else "").replace("__RESUME__", html.escape(fr(data.get("resume") or ""))).replace("__SUITE__", bloc_suite(data))
+            .replace("__RUBRIQUE__", html.escape(data.get("rubrique", ""))).replace("__TAG__", html.escape(data.get("tag", ""))).replace("__TITLE__", mots_entiers(html.escape(fr(data["title"]))))
+            .replace("__LONG__", "long" if len(data["title"]) > 70 else "").replace("__RESUME__", mots_entiers(html.escape(fr(data.get("resume") or "")))).replace("__SUITE__", bloc_suite(data))
             .replace("__APPEL__", html.escape(data.get("appel", "")))
             )
 

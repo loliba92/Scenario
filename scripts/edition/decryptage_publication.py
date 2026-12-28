@@ -163,11 +163,12 @@ def assembler(titre_page: str, description: str, url: str, image: str, titre: st
               chapeau: str, photo: str, alt: str, credit: str, corps: str, lexique: str, scenario: str, sources: str, suite: str) -> str:
     """La page d'un article (présentation « journal »). `chapeau`, `corps`, `lexique`, `scenario`, `sources` et `suite` sont déjà en HTML."""
     import page_journal
+    from build_html import mots_entiers
     cote = (f'<h2>Les mots pour comprendre</h2><dl class="art-mots">{lexique}</dl>' if lexique else "") + \
            (f'<h2>À lire aussi</h2><ul class="cote-l">{suite}</ul>' if suite else "")
     contenu = f"""<main id="contenu" class="fil art">
 <section class="hero"><div class="wrap"><p class="fl-tag">Décryptage{" · " + e(domaine) if domaine else ""}</p>
-<h1>{e(titre)}</h1>
+<h1>{mots_entiers(e(titre))}</h1>
 <p class="dek">{chapeau}</p></div></section>
 <div class="wrap fil-z"><article class="fil-liste">
 <p class="art-date"><time datetime="{e(publie_le)}">{e(jour)}</time> · {minutes} min de lecture</p>
@@ -236,6 +237,10 @@ def publier(fiche: dict, sujet: dict, racine: Path = RACINE, photo=chercher_phot
     entree = {"nom": nom, "sujet": sujet["id"], "sujet_titre": sujet["titre"], "liens": [s for s in fiche["sources"] if not re.search(r"(wikipedia|vikidia)\.org", s)], "titre": a["titre"], "chapeau": a["chapeau"],
               "jour": jour, "publie_le": maintenant.isoformat(), "domaine": sujet.get("domaine") or "", "theme": sujet.get("theme") or "",
               "chemin": f"decryptages/{nom}.html", "image": f"assets/decryptage/{nom}.jpg", "credit": auteur, "photo": numero}
+    if fiche.get("cartes"):                       # le carrousel des réseaux (reseaux.py)
+        entree["cartes"] = typographier(fiche["cartes"])
+    if sujet.get("demande"):                      # demandé par le propriétaire : va sur les trois réseaux même si l'affaire y est déjà passée
+        entree["demande"] = True
     html_page = page(dict(entree, article=a, sources=fiche["sources"], alt="Illustration de l’article"), precedents[:-4:-1])
     for chemin in (racine / entree["image"], racine / entree["chemin"], racine / "data" / "decryptages.json"):
         chemin.parent.mkdir(parents=True, exist_ok=True)

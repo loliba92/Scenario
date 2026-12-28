@@ -562,6 +562,42 @@ def controler(article: dict, faits: list[dict], sources: list[dict], cle: str, j
             or relire(article, faits, cle, journal, RELECTEURS[0]) or relire(article, faits, cle, journal, RELECTEURS[1]))
 
 
+CARTES_MAX = 4                                  # cartes explicatives des réseaux, après la couverture (propriétaire, 28 décembre 2026)
+CARTE_MIN, CARTE_LONGUEUR = 70, 260             # signes : une ou deux phrases, lisibles sur un téléphone
+
+
+def cartes_valables(choix, article: dict) -> list[dict]:
+    """Garde les cartes dont le titre est un intertitre de l'article et dont chaque phrase y figure mot pour mot, dans cette partie."""
+    parties, gardees = {normaliser(s["intertitre"]): s for s in article.get("sections") or []}, []
+    for c in choix if isinstance(choix, list) else []:
+        s = parties.pop(normaliser(str(c.get("titre") or "")), None) if isinstance(c, dict) else None
+        texte = re.sub(r"\s+", " ", str(c.get("texte") or "")).strip() if s else ""
+        permises = {normaliser(p) for q in s["paragraphes"] for p in phrases(q["texte"])} if s else set()
+        if CARTE_MIN <= len(texte) <= CARTE_LONGUEUR and all(normaliser(p) in permises for p in phrases(texte)):
+            gardees.append({"titre": s["intertitre"], "texte": texte})
+    ordre = [s["intertitre"] for s in article.get("sections") or []]
+    return sorted(gardees[:CARTES_MAX], key=lambda c: ordre.index(c["titre"]))
+
+
+def cartes(article: dict, cle: str, journal: list) -> list[dict]:
+    """Les cartes du carrousel : le modèle choisit seulement, il n'écrit rien. Moins de trois cartes valables : l'image unique d'avant."""
+    try:
+        r = demander(
+            "Cet article devient un carrousel pour Instagram, Facebook et Threads : 4 cartes qui, lues dans l'ordre, font comprendre le POURQUOI à quelqu'un "
+            "qui n'a rien suivi. Choisis 4 parties. Pour chacune, donne son intertitre exact et UNE ou DEUX phrases de cette partie, recopiées "
+            f"EXACTEMENT, sans rien changer ({CARTE_LONGUEUR} signes au plus en tout). Elles doivent se comprendre seules (pas de « il », « cette » ou "
+            "« mais » qui renvoie à une phrase absente), apprendre un fait concret et ne pas répéter le chapeau, le titre ni une autre carte. "
+            "Réponds en JSON {\"cartes\": [{\"titre\": \"...\", \"texte\": \"...\"}]}.\n\n"
+            + json.dumps({"titre": article["titre"], "chapeau": article["chapeau"], "parties": [
+                {"intertitre": s["intertitre"], "textes": [q["texte"] for q in s["paragraphes"]]} for s in article["sections"]]}, ensure_ascii=False),
+            REDACTEUR, cle, journal=journal)
+        choix = cartes_valables(r.get("cartes"), article)
+    except Exception as err:  # noqa: BLE001 — sans cartes, l'article se publie quand même
+        print(f"cartes du décryptage indisponibles ({type(err).__name__})", file=sys.stderr)
+        return []
+    return choix if len(choix) >= 3 else []
+
+
 def deja_traite(sujet: dict, publies: list[dict]) -> bool:
     """Même fiche, ou titre très proche d'un article récent (sept jours : au-delà, une affaire qui dure peut revenir)."""
     limite = (dt.date.fromisoformat(sujet["date"]) - dt.timedelta(days=7)).isoformat() if sujet.get("date") else ""
@@ -688,7 +724,7 @@ def produire(sujet: dict, cle: str, sources: list[dict], journal: list | None = 
         soucis = controler(article, faits, sources, cle, journal)
         fiche.update(article=article, problemes=soucis)
         if not soucis and longueur(article) >= MOTS_MIN:
-            return dict(fiche, statut="brouillon")
+            return dict(fiche, statut="brouillon", cartes=cartes(article, cle, journal))
         if not soucis:
             soucis = [f"article trop court : {longueur(article)} mots, il en faut 500 à 750"]
     return dict(fiche, motif="contrôle non passé après trois rédactions et retrait des phrases contestées")

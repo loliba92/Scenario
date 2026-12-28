@@ -134,7 +134,7 @@ def images(e: dict) -> list[Path]:
             return []
         urls = [f["image_url"] for f in car["files"]][:10]
     fichiers = [ROOT / u.removeprefix(SITE) for u in urls if u.startswith(SITE)]
-    if e["categorie"] == EDITION and fichiers:          # la suite du carrousel : même nom, « -2 » à « -5 »
+    if e["categorie"] in (EDITION, DECRYPTAGE) and fichiers:          # la suite du carrousel : même nom, « -2 » à « -5 »
         fichiers += [f for f in (fichiers[0].with_name(f"{fichiers[0].stem}-{n}.jpg") for n in range(2, 6)) if f.is_file()]
         return fichiers if fichiers[0].is_file() else []
     return fichiers if fichiers and len(fichiers) == len(urls) and all(f.is_file() for f in fichiers) else []

@@ -684,6 +684,12 @@ class DecryptageTest(unittest.TestCase):
             second = dict(article, titre="U", chemin="decryptages/u.html")
             veille = dict(article, jour="2026-12-23", chemin="decryptages/v.html")
             self.assertEqual(len(x.ajouter_decryptage(etat, quand, dessiner, [article, second, veille])), 1)
+            # Le carrousel : une image par carte, après la couverture ; un article demandé va partout même si l'affaire y est déjà passée.
+            faites = []
+            pages = dict(article, titre="Z", chemin="decryptages/z.html", demande=True, cartes=[{"titre": f"P{n}", "texte": "T"} for n in range(4)])
+            [f] = x.ajouter_decryptage({}, quand, lambda d, g, _p: (faites.append((d, g.name)), g.write_bytes(b"jpg")), [pages])
+            self.assertEqual([g for _, g in faites], [f"{f.stem}-{n}.jpg" for n in range(2, 6)] + [f.name])
+            self.assertEqual([d["tag"] for d, _ in faites[:4]], ["1/4", "2/4", "3/4", "4/4"])
             self.assertEqual(len({e["id"] for e in etat.values()}), 2)
 
 
