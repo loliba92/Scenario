@@ -401,7 +401,8 @@
    "quand": "2026-12-28T09:45:00Z",
    "reseaux": {
     "facebook": "6b3227e51ba997d51638ffcb",
-    "instagram": "6b3227e5db0813d082bcec18"
+    "instagram": "6b3227e5db0813d082bcec18",
+    "threads": "6b3228e91ba997d516397718"
    }
   },
   "reseaux-2026-12-28-scenario-du-jour.jpg#story-2026-12-28-10h10": {
@@ -494,6 +495,12 @@
    "statut": "scheduled"
   },
   {
+   "quand": "2026-12-28T09:45:00.000Z",
+   "reseau": "threads",
+   "titre": "Puces IA : les États-Unis bloquent la Chine",
+   "statut": "scheduled"
+  },
+  {
    "quand": "2026-12-28T10:00:00.000Z",
    "reseau": "threads",
    "titre": "Singapour inculpe la société Megaspeed pour transfert illégal de puces Nvidia",
@@ -518,5 +525,5 @@
    "statut": "scheduled"
   }
  ],
- "quota": 2496
+ "quota": 2490
 }
