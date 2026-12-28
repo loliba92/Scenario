@@ -70,6 +70,7 @@ def fenetres(evenements: list[dict]) -> tuple[float | None, float | None]:
 def claude(texte: str, modele: str, *options: str, delai: int = 900) -> list[dict]:
     """Un appel à Claude Code, dans un dossier vide : ni fichier du dépôt, ni réglage, ni serveur externe."""
     env = {k: os.environ[k] for k in ("PATH", "HOME", "CLAUDE_CODE_OAUTH_TOKEN") if k in os.environ}
+    jeton = env["CLAUDE_CODE_OAUTH_TOKEN"] = "".join(env.get("CLAUDE_CODE_OAUTH_TOKEN", "").split())      # copié depuis un terminal, il peut être coupé en deux lignes
     with tempfile.TemporaryDirectory() as vide:
         r = subprocess.run(["claude", "-p", "--model", modele, "--output-format", "stream-json", "--verbose", "--no-session-persistence",
                             "--setting-sources", "", "--strict-mcp-config", *options], input=texte, capture_output=True, text=True, timeout=delai, cwd=vide, env=env)
@@ -79,7 +80,8 @@ def claude(texte: str, modele: str, *options: str, delai: int = 900) -> list[dic
             sortie.append(json.loads(ligne))
     fin = next((e for e in reversed(sortie) if e.get("type") == "result"), {})
     if r.returncode or fin.get("is_error") or not fin:
-        raise RuntimeError(f"Claude n'a pas répondu : {str(fin.get('result') or r.stderr)[:300]}")
+        message = str(fin.get("result") or r.stderr)
+        raise RuntimeError(f"Claude n'a pas répondu : {(message.replace(jeton, '***') if jeton else message)[:300]}")
     return sortie
 
 
