@@ -703,4 +703,7 @@ html.journal .pwa-install-btn{font:700 15px var(--police);letter-spacing:0;text-
   .cl-met>div{display:grid;grid-template-columns:292px minmax(0,1fr);column-gap:46px}
 }
 @media (min-width:800px) and (max-width:899px){.ach-liste li:first-child .ach-titre{font-size:29px}.ach-liste li:first-child .nw-fig:not(.petite) img{min-height:210px}}
+/* Téléphone : « On rembobine » et le quiz juste sous la nouvelle principale (28 décembre 2026), puis les autres nouvelles et la météo. */
+@media (max-width:799px){.home-duo-grille{display:flex;flex-direction:column}.home-duo-col,.ac-home,.ac-home .wrap,.ach-liste{display:contents}
+  .ach-liste li:first-child{order:1}.home-cote .home-jeux{order:2;grid-template-columns:1.45fr 1fr;margin:4px 0 2px}.ach-liste li:not(:first-child){order:3}.ach-liste li:nth-child(2){border-top:0}.home-cote .mh{order:4}}
 @media print{nav.topnav,.weekly-banner,.home-jeux,.share-block,.hs-actions{display:none}body{background:#fff;color:#000}}
