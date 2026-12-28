@@ -1,18 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="journal">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>International — Scénario</title>
 <link rel="canonical" href="https://lesscenarios.fr/themes/international.html">
-<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
-<link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#10151c">
-<link rel="apple-touch-icon" href="../assets/icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Scénario">
-<link rel="stylesheet" href="../assets/pwa-install.css">
 <meta name="description" content="Toutes les éditions de Scénario sur le thème international : 34 articles, chacun avec 3 scénarios chiffrés (favorable, stable, dégradé).">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Scénario">
@@ -28,452 +20,18 @@
 <meta name="twitter:title" content="International — Scénario">
 <meta name="twitter:description" content="Toutes les éditions de Scénario sur le thème international : 34 articles, chacun avec 3 scénarios chiffrés (favorable, stable, dégradé).">
 <meta name="twitter:image" content="https://lesscenarios.fr/assets/social/og-image-v2.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --ink: #10151c;
-    --surface: #1a212b;
-    --surface-2: #212a35;
-    --hairline: #2c3644;
-    --paper: #ece7da;
-    --paper-dim: #a9a89c;
-    --gold: #cf9d4c;
-    --favorable: #5e9c78;
-    --stable: #6f8fae;
-    --degrade: #bd6248;
-  }
-
-  *,*::before,*::after{ box-sizing: border-box; }
-
-  html{ scroll-behavior: smooth; }
-
-  body{
-    margin:0;
-    background: var(--ink);
-    color: var(--paper);
-    font-family: "Inter", system-ui, sans-serif;
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  a{ color: inherit; }
-
-  ::selection{ background: var(--gold); color: var(--ink); }
-
-  :focus-visible{
-    outline: 2px solid var(--gold);
-    outline-offset: 3px;
-  }
-
-  .wrap{
-    max-width: 920px;
-    margin: 0 auto;
-    padding: 0 24px;
-  }
-
-  header.masthead{
-    border-bottom: 1px solid var(--hairline);
-    padding: 28px 0 22px;
-  }
-
-  .masthead-row{
-    display:flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .wordmark{
-    font-family: "Fraunces", serif;
-    font-weight: 600;
-    font-size: 1.5rem;
-    letter-spacing: 0.01em;
-    text-decoration: none;
-  }
-
-  .wordmark span{ color: var(--gold); }
-
-  .brand{
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-
-  .brand-row{
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    row-gap: 4px;
-    gap: 11px;
-  }
-
-
-  .brand-mark{
-    width: 30px;
-    height: 30px;
-    display: block;
-    flex: none;
-  }
-
-  nav.topnav{
-    background: var(--surface);
-    border-bottom: 1px solid var(--hairline);
-  }
-
-  nav.topnav .wrap{
-    display: flex;
-    gap: 16px;
-    padding: 12px 24px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  nav.topnav .wrap::-webkit-scrollbar{ display: none; }
-
-  .topnav a{ flex-shrink: 0; }
-
-  .topnav a{
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.76rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--paper-dim);
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-    padding-bottom: 2px;
-  }
-
-  .topnav a svg{ display: block; flex-shrink: 0; }
-
-  .topnav a:hover{ color: var(--paper); }
-
-  .topnav a[aria-current="page"]{
-    color: var(--gold);
-    border-bottom-color: var(--gold);
-  }
-
-  .hero{
-    padding: 64px 0 40px;
-    border-bottom: 1px solid var(--hairline);
-  }
-
-  .eyebrow{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--gold);
-    margin: 0 0 18px;
-  }
-
-  h1{
-    font-family: "Fraunces", serif;
-    font-weight: 600;
-    font-size: clamp(2.1rem, 5vw, 3.4rem);
-    line-height: 1.08;
-    letter-spacing: -0.01em;
-    margin: 0 0 16px;
-  }
-
-  .dek{
-    font-size: 1.1rem;
-    color: var(--paper-dim);
-    max-width: 62ch;
-    margin: 0;
-  }
-
-  section.listing{ padding: 48px 0 64px; }
-
-  /* ---- Outils : recherche + filtres ---- */
-  .glossary-tools{
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin: 0 0 34px;
-  }
-
-  .glossary-search{
-    width: 100%;
-    max-width: 440px;
-    background: var(--surface);
-    border: 1px solid var(--hairline);
-    border-radius: 8px;
-    padding: 11px 14px;
-    color: var(--paper);
-    font-family: "Inter", system-ui, sans-serif;
-    font-size: 0.95rem;
-  }
-  .glossary-search::placeholder{ color: var(--paper-dim); }
-  .glossary-search:focus{ outline: 2px solid var(--gold); outline-offset: 2px; }
-
-  .filter-row{
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .filter-row-label{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--paper-dim);
-  }
-
-  .domain-filters{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .filter-chip{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--paper-dim);
-    background: transparent;
-    border: 1px solid var(--hairline);
-    border-radius: 100px;
-    padding: 4px 12px;
-    cursor: pointer;
-    transition: color .15s, border-color .15s, background .15s;
-  }
-  .filter-chip:hover{ color: var(--paper); border-color: var(--paper-dim); }
-  .filter-chip.is-active{
-    color: var(--ink);
-    background: var(--gold);
-    border-color: var(--gold);
-  }
-
-  /* ---- Entrées du lexique ---- */
-  .lex-list{ margin: 0; padding: 0; }
-
-  .lex-entry{
-    padding: 18px 0;
-    border-bottom: 1px solid var(--hairline);
-  }
-  .lex-entry:first-child{ padding-top: 0; }
-  .lex-entry.is-hidden{ display: none; }
-
-  .lex-term{
-    font-family: "Fraunces", serif;
-    font-weight: 600;
-    font-size: 1.05rem;
-    margin: 0 0 6px;
-    color: var(--paper);
-  }
-
-  .lex-def{
-    margin: 0 0 10px;
-    color: var(--paper-dim);
-    font-size: 0.92rem;
-    line-height: 1.5;
-  }
-
-  .lex-meta{
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .lex-domain{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.66rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    border-radius: 100px;
-    padding: 2px 9px;
-    white-space: nowrap;
-    border: 1px solid var(--gold);
-    color: var(--gold);
-  }
-
-  .lex-source{
-    font-size: 0.78rem;
-    color: var(--paper-dim);
-    text-decoration: none;
-    border-bottom: 1px dotted var(--paper-dim);
-  }
-  .lex-source:hover{ color: var(--paper); border-bottom-color: var(--paper); }
-
-  .no-result{
-    color: var(--paper-dim);
-    font-size: 0.95rem;
-    padding: 10px 0;
-    display: none;
-  }
-  .no-result.is-shown{ display: block; }
-
-  footer{
-    border-top: 1px solid var(--hairline);
-    padding: 32px 0 48px;
-  }
-
-
-  .legal-links{
-    display: flex;
-    gap: 18px;
-    flex-wrap: wrap;
-    margin: 24px 0 0;
-  }
-
-  .legal-links a{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.76rem;
-    color: var(--paper-dim);
-    text-decoration: none;
-    border-bottom: 1px dotted transparent;
-  }
-
-  .legal-links a:hover{ color: var(--paper); border-bottom-color: var(--paper-dim); }
-
-  footer .caveat{
-    font-size: 0.84rem;
-    color: var(--paper-dim);
-    max-width: 62ch;
-    margin: 0;
-  }
-
-  /* ---------- Nous suivre (ancre du menu #nous-suivre) ---------- */
-  section.follow-block{
-    padding: 28px 0 32px;
-    border-top: 1px dashed var(--hairline);
-  }
-  .follow-block-label{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--gold);
-    margin: 0 0 14px;
-  }
-  .follow-block-row{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .follow-btn{
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.74rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    text-decoration: none;
-    color: var(--gold);
-    background: transparent;
-    border: 1px solid var(--gold);
-    border-radius: 100px;
-    padding: 8px 16px;
-    flex-shrink: 0;
-    transition: background .15s, color .15s;
-  }
-  .follow-btn:hover{ background: var(--gold); color: var(--ink); }
-  .follow-btn svg{ display: block; flex-shrink: 0; }
-
-  /* ---- Hero avec photo de fond [AJOUTÉ le 31 août 2026, même traitement que
-     archives.html/le-projet.html] — .glossaire-hero s'ajoute à .hero partagé,
-     ne le modifie pas, donc n'affecte aucune autre page (y compris les pages
-     thématiques, qui extraient aussi ce <style> — voir generate_theme_pages.py).
-     Bibliothèque de recherche du Rijksmuseum, Amsterdam (licence Pexels,
-     crédit dans assets/social/pub-photos/credits.json) — le tiers gauche
-     est déjà noir nativement, dégradé léger seulement. */
-  .hero.glossaire-hero{
-    position: relative;
-    padding: 96px 0 60px;
-    background:
-      linear-gradient(180deg, rgba(16,21,28,0.3) 0%, rgba(16,21,28,0.78) 70%, var(--ink) 100%),
-      url('assets/social/pub-photos/vocabulaire.jpg') left center / cover no-repeat;
-  }
-
-  .hero.glossaire-hero .eyebrow,
-  .hero.glossaire-hero h1,
-  .hero.glossaire-hero .dek{
-    position: relative;
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
-  }
-
-  @media (max-width: 600px){
-    .hero.glossaire-hero{ padding: 64px 0 44px; }
-  }
-
-  /* ---- Devise du site (5 oct. 2026) ---- */
-  .devise-footer{
-    flex: 1 0 100%; margin: 0 0 14px;
-    font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 1.05rem;
-    color: var(--gold, #cf9d4c);
-  }
-
-  /* ---- Pages de thème : sélecteur, édition à la une, cartes (scripts/seo/generate_theme_pages.py) ---- */
-  .theme-chips{ display:flex; flex-wrap:wrap; gap:8px; margin: 22px 0 0; padding:0; list-style:none; }
-  .theme-chip{
-    font-family:"JetBrains Mono", monospace; font-size:0.72rem; letter-spacing:0.03em;
-    padding:7px 13px; border-radius:100px; border:1px solid var(--hairline);
-    color:var(--paper-dim); text-decoration:none; white-space:nowrap;
-  }
-  .theme-chip:hover{ border-color:var(--gold); color:var(--paper); }
-  .theme-chip[aria-current="page"]{ background:var(--gold); border-color:var(--gold); color:var(--ink); font-weight:700; }
-  .theme-chip .n{ opacity:0.6; margin-left:4px; }
-
-  .theme-featured{
-    display:block; text-decoration:none; color:inherit;
-    background:var(--surface); border:1px solid var(--hairline); border-left:3px solid var(--gold);
-    border-radius:10px; padding:22px 24px; margin-bottom:34px;
-    transition:border-color .15s, transform .15s;
-  }
-  .theme-featured:hover{ border-color:var(--gold); transform:translateY(-1px); }
-  .theme-featured-img{ display:block; width:calc(100% + 48px); max-width:none; margin:-22px -24px 18px; aspect-ratio:21/9; object-fit:cover; border-radius:9px 9px 0 0; background:var(--surface-2); }
-  @media (max-width: 480px){ .theme-featured-img{ width:calc(100% + 36px); margin:-18px -18px 14px; aspect-ratio:16/9; } }
-  .theme-featured .kicker{ font-family:"JetBrains Mono", monospace; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--gold); }
-  .theme-featured h2{ font-family:"Fraunces", serif; font-weight:600; font-size:1.45rem; line-height:1.25; margin:8px 0 10px; color:var(--paper); }
-  .theme-featured .q{ color:var(--paper-dim); font-size:0.95rem; line-height:1.55; margin:0 0 14px; }
-  .theme-featured .go{ font-size:0.85rem; color:var(--gold); }
-
-  .theme-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:14px; margin:0; padding:0; list-style:none; }
-  .theme-card{
-    display:flex; gap:14px; align-items:flex-start; text-decoration:none; color:inherit;
-    background:var(--surface); border:1px solid var(--hairline); border-radius:10px; padding:12px;
-    height:100%; transition:border-color .15s, transform .15s;
-  }
-  .theme-card:hover{ border-color:var(--gold); transform:translateY(-1px); }
-  .theme-thumb{ width:72px; height:72px; border-radius:7px; background:var(--surface-2); object-fit:cover; flex-shrink:0; }
-  .theme-card-body{ min-width:0; }
-  .theme-card-date{ font-family:"JetBrains Mono", monospace; font-size:0.68rem; color:var(--paper-dim); }
-  .theme-card-title{ font-family:"Fraunces", serif; font-weight:600; font-size:1rem; line-height:1.3; color:var(--paper); margin:3px 0 8px; }
-  .theme-card:hover .theme-card-title{ text-decoration:underline; text-decoration-color:var(--gold); }
-  .theme-tags{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
-  .theme-badge{ flex:1 0 100%; padding-left:10px; border-left:3px solid var(--hairline); font-size:0.86rem; line-height:1.45; color:var(--paper-dim); }
-  .theme-badge b{ margin-right:5px; font-size:0.95rem; font-weight:600; color:var(--paper); }
-  .theme-badge.favorable{ border-color:var(--favorable); } .theme-badge.stable{ border-color:var(--stable); } .theme-badge.degrade{ border-color:var(--degrade); }
-  .theme-france{ font-size:0.72rem; color:var(--paper-dim); }
-  .theme-section-title{ font-family:"JetBrains Mono", monospace; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--paper-dim); margin:0 0 14px; }
-  @media (max-width: 480px){
-    .theme-featured{ padding:18px; }
-    .theme-featured h2{ font-size:1.2rem; }
-    .theme-chips{ flex-wrap:nowrap; overflow-x:auto; margin-right:-20px; padding-right:20px; scrollbar-width:none; }
-    .theme-chips::-webkit-scrollbar{ display:none; }
-  }
-</style>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "name": "International — Scénario",
-  "description": "Toutes les éditions de Scénario sur le thème international : 34 articles, chacun avec 3 scénarios chiffrés (favorable, stable, dégradé).",
-  "url": "https://lesscenarios.fr/themes/international.html",
-  "isPartOf": { "@type": "WebSite", "name": "Scénario", "url": "https://lesscenarios.fr/" }
-}
-</script>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Scénario">
+<link rel="preload" href="../assets/polices/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/pwa-install.css">
+<link rel="stylesheet" href="../assets/journal.css?v=2ba295cb">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "International — Scénario", "description": "Toutes les éditions de Scénario sur le thème international : 34 articles, chacun avec 3 scénarios chiffrés (favorable, stable, dégradé).", "url": "https://lesscenarios.fr/themes/international.html", "isPartOf": {"@type": "WebSite", "name": "Scénario", "url": "https://lesscenarios.fr/"}}</script>
 </head>
 <body>
 
@@ -501,313 +59,229 @@
   </div>
 </nav>
 
-<section class="hero">
-  <div class="wrap">
-    <p class="eyebrow">Thème</p>
-    <h1>International</h1>
-    <p class="dek">34 éditions sur ce thème, chacune avec trois scénarios chiffrés.</p>
-    <ul class="theme-chips" aria-label="Changer de thème">
-      <li><a class="theme-chip" href="economie-entreprises.html">Économie &amp; entreprises<span class="n">29</span></a></li>
-      <li><a class="theme-chip" href="politique-institutions.html">Politique &amp; institutions<span class="n">26</span></a></li>
-      <li><a class="theme-chip" href="international.html" aria-current="page">International<span class="n">34</span></a></li>
-      <li><a class="theme-chip" href="sciences-environnement.html">Sciences &amp; environnement<span class="n">27</span></a></li>
-      <li><a class="theme-chip" href="tech-numerique.html">Tech &amp; numérique<span class="n">4</span></a></li>
-      <li><a class="theme-chip" href="culture-divertissement.html">Culture &amp; divertissement<span class="n">25</span></a></li>
-      <li><a class="theme-chip" href="sport.html">Sport<span class="n">13</span></a></li>
-    </ul>
-  </div>
-</section>
-
-<section class="listing">
-  <div class="wrap">
-    <a class="theme-featured" href="../archives/2026-12-28.html">
-    <img class="theme-featured-img" src="../assets/social/theme-wide/2026-12-28.jpg" alt="" width="720" height="405" onerror="this.remove()">
-    <span class="kicker">Dernière édition · 28.12.2026</span>
-    <h2>Puces IA : les États-Unis bloquent la Chine</h2>
-    <p class="q">La nouvelle loi américaine parviendra-t-elle à priver la Chine des puces d&#x27;IA de pointe d&#x27;ici fin 2027 ?</p>
-    <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>55 %</b> La Chine maintient un accès partiel aux puces</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-    <span class="go">Lire l'édition →</span>
-    </a>
-    <h2 class="theme-section-title">Les éditions précédentes</h2>
-    <ul class="theme-grid">
-      <li><a class="theme-card" href="../archives/2026-12-27.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-12-27.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">27.12.2026</div>
-          <div class="theme-card-title">Tchad : Boko Haram tue 56 soldats, le Sahel s&#x27;embrase-t-il ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>55 %</b> L&#x27;armée tchadienne contient les attaques sans éradiquer la menace</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-12-26.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-12-26.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">26.12.2026</div>
-          <div class="theme-card-title">Serbie : l&#x27;explosion qui menace l&#x27;approvisionnement européen en explosifs</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> Des importations coûteuses bouchent le trou avec des délais</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-12-24.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-12-24.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">24.12.2026</div>
-          <div class="theme-card-title">ONU : Catherine Pollard, la diplomate recommandée pour diriger l&#x27;organisation par intérim</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> Catherine Pollard gère les affaires courantes pendant que les négociations s&#x27;enlisent jusqu&#x27;à la fin 2027</span><span class="theme-france">Pour la France : plutôt défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-12-22.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-12-22.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">22.12.2026</div>
-          <div class="theme-card-title">Cuba face à Trump : l&#x27;île peut-elle résister à une nouvelle escalade américaine ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> L&#x27;île s&#x27;enferme dans un statu quo difficile sous embargo renforcé</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-12-20.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-12-20.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">20.12.2026</div>
-          <div class="theme-card-title">Syrie : Israël va-t-il évacuer la zone tampon du Golan ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> Israël maintient ses positions mais gèle l&#x27;artillerie lourde</span><span class="theme-france">Pour la France : plutôt défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-12-15.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-12-15.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">15.12.2026</div>
-          <div class="theme-card-title">Saxe-Anhalt : l&#x27;extrême droite peut-elle gouverner d&#x27;autres régions allemandes d&#x27;ici 2029 ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> Le cordon sanitaire tient bon et paralyse l&#x27;action de l&#x27;exécutif en Saxe-Anhalt</span><span class="theme-france">Pour la France : neutre</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-12-14.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-12-14.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">14.12.2026</div>
-          <div class="theme-card-title">Israël : Netanyahu peut-il renverser Eisenkot ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> L&#x27;opposition harcèle le gouvernement sans parvenir à le renverser</span><span class="theme-france">Pour la France : plutôt défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-12-08.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-12-08.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">08.12.2026</div>
-          <div class="theme-card-title">Ukraine-Russie : les pourparlers d&#x27;Abou Dhabi peuvent-ils aboutir à un accord de paix ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>55 %</b> Les discussions se poursuivent sans accord global en se limitant aux dossiers humanitaires</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-12-07.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-12-07.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">07.12.2026</div>
-          <div class="theme-card-title">Espagne : la droite radicale à la manœuvre</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> La coalition tient mais s&#x27;enlise dans des compromis mous</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-11-30.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-11-30.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">30.11.2026</div>
-          <div class="theme-card-title">Ormuz : la mer sous clé iranienne</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> Le statu quo s&#x27;installe avec un trafic maritime très restreint et des tensions contenues</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-11-16.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-11-16.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">16.11.2026</div>
-          <div class="theme-card-title">Houthistes : l&#x27;Arabie saoudite peut-elle éviter l&#x27;escalade régionale ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>55 %</b> L&#x27;usure militaire se poursuit sans confrontation directe</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-11-10.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-11-10.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">10.11.2026</div>
-          <div class="theme-card-title">Législatives russes : Poutine verrouille-t-il le pouvoir ?</div>
-          <div class="theme-tags"><span class="theme-badge favorable" title="Le scénario le plus probable"><b>55 %</b> Le verrouillage politique tient sans contestation jusqu&#x27;en 2031</span><span class="theme-france">Pour la France : très défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-11-09.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-11-09.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">09.11.2026</div>
-          <div class="theme-card-title">Ukraine : la guerre des raffineries peut-elle faire basculer le conflit ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>55 %</b> Une guerre d&#x27;usure énergétique s&#x27;installe sans rupture majeure</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-11-03.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-11-03.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">03.11.2026</div>
-          <div class="theme-card-title">Kaliningrad : menace nucléaire fait-elle reculer l&#x27;OTAN ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> Le statu quo sous haute tension perdure au rythme de provocations hybrides régulières</span><span class="theme-france">Pour la France : plutôt défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-11-02.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-11-02.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">02.11.2026</div>
-          <div class="theme-card-title">Terres rares : le nouveau pétrole ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> La dépendance persiste sans crise ouverte malgré la fin de la trêve</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-10-27.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-10-27.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">27.10.2026</div>
-          <div class="theme-card-title">Éthiopie-Érythrée : vers une nouvelle guerre régionale ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> Un statu quo militarisé s&#x27;installe avec des escarmouches régulières sans offensive majeure</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-10-26.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-10-26.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">26.10.2026</div>
-          <div class="theme-card-title">Le climat va-t-il redessiner les frontières du monde ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> Statu quo contesté et contrôle russe de la route nordique</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-10-19.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-10-19.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">19.10.2026</div>
-          <div class="theme-card-title">Corée du Nord : le missile hypersonique à IA change-t-il la donne ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> La course aux armements hypersoniques s&#x27;installe sans rupture immédiate</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-10-12.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-10-12.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">12.10.2026</div>
-          <div class="theme-card-title">L&#x27;Europe peut-elle se défendre sans les États-Unis ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> Les budgets augmentent mais l&#x27;Europe conserve des dépendances clés</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-10-06.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-10-06.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">06.10.2026</div>
-          <div class="theme-card-title">Guerre hybride : la Russie sabote-t-elle l&#x27;Europe ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> La guerre clandestine se poursuit comme nouveau standard sécuritaire</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-10-05.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-10-05.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">05.10.2026</div>
-          <div class="theme-card-title">Le monde peut-il se passer du GPS ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> La guerre électronique reste confinée en mer Baltique avec des coûts de contournement permanents</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-09-28.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-09-28.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">28.09.2026</div>
-          <div class="theme-card-title">Ordre mondial : la fin du règne occidental ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> Domination structurelle américaine sous contestation régionale croissante</span><span class="theme-france">Pour la France : plutôt défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-09-22.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-09-22.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">22.09.2026</div>
-          <div class="theme-card-title">Bab el-Mandeb : un tiers du commerce mondial sous contrôle hostile ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> Normalisation d&#x27;un passage restreint sous péage de facto</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-09-21.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-09-21.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">21.09.2026</div>
-          <div class="theme-card-title">USA-Chine : la trêve commerciale au bord du gouffre</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> Un accord flou prolonge le statu quo sans le résoudre</span><span class="theme-france">Pour la France : plutôt défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-09-14.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-09-14.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">14.09.2026</div>
-          <div class="theme-card-title">Taïwan : Trump et Xi peuvent-ils calmer la pression chinoise ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> Le sommet se tient sans avancée ni rupture sur Taïwan</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-09-07.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-09-07.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">07.09.2026</div>
-          <div class="theme-card-title">Groenland : l&#x27;UE mise 200 millions face à Trump</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> L&#x27;UE investit, Trump maintient la pression sans agir</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-08-31.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-08-31.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">31.08.2026</div>
-          <div class="theme-card-title">Islande : après le non à l&#x27;UE, qui va la protéger ?</div>
-          <div class="theme-tags"><span class="theme-badge degrade" title="Le scénario le plus probable"><b>60 %</b> L&#x27;Islande se retrouve isolée face aux pressions sur le Groenland</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-08-24.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-08-24.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">24.08.2026</div>
-          <div class="theme-card-title">Ukraine : ni paix ni victoire</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> Le front s&#x27;enterre pour l&#x27;hiver</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-08-17.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-08-17.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">17.08.2026</div>
-          <div class="theme-card-title">Ormuz : la trêve a expiré</div>
-          <div class="theme-tags"><span class="theme-badge degrade" title="Le scénario le plus probable"><b>55 %</b> La rupture rouvre la voie aux frappes</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-08-11.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-08-11.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">11.08.2026</div>
-          <div class="theme-card-title">L&#x27;Éthiopie veut sa mer, au risque de la guerre</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> ⚖️ La tension reste vive, sans guerre ouverte</span><span class="theme-france">Pour la France : plutôt défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-08-04.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-08-04.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">04.08.2026</div>
-          <div class="theme-card-title">Gaza : la paix qui reste sur le papier</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> ⚖️ L&#x27;accord reste bloqué sur le papier</span><span class="theme-france">Pour la France : neutre</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-08-03.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-08-03.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">03.08.2026</div>
-          <div class="theme-card-title">Ceuta : la frontière qui a craqué</div>
-          <div class="theme-tags"><span class="theme-badge degrade" title="Le scénario le plus probable"><b>41 %</b> 🔥 Une nouvelle vague fait vaciller Schengen</span><span class="theme-france">Pour la France : neutre</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-07-27.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-07-27.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">27.07.2026</div>
-          <div class="theme-card-title">Iran–États-Unis : la trêve tient-elle encore ?</div>
-          <div class="theme-tags"><span class="theme-badge degrade" title="Le scénario le plus probable"><b>92 %</b> 🔥 Les combats reprennent, Ormuz se ferme</span><span class="theme-france">Pour la France : très défavorable</span></div>
-        </div>
-      </a></li>
-    </ul>
-    <p style="margin-top:28px;display:flex;flex-wrap:wrap;gap:8px"><a class="theme-chip" href="../archives.html">Toutes les éditions par date</a><a class="theme-chip" href="../recherche.html?matiere=international">Rechercher dans cette matière</a></p>
-  </div>
-</section>
+<main id="contenu" class="fil">
+<section class="hero"><div class="wrap"><h1>International</h1></div></section>
+<div class="wrap fil-z"><div class="fil-liste">
+<h2 class="fl-jour"><span class="fl-jour-d">34 scénarios</span></h2>
+<table class="eds" role="presentation"><tbody>
+<tr data-domain="international" data-scenario="stable" data-date="2026-12-28" data-item class="une">
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-12-28.jpg" alt="" width="720" height="405" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">28 décembre</p>
+<h3><a href="../archives/2026-12-28.html" title="La nouvelle loi américaine parviendra-t-elle à priver la Chine des puces d&#x27;IA de pointe d&#x27;ici fin 2027 ?">Puces IA : les États-⁠Unis bloquent la Chine</a></h3>
+<p class="card-q">La nouvelle loi américaine parviendra-⁠t-⁠elle à priver la Chine des puces d&#x27;IA de pointe d&#x27;ici fin 2027 ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>La Chine maintient un accès partiel aux puces, à 55 %</b></p></td>
+</tr>
+<tr data-domain="international" data-scenario="stable" data-date="2026-12-27" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-12-27.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">27 décembre</p>
+<h3><a href="../archives/2026-12-27.html" title="L&#x27;armée tchadienne contiendra-t-elle les attaques de Boko Haram dans la région du lac Tchad d&#x27;ici fin 2027 ?">Tchad : Boko Haram tue 56 soldats, le Sahel s&#x27;embrase-⁠t-⁠il ?</a></h3>
+<p class="card-q">L&#x27;armée tchadienne contiendra-⁠t-⁠elle les attaques de Boko Haram dans la région du lac Tchad d&#x27;ici fin 2027 ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>L&#x27;armée tchadienne contient les attaques sans éradiquer la menace, à 55 %</b></p></td>
+</tr>
+<tr data-domain="international" data-scenario="stable" data-date="2026-12-26" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-12-26.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">26 décembre</p>
+<h3><a href="../archives/2026-12-26.html" title="L&#x27;explosion du 14 décembre 2026 de l&#x27;usine de Barić en Serbie, l&#x27;un des derniers producteurs européens de TNT, peut-elle créer une pénurie durable d&#x27;explosifs pour la défense et l&#x27;industrie du continent ?">Serbie : l&#x27;explosion qui menace l&#x27;approvisionnement européen en explosifs</a></h3>
+<p class="card-q">L&#x27;explosion du 14 décembre 2026 de l&#x27;usine de Barić en Serbie, l&#x27;un des derniers producteurs européens de TNT, peut-⁠elle créer une pénurie durable d&#x27;explosifs pour la défense et l&#x27;industrie du continent ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Des importations coûteuses bouchent le trou avec des délais, à 50 %</b></p></td>
+</tr>
+<tr data-domain="international" data-scenario="stable" data-date="2026-12-24" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-12-24.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">24 décembre</p>
+<h3><a href="../archives/2026-12-24.html" title="L&#x27;Assemblée générale de l&#x27;ONU validera-t-elle la nomination de Catherine Pollard comme secrétaire générale par intérim, et un successeur permanent sera-t-il trouvé avant l&#x27;été 2027 ?">ONU : Catherine Pollard, la diplomate recommandée pour diriger l&#x27;organisation par intérim</a></h3>
+<p class="card-q">L&#x27;Assemblée générale de l&#x27;ONU validera-⁠t-⁠elle la nomination de Catherine Pollard comme secrétaire générale par intérim, et un successeur permanent sera-⁠t-⁠il trouvé avant l&#x27;été 2027 ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Catherine Pollard gère les affaires courantes pendant que les négociations s&#x27;enlisent jusqu&#x27;à la fin 2027, à 45 %</b></p></td>
+</tr>
+<tr data-domain="international" data-scenario="stable" data-date="2026-12-22" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-12-22.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">22 décembre</p>
+<h3><a href="../archives/2026-12-22.html" title="D&#x27;ici 2028, Cuba peut-il résister à une escalade des pressions américaines, ou le régime va-t-il s&#x27;effondrer ou négocier ?">Cuba face à Trump : l&#x27;île peut-⁠elle résister à une nouvelle escalade américaine ?</a></h3>
+<p class="card-q">D&#x27;ici 2028, Cuba peut-⁠il résister à une escalade des pressions américaines, ou le régime va-⁠t-⁠il s&#x27;effondrer ou négocier ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>L&#x27;île s&#x27;enferme dans un statu quo difficile sous embargo renforcé, à 50 %</b></p></td>
+</tr>
+<tr data-domain="international" data-scenario="stable" data-date="2026-12-20" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-12-20.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">20 décembre</p>
+<h3><a href="../archives/2026-12-20.html" title="Israël va-t-il retirer ses forces de la zone tampon syrienne d&#x27;ici fin 2027 après la frappe meurtrière contre des casques bleus de l&#x27;ONU ?">Syrie : Israël va-⁠t-⁠il évacuer la zone tampon du Golan ?</a></h3>
+<p class="card-q">Israël va-⁠t-⁠il retirer ses forces de la zone tampon syrienne d&#x27;ici fin 2027 après la frappe meurtrière contre des casques bleus de l&#x27;ONU ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Israël maintient ses positions mais gèle l&#x27;artillerie lourde, à 50 %</b></p></td>
+</tr>
+<tr data-domain="international" data-scenario="stable" data-date="2026-12-15" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-12-15.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">15 décembre</p>
+<h3><a href="../archives/2026-12-15.html" title="L&#x27;élection d&#x27;Ulrich Siegmund (AfD) à la tête de la Saxe-Anhalt ouvre-t-elle la voie à une participation de l&#x27;extrême droite dans d&#x27;autres gouvernements régionaux allemands d&#x27;ici les élections fédérales de 2029 ?">Saxe-Anhalt : l&#x27;extrême droite peut-⁠elle gouverner d&#x27;autres régions allemandes d&#x27;ici 2029 ?</a></h3>
+<p class="card-q">L&#x27;élection d&#x27;Ulrich Siegmund (AfD) à la tête de la Saxe-Anhalt ouvre-⁠t-⁠elle la voie à une participation de l&#x27;extrême droite dans d&#x27;autres gouvernements régionaux allemands d&#x27;ici les élections fédérales de 2029 ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Le cordon sanitaire tient bon et paralyse l&#x27;action de l&#x27;exécutif en Saxe-Anhalt, à 50 %</b></p></td>
+</tr>
+<tr data-domain="international" data-scenario="stable" data-date="2026-12-14" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-12-14.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">14 décembre</p>
+<h3><a href="../archives/2026-12-14.html" title="Après l&#x27;éviction de Netanyahu et l&#x27;investiture de Gadi Eisenkot, le premier ministre peut-il organiser une opposition efficace et préparer son retour, ou son influence décline-t-elle définitivement ?">Israël : Netanyahu peut-⁠il renverser Eisenkot ?</a></h3>
+<p class="card-q">Après l&#x27;éviction de Netanyahu et l&#x27;investiture de Gadi Eisenkot, le premier ministre peut-⁠il organiser une opposition efficace et préparer son retour, ou son influence décline-⁠t-⁠elle définitivement ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>L&#x27;opposition harcèle le gouvernement sans parvenir à le renverser, à 50 %</b></p></td>
+</tr>
+<tr data-domain="international" data-scenario="stable" data-date="2026-12-08" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-12-08.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">8 décembre</p>
+<h3><a href="../archives/2026-12-08.html" title="Les pourparlers entre l&#x27;Ukraine et la Russie à Abou Dhabi, sous médiation américaine, peuvent-ils aboutir à un accord de paix durable ou resteront-ils sans issue concrète ?">Ukraine-Russie : les pourparlers d&#x27;Abou Dhabi peuvent-⁠ils aboutir à un accord de paix ?</a></h3>
+<p class="card-q">Les pourparlers entre l&#x27;Ukraine et la Russie à Abou Dhabi, sous médiation américaine, peuvent-⁠ils aboutir à un accord de paix durable ou resteront-⁠ils sans issue concrète ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Les discussions se poursuivent sans accord global en se limitant aux dossiers humanitaires, à 55 %</b></p></td>
+</tr>
+<tr data-domain="international" data-scenario="stable" data-date="2026-12-07" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-12-07.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">7 décembre</p>
+<h3><a href="../archives/2026-12-07.html" title="D&#x27;ici 2028, la coalition PP-Vox en Espagne renforcera-t-elle l&#x27;influence des droites radicales au sein de l&#x27;Union européenne ?">Espagne : la droite radicale à la manœuvre</a></h3>
+<p class="card-q">D&#x27;ici 2028, la coalition PP-⁠Vox en Espagne renforcera-⁠t-⁠elle l&#x27;influence des droites radicales au sein de l&#x27;Union européenne ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>La coalition tient mais s&#x27;enlise dans des compromis mous, à 45 %</b></p></td>
+</tr>
+<tr data-domain="international" data-scenario="stable" data-date="2026-11-30" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-11-30.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">30 novembre</p>
+<h3><a href="../archives/2026-11-30.html" title="Le détroit d&#x27;Ormuz, verrouillé par l&#x27;Iran depuis février 2026, peut-il être rouvert sans déclencher une nouvelle escalade au Moyen-Orient ?">Ormuz : la mer sous clé iranienne</a></h3>
+<p class="card-q">Le détroit d&#x27;Ormuz, verrouillé par l&#x27;Iran depuis février 2026, peut-⁠il être rouvert sans déclencher une nouvelle escalade au Moyen-Orient ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Le statu quo s&#x27;installe avec un trafic maritime très restreint et des tensions contenues, à 45 %</b></p></td>
+</tr>
+<tr data-domain="international" data-scenario="stable" data-date="2026-11-16" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-11-16.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">16 novembre</p>
+<h3><a href="../archives/2026-11-16.html" title="Les attaques des Houthistes contre l&#x27;Arabie saoudite peuvent-elles déclencher une escalade régionale ?">Houthistes : l&#x27;Arabie saoudite peut-⁠elle éviter l&#x27;escalade régionale ?</a></h3>
+<p class="card-q">Les attaques des Houthistes contre l&#x27;Arabie saoudite peuvent-⁠elles déclencher une escalade régionale ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>L&#x27;usure militaire se poursuit sans confrontation directe, à 55 %</b></p></td>
+</tr>
+<tr data-domain="international" data-scenario="favorable" data-date="2026-11-10" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-11-10.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">10 novembre</p>
+<h3><a href="../archives/2026-11-10.html" title="Les législatives russes de septembre 2026 ont-elles verrouillé le pouvoir de Poutine jusqu&#x27;en 2031, ou des signes de fragilité apparaîtront-ils ?">Législatives russes : Poutine verrouille-⁠t-⁠il le pouvoir ?</a></h3>
+<p class="card-q">Les législatives russes de septembre 2026 ont-⁠elles verrouillé le pouvoir de Poutine jusqu&#x27;en 2031, ou des signes de fragilité apparaîtront-⁠ils ?</p><p class="col-eval" data-kind="favorable">Notre réponse : <b>Le verrouillage politique tient sans contestation jusqu&#x27;en 2031, à 55 %</b></p></td>
+</tr>
+<tr data-domain="international" data-scenario="stable" data-date="2026-11-09" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-11-09.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">9 novembre</p>
+<h3><a href="../archives/2026-11-09.html" title="L&#x27;escalade réciproque sur les infrastructures énergétiques peut-elle créer un choc pétrolier mondial, forcer la Russie à négocier, ou s&#x27;enliser dans une guerre d&#x27;usure énergétique sans vainqueur ?">Ukraine : la guerre des raffineries peut-⁠elle faire basculer le conflit ?</a></h3>
+<p class="card-q">L&#x27;escalade réciproque sur les infrastructures énergétiques peut-⁠elle créer un choc pétrolier mondial, forcer la Russie à négocier, ou s&#x27;enliser dans une guerre d&#x27;usure énergétique sans vainqueur ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Une guerre d&#x27;usure énergétique s&#x27;installe sans rupture majeure, à 55 %</b></p></td>
+</tr>
+<tr data-domain="international" data-scenario="stable" data-date="2026-11-03" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-11-03.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">3 novembre</p>
+<h3><a href="../archives/2026-11-03.html" title="La menace nucléaire russe autour de Kaliningrad peut-elle faire reculer l&#x27;OTAN, ou au contraire précipiter un affrontement direct entre Moscou et l&#x27;Alliance ?">Kaliningrad : menace nucléaire fait-⁠elle reculer l&#x27;OTAN ?</a></h3>
+<p class="card-q">La menace nucléaire russe autour de Kaliningrad peut-⁠elle faire reculer l&#x27;OTAN, ou au contraire précipiter un affrontement direct entre Moscou et l&#x27;Alliance ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Le statu quo sous haute tension perdure au rythme de provocations hybrides régulières, à 50 %</b></p></td>
+</tr>
+<tr data-domain="international" data-scenario="stable" data-date="2026-11-02" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-11-02.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">2 novembre</p>
+<h3><a href="../archives/2026-11-02.html" title="La dépendance aux terres rares est-elle structurelle, ou seulement temporaire le temps que le recyclage rattrape son retard ?">Terres rares : le nouveau pétrole ?</a></h3>
+<p class="card-q">La dépendance aux terres rares est-⁠elle structurelle, ou seulement temporaire le temps que le recyclage rattrape son retard ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>La dépendance persiste sans crise ouverte malgré la fin de la trêve, à 45 %</b></p></td>
+</tr>
+<tr data-domain="international" data-scenario="stable" data-date="2026-10-27" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-10-27.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">27 octobre</p>
+<h3><a href="../archives/2026-10-27.html" title="L&#x27;escalade militaire entre l&#x27;Éthiopie et l&#x27;Érythrée, après la rupture diplomatique du 1er octobre et les frappes de drones éthiopiens sur Adigrat, peut-elle être contenue ou dégénérer en guerre ouverte ?">Éthiopie-Érythrée : vers une nouvelle guerre régionale ?</a></h3>
+<p class="card-q">L&#x27;escalade militaire entre l&#x27;Éthiopie et l&#x27;Érythrée, après la rupture diplomatique du 1er octobre et les frappes de drones éthiopiens sur Adigrat, peut-⁠elle être contenue ou dégénérer en guerre ouverte ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Un statu quo militarisé s&#x27;installe avec des escarmouches régulières sans offensive majeure, à 45 %</b></p></td>
+</tr>
+<tr data-domain="international" data-scenario="stable" data-date="2026-10-26" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-10-26.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">26 octobre</p>
+<h3><a href="../archives/2026-10-26.html" title="Le changement climatique va-t-il redessiner les frontières du monde d&#x27;ici 2050, entre l&#x27;ouverture de nouvelles routes arctiques, les revendications de plateau continental et les migrations climatiques ?">Le climat va-⁠t-⁠il redessiner les frontières du monde ?</a></h3>
+<p class="card-q">Le changement climatique va-⁠t-⁠il redessiner les frontières du monde d&#x27;ici 2050, entre l&#x27;ouverture de nouvelles routes arctiques, les revendications de plateau continental et les migrations climatiques ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Statu quo contesté et contrôle russe de la route nordique, à 50 %</b></p></td>
+</tr>
+<tr data-domain="international" data-scenario="stable" data-date="2026-10-19" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-10-19.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">19 octobre</p>
+<h3><a href="../archives/2026-10-19.html" title="Le test du 3 octobre d&#x27;un missile balistique hypersonique présenté comme intégrant de l&#x27;IA pour modifier sa trajectoire en vol rend-il les systèmes de défense antimissile sud-coréens, japonais et américains obsolètes, ou s&#x27;agit-il d&#x27;une exagération de propagande ?">Corée du Nord : le missile hypersonique à IA change-⁠t-⁠il la donne ?</a></h3>
+<p class="card-q">Le test du 3 octobre d&#x27;un missile balistique hypersonique présenté comme intégrant de l&#x27;IA pour modifier sa trajectoire en vol rend-⁠il les systèmes de défense antimissile sud-coréens, japonais et américains obsolètes, ou s&#x27;agit-⁠il d&#x27;une exagération de propagande ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>La course aux armements hypersoniques s&#x27;installe sans rupture immédiate, à 50 %</b></p></td>
+</tr>
+<tr data-domain="international" data-scenario="stable" data-date="2026-10-12" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-10-12.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">12 octobre</p>
+<h3><a href="../archives/2026-10-12.html" title="L&#x27;Europe peut-elle assurer seule sa défense, sans le soutien des États-Unis, dans les années qui viennent ?">L&#x27;Europe peut-⁠elle se défendre sans les États-⁠Unis ?</a></h3>
+<p class="card-q">L&#x27;Europe peut-⁠elle assurer seule sa défense, sans le soutien des États-⁠Unis, dans les années qui viennent ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Les budgets augmentent mais l&#x27;Europe conserve des dépendances clés, à 50 %</b></p></td>
+</tr>
+<tr data-domain="international" data-scenario="stable" data-date="2026-10-06" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-10-06.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">6 octobre</p>
+<h3><a href="../archives/2026-10-06.html" title="La multiplication des sabotages en Europe est-elle une guerre hybride russe contenue, ou le seuil d&#x27;une riposte OTAN est-il en train d&#x27;être franchi ?">Guerre hybride : la Russie sabote-⁠t-⁠elle l&#x27;Europe ?</a></h3>
+<p class="card-q">La multiplication des sabotages en Europe est-⁠elle une guerre hybride russe contenue, ou le seuil d&#x27;une riposte OTAN est-⁠il en train d&#x27;être franchi ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>La guerre clandestine se poursuit comme nouveau standard sécuritaire, à 50 %</b></p></td>
+</tr>
+<tr data-domain="international" data-scenario="stable" data-date="2026-10-05" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-10-05.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">5 octobre</p>
+<h3><a href="../archives/2026-10-05.html" title="Le brouillage et leurrage du GPS en mer Baltique depuis 2023-2024 perturbent l&#x27;aviation civile. Jusqu&#x27;où l&#x27;escalade peut-elle atteindre avant de toucher les infrastructures critiques françaises ?">Le monde peut-⁠il se passer du GPS ?</a></h3>
+<p class="card-q">Le brouillage et leurrage du GPS en mer Baltique depuis 2023-2024 perturbent l&#x27;aviation civile. Jusqu&#x27;où l&#x27;escalade peut-⁠elle atteindre avant de toucher les infrastructures critiques françaises ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>La guerre électronique reste confinée en mer Baltique avec des coûts de contournement permanents, à 50 %</b></p></td>
+</tr>
+<tr data-domain="international" data-scenario="stable" data-date="2026-09-28" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-09-28.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">28 septembre</p>
+<h3><a href="../archives/2026-09-28.html" title="La domination occidentale est-elle remise en cause par un monde de plus en plus multipolaire ?">Ordre mondial : la fin du règne occidental ?</a></h3>
+<p class="card-q">La domination occidentale est-⁠elle remise en cause par un monde de plus en plus multipolaire ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Domination structurelle américaine sous contestation régionale croissante, à 45 %</b></p></td>
+</tr>
+<tr data-domain="international" data-scenario="stable" data-date="2026-09-22" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-09-22.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">22 septembre</p>
+<h3><a href="../archives/2026-09-22.html" title="Le contrôle houthi du détroit de Bab el-Mandeb, combiné au blocus iranien d&#x27;Ormuz, peut-il plonger un tiers du commerce maritime mondial dans une crise énergétique durable ?">Bab el-Mandeb : un tiers du commerce mondial sous contrôle hostile ?</a></h3>
+<p class="card-q">Le contrôle houthi du détroit de Bab el-Mandeb, combiné au blocus iranien d&#x27;Ormuz, peut-⁠il plonger un tiers du commerce maritime mondial dans une crise énergétique durable ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Normalisation d&#x27;un passage restreint sous péage de facto, à 45 %</b></p></td>
+</tr>
+<tr data-domain="international" data-scenario="stable" data-date="2026-09-21" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-09-21.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">21 septembre</p>
+<h3><a href="../archives/2026-09-21.html" title="À trois jours du sommet Trump-Xi, la trêve tarifaire USA-Chine peut-elle être prolongée, ou la guerre commerciale repart-elle de plus belle ?">USA-Chine : la trêve commerciale au bord du gouffre</a></h3>
+<p class="card-q">À trois jours du sommet Trump-Xi, la trêve tarifaire USA-Chine peut-⁠elle être prolongée, ou la guerre commerciale repart-⁠elle de plus belle ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Un accord flou prolonge le statu quo sans le résoudre, à 45 %</b></p></td>
+</tr>
+<tr data-domain="international" data-scenario="stable" data-date="2026-09-14" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-09-14.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">14 septembre</p>
+<h3><a href="../archives/2026-09-14.html" title="À dix jours du sommet Trump-Xi du 24 septembre à Washington, la pression militaire chinoise sur Taïwan va-t-elle s&#x27;apaiser, se figer, ou s&#x27;aggraver malgré le dialogue ?">Taïwan : Trump et Xi peuvent-⁠ils calmer la pression chinoise ?</a></h3>
+<p class="card-q">À dix jours du sommet Trump-Xi du 24 septembre à Washington, la pression militaire chinoise sur Taïwan va-⁠t-⁠elle s&#x27;apaiser, se figer, ou s&#x27;aggraver malgré le dialogue ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Le sommet se tient sans avancée ni rupture sur Taïwan, à 50 %</b></p></td>
+</tr>
+<tr data-domain="international" data-scenario="stable" data-date="2026-09-07" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-09-07.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">7 septembre</p>
+<h3><a href="../archives/2026-09-07.html" title="L&#x27;UE vient de promettre 200 millions d&#x27;euros au Groenland : ce partenariat peut-il vraiment protéger le territoire de la pression de Trump ?">Groenland : l&#x27;UE mise 200 millions face à Trump</a></h3>
+<p class="card-q">L&#x27;UE vient de promettre 200 millions d&#x27;euros au Groenland : ce partenariat peut-⁠il vraiment protéger le territoire de la pression de Trump ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>L&#x27;UE investit, Trump maintient la pression sans agir, à 50 %</b></p></td>
+</tr>
+<tr data-domain="international" data-scenario="degrade" data-date="2026-08-31" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-08-31.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">31 août · <a href="../suivi/islande.html">Suivi</a></p>
+<h3><a href="../archives/2026-08-31.html" title="Le 29 août, 52,8 % des Islandais ont rejeté la réouverture des négociations d&#x27;adhésion à l&#x27;Union européenne, alors que Donald Trump maintient la pression sur le Groenland voisin. Sans l&#x27;UE et sans armée propre, l&#x27;Islande peut-elle sécuriser durablement sa position dans l&#x27;Arctique en misant sur les États-Unis et l&#x27;OTAN, ou ce choix va-t-il l&#x27;isoler davantage face aux appétits stratégiques croissants sur la région ?">Islande : après le non à l&#x27;UE, qui va la protéger ?</a></h3>
+<p class="card-q">Le 29 août, 52,8 % des Islandais ont rejeté la réouverture des négociations d&#x27;adhésion à l&#x27;Union européenne, alors que Donald Trump maintient la pression sur le Groenland voisin. Sans l&#x27;UE et sans armée propre, l&#x27;Islande peut-⁠elle sécuriser durablement sa position dans l&#x27;Arctique en misant sur les États-⁠Unis et l&#x27;OTAN, ou ce choix va-⁠t-⁠il l&#x27;isoler davantage face aux appétits stratégiques croissants sur la région ?</p><p class="col-eval" data-kind="degrade">Notre réponse : <b>L&#x27;Islande se retrouve isolée face aux pressions sur le Groenland, à 60 %</b></p></td>
+</tr>
+<tr data-domain="international" data-scenario="stable" data-date="2026-08-24" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-08-24.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">24 août</p>
+<h3><a href="../archives/2026-08-24.html" title="Après plus de quatre ans et demi de guerre et des pourparlers dans l&#x27;impasse sur le Donbas, les combats vont-ils s&#x27;arrêter, rester bloqués sans vainqueur, ou repartir de plus belle avant l&#x27;hiver ?">Ukraine : ni paix ni victoire</a></h3>
+<p class="card-q">Après plus de quatre ans et demi de guerre et des pourparlers dans l&#x27;impasse sur le Donbas, les combats vont-⁠ils s&#x27;arrêter, rester bloqués sans vainqueur, ou repartir de plus belle avant l&#x27;hiver ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Le front s&#x27;enterre pour l&#x27;hiver, à 45 %</b></p></td>
+</tr>
+<tr data-domain="international" data-scenario="degrade" data-date="2026-08-17" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-08-17.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">17 août</p>
+<h3><a href="../archives/2026-08-17.html" title="Le mémorandum de 60 jours signé à Islamabad le 17 juin pour desserrer la crise Iran–États-Unis est arrivé à échéance le 16 août sans accord de prolongation confirmé par les deux camps, Téhéran allant jusqu&#x27;à nier qu&#x27;il y ait jamais eu un cessez-le-feu à prolonger : le blocage autour du détroit d&#x27;Ormuz, par où transitait un cinquième du pétrole mondial, va-t-il se dénouer par une nouvelle médiation, s&#x27;enliser dans l&#x27;impasse actuelle, ou déraper vers une reprise ouverte des combats ?">Ormuz : la trêve a expiré</a></h3>
+<p class="card-q">Le mémorandum de 60 jours signé à Islamabad le 17 juin pour desserrer la crise Iran–États-⁠Unis est arrivé à échéance le 16 août sans accord de prolongation confirmé par les deux camps, Téhéran allant jusqu&#x27;à nier qu&#x27;il y ait jamais eu un cessez-le-feu à prolonger : le blocage autour du détroit d&#x27;Ormuz, par où transitait un cinquième du pétrole mondial, va-⁠t-⁠il se dénouer par une nouvelle médiation, s&#x27;enliser dans l&#x27;impasse actuelle, ou déraper vers une reprise ouverte des combats ?</p><p class="col-eval" data-kind="degrade">Notre réponse : <b>La rupture rouvre la voie aux frappes, à 55 %</b></p></td>
+</tr>
+<tr data-domain="international" data-scenario="stable" data-date="2026-08-11" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-08-11.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">11 août</p>
+<h3><a href="../archives/2026-08-11.html" title="❓ Après l&#x27;irruption filmée de soldats érythréens, drapeau déployé, dans la ville éthiopienne de Zalambesa le 3 août, et des combats meurtriers dans le Tigré trois jours plus tôt, l&#x27;Éthiopie et l&#x27;Érythrée vont-elles éviter de retomber en guerre, quatre ans seulement après la fin de l&#x27;une des plus meurtrières de ce siècle ?">L&#x27;Éthiopie veut sa mer, au risque de la guerre</a></h3>
+<p class="card-q">Après l&#x27;irruption filmée de soldats érythréens, drapeau déployé, dans la ville éthiopienne de Zalambesa le 3 août, et des combats meurtriers dans le Tigré trois jours plus tôt, l&#x27;Éthiopie et l&#x27;Érythrée vont-⁠elles éviter de retomber en guerre, quatre ans seulement après la fin de l&#x27;une des plus meurtrières de ce siècle ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>La tension reste vive, sans guerre ouverte, à 50 %</b></p></td>
+</tr>
+<tr data-domain="international" data-scenario="stable" data-date="2026-08-04" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-08-04.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">4 août</p>
+<h3><a href="../archives/2026-08-04.html" title="❓ Après près de deux ans de guerre et au moins 73 350 morts, le Hamas a accepté le 31 juillet de rendre ses armes en échange d&#x27;un retrait israélien — mais Israël a fait savoir le 3 août avoir de « sérieuses préoccupations » et les frappes continuent : l&#x27;accord va-t-il vraiment démarrer, ou reste-t-il un accord signé sur le papier ?">Gaza : la paix qui reste sur le papier</a></h3>
+<p class="card-q">Après près de deux ans de guerre et au moins 73 350 morts, le Hamas a accepté le 31 juillet de rendre ses armes en échange d&#x27;un retrait israélien — mais Israël a fait savoir le 3 août avoir de « sérieuses préoccupations » et les frappes continuent : l&#x27;accord va-⁠t-⁠il vraiment démarrer, ou reste-⁠t-⁠il un accord signé sur le papier ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>L&#x27;accord reste bloqué sur le papier, à 50 %</b></p></td>
+</tr>
+<tr data-domain="international" data-scenario="degrade" data-date="2026-08-03" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-08-03.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">3 août · <a href="../suivi/ceuta-schengen.html">Suivi</a></p>
+<h3><a href="../archives/2026-08-03.html" title="❓ Depuis jeudi, 60 000 personnes ont franchi la frontière entre le Maroc et l&#x27;enclave espagnole de Ceuta, laissant au moins 72 morts et poussant l&#x27;Italie à fermer temporairement Schengen avec l&#x27;Espagne : l&#x27;Europe va-t-elle contenir cette crise sans toucher à la libre circulation, ou Ceuta est-elle en train de rouvrir le débat sur les frontières intérieures de l&#x27;UE ?">Ceuta : la frontière qui a craqué</a></h3>
+<p class="card-q">Depuis jeudi, 60 000 personnes ont franchi la frontière entre le Maroc et l&#x27;enclave espagnole de Ceuta, laissant au moins 72 morts et poussant l&#x27;Italie à fermer temporairement Schengen avec l&#x27;Espagne : l&#x27;Europe va-⁠t-⁠elle contenir cette crise sans toucher à la libre circulation, ou Ceuta est-⁠elle en train de rouvrir le débat sur les frontières intérieures de l&#x27;UE ?</p><p class="col-eval" data-kind="degrade">Notre réponse : <b>Une nouvelle vague fait vaciller Schengen, à 41 %</b></p></td>
+</tr>
+<tr data-domain="international" data-scenario="degrade" data-date="2026-07-27" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-07-27.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">27 juillet · <a href="../suivi/iran-usa.html">Suivi</a></p>
+<h3><a href="../archives/2026-07-27.html" title="❓ Après cinq mois de guerre et plusieurs cessez-le-feu rompus, les négociations en cours déboucheront-elles sur un accord durable entre l&#x27;Iran et les États-Unis, sur une trêve sous tension sans vraie paix, ou sur une nouvelle reprise des combats ?">Iran–États-⁠Unis : la trêve tient-⁠elle encore ?</a></h3>
+<p class="card-q">Après cinq mois de guerre et plusieurs cessez-le-feu rompus, les négociations en cours déboucheront-⁠elles sur un accord durable entre l&#x27;Iran et les États-⁠Unis, sur une trêve sous tension sans vraie paix, ou sur une nouvelle reprise des combats ?</p><p class="col-eval" data-kind="degrade">Notre réponse : <b>Les combats reprennent, Ormuz se ferme, à 92 %</b></p></td>
+</tr>
+</tbody></table>
+<p><a class="suite" href="../archives.html">Tous les scénarios, par date</a></p>
+</div>
+<aside class="cote"><h2>Par matière</h2><ul class="cote-l"><li><a href="../themes/economie-entreprises.html"><span>Économie</span><i>29</i></a></li><li><a href="../themes/politique-institutions.html"><span>Politique</span><i>26</i></a></li><li><a href="../themes/international.html" aria-current="page"><span>International</span><i>34</i></a></li><li><a href="../themes/sciences-environnement.html"><span>Sciences</span><i>27</i></a></li><li><a href="../themes/tech-numerique.html"><span>Tech</span><i>4</i></a></li><li><a href="../themes/culture-divertissement.html"><span>Culture</span><i>25</i></a></li><li><a href="../themes/sport.html"><span>Sport</span><i>13</i></a></li></ul></aside>
+</div>
+</main>
 
 <section class="follow-block" id="nous-suivre">
   <div class="wrap">
-    <p class="follow-block-label">Nous suivre</p>
     <div class="follow-block-row">
       <a class="follow-btn" href="https://www.facebook.com/share/1DZVhe3KtR/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#000" stroke="currentColor" stroke-width="1"></rect><rect x="10.3" y="9.5" width="2.4" height="9" fill="#fff"></rect><rect x="10.3" y="6" width="4.7" height="2.6" rx="1" fill="#fff"></rect><rect x="7.8" y="11.6" width="6.5" height="2" fill="#fff"></rect></svg> Facebook</a>
       <a class="follow-btn" href="https://www.instagram.com/scenarios.actu/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg> Instagram</a>
       <a class="follow-btn" href="https://www.threads.com/@scenarios.actu" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M16 8v5.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-4 7.5"></path></svg> Threads</a>
       <a class="follow-btn" href="https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M6.8 9.4c3.6-1 7.4-.7 10.6 1"></path><path d="M7.4 12.6c3-.8 6-.5 8.6.9"></path><path d="M8 15.6c2.4-.6 4.7-.4 6.6.7"></path></svg> Spotify</a>
-      <span style="flex-basis:100%" aria-hidden="true"></span>
       <a class="follow-btn" href="../newsletter.html">Newsletter</a>
       <a class="follow-btn" href="https://buymeacoffee.com/scenario" target="_blank" rel="noopener noreferrer">Soutenir</a>
       <a class="follow-btn" href="https://google.com/preferences/source?q=lesscenarios.fr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg> Source préférée Google</a>
@@ -817,6 +291,7 @@
 
 <footer>
   <div class="wrap">
+    <p class="caveat"><strong>Scéna<span class="brand-rio">rio</span></strong> publie une édition chaque jour. Chaque édition reste figée à sa date de publication.</p>
     <p class="devise-footer">Rien n'est écrit à l'avance.</p>
 <div class="legal-links">
       <a href="../contact.html">Contact</a>

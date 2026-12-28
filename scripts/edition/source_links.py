@@ -22,9 +22,11 @@ Deux niveaux de contrôle, du plus fiable au plus faible :
    prouvent rien : le lien est gardé mais l'incertitude est loguée.
 """
 
+import html
 import re
 import socket
 import sys
+import unicodedata
 import urllib.error
 import urllib.request
 from urllib.parse import urlsplit
@@ -82,6 +84,31 @@ def http_status(url, timeout=10):
         return None
 
 
+def _mots(texte):
+    sans = unicodedata.normalize("NFD", html.unescape(texte).lower()).encode("ascii", "ignore").decode()
+    return set(re.findall(r"[a-z0-9]{4,}", sans))
+
+
+def titre_de_page(url, timeout=12):
+    """Titre de la page (« title » et og:title), ou "" si elle ne s'ouvre pas."""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": _UA}), timeout=timeout) as resp:
+            page = resp.read(400000).decode("utf-8", "ignore")
+    except Exception:  # noqa: BLE001 — une page qui ne s'ouvre pas ne prouve rien : article non vérifié
+        return ""
+    return " ".join(a or b for a, b in re.findall(r"<title[^>]*>(.*?)</title>|property=[\"']og:title[\"'][^>]*content=\"([^\"]*)\"", page, re.S))
+
+
+def article_verifie(titre, url, cited_urls=None, lire_titre=titre_de_page):
+    """L'article existe-t-il vraiment ? Oui si la recherche web a renvoyé cette adresse ; sans recherche, si la page s'ouvre
+    et porte ce titre (au moins la moitié des mots). 28 décembre 2026 : sans recherche, le modèle avait inventé des articles et leurs liens
+    (« nouvelle réforme des retraites » trois fois en dix jours) ; un site qui refuse les robots les laissait passer."""
+    if cited_urls:
+        return normalize_url(url) in {normalize_url(u) for u in cited_urls}
+    mots = _mots(titre)
+    return bool(mots) and len(mots & _mots(lire_titre(url))) * 2 >= len(mots)
+
+
 def _is_dead(status):
     return status in (404, 410, "dns")
 
@@ -125,6 +152,10 @@ def sanitize_brief_sources(brief, cited_urls=None, status_fn=http_status, strict
     press = brief.get("revue_de_presse") or []
     bad = find_bad_urls([s.get("url") for s in sources] + [p.get("url") for p in press],
                         cited_urls, status_fn, strict)
+    if cited_urls:                               # la recherche web a renvoyé ces adresses : articles réels (voir article_verifie)
+        for p in press:
+            if p.get("url") not in bad:
+                p["verifie"] = True
     if not bad:
         return {}, []
 

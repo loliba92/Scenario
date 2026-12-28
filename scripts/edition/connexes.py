@@ -21,7 +21,7 @@ QUESTION_MAX = 170
 
 
 def _texte(s: str) -> str:
-    return " ".join(html.unescape(s).replace("\xa0", " ").replace("❓", "").split())
+    return " ".join(html.unescape(s).replace("\xa0", " ").replace("❓", "").replace("\u2060", "").split())
 
 
 def charger_archives(chemin: Path | None = None) -> list[dict]:

@@ -353,20 +353,6 @@
     var noResult = document.getElementById("no-result");
     if (!list || !input || !chips) return;
 
-    var style = document.createElement("style");
-    style.textContent =
-      ".lex-related-title{margin:28px 0 6px;padding-top:14px;border-top:1px solid var(--hairline);" +
-      "font-family:'JetBrains Mono',monospace;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}" +
-      ".lex-related-title small{display:block;margin-top:4px;text-transform:none;letter-spacing:0;color:var(--paper-dim);font-size:.78rem}" +
-      ".lex-entry.is-related{opacity:.92;border-left:2px solid var(--hairline);padding-left:14px}" +
-      ".lex-status{margin:10px 0 0;font-size:.82rem;color:var(--paper-dim)}" +
-      ".lex-status:empty{display:none}" +
-      // Téléphone : les domaines tiennent sur une ligne qu'on fait glisser, pour que les résultats restent visibles.
-      "@media (max-width:720px){.domain-filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;" +
-      "margin-right:-24px;padding-right:24px;padding-bottom:4px}.domain-filters::-webkit-scrollbar{display:none}" +
-      ".domain-filters .filter-chip{flex-shrink:0;white-space:nowrap}}";
-    document.head.appendChild(style);
-
     var entries = Array.prototype.slice.call(list.querySelectorAll(".lex-entry"));
     var domainOrder = [], seen = {};
     var items = entries.map(function (entry) {
@@ -394,8 +380,13 @@
       chips.appendChild(b);
       return b;
     }
-    makeChip("all", "Tous").classList.add("is-active");
-    domainOrder.forEach(function (d) { makeChip(d, d); });
+    if (chips.tagName === "SELECT") {
+      [["all", "Toutes les matières"]].concat(domainOrder.map(function (d) { return [d, d]; })).forEach(function (o) { chips.add(new Option(o[1], o[0])); });
+      chips.addEventListener("change", function () { active = chips.value; apply(); });
+    } else {
+      makeChip("all", "Tous").classList.add("is-active");
+      domainOrder.forEach(function (d) { makeChip(d, d); });
+    }
 
     var status = document.createElement("p");
     status.className = "lex-status"; status.setAttribute("aria-live", "polite");

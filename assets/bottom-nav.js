@@ -133,7 +133,7 @@
   else if (file === "a-venir.html" && LANG === "fr") active = "upcoming";
   else if ((file === "actualite.html" || /\/decryptages(\/|$)/.test(path)) && LANG === "fr") active = "news";
   else if (file === "climat.html" && LANG === "fr" && !SIGNAUX) active = "climate";
-  else if (LANG === "fr" && (file === "le-projet.html" || file === "glossaire.html" || file === "climat.html")) active = "more";
+  else if (LANG === "fr" && (file === "le-projet.html" || file === "glossaire.html" || file === "climat.html" || file === "quiz.html")) active = "more";
   else if (file === "le-projet.html") active = "project";
   else if (file === "glossaire.html") active = "glossary";
   else if (file === "newsletter.html" || file === "contact.html" || file === "sources.html") active = "more";
@@ -240,7 +240,7 @@
     p2.innerHTML = "<summary>" + T.more + '</summary><div class="menu-plus-l">' + more.slice(EN_VUE).map(function (t) {
       return '<a href="' + t.href + '"' + (t.external ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" + t.label + "</a>"; }).join("") + "</div>";
     garde.forEach(function (n) { p2.lastChild.appendChild(n); });
-    boite.innerHTML = tabs.concat(more.slice(0, EN_VUE)).map(function (t) { return '<a href="' + t.href + '"' + (active === t.id ? ' aria-current="page"' : "") + ">" + t.label + "</a>"; }).join("");
+    boite.innerHTML = tabs.concat(more.slice(0, EN_VUE)).map(function (t) { return '<a href="' + t.href + '"' + (active === t.id || active === "more" && t.href === root + file ? ' aria-current="page"' : "") + ">" + t.label + "</a>"; }).join("");
     boite.appendChild(p2); if (plus) plus.remove();
     haut.classList.add("menu-court");
     document.addEventListener("click", function (e) { if (!p2.contains(e.target)) p2.open = false; });

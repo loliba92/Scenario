@@ -1,479 +1,37 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="journal">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Sciences & environnement — Scénario</title>
+<title>Sciences &amp; environnement — Scénario</title>
 <link rel="canonical" href="https://lesscenarios.fr/themes/sciences-environnement.html">
-<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
-<link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#10151c">
-<link rel="apple-touch-icon" href="../assets/icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Scénario">
-<link rel="stylesheet" href="../assets/pwa-install.css">
-<meta name="description" content="Toutes les éditions de Scénario sur le thème sciences & environnement : 27 articles, chacun avec 3 scénarios chiffrés (favorable, stable, dégradé).">
+<meta name="description" content="Toutes les éditions de Scénario sur le thème sciences &amp; environnement : 27 articles, chacun avec 3 scénarios chiffrés (favorable, stable, dégradé).">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Scénario">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://lesscenarios.fr/themes/sciences-environnement.html">
-<meta property="og:title" content="Sciences & environnement — Scénario">
-<meta property="og:description" content="Toutes les éditions de Scénario sur le thème sciences & environnement : 27 articles, chacun avec 3 scénarios chiffrés (favorable, stable, dégradé).">
+<meta property="og:title" content="Sciences &amp; environnement — Scénario">
+<meta property="og:description" content="Toutes les éditions de Scénario sur le thème sciences &amp; environnement : 27 articles, chacun avec 3 scénarios chiffrés (favorable, stable, dégradé).">
 <meta property="og:image" content="https://lesscenarios.fr/assets/social/og-image-v2.png">
 <meta property="og:image:width" content="2508">
 <meta property="og:image:height" content="1412">
 <meta property="og:image:alt" content="Scénario — trois scénarios chiffrés pour chaque actualité : favorable, stable, dégradé.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sciences & environnement — Scénario">
-<meta name="twitter:description" content="Toutes les éditions de Scénario sur le thème sciences & environnement : 27 articles, chacun avec 3 scénarios chiffrés (favorable, stable, dégradé).">
+<meta name="twitter:title" content="Sciences &amp; environnement — Scénario">
+<meta name="twitter:description" content="Toutes les éditions de Scénario sur le thème sciences &amp; environnement : 27 articles, chacun avec 3 scénarios chiffrés (favorable, stable, dégradé).">
 <meta name="twitter:image" content="https://lesscenarios.fr/assets/social/og-image-v2.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --ink: #10151c;
-    --surface: #1a212b;
-    --surface-2: #212a35;
-    --hairline: #2c3644;
-    --paper: #ece7da;
-    --paper-dim: #a9a89c;
-    --gold: #cf9d4c;
-    --favorable: #5e9c78;
-    --stable: #6f8fae;
-    --degrade: #bd6248;
-  }
-
-  *,*::before,*::after{ box-sizing: border-box; }
-
-  html{ scroll-behavior: smooth; }
-
-  body{
-    margin:0;
-    background: var(--ink);
-    color: var(--paper);
-    font-family: "Inter", system-ui, sans-serif;
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  a{ color: inherit; }
-
-  ::selection{ background: var(--gold); color: var(--ink); }
-
-  :focus-visible{
-    outline: 2px solid var(--gold);
-    outline-offset: 3px;
-  }
-
-  .wrap{
-    max-width: 920px;
-    margin: 0 auto;
-    padding: 0 24px;
-  }
-
-  header.masthead{
-    border-bottom: 1px solid var(--hairline);
-    padding: 28px 0 22px;
-  }
-
-  .masthead-row{
-    display:flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .wordmark{
-    font-family: "Fraunces", serif;
-    font-weight: 600;
-    font-size: 1.5rem;
-    letter-spacing: 0.01em;
-    text-decoration: none;
-  }
-
-  .wordmark span{ color: var(--gold); }
-
-  .brand{
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-
-  .brand-row{
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    row-gap: 4px;
-    gap: 11px;
-  }
-
-
-  .brand-mark{
-    width: 30px;
-    height: 30px;
-    display: block;
-    flex: none;
-  }
-
-  nav.topnav{
-    background: var(--surface);
-    border-bottom: 1px solid var(--hairline);
-  }
-
-  nav.topnav .wrap{
-    display: flex;
-    gap: 16px;
-    padding: 12px 24px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  nav.topnav .wrap::-webkit-scrollbar{ display: none; }
-
-  .topnav a{ flex-shrink: 0; }
-
-  .topnav a{
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.76rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--paper-dim);
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-    padding-bottom: 2px;
-  }
-
-  .topnav a svg{ display: block; flex-shrink: 0; }
-
-  .topnav a:hover{ color: var(--paper); }
-
-  .topnav a[aria-current="page"]{
-    color: var(--gold);
-    border-bottom-color: var(--gold);
-  }
-
-  .hero{
-    padding: 64px 0 40px;
-    border-bottom: 1px solid var(--hairline);
-  }
-
-  .eyebrow{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--gold);
-    margin: 0 0 18px;
-  }
-
-  h1{
-    font-family: "Fraunces", serif;
-    font-weight: 600;
-    font-size: clamp(2.1rem, 5vw, 3.4rem);
-    line-height: 1.08;
-    letter-spacing: -0.01em;
-    margin: 0 0 16px;
-  }
-
-  .dek{
-    font-size: 1.1rem;
-    color: var(--paper-dim);
-    max-width: 62ch;
-    margin: 0;
-  }
-
-  section.listing{ padding: 48px 0 64px; }
-
-  /* ---- Outils : recherche + filtres ---- */
-  .glossary-tools{
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin: 0 0 34px;
-  }
-
-  .glossary-search{
-    width: 100%;
-    max-width: 440px;
-    background: var(--surface);
-    border: 1px solid var(--hairline);
-    border-radius: 8px;
-    padding: 11px 14px;
-    color: var(--paper);
-    font-family: "Inter", system-ui, sans-serif;
-    font-size: 0.95rem;
-  }
-  .glossary-search::placeholder{ color: var(--paper-dim); }
-  .glossary-search:focus{ outline: 2px solid var(--gold); outline-offset: 2px; }
-
-  .filter-row{
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .filter-row-label{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--paper-dim);
-  }
-
-  .domain-filters{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .filter-chip{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--paper-dim);
-    background: transparent;
-    border: 1px solid var(--hairline);
-    border-radius: 100px;
-    padding: 4px 12px;
-    cursor: pointer;
-    transition: color .15s, border-color .15s, background .15s;
-  }
-  .filter-chip:hover{ color: var(--paper); border-color: var(--paper-dim); }
-  .filter-chip.is-active{
-    color: var(--ink);
-    background: var(--gold);
-    border-color: var(--gold);
-  }
-
-  /* ---- Entrées du lexique ---- */
-  .lex-list{ margin: 0; padding: 0; }
-
-  .lex-entry{
-    padding: 18px 0;
-    border-bottom: 1px solid var(--hairline);
-  }
-  .lex-entry:first-child{ padding-top: 0; }
-  .lex-entry.is-hidden{ display: none; }
-
-  .lex-term{
-    font-family: "Fraunces", serif;
-    font-weight: 600;
-    font-size: 1.05rem;
-    margin: 0 0 6px;
-    color: var(--paper);
-  }
-
-  .lex-def{
-    margin: 0 0 10px;
-    color: var(--paper-dim);
-    font-size: 0.92rem;
-    line-height: 1.5;
-  }
-
-  .lex-meta{
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .lex-domain{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.66rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    border-radius: 100px;
-    padding: 2px 9px;
-    white-space: nowrap;
-    border: 1px solid var(--gold);
-    color: var(--gold);
-  }
-
-  .lex-source{
-    font-size: 0.78rem;
-    color: var(--paper-dim);
-    text-decoration: none;
-    border-bottom: 1px dotted var(--paper-dim);
-  }
-  .lex-source:hover{ color: var(--paper); border-bottom-color: var(--paper); }
-
-  .no-result{
-    color: var(--paper-dim);
-    font-size: 0.95rem;
-    padding: 10px 0;
-    display: none;
-  }
-  .no-result.is-shown{ display: block; }
-
-  footer{
-    border-top: 1px solid var(--hairline);
-    padding: 32px 0 48px;
-  }
-
-
-  .legal-links{
-    display: flex;
-    gap: 18px;
-    flex-wrap: wrap;
-    margin: 24px 0 0;
-  }
-
-  .legal-links a{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.76rem;
-    color: var(--paper-dim);
-    text-decoration: none;
-    border-bottom: 1px dotted transparent;
-  }
-
-  .legal-links a:hover{ color: var(--paper); border-bottom-color: var(--paper-dim); }
-
-  footer .caveat{
-    font-size: 0.84rem;
-    color: var(--paper-dim);
-    max-width: 62ch;
-    margin: 0;
-  }
-
-  /* ---------- Nous suivre (ancre du menu #nous-suivre) ---------- */
-  section.follow-block{
-    padding: 28px 0 32px;
-    border-top: 1px dashed var(--hairline);
-  }
-  .follow-block-label{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--gold);
-    margin: 0 0 14px;
-  }
-  .follow-block-row{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .follow-btn{
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.74rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    text-decoration: none;
-    color: var(--gold);
-    background: transparent;
-    border: 1px solid var(--gold);
-    border-radius: 100px;
-    padding: 8px 16px;
-    flex-shrink: 0;
-    transition: background .15s, color .15s;
-  }
-  .follow-btn:hover{ background: var(--gold); color: var(--ink); }
-  .follow-btn svg{ display: block; flex-shrink: 0; }
-
-  /* ---- Hero avec photo de fond [AJOUTÉ le 31 août 2026, même traitement que
-     archives.html/le-projet.html] — .glossaire-hero s'ajoute à .hero partagé,
-     ne le modifie pas, donc n'affecte aucune autre page (y compris les pages
-     thématiques, qui extraient aussi ce <style> — voir generate_theme_pages.py).
-     Bibliothèque de recherche du Rijksmuseum, Amsterdam (licence Pexels,
-     crédit dans assets/social/pub-photos/credits.json) — le tiers gauche
-     est déjà noir nativement, dégradé léger seulement. */
-  .hero.glossaire-hero{
-    position: relative;
-    padding: 96px 0 60px;
-    background:
-      linear-gradient(180deg, rgba(16,21,28,0.3) 0%, rgba(16,21,28,0.78) 70%, var(--ink) 100%),
-      url('assets/social/pub-photos/vocabulaire.jpg') left center / cover no-repeat;
-  }
-
-  .hero.glossaire-hero .eyebrow,
-  .hero.glossaire-hero h1,
-  .hero.glossaire-hero .dek{
-    position: relative;
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
-  }
-
-  @media (max-width: 600px){
-    .hero.glossaire-hero{ padding: 64px 0 44px; }
-  }
-
-  /* ---- Devise du site (5 oct. 2026) ---- */
-  .devise-footer{
-    flex: 1 0 100%; margin: 0 0 14px;
-    font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 1.05rem;
-    color: var(--gold, #cf9d4c);
-  }
-
-  /* ---- Pages de thème : sélecteur, édition à la une, cartes (scripts/seo/generate_theme_pages.py) ---- */
-  .theme-chips{ display:flex; flex-wrap:wrap; gap:8px; margin: 22px 0 0; padding:0; list-style:none; }
-  .theme-chip{
-    font-family:"JetBrains Mono", monospace; font-size:0.72rem; letter-spacing:0.03em;
-    padding:7px 13px; border-radius:100px; border:1px solid var(--hairline);
-    color:var(--paper-dim); text-decoration:none; white-space:nowrap;
-  }
-  .theme-chip:hover{ border-color:var(--gold); color:var(--paper); }
-  .theme-chip[aria-current="page"]{ background:var(--gold); border-color:var(--gold); color:var(--ink); font-weight:700; }
-  .theme-chip .n{ opacity:0.6; margin-left:4px; }
-
-  .theme-featured{
-    display:block; text-decoration:none; color:inherit;
-    background:var(--surface); border:1px solid var(--hairline); border-left:3px solid var(--gold);
-    border-radius:10px; padding:22px 24px; margin-bottom:34px;
-    transition:border-color .15s, transform .15s;
-  }
-  .theme-featured:hover{ border-color:var(--gold); transform:translateY(-1px); }
-  .theme-featured-img{ display:block; width:calc(100% + 48px); max-width:none; margin:-22px -24px 18px; aspect-ratio:21/9; object-fit:cover; border-radius:9px 9px 0 0; background:var(--surface-2); }
-  @media (max-width: 480px){ .theme-featured-img{ width:calc(100% + 36px); margin:-18px -18px 14px; aspect-ratio:16/9; } }
-  .theme-featured .kicker{ font-family:"JetBrains Mono", monospace; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--gold); }
-  .theme-featured h2{ font-family:"Fraunces", serif; font-weight:600; font-size:1.45rem; line-height:1.25; margin:8px 0 10px; color:var(--paper); }
-  .theme-featured .q{ color:var(--paper-dim); font-size:0.95rem; line-height:1.55; margin:0 0 14px; }
-  .theme-featured .go{ font-size:0.85rem; color:var(--gold); }
-
-  .theme-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:14px; margin:0; padding:0; list-style:none; }
-  .theme-card{
-    display:flex; gap:14px; align-items:flex-start; text-decoration:none; color:inherit;
-    background:var(--surface); border:1px solid var(--hairline); border-radius:10px; padding:12px;
-    height:100%; transition:border-color .15s, transform .15s;
-  }
-  .theme-card:hover{ border-color:var(--gold); transform:translateY(-1px); }
-  .theme-thumb{ width:72px; height:72px; border-radius:7px; background:var(--surface-2); object-fit:cover; flex-shrink:0; }
-  .theme-card-body{ min-width:0; }
-  .theme-card-date{ font-family:"JetBrains Mono", monospace; font-size:0.68rem; color:var(--paper-dim); }
-  .theme-card-title{ font-family:"Fraunces", serif; font-weight:600; font-size:1rem; line-height:1.3; color:var(--paper); margin:3px 0 8px; }
-  .theme-card:hover .theme-card-title{ text-decoration:underline; text-decoration-color:var(--gold); }
-  .theme-tags{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
-  .theme-badge{ flex:1 0 100%; padding-left:10px; border-left:3px solid var(--hairline); font-size:0.86rem; line-height:1.45; color:var(--paper-dim); }
-  .theme-badge b{ margin-right:5px; font-size:0.95rem; font-weight:600; color:var(--paper); }
-  .theme-badge.favorable{ border-color:var(--favorable); } .theme-badge.stable{ border-color:var(--stable); } .theme-badge.degrade{ border-color:var(--degrade); }
-  .theme-france{ font-size:0.72rem; color:var(--paper-dim); }
-  .theme-section-title{ font-family:"JetBrains Mono", monospace; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--paper-dim); margin:0 0 14px; }
-  @media (max-width: 480px){
-    .theme-featured{ padding:18px; }
-    .theme-featured h2{ font-size:1.2rem; }
-    .theme-chips{ flex-wrap:nowrap; overflow-x:auto; margin-right:-20px; padding-right:20px; scrollbar-width:none; }
-    .theme-chips::-webkit-scrollbar{ display:none; }
-  }
-</style>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "name": "Sciences &amp; environnement — Scénario",
-  "description": "Toutes les éditions de Scénario sur le thème sciences &amp; environnement : 27 articles, chacun avec 3 scénarios chiffrés (favorable, stable, dégradé).",
-  "url": "https://lesscenarios.fr/themes/sciences-environnement.html",
-  "isPartOf": { "@type": "WebSite", "name": "Scénario", "url": "https://lesscenarios.fr/" }
-}
-</script>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Scénario">
+<link rel="preload" href="../assets/polices/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/pwa-install.css">
+<link rel="stylesheet" href="../assets/journal.css?v=2ba295cb">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Sciences & environnement — Scénario", "description": "Toutes les éditions de Scénario sur le thème sciences & environnement : 27 articles, chacun avec 3 scénarios chiffrés (favorable, stable, dégradé).", "url": "https://lesscenarios.fr/themes/sciences-environnement.html", "isPartOf": {"@type": "WebSite", "name": "Scénario", "url": "https://lesscenarios.fr/"}}</script>
 </head>
 <body>
 
@@ -501,257 +59,187 @@
   </div>
 </nav>
 
-<section class="hero">
-  <div class="wrap">
-    <p class="eyebrow">Thème</p>
-    <h1>Sciences & environnement</h1>
-    <p class="dek">27 éditions sur ce thème, chacune avec trois scénarios chiffrés.</p>
-    <ul class="theme-chips" aria-label="Changer de thème">
-      <li><a class="theme-chip" href="economie-entreprises.html">Économie &amp; entreprises<span class="n">29</span></a></li>
-      <li><a class="theme-chip" href="politique-institutions.html">Politique &amp; institutions<span class="n">26</span></a></li>
-      <li><a class="theme-chip" href="international.html">International<span class="n">34</span></a></li>
-      <li><a class="theme-chip" href="sciences-environnement.html" aria-current="page">Sciences &amp; environnement<span class="n">27</span></a></li>
-      <li><a class="theme-chip" href="tech-numerique.html">Tech &amp; numérique<span class="n">4</span></a></li>
-      <li><a class="theme-chip" href="culture-divertissement.html">Culture &amp; divertissement<span class="n">25</span></a></li>
-      <li><a class="theme-chip" href="sport.html">Sport<span class="n">13</span></a></li>
-    </ul>
-  </div>
-</section>
-
-<section class="listing">
-  <div class="wrap">
-    <a class="theme-featured" href="../archives/2026-12-25.html">
-    <img class="theme-featured-img" src="../assets/social/theme-wide/2026-12-25.jpg" alt="" width="720" height="405" onerror="this.remove()">
-    <span class="kicker">Dernière édition · 25.12.2026</span>
-    <h2>Carte de presse : la sécurité des journalistes peut-elle être rétablie ?</h2>
-    <p class="q">La cyberattaque contre la CCIJP va-t-elle conduire à une refonte du système de délivrance des cartes de presse et à une meilleure protection des données, ou les fuites vont-elles se multiplier ?</p>
-    <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> Des correctifs techniques sont posés sans régler le manque de moyens</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-    <span class="go">Lire l'édition →</span>
-    </a>
-    <h2 class="theme-section-title">Les éditions précédentes</h2>
-    <ul class="theme-grid">
-      <li><a class="theme-card" href="../archives/2026-12-23.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-12-23.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">23.12.2026</div>
-          <div class="theme-card-title">SpaceX : Starship réussit un nouveau vol d&#x27;essai</div>
-          <div class="theme-tags"><span class="theme-badge favorable" title="Le scénario le plus probable"><b>50 %</b> SpaceX fiabilise la réutilisation totale et domine le marché spatial dès 2027</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-12-18.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-12-18.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">18.12.2026</div>
-          <div class="theme-card-title">IA : la régulation se fragmente-t-elle après le G20 de Miami ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> Trois blocs réglementaires distincts s&#x27;installent durablement</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-12-11.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-12-11.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">11.12.2026</div>
-          <div class="theme-card-title">Cyberattaques contre les systèmes de chômage américains</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> Rétablissement progressif et persistance de faiblesses techniques</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-12-04.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-12-04.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">04.12.2026</div>
-          <div class="theme-card-title">Panneaux solaires organiques : le défi du silicium</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>55 %</b> L&#x27;organique s&#x27;installe durablement dans des marchés de niche</span><span class="theme-france">Pour la France : assez favorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-12-01.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-12-01.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">01.12.2026</div>
-          <div class="theme-card-title">Fusion nucléaire : la promesse enfin tenue ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> Les verrous techniques retardent l&#x27;électricité commerciale au-delà de 2040</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-11-27.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-11-27.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">27.11.2026</div>
-          <div class="theme-card-title">Atomes froids dans l&#x27;espace : la physique quantique change-t-elle de lieu ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> La recherche fondamentale progresse sans débouché commercial rapide</span><span class="theme-france">Pour la France : assez favorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-11-20.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-11-20.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">20.11.2026</div>
-          <div class="theme-card-title">Euclid : la première carte de l&#x27;Univers peut-elle percer l&#x27;énergie noire ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>55 %</b> Le modèle standard sort conforté avec une précision d&#x27;observation inédite</span><span class="theme-france">Pour la France : assez favorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-11-13.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-11-13.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">13.11.2026</div>
-          <div class="theme-card-title">CERN : la désintégration rare qui divise les physiciens</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>55 %</b> Le signal se confirme, sans rien révéler de nouveau</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-11-06.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-11-06.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">06.11.2026</div>
-          <div class="theme-card-title">Robotique : les robots vont-ils vraiment entrer dans notre quotidien ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>55 %</b> Technologie réservée à une niche coûteuse et domination des appareils spécialisés</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-10-30.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-10-30.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">30.10.2026</div>
-          <div class="theme-card-title">IA et emploi : transformer ou détruire le travail ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> Des suppressions de postes ciblées apparaissent dans le numérique et le conseil</span><span class="theme-france">Pour la France : plutôt défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-10-23.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-10-23.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">23.10.2026</div>
-          <div class="theme-card-title">Eau : la prochaine ressource stratégique ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> Une guerre froide de l&#x27;or bleu sans affrontement militaire direct</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-10-16.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-10-16.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">16.10.2026</div>
-          <div class="theme-card-title">Énergie sombre : l&#x27;IA du CEA cartographie 100 millions de galaxies</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> La méthode est utile, mais le doute persiste</span><span class="theme-france">Pour la France : assez favorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-10-13.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-10-13.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">13.10.2026</div>
-          <div class="theme-card-title">IA : risque d&#x27;extinction ou peur exagérée ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> Des incidents réels, mais les humains gardent la main</span><span class="theme-france">Pour la France : plutôt défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-10-09.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-10-09.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">09.10.2026</div>
-          <div class="theme-card-title">Cancer : vaccins et nouveaux traitements, quel espoir ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> Succès limité aux niches spécialisées et résistance des cancers fréquents</span><span class="theme-france">Pour la France : plutôt défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-10-02.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-10-02.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">02.10.2026</div>
-          <div class="theme-card-title">Dépistage du cancer du sein : le modèle va-t-il basculer ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> Coexistence prolongée du modèle classique et d&#x27;outils numériques d&#x27;aide</span><span class="theme-france">Pour la France : plutôt défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-09-29.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-09-29.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">29.09.2026</div>
-          <div class="theme-card-title">Lune : la course à l&#x27;eau glacée</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> L&#x27;extraction reste un laboratoire scientifique coûteux sans débouché commercial</span><span class="theme-france">Pour la France : assez favorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-09-25.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-09-25.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">25.09.2026</div>
-          <div class="theme-card-title">Ozempic, Wegovy, Mounjaro : prix, efficacité et avenir des GLP-1</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> Maintien de prix élevés et fracture sanitaire entre patients aisés et modestes</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-09-18.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-09-18.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">18.09.2026</div>
-          <div class="theme-card-title">Neuropathies : la recherche avance, les traitements stagnent</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>55 %</b> La recherche progresse, les soins restent symptomatiques</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-09-15.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-09-15.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">15.09.2026</div>
-          <div class="theme-card-title">Fusion nucléaire : la promesse enfin tenue ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> Les jalons avancent, mais avec des retards habituels</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-09-04.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-09-04.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">04.09.2026</div>
-          <div class="theme-card-title">Lune : Washington et Pékin relancent la course</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> Les essais avancent, le calendrier recule une fois de plus</span><span class="theme-france">Pour la France : assez favorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-09-02.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-09-02.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">02.09.2026</div>
-          <div class="theme-card-title">Pesticides interdits : l&#x27;Anses peut-elle dire non ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> L&#x27;Anses accorde la dérogation, mais seulement pour les filières prévues</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-08-28.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-08-28.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">28.08.2026</div>
-          <div class="theme-card-title">Climat 2030 : la France peut-elle encore tenir parole ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> La rallonge s&#x27;effrite en chemin</span><span class="theme-france">Pour la France : assez défavorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-08-21.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-08-21.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">21.08.2026</div>
-          <div class="theme-card-title">Le Grand Filtre</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> Le mystère reste entier</span><span class="theme-france">Pour la France : assez favorable</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-08-14.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-08-14.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">14.08.2026</div>
-          <div class="theme-card-title">Canicules à répétition : qui paie l&#x27;addition ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>45 %</b> ⚖️ Le rattrapage à moitié</span><span class="theme-france">Pour la France : neutre</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-08-05.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-08-05.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">05.08.2026</div>
-          <div class="theme-card-title">EPR2 : le nucléaire français à l&#x27;heure de vérité</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>50 %</b> ⏳ La décision glisse, le programme survit</span><span class="theme-france">Pour la France : neutre</span></div>
-        </div>
-      </a></li>
-      <li><a class="theme-card" href="../archives/2026-07-31.html">
-        <img class="theme-thumb" src="../assets/social/archive-thumbs/2026-07-31.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="theme-card-body">
-          <div class="theme-card-date">31.07.2026</div>
-          <div class="theme-card-title">Méga-feux : la France est-elle prête pour la suite ?</div>
-          <div class="theme-tags"><span class="theme-badge stable" title="Le scénario le plus probable"><b>47 %</b> 🚒 On répare, mais sans plan d&#x27;ensemble</span><span class="theme-france">Pour la France : plutôt défavorable</span></div>
-        </div>
-      </a></li>
-    </ul>
-    <p style="margin-top:28px;display:flex;flex-wrap:wrap;gap:8px"><a class="theme-chip" href="../archives.html">Toutes les éditions par date</a><a class="theme-chip" href="../recherche.html?matiere=sciences-environnement">Rechercher dans cette matière</a></p>
-  </div>
-</section>
+<main id="contenu" class="fil">
+<section class="hero"><div class="wrap"><h1>Sciences &amp; environnement</h1></div></section>
+<div class="wrap fil-z"><div class="fil-liste">
+<h2 class="fl-jour"><span class="fl-jour-d">27 scénarios</span></h2>
+<table class="eds" role="presentation"><tbody>
+<tr data-domain="sciences-environnement" data-scenario="stable" data-date="2026-12-25" data-item class="une">
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-12-25.jpg" alt="" width="720" height="405" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">25 décembre</p>
+<h3><a href="../archives/2026-12-25.html" title="La cyberattaque contre la CCIJP va-t-elle conduire à une refonte du système de délivrance des cartes de presse et à une meilleure protection des données, ou les fuites vont-elles se multiplier ?">Carte de presse : la sécurité des journalistes peut-⁠elle être rétablie ?</a></h3>
+<p class="card-q">La cyberattaque contre la CCIJP va-⁠t-⁠elle conduire à une refonte du système de délivrance des cartes de presse et à une meilleure protection des données, ou les fuites vont-⁠elles se multiplier ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Des correctifs techniques sont posés sans régler le manque de moyens, à 50 %</b></p></td>
+</tr>
+<tr data-domain="sciences-environnement" data-scenario="favorable" data-date="2026-12-23" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-12-23.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">23 décembre</p>
+<h3><a href="../archives/2026-12-23.html" title="SpaceX parviendra-t-elle à rendre le Starship entièrement réutilisable et opérationnel d&#x27;ici 2028, bouleversant les coûts d&#x27;accès à l&#x27;espace et la concurrence avec les lanceurs traditionnels comme Ariane 6 ?">SpaceX : Starship réussit un nouveau vol d&#x27;essai</a></h3>
+<p class="card-q">SpaceX parviendra-⁠t-⁠elle à rendre le Starship entièrement réutilisable et opérationnel d&#x27;ici 2028, bouleversant les coûts d&#x27;accès à l&#x27;espace et la concurrence avec les lanceurs traditionnels comme Ariane 6 ?</p><p class="col-eval" data-kind="favorable">Notre réponse : <b>SpaceX fiabilise la réutilisation totale et domine le marché spatial dès 2027, à 50 %</b></p></td>
+</tr>
+<tr data-domain="sciences-environnement" data-scenario="stable" data-date="2026-12-18" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-12-18.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">18 décembre</p>
+<h3><a href="../archives/2026-12-18.html" title="Le rejet par Donald Trump de toute régulation mondiale de l&#x27;IA au G20 de Miami le 15 décembre 2026 peut-il conduire à une fragmentation entre États-Unis, Chine et Europe d&#x27;ici 2028 ?">IA : la régulation se fragmente-⁠t-⁠elle après le G20 de Miami ?</a></h3>
+<p class="card-q">Le rejet par Donald Trump de toute régulation mondiale de l&#x27;IA au G20 de Miami le 15 décembre 2026 peut-⁠il conduire à une fragmentation entre États-⁠Unis, Chine et Europe d&#x27;ici 2028 ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Trois blocs réglementaires distincts s&#x27;installent durablement, à 50 %</b></p></td>
+</tr>
+<tr data-domain="sciences-environnement" data-scenario="stable" data-date="2026-12-11" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-12-11.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">11 décembre</p>
+<h3><a href="../archives/2026-12-11.html" title="Des cyberattaques utilisant l&#x27;IA contre les systèmes d&#x27;indemnisation chômage de 17 États américains vont-elles entraîner une refonte de la cybersécurité publique, un statu quo avec des failles persistantes, ou une crise de confiance dans les services numériques de l&#x27;État d&#x27;ici 2027 ?">Cyberattaques contre les systèmes de chômage américains</a></h3>
+<p class="card-q">Des cyberattaques utilisant l&#x27;IA contre les systèmes d&#x27;indemnisation chômage de 17 États américains vont-⁠elles entraîner une refonte de la cybersécurité publique, un statu quo avec des failles persistantes, ou une crise de confiance dans les services numériques de l&#x27;État d&#x27;ici 2027 ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Rétablissement progressif et persistance de faiblesses techniques, à 45 %</b></p></td>
+</tr>
+<tr data-domain="sciences-environnement" data-scenario="stable" data-date="2026-12-04" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-12-04.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">4 décembre</p>
+<h3><a href="../archives/2026-12-04.html" title="Avec des rendements dépassant désormais 19 % en laboratoire, les panneaux solaires organiques peuvent-ils surmonter leur faible durée de vie pour concurrencer le silicium ?">Panneaux solaires organiques : le défi du silicium</a></h3>
+<p class="card-q">Avec des rendements dépassant désormais 19 % en laboratoire, les panneaux solaires organiques peuvent-⁠ils surmonter leur faible durée de vie pour concurrencer le silicium ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>L&#x27;organique s&#x27;installe durablement dans des marchés de niche, à 55 %</b></p></td>
+</tr>
+<tr data-domain="sciences-environnement" data-scenario="stable" data-date="2026-12-01" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-12-01.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">1er décembre</p>
+<h3><a href="../archives/2026-12-01.html" title="La première licence commerciale américaine et les investissements privés records de 2026 font-ils de la fusion nucléaire une réalité industrielle dans la décennie, ou ne s&#x27;agit-il que d&#x27;une promesse qui se décale encore ?">Fusion nucléaire : la promesse enfin tenue ?</a></h3>
+<p class="card-q">La première licence commerciale américaine et les investissements privés records de 2026 font-⁠ils de la fusion nucléaire une réalité industrielle dans la décennie, ou ne s&#x27;agit-⁠il que d&#x27;une promesse qui se décale encore ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Les verrous techniques retardent l&#x27;électricité commerciale au-delà de 2040, à 50 %</b></p></td>
+</tr>
+<tr data-domain="sciences-environnement" data-scenario="stable" data-date="2026-11-27" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-11-27.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">27 novembre</p>
+<h3><a href="../archives/2026-11-27.html" title="Le refroidissement record d&#x27;atomes à 9,7 picokelvins à bord de la station Tiangong ouvre-t-il une ère d&#x27;expériences quantiques spatiales, ou reste-t-il une prouesse de laboratoire ?">Atomes froids dans l&#x27;espace : la physique quantique change-⁠t-⁠elle de lieu ?</a></h3>
+<p class="card-q">Le refroidissement record d&#x27;atomes à 9,7 picokelvins à bord de la station Tiangong ouvre-⁠t-⁠il une ère d&#x27;expériences quantiques spatiales, ou reste-⁠t-⁠il une prouesse de laboratoire ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>La recherche fondamentale progresse sans débouché commercial rapide, à 50 %</b></p></td>
+</tr>
+<tr data-domain="sciences-environnement" data-scenario="stable" data-date="2026-11-20" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-11-20.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">20 novembre</p>
+<h3><a href="../archives/2026-11-20.html" title="La première carte cosmique d&#x27;Euclid va-t-elle révolutionner notre compréhension de l&#x27;énergie noire, ou confirmer les modèles actuels sans surprise majeure ?">Euclid : la première carte de l&#x27;Univers peut-⁠elle percer l&#x27;énergie noire ?</a></h3>
+<p class="card-q">La première carte cosmique d&#x27;Euclid va-⁠t-⁠elle révolutionner notre compréhension de l&#x27;énergie noire, ou confirmer les modèles actuels sans surprise majeure ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Le modèle standard sort conforté avec une précision d&#x27;observation inédite, à 55 %</b></p></td>
+</tr>
+<tr data-domain="sciences-environnement" data-scenario="stable" data-date="2026-11-13" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-11-13.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">13 novembre</p>
+<h3><a href="../archives/2026-11-13.html" title="La désintégration ultra-rare d&#x27;une particule observée par le CERN confirme-t-elle le Modèle Standard, ou cache-t-elle une physique encore inconnue ?">CERN : la désintégration rare qui divise les physiciens</a></h3>
+<p class="card-q">La désintégration ultra-rare d&#x27;une particule observée par le CERN confirme-⁠t-⁠elle le Modèle Standard, ou cache-⁠t-⁠elle une physique encore inconnue ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Le signal se confirme, sans rien révéler de nouveau, à 55 %</b></p></td>
+</tr>
+<tr data-domain="sciences-environnement" data-scenario="stable" data-date="2026-11-06" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-11-06.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">6 novembre</p>
+<h3><a href="../archives/2026-11-06.html" title="Les robots domestiques polyvalents seront-ils disponibles et adoptés dans les foyers français d&#x27;ici fin 2026 ?">Robotique : les robots vont-⁠ils vraiment entrer dans notre quotidien ?</a></h3>
+<p class="card-q">Les robots domestiques polyvalents seront-⁠ils disponibles et adoptés dans les foyers français d&#x27;ici fin 2026 ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Technologie réservée à une niche coûteuse et domination des appareils spécialisés, à 55 %</b></p></td>
+</tr>
+<tr data-domain="sciences-environnement" data-scenario="stable" data-date="2026-10-30" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-10-30.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">30 octobre</p>
+<h3><a href="../archives/2026-10-30.html" title="L&#x27;IA va-t-elle provoquer une destruction nette d&#x27;emplois ou principalement transformer le travail d&#x27;ici 2 à 5 ans ?">IA et emploi : transformer ou détruire le travail ?</a></h3>
+<p class="card-q">L&#x27;IA va-⁠t-⁠elle provoquer une destruction nette d&#x27;emplois ou principalement transformer le travail d&#x27;ici 2 à 5 ans ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Des suppressions de postes ciblées apparaissent dans le numérique et le conseil, à 45 %</b></p></td>
+</tr>
+<tr data-domain="sciences-environnement" data-scenario="stable" data-date="2026-10-23" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-10-23.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">23 octobre</p>
+<h3><a href="../archives/2026-10-23.html" title="Entre attaques d&#x27;usines de dessalement au Moyen-Orient, tensions sur le Nil et l&#x27;Indus, et sécheresse record en France : l&#x27;eau est-elle en train de devenir une arme et un enjeu de sécurité mondiale, ou la coopération peut-elle encore l&#x27;emporter ?">Eau : la prochaine ressource stratégique ?</a></h3>
+<p class="card-q">Entre attaques d&#x27;usines de dessalement au Moyen-Orient, tensions sur le Nil et l&#x27;Indus, et sécheresse record en France : l&#x27;eau est-⁠elle en train de devenir une arme et un enjeu de sécurité mondiale, ou la coopération peut-⁠elle encore l&#x27;emporter ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Une guerre froide de l&#x27;or bleu sans affrontement militaire direct, à 45 %</b></p></td>
+</tr>
+<tr data-domain="sciences-environnement" data-scenario="stable" data-date="2026-10-16" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-10-16.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">16 octobre</p>
+<h3><a href="../archives/2026-10-16.html" title="Une nouvelle méthode utilisant l&#x27;intelligence artificielle permet-elle enfin de savoir si notre explication de l&#x27;Univers tient la route ?">Énergie sombre : l&#x27;IA du CEA cartographie 100 millions de galaxies</a></h3>
+<p class="card-q">Une nouvelle méthode utilisant l&#x27;intelligence artificielle permet-⁠elle enfin de savoir si notre explication de l&#x27;Univers tient la route ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>La méthode est utile, mais le doute persiste, à 45 %</b></p></td>
+</tr>
+<tr data-domain="sciences-environnement" data-scenario="stable" data-date="2026-10-13" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-10-13.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">13 octobre</p>
+<h3><a href="../archives/2026-10-13.html" title="L&#x27;IA avancée provoquera-t-elle une perte de contrôle susceptible de détruire l&#x27;humanité, ou cette crainte est-elle exagérée ?">IA : risque d&#x27;extinction ou peur exagérée ?</a></h3>
+<p class="card-q">L&#x27;IA avancée provoquera-⁠t-⁠elle une perte de contrôle susceptible de détruire l&#x27;humanité, ou cette crainte est-⁠elle exagérée ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Des incidents réels, mais les humains gardent la main, à 45 %</b></p></td>
+</tr>
+<tr data-domain="sciences-environnement" data-scenario="stable" data-date="2026-10-09" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-10-09.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">9 octobre</p>
+<h3><a href="../archives/2026-10-09.html" title="Les premiers vaccins anticancer à ARNm et les nouveaux traitements laissent-ils espérer guérir beaucoup plus de malades, ou reste-t-il des années d&#x27;essais ?">Cancer : vaccins et nouveaux traitements, quel espoir ?</a></h3>
+<p class="card-q">Les premiers vaccins anticancer à ARNm et les nouveaux traitements laissent-⁠ils espérer guérir beaucoup plus de malades, ou reste-⁠t-⁠il des années d&#x27;essais ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Succès limité aux niches spécialisées et résistance des cancers fréquents, à 50 %</b></p></td>
+</tr>
+<tr data-domain="sciences-environnement" data-scenario="stable" data-date="2026-10-02" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-10-02.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">2 octobre</p>
+<h3><a href="../archives/2026-10-02.html" title="Face à la stagnation de la participation (45,7 % en 2024-2025) et à l&#x27;essor de l&#x27;IA et de la personnalisation du risque, le dépistage du cancer du sein en France bascule-t-il vers un nouveau modèle ?">Dépistage du cancer du sein : le modèle va-⁠t-⁠il basculer ?</a></h3>
+<p class="card-q">Face à la stagnation de la participation (45,7 % en 2024-2025) et à l&#x27;essor de l&#x27;IA et de la personnalisation du risque, le dépistage du cancer du sein en France bascule-⁠t-⁠il vers un nouveau modèle ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Coexistence prolongée du modèle classique et d&#x27;outils numériques d&#x27;aide, à 50 %</b></p></td>
+</tr>
+<tr data-domain="sciences-environnement" data-scenario="stable" data-date="2026-09-29" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-09-29.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">29 septembre</p>
+<h3><a href="../archives/2026-09-29.html" title="La glace des cratères polaires lunaires est-elle un réservoir stratégique à exploiter d&#x27;ici 2035, ou un piège scientifique et juridique ?">Lune : la course à l&#x27;eau glacée</a></h3>
+<p class="card-q">La glace des cratères polaires lunaires est-⁠elle un réservoir stratégique à exploiter d&#x27;ici 2035, ou un piège scientifique et juridique ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>L&#x27;extraction reste un laboratoire scientifique coûteux sans débouché commercial, à 50 %</b></p></td>
+</tr>
+<tr data-domain="sciences-environnement" data-scenario="stable" data-date="2026-09-25" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-09-25.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">25 septembre</p>
+<h3><a href="../archives/2026-09-25.html" title="Les nouveaux traitements contre l&#x27;obésité (Ozempic, Wegovy, Mounjaro) peuvent-ils enrayer l&#x27;épidémie mondiale, ou resteront-ils réservés aux plus aisés ?">Ozempic, Wegovy, Mounjaro : prix, efficacité et avenir des GLP-1</a></h3>
+<p class="card-q">Les nouveaux traitements contre l&#x27;obésité (Ozempic, Wegovy, Mounjaro) peuvent-⁠ils enrayer l&#x27;épidémie mondiale, ou resteront-⁠ils réservés aux plus aisés ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Maintien de prix élevés et fracture sanitaire entre patients aisés et modestes, à 50 %</b></p></td>
+</tr>
+<tr data-domain="sciences-environnement" data-scenario="stable" data-date="2026-09-18" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-09-18.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">18 septembre</p>
+<h3><a href="../archives/2026-09-18.html" title="Des dizaines d&#x27;essais cliniques sont en cours : un traitement qui arrête la maladie, plutôt qu&#x27;un calmant, peut-il arriver avant 2030 ?">Neuropathies : la recherche avance, les traitements stagnent</a></h3>
+<p class="card-q">Des dizaines d&#x27;essais cliniques sont en cours : un traitement qui arrête la maladie, plutôt qu&#x27;un calmant, peut-⁠il arriver avant 2030 ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>La recherche progresse, les soins restent symptomatiques, à 55 %</b></p></td>
+</tr>
+<tr data-domain="sciences-environnement" data-scenario="stable" data-date="2026-09-15" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-09-15.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">15 septembre</p>
+<h3><a href="../archives/2026-09-15.html" title="Après la première licence commerciale américaine (31 août) et un financement privé record, la fusion va-t-elle tenir sa promesse dans la décennie, ou repousser encore l&#x27;échéance comme ITER ?">Fusion nucléaire : la promesse enfin tenue ?</a></h3>
+<p class="card-q">Après la première licence commerciale américaine (31 août) et un financement privé record, la fusion va-⁠t-⁠elle tenir sa promesse dans la décennie, ou repousser encore l&#x27;échéance comme ITER ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Les jalons avancent, mais avec des retards habituels, à 50 %</b></p></td>
+</tr>
+<tr data-domain="sciences-environnement" data-scenario="stable" data-date="2026-09-04" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-09-04.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">4 septembre</p>
+<h3><a href="../archives/2026-09-04.html" title="Après cinq reports depuis 2019, la NASA vise 2028 et la Chine 2030 pour ramener des humains sur la Lune : cette fois sera-t-elle la bonne ?">Lune : Washington et Pékin relancent la course</a></h3>
+<p class="card-q">Après cinq reports depuis 2019, la NASA vise 2028 et la Chine 2030 pour ramener des humains sur la Lune : cette fois sera-⁠t-⁠elle la bonne ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Les essais avancent, le calendrier recule une fois de plus, à 50 %</b></p></td>
+</tr>
+<tr data-domain="sciences-environnement" data-scenario="stable" data-date="2026-09-02" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-09-02.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">2 septembre</p>
+<h3><a href="../archives/2026-09-02.html" title="Saisie fin août 2026, l&#x27;Anses dispose de deux mois pour juger l&#x27;acétamipride et le flupyradifurone, bannis depuis 2018 : peut-elle vraiment leur dire non ?">Pesticides interdits : l&#x27;Anses peut-⁠elle dire non ?</a></h3>
+<p class="card-q">Saisie fin août 2026, l&#x27;Anses dispose de deux mois pour juger l&#x27;acétamipride et le flupyradifurone, bannis depuis 2018 : peut-⁠elle vraiment leur dire non ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>L&#x27;Anses accorde la dérogation, mais seulement pour les filières prévues, à 45 %</b></p></td>
+</tr>
+<tr data-domain="sciences-environnement" data-scenario="stable" data-date="2026-08-28" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-08-28.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">28 août</p>
+<h3><a href="../archives/2026-08-28.html" title="Avec un rythme de réduction des émissions trois fois trop lent et un Fonds vert divisé par trois en deux ans, la France a-t-elle encore les moyens de tenir son objectif de -50 % d&#x27;ici 2030 ?">Climat 2030 : la France peut-⁠elle encore tenir parole ?</a></h3>
+<p class="card-q">Avec un rythme de réduction des émissions trois fois trop lent et un Fonds vert divisé par trois en deux ans, la France a-⁠t-⁠elle encore les moyens de tenir son objectif de -50 % d&#x27;ici 2030 ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>La rallonge s&#x27;effrite en chemin, à 45 %</b></p></td>
+</tr>
+<tr data-domain="sciences-environnement" data-scenario="stable" data-date="2026-08-21" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-08-21.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">21 août</p>
+<h3><a href="../archives/2026-08-21.html" title="Le silence radio de l&#x27;univers veut-il dire que l&#x27;humanité a déjà passé son obstacle le plus dangereux, ou que le pire reste encore devant elle ?">Le Grand Filtre</a></h3>
+<p class="card-q">Le silence radio de l&#x27;univers veut-⁠il dire que l&#x27;humanité a déjà passé son obstacle le plus dangereux, ou que le pire reste encore devant elle ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Le mystère reste entier, à 45 %</b></p></td>
+</tr>
+<tr data-domain="sciences-environnement" data-scenario="stable" data-date="2026-08-14" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-08-14.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">14 août</p>
+<h3><a href="../archives/2026-08-14.html" title="❓ Après un été qui a déjà coûté entre 10 et 15 milliards d&#x27;euros et fait au moins 5 764 morts en excès en deux semaines, le budget 2027 va-t-il enfin financer l&#x27;adaptation de la France à ces vagues de chaleur à répétition, ou le Fonds vert va-t-il rester bloqué à son plus bas niveau depuis sa création ?">Canicules à répétition : qui paie l&#x27;addition ?</a></h3>
+<p class="card-q">Après un été qui a déjà coûté entre 10 et 15 milliards d&#x27;euros et fait au moins 5 764 morts en excès en deux semaines, le budget 2027 va-⁠t-⁠il enfin financer l&#x27;adaptation de la France à ces vagues de chaleur à répétition, ou le Fonds vert va-⁠t-⁠il rester bloqué à son plus bas niveau depuis sa création ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>Le rattrapage à moitié, à 45 %</b></p></td>
+</tr>
+<tr data-domain="sciences-environnement" data-scenario="stable" data-date="2026-08-05" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-08-05.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">5 août</p>
+<h3><a href="../archives/2026-08-05.html" title="❓ Six nouveaux réacteurs nucléaires à 83 milliards d&#x27;euros, une enquête de Bruxelles sur les aides versées à EDF, et une décision finale attendue avant la fin de l&#x27;année : le programme EPR2 va-t-il tenir son calendrier, ou est-il en train de dérailler ?">EPR2 : le nucléaire français à l&#x27;heure de vérité</a></h3>
+<p class="card-q">Six nouveaux réacteurs nucléaires à 83 milliards d&#x27;euros, une enquête de Bruxelles sur les aides versées à EDF, et une décision finale attendue avant la fin de l&#x27;année : le programme EPR2 va-⁠t-⁠il tenir son calendrier, ou est-⁠il en train de dérailler ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>La décision glisse, le programme survit, à 50 %</b></p></td>
+</tr>
+<tr data-domain="sciences-environnement" data-scenario="stable" data-date="2026-07-31" data-item>
+<td class="col-thumb"><img src="../assets/social/theme-wide/2026-07-31.jpg" alt="" width="720" height="405" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></td>
+<td class="col-title"><p class="col-date">31 juillet</p>
+<h3><a href="../archives/2026-07-31.html" title="❓ Après l&#x27;été le plus dévastateur en vingt ans, la France va-t-elle enfin construire un vrai plan contre les méga-feux, ou continuera-t-elle à réagir dans l&#x27;urgence, feu après feu ?">Méga-feux : la France est-⁠elle prête pour la suite ?</a></h3>
+<p class="card-q">Après l&#x27;été le plus dévastateur en vingt ans, la France va-⁠t-⁠elle enfin construire un vrai plan contre les méga-feux, ou continuera-⁠t-⁠elle à réagir dans l&#x27;urgence, feu après feu ?</p><p class="col-eval" data-kind="stable">Notre réponse : <b>On répare, mais sans plan d&#x27;ensemble, à 47 %</b></p></td>
+</tr>
+</tbody></table>
+<p><a class="suite" href="../archives.html">Tous les scénarios, par date</a></p>
+</div>
+<aside class="cote"><h2>Par matière</h2><ul class="cote-l"><li><a href="../themes/economie-entreprises.html"><span>Économie</span><i>29</i></a></li><li><a href="../themes/politique-institutions.html"><span>Politique</span><i>26</i></a></li><li><a href="../themes/international.html"><span>International</span><i>34</i></a></li><li><a href="../themes/sciences-environnement.html" aria-current="page"><span>Sciences</span><i>27</i></a></li><li><a href="../themes/tech-numerique.html"><span>Tech</span><i>4</i></a></li><li><a href="../themes/culture-divertissement.html"><span>Culture</span><i>25</i></a></li><li><a href="../themes/sport.html"><span>Sport</span><i>13</i></a></li></ul></aside>
+</div>
+</main>
 
 <section class="follow-block" id="nous-suivre">
   <div class="wrap">
-    <p class="follow-block-label">Nous suivre</p>
     <div class="follow-block-row">
       <a class="follow-btn" href="https://www.facebook.com/share/1DZVhe3KtR/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#000" stroke="currentColor" stroke-width="1"></rect><rect x="10.3" y="9.5" width="2.4" height="9" fill="#fff"></rect><rect x="10.3" y="6" width="4.7" height="2.6" rx="1" fill="#fff"></rect><rect x="7.8" y="11.6" width="6.5" height="2" fill="#fff"></rect></svg> Facebook</a>
       <a class="follow-btn" href="https://www.instagram.com/scenarios.actu/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg> Instagram</a>
       <a class="follow-btn" href="https://www.threads.com/@scenarios.actu" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M16 8v5.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-4 7.5"></path></svg> Threads</a>
       <a class="follow-btn" href="https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M6.8 9.4c3.6-1 7.4-.7 10.6 1"></path><path d="M7.4 12.6c3-.8 6-.5 8.6.9"></path><path d="M8 15.6c2.4-.6 4.7-.4 6.6.7"></path></svg> Spotify</a>
-      <span style="flex-basis:100%" aria-hidden="true"></span>
       <a class="follow-btn" href="../newsletter.html">Newsletter</a>
       <a class="follow-btn" href="https://buymeacoffee.com/scenario" target="_blank" rel="noopener noreferrer">Soutenir</a>
       <a class="follow-btn" href="https://google.com/preferences/source?q=lesscenarios.fr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg> Source préférée Google</a>
@@ -761,6 +249,7 @@
 
 <footer>
   <div class="wrap">
+    <p class="caveat"><strong>Scéna<span class="brand-rio">rio</span></strong> publie une édition chaque jour. Chaque édition reste figée à sa date de publication.</p>
     <p class="devise-footer">Rien n'est écrit à l'avance.</p>
 <div class="legal-links">
       <a href="../contact.html">Contact</a>

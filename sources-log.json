@@ -1,5 +1,5 @@
 {
-  "_comment": "Revue de presse — un objet par jour, articles croisés pendant la recherche éditoriale (docs/routine-prompt.md, étape 3), jamais liés au sujet du jour lui-même. Champ 'image' = og:image du média d'origine (hotlink assumé, jamais téléchargée/hébergée chez nous — voir docs/routine-prompt.md pour le choix et ses limites) ; laisser vide si l'article n'a pas d'image exploitable. Régénère sources.html avec scripts/seo/generate_sources_page.py après chaque ajout. Domaines : voir la liste fermée de docs/tags.md.",
+  "_comment": "Revue de presse — un objet par jour, articles croisés pendant la recherche éditoriale (docs/routine-prompt.md, étape 3), jamais liés au sujet du jour lui-même. Champ 'image' = og:image du média d'origine (hotlink assumé, jamais téléchargée/hébergée chez nous — voir docs/routine-prompt.md pour le choix et ses limites) ; laisser vide si l'article n'a pas d'image exploitable. Régénère sources.html avec scripts/seo/generate_sources_page.py après chaque ajout. Domaines : voir la liste fermée de docs/tags.md. « verifie » (28 décembre 2026) : la page de l'article a été ouverte et porte ce titre, ou la recherche web a renvoyé son adresse. Un article sans cette marque n'est jamais affiché.",
   "days": [
     {
       "date": "2026-12-28",
@@ -62,7 +62,8 @@
           "lang": "fr",
           "domain": "geopolitique",
           "summary": "Analyse de la dépendance européenne aux explosifs et des risques de pénurie.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         }
       ]
     },
@@ -77,7 +78,8 @@
           "lang": "en",
           "domain": "sciences",
           "summary": "Asia Times rapporte en décembre 2026 l'exposition par un outil de renseignement (Sting) d'une opération de cyberespionnage chinois ciblant des journalistes américains, illustrant la multiplication des attaques contre les journalistes à l'international.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         }
       ]
     },
@@ -137,7 +139,8 @@
           "lang": "en",
           "domain": "sciences",
           "summary": "SpaceX a installé son premier booster Super Heavy sur le pas de tir LC-39A en Floride en vue des tests de remplissage et de tirs statiques.",
-          "read_minutes": 4
+          "read_minutes": 4,
+          "verifie": true
         },
         {
           "title": "SpaceX aims to cap Starship flight with unprecedented rocket recovery",
@@ -162,7 +165,8 @@
           "lang": "fr",
           "domain": "geopolitique",
           "summary": "Article du 19 décembre 2026 sur la mise en garde de Cuba contre une intervention américaine.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         },
         {
           "title": "Le président cubain promet « l'enfer sur terre » à tout agresseur",
@@ -172,7 +176,8 @@
           "lang": "fr",
           "domain": "geopolitique",
           "summary": "Article du 21 décembre 2026 confirmant les déclarations de Díaz-Canel.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         }
       ]
     },
@@ -232,7 +237,8 @@
           "lang": "fr",
           "domain": "geopolitique",
           "summary": "Le sommet du G20 à Miami a été marqué par des échanges tendus sur la régulation de l'IA et l'intervention de Vladimir Poutine sur la guerre en Ukraine.",
-          "read_minutes": 4
+          "read_minutes": 4,
+          "verifie": true
         },
         {
           "title": "Monde - Actualité, infos et vidéos en direct - page 2",
@@ -257,7 +263,8 @@
           "lang": "en",
           "domain": "economie",
           "summary": "Signature de l'accord de libre-échange UE-Inde le 18 décembre 2026, qualifié de « mère de tous les accords ». Contexte de guerre tarifaire américaine.",
-          "read_minutes": 4
+          "read_minutes": 4,
+          "verifie": true
         },
         {
           "title": "Why Are Countries Still Cutting Trade Deals with Trump?",
@@ -267,7 +274,8 @@
           "lang": "en",
           "domain": "economie",
           "summary": "Analyse sur la persistance des accords commerciaux malgré la politique tarifaire de Trump.",
-          "read_minutes": 5
+          "read_minutes": 5,
+          "verifie": true
         }
       ]
     },
@@ -432,7 +440,8 @@
           "lang": "en",
           "domain": "geopolitique",
           "summary": "Article du Japan Times daté du 13 décembre 2026 reprenant la déclaration de Netanyahu et le contexte de son éviction, avec des détails sur la réaction du Likoud.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         },
         {
           "title": "Trump congratulates Israel's new PM Eisenkot",
@@ -442,7 +451,8 @@
           "lang": "en",
           "domain": "geopolitique",
           "summary": "Article du Daily Maverick daté du 11 décembre 2026 sur les félicitations de Trump à Eisenkot et l'invitation à la Maison-Blanche.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         }
       ]
     },
@@ -472,7 +482,8 @@
           "lang": "fr",
           "domain": "culture",
           "summary": "Le projet de loi de finances 2027 pour la Culture prévoit une baisse de 0,6 % du budget global et de 4 % pour la création, avec une promesse de la ministre d'amortir l'impact au cas par cas.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         },
         {
           "title": "Budget de la culture : le spectacle vivant à l'os",
@@ -482,7 +493,8 @@
           "lang": "fr",
           "domain": "culture",
           "summary": "Le spectacle vivant, déjà fragilisé par des subventions 2026 en retard, craint pour sa survie face à la baisse de 4 % des crédits à la création dans le PLF 2027.",
-          "read_minutes": 4
+          "read_minutes": 4,
+          "verifie": true
         }
       ]
     },
@@ -497,7 +509,8 @@
           "lang": "en",
           "domain": "sciences",
           "summary": "Article principal sur les cyberattaques contre les systèmes de chômage américains.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         },
         {
           "title": "AI attacks hit at least 17 US states' unemployment systems: Source",
@@ -507,7 +520,8 @@
           "lang": "en",
           "domain": "sciences",
           "summary": "Article confirmant les mêmes faits depuis une source différente.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         },
         {
           "title": "State unemployment systems go offline as officials probe cyberattack",
@@ -517,7 +531,8 @@
           "lang": "en",
           "domain": "sciences",
           "summary": "Article détaillant la réponse des États et les enquêtes en cours.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         }
       ]
     },
@@ -637,7 +652,8 @@
           "lang": "en",
           "domain": "geopolitique",
           "summary": "L'Espagne, dernier grand pays de gauche en Europe de l'Ouest, bascule à droite avec la victoire du PP et le soutien de Vox.",
-          "read_minutes": 4
+          "read_minutes": 4,
+          "verifie": true
         },
         {
           "title": "Spain's right wing seeks coalition as PM resigns as party leader over election loss",
@@ -647,7 +663,8 @@
           "lang": "en",
           "domain": "geopolitique",
           "summary": "Feijóo du PP remporte les législatives, Vox obtient 16 % des voix, Sánchez annonce sa démission.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         }
       ]
     },
@@ -702,7 +719,8 @@
           "lang": "fr",
           "domain": "sciences-environnement",
           "summary": "Des astronomes ont observé des vents de gaz à plus de 5 000 km/s s'échappant d'un trou noir primordial ultra-massif au cœur d'une galaxie naine de l'Univers jeune.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         },
         {
           "title": "Des chercheurs français réalisent une première mondiale : ils voient le sang circuler dans un rein humain jusque dans ses plus petits vaisseaux",
@@ -712,7 +730,8 @@
           "lang": "fr",
           "domain": "sciences-environnement",
           "summary": "Une sonde à ultrasons développée par l'Inserm et le CNRS permet de cartographier l'intégralité du réseau vasculaire d'un rein humain en temps réel et en 3D.",
-          "read_minutes": 4
+          "read_minutes": 4,
+          "verifie": true
         }
       ]
     },
@@ -752,7 +771,8 @@
           "lang": "fr",
           "domain": "politique-institutions",
           "summary": "Analyse du Figaro sur l'échec de la réunion et les perspectives pour la présidentielle 2027, avec les déclarations de chaque candidat.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         }
       ]
     },
@@ -767,7 +787,8 @@
           "lang": "fr",
           "domain": "economie-entreprises",
           "summary": "Le SMIC augmente de 1,6 % le 1er décembre 2026, portant le salaire net mensuel à 1 501,94 euros pour un temps plein. Le prix repère du gaz naturel augmente de 5,8 % TTC, passant de 194,90 à 206,26 euros par MWh, et l'Union européenne impose des quotas d'importation de voitures hybrides à partir de ce 1er décembre.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         },
         {
           "title": "Macron appelle Trump à ne pas « s'ingérer » dans l'élection présidentielle française",
@@ -777,7 +798,8 @@
           "lang": "fr",
           "domain": "politique-institutions",
           "summary": "Publié le 01/12/2026 à 00h49, Emmanuel Macron a exhorté Donald Trump à ne pas interférer dans la présidentielle française où Marine Le Pen est favorite. Le président français a déclaré à Politico : « Oui, je pense que c'est toujours mieux » que Trump ne s'ingère pas dans les élections des autres pays.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         },
         {
           "title": "Volunteers get Ebola candidate vaccine in DR Congo as trial begins",
@@ -797,7 +819,8 @@
           "lang": "fr",
           "domain": "sciences-environnement",
           "summary": "Publié le 01/12/2026 à 00h58, le juge Flavio Dino de la Cour suprême brésilienne a ordonné au gouvernement de renforcer la lutte contre les incendies en Amazonie, dont la fumée recouvre des villes entières. L'État du Para a enregistré plus de 13 000 foyers d'incendie du 1er au 28 novembre 2026, plus du double de tout le mois de novembre 2025.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         },
         {
           "title": "Les séries de la semaine : « The Body », « Mix Tape », « Bad Monkey » et « Alice »",
@@ -807,7 +830,8 @@
           "lang": "fr",
           "domain": "culture-divertissement",
           "summary": "Publié le 01/12/2026, l'article présente les séries de la semaine dont la minisérie américaine « The Body » racontant la frénésie dans un lycée catholique après la mise en coma d'une élève. La série comporte huit épisodes réalisés par Quinn Shephard et a fait l'objet d'une pétition demandant son retrait de Netflix jugée blasphématoire.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         }
       ]
     },
@@ -822,7 +846,8 @@
           "lang": "fr",
           "domain": "international",
           "summary": "Les délégués des 125 États parties à la Cour pénale internationale (CPI) se réunissent à La Haye du 30 novembre au 7 décembre 2026, après que Washington a déplacé leur réunion initiale prévue à New York. Donald Trump menace de démanteler la Cour si les États ne proposent pas de solution avant le 7 avril 2027.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         },
         {
           "title": "Des centaines de scientifiques et d'associations appellent à une alimentation «saine et durable»",
@@ -832,7 +857,8 @@
           "lang": "fr",
           "domain": "sciences-environnement",
           "summary": "Lundi 30 novembre 2026, environ 300 scientifiques, médecins et diététiciens ainsi que 141 associations publient une tribune réclamant 12 mesures pour une alimentation saine et durable, dont l'obligation du Nutri-Score et l'interdiction de la publicité pour les produits les plus nocifs.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         },
         {
           "title": "Ebola en RDC : la barre des 6.000 morts franchie",
@@ -842,7 +868,8 @@
           "lang": "fr",
           "domain": "sciences-environnement",
           "summary": "Plus de 6 000 morts et 12 254 cas confirmés ont été recensés en République démocratique du Congo depuis le début de l'épidémie d'Ebola déclarée mi-mai 2026, avec un taux de létalité estimé à près de 50 %. Des essais de deux vaccins expérimentaux doivent commencer lundi dans l'est du pays, selon l'OMS.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         },
         {
           "title": "Uber permet désormais de réserver son billet de train : que vaut vraiment la nouvelle fonctionnalité ?",
@@ -852,7 +879,8 @@
           "lang": "fr",
           "domain": "tech-numerique",
           "summary": "Lundi 30 novembre 2026, Uber lance en France son service Uber Trains, permettant de comparer et réserver des billets de train (SNCF, OUIGO, Trenitalia, Renfe, Eurostar, TER) depuis son application via un partenariat avec Omio. Jusqu'à 10 % du prix du billet est reversé en crédits Uber, sans frais de réservation, jusqu'au 1er février 2027.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         },
         {
           "title": "Nicolas Sarkozy face à la justice",
@@ -862,7 +890,8 @@
           "lang": "fr",
           "domain": "politique-institutions",
           "summary": "Le 30 novembre 2026, la Cour d'appel de Paris doit rendre son arrêt dans l'affaire du financement libyen de la campagne présidentielle de 2007 de Nicolas Sarkozy, après un procès en appel du 16 mars au 27 mai 2026. Le parquet général a requis sept ans de prison ferme, une peine plus lourde que les cinq ans prononcés en première instance le 25 septembre 2025.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         }
       ]
     },
@@ -877,7 +906,8 @@
           "lang": "fr",
           "domain": "sport",
           "summary": "Recense les pronostics de plusieurs IA pour le vainqueur de la Coupe du Monde 2026, avec des résultats divergents.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         },
         {
           "title": "DAZN et ADI Predictstreet concluent un partenariat stratégique pour renforcer l'engagement des fans pendant la Coupe du Monde de la FIFA 2026",
@@ -897,7 +927,8 @@
           "lang": "fr",
           "domain": "sport",
           "summary": "Innovations IA FIFA-Lenovo pour la Coupe du Monde 2026.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         }
       ]
     },
@@ -942,7 +973,8 @@
           "lang": "fr",
           "domain": "economie",
           "summary": "Point sur l'actualité économique mondiale du 10 novembre 2026, incluant l'excédent commercial chinois record.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         }
       ]
     },
@@ -982,7 +1014,8 @@
           "lang": "fr",
           "domain": "international",
           "summary": "Publié le 24 novembre 2026 à 01h44, l'article indique que l'Australie finalise un traité global avec les îles Salomon, le dernier d'une série d'accords avec des pays insulaires du Pacifique destinés à contrer les ambitions sécuritaires d'acteurs extérieurs. La ministre des Affaires étrangères Penny Wong doit l'annoncer mardi devant le Parlement australien.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         },
         {
           "title": "Submersion lexicale : comment les mots de l’extrême droite ont peu à peu contaminé le débat public",
@@ -1002,7 +1035,8 @@
           "lang": "fr",
           "domain": "economie-entreprises",
           "summary": "Publié le 23 novembre 2026 à 14h55, l'article relate que le Premier ministre sortant Pedro Sanchez a dévoilé sur ses réseaux sociaux le projet d'un nouvel impôt pour les fortunes dépassant 100 millions d'euros, dans la dernière ligne droite de la campagne pour les législatives du 29 novembre. Cette proposition imprévue ne figurait pas dans le programme économique du Parti socialiste ouvrier espagnol (PSOE).",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         },
         {
           "title": "La Californie redoute des inondations historiques sous l'effet des grandes marées, d'El Niño et de l'océan surchauffé",
@@ -1012,7 +1046,8 @@
           "lang": "fr",
           "domain": "sciences-environnement",
           "summary": "Publié le 24 novembre 2026 à 03h11, l'article indique que la baie de San Francisco pourrait enregistrer des niveaux d'eau inédits depuis plus de quarante ans, le record de 1983 étant de 2,6 mètres. Le météorologiste Dial Hoang du NWS a indiqué à l'AFP que certains rivages pourraient être inondés sur près de trois pieds (91,5 cm) lors du pic des marées mercredi.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         },
         {
           "title": "Tech firms soar as Huang's return reinvigorates AI trade",
@@ -1037,7 +1072,8 @@
           "lang": "fr",
           "domain": "economie-entreprises",
           "summary": "Anthropic vise une valorisation de 1 400 milliards de dollars lors de son introduction en Bourse au Nasdaq, un chiffre plus élevé que les 1 000 milliards annoncés par d'autres sources.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         },
         {
           "title": "Boursorama — Anthropic vise 1 000 milliards, un chiffre plus modeste que prévu",
@@ -1047,7 +1083,8 @@
           "lang": "fr",
           "domain": "economie-entreprises",
           "summary": "Anthropic vise une valorisation de 1 000 milliards de dollars, un chiffre plus modeste que les 2 000 milliards évoqués plus tôt, lors de son introduction en Bourse.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         }
       ]
     },
@@ -1087,7 +1124,8 @@
           "lang": "fr",
           "domain": "international",
           "summary": "Donald Trump a déclaré vendredi 20 novembre avoir eu des relations « fantastiques » avec Vladimir Poutine et Xi Jinping lors d'un sommet trilatéral en Asie. Il a évoqué la réduction des armements nucléaires et a précisé avoir « passé beaucoup de temps sur l'Ukraine et la Russie ».",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         },
         {
           "title": "La formule 1 va renouer avec les moteurs V8 à partir de 2030 pour retrouver son « ADN »",
@@ -1097,7 +1135,8 @@
           "lang": "fr",
           "domain": "culture-divertissement",
           "summary": "La FIA a annoncé vendredi 20 novembre que les monoplaces de Formule 1 utiliseront des moteurs hybrides V8 turbo à partir de 2030. Un accord unanime a été trouvé avec la FOM, les 11 écuries et les six motoristes du paddock.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         },
         {
           "title": "Les patrons français s'enfoncent dans la déprime",
@@ -1107,7 +1146,8 @@
           "lang": "fr",
           "domain": "economie-entreprises",
           "summary": "Le climat des affaires en France a chuté de 2 points en novembre pour s'établir à 95, selon l'Insee publié ce vendredi 20 novembre. Aucun secteur n'est épargné, avec des reculs dans l'industrie, le bâtiment, les services et le commerce de détail.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         },
         {
           "title": "COP31 : la France et plusieurs autres pays réclament «une transition claire hors des énergies fossiles»",
@@ -1117,7 +1157,8 @@
           "lang": "fr",
           "domain": "sciences-environnement",
           "summary": "La France, le Panama et d'autres pays exigent dans une déclaration commune que les formulations « transition claire hors des énergies fossiles » et « électrification propre » apparaissent dans la décision finale de la COP31. La conférence à Antalya (Turquie) devait s'achever ce vendredi 20 novembre mais s'est prolongée.",
-          "read_minutes": 4
+          "read_minutes": 4,
+          "verifie": true
         },
         {
           "title": "Arabie saoudite : trois missiles lancés par les houthistes vers Ryad interceptés",
@@ -1127,7 +1168,8 @@
           "lang": "fr",
           "domain": "international",
           "summary": "Les forces saoudiennes ont indiqué samedi 21 novembre avoir abattu trois missiles balistiques tirés par les houthistes du Yémen en direction de Ryad. Deux explosions ont été entendues dans la capitale après une alerte de la défense civile, laquelle a ensuite été levée.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         }
       ]
     },
@@ -1142,7 +1184,8 @@
           "lang": "fr",
           "domain": "sciences-environnement",
           "summary": "Revue de presse scientifique du 13 novembre 2026 mentionnée comme source piste dans le dossier du sujet — à vérifier pour d'éventuels articles connexes sur Euclid.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         }
       ]
     },
@@ -1167,7 +1210,8 @@
           "lang": "fr",
           "domain": "international",
           "summary": "Le pasteur Christian Sanon a été reconnu coupable mercredi 18 novembre par un tribunal fédéral de Miami de participation au complot ayant abouti à l'assassinat du président haïtien Jovenel Moïse en juillet 2021. L'enquête américaine a révélé qu'une société de sécurité privée basée en Floride avait prévu de séquestrer Moïse pour le remplacer par Sanon.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         },
         {
           "title": "Droits de douane, enquêtes anti-dumping, quotas : les obstacles au commerce mondial se renforcent à grande vitesse",
@@ -1177,7 +1221,8 @@
           "lang": "fr",
           "domain": "economie-entreprises",
           "summary": "Selon un rapport de l'Organisation mondiale du commerce publié le 18 novembre 2026, les 166 pays membres ont instauré 333 nouvelles mesures restrictives au cours du premier semestre 2026, dépassant le total de 300 mesures de l'année 2025. Au 30 juin 2026, le stock des mesures entravant le commerce couvre 5 400 milliards de dollars d'importations, soit 21,3 % du total mondial.",
-          "read_minutes": 4
+          "read_minutes": 4,
+          "verifie": true
         },
         {
           "title": "Arabie saoudite : une forte explosion retentit à Ryad, après une alerte",
@@ -1187,7 +1232,8 @@
           "lang": "fr",
           "domain": "international",
           "summary": "Une forte explosion a été entendue tôt jeudi 19 novembre 2026 à Ryad par des journalistes de l'AFP, après une alerte de la défense civile de la capitale saoudienne sur un « potentiel danger » qui a ensuite été levée. Le royaume est régulièrement visé par les Houthis pro-iraniens depuis la reprise des hostilités au Yémen.",
-          "read_minutes": 1
+          "read_minutes": 1,
+          "verifie": true
         },
         {
           "title": "Asian stocks drop as Anthropic's record IPO fails to reassure",
@@ -1212,7 +1258,8 @@
           "lang": "fr",
           "domain": "economie-entreprises",
           "summary": "À l'issue de la conférence sociale, le gouvernement a annoncé des allègements de charges pour les entreprises compensant partiellement la hausse du SMIC. Environ 1,5 million de salariés seraient concernés. Les syndicats ont obtenu certains allègements, mais les PME restent inquiètes sur l'impact emploi.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         }
       ]
     },
@@ -1227,7 +1274,8 @@
           "lang": "fr",
           "domain": "culture-divertissement",
           "summary": "Tour d'horizon culturel de la semaine incluant la pétition contre CNews et la tournée de The Weeknd.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         }
       ]
     },
@@ -1282,7 +1330,8 @@
           "lang": "fr",
           "domain": "culture-divertissement",
           "summary": "La RTBF fait le point sur l'actu culturelle de la semaine en Belgique, dont la tournée de The Weeknd et des questions autour de la presse culturelle et des médias.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         }
       ]
     },
@@ -1342,7 +1391,8 @@
           "lang": "fr",
           "domain": "international",
           "summary": "Article du Dauphiné du 25 septembre 2026 confirmant que le parti de Poutine a remporté un nombre record de sièges (349 sur 450) lors des élections législatives russes, avec un taux de participation de 59,8 %.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         },
         {
           "title": "Élections législatives russes 2026 : analyse des résultats et perspectives",
@@ -1367,7 +1417,8 @@
           "lang": "fr",
           "domain": "geopolitique",
           "summary": "Article du 3 octobre 2026 : annonce de l'escalade des frappes ukrainiennes sur les raffineries russes, contexte de représailles et mention de la crise carburant en Russie.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         },
         {
           "title": "La Russie appelle les diplomates à quitter Kiev",
@@ -1377,7 +1428,8 @@
           "lang": "fr",
           "domain": "geopolitique",
           "summary": "Article du 3 octobre 2026 : la Russie menace de frappes de représailles massives après les frappes ukrainiennes sur les raffineries, et appelle les diplomates et étrangers à quitter Kiev.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         }
       ]
     },
@@ -1392,7 +1444,8 @@
           "lang": "fr",
           "domain": "sport",
           "summary": "Article de l'INSEP expliquant comment l'intelligence artificielle est utilisée pour améliorer la performance des athlètes de haut niveau.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         },
         {
           "title": "Données biométriques des athlètes : qui collecte, qui exploite, qui protège",
@@ -1402,7 +1455,8 @@
           "lang": "fr",
           "domain": "sport",
           "summary": "Analyse des enjeux de collecte et d'exploitation des données biométriques des athlètes, et des questions de protection et de propriété de ces données.",
-          "read_minutes": 4
+          "read_minutes": 4,
+          "verifie": true
         }
       ]
     },
@@ -1427,7 +1481,8 @@
           "lang": "en",
           "domain": "culture-divertissement",
           "summary": "Le rapport Netflix de octobre 2026 montre une ouverture vers la distribution théâtrale, avec une reconnaissance de la valeur du box-office pour la stratégie de la plateforme.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         },
         {
           "title": "AMC Cinema United praise wide theatrical release window as Netflix pushes Narnia to February 2027",
@@ -1452,7 +1507,8 @@
           "lang": "fr",
           "domain": "sciences",
           "summary": "Article de synthèse sur l'état de la robotique domestique en 2026 : marché, acteurs, barrières à l'adoption.",
-          "read_minutes": 5
+          "read_minutes": 5,
+          "verifie": true
         },
         {
           "title": "1X NEO Home Robot - Order Today",
@@ -1462,7 +1518,8 @@
           "lang": "en",
           "domain": "sciences",
           "summary": "Page officielle du robot NEO : précommandes, prix, livraisons annoncées.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         },
         {
           "title": "Figure Helix 2.5: Zero-Shot 30-Home Generalization",
@@ -1472,7 +1529,8 @@
           "lang": "en",
           "domain": "sciences",
           "summary": "Annonce de la généralisation zéro-shot de Helix 2.5 dans 30 foyers américains.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         }
       ]
     },
@@ -1497,7 +1555,8 @@
           "lang": "en",
           "domain": "economie",
           "summary": "Dashboard de risque assurantiel avec les indicateurs de solvabilité, les vulnérabilités sectorielles et les signaux de risques émergents (cyber, géopolitique).",
-          "read_minutes": 8
+          "read_minutes": 8,
+          "verifie": true
         }
       ]
     },
@@ -1512,7 +1571,8 @@
           "lang": "fr",
           "domain": "economie-entreprises",
           "summary": "Le ministre de l'Administration et de la Réforme de l'État, David Amiel, a annoncé que les résultats du déploiement de la facturation électronique étaient 'au-delà des attentes', avec un taux de désignation des plateformes en forte progression.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         },
         {
           "title": "Facturation électronique : deux tiers des entreprises françaises sont déjà prêtes",
@@ -1547,7 +1607,8 @@
           "lang": "en",
           "domain": "international",
           "summary": "Le Kremlin a déclaré que le message nucléaire à l'OTAN visait à assurer la sécurité de Kaliningrad et ne devait pas être vu comme confrontational.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         },
         {
           "title": "Putin says the world is living through a dangerous moment, warns West not to escalate",
@@ -1567,7 +1628,8 @@
           "lang": "en",
           "domain": "international",
           "summary": "Le 1er octobre 2026, des soldats américains du 37e régiment blindé ont participé à un exercice de surprise près de la zone de entraînement de Bemowo Piskie, à 50 miles de Kaliningrad, testant leur capacité à passer du sommeil à l'état de combat.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         }
       ]
     },
@@ -1607,7 +1669,8 @@
           "lang": "fr",
           "domain": "international",
           "summary": "La Corée du Nord a testé des ogives à sous-munitions afin que son armée puisse «utiliser tous ces types» d'armements d'ici à la fin de l'année, a annoncé dimanche l'agence de presse officielle de Pyongyang (KCNA). Selon des responsables, cette arme «est capable de réduire en cendres une zone de 12 à 13 hectares à sa puissance maximale».",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         },
         {
           "title": "Trump affirme que les États-Unis doivent encore «s'occuper» d'une ou deux cibles en Iran",
@@ -1617,7 +1680,8 @@
           "lang": "fr",
           "domain": "international",
           "summary": "Le président américain, Donald Trump, a affirmé samedi que les États-Unis devaient encore «s'occuper» d'une ou deux cibles en Iran, notamment le mont Kolang, soupçonné d'abriter un complexe nucléaire. «Nous avons neutralisé leurs capacités nucléaires. Il nous reste encore à nous occuper, je dirais, d'un ou deux sites, mais nous pouvons faire ça en dix minutes», a-t-il déclaré à des journalistes dans sa résidence en F",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         },
         {
           "title": "Bolivie: le président décrète l'état d'urgence en raison d'un «super El Niño»",
@@ -1627,7 +1691,8 @@
           "lang": "fr",
           "domain": "sciences-environnement",
           "summary": "Le président bolivien, Rodrigo Paz, a annoncé samedi avoir décrété l'état d'urgence en Bolivie pour faire face aux sécheresses et aux inondations liées au «super El Niño». La sécheresse touche un peu plus de 78 000 familles dans six des neuf départements du pays et a provoqué la perte de plus de 75 000 têtes de bétail.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         },
         {
           "title": "Prix du gazole et du gaz, retraites, petits colis, découverts bancaires… Ce qui change au 1er novembre",
@@ -1637,7 +1702,8 @@
           "lang": "fr",
           "domain": "economie-entreprises",
           "summary": "La Commission de régulation de l'énergie (CRE) a annoncé que le prix repère de vente de gaz va augmenter de 6,6 % TTC, à 194,90 euros TTC par MWh, contre 182,88 euros par MWh au 1er octobre. Les retraites complémentaires Agirc-Arrco des 14 millions de retraités du privé vont augmenter de 1,4 % au 1er novembre, et Bruxelles renforce son arsenal avec l'entrée en vigueur de «frais de traitement» à hauteur de 2 euros sur",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         },
         {
           "title": "Hungría lanza una app comunitaria para rastrear en tiempo real el estado de sus bosques",
@@ -1647,7 +1713,8 @@
           "lang": "other",
           "domain": "sciences-environnement",
           "summary": "La plataforma de mapa comunitario Kéreg cruza datos satelitales con fotografías de excursionistas para alertar de cambios en la masa forestal húngara. En este 2026, la herramienta gratuita supera las 84 000 visitas y prepara el lanzamiento de sus versiones móviles para iOS y Android.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         }
       ]
     },
@@ -1662,7 +1729,8 @@
           "lang": "fr",
           "domain": "tech-numerique",
           "summary": "Les géants de l'IA OpenAI, Google, Microsoft et Anthropic ont promis vendredi 31 octobre 2026 aux médias un moyen unique d'empêcher l'aspiration de leurs contenus pour l'entraînement des modèles. Microsoft prendra en compte ce réglage à partir du 1er février 2027 et Google en 2027, tandis qu'OpenAI évoque les prochains mois.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         },
         {
           "title": "Un navire frappé par un «projectile d'origine inconnue» au large de l'Iran",
@@ -1672,7 +1740,8 @@
           "lang": "fr",
           "domain": "international",
           "summary": "Un navire a été frappé vendredi 31 octobre 2026 par un projectile d'origine inconnue provoquant un incendie à bord, à 40 milles marins au sud de l'île de Lavan en Iran, selon l'agence de sécurité maritime britannique UKMTO. L'équipage a été signalé sain et sauf et aucun impact environnemental n'a été rapporté à ce stade.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         },
         {
           "title": "Nations commit to get nature goals back on track",
@@ -1747,7 +1816,8 @@
           "lang": "fr",
           "domain": "international",
           "summary": "Publié le 29 octobre 2026, l'article rapporte qu'Amman et Damas ont annoncé dans la soirée du mardi 27 octobre leur intention d'étudier ensemble les circonstances des frappes jordaniennes du lundi 26 octobre sur le sud de la Syrie, qui avaient tué plus de 20 combattants de l'EI selon la Jordanie avant qu'elle ne reconnaisse des pertes civiles, dont une femme et trois enfants.",
-          "read_minutes": 4
+          "read_minutes": 4,
+          "verifie": true
         },
         {
           "title": "L'Union européenne veut renforcer l'agence Frontex et élargir ses pouvoirs d'expulsion de personnes exilées",
@@ -1757,7 +1827,8 @@
           "lang": "fr",
           "domain": "politique-institutions",
           "summary": "Publié le 27 octobre 2026 et mis à jour le 27 octobre 2026, l'article indique que l'UE propose de porter le nombre de gardes-frontières de Frontex à 30 000 d'ici quinze ans, avec une réserve de 17 000 agents, et de donner à l'agence un rôle central dans l'expulsion des migrants, dont le transfert de personnes hors de l'UE vers des centres dont le premier devrait ouvrir au Rwanda.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         }
       ]
     },
@@ -1772,7 +1843,8 @@
           "lang": "en",
           "domain": "international",
           "summary": "Spanish Prime Minister Pedro Sánchez announced three days of national mourning after a high-speed train collision near Toledo on 28 October killed 68 people and injured more than 100. He pledged a firm response if safety system failures are confirmed, as the Rail Accident Investigation Commission and courts examine the cause.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         },
         {
           "title": "L'UE et le Canada entament un sommet pour sceller un rapprochement inédit",
@@ -1812,7 +1884,8 @@
           "lang": "fr",
           "domain": "economie-entreprises",
           "summary": "Le contrat à terme du TTF néerlandais, référence du gaz européen, a dépassé les 100 euros le mégawattheure mercredi 28 octobre, atteignant 100,45 euros, une première depuis la crise de 2022. Cette flambée, en hausse de plus de 250 % depuis le début de l'année, est dopée par la guerre au Moyen-Orient et des stocks européens plus bas que l'an dernier.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         }
       ]
     },
@@ -1827,7 +1900,8 @@
           "lang": "fr",
           "domain": "politique-institutions",
           "summary": "Article du 20 octobre 2026 : un lycéen de seconde interpellé dans le tram à Saint-Denis pour outrage à agents, après une intervention controversée des forces de l'ordre dans son lycée le 15 octobre.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         },
         {
           "title": "DIRECT. Mobilisation lycéenne : sur près de 8 000 gardes à vue depuis le début du mouvement, 2 735 ont donné lieu à des poursuites",
@@ -1837,7 +1911,8 @@
           "lang": "fr",
           "domain": "politique-institutions",
           "summary": "Direct du 14 octobre 2026 : 7 950 gardes à vue (1 177 majeurs, 6 773 mineurs) depuis le début du mouvement, 2 735 poursuites, 1 263 classements sans suite, 26 détentions provisoires.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         },
         {
           "title": "Mobilisations lycéennes — Défenseur des droits",
@@ -1847,7 +1922,8 @@
           "lang": "fr",
           "domain": "politique-institutions",
           "summary": "Note du 10 octobre 2026 : le Défenseur des droits se saisit d'office des faits de Saint-Ouen-l'Aumône (mineur de 14 ans blessé par LBD) et a reçu 28 saisines individuelles depuis le début des mobilisations.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         }
       ]
     },
@@ -1892,7 +1968,8 @@
           "lang": "fr",
           "domain": "international",
           "summary": "Le parti de Flavio Bolsonaro a reconnu lundi 26 octobre la réélection de Luiz Inacio Lula da Silva, qui a décroché un quatrième mandat inédit en devançant de quatre points le candidat de droite. Les marchés brésiliens ont chuté de près de 14 % lundi à l'ouverture, et Flavio Bolsonaro a annoncé avoir été sommé de remettre ses passeports aux autorités.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         },
         {
           "title": "Tech firms track Wall St rally on mixed day for Asian markets",
@@ -1927,7 +2004,8 @@
           "lang": "fr",
           "domain": "international",
           "summary": "Donald Trump a affirmé dimanche 26 octobre lors d'un meeting au Michigan qu'un accord commercial avec le Canada allait intervenir «rapidement», après l'imposition d'une surtaxe de 20 milliards de dollars sur les produits canadiens.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         },
         {
           "title": "Storms batter Europe hitting power supplies, flights and phones",
@@ -1972,7 +2050,8 @@
           "lang": "fr",
           "domain": "sport",
           "summary": "Le budget des sports 2026 maintient les crédits pour les JO 2030 et le Pass Sport, malgré la pression budgétaire générale.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         }
       ]
     },
@@ -1987,7 +2066,8 @@
           "lang": "en",
           "domain": "culture-divertissement",
           "summary": "L'utilisateur moyen écoute 28 albums par an (2,3 par mois). L'album représente seulement 1,7% du temps d'écoute annuel. Mais l'album n'est pas mort : certains écoutent plus de vinyles et moins de Spotify.",
-          "read_minutes": 5
+          "read_minutes": 5,
+          "verifie": true
         },
         {
           "title": "Are Albums Obsolete in the Streaming Era? A Statistical Analysis",
@@ -1997,7 +2077,8 @@
           "lang": "en",
           "domain": "culture-divertissement",
           "summary": "Analyse statistique : 90% des dépenses musicales sont concentrées au niveau du morceau. Près de 75% des chansons d'un album captent 5% ou moins des streams totaux de l'album. Le nombre moyen de titres par sortie a diminué depuis 2000.",
-          "read_minutes": 8
+          "read_minutes": 8,
+          "verifie": true
         },
         {
           "title": "Why Spotify Keeps Pushing Songs Instead of Albums — And What That Means for Artists",
@@ -2007,7 +2088,8 @@
           "lang": "en",
           "domain": "culture-divertissement",
           "summary": "Analyse de l'architecture produit de Spotify : le système de playlists, Release Radar et Discover Weekly est organisé autour du morceau individuel. Quand un artiste soumet un EP ou album, Spotify lui demande de choisir UNE chanson à pitcher. L'album reste disponible mais les mécanismes de découverte sont conçus pour en extraire des morceaux.",
-          "read_minutes": 7
+          "read_minutes": 7,
+          "verifie": true
         },
         {
           "title": "Album ou singles en 2026 ? La meilleure stratégie",
@@ -2017,7 +2099,8 @@
           "lang": "fr",
           "domain": "culture-divertissement",
           "summary": "Guide stratégique pour les artistes : l'algorithme Spotify priorise désormais les métriques de rétention (save rate, ratio de réécoute, taux de skip) 3 fois plus que le volume brut. Recommandation waterfall pour les artistes en croissance.",
-          "read_minutes": 6
+          "read_minutes": 6,
+          "verifie": true
         }
       ]
     },
@@ -2032,7 +2115,8 @@
           "lang": "fr",
           "domain": "sciences-environnement",
           "summary": "Reportage sur les stratégies d'adaptation à la pénurie d'eau : dessalement aux Émirats, modernisation de l'irrigation en Ouzbékistan. La moitié de la population mondiale connaît une grave pénurie d'eau au moins une partie de l'année.",
-          "read_minutes": 5
+          "read_minutes": 5,
+          "verifie": true
         },
         {
           "title": "Egypt, Sudan eye October water cooperation deal, advance Jebel Aulia rehabilitation",
@@ -2052,7 +2136,8 @@
           "lang": "fr",
           "domain": "politique-institutions",
           "summary": "Après un été historiquement sec, un réseau de régies publiques de l'eau alerte sur la nécessité d'anticiper les crises et de préparer la sobriété avant la prochaine sécheresse.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         }
       ]
     },
@@ -2067,7 +2152,8 @@
           "lang": "en",
           "domain": "economie",
           "summary": "Rapport annuel sur les inégalités mondiales : concentration des richesses, évolution des parts patrimoniales par groupe de population, et comparaisons internationales.",
-          "read_minutes": 8
+          "read_minutes": 8,
+          "verifie": true
         },
         {
           "title": "Rapport Oxfam France 2026 : Résister au règne des plus riches",
@@ -2077,7 +2163,8 @@
           "lang": "fr",
           "domain": "economie",
           "summary": "Analyse des inégalités en France et dans le monde, avec des données sur la concentration des patrimoines et les inégalités de revenus, ainsi qu'un sondage d'opinion sur la fiscalité des ultra-riches.",
-          "read_minutes": 6
+          "read_minutes": 6,
+          "verifie": true
         },
         {
           "title": "Insee - Niveau de vie et pauvreté en 2024",
@@ -2087,7 +2174,8 @@
           "lang": "fr",
           "domain": "economie",
           "summary": "Publication statistique officielle sur le niveau de vie et la pauvreté en France en 2024, avec le taux de pauvreté monétaire et l'évolution depuis 1996.",
-          "read_minutes": 5
+          "read_minutes": 5,
+          "verifie": true
         }
       ]
     },
@@ -2102,7 +2190,8 @@
           "lang": "fr",
           "domain": "politique-institutions",
           "summary": "Le Premier ministre Sébastien Lecornu présente un effort de 54 milliards d'euros pour ramener le déficit à 5 % du PIB en 2027, avec un dépôt à l'Assemblée au plus tard le 6 octobre.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         },
         {
           "title": "Public Sénat : 17 octobre, le mouvement s'organise (entre 250 et 1 000 actions)",
@@ -2112,7 +2201,8 @@
           "lang": "fr",
           "domain": "societe",
           "summary": "La journée de mobilisation du 17 octobre sur les carburants compte entre 250 et 1 000 actions prévues dans toute la France, dans la continuité des blocages lycéens.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         },
         {
           "title": "Noovo : le Kremlin n'exclut pas une reprise des négociations trilatérales avec l'Ukraine en octobre 2026",
@@ -2122,7 +2212,8 @@
           "lang": "fr",
           "domain": "international",
           "summary": "Le Kremlin n'exclut pas une reprise des négociations trilatérales sur l'Ukraine en octobre 2026, après un gel des pourparlers lié à la guerre en Iran.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         }
       ]
     },
@@ -2172,7 +2263,8 @@
           "lang": "en",
           "domain": "geopolitique",
           "summary": "Analyse de la stratégie de communication nord-coréenne : en attaquant la crédibilité des systèmes de détection sud-coréens et japonais via la divergence des mesures, Pyongyang cherche à saper la coopération ROK-US-Japon plutôt qu'à démontrer une réelle capacité technique.",
-          "read_minutes": 5
+          "read_minutes": 5,
+          "verifie": true
         }
       ]
     },
@@ -2207,7 +2299,8 @@
           "lang": "fr",
           "domain": "sport",
           "summary": "Article du 18 septembre 2026 sur la première liste de Zidane, avec focus sur les nouveaux et les débats sur les absences.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         }
       ]
     },
@@ -2222,7 +2315,8 @@
           "lang": "en",
           "domain": "culture-divertissement",
           "summary": "Article comparant les revenus du jeu vidéo à ceux du cinéma et de la musique réunis, avec des chiffres qui varient selon les sources mais confirment l'écart de taille.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         },
         {
           "title": "Le jeu vidéo dépasse les 200 milliards de $ en 2025",
@@ -2232,7 +2326,8 @@
           "lang": "fr",
           "domain": "culture-divertissement",
           "summary": "Article français annonçant que le marché mondial du jeu vidéo a dépassé les 200 milliards de dollars en 2025, avec des détails sur la répartition par plateforme.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         }
       ]
     },
@@ -2257,7 +2352,8 @@
           "lang": "en",
           "domain": "sciences-environnement",
           "summary": "Site officiel de la collaboration Dark Energy Survey, qui a cartographié des centaines de millions de galaxies pour étudier l'accélération de l'expansion de l'Univers.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         }
       ]
     },
@@ -2272,7 +2368,8 @@
           "lang": "en",
           "domain": "economie-mondiale",
           "summary": "Analyse de l'accord UE-Chine du 9 octobre : le green channel facilite les procédures mais ne supprime pas les licences, et le déficit commercial UE-Chine reste inchangé. Deux analyses Bruegel divergent sur la valeur réelle des concessions.",
-          "read_minutes": 8
+          "read_minutes": 8,
+          "verifie": true
         },
         {
           "title": "US invests in critical minerals but China maintains grip",
@@ -2292,7 +2389,8 @@
           "lang": "en",
           "domain": "economie-mondiale",
           "summary": "Les données douanières chinoises montrent que les exportations d'aimants vers les États-Unis ont chuté de 22 % sur 12 mois, et que les exportations d'oxyde d'yttrium ont chuté de 75 % en 2025. La dépendance américaine est sous-estimée car elle n'inclut pas les aimants intégrés dans les produits finis importés.",
-          "read_minutes": 10
+          "read_minutes": 10,
+          "verifie": true
         }
       ]
     },
@@ -2307,7 +2405,8 @@
           "lang": "fr",
           "domain": "international",
           "summary": "Le pape Léon XIV a été admis mardi 13 octobre à l'hôpital Gemelli de Rome pour y subir une intervention visant à retirer un nodule pulmonaire. Cette opération, généralement considérée comme peu risquée, constitue la première alerte de santé pour le pontife de 71 ans depuis son élection le 8 mai 2025.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         },
         {
           "title": "Nucléaire : plusieurs entreprises perquisitionnées pour des soupçons d'entente et de corruption « au détriment d'EDF », annonce le Parquet national financier",
@@ -2317,7 +2416,8 @@
           "lang": "fr",
           "domain": "economie-entreprises",
           "summary": "Le Parquet national financier a perquisitionné mardi 13 octobre plusieurs entreprises du secteur de la maintenance nucléaire ainsi que des domiciles de salariés et agents EDF. Les investigations portent sur des soupçons de corruption en bande organisée et d'entente anticoncurrentielle au détriment d'EDF.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         },
         {
           "title": "Mobilisation des lycéens : 36 enquêtes IGPN ouvertes depuis le début du mouvement",
@@ -2327,7 +2427,8 @@
           "lang": "fr",
           "domain": "politique-institutions",
           "summary": "Depuis le début du mouvement des lycéens, 36 enquêtes IGPN ont été ouvertes, selon une source proche du dossier citée mardi 13 octobre par franceinfo. Plus de 6 800 personnes, dont 86 % de mineurs, ont été placées en garde à vue et plus de 200 lycéens ainsi que plus de 800 policiers et gendarmes ont été blessés.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         },
         {
           "title": "La flambée des rendements obligataires met en évidence l'urgence d'un assainissement budgétaire - FMI",
@@ -2337,7 +2438,8 @@
           "lang": "fr",
           "domain": "economie-entreprises",
           "summary": "Le FMI a exhorté mercredi 14 octobre les pays à prendre des mesures urgentes pour réduire les dépenses publiques, la dette mondiale moyenne étant sur le point d'atteindre 100 % du PIB. Le rendement moyen des obligations d'État des pays du G7 à 10 ans a progressé de plus de 110 points de base entre février et septembre, atteignant son plus haut niveau en près de vingt ans.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         },
         {
           "title": "Lula, Bolsonaro ordered to call off attempts at online censorship",
@@ -2402,7 +2504,8 @@
           "lang": "fr",
           "domain": "economie-entreprises",
           "summary": "Au troisième trimestre 2026, les immatriculations d'entreprises gagnent 15,2 % mais les sorties atteignent presque le même volume, avec 163 367 radiations enregistrées, soit 66,6 % de plus qu'au T3 2025. Les activités spécialisées, scientifiques et techniques affichent 52,8 % de créations supplémentaires, tandis que la finance-assurance recule de 15,5 %.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         },
         {
           "title": "« Pesticides à vie ? Non merci ! » : partout en France, des mobilisations contre un projet européen de dérégulation « dévastateur »",
@@ -2412,7 +2515,8 @@
           "lang": "fr",
           "domain": "sciences-environnement",
           "summary": "Une centaine d'organisations appellent à des rassemblements le samedi 10 et dimanche 11 octobre 2026 dans une cinquantaine de villes, dont Paris, Lyon et Marseille, pour protester contre l'omnibus X de la Commission européenne. Ce texte propose d'autoriser les pesticides de manière illimitée dans le temps, à l'exception des plus dangereux classés cancérogènes, mutagènes ou toxiques pour la reproduction.",
-          "read_minutes": 4
+          "read_minutes": 4,
+          "verifie": true
         },
         {
           "title": "Russie : le cloud du géant de la tech Yandex affecté par une attaque de drone",
@@ -2422,7 +2526,8 @@
           "lang": "fr",
           "domain": "tech-numerique",
           "summary": "Yandex a indiqué dimanche 11 octobre 2026 que son infrastructure cloud était en panne après une attaque de drone ukrainienne sur son centre de données de Vladimir, à l'est de Moscou. L'entreprise a précisé que l'attaque n'avait fait aucune victime et que des réparations étaient en cours, après que ses centres de données de Kalouga et de Sassovo aient également été endommagés dans les jours précédents.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         },
         {
           "title": "Lionel Messi marque ses premiers buts depuis sa retraite internationale",
@@ -2432,7 +2537,8 @@
           "lang": "fr",
           "domain": "culture-divertissement",
           "summary": "Lionel Messi a signé un doublé samedi 11 octobre 2026 pour contribuer à la victoire 4-0 de l'Inter Miami face au DC United en MLS, ses premiers buts depuis sa toute récente retraite internationale. L'Argentin de 39 ans, avec 23 buts, est le meilleur réalisateur de la ligue et pourrait être nommé meilleur joueur de la saison (MVP) pour la troisième saison consécutive.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         },
         {
           "title": "Zelensky dénonce des « cadeaux à Poutine » après l'annonce par Trump d'un accord sur le diesel russe",
@@ -2442,7 +2548,8 @@
           "lang": "fr",
           "domain": "international",
           "summary": "Le président américain Donald Trump a déclaré vendredi 10 octobre 2026 que Vladimir Poutine avait accepté de fournir immédiatement plus de 300 000 tonnes de diesel aux marchés américain et mondial, puis 500 000 tonnes supplémentaires en novembre. Volodymyr Zelensky a réagi sur X en dénonçant des « cadeaux à Poutine » qui, selon lui, ne mèneront ni à la paix ni à aucun bénéfice pour le monde civilisé.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         }
       ]
     },
@@ -2457,7 +2564,8 @@
           "lang": "fr",
           "domain": "sciences-environnement",
           "summary": "Un séisme de magnitude 7,7 a frappé le Panama le vendredi 9 octobre et a été ressenti dans tout le pays. Il a fait 27 blessés légers et endommagé de nombreux bâtiments.",
-          "read_minutes": 1
+          "read_minutes": 1,
+          "verifie": true
         },
         {
           "title": "L'Irlande propose des coupes de 140 milliards d'euros dans le budget de l'Union européenne",
@@ -2467,7 +2575,8 @@
           "lang": "fr",
           "domain": "international",
           "summary": "L'Irlande, qui préside l'Union européenne, a présenté un projet de budget 2028-2034 réduit d'environ 140 milliards d'euros par rapport à la proposition de la Commission, avec 55 milliards d'euros de ressources propres supplémentaires. Le compromis doit être discuté lors d'un sommet la semaine suivante à Bruxelles.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         },
         {
           "title": "Le Premier ministre Sébastien Lecornu annonce une nouvelle dotation de 50 millions pour les communes rurales",
@@ -2477,7 +2586,8 @@
           "lang": "fr",
           "domain": "politique-institutions",
           "summary": "Dans une vidéo diffusée au congrès des maires ruraux à Auch, Sébastien Lecornu a annoncé une dotation de 50 millions d'euros pour 9 000 communes rurales. Il a aussi promis une réponse spécifique pour 339 stations-service isolées, après le déblocage de 10 millions de barils issus des stocks stratégiques.",
-          "read_minutes": 1
+          "read_minutes": 1,
+          "verifie": true
         }
       ]
     },
@@ -2492,7 +2602,8 @@
           "lang": "fr",
           "domain": "politique-institutions",
           "summary": "La plateforme e-votez, prestataire de la primaire organisée par le Parti socialiste et Place publique, a été victime d'une cyberattaque dès son ouverture le 9 octobre ; le scrutin est prolongé jusqu'à dimanche 18 h. À 19 h vendredi, 20 000 des 140 000 inscrits avaient voté, sans altération des votes relevée par les experts.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         },
         {
           "title": "Autoroute A69 : l'ouverture officiellement repoussée à début novembre, annonce le concessionnaire",
@@ -2502,7 +2613,8 @@
           "lang": "fr",
           "domain": "sciences-environnement",
           "summary": "L'ouverture de l'A69 (Toulouse-Castres), prévue le 15 octobre, est reportée à la première semaine de novembre, selon le concessionnaire Atosca. Les travaux doivent être achevés la semaine suivante, puis des contrôles de sécurité se poursuivront pendant quinze jours.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         },
         {
           "title": "Les Etats-Unis imposent des sanctions contre la Cour pénale internationale, l'institution dénonce une \"attaque contre l'Etat de droit\"",
@@ -2512,7 +2624,8 @@
           "lang": "fr",
           "domain": "international",
           "summary": "Washington a annoncé le 9 octobre des sanctions contre la CPI, quelques heures après l'attribution du prix Nobel de la paix à l'ancienne juge sud-africaine Navi Pillay. La CPI dénonce une atteinte à l'État de droit ; Benyamin Nétanyahou, visé par un mandat d'arrêt de la CPI depuis 2024, salue la mesure.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         }
       ]
     },
@@ -2527,7 +2640,8 @@
           "lang": "en",
           "domain": "economie-mondiale",
           "summary": "Version anglaise du discours de Georgieva à Singapour : les jours de l'argent facile sont finis, la dette publique mondiale s'apprête à dépasser 100 % du PIB.",
-          "read_minutes": 4
+          "read_minutes": 4,
+          "verifie": true
         },
         {
           "title": "Le FMI appelle à coopérer sur l'IA, face au choc énergétique et aux dettes publiques",
@@ -2547,7 +2661,8 @@
           "lang": "fr",
           "domain": "economie-mondiale",
           "summary": "Le 7 octobre, l'OAT remonte à 4,90 %, effaçant la baisse de la veille. Le spread OAT-Bund repart à 139 pb. L'examen parlementaire du budget 2027 commence.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         }
       ]
     },
@@ -2562,7 +2677,8 @@
           "lang": "fr",
           "domain": "politique-institutions",
           "summary": "La Normandie ARS présente le déploiement de 168 docteurs juniors comme levier d'attractivité pour les professionnels et les territoires.",
-          "read_minutes": 1
+          "read_minutes": 1,
+          "verifie": true
         },
         {
           "title": "Carte : où s'installeront la centaine de docteurs juniors arrivant en Centre-Val de Loire cet automne",
@@ -2572,7 +2688,8 @@
           "lang": "fr",
           "domain": "politique-institutions",
           "summary": "France 3 Centre-Val de Loire publie une carte des 97 docteurs juniors arrivant en Centre-Val de Loire à l'automne 2026.",
-          "read_minutes": 1
+          "read_minutes": 1,
+          "verifie": true
         },
         {
           "title": "Pres de 300 docteurs juniors est pret pour 2026 grace a une mobilisation forte des facultes de medecine de la region et des acteurs des soins de ville dans tous les territoires",
@@ -2582,7 +2699,8 @@
           "lang": "fr",
           "domain": "politique-institutions",
           "summary": "Toute la Veille Acteurs Santé confirme que 300 docteurs juniors sont prêts pour 2026 en Nouvelle-Aquitaine, grâce à une mobilisation forte des facultés de médecine.",
-          "read_minutes": 1
+          "read_minutes": 1,
+          "verifie": true
         }
       ]
     },
@@ -2597,7 +2715,8 @@
           "lang": "en",
           "domain": "international",
           "summary": "Article de Defense News analysant les origines du brouillage GPS en mer Baltique et les recherches menées pour identifier les sources des interférences.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         },
         {
           "title": "Baltic Sea GPS jamming: What airlines and ships need to know",
@@ -2622,7 +2741,8 @@
           "lang": "fr",
           "domain": "sport",
           "summary": "Article de rugbyrama.fr du 1er octobre 2026 analysant le lancement du Championnat des Nations. La France est en tête du classement nordiste après trois journées estivales avec deux victoires bonifiées. La finale est prévue le 29 novembre 2026 à l'Allianz Stadium de Londres.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         }
       ]
     },
@@ -2637,7 +2757,8 @@
           "lang": "en",
           "domain": "culture",
           "summary": "Rapport de février 2025 : 84 % des titres du Billboard Global 200 ont d'abord explosé sur TikTok avant de figurer sur le chart.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         },
         {
           "title": "Music Tomorrow lève 1 million d'euros pour décrypter les algorithmes musicaux",
@@ -2647,7 +2768,8 @@
           "lang": "fr",
           "domain": "culture",
           "summary": "Levée de fonds de Music Tomorrow, startup française de décryptage algorithmique musical.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         }
       ]
     },
@@ -2662,7 +2784,8 @@
           "lang": "fr",
           "domain": "sciences",
           "summary": "Essai en non-infériorité sur l'IA en mammographie et tomosynthèse : la stratégie assistée par IA détecte environ 7,3 cancers pour 1 000 femmes vs 6,3 pour 1 000 avec la méthode standard, tout en réduisant la charge de travail.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         },
         {
           "title": "Dépistage du Cancer du Sein : Deux nouvelles études françaises, dévoilées aux Journées Françaises de Radiologie, confirment le rôle transformateur de l'Intelligence Artificielle",
@@ -2672,7 +2795,8 @@
           "lang": "fr",
           "domain": "sciences",
           "summary": "Deux études françaises (CRCDC Sud PACA et Auvergne Rhône Alpes avec IA Therapixel) présentées aux JFR 2025 : l'IA permettrait de réduire de 60 % les deuxièmes lectures sans risque de manquer un cancer, avec des disparités régionales dans l'équipement (plus de 25 % des centres en PACA, moins de 10 % dans le Grand Est).",
-          "read_minutes": 4
+          "read_minutes": 4,
+          "verifie": true
         },
         {
           "title": "Apport de l'intelligence artificielle en dépistage du cancer du sein",
@@ -2682,7 +2806,8 @@
           "lang": "fr",
           "domain": "sciences",
           "summary": "Synthèse des études MASAI, ScreenTrustCAD et d'autres sur l'IA en dépistage : réduction de la charge de travail, détection accrue de cancers, mais les auteurs rappellent que les résultats ne sont pas directement généralisables au dépistage français sans essais locaux et contrôle qualité.",
-          "read_minutes": 4
+          "read_minutes": 4,
+          "verifie": true
         }
       ]
     },
@@ -2707,7 +2832,8 @@
           "lang": "en",
           "domain": "economie-mondiale",
           "summary": "Le bitcoin démarre octobre 2026 dans les basses 80 000 dollars, environ 33 % en dessous de son sommet d'octobre 2025 à 126 000 dollars, après un creux à 58 000 dollars en milieu d'année.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         }
       ]
     },
@@ -2875,7 +3001,8 @@
           "lang": "en",
           "domain": "international",
           "summary": "La visite de Xi à Washington reste formellement non confirmée côté chinois, un risque d'annulation lié à Taïwan pesant sur le sommet.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         },
         {
           "title": "Trump-Xi summit: What to expect on tariffs, Taiwan, Iran and AI",
@@ -2885,7 +3012,8 @@
           "lang": "en",
           "domain": "international",
           "summary": "Sam Altman, Jensen Huang et Cristiano Amon doivent assister au dîner d'État avec Trump et Xi, l'IA figurant parmi les sujets clés du sommet.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         }
       ]
     },
@@ -2900,7 +3028,8 @@
           "lang": "es",
           "domain": "sport",
           "summary": "Plusieurs grands clubs de football européens (Real Madrid, Barcelone, Manchester City, Bayern Munich) sont pressentis comme partenaires ou investisseurs dans les franchises de la future NBA Europe.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         },
         {
           "title": "La FIFA va revoir sa politique de billetterie pour le Mondial 2030",
@@ -2910,7 +3039,8 @@
           "lang": "fr",
           "domain": "sport",
           "summary": "Après la controverse sur les prix des billets du Mondial 2026, la FIFA annonce qu'elle réexaminera sa stratégie tarifaire pour l'édition 2030.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         },
         {
           "title": "Droits TV Ligue 1 : la crise financière des clubs français continue de s'aggraver",
@@ -2935,7 +3065,8 @@
           "lang": "en",
           "domain": "culture-divertissement",
           "summary": "Récapitulatif de tous les artistes ayant quitté la tournée de Sheeran en solidarité avec Macklemore, certains citant l'histoire irlandaise de l'occupation.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         },
         {
           "title": "Ed Sheeran Openers Quit Tour as Boycott Begins Over 'Silencing' of Macklemore's Palestine Speech",
@@ -2945,7 +3076,8 @@
           "lang": "en",
           "domain": "culture-divertissement",
           "summary": "Un journaliste palestino-américain qualifie l'affaire de 'moment Afrique du Sud' pour la pop culture et sa complicité avec Israël.",
-          "read_minutes": 4
+          "read_minutes": 4,
+          "verifie": true
         },
         {
           "title": "Hannah Einbinder slams Ed Sheeran over Macklemore's 'Loop Tour' exit",
@@ -2955,7 +3087,8 @@
           "lang": "en",
           "domain": "culture-divertissement",
           "summary": "L'actrice Hannah Einbinder critique publiquement Ed Sheeran sur Instagram, alimentant une révolte grandissante de célébrités.",
-          "read_minutes": 2
+          "read_minutes": 2,
+          "verifie": true
         }
       ]
     },
@@ -3005,7 +3138,8 @@
           "lang": "fr",
           "domain": "economie-entreprises",
           "summary": "La Pologne est devenue le premier acheteur souverain d'or au monde en 2026, avec des réserves atteignant 640 tonnes et un objectif affiché de 700 tonnes.",
-          "read_minutes": 5
+          "read_minutes": 5,
+          "verifie": true
         },
         {
           "title": "La Chine injecte 45 milliards dans ses banques : ce que ça dit du yuan",
@@ -3065,7 +3199,8 @@
           "lang": "en",
           "domain": "tech-numerique",
           "summary": "L'investisseur Michael Burry détaille son estimation d'environ 176 milliards de dollars de bénéfices technologiques surestimés entre 2026 et 2028, à cause d'une durée d'amortissement des serveurs IA jugée trop optimiste par les groupes concernés.",
-          "read_minutes": 4
+          "read_minutes": 4,
+          "verifie": true
         }
       ]
     },
@@ -3080,7 +3215,8 @@
           "lang": "en",
           "domain": "economie-entreprises",
           "summary": "Le Global Cities Index 2024 classe New York et Londres en tête des villes par puissance économique, Paris et Tokyo complétant le top 5 mondial des plus grosses économies urbaines.",
-          "read_minutes": 4
+          "read_minutes": 4,
+          "verifie": true
         },
         {
           "title": "Fortune Announces 2026 Fortune Global 500 List",
@@ -3090,7 +3226,8 @@
           "lang": "en",
           "domain": "economie-entreprises",
           "summary": "Pékin, Tokyo, New York, Londres et Paris concentrent à eux cinq près d'un quart des sièges sociaux du Fortune Global 500 2026 ; les États-Unis reprennent la tête des pays avec 141 entreprises.",
-          "read_minutes": 3
+          "read_minutes": 3,
+          "verifie": true
         },
         {
           "title": "Urban world: Mapping the economic power of cities",
@@ -3110,7 +3247,8 @@
           "lang": "en",
           "domain": "economie-entreprises",
           "summary": "Le paquet « side-by-side » publié le 5 janvier 2026 par l'OCDE exempte les multinationales américaines de l'essentiel de l'impôt minimum mondial de 15 %, affaiblissant l'outil censé limiter l'avantage fiscal des sièges sociaux.",
-          "read_minutes": 5
+          "read_minutes": 5,
+          "verifie": true
         }
       ]
     },
@@ -3125,7 +3263,8 @@
           "lang": "en",
           "domain": "international",
           "summary": "Une analyse détaillée du lien entre les gisements de terres rares du Groenland et la stratégie arctique américaine, avec les chiffres de réserves et de dépendance au raffinage chinois.",
-          "read_minutes": 8
+          "read_minutes": 8,
+          "verifie": true
         },
         {
           "title": "A guide to understanding Greenland's nascent economy",
@@ -3135,7 +3274,8 @@
           "lang": "en",
           "domain": "international",
           "summary": "Un panorama de l'économie groenlandaise, dominée par la pêche et la subvention budgétaire danoise, avec les tentatives passées et actuelles de diversification.",
-          "read_minutes": 6
+          "read_minutes": 6,
+          "verifie": true
         },
         {
           "title": "Analysis: Greenland Pituffik US Space Force Base Emerges as Key US Arctic Shield Against Russia and China",
@@ -3145,7 +3285,8 @@
           "lang": "en",
           "domain": "international",
           "summary": "Le rôle militaire de la base spatiale américaine de Pituffik dans la surveillance de l'Arctique face à la Russie et la Chine, et son évolution depuis la Guerre froide.",
-          "read_minutes": 7
+          "read_minutes": 7,
+          "verifie": true
         }
       ]
     },
@@ -3160,7 +3301,8 @@
           "lang": "fr",
           "domain": "politique-institutions",
           "summary": "Passage en revue article par article de la nouvelle loi : solidarité financière obligatoire entre secteurs masculin et féminin, possibilité de créer deux ligues professionnelles distinctes, plafonnement des rémunérations des dirigeants fédéraux et écart maximal de un à trois dans la répartition des droits audiovisuels entre clubs d'une même compétition.",
-          "read_minutes": 7
+          "read_minutes": 7,
+          "verifie": true
         },
         {
           "title": "Séisme en football féminin : les clubs allemands fondent leur propre ligue sans la fédération",
@@ -3180,7 +3322,8 @@
           "lang": "fr",
           "domain": "culture-divertissement",
           "summary": "Le régulateur a coordonné du 24 janvier au 1er février 2026 une nouvelle édition de son opération annuelle de mobilisation des télévisions et des radios en faveur de la diffusion du sport féminin, née en 2014.",
-          "read_minutes": 4
+          "read_minutes": 4,
+          "verifie": true
         },
         {
           "title": "Projet de loi de finances pour 2026 : Sport, jeunesse et vie associative",
@@ -3190,7 +3333,8 @@
           "lang": "fr",
           "domain": "politique-institutions",
           "summary": "Le rapport budgétaire chiffre le rendement net de la taxe Buffet à 47,1 millions d'euros en 2024 et anticipe, du fait de la baisse des droits TV du football professionnel, une perte d'environ 4 millions d'euros par an pour l'Agence nationale du sport au moins jusqu'en 2028.",
-          "read_minutes": 8
+          "read_minutes": 8,
+          "verifie": true
         }
       ]
     },
@@ -3205,7 +3349,8 @@
           "lang": "en",
           "domain": "culture-divertissement",
           "summary": "La galerie Pace a réduit ses effectifs de 20 % dans le monde et cessé de représenter 50 artistes ; l'article défend une lecture de « correction » plutôt que d'effondrement, avec un possible retour à un marché moins dépendant des foires.",
-          "read_minutes": 6
+          "read_minutes": 6,
+          "verifie": true
         },
         {
           "title": "Auction sales fall 6 percent for first half of 2025, according to ArtTactic report",
@@ -3215,7 +3360,8 @@
           "lang": "en",
           "domain": "culture-divertissement",
           "summary": "Un an avant le rebond de 2026, les ventes aux enchères mondiales reculaient encore de 6 % au premier semestre 2025 — un rappel que la reprise du sommet du marché est très récente et pourrait ne pas durer.",
-          "read_minutes": 4
+          "read_minutes": 4,
+          "verifie": true
         },
         {
           "title": "The Year in Gallery Closures: A Collapse or a Transition to a Smarter Market?",
@@ -3225,7 +3371,8 @@
           "lang": "en",
           "domain": "culture-divertissement",
           "summary": "Un bilan des nombreuses fermetures de galeries en 2025 (dont Marlborough et Simon Lee), qui distingue les maisons emportées par la conjoncture de celles qui ferment pour se réinventer sous un autre format.",
-          "read_minutes": 5
+          "read_minutes": 5,
+          "verifie": true
         }
       ]
     }
