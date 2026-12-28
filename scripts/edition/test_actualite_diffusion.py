@@ -26,7 +26,7 @@ class AccueilTest(unittest.TestCase):
         bloc = d.bloc_accueil(donnees(item("a", 1), item("b", 5, "politique-institutions"), item("c", 4, "sport"), item("e", 3, "economie-entreprises"),
                                       item("f", 3, "culture-divertissement"), item("g", 2, "tech-numerique")))
         self.assertEqual(bloc.count("<li>"), 5)
-        for attendu in ("n-b", "n-c", "n-e", "n-f", "n-g", "ach-resume", "Toute l’actualité", "<ol"):
+        for attendu in ("n-b", "n-c", "n-e", "n-f", "n-g", "ach-resume", ">Tout voir<", "<ol"):
             self.assertIn(attendu, bloc)
         for absent in ("n-a\"", "→"):
             self.assertNotIn(absent, bloc)
@@ -107,7 +107,7 @@ class AccueilTest(unittest.TestCase):
         bloc = d.bloc_accueil(donnees(item("a", 5), item("b", 4, "sport"), item("c", 3, "economie-entreprises")))
         self.assertIn('id="actualite-accueil"', bloc)
         self.assertIn('aria-labelledby="t-ac"', bloc)
-        self.assertEqual(bloc.count("Toute l’actualité"), 1)
+        self.assertEqual(bloc.count('href="actualite.html"'), 1)      # un seul accès, sur la ligne du titre
 
     def test_jamais_plus_de_cinq(self):
         dom = ["international", "sport", "economie-entreprises", "culture-divertissement", "tech-numerique", "politique-institutions"]

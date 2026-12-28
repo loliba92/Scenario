@@ -1069,7 +1069,8 @@ def extract_problematique(text):
 
 def extract_reponse(text):
     """« Notre réponse : non, à 75 % », relue dans la page de l'édition ; None pour les éditions qui n'en ont pas."""
-    m = re.search(r'<p class="reponse-nette".*?>(oui|non), à (\d+)', text, re.S)
+    m = (re.search(r'<p class="reponse-nette".*?>(oui|non), à (\d+)', text, re.S)
+         or re.search(r'aria-label="Notre réponse(?:\s|&nbsp;)*: (oui|non), à (\d+)', text))      # édition en présentation « journal »
     return {"mot": m.group(1), "pct": int(m.group(2))} if m else None
 
 
@@ -1492,9 +1493,8 @@ def build_precedents(articles):
       <span class="hp-t">{mots_entiers(fr_typo(a["title"]))}</span></a></li>''' for a in articles)
     return f'''<section class="home-prec" id="dernieres-editions" aria-labelledby="t-prec">
   <div class="wrap">
-    <h2 id="t-prec">Les scénarios précédents</h2>
+    <div class="bloc-tete"><h2 id="t-prec">Scénarios précédents</h2><a class="suite" href="archives.html" aria-label="Tout voir : Scénarios précédents">Tout voir</a></div>
     <ul class="hp-liste">{cartes}</ul>
-    <a class="suite" href="archives.html">Tous les scénarios</a>
   </div>
 </section>'''
 

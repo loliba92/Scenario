@@ -454,8 +454,8 @@ def bloc_accueil(donnees: dict, histo: dict | None = None) -> str:
         return (f'<li><a class="mh-t" href="climat.html?domaine={c}#domaines"><strong>{e(noms[c])}</strong>'
                 f'<span class="mh-i" aria-hidden="true" data-temps="{x["i"]}">{dessin_temps(x["i"])}</span><em>{mots[x["i"]]}</em><b>{climat.note_html(x["s"])}</b></a></li>')
     return (f'{themes.START_ACCUEIL}\n<section class="mh" id="themes-accueil" aria-labelledby="t-thh"><div class="wrap">\n'
-            '<h2 id="t-thh">La météo de l’actu</h2>\n' + general +
-            f'<ul class="mh-l">{"".join(map(ligne, cles))}</ul>\n<a class="suite" href="climat.html#domaines">Voir la météo</a>\n</div></section>\n{themes.END_ACCUEIL}')
+            '<div class="bloc-tete"><h2 id="t-thh">La météo de l’actu</h2><a class="suite" href="climat.html#domaines" aria-label="Tout voir : La météo de l’actu">Tout voir</a></div>\n' + general +
+            f'<ul class="mh-l">{"".join(map(ligne, cles))}</ul>\n</div></section>\n{themes.END_ACCUEIL}')
 
 
 def sept_jours(donnees: dict, histo: dict | None = None) -> str:

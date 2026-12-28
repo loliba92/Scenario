@@ -57,6 +57,13 @@ class TestBlocs(unittest.TestCase):
             h = b.eventail({"mot": mot, "pct": pct})
             self.assertEqual((h.count("<path"), h.count('<path class="ev-r"')), (20, attendu))
 
+    def test_reponse_relue_dans_une_edition_journal(self):
+        """L'édition en présentation « journal » garde sa réponse sur l'accueil (28 décembre 2026 : le dessin disparaissait)."""
+        import build_html
+        page = '<p>Notre réponse&nbsp;: non</p><svg class="eventail" aria-label="Notre réponse\u00a0: non, à 75\u00a0%">'
+        self.assertEqual(build_html.extract_reponse(page), {"mot": "non", "pct": 75})
+        self.assertIsNone(build_html.extract_reponse("<p>Sans réponse</p>"))
+
     def test_ancienne_edition_sans_reponse(self):
         self.assertIsNone(b.extract_reponse("<p>ancienne édition</p>"))
 
