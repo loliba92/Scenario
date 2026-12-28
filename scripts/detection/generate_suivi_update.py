@@ -771,11 +771,18 @@ def build_v0_block(date_origine, titre_court, intro, pcts, v0_scenarios, conclus
     )
 
 
+def presentation_journal(html_text):
+    """La page dans la présentation du site (scripts/seo/align_suivi_design.py)."""
+    sys.path.insert(0, str(ROOT / "scripts" / "seo"))
+    import align_suivi_design
+    return align_suivi_design.apply(html_text)
+
+
 def insert_update_into_suivi(html_text, block_html, new_evo_entry):
-    marker = "\n  </div>\n</section>\n\n<section class=\"follow-block\""
+    marker = "\n  </div>\n</section>\n</main>"
     if marker not in html_text:
         raise DetectionError("marqueur de fin de <section class=\"timeline\"> introuvable")
-    html_text = html_text.replace(marker, "\n" + block_html + "\n  </div>\n</section>\n\n<section class=\"follow-block\"", 1)
+    html_text = html_text.replace(marker, "\n" + block_html + "\n  </div>\n</section>\n</main>", 1)
 
     evo_m = re.search(r"(var evoData = \[\n)(.*?)(\n\s*\];)", html_text, re.S)
     if not evo_m:
@@ -790,7 +797,7 @@ def insert_update_into_suivi(html_text, block_html, new_evo_entry):
         body += ","
     new_body = body + "\n" + new_line
     html_text = html_text[:evo_m.start(2)] + new_body + html_text[evo_m.end(2):]
-    return html_text
+    return presentation_journal(html_text)
 
 
 # ---------------------------------------------------------------------------
@@ -884,7 +891,7 @@ def create_new_suivi_page(slug, question, origin_date, origin_iso, v0_intro, v0_
     )
 
     out_path = SUIVI_DIR / f"{slug}.html"
-    out_path.write_text(text, encoding="utf-8")
+    out_path.write_text(presentation_journal(text), encoding="utf-8")
     return out_path
 
 

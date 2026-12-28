@@ -37,6 +37,18 @@ class EditionsLisibles(unittest.TestCase):
             self.assertTrue(article["title"], page.name)
             gat.render_table_row(article, featured=False)
 
+    def test_recherche_trouve_le_titre_de_chaque_scenario(self):
+        """La recherche lit archives.html : chaque ligne garde un lien titré vers l'édition."""
+        import re
+        page = (RACINE / "archives.html").read_text(encoding="utf-8")
+        lignes = re.findall(r'<tr[^>]*data-date=.*?</tr>', page, re.S)
+        self.assertGreater(len(lignes), 50)
+        for ligne in lignes:
+            titres = re.findall(r'<a href="([^"]+)" title="[^"]*"', ligne)
+            self.assertEqual(len(titres), 1, ligne[:120])
+            self.assertTrue(titres[0].startswith("archives/"), titres[0])
+        self.assertIn('.col-title a[title]', (RACINE / "assets/site-search.js").read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()
