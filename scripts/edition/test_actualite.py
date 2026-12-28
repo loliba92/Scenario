@@ -1443,6 +1443,17 @@ class DoublonsTest(unittest.TestCase):
         it["titre_fr"] = "Un tout autre titre"
         self.assertEqual(a.classer_nouvelles(d, appel=reponse, journal=muet), 1)
 
+    def test_une_place_pour_la_france_sur_l_accueil(self):
+        f = lambda i, titre, zone, note=4: {"id": i, "titre": titre, "titre_fr": titre, "en_clair": "", "note": note, "date": "2026-12-28", "zone": zone,
+                                            "classe": 1, "domaine": "societe"}
+        monde = [f(f"m{n}", t, "international") for n, t in enumerate(["Frappes américaines Cuba", "Séisme Japon", "Élection Serbie", "Missile Finlande", "Virus Congo"])]
+        reaction, vraie, petite = f("r", "Macron dénonce les frappes américaines à Cuba", "france", 5), f("v", "Paracétamol fabriqué à Toulouse", "france"), f("p", "Un marché rouvre", "france", 2)
+        ids = lambda l: [x["id"] for x in a.place_france(l, "2026-12-28")]
+        self.assertEqual(ids(monde + [reaction, vraie]), ["m0", "m1", "m2", "m3", "v", "m4", "r"])
+        self.assertEqual(ids(monde + [reaction])[4], "r")
+        self.assertEqual(ids(monde + [f("d", "Accident de manège", "france", 3), vraie])[4], "v")
+        self.assertEqual(ids(monde + [petite])[4], "m4")                 # pas assez importante : l'ordre ne change pas
+
     def test_un_grand_groupe_se_reunit_en_entier_mais_pas_la_reaction_francaise(self):
         lieux = "port chantier dépôt caserne radar hangar usine".split()
         f = lambda i, titre, zone: {"id": i, "titre": titre, "titre_fr": titre, "en_clair": "Un fait.", "note": 5, "date": "2026-12-28", "recent": "2026-12-28T08:00:00+00:00",

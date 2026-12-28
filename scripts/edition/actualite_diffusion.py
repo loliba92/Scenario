@@ -178,6 +178,10 @@ def bloc_accueil(donnees: dict) -> str:
         if du_jour:                                  # notre article du jour n'est pas déjà signalé : une carte comme les autres, à sa place selon son importance
             toutes = [dict(it, date=a.date_de(it) or j) for j, l in donnees["jours"].items() for it in l]
             lis.insert(min(decryptage_publication.place(du_jour, items, toutes), NB_ACCUEIL - 1), _carte_article(du_jour))
+            # une carte de trop : la dernière s'en va, sauf si c'est la seule nouvelle française (a.place_france)
+            seule = len(lis) > NB_ACCUEIL and a.zone_de(items[-1]) == "france" and not any(a.zone_de(x) == "france" for x in items[:-1])
+            if seule:
+                del lis[next(n for n in range(len(lis) - 2, -1, -1) if "actualite.html#n-" in lis[n])]
             del lis[NB_ACCUEIL:]
         return (f'{START}\n<section class="ac-home" id="actualite-accueil" aria-labelledby="t-ac"><div class="wrap">\n'
                 '<div class="bloc-tete"><h2 id="t-ac">L’actualité</h2><a class="suite" href="actualite.html" aria-label="Tout voir : L’actualité">Tout voir</a></div>\n'

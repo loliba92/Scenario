@@ -2712,6 +2712,26 @@ def les_du_jour(donnees: dict, nb: int = NB_TOP) -> tuple[list[dict], bool]:
     return sans_repetition(_classees(jour, donnees["genere_le"], ages))[:nb], avec_veille
 
 
+NOTE_FRANCE = 3                  # assez importante pour l'accueil
+PLACE_FRANCE = 5                 # la cinquième et dernière carte de l'accueil
+
+
+def place_france(ordre: list[dict], jour: str | None) -> list[dict]:
+    """Au moins une nouvelle française parmi les cinq de l'accueil (accord du propriétaire, 28 décembre 2026 : cinq cartes « Monde » ce jour-là).
+    Elle prend la dernière place, seulement si elle est du jour et assez importante ; de préférence une autre histoire que celles déjà montrées
+    (la réaction française à une nouvelle étrangère ne vient qu'à défaut)."""
+    premiers = ordre[:PLACE_FRANCE]
+    if len(ordre) <= PLACE_FRANCE or any(zone_de(it) == "france" for it in premiers):
+        return ordre
+    francaises = [it for it in ordre[PLACE_FRANCE:] if zone_de(it) == "france" and date_de(it) == jour and (it.get("note") or 0) >= NOTE_FRANCE]
+    francaises.sort(key=lambda it: -it["note"])          # la plus importante, pas la plus reprise (un fait divers passait devant le paracétamol français)
+    if not francaises:
+        return ordre
+    choisie = next((it for it in francaises if not any(_se_recoupent(it, x) for x in premiers)), francaises[0])
+    reste = [it for it in ordre if it is not choisie]
+    return reste[:PLACE_FRANCE - 1] + [choisie] + reste[PLACE_FRANCE - 1:]
+
+
 def tete_du_jour(donnees: dict, nb: int = NB_TOP) -> list[dict]:
     """Les `nb` premières actualités du jour, dans l'ordre où TOUS les écrans les montrent : accueil, fil, « On rembobine », réseaux.
     Les nouvelles du jour passent avant celles d'hier (demande du propriétaire, 26 décembre 2026 : un veto de Trump annoncé l'avant-veille tenait la
@@ -2725,7 +2745,7 @@ def tete_du_jour(donnees: dict, nb: int = NB_TOP) -> list[dict]:
     du_jour = [it for it in neuves if date_de(it) == jour and (it.get("une") or (it.get("note") or 0) >= NOTE_TETE)]
     suites = [it for it in base if not est_suite(it, rangs) or (it.get("note") or 0) >= NOTE_SUIVI_ACCUEIL]
     ordre = list({it["id"]: it for it in du_jour + neuves + suites if it.get("liens") or edition_de(it)}.values())
-    return sans_repetition(ordre)[:nb]
+    return place_france(sans_repetition(ordre), jour)[:nb]
 
 
 def semaine_affichee(donnees: dict) -> tuple[list[dict], set[str], set[str]]:
