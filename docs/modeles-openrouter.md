@@ -284,3 +284,10 @@ Dépense mesurée dans les journaux du 22 au 26 décembre : environ 0,47 $ par j
 Chaque partie lue est transcrite puis comparée au texte. Le service gratuit de Google reste le premier choix, mais une seule fois et 60 secondes
 au plus ; ensuite `google/gemini-3.7-flash` par OpenRouter prend le relais (environ 1 centime par épisode, seulement en cas de panne du gratuit).
 Le 26 décembre, les réessais sur le service gratuit avaient duré plus de 40 minutes et l'épisode n'était pas sorti.
+
+## Où passe l'argent (28 décembre 2026)
+
+Total OpenRouter du jour : 1,19 $. L'actualité et les réseaux, cinq passages : 0,43 $. L'édition du lendemain, préparée deux fois ce jour-là : 0,26 $.
+Le reste, environ 0,50 $ : surtout les essais et corrections demandés en conversation, et quelques appels qui ne notaient pas leur coût (photos, voix, images).
+Décision du propriétaire : Claude, sur son forfait, relit l'édition (`docs/relecture-edition.md`) et écrit les textes demandés en conversation ; le reste demeure sur OpenRouter.
+Tous les appels sauf la voix du podcast notent désormais leur coût ; comparer leur somme à `usage_daily` (`/api/v1/key`).

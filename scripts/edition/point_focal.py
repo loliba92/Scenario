@@ -36,6 +36,13 @@ PROMPT = ("Image de presse. Donne le point à garder visible si on recadre l'ima
 _memoire: dict | None = None
 
 
+def noter_cout(rep: dict, modele: str = MODELE) -> None:
+    """Le coût d'un appel, écrit comme partout ailleurs : sans lui, le total des journaux ne rejoignait pas la facture (28 décembre 2026)."""
+    u = (rep or {}).get("usage") or {}
+    if u.get("cost") is not None:
+        print(f"[openrouter] appel — modèle {modele} · tokens entrée {u.get('prompt_tokens', '?')} · tokens sortie {u.get('completion_tokens', '?')} · coût ≈ {u['cost']} $")
+
+
 def charger() -> dict:
     global _memoire
     if _memoire is None:
@@ -160,6 +167,7 @@ def _interroger(chemin, consigne: str, cle: str | None) -> dict | None:
                                      headers={"Content-Type": "application/json", "Authorization": f"Bearer {cle}"})
         with urllib.request.urlopen(req, timeout=60) as r:
             rep = json.load(r)
+        noter_cout(rep)
         res = json.loads(rep["choices"][0]["message"]["content"])
         return res if isinstance(res, dict) else None
     except Exception as err:  # noqa: BLE001 — jamais bloquant
@@ -206,6 +214,7 @@ def demander_au_modele(im, cle: str) -> tuple[int, int] | None:
                                  headers={"Content-Type": "application/json", "Authorization": f"Bearer {cle}"})
     with urllib.request.urlopen(req, timeout=60) as r:
         rep = json.load(r)
+    noter_cout(rep)
     res = json.loads(rep["choices"][0]["message"]["content"])
     return _valide(res.get("x"), res.get("y"))
 

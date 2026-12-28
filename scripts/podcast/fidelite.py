@@ -91,7 +91,9 @@ def _transcrire_openrouter(audio: str, cle: str) -> tuple[str, str]:
                                      headers={"Content-Type": "application/json", "Authorization": f"Bearer {cle}"})
         try:
             with urllib.request.urlopen(req, timeout=90) as r:
-                return json.loads(r.read())["choices"][0]["message"]["content"].strip(), MODELE_SECOURS
+                rep = json.loads(r.read())
+                print(f"[openrouter] appel — modèle {MODELE_SECOURS} · coût ≈ {(rep.get('usage') or {}).get('cost', '?')} $")
+                return rep["choices"][0]["message"]["content"].strip(), MODELE_SECOURS
         except Exception:  # noqa: BLE001
             if essai == 2:
                 raise
