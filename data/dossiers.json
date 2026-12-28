@@ -1295,6 +1295,25 @@
   "Présidentielle 2027": {
    "entrees": [
     {
+     "id": "vie-chere-eau-insecurite-au-programme-de-la-visite-de-teddy-",
+     "date": "2026-12-28",
+     "titre": "Teddy Riner tient son premier meeting de campagne présidentielle en Guadeloupe",
+     "en_clair": "Le champion de judo, candidat à l'Élysée, a présenté ses propositions sur l'eau, la vie chère et l'éducation devant plus de 400 personnes aux Abymes.",
+     "liens": [
+      {
+       "source": "France Info",
+       "url": "https://la1ere.franceinfo.fr/guadeloupe/vie-chere-eau-insecurite-au-programme-de-la-visite-de-teddy-riner-en-guadeloupe-ce-week-end-1770848.html#xtor=RSS-3-[lestitres]"
+      },
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/election-presidentielle-2027/article/2026/12/27/presidentielle-2027-teddy-riner-en-guadeloupe-pour-relancer-sa-campagne_6825757_6205049.html"
+      }
+     ],
+     "medias": 16,
+     "note": 4,
+     "edition": null
+    },
+    {
      "id": "l-attaque-americaine-a-cuba-fait-reagir-les-candidats-a-la-p",
      "date": "2026-12-28",
      "titre": "Cuba place son armée en alerte maximale après une frappe américaine",
@@ -1321,25 +1340,6 @@
       "date": "2026-11-25",
       "titre": "Retraites : le retour du dossier explosif dans la présidentielle 2027"
      }
-    },
-    {
-     "id": "vie-chere-eau-insecurite-au-programme-de-la-visite-de-teddy-",
-     "date": "2026-12-27",
-     "titre": "Teddy Riner tient son premier meeting de campagne présidentielle en Guadeloupe",
-     "en_clair": "À la peine dans les sondages, le judoka tente de balayer les critiques sur sa candidature à l'Élysée. Il espère récolter de nombreux parrainages dans son archipel d'origine.",
-     "liens": [
-      {
-       "source": "France Info",
-       "url": "https://la1ere.franceinfo.fr/guadeloupe/vie-chere-eau-insecurite-au-programme-de-la-visite-de-teddy-riner-en-guadeloupe-ce-week-end-1770848.html#xtor=RSS-3-[lestitres]"
-      },
-      {
-       "source": "Le Monde",
-       "url": "https://www.lemonde.fr/election-presidentielle-2027/article/2026/12/27/presidentielle-2027-teddy-riner-en-guadeloupe-pour-relancer-sa-campagne_6825757_6205049.html"
-      }
-     ],
-     "medias": 15,
-     "note": 4,
-     "edition": null
     },
     {
      "id": "presidentielle-2027-fran-ois-hollande-publie-une-video-de-v-",
@@ -2786,8 +2786,8 @@
     {
      "id": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba",
      "date": "2026-12-28",
-     "titre": "Cuba affirme ne représenter « aucune menace » pour les États-Unis après des frappes sur La Havane",
-     "en_clair": "Le gouvernement cubain réagit au bombardement du port de La Havane. Donald Trump a justifié cette attaque par la destruction d'un programme de drones et de missiles.",
+     "titre": "Donald Trump annonce une frappe américaine contre le programme de missiles et de drones de Cuba",
+     "en_clair": "Cette opération ciblée intervient après des mois de blocus pétrolier et de pression économique imposés par les États-Unis.",
      "liens": [
       {
        "source": "Japan Times",
@@ -2798,7 +2798,7 @@
        "url": "https://www.theguardian.com/world/2026/dec/28/cuba-attack-trump-administration"
       }
      ],
-     "medias": 53,
+     "medias": 57,
      "note": 5,
      "edition": null
     },
@@ -2822,21 +2822,55 @@
      "edition": null
     },
     {
-     "id": "trump-says-us-military-launched-precision-strike-against-cub",
+     "id": "frappes-americaines-a-cuba-de-melenchon-a-le-pen-en-passant-",
      "date": "2026-12-28",
-     "titre": "Donald Trump annonce une frappe de « précision » contre Cuba visant des drones et missiles",
-     "en_clair": "L'opération visait des drones et des missiles, sans troupes au sol. Donald Trump prévient que d'autres frappes suivront si Cuba riposte.",
+     "titre": "Donald Trump salue les frappes américaines à Cuba, qui nie toute arme offensive",
+     "en_clair": "Le président américain s'est exprimé depuis sa résidence en Floride après des bombardements nocturnes. La Havane assure ne détenir aucune arme visant le territoire américain.",
      "liens": [
       {
-       "source": "The Guardian",
-       "url": "https://www.theguardian.com/world/2026/dec/28/cuba-attack-trump-administration"
+       "source": "Libération",
+       "url": "https://www.liberation.fr/politique/frappes-americaines-a-cuba-de-melenchon-a-le-pen-une-attaque-unanimement-condamnee-20261228_5DBQJ5YBHJBPZJYOR7EOWUHRWY/"
       },
       {
-       "source": "New York Times",
-       "url": "https://www.nytimes.com/live/2026/12/28/world/cuba-us-strikes-attack-military"
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/international/article/2026/12/28/ce-que-l-on-sait-des-frappes-americaines-a-cuba_6826068_3210.html"
       }
      ],
-     "medias": 34,
+     "medias": 37,
+     "note": 5,
+     "edition": null
+    },
+    {
+     "id": "donald-trump-annonce-que-les-etats-unis-ont-mene-une-frappe-",
+     "date": "2026-12-28",
+     "titre": "Les États-Unis bombardent des installations militaires à Cuba et détruisent des drones",
+     "en_clair": "Donald Trump a qualifié l'opération de frappe de précision. Il menace le pays d'une riposte plus puissante en cas d'action offensive contre les États-Unis.",
+     "liens": [
+      {
+       "source": "BFM TV",
+       "url": "https://www.bfmtv.com/international/amerique-nord/etats-unis/donald-trump-annonce-que-les-etats-unis-ont-mene-une-frappe-de-precision-contre-cuba_AN-202612280099.html"
+      },
+      {
+       "source": "France 24",
+       "url": "https://www.france24.com/fr/vid%C3%A9o/20261228-cuba%E2%80%93%C3%A9tats-unis-jusqu-o%C3%B9-donald-trump-peut-il-aller"
+      }
+     ],
+     "medias": 12,
+     "note": 5,
+     "edition": null
+    },
+    {
+     "id": "suivez-en-direct-la-conference-de-presse-de-donald-trump-apr",
+     "date": "2026-12-28",
+     "titre": "Donald Trump justifie les frappes à Cuba et n'exclut pas de nouvelles attaques",
+     "en_clair": "L'armée américaine a détruit une installation militaire et un chantier naval dans le port de La Havane. Le président américain affirme que l'île servait de base à des opérations hostiles.",
+     "liens": [
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/international/live/2026/12/28/en-direct-cuba-les-etats-unis-veilleront-a-ce-que-l-amerique-ne-soit-jamais-menacee-dans-son-propre-hemisphere-affirme-donald-trump-apres-les-bombardements-americains-a-la-havane_6826037_3210.html"
+      }
+     ],
+     "medias": 11,
      "note": 5,
      "edition": null
     },
@@ -2853,6 +2887,25 @@
       {
        "source": "Bangkok Post (Thaïlande)",
        "url": "https://www.bangkokpost.com/world/3379289/us-lawmakers-warn-against-launching-cuba-military-action"
+      }
+     ],
+     "medias": 9,
+     "note": 5,
+     "edition": null
+    },
+    {
+     "id": "us-launches-precision-strike-against-cuba-as-it-happened",
+     "date": "2026-12-28",
+     "titre": "Les États-Unis frappent une base militaire à Cuba pour détruire des drones et des missiles",
+     "en_clair": "Le raid mené lundi matin a visé un chantier naval dans le port de La Havane. Le président cubain promet de défendre le pays tout en cherchant à éviter une escalade militaire.",
+     "liens": [
+      {
+       "source": "NPR",
+       "url": "https://www.npr.org/2026/12/28/nx-s1-6093249/trump-cuba-us-strike"
+      },
+      {
+       "source": "Rolling Stone",
+       "url": "https://www.rollingstone.com/politics/politics-news/donald-trump-cuba-precision-strike-port-of-havana-1235683954/"
       }
      ],
      "medias": 9,
@@ -2913,25 +2966,6 @@
      "edition": null
     },
     {
-     "id": "donald-trump-annonce-que-les-etats-unis-ont-mene-une-frappe-",
-     "date": "2026-12-28",
-     "titre": "Les États-Unis bombardent une usine de fabrication de drones à Cuba",
-     "en_clair": "Donald Trump a annoncé cette opération de précision lundi 28 décembre. Washington cherche ainsi à accroître la pression sur le gouvernement de l'île.",
-     "liens": [
-      {
-       "source": "BFM TV",
-       "url": "https://www.bfmtv.com/international/amerique-nord/etats-unis/donald-trump-annonce-que-les-etats-unis-ont-mene-une-frappe-de-precision-contre-cuba_AN-202612280099.html"
-      },
-      {
-       "source": "France 24",
-       "url": "https://www.france24.com/fr/vid%C3%A9o/20261228-cuba%E2%80%93%C3%A9tats-unis-jusqu-o%C3%B9-donald-trump-peut-il-aller"
-      }
-     ],
-     "medias": 7,
-     "note": 5,
-     "edition": null
-    },
-    {
      "id": "j-en-tremble-encore-ces-habitants-de-la-havane-racontent-les",
      "date": "2026-12-28",
      "titre": "Les États-Unis bombardent une installation militaire à La Havane",
@@ -2963,6 +2997,63 @@
       {
        "source": "Rappler (Philippines)",
        "url": "https://www.rappler.com/world/latin-america/cuba-president-reaction-us-strikes-december-28-2026/"
+      }
+     ],
+     "medias": 5,
+     "note": 5,
+     "edition": null
+    },
+    {
+     "id": "trump-u-s-strikes-in-cuba-a-complete-success-warns-of-furthe",
+     "date": "2026-12-28",
+     "titre": "Donald Trump menace Cuba d'une attaque dévastatrice en cas de riposte",
+     "en_clair": "Le président américain affirme que le programme d'armement cubain menaçait la sécurité des États-Unis. Il prévient que son pays est prêt à « aller jusqu'au bout » pour libérer Cuba.",
+     "liens": [
+      {
+       "source": "Haaretz (Israël)",
+       "url": "https://www.haaretz.com/us-news/2026-12-28/ty-article/trump-u-s-strikes-in-cuba-a-complete-success-warns-of-further-attacks/000001a2-bd13-dcd0-adbf-bd17a0cf0000"
+      },
+      {
+       "source": "NPR",
+       "url": "https://www.npr.org/2026/12/27/nx-s1-6093325/lawmakers-warn-trump-not-to-attack-cuba-as-us-flexes-its-muscle"
+      }
+     ],
+     "medias": 5,
+     "note": 5,
+     "edition": null
+    },
+    {
+     "id": "les-neuf-theatres-d-interventions-militaires-de-trump",
+     "date": "2026-12-28",
+     "titre": "Donald Trump ordonne une frappe contre un site militaire et un chantier naval à La Havane",
+     "en_clair": "Depuis sa résidence de Mar-a-Lago, le président américain prévient qu'une riposte cubaine déclencherait une attaque massive.",
+     "liens": [
+      {
+       "source": "Le Devoir (Québec)",
+       "url": "https://www.ledevoir.com/monde/1035071/neuf-theatres-interventions-militaires-trump"
+      },
+      {
+       "source": "Variety",
+       "url": "https://variety.com/2026/politics/global/trump-attacks-cuba-first-reactions-analysis-1236984927/"
+      }
+     ],
+     "medias": 5,
+     "note": 5,
+     "edition": null
+    },
+    {
+     "id": "donald-trump-tient-la-sa-nouvelle-bataille-estime-le-general",
+     "date": "2026-12-28",
+     "titre": "Les États-Unis bombardent un site de production de drones à La Havane",
+     "en_clair": "Donald Trump menace le régime cubain d'une nouvelle attaque dévastatrice en cas de riposte. Un ancien commandant de l'OTAN estime que le président américain ira plus loin.",
+     "liens": [
+      {
+       "source": "France Info",
+       "url": "https://www.franceinfo.fr/monde/cuba/donald-trump-tient-la-sa-nouvelle-bataille-estime-le-general-palomeros-apres-l-attaque-des-etats-unis-contre-cuba_8347037.html#xtor=RSS-3-%5Bmonde%5D"
+      },
+      {
+       "source": "20 Minutes",
+       "url": "https://www.20minutes.fr/monde/4272386-20261228-direct-cuba-explosions-havane-etats-unis-revendiquent-frappe?at_medium=display&at_campaign=149"
       }
      ],
      "medias": 5,
@@ -3008,6 +3099,25 @@
      "edition": null
     },
     {
+     "id": "respect-international-law-on-cuba-avoid-escalation-pm-s-offi",
+     "date": "2026-12-28",
+     "titre": "Frappes américaines à Cuba : l'Italie et le Royaume-Uni réclament le respect du droit international",
+     "en_clair": "Le bureau de la Première ministre italienne Giorgia Meloni a demandé d'éviter une escalade. Le Royaume-Uni a dit n'avoir pas été impliqué dans l'opération.",
+     "liens": [
+      {
+       "source": "ANSA (Italie, en anglais)",
+       "url": "https://www.ansa.it/english/news/world/2026/12/28/respect-international-law-on-cuba-avoid-escalation-pms-office_9572046f-f565-45ad-904e-fa5be9eea34a.html"
+      },
+      {
+       "source": "Straits Times",
+       "url": "https://www.straitstimes.com/world/europe/britain-voices-concern-over-us-strikes-on-cuba-urges-respect-for-international-law"
+      }
+     ],
+     "medias": 4,
+     "note": 5,
+     "edition": null
+    },
+    {
      "id": "les-etats-unis-lancent-une-frappe-de-precision-contre-cuba-l",
      "date": "2026-12-28",
      "titre": "L'armée américaine frappe des entrepôts de drones dans le port de La Havane",
@@ -3030,7 +3140,7 @@
      "id": "frappes-americaines-sur-cuba-le-quai-d-orsay-exprime-la-grav",
      "date": "2026-12-28",
      "titre": "Frappes américaines à Cuba : la France exprime sa « grave préoccupation »",
-     "en_clair": "Le ministère des Affaires étrangères rappelle son attachement au respect des règles internationales. Les échanges commerciaux entre Paris et La Havane se sont réduits ces dernières années.",
+     "en_clair": "Le ministère des Affaires étrangères rappelle son attachement au droit international. À Miami, des centaines de personnes ont célébré l'attaque dans les rues.",
      "liens": [
       {
        "source": "BFM TV",
@@ -3046,6 +3156,59 @@
      "edition": null
     },
     {
+     "id": "iran-russie-mexique-bresil-france-les-reactions-politiques-s",
+     "date": "2026-12-28",
+     "titre": "L'Iran, la Russie, le Mexique, le Brésil et la France dénoncent les frappes américaines à Cuba",
+     "en_clair": "Ces condamnations internationales surviennent après le bombardement d'installations militaires et navales ordonné par Donald Trump à La Havane.",
+     "liens": [
+      {
+       "source": "France Info",
+       "url": "https://www.franceinfo.fr/monde/cuba/iran-russie-mexique-bresil-france-les-reactions-politiques-se-succedent-apres-l-attaque-des-etats-unis-a-cuba_8347154.html#xtor=RSS-3-%5Bmonde%5D"
+      }
+     ],
+     "medias": 2,
+     "note": 5,
+     "edition": null
+    },
+    {
+     "id": "l-ambassadrice-de-cuba-en-france-denonce-l-agression-militai",
+     "date": "2026-12-28",
+     "titre": "L'ambassadrice de Cuba en France dénonce une « agression militaire » après des frappes américaines",
+     "en_clair": "Les États-Unis ont lancé des frappes sur La Havane, faisant un blessé. L'ambassadrice qualifie l'action d'illégale et craint une escalade après la menace américaine d'une attaque plus puissante.",
+     "liens": [
+      {
+       "source": "France 24",
+       "url": "https://www.france24.com/fr/vid%C3%A9o/20261228-l-ambassadrice-de-cuba-en-france-d%C3%A9nonce-l-agression-militaire-des-%C3%A9tats-unis"
+      },
+      {
+       "source": "France Info",
+       "url": "https://www.franceinfo.fr/monde/cuba/le-president-cubain-denonce-une-attaque-lache-des-etats-unis-et-avertit-que-ses-forces-armees-sont-pretes-a-repousser-toute-agression_8347118.html#xtor=RSS-3-%5Bmonde%5D"
+      }
+     ],
+     "medias": 2,
+     "note": 5,
+     "edition": null
+    },
+    {
+     "id": "etats-unis-trump-refuse-de-signer-les-contr-les-a-l-export-s",
+     "date": "2026-12-28",
+     "titre": "Trump refuse de signer la loi sur les puces électroniques mais la laisse entrer en vigueur",
+     "en_clair": "Le texte obligera les entreprises à tracer leurs composants pour empêcher la contrebande vers la Chine. Le président américain juge cette mesure inutile et nuisible aux relations bilatérales.",
+     "liens": [
+      {
+       "source": "South China Morning Post",
+       "url": "https://www.scmp.com/news/china/diplomacy/article/3379581/us-chip-bill-poised-test-china-ties-or-without-trumps-signature-analysts"
+      },
+      {
+       "source": "Japan Times",
+       "url": "https://www.japantimes.co.jp/business/2026/12/28/tech/trump-china-chips-bill-taiwan/"
+      }
+     ],
+     "medias": 20,
+     "note": 4,
+     "edition": null
+    },
+    {
      "id": "caricom-offers-to-mediate-between-cuba-and-the-us-amid-risin",
      "date": "2026-12-28",
      "titre": "Les pays des Caraïbes proposent leur médiation entre les États-Unis et Cuba",
@@ -3058,21 +3221,6 @@
       {
        "source": "Straits Times",
        "url": "https://www.straitstimes.com/world/united-states/explainer-what-to-know-about-rising-tensions-between-the-us-and-cuba"
-      }
-     ],
-     "medias": 7,
-     "note": 4,
-     "edition": null
-    },
-    {
-     "id": "frappes-americaines-a-cuba-de-melenchon-a-le-pen-en-passant-",
-     "date": "2026-12-28",
-     "titre": "Frappes américaines à Cuba : la classe politique française condamne unanimement l'attaque",
-     "en_clair": "De Jean-Luc Mélenchon à Marine Le Pen, aucun candidat à la présidentielle ne soutient l'opération. Le président Macron appelle à la retenue.",
-     "liens": [
-      {
-       "source": "Libération",
-       "url": "https://www.liberation.fr/politique/frappes-americaines-a-cuba-de-melenchon-a-le-pen-une-attaque-unanimement-condamnee-20261228_5DBQJ5YBHJBPZJYOR7EOWUHRWY/"
       }
      ],
      "medias": 7,
@@ -3099,6 +3247,44 @@
      "edition": null
     },
     {
+     "id": "trump-s-cuba-campaign-has-a-dominican-ally",
+     "date": "2026-12-28",
+     "titre": "La République dominicaine ouvre ses aéroports à l'armée américaine contre Cuba",
+     "en_clair": "Le président Luis Abinader a également expulsé les diplomates cubains de son territoire, qui pourrait servir de base arrière à l'armée américaine.",
+     "liens": [
+      {
+       "source": "Jacobin",
+       "url": "https://jacobin.com/2026/12/trump-dominican-republic-cuba-war"
+      },
+      {
+       "source": "Financial Times",
+       "url": "https://www.ft.com/content/ab3165d5-7e14-4d62-bdc1-68784546a44f?syn-25a6b1a6=1"
+      }
+     ],
+     "medias": 3,
+     "note": 4,
+     "edition": null
+    },
+    {
+     "id": "le-quartier-de-little-havana-a-miami-celebre-les-frappes-ame",
+     "date": "2026-12-28",
+     "titre": "À Miami, des centaines de personnes célèbrent les frappes américaines sur Cuba",
+     "en_clair": "Dans le quartier de Little Havana, les manifestants ont soutenu Donald Trump et réclamé la liberté pour leur pays d'origine. Le gouvernement cubain a condamné l'attaque.",
+     "liens": [
+      {
+       "source": "Euronews (fr)",
+       "url": "https://fr.euronews.com/video/2026/12/28/le-quartier-de-little-havana-a-miami-celebre-les-frappes-americaines-sur-cuba"
+      },
+      {
+       "source": "Euronews",
+       "url": "https://www.euronews.com/video/2026/12/28/crowds-in-miamis-little-havana-celebrate-us-military-strikes-on-cuba"
+      }
+     ],
+     "medias": 7,
+     "note": 3,
+     "edition": null
+    },
+    {
      "id": "conte-says-attack-on-cuba-illegal-govt-must-condemn-it-unequ",
      "date": "2026-12-28",
      "titre": "L'ancien premier ministre italien Giuseppe Conte juge illégale l'attaque américaine contre Cuba",
@@ -3107,6 +3293,21 @@
       {
        "source": "ANSA (Italie, en anglais)",
        "url": "https://www.ansa.it/english/news/politics/2026/12/28/conte-says-attack-on-cuba-illegal-govt-must-condemn-it-unequivocally_2f2b5831-deaf-4a61-9776-95512fea9119.html"
+      }
+     ],
+     "medias": 2,
+     "note": 3,
+     "edition": null
+    },
+    {
+     "id": "what-did-we-do-to-deserve-this-cubans-fear-what-will-come-ne",
+     "date": "2026-12-28",
+     "titre": "Les Cubains s'inquiètent de la suite après les frappes américaines à La Havane",
+     "en_clair": "Le gouvernement cubain a appelé à un rassemblement massif pour condamner les bombardements américains.",
+     "liens": [
+      {
+       "source": "Straits Times",
+       "url": "https://www.straitstimes.com/world/cubans-jolted-out-of-bed-by-us-military-strikes-on-havana-port"
       }
      ],
      "medias": 2,
@@ -3128,7 +3329,7 @@
        "url": "https://www.thehindu.com/news/international/shooting-at-gurdwara-in-california-one-arrested/article71864024.ece"
       }
      ],
-     "medias": 4,
+     "medias": 7,
      "note": 2,
      "edition": null
     },
@@ -5051,6 +5252,25 @@
   "Asie": {
    "entrees": [
     {
+     "id": "au-bangladesh-la-tentative-de-retour-avortee-de-sheikh-hasin",
+     "date": "2026-12-28",
+     "titre": "L'ex-première ministre du Bangladesh promet de retenter son retour d'exil",
+     "en_clair": "Condamnée à mort dans son pays, Sheikh Hasina a 79 ans. Elle maintient son intention de revenir après l'échec d'une première tentative.",
+     "liens": [
+      {
+       "source": "BBC News",
+       "url": "https://www.bbc.co.uk/news/articles/cm755z9y31plo?at_medium=RSS&at_campaign=rss"
+      },
+      {
+       "source": "France Info",
+       "url": "https://www.franceinfo.fr/monde/bangladesh/l-ex-premiere-ministre-bangladaise-dit-s-etre-vue-refuser-l-entree-dans-le-pays_8346821.html#xtor=RSS-3-%5Bmonde%5D"
+      }
+     ],
+     "medias": 20,
+     "note": 4,
+     "edition": null
+    },
+    {
      "id": "ousted-pm-hasina-faces-arrest-if-she-returns-bangladesh-pros",
      "date": "2026-12-28",
      "titre": "Bangladesh : un policier tué par balle avant le retour de l'ex-première ministre Sheikh Hasina",
@@ -5066,25 +5286,6 @@
       }
      ],
      "medias": 19,
-     "note": 4,
-     "edition": null
-    },
-    {
-     "id": "l-ex-premiere-ministre-bangladaise-sheikh-hasina-dit-s-etre-",
-     "date": "2026-12-28",
-     "titre": "L'ex-Première ministre bangladaise Sheikh Hasina, condamnée à mort, dit s'être vu refuser l'entrée au pays",
-     "en_clair": "L'ancienne dirigeante de 79 ans s'est présentée à un poste-frontière. Elle s'était exilée en Inde après le renversement de son gouvernement par un soulèvement mené par des étudiants en août 2024.",
-     "liens": [
-      {
-       "source": "France Info",
-       "url": "https://www.franceinfo.fr/monde/bangladesh/l-ex-premiere-ministre-bangladaise-dit-s-etre-vue-refuser-l-entree-dans-le-pays_8346821.html#xtor=RSS-3-%5Bmonde%5D"
-      },
-      {
-       "source": "Le Monde",
-       "url": "https://www.lemonde.fr/international/article/2026/12/28/bangladesh-sheikh-hasina-ancienne-premiere-ministre-exilee-en-inde-declare-vouloir-rentrer-dans-son-pays-pour-retablir-la-democratie_6826039_3210.html"
-      }
-     ],
-     "medias": 18,
      "note": 4,
      "edition": null
     },
@@ -5105,6 +5306,36 @@
      ],
      "medias": 6,
      "note": 2,
+     "edition": null
+    },
+    {
+     "id": "linking-imaging-data-of-lab-grown-3d-tissues-with-their-mech",
+     "date": "2026-12-28",
+     "titre": "Des chercheurs japonais créent une méthode pour lier images et propriétés mécaniques de tissus 3D",
+     "en_clair": "Les données d'imagerie de tissus cultivés en laboratoire sont souvent inexploitées. La méthode relie ces images aux propriétés mécaniques des tissus.",
+     "liens": [
+      {
+       "source": "Phys.org",
+       "url": "https://phys.org/news/2026-12-linking-imaging-lab-grown-3d.html"
+      }
+     ],
+     "medias": 1,
+     "note": 1,
+     "edition": null
+    },
+    {
+     "id": "a-lipid-in-the-cell-membrane-speeds-up-a-receptor-that-helps",
+     "date": "2026-12-28",
+     "titre": "Un lipide accélère un récepteur qui calme les neurones, selon des chercheurs japonais",
+     "en_clair": "Des scientifiques de l'université d'Osaka ont découvert qu'un lipide de la membrane cellulaire active un récepteur du GABA, un messager chimique inhibiteur. Cette découverte pourrait améliorer la compréhension du fonctionnement du cerveau.",
+     "liens": [
+      {
+       "source": "Phys.org",
+       "url": "https://phys.org/news/2026-12-lipid-cell-membrane-receptor-quiet.html"
+      }
+     ],
+     "medias": 1,
+     "note": 1,
      "edition": null
     },
     {
@@ -7378,7 +7609,7 @@
        "url": "https://www.aljazeera.com/economy/2026/12/28/singapore-charges-megaspeed-with-illegally-transferring-nvidia-chips?traffic_source=rss"
       }
      ],
-     "medias": 19,
+     "medias": 20,
      "note": 4,
      "edition": null
     },
@@ -9239,6 +9470,25 @@
   "Cybersécurité": {
    "entrees": [
     {
+     "id": "cryptographie-google-interdit-a-gemini-de-s-attaquer-au-chif",
+     "date": "2026-12-28",
+     "titre": "Google empêche ses modèles Gemini de casser le chiffrement qui protège Internet",
+     "en_clair": "L'entreprise a installé des filtres sur ses modèles Carbon et Neon pour bloquer les demandes visant à affaiblir la cryptographie. Les travaux défensifs, l'enseignement et les mathématiques restent autorisés.",
+     "liens": [
+      {
+       "source": "Clubic",
+       "url": "https://www.clubic.com/actualite-645874-cryptographie-google-interdit-a-gemini-de-s-attaquer-au-chiffrement-le-plus-repandu.html"
+      },
+      {
+       "source": "BFM TV",
+       "url": "https://www.bfmtv.com/tech/cybersecurite/face-a-la-menace-de-l-ia-pour-les-protocoles-de-chiffrement-google-met-en-place-des-garde-fous-pour-empecher-gemini-de-s-attaquer-a-ces-protections-d-internet_AV-202612280388.html"
+      }
+     ],
+     "medias": 4,
+     "note": 2,
+     "edition": null
+    },
+    {
      "id": "hackers-exploit-coinbase-deposit-processing-bug-to-steal-cor",
      "date": "2026-12-27",
      "titre": "Coinbase : des pirates exploitent un bug pour voler de l'argent de l'entreprise",
@@ -10277,8 +10527,8 @@
     {
      "id": "l-engin-volant-abattu-en-finlande-etait-bien-un-missile-russ",
      "date": "2026-12-28",
-     "titre": "L'armée finlandaise a abattu un missile de croisière russe qui se dirigeait vers un dépôt d'armes",
-     "en_clair": "Des avions de chasse ont intercepté l'engin chargé d'explosifs. Le président Alexander Stubb estime qu'il s'agit d'un débordement de la guerre en Ukraine, sans attaque ciblée contre la Finlande.",
+     "titre": "Vladimir Poutine admet qu'un missile russe est entré par erreur en Finlande",
+     "en_clair": "Le dirigeant russe a appelé son homologue Alexander Stubb pour lui expliquer cette défaillance. Le projectile avait été abattu le 23 décembre dans l'espace aérien finlandais.",
      "liens": [
       {
        "source": "New York Times",
@@ -10289,7 +10539,7 @@
        "url": "https://www.washingtonpost.com/world/2026/12/26/apparent-russian-missile-was-flying-toward-arms-depot-finland-military-says/"
       }
      ],
-     "medias": 14,
+     "medias": 18,
      "note": 4,
      "edition": null
     },
@@ -10343,6 +10593,44 @@
       }
      ],
      "medias": 9,
+     "note": 4,
+     "edition": null
+    },
+    {
+     "id": "slovak-pm-fico-meets-putin-in-kremlin-calls-for-more-ceasefi",
+     "date": "2026-12-28",
+     "titre": "Le Premier ministre slovaque rencontre Poutine au Kremlin",
+     "en_clair": "Robert Fico a demandé des cessez-le-feu plus fréquents et des échanges de prisonniers en Ukraine. La Slovaquie, dépendante de l'énergie russe, conteste l'interdiction du gaz d'ici fin 2027.",
+     "liens": [
+      {
+       "source": "Straits Times",
+       "url": "https://www.straitstimes.com/world/europe/slovak-pm-fico-putin-discuss-ukraine-and-energy-supplies-at-informal-kremlin-talks"
+      },
+      {
+       "source": "Euronews",
+       "url": "https://www.euronews.com/2026/12/28/slovak-pm-fico-criticises-eu-sanctions-as-he-meets-putin-in-moscow"
+      }
+     ],
+     "medias": 4,
+     "note": 4,
+     "edition": null
+    },
+    {
+     "id": "a-kaliningrad-la-russie-se-dote-d-un-radar-pour-surveiller-l",
+     "date": "2026-12-28",
+     "titre": "La Russie installe un radar à Kaliningrad capable de surveiller l'espace aérien jusqu'en France",
+     "en_clair": "L'équipement est installé dans ce territoire russe coincé entre la Lituanie et la Pologne, devenu une base militaire stratégique.",
+     "liens": [
+      {
+       "source": "Le Figaro",
+       "url": "https://www.lefigaro.fr/international/a-kaliningrad-la-russie-se-dote-d-un-radar-pour-surveiller-l-europe-20261228"
+      },
+      {
+       "source": "Challenges",
+       "url": "https://www.challenges.fr/economie/un-radar-russe-surpuissant-permettant-de-surveiller-toute-la-france-et-leurope_647817"
+      }
+     ],
+     "medias": 2,
      "note": 4,
      "edition": null
     },
@@ -10463,8 +10751,8 @@
     {
      "id": "2026-the-deadliest-year-for-russian-soldiers",
      "date": "2026-12-27",
-     "titre": "Guerre en Ukraine : 2026 est l'année la plus meurtrière pour les soldats russes",
-     "en_clair": "Les pertes militaires russes dépassent celles de toutes les années précédentes du conflit. Côté ukrainien, 2026 est aussi l'année la plus meurtrière pour les civils depuis 2022.",
+     "titre": "Guerre en Ukraine : 2026 devient l'année la plus meurtrière pour les soldats russes",
+     "en_clair": "L'armée russe enregistre un record de pertes militaires. Côté ukrainien, le nombre de civils tués atteint son plus haut niveau depuis 2022.",
      "liens": [
       {
        "source": "Asia Times",
@@ -13261,8 +13549,8 @@
     {
      "id": "at-least-6-killed-as-boat-capsizes-off-ecuador-s-coast-as-he",
      "date": "2026-12-28",
-     "titre": "Équateur : au moins six morts dans le naufrage d'un bateau, les pluies liées à El Niño s'abattent sur la région",
-     "en_clair": "Trois personnes sont portées disparues. Les inondations et glissements de terrain liés au phénomène El Niño ont déjà fait 17 morts dans le pays.",
+     "titre": "Au moins six morts dans un naufrage en Équateur lié aux pluies d'El Niño",
+     "en_clair": "Trois personnes sont portées disparues. Les inondations et glissements de terrain liés à El Niño ont déjà fait 17 morts dans le pays.",
      "liens": [
       {
        "source": "Straits Times",
@@ -14174,6 +14462,25 @@
      ],
      "medias": 2,
      "note": 2,
+     "edition": null
+    },
+    {
+     "id": "transferts-top-14-un-double-champion-du-monde-a-paris-la-pis",
+     "date": "2026-12-28",
+     "titre": "Rugby : le transfert du double champion du monde sud-africain RG Snyman au Stade français est dans l'impasse",
+     "en_clair": "Le joueur sud-africain, double champion du monde, évolue actuellement au Leinster. Son arrivée dans le club parisien semble compromise.",
+     "liens": [
+      {
+       "source": "Rugbyrama",
+       "url": "https://www.rugbyrama.fr/2026/12/28/transferts-top-14-un-double-champion-du-monde-a-paris-la-piste-rg-snyman-leinster-au-stade-francais-est-dans-limpasse-13721959.php"
+      },
+      {
+       "source": "France Info",
+       "url": "https://www.franceinfo.fr/monde/italie/la-france-championne-du-monde-des-ronds-points_8347256.html#xtor=RSS-3-%5Bmonde%5D"
+      }
+     ],
+     "medias": 2,
+     "note": 1,
      "edition": null
     },
     {

@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "73e31c994887b7ee021fa48aebdc548017121f8fe85ad01eb1333fba97765172"
+    "md_sha256": "4989e713e8ed6e81878c4ea33b450abcb4f2c95884f289d215ac1b12a340eac0"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,106 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-la-denonciation-cubaine-des-frappes-americaines",
+          "titre": "La dénonciation cubaine des frappes américaines peut-elle mobiliser la communauté internationale ?",
+          "question": "La dénonciation par Cuba des frappes américaines du 28 décembre 2026 comme 'agression militaire' peut-elle mobiliser la communauté internationale pour une médiation ou des sanctions d'ici fin 2027 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 28 décembre 2026, l'ambassadrice de Cuba en France, Yurielkys Sarduy-Martinez, a qualifié les frappes américaines d''agression militaire' illégale et a appelé la communauté internationale à agir. Le président cubain a dénoncé une attaque 'lâche' et averti que les forces armées sont prêtes à repousser toute agression. Une personne a été blessée dans les frappes.",
+          "rationnel": "La question : la dénonciation par Cuba des frappes américaines du 28 décembre 2026 comme 'agression militaire' peut-elle mobiliser la communauté internationale pour une médiation ou des sanctions d'ici fin 2027 ? L'issue est ouverte car Cuba appelle à la solidarité internationale, mais son isolement diplomatique et économique limite son influence. L'enjeu pour un lecteur français est la défense du droit international et la protection des petits États face aux grandes puissances.",
+          "angle": null,
+          "a_verifier": "Vérifier les déclarations officielles de l'ambassadrice et du président cubain. Recouper les positions des autres pays membres de l'ONU. Confirmer l'état des négociations à l'ONU.",
+          "mots_cles": [
+            "Cuba",
+            "ambassadrice",
+            "France",
+            "agression",
+            "États-Unis",
+            "droit international",
+            "solidarité",
+            "frappes"
+          ],
+          "scenarios": {
+            "favorable": "La mobilisation diplomatique de Cuba, soutenue par des pays comme la France et le Mexique, aboutit à une médiation de l'ONU ou de la CARICOM d'ici mi-2027, avec un cessez-le-feu et des négociations.",
+            "stable": "Les appels de Cuba restent sans écho concret : la communauté internationale exprime sa préoccupation mais n'agit pas, et la situation reste tendue sans escalade ni résolution jusqu'à fin 2027.",
+            "degrade": "L'isolement de Cuba s'aggrave : les États-Unis intensifient les sanctions et les menaces, et la communauté internationale ne parvient pas à s'unir, laissant Cuba sans soutien efficace face à une nouvelle agression."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "France Info — Le président cubain dénonce une attaque \"lâche\" des Etats-Unis et avertit que ses forces armées sont \"prêtes à repousser toute agression\"",
+              "url": "https://www.franceinfo.fr/monde/cuba/le-president-cubain-denonce-une-attaque-lache-des-etats-unis-et-avertit-que-ses-forces-armees-sont-pretes-a-repousser-toute-agression_8347118.html#xtor=RSS-3-%5Bmonde%5D"
+            },
+            {
+              "titre": "France 24 — Cuba : l'ambassadrice de Cuba en France dénonce une agression militaire",
+              "url": "https://www.france24.com/fr/vid%C3%A9o/20261228-cuba-l-ambassadrice-de-cuba-en-france-d%C3%A9nonce-une-agression-militaire"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-28 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : France 24, France Info. Pays : FR. Registre de veille : geopolitique. Score de priorité 46/100 (rang 1004). Titre d'origine : « L'ambassadrice de Cuba en France dénonce l'agression militaire des États-Unis ». Articles de départ : https://www.franceinfo.fr/monde/cuba/le-president-cubain-denonce-une-attaque-lache-des-etats-unis-et-avertit-que-ses-forces-armees-sont-pretes-a-repousser-toute-agression_8347118.html#xtor=RSS-3-%5Bmonde%5D | https://www.france24.com/fr/vid%C3%A9o/20261228-cuba-l-ambassadrice-de-cuba-en-france-d%C3%A9nonce-une-agression-militaire. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-28",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-trump-justifie-la-frappe-sur-cuba-par-une",
+          "titre": "Trump justifie la frappe sur Cuba par une accumulation d'armes : quel avenir pour l'île ?",
+          "question": "Après la frappe américaine du 28 décembre 2026 ciblant une accumulation d'armes à Cuba, l'île va-t-elle subir de nouvelles attaques, négocier un désarmement, ou résister militairement d'ici 2027 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 28 décembre 2026, Donald Trump a annoncé une frappe de précision contre une installation militaire à Cuba, visant une grande accumulation d'armes, notamment des drones et missiles. Trump a déclaré au New York Times qu'il avait fallu 'détruire' ces armes. Cuba a démenti et dénoncé une agression. La communauté internationale a condamné l'attaque.",
+          "rationnel": "La question : après la frappe américaine du 28 décembre 2026 ciblant une accumulation d'armes à Cuba, l'île va-t-elle subir de nouvelles attaques, négocier un désarmement, ou résister militairement d'ici 2027 ? L'issue est ouverte car Trump menace de nouvelles frappes et Cuba nie posséder des armes offensives, tandis que des médiations sont proposées. L'enjeu pour un lecteur français est la stabilité régionale et les risques de guerre.",
+          "angle": null,
+          "a_verifier": "Vérifier les preuves de l'accumulation d'armes, les capacités de défense cubaines, les initiatives de médiation.",
+          "mots_cles": [
+            "Trump",
+            "Cuba",
+            "accumulation d'armes",
+            "frappe",
+            "drones",
+            "missiles",
+            "désarmement",
+            "résistance"
+          ],
+          "scenarios": {
+            "favorable": "Cuba accepte une inspection internationale et un désarmement, conduisant à une levée partielle des sanctions et à une normalisation.",
+            "stable": "Cuba maintient sa position, les États-Unis imposent de nouvelles sanctions, et la situation reste tendue sans nouveau conflit.",
+            "degrade": "Cuba riposte militairement, provoquant une escalade avec de nouvelles frappes américaines et un conflit ouvert."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Euronews — Trump says Cuba has been a base for 'foreign powers' after US strikes on Havana",
+              "url": "https://www.euronews.com/2026/12/28/trump-says-cuba-has-been-a-base-for-foreign-powers-following-strikes-on-havana"
+            },
+            {
+              "titre": "New York Times — Cuba Strike Is Trump’s Latest Western Hemisphere Power Play",
+              "url": "https://www.nytimes.com/2026/12/28/world/americas/cuba-us-strike-trump-western-hemisphere.html"
+            },
+            {
+              "titre": "Deutsche Welle — Trump says US military launched strike on Cuba",
+              "url": "https://www.dw.com/en/trump-says-us-military-launched-strike-on-cuba/a-80303103?maca=en-rss-en-all-1573-rdf"
+            },
+            {
+              "titre": "South China Morning Post — Trump’s Cuba strikes trigger global backlash",
+              "url": "https://www.scmp.com/news/us/diplomacy/article/3379596/trumps-cuba-strikes-trigger-global-backlash"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-28 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 10 média(s) : Dawn, Deutsche Welle, Euractiv, Euronews, Hindustan Times, Korea Times, NDTV, New York Times. Pays : CA, DE, EU, HK, IN, KR, PK, US. Registre de veille : geopolitique. Score de priorité 73/100 (rang 16). Titre d'origine : « Trump Says U.S. Strike on Cuba Targeted ‘Large Accumulation’ of Weapons ». Articles de départ : https://www.euronews.com/2026/12/28/trump-says-cuba-has-been-a-base-for-foreign-powers-following-strikes-on-havana | https://www.nytimes.com/2026/12/28/world/americas/cuba-us-strike-trump-western-hemisphere.html | https://www.dw.com/en/trump-says-us-military-launched-strike-on-cuba/a-80303103?maca=en-rss-en-all-1573-rdf | https://www.scmp.com/news/us/diplomacy/article/3379596/trumps-cuba-strikes-trigger-global-backlash. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-28",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",

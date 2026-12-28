@@ -739,7 +739,7 @@
    "variation": -3
   },
   "2026-12-26": {
-   "score": 26,
+   "score": 27,
    "etiquette": "Inquiétant",
    "nb": 33,
    "cote": "off",
@@ -749,7 +749,7 @@
      "titre": "Tchad : 56 militaires tués lors d'une attaque de Boko Haram, Emmanuel Macron dénonce un acte de « terrorisme »",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 16
+     "part": 15
     },
     {
      "id": "at-least-20-dead-as-nigeria-suffers-second-christmas-crush-i",
@@ -781,13 +781,13 @@
    "inquietent": 16,
    "rassurent": 2,
    "temps": [
-    7,
-    9,
+    6,
+    10,
     15,
     2,
     0
    ],
-   "variation": -12
+   "variation": -11
   },
   "2026-12-27": {
    "score": 29,
@@ -838,56 +838,56 @@
     2,
     0
    ],
-   "variation": 3
+   "variation": 2
   },
   "2026-12-28": {
    "score": 24,
    "etiquette": "Inquiétant",
-   "nb": 71,
+   "nb": 85,
    "cote": "off",
    "facteurs": [
     {
-     "id": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba",
-     "titre": "Cuba affirme ne représenter « aucune menace » pour les États-Unis après des frappes sur La Havane",
+     "id": "frappes-americaines-a-cuba-de-melenchon-a-le-pen-en-passant-",
+     "titre": "Donald Trump salue les frappes américaines à Cuba, qui nie toute arme offensive",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 5
-    },
-    {
-     "id": "trump-says-us-military-launched-precision-strike-against-cub",
-     "titre": "Donald Trump annonce une frappe de « précision » contre Cuba visant des drones et missiles",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 5
+     "part": 4
     },
     {
      "id": "radomir-sai-i-le-nationaliste-orthodoxe-porte-a-la-presidenc",
-     "titre": "Serbie : le candidat des étudiants, Radomir Saicic, élu président avec 84,75 % des voix",
-     "sens": "n",
+     "titre": "En Serbie, le professeur de chimie Radomir Saicic remporte l'élection présidentielle",
+     "sens": "off",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 4
+    },
+    {
+     "id": "caricom-offers-to-mediate-between-cuba-and-the-us-amid-risin",
+     "titre": "Les pays des Caraïbes proposent leur médiation entre les États-Unis et Cuba",
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "part": 1
     }
    ],
    "cotes": {
     "off": [
-     "Cuba affirme ne représenter « aucune menace » pour les États-Unis après des frappes sur La Havane",
-     "Donald Trump annonce une frappe de « précision » contre Cuba visant des drones et missiles",
-     "Une frappe israélienne tue le chef militaire du Hezbollah près de Beyrouth"
+     "Donald Trump salue les frappes américaines à Cuba, qui nie toute arme offensive",
+     "En Serbie, le professeur de chimie Radomir Saicic remporte l'élection présidentielle",
+     "Donald Trump annonce une frappe américaine contre le programme de missiles et de drones de Cuba"
     ],
     "on": [
      "Les pays des Caraïbes proposent leur médiation entre les États-Unis et Cuba",
-     "Les premières boîtes de paracétamol fabriqué en France arriveront en pharmacie en juillet 2027",
-     "Une loi inscrit le plan d'adaptation au climat dans le code de l'environnement"
+     "Google empêche ses modèles Gemini de casser le chiffrement qui protège Internet",
+     "Les premières boîtes de paracétamol fabriqué en France arriveront en pharmacie en juillet 2027"
     ]
    },
    "sur": 10,
-   "inquietent": 53,
-   "rassurent": 7,
+   "inquietent": 63,
+   "rassurent": 9,
    "temps": [
-    27,
-    26,
-    11,
-    7,
+    29,
+    34,
+    13,
+    9,
     0
    ],
    "variation": -5
