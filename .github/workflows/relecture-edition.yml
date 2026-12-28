@@ -1,6 +1,6 @@
 name: Relecture de l'édition par Claude
 
-# Décision du propriétaire, 28 décembre 2026 : OpenRouter écrit, Claude vérifie, sur son forfait (docs/relecture-edition.md).
+# Décision du propriétaire, 28 décembre 2026 : Claude écrit (redaction_claude.py) et relit, sur son forfait (docs/relecture-edition.md).
 # Le jeton (claude setup-token) n'est donné qu'à l'étape de relecture. Le dépôt est public : ne rien afficher de son compte.
 on:
   workflow_run:
