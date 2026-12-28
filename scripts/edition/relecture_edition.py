@@ -48,7 +48,7 @@ def en_texte(page: str) -> str:
     return "\n".join(l for l in (re.sub(r"\s+", " ", x).strip() for x in page.split("\n")) if l)
 
 
-def edition(contenu: dict) -> str:
+def edition(contenu: dict, brut: bool = False) -> str:
     """Tout ce qui sera imprimé, champ par champ, avec son adresse dans le fichier (pour corriger au bon endroit)."""
     lignes = []
 
@@ -61,7 +61,7 @@ def edition(contenu: dict) -> str:
             for i, v in enumerate(o):
                 voir(v, f"{chemin}[{i}]")
         elif isinstance(o, (str, int, float)) and str(o).strip():
-            lignes.append(f"{chemin} = {en_texte(str(o))}")
+            lignes.append(f"{chemin} = {o if brut else en_texte(str(o))}")
     voir(contenu, "")
     return "\n".join(lignes)
 
@@ -90,18 +90,19 @@ def proches(titre: str, donnees: dict, maxi: int = 15) -> list[str]:
     return [t for _, _, t in sorted(trouve, key=lambda x: x[:2], reverse=True)[:maxi]]
 
 
-def main() -> int:
+def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--brut", action="store_true", help="texte exact des champs, balises comprises")
     ap.add_argument("--date", default=str(dt.datetime.now(PARIS).date() + dt.timedelta(days=1)))
     ap.add_argument("--forfait", nargs=2, metavar=("SEMAINE", "TRANCHE"), type=float)
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
     if a.forfait:
         oui, raison = peut_relire(*a.forfait, dt.datetime.now(PARIS))
         print("RELIRE" if oui else "NE PAS RELIRE", ":", raison)
         return 0
     contenu = json.loads((ROOT / "editorial-previews" / f"{a.date}.content.json").read_text(encoding="utf-8"))
     brief = json.loads((ROOT / "editorial-briefs" / f"{a.date}.json").read_text(encoding="utf-8"))
-    print(f"=== ÉDITION DU {a.date}\n{edition(contenu)}")
+    print(f"=== ÉDITION DU {a.date}\n{edition(contenu, a.brut)}")
     actu = ROOT / "data" / "actualite.json"
     if actu.exists():
         print("\n=== NOUVELLES RÉCENTES PROCHES DU SUJET")
