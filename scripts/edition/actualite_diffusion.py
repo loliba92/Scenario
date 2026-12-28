@@ -23,6 +23,7 @@ from xml.sax.saxutils import escape
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import actualite as a  # noqa: E402
 import decryptage_publication  # noqa: E402
+from build_html import mots_entiers  # noqa: E402
 
 ROOT = a.ROOT
 INDEX = ROOT / "index.html"
@@ -122,7 +123,7 @@ def _carte_article(d: dict) -> str:
     slug = next((s for s, nom in a.DOMAINES.items() if nom == d.get("domaine") or s == d.get("domaine")), "international")
     return (f'<li><a href="{a.e(d["chemin"])}"><figure class="nw-fig"><img src="{a.e(d["image"])}" alt="" loading="lazy" decoding="async">'
             f'<figcaption>Photo : {a.e(d["credit"])} / Pexels</figcaption></figure>'
-            f'<span class="ach-tag">{a.e(a.DOMAINES[slug])}</span><span class="ach-titre">{a.typo(d["titre"])}</span>'
+            f'<span class="ach-tag">{a.e(a.DOMAINES[slug])}</span><span class="ach-titre">{mots_entiers(a.typo(d["titre"]))}</span>'
             f'<span class="ach-resume">{a.typo(d["chapeau"])}</span><span class="ach-dec"><span class="suite">Lire notre décryptage</span></span></a></li>')
 
 
@@ -169,7 +170,7 @@ def bloc_accueil(donnees: dict) -> str:
             lis.append(
                 f'<li><a href="actualite.html#n-{a.e(it["id"])}">{fig}'
                 f'<span class="ach-tag">{a.e(a.nom_domaine(it))}</span>'
-                f'<span class="ach-titre">{a.typo(it.get("titre_fr") or it["titre"])}</span>'
+                f'<span class="ach-titre">{mots_entiers(a.typo(it.get("titre_fr") or it["titre"]))}</span>'
                 f'<span class="ach-resume">{a.typo(it["en_clair"])}</span>'
                 + (f'<span class="ach-sc{" sc-" + sp[0] if sp else ""}">{a.e(marque)}</span>' if marque else "") + "</a>"
                 + (f'<a class="ach-dl suite" href="{a.e(notre["chemin"])}">Lire notre décryptage</a>' if notre else "") + "</li>")
@@ -177,8 +178,8 @@ def bloc_accueil(donnees: dict) -> str:
         if du_jour:                                  # notre article du jour n'est pas parmi les trois : il prend la dernière place
             lis[-1] = _carte_article(du_jour)
         return (f'{START}\n<section class="ac-home" id="actualite-accueil" aria-labelledby="t-ac"><div class="wrap">\n'
-                '<h2 id="t-ac">L’actualité</h2>\n'
-                f'<ol class="ach-liste">{"".join(lis)}</ol>\n<a class="suite" href="actualite.html">Toute l’actualité</a>\n</div></section>\n{JS_PHOTOS}\n{a.JS_CADRAGE}\n{END}')
+                '<div class="bloc-tete"><h2 id="t-ac">L’actualité</h2><a class="suite" href="actualite.html" aria-label="Tout voir : L’actualité">Tout voir</a></div>\n'
+                f'<ol class="ach-liste">{"".join(lis)}</ol>\n</div></section>\n{JS_PHOTOS}\n{a.JS_CADRAGE}\n{END}')
     except Exception as err:  # noqa: BLE001 — l'accueil ne doit jamais dépendre de ce bloc
         print(f"[actualite] encadré d'accueil ignoré : {err}", file=sys.stderr)
         return ""
