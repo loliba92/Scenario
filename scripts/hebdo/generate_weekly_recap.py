@@ -237,7 +237,7 @@ def read_edition(d, write_missing_fragment=True):
     # hors du contexte visuel de la jauge.
     essentiel_ps = [
         p.get_text(" ", strip=True)
-        for p in soup.select(".essentiel-box p.essentiel-text")
+        for p in soup.select(".essentiel-box p.essentiel-text, .delta-france p.essentiel-text")
         if "delta-text" not in (p.get("class") or [])
     ]
     if not essentiel_ps:
