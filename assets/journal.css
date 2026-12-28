@@ -49,7 +49,7 @@ nav.topnav .wrap>a[aria-current]{box-shadow:inset 0 -3px var(--trait)}
 .hs-une::after{content:"";position:absolute;inset:auto 20px 0;border-bottom:1px solid var(--encre)}
 .hs-img img{aspect-ratio:16/9;margin-bottom:14px}
 .hs-titre{font-weight:800;font-size:clamp(36px,11vw,43px);line-height:1;letter-spacing:-.2px;margin-bottom:10px;overflow-wrap:break-word}
-.hs-q{font-size:clamp(17px,4.6vw,18px);line-height:1.38}
+.hs-q{font-size:clamp(17px,4.6vw,18px);line-height:1.38}.hs-ech{color:var(--gris)}
 .eventail{display:block;width:100%;margin:12px 0 4px}
 .eventail path{fill:none;stroke-width:1.7;stroke:var(--autre)}
 .eventail .ev-r{stroke:var(--trait)}

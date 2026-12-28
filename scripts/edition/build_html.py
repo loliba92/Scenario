@@ -33,6 +33,7 @@ import unicodedata
 import re
 import sys
 from datetime import date, datetime, timedelta
+import json
 from pathlib import Path
 
 from bs4 import BeautifulSoup
@@ -1076,6 +1077,14 @@ def extract_reponse(text):
     return {"mot": m.group(1), "pct": int(m.group(2))} if m else None
 
 
+def question_courte(repo_root, edition_id):
+    """La question courte de l'accueil, écrite par question_accueil.py ; None si elle n'existe pas."""
+    try:
+        return json.loads((Path(repo_root) / "data" / "questions-accueil.json").read_text(encoding="utf-8")).get(edition_id)
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
 def build_archive_entry(repo_root, edition_id, path, image_path_prefix="", domain_translator=None):
     """Construit une entrée {"edition_id", "date_str", "title", "image_url",
     "domain", "question"} pour UN fichier d'archive déjà connu — factorisé hors de
@@ -1115,7 +1124,8 @@ def build_archive_entry(repo_root, edition_id, path, image_path_prefix="", domai
         else f"{image_path_prefix}assets/social/og-image-v2.png"
     )
     return {"edition_id": edition_id, "date_str": date_str, "title": title, "image_url": image_url,
-            "domain": domain, "question": question, "problematique": extract_problematique(text), "reponse": extract_reponse(text), "scenarios": extract_scenarios(text)}
+            "domain": domain, "question": question, "problematique": extract_problematique(text), "reponse": extract_reponse(text), "scenarios": extract_scenarios(text),
+            "courte": question_courte(repo_root, edition_id)}
 
 
 _CARTE_SCENARIO = re.compile(r'<article class="card" data-kind="(favorable|stable|degrade)">.*?<div class="gauge-num">(\d{1,3})%</div>.*?<h3>(.*?)</h3>', re.S)
@@ -1446,14 +1456,19 @@ def build_dernier_scenario(article, theme_link_base=None):
     (28 décembre 2026). Garde la balise <section class="featured-article"> : les encadrés de l'accueil s'y repèrent."""
     lien = f'archives/{article.get("edition_id", article["date_str"])}.html'
     q, r = article.get("problematique"), article.get("reponse")
-    question = f'\n      <p class="hs-q">{mots_entiers(fr_typo(q))}</p>' if q else ""
+    titre, courte = article["title"], article.get("courte") if r else None
+    if courte and courte.get("origine") == q:           # la question en grand titre, l'échéance dessous (question_accueil.py)
+        titre, echeance = courte["question"], courte.get("echeance")
+        question = f'\n      <p class="hs-q hs-ech">{fr_typo(echeance)}</p>' if echeance else ""
+    else:
+        question = f'\n      <p class="hs-q">{mots_entiers(fr_typo(q))}</p>' if q else ""
     if q and r:
         question += "\n      " + eventail(r)
     return f'''<section class="featured-article" id="dernier-scenario">
   <div class="wrap hs-une">
     <a class="hs-img" href="{lien}" tabindex="-1" aria-hidden="true"><img src="{article["image_url"]}" alt="" fetchpriority="high"></a>
     <div class="hs-corps">
-      <h2 class="hs-titre"><a href="{lien}">{mots_entiers(fr_typo(article["title"]))}</a></h2>{question}
+      <h2 class="hs-titre"><a href="{lien}">{mots_entiers(fr_typo(titre))}</a></h2>{question}
       <div class="hs-actions"><a class="suite" href="{lien}">Lire le scénario</a><a class="suite" href="https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ" target="_blank" rel="noopener noreferrer">Écouter sur Spotify</a></div>
     </div>
   </div>

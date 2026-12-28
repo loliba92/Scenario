@@ -46,6 +46,7 @@ la journée (compteur d'OpenRouter), aucun article n'est écrit. Coût mesuré d
 | --- | --- | --- | --- | --- |
 | `post-edition.yml` — rédaction | quotidien, 4h30 et 5h30 UTC | `generate_daily_edition.py` | `google/gemini-3.7-flash` | Oui — input `model` ou variable de dépôt `OPENROUTER_MODEL` (à garder hors Claude) |
 | `hot-topics.yml` — cartes du scénario sur les réseaux | une fois par jour | `cartes_scenario.py` | `google/gemini-3.7-flash` (écriture), `deepseek/deepseek-v4-flash` (vérification) ; environ 0,3 centime par jour | Non |
+| `post-edition.yml` — question courte de l'accueil | une fois par jour | `question_accueil.py` | `google/gemini-3.7-flash` (écriture), `deepseek/deepseek-v4-flash` (vérification) ; environ 0,3 à 1,5 centime par jour | Non |
 | `post-edition.yml` — repli recherche | tant que le trigger CCR reste désactivé | `generate_fallback_brief.py` | `upstage/solar-pro4` | Oui — même input `model`/`OPENROUTER_MODEL` |
 | `edition.yml` | manuel (prototype, sans publication) | `generate_daily_edition.py` | `google/gemini-3.7-flash` | Non |
 | `detection.yml` | lun/jeu/ven/sam, 1h UTC | `generate_suivi_update.py` | `openai/gpt-5.6-terra` (choix du propriétaire, 21 septembre 2026) | Non |

@@ -380,6 +380,13 @@ jobs:
         if: steps.config.outputs.publish == 'true'
         run: python3 scripts/edition/edition_journal.py --derniere || echo "::warning::Édition gardée dans l'ancienne présentation (voir le message ci-dessus)."
 
+      # La question du jour, courte, en grand titre de l'accueil (choix du propriétaire, 28 décembre 2026). Échec : le titre de l'édition reste.
+      - name: Mettre la question en grand titre sur l'accueil
+        if: steps.config.outputs.publish == 'true'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python3 scripts/edition/question_accueil.py --derniere || echo "::warning::Question de l'accueil non faite, le titre de l'édition reste."
+
       # Même convention que reads.yml : commit d'abord,
       # rebase ensuite (git pull --rebase refuse de tourner avec des
       # changements déjà indexés). Rien à committer si generate_post_edition.py
@@ -401,7 +408,7 @@ jobs:
         run: |
           git config user.name "scenario-edition-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add index.html archives/ feed.xml sitemap.xml sitemap-news.xml glossaire.html archives.html themes/ assets/social/topic-images/ assets/social/instagram/ assets/social/archive-thumbs/ assets/social/theme-wide/ sources-log.json sources.html editorial-briefs/ docs/sujets-a-suivre.md
+          git add index.html data/questions-accueil.json archives/ feed.xml sitemap.xml sitemap-news.xml glossaire.html archives.html themes/ assets/social/topic-images/ assets/social/instagram/ assets/social/archive-thumbs/ assets/social/theme-wide/ sources-log.json sources.html editorial-briefs/ docs/sujets-a-suivre.md
           if git diff --cached --quiet; then
             echo "Aucun changement — rien à committer (édition déjà publiée aujourd'hui, ou generate_post_edition.py s'est arrêté avant --publish)."
             exit 0
