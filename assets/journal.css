@@ -582,7 +582,8 @@ html.journal .pwa-install-btn{font:700 15px var(--police);letter-spacing:0;text-
   .ach-liste li:first-child{grid-area:2/1/3/4;padding:0 0 22px}
   .ach-liste li:nth-child(even){grid-column:1/2}.ach-liste li:nth-child(odd):not(:first-child){grid-column:3/6}
   .ach-liste li:nth-child(n+4){padding-bottom:0}
-  .ach-liste li:first-child a:has(>.nw-fig:not(.petite)){display:flex;flex-direction:column;height:100%}
+  .ach-liste li:first-child:has(.nw-fig:not(.petite)){display:flex;flex-direction:column}.ach-liste li:first-child>.ach-dl{align-self:flex-start}
+  .ach-liste li:first-child a:has(>.nw-fig:not(.petite)){display:flex;flex-direction:column;flex:1 0 auto}
   .ach-liste li:first-child .nw-fig:not(.petite){flex:1 0 auto;--cy:50%;display:flex;flex-direction:column;margin:0 0 10px}
   .ach-liste li:first-child .nw-fig:not(.petite) img{flex:1 0 0;min-height:240px;aspect-ratio:auto}
   .ach-liste li:first-child .ach-titre{font-size:34px}

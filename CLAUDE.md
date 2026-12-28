@@ -52,6 +52,10 @@ Toute modification visuelle se vérifie à l'écran avant de la livrer, pas seul
 - Quatre cartes : couverture, « Le contexte », « À savoir » (trois faits), « Notre réponse » (la question, oui ou non avec son pourcentage, une phrase d'explication). Fond clair et petite flèche comme les décryptages. Les trois scénarios se lisent sur le site.
 - Textes : `scripts/edition/cartes_scenario.py` (Gemini écrit, DeepSeek vérifie chaque phrase ; ce qui est refusé reprend la phrase de l'édition).
 
+## Contrôle du soir (28 décembre 2026)
+- Chaque jour vers 18 h 40, une session Claude Code relit les nouvelles du jour, corrige les erreurs et améliore la règle en cause : `docs/controle-du-soir.md`, dossier préparé par `scripts/edition/controle_soir.py`.
+- L'étiquette « France » ou « Monde » est relue deux fois par les programmes (`actualite.relire_etiquettes`) ; une nouvelle française et une nouvelle étrangère ne sont jamais réunies comme doublons.
+
 ## Podcast
 - Texte lu à l'oreille : phrases courtes, une idée par phrase, pas de sigles épelés, reformulation « En clair », devise finale « Rien n'est écrit à l'avance ».
 - Longueur du texte : 420 à 1000 mots (« mieux vaut plus que moins »).

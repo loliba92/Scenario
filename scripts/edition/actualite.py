@@ -627,7 +627,8 @@ def marquer_importance(items: list[dict], forcee: str | None = None) -> None:
     def poids(it):
         etat = (it.get("couverture") or {}).get("etat")
         # d'abord le nombre de médias ; le lien avec un scénario ne sert qu'à départager deux sujets à égalité
-        return (couverture_medias(it), (it.get("note") or 0), etat in ("prevu", "traite") and bool(it.get("liens")), (it.get("score") or 0))
+        # couverture_medias est plafonnée : au plafond, le vrai nombre départage (28 décembre 2026 : la Serbie passait devant les frappes à Cuba).
+        return (couverture_medias(it), (it.get("note") or 0), len(it.get("medias") or []), etat in ("prevu", "traite") and bool(it.get("liens")), (it.get("score") or 0))
     for it in items:
         etat = (it.get("couverture") or {}).get("etat")
         it["importance"] = "haute" if ((it.get("note") or 0) >= 4 or (it.get("score") or 0) >= 80
@@ -1531,6 +1532,9 @@ def a_recomparer(cible: list[dict], comparees: set) -> list[dict]:
     return [x for x in cible if any(y is not x and (neuve[x["id"]] or neuve[y["id"]]) and _se_recoupent(x, y) for y in cible)]
 
 
+GROUPE_MAX = 20                  # avant : 5. Le 28 décembre 2026, neuf fiches racontaient la même frappe sur La Havane : les suivantes restaient, et n'étaient plus jamais comparées
+
+
 def regrouper_doublons(donnees: dict, appel=None, journal=print) -> int:
     """Une même nouvelle titrée de deux façons (« La Fed… » / « La Réserve fédérale… ») ne compte qu'une fois : la fiche la plus reprise
     est gardée et reçoit les médias et les articles des autres ; les autres sont marquées `doublon_de` et ne sont plus montrées ni comptées.
@@ -1567,15 +1571,15 @@ def regrouper_doublons(donnees: dict, appel=None, journal=print) -> int:
         return evidents
     par_id = {it["id"]: it for it in cible}
     fusionnees = 0
-    for groupe in (rep or {}).get("groupes", []):
-        if not isinstance(groupe, list):
-            continue
+    # Une réaction française n'est pas la nouvelle étrangère qui la provoque (28 décembre 2026 : Macron, avalé par les frappes à Cuba).
+    zones = [[i for i in g if str(i) in par_id and zone_de(par_id[str(i)]) == z] for g in (rep or {}).get("groupes", []) if isinstance(g, list) for z in ZONES]
+    for groupe in zones:
         membres = []
         for i in groupe:
             it = par_id.get(str(i))
             if it is not None and it not in membres:
                 membres.append(it)
-        membres = membres[:5]
+        membres = membres[:GROUPE_MAX]
         if len(membres) < 2:
             continue
         # garde : deux mots en commun. Un seul (« Anthropic », « Niño ») réunissait deux nouvelles différentes (23 décembre 2026).
