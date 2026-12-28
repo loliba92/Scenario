@@ -400,7 +400,9 @@
   "reseaux-2026-12-28-scenario-du-jour.jpg": {
    "quand": "2026-12-28T09:45:00Z",
    "reseaux": {
-    "threads": "6b31fd2fd04507edc8cc37db"
+    "threads": "6b31fd2fd04507edc8cc37db",
+    "facebook": "6b3227e51ba997d51638ffcb",
+    "instagram": "6b3227e5db0813d082bcec18"
    }
   },
   "reseaux-2026-12-28-scenario-du-jour.jpg#story-2026-12-28-10h10": {
@@ -441,35 +443,53 @@
   {
    "quand": "2026-12-28T08:00:00.000Z",
    "reseau": "facebook",
-   "titre": "Puces IA : les États-Unis bloquent la Chine",
-   "statut": "scheduled"
+   "titre": "Puces IA : les États-Unis bloquent la Chine",
+   "statut": "sent",
+   "lien": "https://www.facebook.com/122104951167418626/posts/122133890241418626"
   },
   {
    "quand": "2026-12-28T08:00:00.000Z",
    "reseau": "instagram",
-   "titre": "Puces IA : les États-Unis bloquent la Chine",
-   "statut": "scheduled"
+   "titre": "Puces IA : les États-Unis bloquent la Chine",
+   "statut": "sent",
+   "lien": "https://www.instagram.com/p/DhfBk37FiuA/"
   },
   {
    "quand": "2026-12-28T08:00:00.000Z",
    "reseau": "threads",
-   "titre": "Puces IA : les États-Unis bloquent la Chine",
-   "statut": "scheduled"
+   "titre": "Puces IA : les États-Unis bloquent la Chine",
+   "statut": "sent",
+   "lien": "https://www.threads.com/@scenarios.actu/post/DhfBirwlSb3"
   },
   {
    "quand": "2026-12-28T09:00:00.000Z",
    "reseau": "threads",
-   "titre": "Bangladesh : un policier tué par balle avant le retour de l'ex-première ministre",
-   "statut": "scheduled"
+   "titre": "Bangladesh : un policier tué par balle avant le retour de l'ex-première ministre",
+   "statut": "sent",
+   "lien": "https://www.threads.com/@scenarios.actu/post/DhfIbaflgDT"
   },
   {
    "quand": "2026-12-28T09:10:00.000Z",
    "reseau": "facebook",
    "titre": "Puces IA : les États-Unis bloquent la Chine",
-   "statut": "scheduled"
+   "statut": "sent",
+   "lien": "https://facebook.com/stories/122104949025418626/UzpfSVNDOjEyMzYyMDU0NDI0MTU5ODU=/?view_single=1"
   },
   {
    "quand": "2026-12-28T09:10:00.000Z",
+   "reseau": "instagram",
+   "titre": "Puces IA : les États-Unis bloquent la Chine",
+   "statut": "sent",
+   "lien": "https://www.instagram.com/stories/scenarios.actu/4062007130810607378"
+  },
+  {
+   "quand": "2026-12-28T09:45:00.000Z",
+   "reseau": "facebook",
+   "titre": "Puces IA : les États-Unis bloquent la Chine",
+   "statut": "scheduled"
+  },
+  {
+   "quand": "2026-12-28T09:45:00.000Z",
    "reseau": "instagram",
    "titre": "Puces IA : les États-Unis bloquent la Chine",
    "statut": "scheduled"
@@ -499,5 +519,5 @@
    "statut": "scheduled"
   }
  ],
- "quota": 2503
+ "quota": 2496
 }
