@@ -494,8 +494,8 @@
   "reseaux-2026-12-28-cuba-s-diaz-canel-rejects-us-justification-for-strike-says-m.jpg#story-2026-12-28-20h40": {
    "quand": "2026-12-28T19:40:00Z",
    "reseaux": {
-    "facebook": "6b3298d3308dc3a0c63125d1",
-    "instagram": "6b3298d3308dc3a0c63125d2"
+    "facebook": "6b32a82b9efd29bb472c41c8",
+    "instagram": "6b32a82bfc98c3714243bd7a"
    }
   },
   "reseaux-2026-12-28-meteo.jpg": {
@@ -507,7 +507,7 @@
   "reseaux-2026-12-28-cuba-s-diaz-canel-rejects-us-justification-for-strike-says-m.jpg": {
    "quand": "2026-12-28T19:00:00Z",
    "reseaux": {
-    "threads": "6b3298da26472f34b86d01e0"
+    "threads": "6b32a82d342c77b881437d88"
    }
   },
   "reel-2026-12-28": {
@@ -706,26 +706,39 @@
    "quand": "2026-12-28T17:30:00.000Z",
    "reseau": "threads",
    "titre": "Glucksmann met en garde contre les candidats pro-Poutine.",
+   "statut": "sent",
+   "lien": "https://www.threads.com/@scenarios.actu/post/DhgCxfvCXYu"
+  },
+  {
+   "quand": "2026-12-28T18:30:00.000Z",
+   "reseau": "facebook",
+   "titre": "La météo de l’actu, lundi 28 décembre : 2/10 dans le monde, 3/10 en France",
+   "statut": "scheduled"
+  },
+  {
+   "quand": "2026-12-28T18:30:00.000Z",
+   "reseau": "instagram",
+   "titre": "La météo de l’actu, lundi 28 décembre : 2/10 dans le monde, 3/10 en France",
    "statut": "scheduled"
   },
   {
    "quand": "2026-12-28T19:00:00.000Z",
    "reseau": "threads",
-   "titre": "Le président cubain rejette les menaces d'attaque de Washington et se dit prêt à",
+   "titre": "Cuba se dit prêt à riposter après les frappes américaines",
    "statut": "scheduled"
   },
   {
    "quand": "2026-12-28T19:40:00.000Z",
    "reseau": "facebook",
-   "titre": "Le président cubain rejette les menaces d'attaque de Washington et se dit prêt à",
+   "titre": "Cuba se dit prêt à riposter après les frappes américaines",
    "statut": "scheduled"
   },
   {
    "quand": "2026-12-28T19:40:00.000Z",
    "reseau": "instagram",
-   "titre": "Le président cubain rejette les menaces d'attaque de Washington et se dit prêt à",
+   "titre": "Cuba se dit prêt à riposter après les frappes américaines",
    "statut": "scheduled"
   }
  ],
- "quota": 2424
+ "quota": 2409
 }
