@@ -72,7 +72,8 @@ def lire_edition(path: Path) -> dict:
         "titre": _txt(soup.h1),
         "faits": [_txt(p) for p in soup.select("p.dek")],
         "essentiel": [_txt(p) for p in soup.select(".essentiel-box p.essentiel-text, .delta-france p.essentiel-text")],
-        "comprendre": _txt(soup.select_one(".comprendre-text")),
+        "comprendre": " ".join(_txt(p) for p in soup.select(".comprendre-lead, .comprendre-text")),
+        "enjeu": " ".join(dict.fromkeys(_txt(p) for p in soup.select(".enjeu-lead, .ed-titre .sous-titre, .enjeu-text"))),
         "question": _txt(soup.select_one("#scenarios .section-title")),
         "scenarios": [],
         # Petit lexique de l'édition (terme, définition) : la rédaction y a déjà défini les mots difficiles du sujet.
@@ -109,7 +110,7 @@ def date_longue(iso: str) -> str:
 
 def texte_source(ed: dict) -> str:
     """Tout ce que le modèle a le droit d'utiliser (et rien d'autre)."""
-    parts = [f"TITRE : {ed['titre']}", "LES FAITS :", *ed["faits"], "L'ESSENTIEL :", *ed["essentiel"]]
+    parts = [f"TITRE : {ed['titre']}", *([f"L'ENJEU EN CLAIR : {ed['enjeu']}"] if ed.get("enjeu") else []), "LES FAITS :", *ed["faits"], "L'ESSENTIEL :", *ed["essentiel"]]
     if ed["comprendre"]:
         parts += ["POUR LES NOUVEAUX LECTEURS :", ed["comprendre"]]
     if ed.get("lexique"):

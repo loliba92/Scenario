@@ -566,7 +566,7 @@ def intertitres_valides(content):
     """{rang du paragraphe: intertitre posé juste avant}. Un intertitre mal formé est ignoré, jamais bloquant."""
     out = {}
     for x in content.get("intertitres") or []:
-        if (isinstance(x, dict) and type(x.get("avant")) is int and 0 < x["avant"] < len(content.get("dek") or [])
+        if (isinstance(x, dict) and type(x.get("avant")) is int and 0 <= x["avant"] < len(content.get("dek") or [])
                 and isinstance(x.get("titre"), str) and 2 <= len(x["titre"].split()) <= 10):
             out.setdefault(x["avant"], re.sub(r"<[^>]+>", "", x["titre"]).strip().rstrip("."))
     return out

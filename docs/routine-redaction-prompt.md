@@ -372,9 +372,9 @@ du brief. Terme technique → `.lex-ref` comme décrit plus haut.
   Mauvais : « L'incertitude sur une éventuelle seconde frappe dépend désormais des choix tactiques de Donald Trump. »
   Bon : « Le président américain promet une attaque bien plus forte si Cuba riposte. »
 
-### `intertitres` (liste de 3 à 5 objets `{"avant": 2, "titre": "..."}`)
+### `intertitres` (liste de 3 à 6 objets `{"avant": 0, "titre": "..."}`)
 Un intertitre au-dessus d'un paragraphe de `dek`, tous les un à trois paragraphes. `avant` : l'index (à partir de 0) du
-paragraphe qu'il annonce, jamais 0. `titre` : 3 à 8 mots qui disent un **fait précis** du passage, avec un verbe
+paragraphe qu'il annonce ; le premier, `0`, sépare l'introduction des faits du jour. `titre` : 3 à 8 mots qui disent un **fait précis** du passage, avec un verbe
 (« Cuba rompt avec Washington », « L'île manquait déjà de pétrole »). Jamais une étiquette (« Le contexte », « Les enjeux »,
 « Réactions internationales »), jamais une image, jamais une question, jamais plus que ce que dit le paragraphe.
 
@@ -382,11 +382,12 @@ paragraphe qu'il annonce, jamais 0. `titre` : 3 à 8 mots qui disent un **fait p
 Encadré affiché AVANT les faits, sous le libellé « L'enjeu en clair ».
 `lead` : une phrase qui dit ce que le titre ne dit pas encore (≤ 30 mots) : pourquoi
 c'est arrivé, combien, ce que cela change. Elle s'affiche seule sous le titre, sur les
-réseaux : jamais une paraphrase du titre, jamais « soulève la question de… ». `text` : 3 à 5
-phrases courtes (≤ 25 mots chacune), 40 à 130 mots au total avec `lead`,
-qui répondent dans l'ordre à : **(1) de quoi parle-t-on ? (2) quel est le
-problème ou le désaccord ? (3) pourquoi cela compte, ou, si c'est vrai,
-pourquoi cela ne change rien au quotidien et quel est alors l'enjeu ?**
+réseaux : jamais une paraphrase du titre, jamais « soulève la question de… ». `text` : **l'introduction de l'article**
+(demande du propriétaire, 28 décembre 2026). 3 à 5 phrases courtes (≤ 25 mots chacune), 40 à 130 mots au
+total avec `lead`. Elle pose le contexte avant les faits du jour, pour quelqu'un qui n'a rien suivi : qui sont
+les acteurs, depuis quand et pourquoi le sujet existe, ce qui a mené à la situation actuelle. Si le sujet ne
+change rien au quotidien des gens, dire quel est alors l'enjeu. Des faits et des dates, jamais « dans un
+contexte de tensions ». Elle ne raconte pas l'événement du jour : c'est le rôle du premier paragraphe de `dek`.
 Aucun terme technique non expliqué, aucun sigle. Il ne répète pas le
 premier paragraphe du `dek` : il le prépare. Ne jamais y affirmer plus
 que le brief (`a_ne_pas_affirmer` reste valable).
@@ -646,7 +647,7 @@ relire ces trois points sur TA PROPRE réponse (pas le prompt) :
    `comprendre_box`, ce point ne s'applique pas — mais s'il y en a au
    moins 1, `apres_dek_index` est obligatoire sur CHACUN, sans
    exception.
-2. **Le texte est-il aéré ?** 7 à 9 paragraphes de 60 mots au plus, 350 à 450 mots en tout, 3 à 5 `intertitres` qui disent
+2. **Le texte est-il aéré ?** 7 à 9 paragraphes de 60 mots au plus, 350 à 450 mots en tout, 3 à 6 `intertitres` qui disent
    un fait. Relire chaque phrase : si on peut l'enlever sans rien perdre, l'enlever.
 
 3. **Chaque renvoi au lexique est-il précédé de son terme écrit en

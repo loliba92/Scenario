@@ -269,7 +269,7 @@ def marge(faits, chiffres: str, graphe: str, lexique: str) -> str:
     if fins[0] - fins[1] > 140:
         while pleine and (faits[pleine - 1][0] == "texte" or pleine - 1 in en_ligne) and debuts[pleine - 1] >= fins[1] - 12:
             pleine -= 1
-        if n - pleine == 1 and len(faits[n - 1][1]) < 350:
+        if n - pleine == 1 and len(re.sub(r"<[^>]+>", "", faits[n - 1][1])) < 600:      # un seul paragraphe court ne se coupe pas en deux colonnes
             pleine = n
     # « --o » : l'ordre de lecture sur téléphone, où tout se suit (chiffres, texte avec ses encadrés, mots difficiles).
     bloc = lambda h, o, note=True: f'<div class="{"note" if note else "fil-texte"}" style="--o:{o}">{h}</div>'
@@ -280,7 +280,7 @@ def marge(faits, chiffres: str, graphe: str, lexique: str) -> str:
         if i == pleine < n:
             sortie.append(f'<div class="fil-texte pleine" style="--o:{2 * i + 1}">{"".join(f[1] for f in faits[i:])}</div>')
         elif i < pleine and (faits[i][0] == "texte" or i in en_ligne):
-            sortie.append(bloc(faits[i][1], 2 * i + 1, note=False))
+            sortie.append(bloc(faits[i][1], -1 if 'class="enjeu-box"' in faits[i][1] else 2 * i + 1, note=False))      # l'introduction avant les chiffres
     return f'<div class="ed-texte" style="--m:{m}%">\n' + "\n".join(sortie) + "\n  </div>"
 
 

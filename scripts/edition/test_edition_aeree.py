@@ -20,7 +20,7 @@ class T(unittest.TestCase):
         self.assertEqual(len(g.defauts_d_aeration(contenu(110, 6, ()))), 3)
 
     def test_intertitre_mal_forme_ignore(self):
-        c = contenu(titres=(0, 2, 99))
+        c = contenu(titres=(-1, 2, 99))
         c["intertitres"] += ["x", {"avant": True, "titre": "Un titre correct"}, {"avant": 3, "titre": 4}]
         self.assertEqual(list(b.intertitres_valides(c)), [2])
 
