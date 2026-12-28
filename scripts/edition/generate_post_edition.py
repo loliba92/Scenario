@@ -383,7 +383,7 @@ def select_manual_photo(preview_credits, edition_id, sandbox_root, timeout=25):
     }
 
 
-def select_topic_photo_from_preview(preview_credits, edition_id, sandbox_root, timeout=25):
+def select_topic_photo_from_preview(preview_credits, edition_id, sandbox_root, timeout=120):
     """Télécharge directement la photo Pexels déjà choisie et validée en
     preview (URL connue dans `preview_credits['original_url']`), sans
     refaire de recherche — garantit que l'image publiée est EXACTEMENT
