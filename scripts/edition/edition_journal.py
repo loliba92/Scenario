@@ -280,7 +280,7 @@ def marge(faits, chiffres: str, graphe: str, lexique: str) -> str:
         if i == pleine < n:
             sortie.append(f'<div class="fil-texte pleine" style="--o:{2 * i + 1}">{"".join(f[1] for f in faits[i:])}</div>')
         elif i < pleine and (faits[i][0] == "texte" or i in en_ligne):
-            sortie.append(bloc(faits[i][1], -1 if 'class="enjeu-box"' in faits[i][1] else 2 * i + 1, note=False))      # l'introduction avant les chiffres
+            sortie.append(bloc(faits[i][1], 2 * i + 1, note=False))
     return f'<div class="ed-texte" style="--m:{m}%">\n' + "\n".join(sortie) + "\n  </div>"
 
 
@@ -296,6 +296,18 @@ def echeance_si_redite(titre: str, question: str) -> str:
     mots = lambda t: {m[:5] for m in re.findall(r"\w{4,}", t.lower())}
     du_titre, neufs = mots(titre), mots(ECHEANCE.sub("", question.replace("\u00a0", " "))) - mots(titre)
     return date[1] if du_titre and len(du_titre & mots(question)) / len(du_titre) >= 0.7 and len(neufs) <= 2 else ""
+
+
+def ouverture_de_contexte(bloc: str) -> str:
+    """Le même bandeau d'ouverture chaque jour (28 décembre 2026). Quand sa phrase d'accroche est déjà le sous-titre de la page, la première
+    phrase de l'introduction prend sa place en grand."""
+    m = re.search(r'<p class="enjeu-text">(.*?)</p>', bloc, re.S)
+    debut, _, suite = (m[1] if m else "").partition(". ")
+    if not suite or debut.count("<") != debut.count(">") or debut.count("<a") != debut.count("</a") or len(debut.split()) > 30:
+        debut, suite = "", m[1] if m else ""
+    neuf = (f'<p class="enjeu-lead">{debut}.</p>\n  ' if debut else "") + f'<p class="enjeu-text">{suite}</p>'
+    bloc = re.sub(r'<p class="enjeu-lead">.*?</p>\s*', "", bloc, count=1, flags=re.S)
+    return bloc.replace(m[0], neuf, 1) if m else bloc
 
 
 def contenu(s, date: str) -> str:
@@ -333,10 +345,8 @@ def contenu(s, date: str) -> str:
         lab = "" if nom == "enjeu" else f'<span class="comprendre-label">{dedans(el.select_one(".comprendre-label")) or "Comprendre"}</span>\n  '
         bloc = (f'<div class="{nom}-box">\n  {lab}<p class="{nom}-lead">{dedans(el.select_one(f".{nom}-lead"))}</p>\n'
                 + "".join(f'  <p class="{nom}-text">{dedans(p)}</p>\n' for p in el.select(f".{nom}-text")) + "</div>")
-        if nom == "enjeu" and echeance:          # sa première phrase est déjà le sous-titre
-            faits.append(("texte", re.sub(r'  <p class="enjeu-lead">.*?</p>\n', "", bloc, flags=re.S), len(texte(el))))
-        elif nom == "enjeu":
-            enjeu = bloc
+        if nom == "enjeu":
+            enjeu = ouverture_de_contexte(bloc) if echeance else bloc
         else:
             faits.append(("note", bloc, len(texte(el))))
     chiffres = ""

@@ -453,7 +453,7 @@ footer .caveat{color:var(--gris);font-size:14px;margin-bottom:8px}
 .ed-photo{margin:0 0 12px}.ed .hero .ed-une{padding-top:16px;padding-bottom:14px}.ed-photo img{aspect-ratio:16/9}.ed-photo figcaption{color:var(--gris);font-size:13px;padding-top:5px}
 .ed .eyebrow{display:block;color:var(--ocre);font-weight:700;font-size:15px;margin-bottom:5px}
 .ed h1{font-weight:800;font-size:clamp(35px,10.4vw,43px);line-height:1;letter-spacing:-.2px;overflow-wrap:break-word}
-.ed .question-text:not(.sr),.sous-titre{font-size:18px;line-height:1.38;margin-top:11px}.ed-echeance{color:var(--gris);font-size:15px;margin-top:7px}.ed .fil-texte .enjeu-box{display:block;border:0;padding:0;margin:15px 0 0}
+.ed .question-text:not(.sr),.sous-titre{font-size:18px;line-height:1.38;margin-top:11px}.ed-echeance{color:var(--gris);font-size:15px;margin-top:7px}
 .ed-barre{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;font-weight:600;position:relative}
 .ed .hero .ed-barre{padding-top:4px;padding-bottom:4px}
 @media (max-width:480px){.ea-dur{display:none}}
