@@ -562,10 +562,23 @@ def _list_box_html(lb):
     )
 
 
+def intertitres_valides(content):
+    """{rang du paragraphe: intertitre posé juste avant}. Un intertitre mal formé est ignoré, jamais bloquant."""
+    out = {}
+    for x in content.get("intertitres") or []:
+        if (isinstance(x, dict) and type(x.get("avant")) is int and 0 < x["avant"] < len(content.get("dek") or [])
+                and isinstance(x.get("titre"), str) and 2 <= len(x["titre"].split()) <= 10):
+            out.setdefault(x["avant"], re.sub(r"<[^>]+>", "", x["titre"]).strip().rstrip("."))
+    return out
+
+
 def build_hero(content, date_str, photo=None, graphique_dc_chart=None, theme_link_html="", graphique_chiffres=None, rappels=None):
     jour, date_longue = format_date_fr(date_str)
     dek_blocks = []
+    titres = intertitres_valides(content)
     for i, dek_html in enumerate(content["dek"]):
+        if i in titres:
+            dek_blocks.append(f'<h2 class="dek-titre">{html.escape(titres[i], quote=False)}</h2>')
         dek_html = _retirer_renvoi_inline(dek_html)
         dek_blocks.append(f'<p class="dek">{_unwrap_own_tag(dek_html, "p", "dek")}</p>')
         for box in content.get("comprendre_box") or []:
@@ -1056,7 +1069,7 @@ _ARTICULATION = re.compile(r", (?=et |ou |mais |ce qui |une? |se |s['’]|sur |\
 def extract_problematique(text):
     """La question centrale de l'édition, en une phrase courte pour l'accueil. Trop longue, elle perd d'abord sa mise en contexte
     (« Après l'abandon de…, »), puis s'arrête à la dernière articulation qui suit le verbe de la question ; sinon elle reste entière."""
-    m = re.search(r'<p class="question-text">(.*?)</p>', text, re.S)
+    m = re.search(r'<p class="question-text(?: sr)?">(.*?)</p>', text, re.S)
     q = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", m.group(1)))).strip() if m else ""
     if len(q) > PROBLEMATIQUE_MAX and _VERBE_INVERSE.search(re.split(r"(?<=[.!?]) ", q)[-1]):
         q = re.split(r"(?<=[.!?]) ", q)[-1]               # plusieurs phrases : la question est la dernière

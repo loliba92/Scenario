@@ -344,7 +344,7 @@ peut arriver, sur le sujet précis (« Ce qui attend les stocks
 d'explosifs »). **Jamais une seconde question** : la page n'en pose
 qu'une, celle de `question_text`.
 
-### `dek` (liste de paragraphes HTML, 4 à 6)
+### `dek` (liste de paragraphes HTML, 7 à 9)
 **Chaque élément est le contenu intérieur du paragraphe uniquement —
 jamais la balise `<p class="dek">...</p>` autour.** Le script Python
 ajoute cette balise automatiquement ; l'inclure toi-même produit un
@@ -360,31 +360,23 @@ prête à 3 scénarios distincts. Chaque `<strong>` sur un fait/chiffre du
 brief — jamais un chiffre non présent dans `faits_verifies`/`indicateurs_kpi`
 du brief. Terme technique → `.lex-ref` comme décrit plus haut.
 
-**Longueur minimale, contrainte dure — jamais une indication approximative :
-le total de `dek` + tous les `why` des 3 cartes + toutes les `definition`
-du lexique doit représenter au moins 650 mots** (même méthode de
-comptage que le site : texte visible de ces blocs uniquement, balises
-HTML retirées, espaces comme séparateurs). Une réponse sous ce seuil est
-rejetée automatiquement, rien n'est publié.
+**Un texte aéré, jamais dense** (demande du propriétaire, 28 décembre 2026) :
+- 7 à 9 paragraphes de 30 à 60 mots (75 : refus), 350 à 450 mots en tout (520 : refus). Une idée par paragraphe.
+- Le total `dek` + `why` + lexique atteint au moins 450 mots, avec des faits du brief, jamais du remplissage.
+- Chaque phrase apporte un fait ou une explication. Sinon, elle disparaît. En particulier : pas de paragraphe
+  final qui résume ou annonce les trois scénarios, ils sont juste en dessous ; pas de fait déjà dit dans
+  `enjeu_en_clair` ou `comprendre_box`.
+- Écris comme on parle à quelqu'un d'intelligent qui découvre le sujet. Interdits : « ne constitue pas un événement
+  isolé mais le sommet de », « l'équilibre précaire entre », « les bifurcations possibles », « dans ce contexte »,
+  « force est de constater », « l'incertitude dépend désormais de », et tout ce qui sonne aussi creux.
+  Mauvais : « L'incertitude sur une éventuelle seconde frappe dépend désormais des choix tactiques de Donald Trump. »
+  Bon : « Le président américain promet une attaque bien plus forte si Cuba riposte. »
 
-**Vise 800 à 900 mots, jamais 650 pile** : une rédaction qui vise
-exactement le minimum tombe presque toujours en dessous une fois les
-balises retirées et les espaces normalisés. Le minimum se calcule ainsi :
-- `dek` : 6 paragraphes (pas 4), **chacun au moins 90 mots, idéalement
-  100 à 130** — bases pour comprendre les acteurs, situation actuelle,
-  causes de fond, pourquoi l'issue est incertaine, pourquoi 3 scénarios,
-  un fait récent daté si le brief en fournit un.
-- Un seul `why` par carte, **28 mots au plus**. La longueur se gagne dans
-  `dek`, jamais dans les scénarios.
-- Arithmétique de vérification avant de renvoyer ta réponse : 6 × ~110
-  (dek) + 3 × ~25 (why) + lexique (~100) ≈ 835 mots. Si ton brouillon
-  interne est nettement en dessous, développe-le avant de répondre —
-  ne renvoie jamais un brouillon dont tu sais qu'il est trop court.
-- Ne jamais atteindre le volume en délayant une même idée sur plusieurs
-  phrases (voir règles de style plus haut, « une idée par phrase ») —
-  ajouter du contenu réel (un chiffre du brief encore non utilisé, un
-  acteur, une cause de fond, un précédent) plutôt que des mots de
-  remplissage.
+### `intertitres` (liste de 3 à 5 objets `{"avant": 2, "titre": "..."}`)
+Un intertitre au-dessus d'un paragraphe de `dek`, tous les un à trois paragraphes. `avant` : l'index (à partir de 0) du
+paragraphe qu'il annonce, jamais 0. `titre` : 3 à 8 mots qui disent un **fait précis** du passage, avec un verbe
+(« Cuba rompt avec Washington », « L'île manquait déjà de pétrole »). Jamais une étiquette (« Le contexte », « Les enjeux »,
+« Réactions internationales »), jamais une image, jamais une question, jamais plus que ce que dit le paragraphe.
 
 ### `enjeu_en_clair` (objet `{"lead", "text"}` — obligatoire sur TOUS les sujets depuis le 24 décembre 2026)
 Encadré affiché AVANT les faits, sous le libellé « L'enjeu en clair ».
@@ -619,6 +611,7 @@ reprend la substance de `question_text`.
   "question_text": "string",
   "section_title": "string",
   "dek": ["string", "..."],
+  "intertitres": [{"avant": 2, "titre": "string"}],
   "enjeu_en_clair": {"lead": "string", "text": "string"},
   "comprendre_box": [{"lead": "string", "text": "string", "apres_dek_index": 0}],
   "list_box": null,
@@ -653,12 +646,8 @@ relire ces trois points sur TA PROPRE réponse (pas le prompt) :
    `comprendre_box`, ce point ne s'applique pas — mais s'il y en a au
    moins 1, `apres_dek_index` est obligatoire sur CHACUN, sans
    exception.
-2. **Le total dek + why + lexique atteint-il vraiment 800 à 900 mots ?**
-   Ne pas se fier à une impression — reprendre l'arithmétique de
-   vérification plus haut (6×110 + 3×25 + lexique ≈ 835) sur TA PROPRE
-   réponse, paragraphe par paragraphe. Une réponse qui tombe à 600-650
-   mots malgré cette consigne est un échec déjà observé plusieurs fois :
-   viser franchement au-dessus du minimum, jamais juste au-dessus.
+2. **Le texte est-il aéré ?** 7 à 9 paragraphes de 60 mots au plus, 350 à 450 mots en tout, 3 à 5 `intertitres` qui disent
+   un fait. Relire chaque phrase : si on peut l'enlever sans rien perdre, l'enlever.
 
 3. **Chaque renvoi au lexique est-il précédé de son terme écrit en
    toutes lettres ?** Relire chaque `<a class=\"lex-ref\"...>*</a>` de TA

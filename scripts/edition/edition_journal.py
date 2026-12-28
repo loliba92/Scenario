@@ -200,9 +200,10 @@ def carte(card, bref: str = "") -> str:
 
 def hauteur(genre: str, bloc: str, m: int) -> float:
     """Hauteur estimée d'un bloc, en pixels, quand la marge fait `m` centièmes de la largeur (mesurée sur 139 éditions)."""
-    nu = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", bloc)).strip()
+    haut_titre = 42 if 'class="dek-titre"' in bloc else 0
+    nu = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", re.sub(r"<h2.*?</h2>", "", bloc) if genre == "texte" else bloc)).strip()
     if genre == "texte":
-        return -int(-len(nu) // (76 * (95.4 - m) / 60.4)) * 26
+        return haut_titre - int(-len(nu) // (76 * (95.4 - m) / 60.4)) * 26
     if genre == "ligne":
         return len(nu) * 0.3 + 95
     signes, etire = len(nu.replace(" ", "")), (35 / m) ** 0.8
@@ -283,11 +284,30 @@ def marge(faits, chiffres: str, graphe: str, lexique: str) -> str:
     return f'<div class="ed-texte" style="--m:{m}%">\n' + "\n".join(sortie) + "\n  </div>"
 
 
+ECHEANCE = re.compile(r"\bd['’]ici(?: à| au| le| la)?\s+((?:(?:la )?fin (?:de )?)?(?:\d{1,2}(?:er)?\s+)?(?:[a-zéûà]+\s+)?20\d\d)", re.I)
+
+
+def echeance_si_redite(titre: str, question: str) -> str:
+    """La date limite, si la question ne dit rien de plus que le titre à part elle ; chaîne vide sinon (retour du propriétaire, 28 décembre 2026).
+    Le sous-titre affiché est alors la phrase de « L'enjeu en clair », qui apporte un fait de plus."""
+    date = ECHEANCE.search(question.replace("\u00a0", " "))
+    if not titre.rstrip().endswith("?") or not date:
+        return ""
+    mots = lambda t: {m[:5] for m in re.findall(r"\w{4,}", t.lower())}
+    du_titre, neufs = mots(titre), mots(ECHEANCE.sub("", question.replace("\u00a0", " "))) - mots(titre)
+    return date[1] if du_titre and len(du_titre & mots(question)) / len(du_titre) >= 0.7 and len(neufs) <= 2 else ""
+
+
 def contenu(s, date: str) -> str:
     """Le corps de la page, écrit comme depuis la racine du site."""
     un = s.select_one
     h1 = build_html.mots_entiers(html.escape(typo(texte(un("h1"))), quote=False))
     question = sans_emoji(texte(un(".question-text")))
+    echeance = echeance_si_redite(texte(un("h1")), question) if un(".enjeu-lead") else ""
+    sous_titre = f'<p class="question-text">{html.escape(typo(question), quote=False)}</p>'
+    if echeance:
+        sous_titre = (sous_titre.replace('"question-text"', '"question-text sr"') + f'\n      <p class="sous-titre">{dedans(un(".enjeu-lead"))}</p>'
+                      f'\n      <p class="ed-echeance">Échéance&nbsp;: {html.escape(echeance)}</p>')
     cartes = s.select("#scenarios article.card")
     parts = [(NOMS[c["data-kind"]], int(re.sub(r"\D", "", texte(c.select_one(".gauge-num"))))) for c in cartes]
     nette = re.search(r"(oui|non), à (\d+)", texte(un(".reponse-nette")).replace("\u00a0", " "))
@@ -300,16 +320,22 @@ def contenu(s, date: str) -> str:
     credit = re.sub(r"<svg.*?</svg>\s*", "", credit, flags=re.S).replace("Photo d'illustration. ", "Photo&nbsp;: ")
 
     # Les faits : le texte court à gauche, les encadrés, les chiffres et les mots difficiles se posent dans la marge de droite.
-    enjeu, faits = "", []
-    for el in un("#contexte").select(".enjeu-box, p.dek, .comprendre-box"):
+    enjeu, faits, intertitre = "", [], ""
+    for el in un("#contexte").select(".enjeu-box, h2.dek-titre, p.dek, .comprendre-box"):
+        if el.name == "h2":                      # l'intertitre reste collé au paragraphe qu'il annonce
+            intertitre = f'<h2 class="dek-titre">{html.escape(typo(texte(el)), quote=False)}</h2>'
+            continue
         if el.name == "p":
-            faits.append(("texte", f'<p class="dek">{dedans(el)}</p>', len(texte(el))))
+            faits.append(("texte", f'{intertitre}<p class="dek">{dedans(el)}</p>', len(texte(el))))
+            intertitre = ""
             continue
         nom = "enjeu" if "enjeu-box" in el["class"] else "comprendre"
         lab = "" if nom == "enjeu" else f'<span class="comprendre-label">{dedans(el.select_one(".comprendre-label")) or "Comprendre"}</span>\n  '
         bloc = (f'<div class="{nom}-box">\n  {lab}<p class="{nom}-lead">{dedans(el.select_one(f".{nom}-lead"))}</p>\n'
                 + "".join(f'  <p class="{nom}-text">{dedans(p)}</p>\n' for p in el.select(f".{nom}-text")) + "</div>")
-        if nom == "enjeu":
+        if nom == "enjeu" and echeance:          # sa première phrase est déjà le sous-titre
+            faits.append(("texte", re.sub(r'  <p class="enjeu-lead">.*?</p>\n', "", bloc, flags=re.S), len(texte(el))))
+        elif nom == "enjeu":
             enjeu = bloc
         else:
             faits.append(("note", bloc, len(texte(el))))
@@ -385,7 +411,7 @@ def contenu(s, date: str) -> str:
     <div class="ed-titre">
       <p class="eyebrow">{dedans(un(".eyebrow"))}</p>
       <h1>{h1}</h1>
-      <p class="question-text">{html.escape(typo(question), quote=False)}</p>
+      {sous_titre}
       {dessin}
     </div>
   </div>
