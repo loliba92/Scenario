@@ -72,17 +72,6 @@ def bloc_tag(data: dict) -> str:
     return f'<div class="ligne">{icone}{tag}</div>' if icone else tag
 
 
-COULEURS_SUITES = {"favorable": "#7cc79b", "stable": "#8fb4d8", "degrade": "#e58a6d"}      # les trois branches du logo, éclaircies
-
-
-def bloc_suite(data: dict) -> str:
-    """Le grand pourcentage d'un scénario et sa barre, dans la couleur de sa branche ; vide pour les autres images."""
-    if data.get("pct") is None:
-        return ""
-    p, c = max(0, min(100, int(data["pct"]))), COULEURS_SUITES[data["branche"]]
-    return f'<div class="pct" style="color:{c}">{p}\u00a0%</div><div class="jauge"><i style="width:{p}%;background:{c}"></i></div>'
-
-
 VISAGE_CIBLE_Y = 390    # px depuis le haut : le centre du visage (ou du sujet) ne descend pas plus bas, le texte recouvre la suite
 
 
@@ -131,6 +120,24 @@ def cadrage_actu(photo: Path, focus) -> str:
     return f"left:{left:.0f}px;top:{top:.0f}px;width:{wz:.0f}px;height:{hz:.0f}px"
 
 
+BANDE_EXPLIQUE = 440     # px : hauteur de la photo en haut des cartes claires (actualite-news-template.html, .explique)
+
+
+def cadrage_bande(photo: Path, focus) -> str:
+    """Photo d'une carte claire : une bande large. Le visage, ou la partie la plus détaillée, y est au milieu, sans être coupé en haut."""
+    fx, fy = (visage_de(photo) or focus or zone_detaillee(photo))[:2]
+    try:
+        from PIL import Image
+        with Image.open(photo) as im:
+            haut = im.height * max(LARGEUR / im.width, BANDE_EXPLIQUE / im.height)
+    except Exception:  # noqa: BLE001
+        return f"object-position:{fx}% {fy}%"
+    reste = haut - BANDE_EXPLIQUE
+    point = fy / 100 * haut
+    y = 0 if point < BANDE_EXPLIQUE * .9 else min((point - BANDE_EXPLIQUE / 2) / reste, 1) * 100 if reste > 0 else 50      # déjà visible : on ne coupe rien en haut
+    return f"object-position:{fx}% {y:.0f}%"
+
+
 # Un décès : l'âge est dit dans le titre (« mort à 96 ans »), ou « Mort de Nom, qualité ». Un bilan (« 31 morts »), un procès
 # (« Mort de X : trois condamnations ») n'en sont pas.
 DECES_AGE = re.compile(r"\b(?:morte?|meurt|s[’']est éteinte?)\s+à\s+(?:l[’']âge de\s+)?(\d{2,3})\s+ans\b", re.I)
@@ -149,12 +156,18 @@ def mots_entiers(titre: str) -> str:
     return re.sub(r"[^\W\d_]{2,12}(?:-[^\W\d_]{1,12}){1,2}", lambda m: f'<span class="insecable">{m.group(0)}</span>', titre)
 
 
+def texte_resume(texte: str) -> str:
+    """Le texte sous le titre ; plusieurs lignes : un fait par ligne."""
+    lignes = [mots_entiers(html.escape(fr(x))) for x in texte.split("\n") if x.strip()]
+    return "".join(f'<span class="fait">{x}</span>' for x in lignes) if len(lignes) > 1 else "".join(lignes)
+
+
 def composer(data: dict, photo: Path | None) -> str:
     actu = data.get("style") == "actu"
     modele = (GABARIT_ACTU if actu else GABARIT).read_text(encoding="utf-8")
     if photo and photo.exists():
         ext = {"jpg": "jpeg"}.get(photo.suffix.lstrip(".").lower(), photo.suffix.lstrip(".").lower() or "jpeg")
-        style = cadrage_actu(photo, data.get("focus")) if actu else cadrage_css(photo, data.get("focus"))
+        style = (cadrage_bande(photo, data.get("focus")) if data.get("explique") else cadrage_actu(photo, data.get("focus"))) if actu else cadrage_css(photo, data.get("focus"))
         tag_photo = f'<img class="photo" style="{style}" src="data:image/{ext};base64,{base64.b64encode(photo.read_bytes()).decode()}">'
         classe = ""
     else:
@@ -169,7 +182,7 @@ def composer(data: dict, photo: Path | None) -> str:
     credit = ""        # jamais sur l'image : le crédit est en fin de texte de la publication (envoi_buffer.py, demande du propriétaire)
     return (modele.replace("__PHOTO_TAG__", tag_photo).replace("__CLASSE__", classe).replace("__CREDIT__", credit).replace("__TAG_BLOC__", bloc_tag(data))
             .replace("__RUBRIQUE__", html.escape(data.get("rubrique", ""))).replace("__TAG__", html.escape(data.get("tag", ""))).replace("__TITLE__", mots_entiers(html.escape(fr(data["title"]))))
-            .replace("__LONG__", "long" if len(data["title"]) > 70 else "").replace("__RESUME__", mots_entiers(html.escape(fr(data.get("resume") or "")))).replace("__SUITE__", bloc_suite(data))
+            .replace("__LONG__", "long" if len(data["title"]) > 70 else "").replace("__RESUME__", texte_resume(data.get("resume") or "")).replace("__REPONSE__", html.escape(data.get("reponse", "")))
             .replace("__APPEL__", html.escape(data.get("appel", "")))
             )
 

@@ -67,11 +67,15 @@
   .explique .resume{ font-weight:500; font-size:52px; line-height:1.36; color:var(--ink); text-shadow:none; }
   /* il y a une carte après : flèche au trait dans une pastille dorée, comme l'étiquette */
   .explique.suivant::after{ content:""; position:absolute; right:56px; bottom:48px; width:92px; height:92px; border-radius:50%; background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310151c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12h15M13.5 6l6 6-6 6'/%3E%3C/svg%3E") center/50px no-repeat; }
+  /* Scénario du jour : la réponse en grand sous la question ; « À savoir » : un fait par ligne, séparés par un filet */
+  .reponse{ font-weight:900; font-size:132px; line-height:1; letter-spacing:-.03em; color:#a86c12; margin:6px 0 4px; }
+  .reponse:empty{ display:none; }
+  .explique .headline:has(+.reponse:not(:empty)){ font-size:58px; line-height:1.14; }
+  .explique .headline:has(~.resume .fait){ font-size:66px; }
+  .explique .resume:has(.fait){ font-size:48px; line-height:1.26; width:100%; }.explique.suivant .resume .fait:last-child{ max-width:830px; }
+  .resume .fait{ display:block; padding:18px 0; border-top:2px solid #e3ddd0; }.resume .fait:first-child{ border-top:0; padding-top:0; }
   .insecable{ white-space:nowrap; }
   .contexte .resume{ font-size:47px; line-height:1.42; }
-  .pct{ font-weight:900; font-size:220px; line-height:.9; letter-spacing:-.04em; }
-  .jauge{ width:100%; height:16px; border-radius:8px; background:rgba(255,255,255,.2); overflow:hidden; }
-  .jauge i{ display:block; height:100%; border-radius:8px; }
 </style></head>
 <body class="__CLASSE__">
   __PHOTO_TAG__
@@ -93,8 +97,7 @@
   __CREDIT__
   <div class="content">
     __TAG_BLOC__
-    __SUITE__
-    <div class="headline __LONG__">__TITLE__</div><div class="resume">__RESUME__</div><div class="appel">__APPEL__</div>
+    <div class="headline __LONG__">__TITLE__</div><div class="reponse">__REPONSE__</div><div class="resume">__RESUME__</div><div class="appel">__APPEL__</div>
   </div>
 <script>
 /* Texte long : il se resserre pour ne pas monter trop haut sur la photo, puis la photo remonte un peu pour garder le visage visible. */
@@ -102,7 +105,7 @@ document.fonts.ready.then(function(){
   var bloc=document.querySelector('.content'), img=document.querySelector('img.photo');
   if(document.body.classList.contains('explique')){       // un texte long se resserre pour garder une marge en bas
     var r=document.querySelector('.resume');
-    for(var k=0; k<16 && r.getBoundingClientRect().bottom>(document.body.classList.contains('suivant')?1196:1280); k++) r.style.fontSize=(parseFloat(getComputedStyle(r).fontSize)-1)+'px';
+    for(var k=0; k<16 && r.getBoundingClientRect().bottom>(document.body.classList.contains('suivant')&&!r.querySelector('.fait')?1196:1280); k++) r.style.fontSize=(parseFloat(getComputedStyle(r).fontSize)-1)+'px';
   }
   if(!img || document.body.classList.contains('fiche')) return;
   var textes=[document.querySelector('.headline'),document.querySelector('.resume')], mini=[54,38];
