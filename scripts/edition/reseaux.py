@@ -688,11 +688,24 @@ def etiquette_edition(ed: dict, contenu: dict) -> str:
     return matiere
 
 
+SUITE_IMAGE_MAX = 230      # l'explication d'un scénario (deux phrases) tient sur l'image jusque-là ; au-delà, sa première phrase seule
+
+
+def explication_suite(carte: dict) -> str:
+    """Ce qui se passe dans ce scénario et pourquoi : les phrases de l'édition. Jamais la ligne « En France » : sous « L'embargo coupe tout
+    accès à la Chine », elle parlait des laboratoires français, sans rapport avec la question (propriétaire, 28 décembre 2026)."""
+    texte = sans_balises((carte.get("why") or [""])[0])
+    if len(texte) <= SUITE_IMAGE_MAX:
+        return texte
+    premiere = re.split(r"(?<=[.!?])\s+", texte, maxsplit=1)[0]
+    return premiere if len(premiere) <= PHRASE_IMAGE_MAX else ""
+
+
 def suites_edition(contenu: dict) -> list[dict]:
     """Les trois scénarios de l'édition, dans l'ordre du site ; vide s'il en manque un ou si une probabilité est illisible."""
     cartes = contenu.get("cards") or {}
     try:
-        return [{"branche": b, "pct": int(cartes[b]["pct"]), "titre": sans_balises(cartes[b]["h3"]), "france": sans_balises(cartes[b].get("france_line"))}
+        return [{"branche": b, "pct": int(cartes[b]["pct"]), "titre": sans_balises(cartes[b]["h3"]), "explication": explication_suite(cartes[b])}
                 for b in ("favorable", "stable", "degrade") if sans_balises(cartes[b]["h3"])]
     except (KeyError, TypeError, ValueError):
         return []
@@ -711,7 +724,7 @@ def images_suivantes_edition(ed: dict, contenu: dict) -> list[dict]:
     commun = {"style": "actu", "fiche": True, "rubrique": RUBRIQUE_EDITION, "credit": ""}
     cartes = [{**commun, "tag": "Le contexte", "title": "", "resume": contexte}]
     for n, s in enumerate(suites, 1):
-        cartes.append({**commun, "tag": f"Scénario {n}", "title": s["titre"], "resume": s["france"], "pct": s["pct"], "branche": s["branche"]})
+        cartes.append({**commun, "tag": f"Scénario {n}", "title": s["titre"], "resume": s["explication"], "pct": s["pct"], "branche": s["branche"]})
     return cartes
 
 

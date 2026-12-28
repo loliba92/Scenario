@@ -739,8 +739,8 @@ class TitresEtPrioriteTest(unittest.TestCase):
 
 class CarrouselEditionTest(unittest.TestCase):
     CONTENU = {"enjeu_en_clair": {"lead": "L'Assemblée examine une loi remaniée.", "text": "Le texte change les règles."},
-               "cards": {"degrade": {"pct": 15, "h3": "Rejet", "france_line": "Blocage."}, "favorable": {"pct": 45, "h3": "Vote <strong>rapide</strong>", "france_line": "Relance."},
-                         "stable": {"pct": 40, "h3": "Report", "france_line": "Attente."}}}
+               "cards": {"degrade": {"pct": 15, "h3": "Rejet", "why": ["Blocage."], "france_line": "En France, rien."}, "favorable": {"pct": 45, "h3": "Vote <strong>rapide</strong>", "why": ["Relance."], "france_line": "En France, rien."},
+                         "stable": {"pct": 40, "h3": "Report", "why": ["Attente."], "france_line": "En France, rien."}}}
 
     def avec_contenu(self, contenu):
         import tempfile
@@ -781,6 +781,7 @@ class CarrouselEditionTest(unittest.TestCase):
         cartes = r.images_suivantes_edition({}, self.CONTENU)
         self.assertEqual([(c["tag"], c.get("pct")) for c in cartes], [("Le contexte", None), ("Scénario 1", 45), ("Scénario 2", 40), ("Scénario 3", 15)])
         self.assertEqual(cartes[1]["title"], "Vote rapide")          # balises retirées
+        self.assertEqual([c["resume"] for c in cartes[1:]], ["Relance.", "Attente.", "Blocage."])      # le scénario, jamais la ligne « En France »
 
     def test_le_texte_donne_les_trois_suites_et_finit_par_une_question(self):
         self.avec_contenu(self.CONTENU)
