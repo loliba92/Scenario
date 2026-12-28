@@ -1,0 +1,82 @@
+name: Relecture de l'édition par Claude
+
+# Décision du propriétaire, 28 décembre 2026 : OpenRouter écrit, Claude vérifie, sur son forfait (docs/relecture-edition.md).
+# Le jeton (claude setup-token) n'est donné qu'à l'étape de relecture. Le dépôt est public : ne rien afficher de son compte.
+on:
+  workflow_run:
+    workflows: ["Générer preview édition"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Date de l'édition (AAAA-MM-JJ). Vide : demain."
+        default: ""
+      essai:
+        description: "Essai : montrer les corrections sans rien modifier"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: relecture-edition
+
+jobs:
+  relire:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Installer
+        run: |
+          pip install -q beautifulsoup4 pillow
+          npm install -g --silent @anthropic-ai/claude-code@2.1.358
+      - name: Le jeton doit être un secret, pas une variable
+        if: vars.CLAUDE_CODE_OAUTH_TOKEN != ''
+        run: echo "::error::CLAUDE_CODE_OAUTH_TOKEN est enregistré comme variable (lisible) - à supprimer et recréer comme secret." && exit 1
+      - name: Relire
+        id: relire
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          DATE: ${{ inputs.date }}
+          ESSAI: ${{ inputs.essai }}
+        run: |
+          OPT=()
+          [ -n "$DATE" ] && OPT+=(--date "$DATE")
+          [ "$ESSAI" = "true" ] && OPT+=(--essai)
+          python3 scripts/edition/relecture_claude.py "${OPT[@]}"
+      - name: Enregistrer les corrections
+        if: steps.relire.outputs.corrige == 'true'
+        env:
+          DATE: ${{ steps.relire.outputs.date }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview.html .preview-content.json "editorial-previews/$DATE.content.json"
+          git commit -m "Relecture de l'édition du $DATE"
+          for i in 1 2 3 4 5; do
+            git push origin main && exit 0
+            sleep $((i * 5))
+            git fetch origin main && git rebase origin/main
+          done
+          exit 1
+      - name: Compte rendu
+        if: always() && steps.relire.outputs.date != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DATE: ${{ steps.relire.outputs.date }}
+          PREVENIR: ${{ steps.relire.outputs.prevenir }}
+        run: |
+          cat "$RUNNER_TEMP/relecture.md" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$PREVENIR" = "true" ]; then
+            gh issue create --title "Relecture de l'édition du $DATE" --body-file "$RUNNER_TEMP/relecture.md"
+          fi
