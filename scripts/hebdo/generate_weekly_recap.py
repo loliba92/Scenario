@@ -709,14 +709,13 @@ def update_sitemap(sunday):
         return text
     anchor_re = re.compile(
         rf'(<url>\s*<loc>https://lesscenarios\.fr/archives/{re.escape(date_str)}\.html</loc>\s*'
-        rf'<lastmod>.*?</lastmod>\s*<changefreq>.*?</changefreq>\s*<priority>.*?</priority>\s*</url>\n)',
+        rf'<lastmod>.*?</lastmod>\s*(?:<changefreq>[^<]*</changefreq>\s*)?<priority>.*?</priority>\s*</url>\n)',
         re.S,
     )
     new_block = (
         f'  <url>\n'
         f'    <loc>https://lesscenarios.fr/hebdo/{date_str}.html</loc>\n'
         f'    <lastmod>{date_str}</lastmod>\n'
-        f'    <changefreq>never</changefreq>\n'
         f'    <priority>0.5</priority>\n'
         f'  </url>\n'
     )

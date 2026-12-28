@@ -220,7 +220,7 @@ def inscrire_dans_les_plans(racine: Path = RACINE, maintenant: dt.datetime | Non
         url = SITE + f["chemin"]
         if f"<loc>{url}</loc>" not in texte:
             texte = texte.replace("</urlset>", f"  <url>\n    <loc>{url}</loc>\n    <lastmod>{f['jour']}</lastmod>\n"
-                                  "    <changefreq>never</changefreq>\n    <priority>0.6</priority>\n  </url>\n</urlset>")
+                                  "    <priority>0.6</priority>\n  </url>\n</urlset>")
         recent = maintenant - dt.datetime.fromisoformat(f["publie_le"]) < dt.timedelta(hours=46)
         if recent and f"<loc>{url}</loc>" not in actus:
             actus = actus.replace("</urlset>", f"<url><loc>{url}</loc><news:news><news:publication><news:name>Scénario</news:name>"

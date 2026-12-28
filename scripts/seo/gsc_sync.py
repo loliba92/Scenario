@@ -19,6 +19,7 @@ Voir docs/gsc-installation.md.
 
 Utilisation :
   python3 scripts/seo/gsc_sync.py            # appelle l'API et écrit data/gsc/
+  python3 scripts/seo/gsc_sync.py --annoncer # redonne seulement les plans du site (après une parution)
   python3 scripts/seo/gsc_sync.py --check    # vérifie seulement l'accès (jeton + liste des sites)
 
 Codes de sortie : 0 = ok ou secret absent (rien à faire) ; 1 = erreur à corriger (message explicite).
@@ -229,7 +230,7 @@ def run(info: dict, site: str, check_only: bool = False) -> int:
     sm_state = []
     for sm in SITEMAPS:
         feed = f"{SITE_URL_PUBLIC}/{sm}"
-        sm_url = f"{API}/sites/{urllib.parse.quote(site, safe='')}/sitemaps/{urllib.parse.quote(feed, safe='')}"
+        sm_url = adresse_plan(site, sm)
         try:
             api(token, "PUT", sm_url)
             info_sm = api(token, "GET", sm_url)
@@ -256,9 +257,23 @@ def run(info: dict, site: str, check_only: bool = False) -> int:
     return 0
 
 
+def adresse_plan(site: str, plan: str) -> str:
+    return f"{API}/sites/{urllib.parse.quote(site, safe='')}/sitemaps/{urllib.parse.quote(f'{SITE_URL_PUBLIC}/{plan}', safe='')}"
+
+
+def annoncer(info: dict, site: str) -> int:
+    """Une page vient de paraître : on redonne aussitôt les plans du site à Google, sans attendre la synchronisation du lendemain."""
+    token = get_token(info)
+    for plan in SITEMAPS:
+        api(token, "PUT", adresse_plan(site, plan))
+        print(f"Plan du site annoncé à Google : {plan}")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true", help="vérifie seulement l'accès (jeton + sites)")
+    ap.add_argument("--annoncer", action="store_true", help="redonne seulement les plans du site à Google (après une parution)")
     args = ap.parse_args(argv)
 
     raw = os.environ.get("GSC_SERVICE_ACCOUNT_JSON", "").strip()
@@ -271,7 +286,7 @@ def main(argv=None) -> int:
         for k in ("client_email", "private_key"):
             if not info.get(k):
                 raise GscError(f"Le secret GSC_SERVICE_ACCOUNT_JSON ne contient pas « {k} » : collez le fichier JSON complet.")
-        return run(info, site, args.check)
+        return annoncer(info, site) if args.annoncer else run(info, site, args.check)
     except ValueError:
         print("::error::GSC_SERVICE_ACCOUNT_JSON n'est pas un JSON valide : collez le contenu complet du fichier téléchargé.")
         return 1

@@ -21,7 +21,8 @@ def main(dry=False):
         if rel.startswith(("node_modules/", "test/", "docs/")):
             continue
         text = path.read_text(encoding="utf-8")
-        if 'class="scenarios"' not in text or "scenarios-reader" in text:
+        # La présentation actuelle du site montre les trois scénarios côte à côte : elle n'a pas besoin des onglets.
+        if 'class="scenarios"' not in text or "scenarios-reader" in text or 'class="journal"' in text and 'class="ed"' in text:
             continue
         m = TAG_RE.search(text)
         if not m:

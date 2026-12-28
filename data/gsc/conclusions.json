@@ -2,6 +2,42 @@
   "audits": [
     {
       "date": "2026-12-28",
+      "titre": "état de toutes les éditions ; parutions annoncées tout de suite à Google",
+      "verdict": "158 éditions vérifiées une à une : 115 indexées, 25 lues mais non retenues, 18 inconnues de Google. Les décryptages récents sont trouvés en quelques heures, les éditions depuis le 24 décembre ne le sont pas encore.",
+      "agents": "aucun (mesure directe dans Search Console)",
+      "constats": [
+        {
+          "titre": "Éditions du jour découvertes lentement",
+          "certitude": "mesuré (cause probable, non prouvée)",
+          "cause": "Exploration rare ; pages d'édition bien plus lourdes que les décryptages (environ 160 Ko contre 18) ; plans du site redonnés à Google une seule fois par jour.",
+          "statut": "corrige",
+          "action": "Pages allégées à environ 33 Ko ; plans du site redonnés après chaque parution (gsc_sync.py --annoncer)."
+        },
+        {
+          "titre": "Heure de parution fausse en hiver",
+          "certitude": "certain",
+          "cause": "Minuit à l'heure d'été était écrit dans la page : la veille au soir pour Google.",
+          "statut": "corrige",
+          "action": "Heure réelle de Paris pour les prochaines éditions."
+        },
+        {
+          "titre": "Adresse des éditions sans mot du sujet",
+          "certitude": "certain (effet non mesuré)",
+          "cause": "L'adresse ne contient que la date.",
+          "statut": "proprietaire",
+          "action": "Décider si les prochaines adresses contiennent les mots du sujet."
+        }
+      ],
+      "proprietaire": [
+        "Demander l'indexation de l'accueil, de /archives.html, puis de l'édition du jour dans Search Console."
+      ],
+      "inconnu": [
+        "Si les décryptages indexés très vite l'ont été après une demande manuelle."
+      ],
+      "prochain_controle": "2027-01-04"
+    },
+    {
+      "date": "2026-12-28",
       "titre": "exploration en reprise partielle ; dossiers mieux reliés entre eux, répétitions retirées",
       "verdict": "Rapport critique par son seuil (4 éditions de plus de 7 jours inconnues), mais aucun défaut trouvé sur ces pages. L'exploration reprend en partie : 13 pages inspectées lues entre le 21 et le 24 décembre, éditions des 10, 11 et 12 désormais indexées. L'accueil, Éditions et L'actualité n'ont pas été relus depuis les 11, 9 et 7 décembre : Google n'a pas encore vu leur nouvelle présentation. Le point corrigé concerne les dossiers : 14 sur 22 n'étaient cités par aucun autre dossier, dont les deux que Google a écartés.",
       "agents": "gsc-expert, seo-technical, seo-sitemap, seo-content",
@@ -128,52 +164,6 @@
         "État des éditions antérieures au 1er décembre."
       ],
       "prochain_controle": "2026-12-28"
-    },
-    {
-      "date": "2026-12-14",
-      "titre": "pas de blocage ; version anglaise retirée, liens vers /index.html d'origine trouvée",
-      "verdict": "Aucun problème critique. Les pages anglaises du rapport n'existent plus (version anglaise retirée en décembre) : elles expliquent une part des impressions en baisse. L'adresse /index.html est découverte par des liens internes : l'origine est trouvée (gabarits hebdo et suivi, et le menu du bas assets/bottom-nav.js) ; les gabarits sont corrigés. Le titre de 87 caractères de l'édition du 8 décembre vient d'une règle du générateur qui garde en entier les titres de 60 à 90 caractères ; la règle est à arbitrer par le propriétaire.",
-      "agents": "gsc-expert, seo-technical, seo-content",
-      "constats": [
-        {
-          "titre": "Pages anglaises du rapport supprimées",
-          "certitude": "certain (documentation du dépôt)",
-          "cause": "La version anglaise a été retirée ; le rapport comptait encore ses adresses. Une relecture des éditions françaises de mêmes dates par seo-content a été écartée (mauvaises pages).",
-          "statut": "corrige",
-          "action": "Le rapport ignore désormais les adresses /en/ dans « sans clic » (gsc_report.py)."
-        },
-        {
-          "titre": "Liens vers /index.html",
-          "certitude": "certain (code lu)",
-          "cause": "hebdo et suivi recopient un gabarit avec ../index.html ; assets/bottom-nav.js (199 pages) pointe aussi vers index.html.",
-          "statut": "corrige",
-          "action": "Gabarit suivi et générateur hebdo corrigés (« / »). bottom-nav.js non modifié : fichier partagé, comportement de l'application installée et onglet anglais à décider."
-        },
-        {
-          "titre": "Titre de 87 caractères (édition du 8 décembre)",
-          "certitude": "certain (mesuré)",
-          "cause": "titre_depuis_h1 garde entier un h1 de 71 à 90 caractères, sans la marque ; le rapport signale au-delà de 82.",
-          "statut": "proprietaire",
-          "action": "Non modifié : choix de règle à faire par le propriétaire (titre court rédigé à part ou titre long). Proposition pour le 8 décembre : « Ukraine-Russie : un accord de paix à Abou Dhabi ? — Scénario »."
-        },
-        {
-          "titre": "Légende « Agents » illisible dans le rapport",
-          "certitude": "certain",
-          "cause": "Chaîne traitée comme une liste.",
-          "statut": "corrige",
-          "action": "Corrigé dans gsc_report.py."
-        }
-      ],
-      "proprietaire": [
-        "Dans Search Console, demander l'indexation de /archives.html puis de l'édition du jour ; inspecter /archives/2026-11-22.html.",
-        "Décider de la règle des titres (59 caractères avec la marque, ou titres longs) et du titre de l'édition du 8 décembre.",
-        "Décider si le menu du bas (bottom-nav.js) doit pointer vers « / » ; confirmer que les récapitulatifs hebdomadaires du 22 novembre au 6 décembre manquants étaient voulus."
-      ],
-      "inconnu": [
-        "Date exacte du retrait de l'anglais et part de la baisse qui lui revient.",
-        "État d'indexation de l'édition du 22 novembre (hors échantillon)."
-      ],
-      "prochain_controle": "2026-12-21"
     }
   ]
 }

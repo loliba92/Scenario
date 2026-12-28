@@ -6,6 +6,8 @@ programmes (podcast, récap de la semaine, tableau des scénarios, navigation) g
 reponse-nette, dek, comprendre-text, card, gauge-num, why, france-line, essentiel-text, lexique…
 
 Usage : python3 scripts/edition/edition_journal.py 2026-12-28 [2026-12-27 …]
+        python3 scripts/edition/edition_journal.py --derniere      (après la publication du jour, voir post-edition.yml)
+Si une seule phrase de l'édition manquait dans la nouvelle page, celle-ci n'est pas écrite.
 Sans danger à relancer : une page déjà convertie n'est pas modifiée, sauf l'adresse de la feuille de style."""
 from __future__ import annotations
 
@@ -15,7 +17,7 @@ import sys
 from itertools import product
 from pathlib import Path
 
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, NavigableString
 
 import build_html
 import page_journal
@@ -85,18 +87,95 @@ def eventail_trois(parts: list[tuple[str, int]]) -> str:
             + ", ".join(f"{n}\u00a0: {p}\u00a0%" for n, p in parts) + f'">{traits}{noms}</svg>')
 
 
+EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F]+ *")
+
+
+def sans_emoji(t: str) -> str:
+    return EMOJI.sub("", t).strip()
+
+
+def graphique(boite) -> str:
+    """Les chiffres en barres (lignes HTML ou, plus anciennement, un dessin de barres) ; une courbe garde son dessin, sur toute la largeur."""
+    svg, lead = boite.select_one("svg"), dedans(boite.select_one(".dc-chart-lead"))
+    fin = f'<p class="dc-chart-caption">{dedans(boite.select_one(".dc-chart-caption"))}</p></figure>'
+    debut = lambda cl: f'<figure class="dc-chart-box{cl}"><figcaption class="dc-chart-lead">{lead}</figcaption>'
+    if not svg:
+        lignes = "".join(str(r) for r in boite.select(".dc-bar-row"))
+        return debut("") + f'<div class="dc-bars" role="img" aria-label="{html.escape(boite.select_one(".dc-bars").get("aria-label", ""))}">{typo(lignes)}</div>' + fin
+    nom, barres = html.escape(svg.get("aria-label", "")), svg.select("rect.dc-bar")
+    if not barres:
+        if not svg.find(True):
+            raise ValueError("courbe dessinée par un script : à figer d'abord dans la page")
+        return debut(" courbe") + re.sub(r"\bviewbox=", "viewBox=", re.sub(r"\bpreserveaspectratio=", "preserveAspectRatio=", str(svg))) + fin
+    maxi = max(float(b["width"]) for b in barres)
+    lignes = ""
+    for nom_b, b, val in zip(svg.select(".dc-bar-label"), barres, svg.select(".dc-bar-value"), strict=True):
+        lignes += (f'<div class="dc-bar-row"><span class="dc-bar-label">{dedans(nom_b)}</span><span class="dc-bar-line">'
+                   f'<span class="{" ".join(b["class"])}" style="width:{float(b["width"]) / maxi * 70:.0f}%"></span>'
+                   f'<span class="dc-bar-value">{dedans(val)}</span></span></div>')
+    return debut("") + f'<div class="dc-bars" role="img" aria-label="{nom}">{typo(lignes)}</div>' + fin
+
+
+def rendez_vous(boite) -> str:
+    """Le calendrier « Les rendez-vous à surveiller » de certaines éditions : une date, l'événement, ce qui s'y joue."""
+    lignes = "".join(f'\n    <li><b>{dedans(li.select_one(".list-box-rank"))}</b><span><strong>{dedans(li.select_one(".list-box-title"))}</strong> '
+                     f'{dedans(li.select_one(".list-box-meta"))}</span></li>' for li in boite.select("li"))
+    pied = dedans(boite.select_one(".list-box-foot"))
+    return (f'<div class="rendez-vous"><h2>{dedans(boite.select_one(".list-box-label"))}</h2><ul>{lignes}\n  </ul>'
+            + (f'<p class="dc-chart-caption">{pied}</p>' if pied else "") + "</div>")
+
+
+# Repères de l'ancien habillage, absents de la nouvelle page par choix : tout le reste du texte doit s'y retrouver.
+HABILLAGE = (".share-block, .rappel-edition, .masthead, .topnav, .intro-banner, .weekly-banner, .top-updates, .follow-inline, .section-label, .field-label, "
+             ".gauge-word, .delta-gauge, .legal-links, .social-links, .pubdate, .footer-meta, .cross-link, .enjeu-label, .retenir-label, .question-label, "
+             ".stakes-tag, .dc-chart-label, .archive-list, .caveat, .evo-arrow, .edition-nav, .share-inline, .toc, .skip-link, .bottom-nav, .related-articles .section-title, "
+             ".article-image-masthead, .btn-outline, .related-articles-more, .theme-more, .stakes-label, .devise-footer, script, style, svg, template, button, head")
+
+
+def manques(avant: str, apres: str) -> list[str]:
+    """Les textes de l'ancienne page introuvables dans la nouvelle."""
+    nu = lambda t: re.sub(r"\W+", "", t).lower()
+    s = BeautifulSoup(avant, "html.parser")
+    for x in s.select(HABILLAGE):
+        x.extract()
+    tout = nu(BeautifulSoup(apres, "html.parser").get_text())
+    return [p.strip() for t in s.find_all(string=True) if type(t) is NavigableString and not GENERIQUE.search(t)
+            for p in re.split(r"(?<=[.!?…»])\s+", t) if len(nu(p)) > 3 and nu(p) not in tout]
+
+
+GENERIQUE = re.compile(r"Voici pourquoi\.|Démarrons par les faits|Notre évaluation de l'impact|revue de presse du jour|Photo d'illustration|^\s*Petit lexique|Voir toutes les éditions|Voir tous les |En savoir plus sur notre méthode")
+
+
+def debut_et_suite(p: str, maxi: int = 290) -> tuple[str, str]:
+    """Les premières phrases entières d'un paragraphe (jamais au milieu d'un lien ou d'un mot en gras), puis le reste."""
+    if len(re.sub(r"<[^>]+>", "", p)) <= maxi + 60:
+        return p, ""
+    coupe = 0
+    for m in re.finditer(r"(?<=[.!?…»])\s+(?=[A-ZÀ-ÝŒ«<])", p):
+        tete = p[:m.start()]
+        if len(re.findall(r"<(?!/)", tete)) != len(re.findall(r"</", tete)):
+            continue
+        if coupe and len(re.sub(r"<[^>]+>", "", tete)) > maxi:
+            break
+        coupe = m.end()
+    return (p[:coupe].strip(), p[coupe:].strip()) if coupe else (p, "")
+
+
 def carte(card, bref: str = "") -> str:
     """bref : la phrase « Ce qu'on évalue » des éditions longues ; l'analyse complète se déplie alors en dessous."""
     kind = card["data-kind"]
     pct = re.sub(r"\D", "", texte(card.select_one(".gauge-num")))
     why = [dedans(p) for p in card.select("p.why")]
+    if why and not bref:                          # trois débuts de même longueur : pas de blanc sous la carte la plus courte
+        why[0:1] = [x for x in debut_et_suite(why[0]) if x]
     france = card.select_one(".france-line")
     lib = france.select_one(".field-label")
     if lib:
         lib.extract()
     france_txt = re.sub(r'\s*<span class="evo-arrow[^>]*>.*?</span>', "", dedans(france))
     france_txt = re.sub(r"(Plutôt \w+ pour la France\.)\s*$", r"<span>\1</span>", france_txt)   # l'avis reste séparé du fait
-    suite = "".join(f'\n  <p class="why">{p}</p>' for p in why[0 if bref else 1:])
+    france_txt = re.sub(r"→\s*(?=(?:<span>)?(?:Plutôt|Neutre|Assez|Très))", "", france_txt)
+    suite = "".join(f'\n  <p class="why">{p}</p>' for p in why[0 if bref else 1:] + [dedans(p) for p in card.select("p.indicators-note")])
     champs = ""
     for li in card.select(".field li"):
         avant, apres = texte(li.select_one(".evo-prev")), texte(li.select_one(".evo-current"))
@@ -111,67 +190,94 @@ def carte(card, bref: str = "") -> str:
     return f"""<article class="card" data-kind="{kind}">
   <div class="card-head"><span class="kind-tag">{NOMS[kind]}</span> <div class="gauge" data-pct="{pct}"><div class="gauge-num">{pct}%</div></div></div>
   <div class="card-body">
-  <h3>{html.escape(typo(texte(card.select_one("h3"))), quote=False)}</h3>
+  <h3>{html.escape(typo(sans_emoji(texte(card.select_one("h3")))), quote=False)}</h3>
   {premier}{suite}
   <div class="france-line" data-france-impact="{france.get("data-france-impact", "")}"><span class="field-label">En France</span> {france_txt.strip()}</div>
   </div>
 </article>"""
 
 
+def hauteur(genre: str, bloc: str, m: int) -> float:
+    """Hauteur estimée d'un bloc, en pixels, quand la marge fait `m` centièmes de la largeur (mesurée sur 139 éditions)."""
+    nu = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", bloc)).strip()
+    if genre == "texte":
+        return -int(-len(nu) // (76 * (95.4 - m) / 60.4)) * 26
+    if genre == "ligne":
+        return len(nu) * 0.3 + 95
+    signes, etire = len(nu.replace(" ", "")), (35 / m) ** 0.8
+    if genre == "chiffres":
+        return bloc.count('class="indicator"') * 135 * etire
+    if genre == "graphe":
+        return (125 + bloc.count('class="dc-bar-row"') * 60) * etire
+    if genre == "lexique":
+        return (75 + signes * 0.49 + bloc.count("<dt") * 35) * etire
+    return (signes * 0.55 + 92) * etire
+
+
 def marge(faits, chiffres: str, graphe: str, lexique: str) -> str:
     """Place les blocs de la marge pour qu'elle avance avec le texte : ni trou entre deux blocs, ni colonne plus longue que l'autre.
-    Hauteurs estimées en pixels (mesurées sur dix éditions) ; toutes les dispositions possibles sont comparées.
+    Toutes les dispositions possibles sont comparées.
     Un encadré « Comprendre » qui ne tient pas dans la marge reste dans le fil du texte."""
-    nu = lambda h: len(re.sub(r"(?:<[^>]+>|\s)+", " ", h))
-    ESPACE = 29
-    h_chiffres = chiffres.count('class="indicator"') * 135 + ESPACE if chiffres else 0
-    h_graphe = 119 + graphe.count('class="dc-bar-row"') * 57 + ESPACE
-    h_lexique = 70 + nu(lexique) * 0.46 + lexique.count("<dt") * 33 + ESPACE
     n = len(faits)
     encadres = [i for i, f in enumerate(faits) if f[0] == "note"]
+    LARGEURS = (35, 33, 37, 31, 39, 29)
+    H = {m: {"chiffres": hauteur("chiffres", chiffres, m) + 29 if chiffres else 0, "g": hauteur("graphe", graphe, m) + 29, "l": hauteur("lexique", lexique, m) + 29,
+             **{i: hauteur("texte", f[1], m) + 15 if f[0] == "texte" else (hauteur("encadre", f[1], m) + 29, hauteur("ligne", f[1], m) + 20) for i, f in enumerate(faits)}}
+         for m in LARGEURS}
 
-    def essai(en_ligne, places, m):
-        """places : {rang dans le texte: hauteurs des blocs de marge posés juste avant ce paragraphe} ;
-        m : largeur de la marge, en centièmes."""
-        ligne, etire = 69 * (95.4 - m) / 60.4, (35 / m) ** 0.8
-        y_texte, y_marge, trous = 0.0, h_chiffres * etire, 0.0
+    debuts, fins = [], []
+
+    def essai(en_ligne, blocs, h):
+        """blocs : {rang dans le texte: blocs de marge posés juste avant ce paragraphe} ; le vide à éviter, en pixels."""
+        y_texte, y_marge, trous = 0.0, h["chiffres"], 0.0
+        debuts[:] = [0.0]                        # le haut de chaque bloc du texte
         for i in range(n + 1):
-            for h in places.get(i, ()):
+            for q in blocs.get(i, ()):
                 trous += max(0, y_texte - y_marge)
-                y_marge = max(y_marge, y_texte) + h * etire
+                y_marge = max(y_marge, y_texte) + (h[q] if q in ("g", "l") else h[q][0])
             if i < n and faits[i][0] == "texte":
-                y_texte += -int(-faits[i][2] // ligne) * 26 + 15
+                y_texte += h[i]
             elif i in en_ligne:
-                y_texte += faits[i][2] * 0.3 + 120
-        return trous * 1.5 + abs(y_texte - y_marge)
+                y_texte += h[i][1]
+            debuts.append(y_texte)
+        fins[:] = [y_texte, y_marge]
+        # Un texte plus long que la marge finit sur toute la largeur (voir plus bas) : il gêne moins qu'une marge trop longue.
+        return trous * 1.5 + (y_marge - y_texte if y_marge > y_texte else (y_texte - y_marge) * 0.6)
 
-    # Dans la marge, un encadré se place à côté du paragraphe qu'il explique (juste avant lui) ou du suivant.
-    meilleur = None
-    for posees in product(*[(None, i - 1, i) for i in encadres]):
+    # Dans la marge, un encadré se place à côté du paragraphe qu'il explique (juste avant lui) ou d'un voisin.
+    large = len(encadres) < 3
+    places = [(None, *range(max(0, i - 2), min(n, i + 2))) if large else (None, i - 1, i) for i in encadres]
+    essais = []
+    for posees in product(*places):
         en_ligne = {e for e, p in zip(encadres, posees) if p is None}
-        for g in (range(1, n) if graphe else [None]):
+        for g in (range(n) if graphe else [None]):
             for l in (range(1, n) if lexique else [None]):
                 blocs = {}
-                for e, p in zip(encadres, posees):
+                for q, p in [*zip(encadres, posees), ("g", g), ("l", l)]:
                     if p is not None:
-                        blocs.setdefault(p, []).append((faits[e][2] * 0.46 + 95 + ESPACE, e))
-                if g is not None:
-                    blocs.setdefault(g, []).append((h_graphe, "g"))
-                if l is not None:
-                    blocs.setdefault(l, []).append((h_lexique, "l"))
-                hauteurs = {k: [h for h, _ in v] for k, v in blocs.items()}
-                for m in (35, 33, 37, 31, 39, 29):
-                    cout = essai(en_ligne, hauteurs, m) + 25 * len(en_ligne) + 8 * abs(m - 35)
-                    if meilleur is None or cout < meilleur[0]:
-                        meilleur = (cout, en_ligne, blocs, m)
-    _, en_ligne, blocs, m = meilleur
+                        blocs.setdefault(p, []).append(q)
+                essais.append((essai(en_ligne, blocs, H[35]) + 25 * len(en_ligne), len(essais), en_ligne, blocs))
+    # Les meilleures dispositions, puis la largeur de marge qui convient le mieux à chacune.
+    meilleur = min(((essai(e, b, H[m]) + 25 * len(e) + 8 * abs(m - 35), rang, e, b, m) for _, rang, e, b in sorted(essais, key=lambda x: x[:2])[:60] for m in LARGEURS),
+                   key=lambda x: x[:2])
+    _, _, en_ligne, blocs, m = meilleur
+    # La marge est finie bien avant le texte : les derniers paragraphes prennent toute la largeur, sur deux colonnes.
+    essai(en_ligne, blocs, H[m])
+    pleine = n
+    if fins[0] - fins[1] > 140:
+        while pleine and (faits[pleine - 1][0] == "texte" or pleine - 1 in en_ligne) and debuts[pleine - 1] >= fins[1] - 12:
+            pleine -= 1
+        if n - pleine == 1 and len(faits[n - 1][1]) < 350:
+            pleine = n
     # « --o » : l'ordre de lecture sur téléphone, où tout se suit (chiffres, texte avec ses encadrés, mots difficiles).
     bloc = lambda h, o, note=True: f'<div class="{"note" if note else "fil-texte"}" style="--o:{o}">{h}</div>'
     sortie = [bloc(chiffres, 0)] if chiffres else []
     for i in range(n + 1):
-        for _, quoi in blocs.get(i, ()):
+        for quoi in blocs.get(i, ()):
             sortie.append(bloc(graphe, n) if quoi == "g" else bloc(lexique, 99) if quoi == "l" else bloc(faits[quoi][1], 2 * quoi + 1))
-        if i < n and (faits[i][0] == "texte" or i in en_ligne):
+        if i == pleine < n:
+            sortie.append(f'<div class="fil-texte pleine" style="--o:{2 * i + 1}">{"".join(f[1] for f in faits[i:])}</div>')
+        elif i < pleine and (faits[i][0] == "texte" or i in en_ligne):
             sortie.append(bloc(faits[i][1], 2 * i + 1, note=False))
     return f'<div class="ed-texte" style="--m:{m}%">\n' + "\n".join(sortie) + "\n  </div>"
 
@@ -180,7 +286,7 @@ def contenu(s, date: str) -> str:
     """Le corps de la page, écrit comme depuis la racine du site."""
     un = s.select_one
     h1 = build_html.mots_entiers(html.escape(typo(texte(un("h1"))), quote=False))
-    question = texte(un(".question-text"))
+    question = sans_emoji(texte(un(".question-text")))
     cartes = s.select("#scenarios article.card")
     parts = [(NOMS[c["data-kind"]], int(re.sub(r"\D", "", texte(c.select_one(".gauge-num"))))) for c in cartes]
     nette = re.search(r"(oui|non), à (\d+)", texte(un(".reponse-nette")).replace("\u00a0", " "))
@@ -189,7 +295,7 @@ def contenu(s, date: str) -> str:
                   + build_html.eventail({"mot": nette[1], "pct": int(nette[2])}).replace('role="img"', 'aria-hidden="true"'))
     else:
         dessin = eventail_trois(parts)
-    credit = dedans(un(".footer-photo-credit"))
+    credit = dedans(un(".footer-photo-credit") or un(".article-image-caption"))
     credit = re.sub(r"<svg.*?</svg>\s*", "", credit, flags=re.S).replace("Photo d'illustration. ", "Photo&nbsp;: ")
 
     # Les faits : le texte court à gauche, les encadrés, les chiffres et les mots difficiles se posent dans la marge de droite.
@@ -199,9 +305,9 @@ def contenu(s, date: str) -> str:
             faits.append(("texte", f'<p class="dek">{dedans(el)}</p>', len(texte(el))))
             continue
         nom = "enjeu" if "enjeu-box" in el["class"] else "comprendre"
-        lab = "" if nom == "enjeu" else '<span class="comprendre-label">Comprendre</span>\n  '
+        lab = "" if nom == "enjeu" else f'<span class="comprendre-label">{dedans(el.select_one(".comprendre-label")) or "Comprendre"}</span>\n  '
         bloc = (f'<div class="{nom}-box">\n  {lab}<p class="{nom}-lead">{dedans(el.select_one(f".{nom}-lead"))}</p>\n'
-                f'  <p class="{nom}-text">{dedans(el.select_one(f".{nom}-text"))}</p>\n</div>')
+                + "".join(f'  <p class="{nom}-text">{dedans(p)}</p>\n' for p in el.select(f".{nom}-text")) + "</div>")
         if nom == "enjeu":
             enjeu = bloc
         else:
@@ -210,17 +316,17 @@ def contenu(s, date: str) -> str:
     for ind in s.select(".indicator"):
         val = ind.select_one(".value")
         delta = val.select_one(".delta")
-        note = dedans(delta.extract()) if delta else ""
+        note = re.sub(r"^(?:[▲▼▬►]|—)\s*(?=[A-Za-zÀ-ÿ])", "", dedans(delta.extract())) if delta else ""
         chiffres += (f'\n    <div class="indicator"><span class="value">{dedans(val)}</span> <span class="label">{dedans(ind.select_one(".label"))}</span>'
                      + (f' <span class="delta">{note}</span>' if note else "") + "</div>")
     if chiffres:
         chiffres = f'<div class="indicator-strip"><h2>Les chiffres</h2>{chiffres}\n  </div>'
-    graphe = un(".dc-chart-box")
+    graphe, dessous = un(".dc-chart-box"), ""
     if graphe:
-        lignes = "".join(str(r) for r in graphe.select(".dc-bar-row"))
-        graphe = (f'<figure class="dc-chart-box"><figcaption class="dc-chart-lead">{dedans(graphe.select_one(".dc-chart-lead"))}</figcaption>'
-                  f'<div class="dc-bars" role="img" aria-label="{html.escape(graphe.select_one(".dc-bars").get("aria-label", ""))}">{typo(lignes)}</div>'
-                  f'<p class="dc-chart-caption">{dedans(graphe.select_one(".dc-chart-caption"))}</p></figure>')
+        graphe = graphique(graphe)
+        if 'courbe"' in graphe:                   # trop large pour la marge
+            graphe, dessous = "", graphe
+    dessous += "".join(rendez_vous(b) for b in s.select(".list-box"))
     lexique = "".join(f'<dt id="{dt.get("id", "")}">{dedans(dt)}</dt><dd>{dedans(dt.find_next_sibling("dd"))}</dd>' for dt in s.select("#lexique dl dt"))
 
     faits = marge(faits, chiffres, graphe or "", f'<div class="lexique" id="lexique"><h2>Les mots difficiles</h2><dl class="glossary">{lexique}</dl></div>' if lexique else "")
@@ -242,13 +348,14 @@ def contenu(s, date: str) -> str:
     d_reste = d_reste[:1].upper() + d_reste[1:]
     d_reste = re.sub(r"^[,.]\s*(\w)", lambda m: m[1].upper(), d_reste)
     retenir = dedans(un(".retenir-text"))
+    retenir = f'<div class="retenir-box" id="retenir"><h2>À retenir</h2><p class="retenir-text">{retenir}</p></div>\n    ' if retenir else ""
 
     connexes = ""
     for a in s.select(".related-articles:not(.theme-more) a.related-articles-item"):
         img = a.select_one("img")
-        if img and not (ROOT / "archives" / img["src"]).exists():   # photo retirée depuis : la vignette de la page Scénarios
-            vignette = f"../assets/social/archive-thumbs/{Path(img['src']).stem}.jpg"
-            img = {"src": vignette} if (ROOT / "archives" / vignette).exists() else None
+        if not img or not (ROOT / "archives" / img["src"]).exists():        # la photo de l'édition citée, si elle existe
+            photo = f"../assets/social/topic-images/{Path(a['href']).stem}-wide.jpg"
+            img = {"src": photo} if (ROOT / "archives" / photo).exists() else None
         connexes += (f'\n      <li><a href="{html.escape(a["href"])}" class="related-articles-item">'
                      + (f'<img class="related-articles-image" src="{html.escape(img["src"])}" alt="" width="1200" height="675" loading="lazy" decoding="async" onerror="this.remove()">' if img else "")
                      + f'<span class="related-articles-date">{dedans(a.select_one(".related-articles-date"))}</span> '
@@ -257,7 +364,14 @@ def contenu(s, date: str) -> str:
     slug = build_html.theme_slug_du_domaine((un('meta[property="article:section"]') or {}).get("content", "")) or build_html.theme_slug_du_domaine(domaine)
     matiere = (f'<a class="suite" href="../themes/{slug}.html">Tous les scénarios «&nbsp;{html.escape(build_html.THEME_SLUG_LABELS[slug])}&nbsp;»</a>' if slug else "")
     sources = "".join(f"\n      <li>{dedans(li)}</li>" for li in s.select(".sources-list li"))
-    note = dedans(un(".indicators-note")).replace(" →</a>", "</a>")
+    if connexes.count("<img") != connexes.count("<li>"):       # une photo sur trois serait bancale : aucune
+        connexes = re.sub(r"<img[^>]*>", "", connexes)
+    if connexes:
+        connexes = f'\n    <h2 class="section-title">À lire aussi</h2>\n    <ul class="related-articles-list">{connexes}\n    </ul>'
+    avis = "".join(f'\n    <p class="indicators-note">{dedans(p)}</p>' for p in s.select(".hero p.article-meta, .sources p")
+                   if not p.select_one('a[href*="sources.html"]') and "section-label" not in p.get("class", []) and not p.find_parent("li"))
+    evalue = "".join(f'\n    <p class="stakes-text">{dedans(p)}</p>' for p in s.select("p.stakes-text"))
+    note = " ".join(dedans(p) for p in s.select("#scenarios > .wrap > .indicators-note")).replace(" →</a>", "</a>")
     brefs = {}
     for li in s.select(".stakes-branches li"):
         li.select_one(".stakes-tag").extract()
@@ -284,12 +398,13 @@ def contenu(s, date: str) -> str:
   <div class="wrap">
 {enjeu}
   {faits}
+  {dessous}
   </div>
 </section>
 
 <section class="scenarios" id="scenarios">
   <div class="wrap">
-    <h2 class="section-title">{dedans(un("#scenarios .section-title"))}</h2>
+    <h2 class="section-title">{dedans(un("#scenarios .section-title"))}</h2>{evalue}
     <div class="cards">
 
 {(chr(10) * 2).join(carte(c, brefs.get(c["data-kind"], "")) for c in cartes)}
@@ -300,21 +415,17 @@ def contenu(s, date: str) -> str:
 </section>
 
 <section class="ed-essentiel" id="essentiel">
-  <div class="wrap ed-grille">
+  <div class="wrap ed-grille{'' if retenir else ' seul'}">
   <div class="essentiel-box"><h2>L'essentiel</h2>{ess}
   </div>
   <div class="ed-cote">
-    <div class="retenir-box" id="retenir"><h2>À retenir</h2><p class="retenir-text">{retenir}</p></div>
-    <div class="delta-france" data-kind="{delta.get("data-kind", "")}"><p class="essentiel-text delta-text"><strong>Pour la France&nbsp;: <span class="delta-word">{mot}</span>.</strong> {d_reste}</p></div>
+    {retenir}<div class="delta-france" data-kind="{delta.get("data-kind", "")}"><p class="essentiel-text delta-text"><strong>Pour la France&nbsp;: <span class="delta-word">{mot}</span>.</strong> {d_reste}</p></div>
   </div>
   </div>
 </section>
 
 <section class="related-articles">
-  <div class="wrap">
-    <h2 class="section-title">À lire aussi</h2>
-    <ul class="related-articles-list">{connexes}
-    </ul>
+  <div class="wrap">{connexes}
     {matiere}
   </div>
 </section>
@@ -323,7 +434,7 @@ def contenu(s, date: str) -> str:
   <div class="wrap">
     <h2 class="section-title">Sources</h2>
     <ul class="sources-list">{sources}
-    </ul>
+    </ul>{avis}
     <a class="suite" href="../sources.html#{date}">La revue de presse du jour</a>
   </div>
 </section>
@@ -358,14 +469,25 @@ def convertir(page: str, date: str) -> str:
 
 
 def main(dates: list[str]) -> int:
+    echecs = 0
+    if dates == ["--derniere"]:
+        dates = [max(f.stem for f in (ROOT / "archives").glob("20??-??-??.html"))]
     for date in dates:
         f = ROOT / "archives" / f"{date}.html"
         avant = f.read_text(encoding="utf-8")
-        apres = convertir(avant, date)
+        try:
+            apres = convertir(avant, date)
+            perdus = [] if apres.count('<main class="ed">') == avant.count('<main class="ed">') else manques(avant, apres)
+        except Exception as err:  # noqa: BLE001 — la page d'origine reste en place
+            apres, perdus = avant, [f"{type(err).__name__} : {err}"]
+        if perdus:
+            print(date, "gardée telle quelle :", " / ".join(perdus)[:400])
+            echecs += 1
+            continue
         if apres != avant:
             f.write_text(apres, encoding="utf-8")
         print(date, "convertie" if apres != avant else "déjà à jour")
-    return 0
+    return 1 if echecs else 0
 
 
 if __name__ == "__main__":
