@@ -46,6 +46,10 @@ Toute modification visuelle se vérifie à l'écran avant de la livrer, pas seul
 ## Décryptages sur les réseaux (28 décembre 2026)
 - Chaque décryptage part sur Instagram, Facebook et Threads (Buffer) en carrousel : une couverture, puis 3 ou 4 cartes explicatives sur fond clair (photo nette en haut, texte noir), une petite flèche en bas à droite sauf sur la dernière. Les phrases sont recopiées mot pour mot de l'article (`decryptage.cartes`), jamais réécrites. Moins de trois cartes valables : la couverture seule.
 
+## Scénario du jour sur les réseaux (28 décembre 2026)
+- Quatre cartes : couverture, « Le contexte », « À savoir » (trois faits), « Notre réponse » (la question, oui ou non avec son pourcentage, une phrase d'explication). Fond clair et petite flèche comme les décryptages. Les trois scénarios se lisent sur le site.
+- Textes : `scripts/edition/cartes_scenario.py` (Gemini écrit, DeepSeek vérifie chaque phrase ; ce qui est refusé reprend la phrase de l'édition).
+
 ## Podcast
 - Texte lu à l'oreille : phrases courtes, une idée par phrase, pas de sigles épelés, reformulation « En clair », devise finale « Rien n'est écrit à l'avance ».
 - Longueur du texte : 420 à 1000 mots (« mieux vaut plus que moins »).

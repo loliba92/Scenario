@@ -671,8 +671,6 @@ def donnees_image_edition(ed: dict) -> tuple[dict, Path | None]:
     resume = re.sub(r"\s+", " ", str((contenu.get("enjeu_en_clair") or {}).get("lead") or "")).strip()
     donnees = {"style": "actu", "title": ed["titre"], "rubrique": RUBRIQUE_EDITION, "tag": etiquette_edition(ed, contenu),
                "resume": resume, "credit": f"{credit} / Pexels" if credit else "Pexels"}
-    if suites_edition(contenu):
-        donnees["appel"] = "Trois suites possibles"
     return donnees, photo
 
 
@@ -688,24 +686,11 @@ def etiquette_edition(ed: dict, contenu: dict) -> str:
     return matiere
 
 
-SUITE_IMAGE_MAX = 230      # l'explication d'un scénario (deux phrases) tient sur l'image jusque-là ; au-delà, sa première phrase seule
-
-
-def explication_suite(carte: dict) -> str:
-    """Ce qui se passe dans ce scénario et pourquoi : les phrases de l'édition. Jamais la ligne « En France » : sous « L'embargo coupe tout
-    accès à la Chine », elle parlait des laboratoires français, sans rapport avec la question (propriétaire, 28 décembre 2026)."""
-    texte = sans_balises((carte.get("why") or [""])[0])
-    if len(texte) <= SUITE_IMAGE_MAX:
-        return texte
-    premiere = re.split(r"(?<=[.!?])\s+", texte, maxsplit=1)[0]
-    return premiere if len(premiere) <= PHRASE_IMAGE_MAX else ""
-
-
 def suites_edition(contenu: dict) -> list[dict]:
     """Les trois scénarios de l'édition, dans l'ordre du site ; vide s'il en manque un ou si une probabilité est illisible."""
     cartes = contenu.get("cards") or {}
     try:
-        return [{"branche": b, "pct": int(cartes[b]["pct"]), "titre": sans_balises(cartes[b]["h3"]), "explication": explication_suite(cartes[b])}
+        return [{"pct": int(cartes[b]["pct"]), "titre": sans_balises(cartes[b]["h3"])}
                 for b in ("favorable", "stable", "degrade") if sans_balises(cartes[b]["h3"])]
     except (KeyError, TypeError, ValueError):
         return []
@@ -715,17 +700,20 @@ def sans_balises(texte) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", str(texte or "")))).strip()
 
 
-def images_suivantes_edition(ed: dict, contenu: dict) -> list[dict]:
-    """La suite du carrousel de l'édition : le contexte, puis un scénario par image, avec sa probabilité. Vide sans les trois scénarios."""
-    suites = suites_edition(contenu)
-    contexte = sans_balises((contenu.get("enjeu_en_clair") or {}).get("text"))
-    if len(suites) != 3 or not contexte:
+APPEL_EDITION = "Notre réponse en 3 cartes"
+
+
+def images_suivantes_edition(contenu: dict, textes: dict) -> list[dict]:
+    """La suite du carrousel de l'édition (choix du propriétaire, 28 décembre 2026) : le contexte, ce qu'il faut savoir, puis la question et
+    notre réponse, sur fond clair comme les décryptages. `textes` : cartes_scenario.ecrire. Vide sans réponse oui ou non : l'image seule."""
+    r, c, s = contenu.get("reponse"), textes.get("contexte") or {}, textes.get("savoir") or {}
+    if not r or not c.get("texte") or not s.get("faits"):
         return []
-    commun = {"style": "actu", "fiche": True, "rubrique": RUBRIQUE_EDITION, "credit": ""}
-    cartes = [{**commun, "tag": "Le contexte", "title": "", "resume": contexte}]
-    for n, s in enumerate(suites, 1):
-        cartes.append({**commun, "tag": f"Scénario {n}", "title": s["titre"], "resume": s["explication"], "pct": s["pct"], "branche": s["branche"]})
-    return cartes
+    commun = {"style": "actu", "fiche": True, "explique": True, "rubrique": RUBRIQUE_EDITION, "credit": ""}
+    return [{**commun, "suivant": True, "tag": "Le contexte", "title": c.get("titre") or "", "resume": c["texte"]},
+            {**commun, "suivant": True, "tag": "À savoir", "title": s.get("titre") or "", "resume": "\n".join(s["faits"])},
+            {**commun, "tag": "Notre réponse", "title": sans_balises(contenu.get("question_text")), "resume": textes.get("raison") or "",
+             "reponse": f"{r['mot'].capitalize()}, à {r['pct']}{NBSP}%"}]
 
 
 RUBRIQUE_PUB = "Le podcast"
@@ -853,19 +841,19 @@ def ajouter_meteo(etat: dict, quand: dt.datetime, creneau: str | None) -> Path |
 AGE_MAX_EDITION = dt.timedelta(hours=5)     # au-delà, l'édition est déjà publiée (Make ignore ce qui a plus de 6 h) : inutile de la remettre dans le flux
 
 
-def texte_edition(ed: dict) -> str:
-    """Texte de la publication : l'enjeu, les trois scénarios avec leur probabilité, puis une question aux lecteurs (24 décembre 2026).
-    Sans les trois scénarios : la question de l'édition."""
+def texte_edition(ed: dict, raison: str = "") -> str:
+    """Texte de la publication : la question, notre réponse et sa raison, puis une question aux lecteurs (28 décembre 2026). Sans réponse oui
+    ou non : l'enjeu et les trois scénarios avec leur probabilité ; sans eux, la question de l'édition."""
     contenu = contenu_edition(ed["jour"])
+    r = contenu.get("reponse")
+    if r:
+        return (f"{sans_balises(contenu.get('question_text')) or ed['question']}\n\nNotre réponse{NBSP}: {r['mot']}, à {r['pct']}{NBSP}%. {raison or r.get('raison') or ''}".rstrip()
+                + f"\n\nEt vous, que répondez-vous{NBSP}?")
     suites = suites_edition(contenu)
     if len(suites) != 3:
         return ed["question"]
     enjeu = sans_balises((contenu.get("enjeu_en_clair") or {}).get("lead")) or ed["question"]
     liste = "\n".join(f"{s['pct']}{NBSP}%{NBSP}: {s['titre']}" for s in suites)
-    r = contenu.get("reponse")
-    if r:            # la question et notre réponse d'abord ; les trois scénarios l'expliquent (26 décembre 2026)
-        return (f"{sans_balises(contenu.get('question_text')) or ed['question']}\n\nNotre réponse{NBSP}: {r['mot']}, à {r['pct']}{NBSP}%. {r.get('raison') or ''}".rstrip()
-                + f"\n\nLes trois suites possibles{NBSP}:\n{liste}\n\nEt vous, que répondez-vous{NBSP}?")
     return (f"{enjeu}\n\nTrois suites possibles{NBSP}:\n{liste}\n\nLaquelle de ces trois suites vous paraît la plus probable{NBSP}?\n\n"
             "Estimations de Scénario.")
 
@@ -881,22 +869,27 @@ def ajouter_edition(etat: dict, jour: str, generer=None, feed: Path = FEED_EDITI
     fichier = DOSSIER / f"{jour}-scenario-du-jour.jpg"
     if fichier.name in etat:
         return None
+    contenu, textes = contenu_edition(jour), {}
     if not fichier.exists():
         if generer is None:
             sys.path.insert(0, str(ROOT / "scripts" / "social"))
             import generate_actualite_image as g
             generer = g.generer
         d, photo = donnees_image_edition(ed)
+        textes = cartes_scenario.ecrire(contenu) if contenu.get("reponse") else {}
+        cartes = images_suivantes_edition(contenu, textes)
+        if cartes:
+            d["appel"] = APPEL_EDITION
         DOSSIER.mkdir(parents=True, exist_ok=True)
         try:
-            for n, carte in enumerate(images_suivantes_edition(ed, contenu_edition(jour)), 2):      # envoi_buffer.py joint ces images dans l'ordre
+            for n, carte in enumerate(cartes, 2):      # envoi_buffer.py joint ces images dans l'ordre
                 generer(carte, fichier.with_name(f"{fichier.stem}-{n}.jpg"), photo)
             generer(d, fichier, photo)
         except Exception as err:  # noqa: BLE001
             print(f"[reseaux] image de l'édition non produite ({type(err).__name__})")
             return None
     etat[fichier.name] = {"id": f"edition-{jour}", "jour": jour, "vu": ed["quand"].isoformat(), "creneau": "edition",
-                          "titre": ed["titre"], "texte": texte_edition(ed), "categorie": RUBRIQUE_EDITION, "lien": ed["lien"], "urls": []}
+                          "titre": ed["titre"], "texte": texte_edition(ed, textes.get("raison") or ""), "categorie": RUBRIQUE_EDITION, "lien": ed["lien"], "urls": []}
     return fichier
 
 

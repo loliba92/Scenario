@@ -757,10 +757,13 @@ class CarrouselEditionTest(unittest.TestCase):
         ancien, r.APERCUS_EDITION = r.APERCUS_EDITION, dossier
         self.addCleanup(setattr, r, "APERCUS_EDITION", ancien)
 
-    def test_la_premiere_image_porte_la_phrase_et_invite_a_defiler(self):
+    REPONSE = {"question_text": "Le texte sera-t-il voté avant juin ?", "reponse": {"mot": "oui", "pct": 85, "raison": "La majorité est acquise."}}
+    TEXTES = {"contexte": {"titre": "Un vote attendu", "texte": "Le texte change les règles."}, "savoir": {"titre": "45 voix", "faits": ["Un.", "Deux.", "Trois."]}, "raison": "Assez de voix."}
+
+    def test_la_premiere_image_porte_la_phrase(self):
         self.avec_contenu(self.CONTENU)
         d, _ = r.donnees_image_edition({"jour": "2026-12-16", "titre": "Loi Logement : le texte peut-il débloquer le marché ?", "question": "?"})
-        self.assertEqual((d["style"], d["appel"], d["resume"]), ("actu", "Trois suites possibles", "L'Assemblée examine une loi remaniée."))
+        self.assertEqual((d["style"], d["resume"]), ("actu", "L'Assemblée examine une loi remaniée."))
 
     def test_l_etiquette_doree_est_la_matiere_de_l_edition(self):
         import tempfile
@@ -780,15 +783,16 @@ class CarrouselEditionTest(unittest.TestCase):
         illisible = {**self.CONTENU, "cards": {**self.CONTENU["cards"], "stable": {"pct": "abc", "h3": "Report"}}}
         for contenu in (None, illisible):
             self.avec_contenu(contenu)
-            self.assertNotIn("appel", r.donnees_image_edition(ed)[0])
-            self.assertEqual(r.images_suivantes_edition(ed, r.contenu_edition(ed["jour"])), [])
+            self.assertEqual(r.images_suivantes_edition(r.contenu_edition(ed["jour"]), {}), [])
             self.assertEqual(r.texte_edition(ed), "Une question ?")
 
-    def test_le_carrousel_donne_le_contexte_puis_un_scenario_par_image(self):
-        cartes = r.images_suivantes_edition({}, self.CONTENU)
-        self.assertEqual([(c["tag"], c.get("pct")) for c in cartes], [("Le contexte", None), ("Scénario 1", 45), ("Scénario 2", 40), ("Scénario 3", 15)])
-        self.assertEqual(cartes[1]["title"], "Vote rapide")          # balises retirées
-        self.assertEqual([c["resume"] for c in cartes[1:]], ["Relance.", "Attente.", "Blocage."])      # le scénario, jamais la ligne « En France »
+    def test_le_carrousel_contexte_faits_puis_question_et_reponse(self):
+        cartes = r.images_suivantes_edition(dict(self.CONTENU, **self.REPONSE), self.TEXTES)
+        self.assertEqual([(c["tag"], c.get("suivant")) for c in cartes], [("Le contexte", True), ("À savoir", True), ("Notre réponse", None)])      # pas de flèche sur la dernière
+        self.assertEqual(cartes[1]["resume"], "Un.\nDeux.\nTrois.")
+        self.assertEqual((cartes[2]["title"], cartes[2]["reponse"], cartes[2]["resume"]), ("Le texte sera-t-il voté avant juin ?", "Oui, à 85\u00a0%", "Assez de voix."))
+        self.assertTrue(all(c["explique"] for c in cartes))
+        self.assertEqual(r.images_suivantes_edition(self.CONTENU, self.TEXTES), [])          # sans réponse oui ou non
 
     def test_le_texte_donne_les_trois_suites_et_finit_par_une_question(self):
         self.avec_contenu(self.CONTENU)
@@ -796,10 +800,10 @@ class CarrouselEditionTest(unittest.TestCase):
         self.assertIn("45\u00a0%\u00a0: Vote rapide\n40\u00a0%\u00a0: Report\n15\u00a0%\u00a0: Rejet", texte)
         self.assertIn("Laquelle de ces trois suites vous paraît la plus probable\u00a0?", texte)
         self.assertTrue(texte.endswith("Estimations de Scénario."))
-        self.avec_contenu(dict(self.CONTENU, question_text="Le texte sera-t-il voté avant juin ?", reponse={"mot": "oui", "pct": 85, "raison": "La majorité est acquise."}))
+        self.avec_contenu(dict(self.CONTENU, **self.REPONSE))
         texte = r.texte_edition({"jour": "2026-12-16", "titre": "T", "question": "?"})
         self.assertTrue(texte.startswith("Le texte sera-t-il voté avant juin ?\n\nNotre réponse\u00a0: oui, à 85\u00a0%. La majorité est acquise."))
-        self.assertIn("Les trois suites possibles", texte)
+        self.assertNotIn("suites possibles", texte)          # les trois scénarios se lisent sur le site
         self.assertNotIn("IA", texte)          # pas sa place sur les réseaux : expliqué dans les mentions légales (propriétaire, 25 décembre 2026)
 
 
