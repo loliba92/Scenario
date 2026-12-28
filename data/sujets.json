@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "4989e713e8ed6e81878c4ea33b450abcb4f2c95884f289d215ac1b12a340eac0"
+    "md_sha256": "42348d495cd1cf942a33c356e9729b3a66af1277850cb80a6a9f625c2512516d"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -1250,45 +1250,60 @@
         {
           "type": "sujet",
           "id": "geopolitique-les-etats-unis-preparent-ils-une-invasion-de",
-          "titre": "Les États-Unis préparent-ils une invasion de Cuba après le déploiement militaire ?",
-          "question": "Le déploiement d'avions et de navires de guerre américains près de Cuba peut-il déboucher sur une intervention militaire américaine contre l'île, d'ici la fin de l'année 2027 ?",
+          "titre": "Cuba : les États-Unis vont-ils frapper une nouvelle fois ?",
+          "question": "Après la frappe du 28 décembre 2026 sur le port de La Havane, les États-Unis frapperont-ils Cuba une nouvelle fois d'ici au 30 juin 2027 ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
           "validation": "valide",
-          "contexte": "Le 26 décembre 2026, le président cubain Miguel Díaz-Canel a averti que son pays ne se rendrait pas si les États-Unis l'attaquaient, alors que des spéculations vont bon train sur une éventuelle opération militaire américaine. Des avions ravitailleurs et un navire de guerre porteur d'hélicoptères ont été déployés près de Cuba, un an après l'opération américaine au Venezuela. Jean-Luc Mélenchon a dénoncé la préparation d'une « invasion violente et destructrice ».",
-          "rationnel": "La question : le déploiement d'avions et de navires de guerre américains près de Cuba peut-il déboucher sur une intervention militaire américaine contre l'île, d'ici la fin de l'année 2027. L'issue est ouverte car les États-Unis ont déployé des avions ravitailleurs et un navire de guerre porteur d'hélicoptères près de Cuba, un an après l'opération américaine au Venezuela. Le président cubain Miguel Díaz-Canel a averti qu'il n'y aurait « ni reddition ni surprise », tandis que des parlementaires américains s'inquiètent d'une possible attaque. Jean-Luc Mélenchon a dénoncé une « invasion violente et destructrice ». Le scénario favorable verrait une désescalade diplomatique ; le stable, un renforcement des sanctions sans intervention ; le dégradé, une invasion ou des frappes ciblées. Pour un lecteur français, l'enjeu est la stabilité des Caraïbes, les relations UE-Cuba et le précédent d'une intervention unilatérale américaine.",
+          "contexte": "IMPORTANT : la frappe a déjà eu lieu, il ne s'agit plus de savoir si les États-Unis attaqueront. Dans la nuit du 27 au 28 décembre 2026, des avions de combat américains ont frappé une installation militaire et un chantier naval dans le port de La Havane. Donald Trump affirme que Cuba y construisait des drones d'attaque ; Cuba nie détenir la moindre arme offensive visant les États-Unis. Des responsables américains disent qu'aucune autre frappe n'était prévue, mais Donald Trump menace d'une attaque bien plus puissante en cas de riposte et envisage de « ne pas en rester là ». Le président cubain Miguel Díaz-Canel dénonce une attaque injustifiée et dit vouloir désamorcer les tensions. La France, la Russie, le Mexique et le Brésil ont condamné la frappe ; Emmanuel Macron parle d'une violation du droit international.",
+          "rationnel": "Issue ouverte : d'un côté, une nouvelle frappe est possible, car Donald Trump menace, garde des moyens militaires sur place et dispose de l'appui de la République dominicaine ; de l'autre, Cuba dit chercher la désescalade, aucune autre frappe n'était prévue selon des responsables américains, et des élus américains comme de nombreux pays s'y opposent. Oui : au moins une nouvelle frappe militaire américaine sur le sol cubain avant le 30 juin 2027. Non : aucune. Pour un lecteur français : le tourisme, les vols vers l'île, la position de la France.",
           "angle": null,
-          "a_verifier": "Confirmer la nature exacte du déploiement américain (nombre d'avions, type de navire) ; vérifier les déclarations de parlementaires américains ; recouper les sources sur l'opération au Venezuela.",
+          "a_verifier": "Vérifier les toutes dernières nouvelles du 28 décembre au soir : riposte cubaine éventuelle, nouvelles frappes, bilan humain, réunion de l'ONU, vote au Congrès américain. Attribuer à Donald Trump ce qui n'est affirmé que par lui.",
           "mots_cles": [
-            "déploiement militaire USA Cuba",
-            "Miguel Díaz-Canel attaque USA",
-            "invasion Cuba Trump",
-            "avions ravitailleurs Cuba",
-            "opération Venezuela Cuba",
-            "Mélenchon Cuba invasion"
+            "frappe américaine La Havane 28 décembre 2026",
+            "Trump Cuba nouvelles frappes",
+            "Díaz-Canel riposte désescalade",
+            "US strike Cuba what happens next",
+            "Congrès américain frappe Cuba",
+            "Macron Cuba droit international"
           ],
           "scenarios": {
-            "favorable": "Les États-Unis renoncent à une intervention et engagent un dialogue diplomatique, Cuba accepte des réformes économiques en échange d'une levée partielle de l'embargo.",
-            "stable": "Les tensions restent élevées avec des exercices militaires et des menaces verbales, mais aucune action militaire directe n'est entreprise, le statu quo se maintient.",
-            "degrade": "Les États-Unis lancent une opération militaire limitée (frappes aériennes ou débarquement) pour renverser le régime cubain, provoquant une crise régionale et des condamnations internationales."
+            "favorable": "Cuba et les États-Unis reprennent des discussions ; aucune nouvelle frappe n'a lieu.",
+            "stable": "Les menaces et le blocus pétrolier continuent, sans nouvelle frappe sur l'île.",
+            "degrade": "Un incident ou une riposte cubaine pousse les États-Unis à frapper de nouveau, plus fort."
           },
-          "echeance": null,
+          "echeance": {
+            "date": "2027-06-30",
+            "raison": "fin de la période couverte par la question"
+          },
           "sources": [
             {
-              "titre": "Libération — Les Etats-Unis déploient des avions près de Cuba, des parlementaires américains inquiets d’une possible attaque contre l’île",
-              "url": "https://www.liberation.fr/international/amerique/les-etats-unis-deploient-une-vingtaine-davions-pres-de-cuba-dont-le-president-balaye-toute-surprise-ou-reddition-20261227_OCIFLPFRZNGP5FPTHAZRHKF2MA/"
+              "titre": "The Conversation France — Cuba : l’attaque de Trump n’est pas une surprise après des mois de pression économique et politique",
+              "url": "https://theconversation.com/cuba-lattaque-de-trump-nest-pas-une-surprise-apres-des-mois-de-pression-economique-et-politique-299650"
             },
             {
-              "titre": "Le Nouvel Obs — Déploiement des États-Unis autour de Cuba : ce que l’on sait",
-              "url": "https://www.nouvelobs.com/monde/20261227.OBS317195/deploiement-des-etats-unis-autour-de-cuba-ce-que-l-on-sait.html"
+              "titre": "NPR — U.S. launches 'precision strikes' on Cuba and says more action is possible",
+              "url": "https://www.npr.org/2026/12/28/nx-s1-6093249/trump-cuba-us-strike"
             },
             {
-              "titre": "Courrier international — Cuba ne capitulera pas en cas d’attaque américaine, avertit son président",
-              "url": "https://www.courrierinternational.com/article/cuba-le-president-cubain-avertit-que-son-pays-ne-capitulera-pas-en-cas-d-attaque-des-etats-unis_298158"
+              "titre": "The Guardian — Why has the US attacked Cuba, and what might happen next?",
+              "url": "https://www.theguardian.com/world/2026/dec/28/why-has-the-us-attacked-cuba-and-what-might-happen-next"
             },
             {
-              "titre": "Washington Post — Cuba’s president says any U.S. attack ‘would be unjustifiable’",
-              "url": "https://www.washingtonpost.com/world/2026/12/27/cubas-president-says-any-us-attack-would-be-unjustifiable/"
+              "titre": "France Info — Iran, Russie, Mexique, Brésil, France… Les réactions politiques se succèdent après l'attaque des Etats-Unis à Cuba",
+              "url": "https://www.franceinfo.fr/monde/cuba/iran-russie-mexique-bresil-france-les-reactions-politiques-se-succedent-apres-l-attaque-des-etats-unis-a-cuba_8347154.html#xtor=RSS-3-%5Bmonde%5D"
+            },
+            {
+              "titre": "BFM TV — Frappes américaines à Cuba: Emmanuel Macron déplore une action militaire \"menée en violation du droit international\"",
+              "url": "https://www.bfmtv.com/international/amerique-nord/etats-unis/video-frappes-americaines-a-cuba-emmanuel-macron-deplore-une-action-militaire-menee-en-violation-du-droit-international_VN-202612280280.html"
+            },
+            {
+              "titre": "Libération — Frappes américaines sur La Havane : un an de coups bas avant l’attaque",
+              "url": "https://www.liberation.fr/international/amerique/frappes-americaines-sur-la-havane-un-an-de-coups-bas-avant-lattaque-20261228_IHLO6C3XZZFXPJTNA6MO3TDAYE/"
+            },
+            {
+              "titre": "BFM TV — Frappes américaines sur Cuba: le Quai d'Orsay exprime la \"grave préoccupation\" de la France",
+              "url": "https://www.bfmtv.com/international/amerique-nord/etats-unis/video-frappes-americaines-sur-cuba-le-quai-d-orsay-exprime-la-grave-preoccupation-de-la-france_VN-202612280276.html"
             }
           ],
           "origine": "veille",
