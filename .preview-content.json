@@ -36,7 +36,7 @@
   ],
   "cards": {
     "favorable": {
-      "pct": 25,
+      "pct": 20,
       "gauge_word": "Peu probable",
       "h3": "Reprise des pourparlers diplomatiques",
       "why": [
@@ -46,8 +46,8 @@
       "france_impact": "favorable"
     },
     "stable": {
-      "pct": 55,
-      "gauge_word": "Assez probable",
+      "pct": 50,
+      "gauge_word": "Probable",
       "h3": "Pression maximale sans nouveaux tirs",
       "why": [
         "Washington maintient le blocus pétrolier sans ordonner de nouveaux bombardements. La Havane refuse l'escalade militaire et absorbe le choc pour priver Donald Trump de prétexte."
@@ -56,8 +56,8 @@
       "france_impact": "degrade"
     },
     "degrade": {
-      "pct": 20,
-      "gauge_word": "Peu probable",
+      "pct": 30,
+      "gauge_word": "Probable",
       "h3": "Nouveau raid américain après un incident",
       "why": [
         "Un accrochage maritime, un tir cubain ou un échec des négociations déclenche une seconde frappe punitive. Ce scénario reste minoritaire car Cuba dit vouloir éviter l'escalade."
@@ -69,7 +69,7 @@
   "essentiel_box": [
     "Les États-Unis frapperont-ils Cuba une nouvelle fois d'ici le 30 juin 2027 ?",
     "Après le bombardement américain du 28 décembre 2026 sur le port de La Havane, Donald Trump menace de lancer une attaque plus puissante tandis que le gouvernement cubain dit vouloir éviter l'escalade.",
-    "<strong>Notre réponse :</strong> non, à 80 %. Les États-Unis ne devraient pas mener de nouvelle frappe militaire d'ici le 30 juin 2027 (notre scénario central sans frappe à 55 %, complété par 25 % pour une désescalade diplomatique). Le président cubain Miguel Díaz-Canel dit vouloir éviter l'escalade et des responsables américains ont précisé qu'aucune autre frappe n'était prévue. <strong>Ce qui nous donnerait tort :</strong> une riposte cubaine, un incident naval dans le détroit de Floride ou un échec des négociations qui pousserait Donald Trump à frapper de nouveau.",
+    "<strong>Notre réponse :</strong> non, à 70 %. Les États-Unis ne devraient pas mener de nouvelle frappe militaire d'ici le 30 juin 2027 (notre scénario central sans frappe à 50 %, complété par 20 % pour une désescalade diplomatique). Le président cubain Miguel Díaz-Canel dit vouloir éviter l'escalade et des responsables américains ont précisé qu'aucune autre frappe n'était prévue. <strong>Ce qui nous donnerait tort :</strong> une riposte cubaine, un incident naval dans le détroit de Floride ou un échec des négociations qui pousserait Donald Trump à frapper de nouveau.",
     "Signal à surveiller : les premières déclarations du Congrès américain lors de sa rentrée parlementaire du 3 janvier 2027 concernant l'usage de la force militaire dans les Caraïbes."
   ],
   "delta_france": {
@@ -121,7 +121,7 @@
   },
   "reponse": {
     "mot": "non",
-    "pct": 80,
+    "pct": 70,
     "raison": "Cuba dit vouloir éviter l'escalade et des responsables américains n'annoncent aucune autre frappe, même si Donald Trump dit n'avoir « pas fini »."
   }
 }
