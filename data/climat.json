@@ -687,24 +687,24 @@
    "variation": -3
   },
   "2026-12-25": {
-   "score": 40,
+   "score": 38,
    "etiquette": "Inquiétant",
    "nb": 43,
    "cote": "off",
    "facteurs": [
+    {
+     "id": "finlande-l-engin-volant-abattu-mercredi-etait-probablement-u",
+     "titre": "Finlande : l'engin volant abattu mercredi était probablement un missile russe",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 10
+    },
     {
      "id": "rdc-au-moins-115-morts-et-12-disparus-apres-des-pluies-diluv",
      "titre": "RD Congo : au moins 115 morts et 12 disparus après des pluies diluviennes à Kinshasa",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 8
-    },
-    {
-     "id": "la-ville-de-zaporijjia-bombardee-le-temoignage-de-damien-fra",
-     "titre": "La ville ukrainienne de Zaporijjia cible de violents bombardements russes",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 2
     },
     {
      "id": "cancer-du-pancreas-apres-la-plainte-de-valerie-paecht-emmanu",
@@ -716,9 +716,9 @@
    ],
    "cotes": {
     "off": [
+     "Finlande : l'engin volant abattu mercredi était probablement un missile russe",
      "RD Congo : au moins 115 morts et 12 disparus après des pluies diluviennes à Kinshasa",
-     "La ville ukrainienne de Zaporijjia cible de violents bombardements russes",
-     "Cinq morts dans un accident de bateau en Tasmanie"
+     "La ville ukrainienne de Zaporijjia cible de violents bombardements russes"
     ],
     "on": [
      "Cancer du pancréas : Emmanuel Macron annonce un accès accéléré au médicament Rasonque en France",
@@ -730,33 +730,33 @@
    "inquietent": 22,
    "rassurent": 8,
    "temps": [
-    6,
-    16,
+    7,
+    15,
     13,
     8,
     0
    ],
-   "variation": -1
+   "variation": -3
   },
   "2026-12-26": {
    "score": 26,
    "etiquette": "Inquiétant",
-   "nb": 34,
+   "nb": 33,
    "cote": "off",
    "facteurs": [
     {
      "id": "au-tchad-une-attaque-de-boko-haram-fait-56-morts-dans-les-ra",
-     "titre": "Au Tchad, une attaque de Boko Haram tue 56 militaires et en blesse 150",
+     "titre": "Tchad : 56 militaires tués lors d'une attaque de Boko Haram, Emmanuel Macron dénonce un acte de « terrorisme »",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 15
+     "part": 16
     },
     {
      "id": "at-least-20-dead-as-nigeria-suffers-second-christmas-crush-i",
      "titre": "Nigeria : au moins 20 femmes meurent dans une bousculade lors d'une distribution alimentaire de Noël",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 11
+     "part": 12
     },
     {
      "id": "le-kenya-declare-la-fin-de-la-premiere-epidemie-d-ebola-sur-",
@@ -768,7 +768,7 @@
    ],
    "cotes": {
     "off": [
-     "Au Tchad, une attaque de Boko Haram tue 56 militaires et en blesse 150",
+     "Tchad : 56 militaires tués lors d'une attaque de Boko Haram, Emmanuel Macron dénonce un acte de « terrorisme »",
      "Nigeria : au moins 20 femmes meurent dans une bousculade lors d'une distribution alimentaire de Noël",
      "Bébés défenestrés à Pantin : le suspect mis en examen pour meurtre et placé en détention"
     ],
@@ -778,21 +778,21 @@
     ]
    },
    "sur": 10,
-   "inquietent": 17,
+   "inquietent": 16,
    "rassurent": 2,
    "temps": [
     7,
-    10,
+    9,
     15,
     2,
     0
    ],
-   "variation": -14
+   "variation": -12
   },
   "2026-12-27": {
-   "score": 28,
+   "score": 29,
    "etiquette": "Inquiétant",
-   "nb": 50,
+   "nb": 43,
    "cote": "off",
    "facteurs": [
     {
@@ -800,14 +800,14 @@
      "titre": "Un drone probablement russe s'écrase dans le sud-est de la Pologne",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 8
+     "part": 11
     },
     {
-     "id": "apres-la-treve-de-noel-la-russie-multiplie-les-frappes-sur-l",
-     "titre": "La Russie intensifie ses frappes en Ukraine et touche un entrepôt de la Croix-Rouge",
+     "id": "fire-at-brazil-retirement-home-kills-at-least-14-on-christma",
+     "titre": "Brésil : un incendie dans une maison de retraite tue au moins 14 personnes le jour de Noël",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 6
+     "part": 5
     },
     {
      "id": "u-s-and-china-extend-trade-truce-to-july",
@@ -820,8 +820,8 @@
    "cotes": {
     "off": [
      "Un drone probablement russe s'écrase dans le sud-est de la Pologne",
-     "La Russie intensifie ses frappes en Ukraine et touche un entrepôt de la Croix-Rouge",
-     "Brésil : un incendie dans une maison de retraite tue au moins 14 personnes le jour de Noël"
+     "Brésil : un incendie dans une maison de retraite tue au moins 14 personnes le jour de Noël",
+     "Arabie saoudite : des débris de missile tuent deux femmes et blessent 24 personnes à Riyad"
     ],
     "on": [
      "Les États-Unis et la Chine prolongent leur trêve commerciale jusqu'en juillet 2027",
@@ -829,64 +829,65 @@
     ]
    },
    "sur": 10,
-   "inquietent": 35,
+   "inquietent": 29,
    "rassurent": 2,
    "temps": [
-    10,
-    25,
-    13,
+    8,
+    21,
+    12,
     2,
     0
    ],
-   "variation": 2
+   "variation": 3
   },
   "2026-12-28": {
-   "score": 24,
+   "score": 25,
    "etiquette": "Inquiétant",
-   "nb": 58,
+   "nb": 65,
    "cote": "off",
    "facteurs": [
     {
-     "id": "hezbollah-senior-commander-killed-in-israeli-strike-armed-gr",
-     "titre": "Le Hezbollah promet de poursuivre le combat au Liban après la mort de son commandant tué par Israël",
+     "id": "trump-says-us-military-launched-precision-strike-against-cub",
+     "titre": "Donald Trump annonce une frappe de « précision » contre Cuba visant des drones et missiles",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 6
+     "part": 5
+    },
+    {
+     "id": "hezbollah-senior-commander-killed-in-israeli-strike-armed-gr",
+     "titre": "Une frappe israélienne tue un haut commandant du Hezbollah au Liban",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 5
     },
     {
      "id": "radomir-sai-i-le-nationaliste-orthodoxe-porte-a-la-presidenc",
      "titre": "Serbie : un professeur de chimie sans expérience politique est élu président",
-     "sens": "off",
-     "facteur": "boycott",
-     "part": 6
-    },
-    {
-     "id": "no-colonoscopy-needed-new-stool-test-detects-90-of-colorecta",
-     "titre": "Un test sur les selles détecte 90 % des cancers colorectaux, selon une étude",
-     "sens": "on",
+     "sens": "n",
      "facteur": "avis du modèle",
-     "part": 0
+     "part": 5
     }
    ],
    "cotes": {
     "off": [
-     "Le Hezbollah promet de poursuivre le combat au Liban après la mort de son commandant tué par Israël",
-     "Serbie : un professeur de chimie sans expérience politique est élu président",
+     "Donald Trump annonce une frappe de « précision » contre Cuba visant des drones et missiles",
+     "Une frappe israélienne tue un haut commandant du Hezbollah au Liban",
      "Au Cameroun, une bousculade avant un concert fait au moins 20 morts"
     ],
     "on": [
-     "Un test sur les selles détecte 90 % des cancers colorectaux, selon une étude",
-     "800 km à pied contre le racisme : la marche s'achève à Trappes"
+     "Les pays des Caraïbes proposent leur médiation entre les États-Unis et Cuba",
+     "La marche contre le racisme partie de Marseille arrive à Trappes après plus de 800 km",
+     "Des parlementaires américains mettent en garde contre une intervention militaire à Cuba"
     ]
    },
    "sur": 10,
-   "inquietent": 44,
-   "rassurent": 2,
+   "inquietent": 47,
+   "rassurent": 8,
    "temps": [
-    17,
-    27,
-    12,
-    2,
+    24,
+    23,
+    10,
+    8,
     0
    ],
    "variation": -4

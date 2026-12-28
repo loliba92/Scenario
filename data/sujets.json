@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "678acce9dd0bce571f53278ba5e9ef79a2bb164d5c6ed7061425801f1feff842"
+    "md_sha256": "73e31c994887b7ee021fa48aebdc548017121f8fe85ad01eb1333fba97765172"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,211 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-attaque-sur-cuba-revendiquee-par-trump-quelles",
+          "titre": "Attaque sur Cuba revendiquée par Trump : quelles suites pour les relations USA-Cuba ?",
+          "question": "L'attaque revendiquée par Trump contre Cuba le 28 décembre 2026 va-t-elle conduire à une guerre ouverte, à un renforcement de l'embargo sans conflit armé, ou à une désescalade sous la pression des démocrates et d'une partie des républicains ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 28 décembre 2026, Donald Trump revendique une frappe de précision contre une installation militaire et un chantier naval à La Havane. Dans les jours précédents, des élus démocrates et certains républicains avaient exprimé leur inquiétude face à la possibilité d'une action militaire américaine contre Cuba. Le chef de la minorité démocrate à la Chambre, Hakeem Jeffries (qui doit devenir speaker le 3 janvier 2027), qualifie toute frappe de 'guerre d'agression'. Le gouvernement cubain condamne l'attaque et se dit prêt à se défendre.",
+          "rationnel": "La question : l'attaque revendiquée par Trump contre Cuba le 28 décembre 2026 va-t-elle conduire à une guerre ouverte, à un renforcement de l'embargo sans conflit armé, ou à une désescalade sous la pression des démocrates et d'une partie des républicains ? L'issue est ouverte car des élus démocrates et même certains républicains avaient mis en garde contre une action militaire à Cuba dans les jours précédant l'attaque, et le futur chef de la majorité démocrate à la Chambre, Hakeem Jeffries, qualifie l'attaque de 'guerre d'agression'. L'enjeu pour un lecteur français est géopolitique : la position de la France et de l'UE face à une action unilatérale américaine.",
+          "angle": null,
+          "a_verifier": "Date exacte de la prise de fonction de Hakeem Jeffries comme speaker, texte des mises en garde des élus, réaction officielle du Pentagone, position de l'OTAN.",
+          "mots_cles": [
+            "Trump attaque Cuba revendication",
+            "démocrates républicains avertissement Cuba",
+            "Hakeem Jeffries guerre agression",
+            "frappe américaine La Havane",
+            "opposition Congrès Cuba"
+          ],
+          "scenarios": {
+            "favorable": "La pression du Congrès (démocrates et républicains modérés) contraint Trump à accepter une enquête du Congrès sur la justification de la frappe et à geler toute nouvelle action militaire. Des négociations s'engagent sous l'égide de l'ONU.",
+            "stable": "Trump ignore les critiques du Congrès et maintient une posture militaire ferme (renforcement naval, nouvelles sanctions) sans ordonner d'autres frappes. Le Congrès lance des auditions mais sans pouvoir bloquer l'exécutif. La situation reste tendue sans escalade majeure.",
+            "degrade": "Le Congrès, dominé par les démocrates à partir du 3 janvier 2027, vote une résolution contraignante pour stopper toute action militaire contre Cuba, mais Trump oppose son veto. La crise institutionnelle affaiblit la position américaine et encourage Cuba à riposter."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "BFM — Attaque sur Cuba revendiquée par Trump",
+              "url": "https://www.bfmtv.com/economie/replay-emissions/good-morning-business/video-attaque-sur-cuba-revendiquee-par-trump_VN-202612280138.html"
+            },
+            {
+              "titre": "Straits Times — US Democrats, some Republicans warn against Trump attack on Cuba",
+              "url": "https://www.straitstimes.com/world/us-democrats-some-republicans-warn-against-trump-attack-on-cuba"
+            },
+            {
+              "titre": "The Hindu — U.S. Democrats, some Republicans warn against Trump attack on Cuba",
+              "url": "https://www.thehindu.com/news/international/us-democrats-some-republicans-warn-against-trump-attack-on-cuba/article71863798.ece"
+            },
+            {
+              "titre": "Variety — Trump Attacks Cuba: First Reactions",
+              "url": "https://variety.com/2026/politics/global/trump-attacks-cuba-first-reactions-analysis-1236984927/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-28 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 7 média(s) : ANSA, BFM, Straits Times, The Hindu, Times of India, Variety, Wall Street Journal. Pays : FR, IN, IT, SG, US. Registre de veille : geopolitique. Score de priorité 73/100 (rang 20). Titre d'origine : « Attaque sur Cuba revendiquée par Trump ». Articles de départ : https://www.bfmtv.com/economie/replay-emissions/good-morning-business/video-attaque-sur-cuba-revendiquee-par-trump_VN-202612280138.html | https://www.straitstimes.com/world/us-democrats-some-republicans-warn-against-trump-attack-on-cuba | https://www.thehindu.com/news/international/us-democrats-some-republicans-warn-against-trump-attack-on-cuba/article71863798.ece | https://variety.com/2026/politics/global/trump-attacks-cuba-first-reactions-analysis-1236984927/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-28",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-trump-annonce-une-frappe-de-precision-a-la",
+          "titre": "Trump annonce une frappe de précision à La Havane : Cuba en état d'alerte",
+          "question": "L'annonce par Trump d'une frappe de précision dans le port de La Havane le 28 décembre 2026 va-t-elle déboucher sur une escalade militaire immédiate, un statu quo sous menace permanente, ou une désescalade diplomatique sous l'effet des réactions internationales ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 28 décembre 2026, Donald Trump annonce sur Truth Social que l'armée américaine a mené une frappe de précision contre une installation militaire dans le port de La Havane, détruisant ce qu'il présente comme un programme menaçant de drones cubains. Il diffuse des images satellites comme preuves. À Miami, la communauté cubaine célèbre l'attaque près du Café Versailles. Le président cubain Díaz-Canel place l'armée en état d'alerte maximale et déclare vouloir éviter l'escalade tout en se disant prêt à repousser toute agression.",
+          "rationnel": "La question : l'annonce par Trump d'une frappe de précision dans le port de La Havane le 28 décembre 2026 va-t-elle déboucher sur une escalade militaire immédiate, un statu quo sous menace permanente, ou une désescalade diplomatique sous l'effet des réactions internationales ? L'issue est ouverte car Trump diffuse des images satellites pour justifier la frappe, menace de frappes plus puissantes, tandis que Cuba se dit prêt à se défendre et que la communauté cubaine de Miami célèbre l'attaque. L'enjeu pour un lecteur français est géopolitique : la France a des territoires et des intérêts dans les Caraïbes, et une escalade pourrait affecter la sécurité régionale.",
+          "angle": null,
+          "a_verifier": "Authenticité et analyse des images satellites diffusées par Trump, nombre exact de victimes civiles et militaires cubaines, réaction officielle de l'ONU et de l'UE, position de la Russie.",
+          "mots_cles": [
+            "Trump frappe précision La Havane",
+            "images satellites Cuba drones",
+            "communauté cubaine Miami célébration",
+            "Díaz-Canel alerte maximale",
+            "Truth Social Cuba"
+          ],
+          "scenarios": {
+            "favorable": "Les images satellites diffusées par Trump sont contestées par des experts indépendants, ce qui affaiblit la justification américaine et pousse Washington à accepter une médiation internationale. Aucune nouvelle frappe n'est signalée d'ici fin janvier 2027.",
+            "stable": "Trump n'ordonne pas d'autres frappes mais maintient la pression militaire (renforcement naval, survols). Cuba ne riposte pas militairement mais intensifie sa propagande et ses alliances avec la Chine et la Russie. La situation reste tendue sans incident majeur pendant six mois.",
+            "degrade": "Cuba riposte par une attaque de drone ou de missile contre un navire américain en patrouille dans les Caraïbes, provoquant une escalade immédiate avec des frappes américaines étendues et un possible blocus naval de l'île d'ici février 2027."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "France 24 — 🔴 Cuba en direct : Trump annonce \"une frappe de précision\" dans le port de La Havane",
+              "url": "https://www.france24.com/fr/am%C3%A9riques/20261228-en-direct-trump-annonce-avoir-lanc%C3%A9-frappe-pr%C3%A9cision-la-havane-cuba"
+            },
+            {
+              "titre": "20 Minutes — Cuba : Donald Trump annonce une frappe des États-Unis sur le port de La Havane",
+              "url": "https://www.20minutes.fr/monde/4272371-20261228-cuba-donald-trump-annonce-frappe-etats-unis-port-havane?at_medium=display&at_campaign=149"
+            },
+            {
+              "titre": "BFM TV — A Miami, la communauté cubaine célèbre les frappes ordonnées par Donald Trump sur une installation militaire de La Havane",
+              "url": "https://www.bfmtv.com/international/amerique-nord/etats-unis/video-a-miami-la-communaute-cubaine-celebre-les-frappes-ordonnees-par-donald-trump-sur-une-installation-militaire-de-la-havane_VN-202612280270.html"
+            },
+            {
+              "titre": "Al Jazeera — US strikes Cuba live: Trump announces Havana port attacks",
+              "url": "https://www.aljazeera.com/news/liveblog/2026/12/28/live-trump-says-us-launched-strike-against-cuba?traffic_source=rss"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-28 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 7 média(s) : 20 Minutes, Al Jazeera, BFM TV, Bangkok Post, France 24, RTBF, Radio-Canada. Pays : BE, CA, FR, QA, TH. Registre de veille : geopolitique. Score de priorité 73/100 (rang 19). Titre d'origine : « 🔴 Cuba en direct : Trump annonce \"une frappe de précision\" dans le port de La Havane ». Articles de départ : https://www.france24.com/fr/am%C3%A9riques/20261228-en-direct-trump-annonce-avoir-lanc%C3%A9-frappe-pr%C3%A9cision-la-havane-cuba | https://www.20minutes.fr/monde/4272371-20261228-cuba-donald-trump-annonce-frappe-etats-unis-port-havane?at_medium=display&at_campaign=149 | https://www.bfmtv.com/international/amerique-nord/etats-unis/video-a-miami-la-communaute-cubaine-celebre-les-frappes-ordonnees-par-donald-trump-sur-une-installation-militaire-de-la-havane_VN-202612280270.html | https://www.aljazeera.com/news/liveblog/2026/12/28/live-trump-says-us-launched-strike-against-cuba?traffic_source=rss. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-28",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-les-frappes-americaines-sur-cuba-une-operation",
+          "titre": "Les frappes américaines sur Cuba : une opération longtemps menacée devient réalité",
+          "question": "Les frappes américaines du 28 décembre 2026 sur des cibles militaires cubaines, longtemps menacées, vont-elles conduire à une guerre ouverte, à un statu quo sous embargo renforcé ou à une désescalade diplomatique sous pression internationale ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 28 décembre 2026, Donald Trump annonce que les États-Unis ont mené une frappe militaire contre des installations militaires cubaines à La Havane, détruisant ce qu'il décrit comme des drones offensifs et un chantier naval. Des responsables américains avaient déclaré dans les jours précédents qu'ils intensifiaient leurs plans de frappes militaires ou clandestines contre l'île. La Chine condamne l'opération comme une manifestation d' 'ambitions impériales'. Le président cubain Díaz-Canel affirme que l'armée est en état d'alerte maximale et prête à repousser toute agression.",
+          "rationnel": "La question : les frappes américaines du 28 décembre 2026 sur des cibles militaires cubaines, longtemps menacées, vont-elles conduire à une guerre ouverte, à un statu quo sous embargo renforcé ou à une désescalade diplomatique sous pression internationale ? L'issue est ouverte car les responsables américains avaient évoqué des plans de frappes militaires ou clandestines depuis plusieurs jours, et la réaction de Cuba et de ses alliés (Chine, Russie) n'est pas encore connue. L'enjeu pour un lecteur français est géopolitique direct : la France est un allié des États-Unis, et une escalade pourrait affecter les intérêts français dans les Caraïbes (Martinique, Guadeloupe, Guyane).",
+          "angle": null,
+          "a_verifier": "Nombre exact de cibles détruites, bilan humain côté cubain, réaction officielle de la Russie, position de l'OTAN, existence de preuves satellites diffusées par Trump.",
+          "mots_cles": [
+            "frappe américaine Cuba 28 décembre 2026",
+            "opération militaire Cuba Trump",
+            "drones cubains détruits",
+            "réaction Chine Cuba",
+            "alerte maximale Cuba"
+          ],
+          "scenarios": {
+            "favorable": "Sous la pression de l'ONU et de médiateurs (CARICOM, UE), les États-Unis et Cuba acceptent un cessez-le-feu et des négociations dans les 30 jours, sans nouvelle frappe. Les troupes américaines ne sont pas déployées au sol.",
+            "stable": "Les États-Unis imposent un blocus naval renforcé et des sanctions économiques supplémentaires, mais n'ordonnent pas d'autres frappes. Cuba riposte par des cyberattaques et des manifestations anti-américaines, sans affrontement militaire direct. La situation reste tendue pendant au moins six mois.",
+            "degrade": "Cuba, soutenu par la Chine et la Russie, lance une attaque asymétrique (missile, drone) contre une base américaine en Floride ou un navire de guerre, provoquant une escalade majeure avec des frappes américaines étendues et un possible blocus total de l'île d'ici février 2027."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "New York Times — What to Know About the U.S. Military Strike on Cuba",
+              "url": "https://www.nytimes.com/2026/12/28/world/americas/cuba-us-attack-strikes.html"
+            },
+            {
+              "titre": "South China Morning Post — China’s military condemns ‘naked imperial ambitions’ after US strikes on Cuba",
+              "url": "https://www.scmp.com/news/china/diplomacy/article/3379571/chinas-military-condemns-naked-imperial-ambitions-after-us-strikes-cuba"
+            },
+            {
+              "titre": "Straits Times — US strikes on Cuba: What we know so far",
+              "url": "https://www.straitstimes.com/world/us-strikes-on-cuba-what-we-know-so-far"
+            },
+            {
+              "titre": "Korea Times — US strikes Cuban military targets in long-threatened operation",
+              "url": "https://www.koreatimes.co.kr/world/20261228/us-strikes-cuban-military-targets-in-long-threatened-operation?utm_source=rss"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-28 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 9 média(s) : Channel NewsAsia, Korea Times, New York Times, Rappler, South China Morning Post, Straits Times, Sydney Morning Herald, The Globe and Mail. Pays : AU, CA, HK, IN, KR, PH, SG, US. Registre de veille : geopolitique. Score de priorité 73/100 (rang 17). Titre d'origine : « US strikes Cuban military targets in long-threatened operation ». Articles de départ : https://www.nytimes.com/2026/12/28/world/americas/cuba-us-attack-strikes.html | https://www.scmp.com/news/china/diplomacy/article/3379571/chinas-military-condemns-naked-imperial-ambitions-after-us-strikes-cuba | https://www.straitstimes.com/world/us-strikes-on-cuba-what-we-know-so-far | https://www.koreatimes.co.kr/world/20261228/us-strikes-cuban-military-targets-in-long-threatened-operation?utm_source=rss. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-28",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-les-frappes-americaines-sur-cuba-vont-elles",
+          "titre": "Les frappes américaines sur Cuba vont-elles déclencher une guerre ouverte entre les deux pays ?",
+          "question": "Les frappes américaines du 28 décembre 2026 sur La Havane vont-elles conduire à une escalade militaire entre les États-Unis et Cuba, ou un cessez-le-feu peut-il être négocié d'ici fin 2027 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 28 décembre 2026, Donald Trump a lancé des frappes américaines contre des installations militaires à La Havane, les premières depuis 1961, justifiées par la menace de drones cubains. La Russie a dénoncé un acte d'agression non provoqué, et Cuba a promis de se défendre. La CARICOM a proposé une médiation. Les frappes ont été célébrées par une partie de la diaspora cubaine à Miami.",
+          "rationnel": "La question : Les frappes américaines du 28 décembre 2026 sur La Havane vont-elles conduire à une escalade militaire entre les États-Unis et Cuba, ou un cessez-le-feu peut-il être négocié d'ici fin 2027 ? L'issue est ouverte car les États-Unis (Trump) justifient l'attaque par la menace de drones cubains, tandis que Cuba promet de se défendre et reçoit le soutien de la Russie et de la Chine. Le scénario favorable (désescalade diplomatique) dépend d'une médiation (CARICOM proposée), le scénario stable (statu quo de frappes limitées) suppose que Cuba ne riposte pas massivement, et le scénario dégradé (guerre ouverte) pourrait survenir si Cuba utilise ses missiles ou si les États-Unis lancent une invasion. L'enjeu pour un lecteur français est direct : une guerre USA-Cuba pourrait déstabiliser les Caraïbes, provoquer une crise migratoire et affecter les intérêts européens dans la région.",
+          "angle": null,
+          "a_verifier": "Confirmer le nombre exact de frappes, les cibles précises, les pertes civiles et militaires, la position officielle de l'UE et de la France, l'état des forces cubaines.",
+          "mots_cles": [
+            "frappes américaines Cuba",
+            "Trump Cuba 2026",
+            "Cuba défense",
+            "Russie Cuba",
+            "CARICOM médiation",
+            "La Havane bombardement"
+          ],
+          "scenarios": {
+            "favorable": "Une médiation internationale (CARICOM, ONU) aboutit à un cessez-le-feu et à des négociations d'ici fin 2027 ; les frappes cessent et les tensions baissent.",
+            "stable": "Les frappes restent limitées, Cuba ne riposte pas militairement mais durcit sa rhétorique ; le statu quo se maintient sans guerre ouverte.",
+            "degrade": "Cuba riposte avec des missiles ou des drones, les États-Unis intensifient les bombardements ou lancent une invasion, déclenchant un conflit armé régional."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Monde — Cuba : les Etats-Unis bombardent le port de La Havane, la première offensive américaine contre l’île depuis 1961",
+              "url": "https://www.lemonde.fr/international/article/2026/12/28/cuba-les-etats-unis-bombardent-le-port-de-la-havane-la-premiere-offensive-americaine-depuis-1961_6826044_3210.html"
+            },
+            {
+              "titre": "Libération — Frappes américaines sur La Havane : «Cuba reste un symbole idéologique pour les Etats-Unis»",
+              "url": "https://www.liberation.fr/international/amerique/frappes-americaines-sur-la-havane-cuba-reste-un-symbole-ideologique-pour-les-etats-unis-20261228_GT67Y4EMB5GHHN7CY7QJQUHJZQ/"
+            },
+            {
+              "titre": "France 24 — Cuba : à Miami, la diaspora célèbre les frappes américaines contre La Havane",
+              "url": "https://www.france24.com/fr/vid%C3%A9o/20261228-cuba-%C3%A0-miami-la-diaspora-c%C3%A9l%C3%A8bre-les-frappes-am%C3%A9ricaines-contre-la-havane"
+            },
+            {
+              "titre": "Mediapart — Après des mois de pression, les États-Unis bombardent le port de La Havane",
+              "url": "https://www.mediapart.fr/journal/international/281226/apres-des-mois-de-pression-les-etats-unis-bombardent-le-port-de-la-havane"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-28 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : France 24, France Culture, Le Monde, Libération, Mediapart. Pays : FR. Registre de veille : geopolitique. Score de priorité 79/100 (rang 9). Titre d'origine : « Frappes américaines sur La Havane : «Cuba reste un symbole idéologique pour les Etats-Unis» ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/28/cuba-les-etats-unis-bombardent-le-port-de-la-havane-la-premiere-offensive-americaine-depuis-1961_6826044_3210.html | https://www.liberation.fr/international/amerique/frappes-americaines-sur-la-havane-cuba-reste-un-symbole-ideologique-pour-les-etats-unis-20261228_GT67Y4EMB5GHHN7CY7QJQUHJZQ/ | https://www.france24.com/fr/vid%C3%A9o/20261228-cuba-%C3%A0-miami-la-diaspora-c%C3%A9l%C3%A8bre-les-frappes-am%C3%A9ricaines-contre-la-havane | https://www.mediapart.fr/journal/international/281226/apres-des-mois-de-pression-les-etats-unis-bombardent-le-port-de-la-havane. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-28",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
@@ -9088,6 +9293,57 @@
       "entrees": [
         {
           "type": "sujet",
+          "id": "actualite-francaise-frappes-a-cuba-de-melenchon-a-le-pen-une",
+          "titre": "Frappes à Cuba : de Mélenchon à Le Pen, une condamnation unanime en France",
+          "question": "L'unanimité des candidats français à la présidentielle 2027 contre les frappes américaines à Cuba va-t-elle se traduire par une position diplomatique commune de la France, rester une simple déclaration sans suite, ou se fissurer sous l'effet des divergences sur l'OTAN et les relations transatlantiques ?",
+          "tag": "Actu. française",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 28 décembre 2026, après l'annonce par Donald Trump d'une frappe américaine contre une installation militaire à Cuba, les principaux candidats à l'élection présidentielle française de 2027, de Jean-Luc Mélenchon à Marine Le Pen, condamnent unanimement l'attaque. Aucun candidat ne soutient l'opération américaine. Les déclarations sont recueillies par Libération et Ouest-France. L'ambassadeur de Cuba au Qatar qualifie l'attaque de 'crime'.",
+          "rationnel": "La question : l'unanimité des candidats français à la présidentielle 2027 contre les frappes américaines à Cuba va-t-elle se traduire par une position diplomatique commune de la France, rester une simple déclaration sans suite, ou se fissurer sous l'effet des divergences sur l'OTAN et les relations transatlantiques ? L'issue est ouverte car si tous condamnent l'attaque, leurs positions sur l'alliance atlantique et la souveraineté nationale divergent profondément, et la campagne électorale pourrait exacerber ces différences. L'enjeu pour un lecteur français est direct : l'orientation de la politique étrangère française après 2027.",
+          "angle": null,
+          "a_verifier": "Texte exact des déclarations de chaque candidat, position officielle du gouvernement français (Lecornu), existence d'une proposition de résolution parlementaire, réaction de l'ambassade américaine à Paris.",
+          "mots_cles": [
+            "candidats présidentielle 2027 Cuba",
+            "condamnation unanime frappes Cuba",
+            "Mélenchon Le Pen Cuba",
+            "réaction politique française Cuba",
+            "présidentielle 2027 politique étrangère"
+          ],
+          "scenarios": {
+            "favorable": "Les candidats transforment cette unanimité en une proposition commune de résolution à l'Assemblée nationale, appelant le gouvernement à une médiation internationale et à une position ferme contre toute escalade. La France devient un acteur diplomatique clé dans la crise.",
+            "stable": "Les candidats se contentent de déclarations de condamnation sans suite concrète. Le gouvernement français (Lecornu) adopte une position prudente, appelant au calme mais sans initiative diplomatique majeure. L'unanimité reste verbale et n'influe pas sur la campagne.",
+            "degrade": "Les divergences de fond sur l'OTAN et les relations transatlantiques resurgissent rapidement : certains candidats (droite modérée) nuancent leur condamnation pour ne pas froider Washington, tandis que d'autres (extrême gauche, extrême droite) radicalisent leur discours anti-américain, brisant l'unanimité et créant des tensions dans la campagne."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Libération — Frappes américaines à Cuba : de Mélenchon à Le Pen, une attaque unanimement condamnée",
+              "url": "https://www.liberation.fr/politique/frappes-americaines-a-cuba-de-melenchon-a-le-pen-une-attaque-unanimement-condamnee-20261228_5DBQJ5YBHJBPZJYOR7EOWUHRWY/"
+            },
+            {
+              "titre": "Ouest-France — Cuba : l’attaque américaine unanimement condamnée par les candidats à la présidentielle française 2027, de Mélenchon à Le Pen",
+              "url": "https://www.ouest-france.fr/elections/presidentielle/cuba-lattaque-americaine-unanimement-condamnee-par-les-candidats-a-la-presidentielle-francaise-2027-de-melenchon-a-le-pen-7643d9be-02b2-11f2-8655-5e6c9321deed?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu"
+            },
+            {
+              "titre": "Al Jazeera — Cuba’s ambassador to Qatar strongly condemns US attack on Cuba",
+              "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/cubas-ambassador-to-qatar-strongly-condemns-us-attack-on-cuba?traffic_source=rss"
+            },
+            {
+              "titre": "LCP (La Chaîne parlementaire) — \"Attaque unilatérale\", \"folie meurtrière\", \"crime\": la classe politique française condamne l'attaque américaine contre Cuba",
+              "url": "https://lcp.fr/actualites/attaque-unilaterale-folie-meurtriere-crime-la-classe-politique-francaise-condamne-l"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-28 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : Al Jazeera, El País, LCP, Libération, Ouest-France. Pays : ES, FR, QA. Registre de veille : france. Score de priorité 71/100 (rang 25). Titre d'origine : « Frappes américaines à Cuba : de Mélenchon à Le Pen, une attaque unanimement condamnée ». Articles de départ : https://www.liberation.fr/politique/frappes-americaines-a-cuba-de-melenchon-a-le-pen-une-attaque-unanimement-condamnee-20261228_5DBQJ5YBHJBPZJYOR7EOWUHRWY/ | https://www.ouest-france.fr/elections/presidentielle/cuba-lattaque-americaine-unanimement-condamnee-par-les-candidats-a-la-presidentielle-francaise-2027-de-melenchon-a-le-pen-7643d9be-02b2-11f2-8655-5e6c9321deed?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu | https://www.aljazeera.com/video/newsfeed/2026/12/28/cubas-ambassador-to-qatar-strongly-condemns-us-attack-on-cuba?traffic_source=rss | https://lcp.fr/actualites/attaque-unilaterale-folie-meurtriere-crime-la-classe-politique-francaise-condamne-l. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-28",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
           "id": "actualite-francaise-teddy-riner-peut-il-percer-dans-la",
           "titre": "Teddy Riner peut-il percer dans la présidentielle 2027 après son premier meeting en Guadeloupe ?",
           "question": "Teddy Riner peut-il transformer son capital sportif en suffrages et se qualifier pour le second tour de la présidentielle 2027, ou restera-t-il un candidat marginal ?",
@@ -15646,6 +15902,59 @@
         {
           "type": "commentaire",
           "texte": "Faire tourner les sous-thèmes : marchés financiers, monnaies (dollar, or, bitcoin), dette et taux d'intérêt, matières premières (pétrole, énergie), entreprises et secteurs à l'échelle mondiale, inégalités, démographie économique, luxe et consommation… Nouveau registre créé le 12 août (retour utilisateur), scindé de l'ancien slot \"Géopolitique / international — lundi\" qui mélangeait géopolitique dure et économie mondiale — voir la note dans la section Géopolitique — lundi pour la règle de classement des sujets à cheval sur les deux."
+        },
+        {
+          "type": "sujet",
+          "id": "economie-le-paracetamol-made-in-france-arrivera-t-il-a",
+          "titre": "Le paracétamol made in France arrivera-t-il à temps pour sécuriser l'approvisionnement ?",
+          "question": "La relocalisation de la production de paracétamol en France, avec les premières boîtes attendues en juillet 2027, permettra-t-elle d'atteindre une souveraineté pharmaceutique durable d'ici 2030, ou restera-t-elle un symbole sans effet sur les pénuries ?",
+          "tag": "Économie & finance",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 28 décembre 2026, le gouvernement a confirmé un accord finalisé vendredi avec les laboratoires Opella et Upsa pour produire du paracétamol en France. Les premières boîtes arriveront en pharmacie en juillet 2027. Le prix sera revalorisé de 6 centimes d'euro pour les industriels, sans augmentation pour le patient, selon le ministre délégué à l'industrie. Cette décision fait suite à la volonté post-Covid de relocaliser la production de médicaments essentiels.",
+          "rationnel": "La question : la relocalisation de la production de paracétamol en France, avec les premières boîtes attendues en juillet 2027, permettra-t-elle d'atteindre une souveraineté pharmaceutique durable d'ici 2030, ou restera-t-elle un symbole sans effet sur les pénuries ? L'issue est ouverte car l'accord entre l'État et les laboratoires Opella et Upsa fixe un prix revalorisé de 6 centimes par boîte pour les industriels, sans hausse pour le patient, mais la capacité de production annuelle et la dépendance aux importations chinoises restent inconnues. Le succès dépendra de la montée en charge industrielle, de la compétitivité des coûts et de la volonté politique de poursuivre la relocalisation d'autres médicaments. Pour un lecteur français, l'enjeu est la sécurité d'approvisionnement d'un médicament de base, après les pénuries post-Covid.",
+          "angle": null,
+          "a_verifier": "Capacité de production annuelle prévue (en tonnes ou en boîtes) ; part actuelle des importations chinoises ; calendrier précis de montée en charge ; existence d'autres médicaments prioritaires pour la relocalisation.",
+          "mots_cles": [
+            "paracétamol",
+            "made in France",
+            "Opella",
+            "Upsa",
+            "relocalisation pharmaceutique",
+            "juillet 2027",
+            "souveraineté sanitaire"
+          ],
+          "scenarios": {
+            "favorable": "La production atteint 50 % de la consommation nationale d'ici 2029, réduisant les pénuries et créant des emplois. Le modèle est étendu à d'autres médicaments, renforçant l'indépendance pharmaceutique.",
+            "stable": "Les premières boîtes arrivent en juillet 2027, mais la production reste modeste (moins de 20 % du marché), sans impact significatif sur les pénuries. Le prix revalorisé ne permet pas d'étendre la gamme.",
+            "degrade": "Des retards techniques ou des coûts trop élevés limitent la production à quelques millions de boîtes par an. Les pénuries persistent, et le projet est critiqué comme un coup politique sans effet."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Monde — Paracétamol : les premières boîtes du médicament fabriqué en France arriveront dans les pharmacies en juillet 2027",
+              "url": "https://www.lemonde.fr/economie/article/2026/12/28/paracetamol-les-premieres-boites-du-medicament-fabrique-en-france-arriveront-dans-les-pharmacies-en-juillet-2027_6826043_3234.html"
+            },
+            {
+              "titre": "Le Figaro — Paracétamol «made in France» : les premières boîtes arriveront dans les pharmacies dès juillet",
+              "url": "https://www.lefigaro.fr/societes/paracetamol-made-in-france-les-premieres-boites-arriveront-dans-les-pharmacies-des-juillet-20261228"
+            },
+            {
+              "titre": "Libération — Du paracétamol «made in France» disponible en pharmacie dès juillet 2027",
+              "url": "https://www.liberation.fr/societe/sante/du-paracetamol-made-in-france-disponible-en-pharmacie-des-juillet-2027-20261228_DP426SKH5BD7LNY2OMPFGHAFGE/"
+            },
+            {
+              "titre": "20 Minutes — Médicaments : Des boîtes de paracétamol « Made in France » disponibles en pharmacie à partir de juillet",
+              "url": "https://www.20minutes.fr/sante/4272374-20261228-medicament-boites-paracetamol-made-in-france-pharmacie-partir-juillet?at_medium=display&at_campaign=149"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-28 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : 20 Minutes, BFM, Le Figaro, Le Monde, Libération. Pays : FR. Registre de veille : economie. Score de priorité 66/100 (rang 43). Titre d'origine : « Paracétamol : les premières boîtes du médicament fabriqué en France arriveront dans les pharmacies en juillet 2027 ». Articles de départ : https://www.lemonde.fr/economie/article/2026/12/28/paracetamol-les-premieres-boites-du-medicament-fabrique-en-france-arriveront-dans-les-pharmacies-en-juillet-2027_6826043_3234.html | https://www.lefigaro.fr/societes/paracetamol-made-in-france-les-premieres-boites-arriveront-dans-les-pharmacies-des-juillet-20261228 | https://www.liberation.fr/societe/sante/du-paracetamol-made-in-france-disponible-en-pharmacie-des-juillet-2027-20261228_DP426SKH5BD7LNY2OMPFGHAFGE/ | https://www.20minutes.fr/sante/4272374-20261228-medicament-boites-paracetamol-made-in-france-pharmacie-partir-juillet?at_medium=display&at_campaign=149. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-28",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
