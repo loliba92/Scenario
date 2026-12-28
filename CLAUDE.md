@@ -41,6 +41,9 @@ Toute modification visuelle se vérifie à l'écran avant de la livrer, pas seul
 - `archives.html` et `glossaire.html` sont lus par la recherche et plusieurs programmes : après toute retouche de leur structure, essayer une recherche (« retraite » doit trouver des scénarios).
 - Revue de presse : seuls les articles vérifiés (`verifie`, `source_links.article_verifie`) sont publiés.
 
+## Décryptages sur les réseaux (28 décembre 2026)
+- Chaque décryptage part sur Instagram, Facebook et Threads (Buffer) en carrousel : une couverture, puis 3 ou 4 cartes explicatives sur fond clair (photo nette en haut, texte noir). Les phrases sont recopiées mot pour mot de l'article (`decryptage.cartes`), jamais réécrites. Moins de trois cartes valables : la couverture seule.
+
 ## Podcast
 - Texte lu à l'oreille : phrases courtes, une idée par phrase, pas de sigles épelés, reformulation « En clair », devise finale « Rien n'est écrit à l'avance ».
 - Longueur du texte : 420 à 1000 mots (« mieux vaut plus que moins »).
