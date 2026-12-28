@@ -7,7 +7,9 @@ Décision du propriétaire, 28 décembre 2026 : les modèles d'OpenRouter écriv
 
 - `.github/workflows/relecture-edition.yml`, sur GitHub (choix du propriétaire), dès que « Générer preview édition » a réussi. Lancement à la main : `essai` = vrai montre les corrections sans rien modifier.
 - Secret `CLAUDE_CODE_OAUTH_TOKEN` : jeton du forfait (`claude setup-token`, valable un an, à refaire avant le 28 décembre 2027). Jamais de clé API : elle se paie en plus.
-- `scripts/edition/relecture_claude.py` lit la part restante du forfait par un tout petit appel, puis `relecture_edition.peut_relire` décide. Pas assez, ou illisible : l'édition paraît telle quelle.
+- `scripts/edition/relecture_claude.py` lit la part restante du forfait par un tout petit appel, puis `relecture_edition.peut_relire` décide. Jeton refusé ou expiré, panne, ou pas assez de forfait :
+  la même relecture passe par OpenRouter, `google/gemini-3.7-flash`, sans recherche web (choix du propriétaire). Sans recherche web, ce secours
+  ne corrige que ce qu'une source contredit et signale le reste : au premier essai, il voulait retirer trois faits vrais. S'il doit refaire le jeton, l'issue du jour le dit.
 - Le dépôt est public : la part restante du forfait n'est jamais écrite dans le journal, seulement ce qu'une relecture a pris.
 
 ## 2. Sécurité
