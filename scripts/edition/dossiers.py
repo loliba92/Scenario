@@ -25,7 +25,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 HISTORIQUE = ROOT / "data" / "dossiers.json"
 DOSSIERS = ROOT / "dossiers"
-GABARIT = Path(__file__).with_name("actualite_gabarit.html")
 SITEMAP = ROOT / "sitemap.xml"
 SITE = "https://lesscenarios.fr"
 URL_ACTUALITE = f"{SITE}/actualite.html"
@@ -49,7 +48,7 @@ def e(s) -> str:
 
 def typo(s) -> str:
     """Échappe et colle « ? ! : ; » » à ce qui précède (espace insécable) : jamais seuls en début de ligne."""
-    return re.sub(r" (?=[?!:;»])", "&nbsp;", e(s)).replace("« ", "«&nbsp;")
+    return re.sub(r" (?=[?!:;»])", "&nbsp;", e(nom_lisible(str(s if s is not None else "")))).replace("« ", "«&nbsp;")
 
 
 def slug(libelle: str) -> str:
@@ -198,47 +197,16 @@ def qualifies(histo: dict) -> list[str]:
 
 # ---------------------------------------------------------------- rendu
 
-CSS = """
-  .dos-maj{ margin-bottom:12px; } main#contenu .actu-hero{ padding:16px 0 12px; } main#contenu .actu-hero h1{ margin:2px 0 4px; } main#contenu .actu-hero .actu-sous{ font-size:.95rem; margin:0; }
-  #meteo{ padding-top:12px; } .dos-onglets{ display:flex; gap:8px; margin:0 0 4px; } .dos-onglets button{ flex:1; max-width:220px; padding:11px 8px; border-radius:999px; border:1px solid var(--line,rgba(255,255,255,.15)); background:transparent; color:var(--paper); font:600 .95rem inherit; cursor:pointer; }
-  .dos-onglets button[aria-selected="true"]{ border-color:var(--gold); color:var(--gold); } [data-panneau][hidden]{ display:none !important; } .dos-temp{ white-space:nowrap; opacity:.8; }
-  /* ---- Dossiers : une page durable par thème (scripts/edition/dossiers.py) ---- */
-  .dos-corps{ max-width:820px; }
-  .dos-jour{ font-family:"JetBrains Mono",monospace; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--paper-dim); font-weight:600; margin:24px 0 10px; }
-  .dos-jour:first-of-type{ margin-top:6px; }
-  .dos-liste{ list-style:none; margin:0; padding:0; display:grid; gap:12px; }
-  .dos-it{ background:var(--surface); border:1px solid var(--hairline); border-radius:14px; padding:14px 16px 12px; }
-  .dos-titre{ font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:1.08rem; line-height:1.28; margin:0 0 6px; text-wrap:balance; }
-  .dos-resume{ margin:0 0 8px; font-size:.95rem; line-height:1.5; text-wrap:pretty; }
-  .dos-src{ margin:0; font-size:.8rem; color:var(--paper-dim); }
-  .dos-src a{ color:var(--gold); text-decoration:none; border-bottom:1px solid rgba(207,157,76,.4); }
-  .dos-src a:hover{ border-bottom-color:var(--gold); }
-  .dos-eds{ list-style:none; margin:0; padding:0; display:grid; gap:8px; }
-  .dos-eds a{ color:var(--paper); text-decoration:none; border-bottom:1px solid var(--hairline); }
-  .dos-eds a:hover{ border-bottom-color:var(--gold); }
-  .dos-eds time{ font-family:"JetBrains Mono",monospace; font-size:.72rem; color:var(--paper-dim); margin-right:8px; }
-  .dos-autres{ display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none; }
-  .dos-autres a{ display:inline-block; padding:6px 12px; border:1px solid var(--hairline); border-radius:999px; color:var(--paper); text-decoration:none; font-size:.85rem; }
-  .dos-autres a:hover{ border-color:var(--gold); color:var(--gold); }
-  .dos-signature a, .dos-editeur a{ color:var(--gold); text-decoration:none; border-bottom:1px solid rgba(207,157,76,.4); }
-  .dos-editeur{ margin:0; font-size:.9rem; line-height:1.55; color:var(--paper-dim); max-width:70ch; text-wrap:pretty; }
-  .dos-signature{ margin-top:4px; }
-  .dos-retour{ margin:22px 0 4px; font-size:.9rem; }
-  .dos-retour a{ color:var(--gold); text-decoration:none; }
-  @media (max-width:520px){ .dos-it{ padding:12px 14px 10px; } }
-"""
-
-_RELATIF = re.compile(r'(\b(?:href|src)=")(?!https?:|//|/|#|\.\./|data:|mailto:|tel:|javascript:)')
+JOURS_OUVERTS = 4          # les derniers jours sont dépliés ; les plus anciens s'ouvrent au toucher
 
 
-def en_sous_dossier(page: str) -> str:
-    """La page est un cran plus profonde (dossiers/…) : tout lien relatif du gabarit remonte d'un niveau."""
-    page = _RELATIF.sub(r"\1../", page)
-    return page.replace('serviceWorkerPath: "OneSignalSDKWorker.js"', 'serviceWorkerPath: "../OneSignalSDKWorker.js"')
+def nom_lisible(lib: str) -> str:
+    """Le nom affiché : pas de sigle de pays (règle des titres, 27 décembre 2026)."""
+    return re.sub(r"\bRDC\b", "République démocratique du Congo", lib)
 
 
 def titre_page(lib: str) -> str:
-    return f"{lib}{NBSP}: l'actualité jour après jour — Scénario"
+    return f"{nom_lisible(lib)}{NBSP}: l'actualité jour après jour — Scénario"
 
 
 def description_page(lib: str, explication: str, maj: str, editions: bool = True) -> str:
@@ -259,15 +227,18 @@ def _bloc_jours(entrees: list[dict]) -> str:
     for en in entrees:
         par_jour.setdefault(en["date"], []).append(en)
     h = []
-    for jour in sorted(par_jour, reverse=True):
-        lis = []
+    for n, jour in enumerate(sorted(par_jour, reverse=True)):
+        lignes = []
         for en in sorted(par_jour[jour], key=lambda x: -(x.get("note") or 0)):
-            medias = f"Repris par {en['medias']}{NBSP}médias" if en.get("medias", 0) > 1 else "Un média"
             liens = ", ".join(_lien_source(l) for l in en.get("liens", []))
-            lis.append(f'<li class="dos-it"><h3 class="dos-titre">{typo(en["titre"])}</h3>'
-                       f'<p class="dos-resume">{typo(en["en_clair"])}</p>'
-                       f'<p class="dos-src">{e(medias)}{" · " + liens if liens else ""}</p></li>')
-        h.append(f'<h3 class="dos-jour"><time datetime="{e(jour)}">{e(jour_long(jour))}</time></h3><ul class="dos-liste">{"".join(lis)}</ul>')
+            autres = (en.get("medias") or 0) - len(en.get("liens", []))
+            suite = f" et {autres} autre{'s' if autres > 1 else ''} média{'s' if autres > 1 else ''}" if liens and autres > 0 else ""
+            lignes.append(f'<article class="fl"><h3 class="fl-t">{typo(en["titre"])}</h3><p class="fl-res">{typo(en["en_clair"])}</p>'
+                          + (f'<p class="fl-src">{liens}{suite}</p>' if liens else "") + "</article>")
+        quand = jour_long(jour)
+        h.append(f'<details class="mois"{" open" if n < JOURS_OUVERTS else ""}><summary><h2 class="fl-jour"><span class="fl-jour-b"><span class="fl-jour-d">'
+                 f'<time datetime="{e(jour)}">{e(quand[0].upper() + quand[1:])}</time></span><span class="fl-nb">{len(lignes)}</span><span class="fl-ch"></span></span></h2></summary>'
+                 f'{"".join(lignes)}</details>')
     return "".join(h)
 
 
@@ -294,7 +265,7 @@ def json_ld(lib: str, url: str, entrees: list[dict], maj: str) -> str:
     fil = {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Accueil", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": "L'actualité", "item": URL_ACTUALITE},
-        {"@type": "ListItem", "position": 3, "name": lib, "item": url}]}
+        {"@type": "ListItem", "position": 3, "name": nom_lisible(lib), "item": url}]}
     return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [page, fil]},
                                                               ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
@@ -309,78 +280,38 @@ def avec_image(page: str, lib: str, chemin_image: str) -> str:
     page = page.replace('<meta property="og:image:width" content="2508">', '<meta property="og:image:width" content="1200">')
     page = page.replace('<meta property="og:image:height" content="1412">', '<meta property="og:image:height" content="630">')
     return re.sub(r'(<meta property="og:image:alt" content=")[^"]*(">)',
-                  lambda m: m.group(1) + e(f"Scénario — dossier : {lib}") + m.group(2), page, count=1)
+                  lambda m: m.group(1) + e(f"Scénario — dossier : {nom_lisible(lib)}") + m.group(2), page, count=1)
 
 
-JS_ONGLETS = '''<script>
-(function () {
-  var nav = document.querySelector('.dos-onglets'); if (!nav) return;
-  var boutons = nav.querySelectorAll('button');
-  function voir(nom) {
-    Array.prototype.forEach.call(boutons, function (b) { var ici = b.getAttribute('data-vue') === nom; b.setAttribute('aria-selected', String(ici));
-      Array.prototype.forEach.call(document.querySelectorAll('[data-panneau="' + b.getAttribute('data-vue') + '"]'), function (p) { p.hidden = !ici; }); });
-  }
-  Array.prototype.forEach.call(boutons, function (b) { b.addEventListener('click', function () { voir(b.getAttribute('data-vue')); }); });
-  var cible = location.hash && document.querySelector(location.hash), p = cible && cible.closest('[data-panneau]');
-  voir(p ? p.getAttribute('data-panneau') : 'meteo'); if (p) cible.scrollIntoView();
-})();
-</script>'''
-
-
-def rendre_page(lib: str, entrees: list[dict], explication: str, autres: list[str], maj: str, css_page: str, image: str = "",
-                meteo: str = "", tuiles_meteo: dict | None = None) -> str:
-    import climat_page
+def rendre_page(lib: str, entrees: list[dict], explication: str, autres: list[str], maj: str, image: str = "",
+                meteo: str = "", notes: dict | None = None) -> str:
+    """`meteo` : climat_page.bloc_meteo_theme ; `notes` : le temps et la note des autres dossiers, déjà dessinés."""
+    import page_journal
     url = f"{SITE}/dossiers/{slug(lib)}.html"
-    gabarit = GABARIT.read_text(encoding="utf-8")
-    page = gabarit
-    for cle, val in (("{{TITRE}}", titre_page(lib)), ("{{DESCRIPTION}}", description_page(lib, explication, maj, bool(_editions(entrees)))), ("{{URL}}", url)):
-        page = page.replace(cle, e(val))
-    page = page.replace("{{CSS_PAGE}}", css_page + CSS + climat_page.CSS_METEO_THEME).replace("{{JSONLD}}", json_ld(lib, url, entrees, maj))
     debut = min(en["date"] for en in entrees)
-    medias = sum(en.get("medias", 0) for en in entrees)
     editions = _editions(entrees)
-    h = ['<main id="contenu">', '<section class="hero actu-hero"><div class="wrap dos-corps">',
-         '<p class="actu-label">Dossier</p>', f"<h1>{typo(lib)}</h1>",
-         f'<p class="actu-sous">{typo(explication)}</p>']
-    signature = [f'<p class="actu-maj">Mis à jour le <time datetime="{e(maj)}">{e(jour_long(maj, True))}</time> · '
-         f'{len(entrees)}{NBSP}actualités depuis le {e(jour_long(debut))}</p>',
-         f'<p class="actu-maj dos-signature">Publié par <a href="le-projet.html">Scénario</a> · Directeur de la publication{NBSP}: {e(DIRECTEUR)}</p>']
-    if not meteo:
-        h += signature
-    actus = ' data-panneau="actus"' if meteo else ""
+    h = ['<main id="contenu" class="fil dossier">', f'<section class="hero"><div class="wrap"><h1>{typo(nom_lisible(lib))}</h1>',
+         f'<p class="dek">{typo(explication)}</p></div></section>', '<div class="wrap fil-z"><div class="fil-liste">']
     if meteo:
-        h.append('<div class="dos-onglets" role="tablist"><button type="button" role="tab" data-vue="meteo" aria-selected="true">⛅ Météo</button>'
-                 f'<button type="button" role="tab" data-vue="actus" aria-selected="false">Actualités</button></div>')
-    h.append("</div></section>")
-    if meteo:
-        h.append(f'<section class="actu-bloc" id="meteo" data-panneau="meteo"><div class="wrap dos-corps">{meteo}</div></section>')
-        h.append('<div class="wrap dos-corps dos-maj">' + "".join(signature) + "</div>")
+        h.append(f'<section id="meteo" aria-label="La météo du dossier">{meteo}</section>')
+    h.append(f'<section id="chronologie" aria-label="Jour après jour">{_bloc_jours(entrees)}</section>')
+    h.append(f'<p class="dos-fin">{len(entrees)}{NBSP}actualités depuis le {e(jour_long(debut))}. Mis à jour le <time datetime="{e(maj)}">{e(jour_long(maj, True))}</time>.<br>'
+             f'Publié par <a href="le-projet.html">Scénario</a>. Directeur de la publication{NBSP}: {e(DIRECTEUR)}. '
+             f'Une erreur{NBSP}? <a href="contact.html">Écrivez-nous</a>.</p></div>')
+    cote = []
     if editions:
-        lis = "".join(f'<li><time datetime="{e(x["date"])}">{e(jour_long(x["date"], True))}</time>'
-                      f'<a href="archives/{e(x["date"])}.html">{typo(x["titre"] or "Édition du " + x["date"])}</a></li>' for x in editions[:6])
-        h.append(f'<section class="actu-bloc" id="scenarios"{actus}><div class="wrap dos-corps"><h2 class="actu-label">Ce que Scénario en dit</h2>'
-                 f'<ul class="dos-eds">{lis}</ul></div></section>')
-    h.append(f'<section class="actu-bloc" id="chronologie"{actus}><div class="wrap dos-corps"><h2 class="actu-label">Jour après jour</h2>'
-             + _bloc_jours(entrees) + "</div></section>")
-    h.append('<section class="actu-bloc" id="editeur"><div class="wrap dos-corps"><h2 class="actu-label">Qui publie ce dossier</h2>'
-             f'<p class="dos-editeur">Ce dossier est publié par <a href="le-projet.html">Scénario</a>, site édité par {e(DIRECTEUR)}, directeur de la publication '
-             '(<a href="mentions-legales.html">mentions légales</a>). Les résumés « En clair » sont rédigés avec l\'aide d\'une intelligence artificielle, '
-             'sous supervision humaine ; chaque actualité renvoie vers les articles des médias cités, qui restent la source. '
-             'Une erreur à signaler&nbsp;? <a href="contact.html">Écrivez-nous</a>.</p></div></section>')
-    temps = tuiles_meteo or {}
-    liens = "".join(f'<li><a href="/dossiers/{slug(n)}.html">{typo(n)}{temps.get(n, "")}</a></li>' for n in autres_dossiers(lib, autres))
-    pied = ['<section class="actu-bloc" id="autres-dossiers"><div class="wrap dos-corps">']
+        lis = "".join(f'<li><a class="dos-ed" href="archives/{e(x["date"])}.html"><time datetime="{e(x["date"])}">{e(jour_long(x["date"]).split(" ", 1)[1])}</time>'
+                      f'{typo(x["titre"] or "Édition du " + x["date"])}</a></li>' for x in editions[:6])
+        cote.append(f'<h2 id="scenarios">Nos scénarios</h2><ul class="cote-l">{lis}</ul>')
+    liens = "".join(f'<li><a href="/dossiers/{slug(n)}.html"><span>{typo(nom_lisible(n))}</span>{(notes or {}).get(n, "")}</a></li>' for n in autres_dossiers(lib, autres))
     if liens:
-        pied.append(f'<h2 class="actu-label">Autres dossiers</h2><ul class="dos-autres">{liens}</ul>')
-    pied.append('<p class="dos-retour"><a href="actualite.html">← L\'actualité du jour</a></p></div></section>')
-    h.append("".join(pied))
-    h.append("</main>")
-    if meteo:
-        h.append(JS_ONGLETS)
-    page = page.replace("{{CONTENU}}", "\n".join(h))
-    if image:
-        page = avec_image(page, lib, image)
-    return en_sous_dossier(page)
+        cote.append(f'<h2 id="autres-dossiers">Autres dossiers</h2><ul class="cote-l">{liens}</ul>')
+    if cote:
+        h.append(f'<aside class="cote">{"".join(cote)}</aside>')
+    h.append("</div></main>")
+    page = page_journal.rendre(titre_page(lib), description_page(lib, nom_lisible(explication), maj, bool(editions)), url, "\n".join(h),
+                               json_ld(lib, url, entrees, maj), sous_dossier=True)
+    return avec_image(page, lib, image) if image else page
 
 
 # ---------------------------------------------------------------- plan du site
@@ -415,7 +346,7 @@ def image_du_dossier(lib: str, explication: str, racine: Path = ROOT) -> str:
     return chemin if (racine / chemin).exists() else ""
 
 
-def ecrire(donnees: dict, registre: dict | None, css_page: str, racine: Path = ROOT) -> list[str]:
+def ecrire(donnees: dict, registre: dict | None, racine: Path = ROOT) -> list[str]:
     """Met l'historique à jour, écrit les pages des thèmes qui en ont assez et le plan du site. Renvoie les thèmes publiés."""
     import climat
     import climat_page      # climat_page importe actualite : import au moment de l'appel
@@ -432,7 +363,7 @@ def ecrire(donnees: dict, registre: dict | None, css_page: str, racine: Path = R
     maj = donnees["genere_le"]
     tuiles = {}
     for l in climat_page.scores_par_theme(donnees):
-        tuiles[l["theme"]] = f' <span class="dos-temp">{climat.icone(climat.meteo(l["score"])[0])} {climat.note_html(l["score"])}</span>'
+        tuiles[l["theme"]] = f'<i><span class="mh-i" aria-hidden="true">{climat_page.dessin_temps(climat.meteo(l["score"])[0])}</span>{climat.note(l["score"])}/10</i>'
     pages: dict[str, str] = {}
     for nom in publies:
         ens = histo["themes"][nom]["entrees"]
@@ -441,8 +372,8 @@ def ecrire(donnees: dict, registre: dict | None, css_page: str, racine: Path = R
             import themes
             explication = themes.explication_de(nom, registre)
         image = image_du_dossier(nom, explication, racine)
-        (sortie / f"{slug(nom)}.html").write_text(rendre_page(nom, ens, explication, publies, maj, css_page, image,
-                                                             climat_page.bloc_meteo_theme(donnees, nom, ens), tuiles), encoding="utf-8")
+        (sortie / f"{slug(nom)}.html").write_text(rendre_page(nom, ens, explication, publies, maj, image,
+                                                             climat_page.bloc_meteo_theme(donnees, nom), tuiles), encoding="utf-8")
         pages[slug(nom)] = max(en["date"] for en in ens)
     plan = racine / "sitemap.xml"
     if pages and plan.exists():
@@ -452,11 +383,10 @@ def ecrire(donnees: dict, registre: dict | None, css_page: str, racine: Path = R
 
 def main() -> int:
     sys.path.insert(0, str(Path(__file__).parent))
-    import actualite as a
     import themes
     donnees = json.loads((ROOT / "data" / "actualite.json").read_text(encoding="utf-8"))
     registre = themes.charger_registre()
-    publies = ecrire(donnees, registre, a.CSS_PAGE + themes.CSS)
+    publies = ecrire(donnees, registre)
     print(f"Dossiers publiés : {len(publies)} ({', '.join(publies)})")
     return 0
 

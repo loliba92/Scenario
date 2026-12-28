@@ -4601,7 +4601,7 @@ def main(argv=None) -> int:
     HISTORIQUE.write_text(json.dumps(donnees, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     try:                                   # pages durables par thème (dossiers/) : avant la page, qui y renvoie ; jamais bloquant
         import dossiers
-        print(f"Dossiers publiés : {len(dossiers.ecrire(donnees, registre_themes, CSS_PAGE + themes.CSS))}")
+        print(f"Dossiers publiés : {len(dossiers.ecrire(donnees, registre_themes))}")
     except Exception as err:        # noqa: BLE001
         print(f"Dossiers ignorés : {type(err).__name__}: {err}")
     SORTIE.write_text(typo_page(rendre_page(donnees, histo_themes, registre_themes)), encoding="utf-8")

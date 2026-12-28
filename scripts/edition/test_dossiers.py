@@ -124,7 +124,7 @@ class Pages(unittest.TestCase):
 
     def test_page_sous_dossier_signee_et_dans_le_plan_du_site(self):
         d.image_du_dossier = lambda lib, expl, racine=None: ""            # pas de navigateur dans les tests
-        publies = d.ecrire(self.donnees, {"Asie": {"explication": "L'actualité de l'Asie."}}, "", racine=self.racine)
+        publies = d.ecrire(self.donnees, {"Asie": {"explication": "L'actualité de l'Asie."}}, racine=self.racine)
         self.assertEqual(publies, ["Asie"])
         page = (self.racine / "dossiers" / "asie.html").read_text(encoding="utf-8")
         self.assertIn('href="../actualite.html"', page)             # liens relatifs remontés d'un niveau

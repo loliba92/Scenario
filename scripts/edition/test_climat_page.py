@@ -28,14 +28,6 @@ class ClimatPageTest(unittest.TestCase):
         h = p.contenu(DONNEES, {"jours": {}})
         self.assertIn("Pas assez d'actualités", h)
 
-    def test_actualites_lues_portent_leur_note(self):
-        donnees = {"genere_le": "2026-12-12", "jours": {"2026-12-12": [
-            {"id": "a", "titre": "Une attaque", "domaine": "international", "medias": ["x"] * 25, "liens": [], "climat": {"sens": "off", "facteur": "attaque"}},
-            {"id": "b", "titre": "Hors sujet", "domaine": "culture-divertissement", "medias": [], "liens": []}]}}
-        h = p.actualites_lues(donnees)
-        self.assertIn("3/10", h)
-        self.assertNotIn("Hors sujet", h)
-
     def test_par_theme_garde_les_themes_assez_fournis_hors_culture(self):
         def it(i, theme, sens, dom="international"):
             return {"id": f"{theme}-{i}", "titre": MOTS[i] + f" ({theme})", "domaine": dom, "theme": theme, "date": "2026-12-12",
@@ -47,7 +39,7 @@ class ClimatPageTest(unittest.TestCase):
         self.assertLess(lignes[0]["score"], 50)
         h = p.par_theme({"genere_le": "2026-12-12", "jours": {"2026-12-12": jour}})
         self.assertIn('href="dossiers/asie.html"', h)
-        self.assertIn('class="th-c"', h)                                  # une carte météo par thème
+        self.assertIn('class="mh-t"', h)                                  # une ligne par dossier
         self.assertIn(p.climat.note_html(lignes[0]["score"]), h)
 
     def test_sitemap_ajoute_puis_met_a_jour(self):
@@ -83,16 +75,6 @@ class GeneraleTest(unittest.TestCase):
                         ["2026-12-23", "2026-12-22"])
         self.assertNotEqual(g["2026-12-23"]["g"], g["2026-12-22"]["g"])
         self.assertGreater(g["2026-12-23"]["v"], 0)
-
-
-class PlusTotTest(unittest.TestCase):
-    def test_une_actualite_sortie_du_fil_reste_sur_la_carte_avec_sa_date(self):
-        donnees = {"jours": {"2026-12-23": [{"id": "en-ligne"}]}}
-        entrees = [{"id": "en-ligne", "date": "2026-12-23", "titre": "Encore dans le fil"},
-                   {"id": "italie", "date": "2026-12-17", "titre": "L'Italie interdit les réseaux aux moins de 13 ans", "liens": [{"url": "https://x.fr/a"}]}]
-        anciennes = p.plus_tot(donnees, entrees, [])
-        self.assertEqual([x["id"] for x in anciennes], ["italie"])
-        self.assertIn("17 déc.", p._bloc_plus_tot(anciennes))
 
 
 class FranceTest(unittest.TestCase):
