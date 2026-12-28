@@ -476,6 +476,9 @@ def apercu(fichier: Path = ROOT / "preview.html") -> int:
         date = re.search(r"archives/(\d{4}-\d\d-\d\d)\.html", avant)[1]
         apres = re.sub(r'(\b(?:href|src|data-secours|serviceWorkerPath:)[= ]")\.\./', r"\1", convertir(avant, date))          # l'aperçu est à la racine du site
         photo = re.search(r"https://images\.pexels\.com/[^\"' )]+", avant)
+        manuelle = f"assets/social/photos-manuelles/{date}-large.jpg"          # photo choisie à la main : déjà dans le dépôt
+        if manuelle in avant and (ROOT / manuelle).exists():
+            apres, photo = apres.replace(f'src="assets/social/topic-images/{date}-wide.jpg"', f'src="{manuelle}"'), None
         if photo and not (ROOT / f"assets/social/topic-images/{date}-wide.jpg").exists():       # la photo n'est enregistrée qu'à la parution
             large = html.escape(html.unescape(photo[0]).partition("?")[0] + "?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=675")
             apres = re.sub(rf'src="assets/social/topic-images/{date}-wide\.jpg"([^>]*?) data-secours="[^"]*" onerror="[^"]*"', lambda m: f'src="{large}"{m[1]}', apres)

@@ -80,6 +80,33 @@ def wide_crop_local(src_path: str, dest_path: str, w: int = 1600, h: int = 900) 
     wide.save(dest_path, "JPEG", quality=90)
 
 
+PROMPT_CADRE = ("Photo à recadrer en format large. Quel est son sujet principal (personne, véhicule, bâtiment, objet) ? Donne le rectangle qui le contient "
+                "en entier, en pourcentage de la photo. Réponds uniquement en JSON : {\"gauche\": 0-100, \"droite\": 0-100, \"haut\": 0-100, \"bas\": 0-100}.")
+
+
+def large_centre_sujet(original_url: str, dest: str) -> None:
+    """La photo d'article, cadrée sur son sujet. Avant le 28 décembre 2026, elle était coupée au milieu : une photo prise en hauteur
+    y perdait son sujet (la voiture de La Havane, le 22 décembre). Sujet introuvable : coupe au milieu, comme avant."""
+    try:
+        sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "edition")]
+        import photo_manuelle
+        import point_focal
+        entiere = dest + ".entiere"
+        download(f"{original_url.partition('?')[0]}?auto=compress&cs=tinysrgb&w=2400", entiere)
+        rep = point_focal._interroger(entiere, PROMPT_CADRE, None) or {}
+        x, y = (sum(float(rep[k]) for k in cote) / 200 for cote in (("gauche", "droite"), ("haut", "bas")))
+        if not (0 < x < 1 and 0 < y < 1):
+            raise ValueError("sujet hors de la photo")
+        photo_manuelle.recadrer(entiere, dest, 1600, 900, x, y)
+        print(f"Photo large cadrée sur le sujet ({x:.0%}, {y:.0%})")
+    except Exception as e:  # noqa: BLE001 — jamais bloquant
+        print(f"  (cadrage sur le sujet impossible, {type(e).__name__} : coupe au milieu)", file=sys.stderr)
+        download(crop_url(original_url, 1600, 900), dest)
+    finally:
+        if os.path.exists(dest + ".entiere"):
+            os.remove(dest + ".entiere")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("candidate", help="Chemin du fichier candidat choisi (ex. candidate-2.jpg)")
@@ -145,7 +172,7 @@ def main():
         original_url = (credit_entry or {}).get("original_url")
         if original_url:
             try:
-                download(crop_url(original_url, 1600, 900), dest_wide)
+                large_centre_sujet(original_url, dest_wide)
                 wide_ok = True
                 print(f"Recadrage large (article) téléchargé : {dest_wide}")
             except Exception as e:
