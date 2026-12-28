@@ -1,7 +1,551 @@
 {
  "version": 2,
- "maj": "2026-12-27",
+ "maj": "2026-12-28",
  "questions": [
+  {
+   "jour": "2026-12-28",
+   "src": "radomir-sai-i-le-nationaliste-orthodoxe-porte-a-la-presidenc",
+   "n": 2,
+   "s": "L’élection présidentielle en Serbie",
+   "q": "Quel groupe a boycotté l’élection présidentielle serbe ?",
+   "c": [
+    "La principale opposition",
+    "Les étudiants",
+    "Les syndicats",
+    "Les ONG"
+   ],
+   "b": 0,
+   "x": "La principale opposition a boycotté l’élection présidentielle serbe.",
+   "lien": "actualite.html#n-radomir-sai-i-le-nationaliste-orthodoxe-porte-a-la-presidenc",
+   "date_fait": "2026-12-28"
+  },
+  {
+   "jour": "2026-12-28",
+   "src": "jean-luc-melenchon-denonce-la-preparation-d-une-invasion-vio",
+   "n": 2,
+   "s": "Les tensions entre les États-Unis et Cuba",
+   "q": "Quel président cubain a répliqué aux menaces américaines ?",
+   "c": [
+    "Miguel Díaz-Canel",
+    "Raúl Castro",
+    "Fidel Castro",
+    "Manuel Marrero"
+   ],
+   "b": 0,
+   "x": "Le président cubain Miguel Díaz-Canel a répliqué qu’il n’y aurait « ni reddition ni surprise ».",
+   "lien": "actualite.html#n-jean-luc-melenchon-denonce-la-preparation-d-une-invasion-vio",
+   "date_fait": "2026-12-28"
+  },
+  {
+   "jour": "2026-12-28",
+   "src": "jean-luc-melenchon-denonce-la-preparation-d-une-invasion-vio",
+   "n": 3,
+   "s": "Les tensions entre les États-Unis et Cuba",
+   "q": "Quel pays a été visé par une opération américaine similaire il y a un an ?",
+   "c": [
+    "Le Venezuela",
+    "La Colombie",
+    "Le Nicaragua",
+    "Le Honduras"
+   ],
+   "b": 0,
+   "x": "Les États-Unis avaient mené une opération au Venezuela il y a près d’un an.",
+   "lien": "actualite.html#n-jean-luc-melenchon-denonce-la-preparation-d-une-invasion-vio",
+   "date_fait": "2026-12-28"
+  },
+  {
+   "jour": "2026-12-28",
+   "src": "hezbollah-senior-commander-killed-in-israeli-strike-armed-gr",
+   "n": 1,
+   "s": "Une frappe israélienne au Liban",
+   "q": "Quel mouvement a perdu un haut commandant dans une frappe israélienne ?",
+   "c": [
+    "Le Hezbollah",
+    "Le Hamas",
+    "Le Jihad islamique",
+    "Le Fatah"
+   ],
+   "b": 0,
+   "x": "Le Hezbollah a confirmé la mort de son commandant Abou Issa dans une frappe israélienne.",
+   "lien": "actualite.html#n-hezbollah-senior-commander-killed-in-israeli-strike-armed-gr",
+   "date_fait": "2026-12-28"
+  },
+  {
+   "jour": "2026-12-28",
+   "src": "hezbollah-senior-commander-killed-in-israeli-strike-armed-gr",
+   "n": 3,
+   "s": "Une frappe israélienne au Liban",
+   "q": "Quel dirigeant israélien était récemment devenu Premier ministre ?",
+   "c": [
+    "Gadi Eisenkot",
+    "Benjamin Netanyahu",
+    "Yair Lapid",
+    "Naftali Bennett"
+   ],
+   "b": 0,
+   "x": "Gadi Eisenkot est devenu Premier ministre d’Israël plus tôt ce mois-ci.",
+   "lien": "actualite.html#n-hezbollah-senior-commander-killed-in-israeli-strike-armed-gr",
+   "date_fait": "2026-12-28"
+  },
+  {
+   "jour": "2026-12-28",
+   "src": "l-engin-volant-abattu-en-finlande-etait-bien-un-missile-russ",
+   "n": 2,
+   "s": "Un missile abattu en Finlande",
+   "q": "Quel président finlandais a commenté l’incident ?",
+   "c": [
+    "Alexander Stubb",
+    "Sauli Niinistö",
+    "Tarja Halonen",
+    "Martti Ahtisaari"
+   ],
+   "b": 0,
+   "x": "Le président Alexander Stubb a estimé qu’il s’agissait d’un débordement de la guerre en Ukraine.",
+   "lien": "actualite.html#n-l-engin-volant-abattu-en-finlande-etait-bien-un-missile-russ",
+   "date_fait": "2026-12-28"
+  },
+  {
+   "jour": "2026-12-28",
+   "src": "le-bhv-emblematique-grand-magasin-parisien-a-ferme-ses-porte",
+   "n": 2,
+   "s": "La fermeture du BHV à Paris",
+   "q": "Dans quelle rue parisienne se trouvait le BHV historique ?",
+   "c": [
+    "Rue de Rivoli",
+    "Rue du Faubourg Saint-Honoré",
+    "Boulevard Haussmann",
+    "Rue de la Paix"
+   ],
+   "b": 0,
+   "x": "Le BHV historique était situé au 52 rue de Rivoli à Paris.",
+   "lien": "actualite.html#n-le-bhv-emblematique-grand-magasin-parisien-a-ferme-ses-porte",
+   "date_fait": "2026-12-28"
+  },
+  {
+   "jour": "2026-12-28",
+   "src": "le-bhv-emblematique-grand-magasin-parisien-a-ferme-ses-porte",
+   "n": 3,
+   "s": "La fermeture du BHV à Paris",
+   "q": "Quel était le nom d’origine du BHV ?",
+   "c": [
+    "Bazar de l’Hôtel de Ville",
+    "Bon Marché",
+    "Magasin du Louvre",
+    "À la Ville de Paris"
+   ],
+   "b": 0,
+   "x": "Le BHV était à l’origine le Bazar de l’Hôtel de Ville, fondé en 1856.",
+   "lien": "actualite.html#n-le-bhv-emblematique-grand-magasin-parisien-a-ferme-ses-porte",
+   "date_fait": "2026-12-28"
+  },
+  {
+   "jour": "2026-12-28",
+   "src": "police-officer-shot-dead-in-bangladesh-ahead-of-hasina-s-pla",
+   "n": 3,
+   "s": "La violence au Bangladesh avant le retour de Sheikh Hasina",
+   "q": "Quel parti politique est associé à Sheikh Hasina ?",
+   "c": [
+    "La Ligue Awami",
+    "Le Parti nationaliste bangladais",
+    "Le Parti communiste bangladais",
+    "Le Jamaat-e-Islami"
+   ],
+   "b": 0,
+   "x": "Sheikh Hasina est la dirigeante de la Ligue Awami.",
+   "lien": "actualite.html#n-police-officer-shot-dead-in-bangladesh-ahead-of-hasina-s-pla",
+   "date_fait": "2026-12-28"
+  },
+  {
+   "jour": "2026-12-28",
+   "src": "caribbean-bloc-offers-to-mediate-as-tensions-between-us-and-",
+   "n": 3,
+   "s": "La médiation de la Caricom entre les États-Unis et Cuba",
+   "q": "Quel président américain envisage une action militaire contre Cuba ?",
+   "c": [
+    "Donald Trump",
+    "Joe Biden",
+    "Barack Obama",
+    "George W. Bush"
+   ],
+   "b": 0,
+   "x": "Donald Trump envisage une action militaire contre Cuba.",
+   "lien": "actualite.html#n-caribbean-bloc-offers-to-mediate-as-tensions-between-us-and-",
+   "date_fait": "2026-12-28"
+  },
+  {
+   "jour": "2026-12-28",
+   "src": "russian-attacks-kill-12-in-ukraine-as-european-nations-repor",
+   "n": 2,
+   "s": "Les frappes russes en Ukraine",
+   "q": "Quelle organisation humanitaire a vu son entrepôt détruit à Odessa ?",
+   "c": [
+    "La Croix-Rouge",
+    "Médecins sans frontières",
+    "Oxfam",
+    "Le HCR"
+   ],
+   "b": 0,
+   "x": "Un entrepôt de la Croix-Rouge a été partiellement détruit dans la région d’Odessa.",
+   "lien": "actualite.html#n-russian-attacks-kill-12-in-ukraine-as-european-nations-repor",
+   "date_fait": "2026-12-28"
+  },
+  {
+   "jour": "2026-12-28",
+   "src": "liban-l-armee-israelienne-bombarde-l-est-du-pays-le-hezbolla",
+   "n": 1,
+   "s": "Les frappes israéliennes au Liban",
+   "q": "Quel mouvement libanais promet de poursuivre le combat après des frappes israéliennes ?",
+   "c": [
+    "Le Hezbollah",
+    "Le Hamas",
+    "Le Fatah",
+    "Le Jihad islamique"
+   ],
+   "b": 0,
+   "x": "Le Hezbollah promet de poursuivre le combat après de nouvelles frappes israéliennes au Liban.",
+   "lien": "actualite.html#n-liban-l-armee-israelienne-bombarde-l-est-du-pays-le-hezbolla",
+   "date_fait": "2026-12-28"
+  },
+  {
+   "jour": "2026-12-28",
+   "src": "liban-l-armee-israelienne-bombarde-l-est-du-pays-le-hezbolla",
+   "n": 3,
+   "s": "Les frappes israéliennes au Liban",
+   "q": "Quel pays est le principal soutien du Hezbollah ?",
+   "c": [
+    "L’Iran",
+    "La Syrie",
+    "La Russie",
+    "Le Qatar"
+   ],
+   "b": 0,
+   "x": "Le Hezbollah est un mouvement pro-iranien.",
+   "lien": "actualite.html#n-liban-l-armee-israelienne-bombarde-l-est-du-pays-le-hezbolla",
+   "date_fait": "2026-12-28"
+  },
+  {
+   "jour": "2026-12-28",
+   "src": "confidential-air-force-review-details-u-s-shortcomings-in-ir",
+   "n": 3,
+   "s": "Une étude secrète sur l’armée de l’air américaine",
+   "q": "Qui est l’actuel secrétaire à la Défense des États-Unis ?",
+   "c": [
+    "Lloyd Austin",
+    "Mark Esper",
+    "Jim Mattis",
+    "Patrick Shanahan"
+   ],
+   "b": 0,
+   "x": "Lloyd Austin est le secrétaire à la Défense sous l’administration Biden.",
+   "lien": "actualite.html#n-confidential-air-force-review-details-u-s-shortcomings-in-ir",
+   "date_fait": "2026-12-28"
+  },
+  {
+   "jour": "2026-12-28",
+   "src": "houthis-launch-14-ballistic-missiles-drones-towards-yemen-s-",
+   "n": 1,
+   "s": "Une frappe de drone au Yémen",
+   "q": "Quel groupe a mené une frappe de drone contre une école au Yémen ?",
+   "c": [
+    "Les rebelles houthis",
+    "La coalition saoudienne",
+    "Al-Qaïda",
+    "L’armée yéménite"
+   ],
+   "b": 0,
+   "x": "Les rebelles houthis ont tué sept civils dans une frappe de drone sur une école.",
+   "lien": "actualite.html#n-houthis-launch-14-ballistic-missiles-drones-towards-yemen-s-",
+   "date_fait": "2026-12-28"
+  },
+  {
+   "jour": "2026-12-28",
+   "src": "houthis-launch-14-ballistic-missiles-drones-towards-yemen-s-",
+   "n": 2,
+   "s": "Une frappe de drone au Yémen",
+   "q": "Quel pays soutient militairement les rebelles houthis ?",
+   "c": [
+    "L’Iran",
+    "L’Arabie saoudite",
+    "Les Émirats arabes unis",
+    "Les États-Unis"
+   ],
+   "b": 0,
+   "x": "Les houthis sont alignés sur l’Iran, qui les soutient dans le conflit yéménite.",
+   "lien": "actualite.html#n-houthis-launch-14-ballistic-missiles-drones-towards-yemen-s-",
+   "date_fait": "2026-12-28"
+  },
+  {
+   "jour": "2026-12-28",
+   "src": "sheikh-hasina-exile-timeline-from-2024-ouster-to-december-28",
+   "n": 1,
+   "s": "L’exil de l’ancienne Première ministre du Bangladesh",
+   "q": "Quel pays a accueilli Sheikh Hasina après son départ du Bangladesh ?",
+   "c": [
+    "L’Inde",
+    "Le Pakistan",
+    "Le Népal",
+    "Le Bhoutan"
+   ],
+   "b": 0,
+   "x": "Sheikh Hasina s’est exilée en Inde après le soulèvement populaire d’août 2024.",
+   "lien": "actualite.html#n-sheikh-hasina-exile-timeline-from-2024-ouster-to-december-28",
+   "date_fait": "2026-12-28"
+  },
+  {
+   "jour": "2026-12-28",
+   "src": "sheikh-hasina-exile-timeline-from-2024-ouster-to-december-28",
+   "n": 2,
+   "s": "L’exil de l’ancienne Première ministre du Bangladesh",
+   "q": "Quel parti politique Sheikh Hasina a-t-elle dirigé au Bangladesh ?",
+   "c": [
+    "La Ligue Awami",
+    "Le Parti nationaliste bangladais",
+    "Le Parti Jatiya",
+    "Le Parti communiste bangladais"
+   ],
+   "b": 0,
+   "x": "Sheikh Hasina est la dirigeante de la Ligue Awami, parti qu’elle a mené au pouvoir.",
+   "lien": "actualite.html#n-sheikh-hasina-exile-timeline-from-2024-ouster-to-december-28",
+   "date_fait": "2026-12-28"
+  },
+  {
+   "jour": "2026-12-28",
+   "src": "sheikh-hasina-exile-timeline-from-2024-ouster-to-december-28",
+   "n": 3,
+   "s": "L’exil de l’ancienne Première ministre du Bangladesh",
+   "q": "Qui est le fondateur du Bangladesh et père de Sheikh Hasina ?",
+   "c": [
+    "Sheikh Mujibur Rahman",
+    "Ziaur Rahman",
+    "Hussain Muhammad Ershad",
+    "Khaleda Zia"
+   ],
+   "b": 0,
+   "x": "Sheikh Mujibur Rahman est le père fondateur du Bangladesh et le père de Sheikh Hasina.",
+   "lien": "actualite.html#n-sheikh-hasina-exile-timeline-from-2024-ouster-to-december-28",
+   "date_fait": "2026-12-28"
+  },
+  {
+   "jour": "2026-12-28",
+   "src": "sudanese-militia-launches-cross-border-assault-as-war-expand",
+   "n": 1,
+   "s": "Des attaques transfrontalières au Soudan",
+   "q": "Quel pays le Soudan accuse-t-il d’être un « État agresseur » ?",
+   "c": [
+    "L’Éthiopie",
+    "L’Érythrée",
+    "Le Tchad",
+    "La Libye"
+   ],
+   "b": 0,
+   "x": "Le Soudan accuse l’Éthiopie après des attaques venues de son territoire.",
+   "lien": "actualite.html#n-sudanese-militia-launches-cross-border-assault-as-war-expand",
+   "date_fait": "2026-12-28"
+  },
+  {
+   "jour": "2026-12-28",
+   "src": "sudanese-militia-launches-cross-border-assault-as-war-expand",
+   "n": 2,
+   "s": "Des attaques transfrontalières au Soudan",
+   "q": "Quel groupe paramilitaire soudanais est accusé d’utiliser des bases éthiopiennes ?",
+   "c": [
+    "Les Forces de soutien rapide",
+    "Les Forces armées soudanaises",
+    "Le Mouvement pour la justice et l’égalité",
+    "L’Armée de libération du Soudan"
+   ],
+   "b": 0,
+   "x": "Les Forces de soutien rapide (FSR) sont accusées d’avoir attaqué l’est soudanais depuis l’Éthiopie.",
+   "lien": "actualite.html#n-sudanese-militia-launches-cross-border-assault-as-war-expand",
+   "date_fait": "2026-12-28"
+  },
+  {
+   "jour": "2026-12-28",
+   "src": "trump-says-he-plans-to-ban-us-cash-transfers-to-somalia",
+   "n": 3,
+   "s": "Donald Trump et les transferts d’argent vers la Somalie",
+   "q": "Qui est l’actuel président de la Somalie ?",
+   "c": [
+    "Hassan Sheikh Mohamud",
+    "Mohamed Abdullahi Mohamed",
+    "Sharif Sheikh Ahmed",
+    "Abdullahi Yusuf Ahmed"
+   ],
+   "b": 0,
+   "x": "Hassan Sheikh Mohamud est le président de la Somalie depuis 2022.",
+   "lien": "actualite.html#n-trump-says-he-plans-to-ban-us-cash-transfers-to-somalia",
+   "date_fait": "2026-12-28"
+  },
+  {
+   "jour": "2026-12-28",
+   "src": "comment-la-loi-d-urgence-agricole-destabilise-la-gouvernance",
+   "n": 1,
+   "s": "La loi d’urgence agricole en France",
+   "q": "Quels représentants de l’État la loi d’urgence agricole renforce-t-elle sur la gestion de l’eau ?",
+   "c": [
+    "Les préfets",
+    "Les maires",
+    "Les présidents de région",
+    "Les ministres"
+   ],
+   "b": 0,
+   "x": "La loi accorde davantage de pouvoir aux préfets dans la gestion de l’eau.",
+   "lien": "actualite.html#n-comment-la-loi-d-urgence-agricole-destabilise-la-gouvernance",
+   "date_fait": "2026-12-28"
+  },
+  {
+   "jour": "2026-12-28",
+   "src": "comment-la-loi-d-urgence-agricole-destabilise-la-gouvernance",
+   "n": 3,
+   "s": "La loi d’urgence agricole en France",
+   "q": "Qui est l’actuel ministre de l’Agriculture en France ?",
+   "c": [
+    "Annie Genevard",
+    "Marc Fesneau",
+    "Julien Denormandie",
+    "Didier Guillaume"
+   ],
+   "b": 0,
+   "x": "Annie Genevard est ministre de l’Agriculture depuis septembre 2024.",
+   "lien": "actualite.html#n-comment-la-loi-d-urgence-agricole-destabilise-la-gouvernance",
+   "date_fait": "2026-12-28"
+  },
+  {
+   "jour": "2026-12-28",
+   "src": "en-images-israel-elimine-un-chef-militaire-du-hezbollah-et-b",
+   "n": 1,
+   "s": "Un bombardement israélien au sud de Beyrouth",
+   "q": "Quel groupe armé a perdu un haut responsable militaire dans une frappe israélienne ?",
+   "c": [
+    "Le Hezbollah",
+    "Le Hamas",
+    "Le Jihad islamique",
+    "Les Gardiens de la révolution"
+   ],
+   "b": 0,
+   "x": "Israël a tué Bilal Abou Issa, un haut responsable militaire du Hezbollah.",
+   "lien": "actualite.html#n-en-images-israel-elimine-un-chef-militaire-du-hezbollah-et-b",
+   "date_fait": "2026-12-28"
+  },
+  {
+   "jour": "2026-12-28",
+   "src": "en-images-israel-elimine-un-chef-militaire-du-hezbollah-et-b",
+   "n": 2,
+   "s": "Un bombardement israélien au sud de Beyrouth",
+   "q": "Quel pays soutient principalement le Hezbollah ?",
+   "c": [
+    "L’Iran",
+    "La Syrie",
+    "Le Qatar",
+    "La Russie"
+   ],
+   "b": 0,
+   "x": "Le Hezbollah est soutenu militairement et financièrement par l’Iran.",
+   "lien": "actualite.html#n-en-images-israel-elimine-un-chef-militaire-du-hezbollah-et-b",
+   "date_fait": "2026-12-28"
+  },
+  {
+   "jour": "2026-12-28",
+   "src": "en-images-israel-elimine-un-chef-militaire-du-hezbollah-et-b",
+   "n": 3,
+   "s": "Un bombardement israélien au sud de Beyrouth",
+   "q": "Qui est le secrétaire général du Hezbollah ?",
+   "c": [
+    "Hassan Nasrallah",
+    "Naim Qassem",
+    "Abbas al-Musawi",
+    "Imad Moughnieh"
+   ],
+   "b": 0,
+   "x": "Hassan Nasrallah est le secrétaire général du Hezbollah depuis 1992.",
+   "lien": "actualite.html#n-en-images-israel-elimine-un-chef-militaire-du-hezbollah-et-b",
+   "date_fait": "2026-12-28"
+  },
+  {
+   "jour": "2026-12-28",
+   "src": "premier-cercle-cannois-famille-liberale-et-figures-mediatiqu",
+   "n": 1,
+   "s": "La préparation de la présidentielle de 2027",
+   "q": "Quel candidat libéral rassemble ses réseaux pour la présidentielle de 2027 ?",
+   "c": [
+    "David Lisnard",
+    "Édouard Philippe",
+    "Valérie Pécresse",
+    "François Bayrou"
+   ],
+   "b": 0,
+   "x": "David Lisnard, maire de Cannes, prépare sa campagne pour 2027.",
+   "lien": "actualite.html#n-premier-cercle-cannois-famille-liberale-et-figures-mediatiqu",
+   "date_fait": "2026-12-28"
+  },
+  {
+   "jour": "2026-12-28",
+   "src": "premier-cercle-cannois-famille-liberale-et-figures-mediatiqu",
+   "n": 3,
+   "s": "La préparation de la présidentielle de 2027",
+   "q": "Quelle ville David Lisnard est-il maire ?",
+   "c": [
+    "Cannes",
+    "Nice",
+    "Marseille",
+    "Toulon"
+   ],
+   "b": 0,
+   "x": "David Lisnard est le maire de Cannes depuis 2014.",
+   "lien": "actualite.html#n-premier-cercle-cannois-famille-liberale-et-figures-mediatiqu",
+   "date_fait": "2026-12-28"
+  },
+  {
+   "jour": "2026-12-28",
+   "src": "a-paris-28-personnes-interpellees-apres-des-degradations-lor",
+   "n": 3,
+   "s": "Des interpellations à Paris après des dégradations",
+   "q": "Qui est le préfet de police de Paris en 2026 ?",
+   "c": [
+    "Laurent Nuñez",
+    "Didier Lallement",
+    "Michel Delpuech",
+    "Bernard Boucault"
+   ],
+   "b": 0,
+   "x": "Laurent Nuñez est préfet de police de Paris depuis 2022.",
+   "lien": "actualite.html#n-a-paris-28-personnes-interpellees-apres-des-degradations-lor",
+   "date_fait": "2026-12-28"
+  },
+  {
+   "jour": "2026-12-28",
+   "src": "2026-l-annee-o-lecornu-a-depite-l-assemblee",
+   "n": 2,
+   "s": "Le bilan de Sébastien Lecornu en 2026",
+   "q": "Quel ministère Sébastien Lecornu dirige-t-il ?",
+   "c": [
+    "Le ministère des Armées",
+    "Le ministère de l’Intérieur",
+    "Le ministère de l’Économie",
+    "Le ministère de la Justice"
+   ],
+   "b": 0,
+   "x": "Sébastien Lecornu est ministre des Armées.",
+   "lien": "actualite.html#n-2026-l-annee-o-lecornu-a-depite-l-assemblee",
+   "date_fait": "2026-12-28"
+  },
+  {
+   "jour": "2026-12-28",
+   "src": "2026-l-annee-o-lecornu-a-depite-l-assemblee",
+   "n": 3,
+   "s": "Le bilan de Sébastien Lecornu en 2026",
+   "q": "Qui est le président de l’Assemblée nationale en 2026 ?",
+   "c": [
+    "Yaël Braun-Pivet",
+    "Richard Ferrand",
+    "François de Rugy",
+    "Claude Bartolone"
+   ],
+   "b": 0,
+   "x": "Yaël Braun-Pivet est présidente de l’Assemblée nationale depuis 2022.",
+   "lien": "actualite.html#n-2026-l-annee-o-lecornu-a-depite-l-assemblee",
+   "date_fait": "2026-12-28"
+  },
   {
    "jour": "2026-12-27",
    "src": "funeral-taking-place-for-hezbollah-commander-killed-in-israe",
@@ -5750,23 +6294,6 @@
   },
   {
    "jour": "2026-12-23",
-   "src": "tens-of-thousands-of-hezbollah-supporters-stage-mass-protest",
-   "n": 3,
-   "s": "Manifestation de partisans du Hezbollah à Beyrouth",
-   "q": "Quel pays est le principal soutien du Hezbollah ?",
-   "c": [
-    "Arabie saoudite",
-    "États-Unis",
-    "Iran",
-    "Russie"
-   ],
-   "b": 2,
-   "x": "L’Iran est le principal soutien du Hezbollah.",
-   "lien": "actualite.html#n-tens-of-thousands-of-hezbollah-supporters-stage-mass-protest",
-   "date_fait": "2026-12-23"
-  },
-  {
-   "jour": "2026-12-23",
    "src": "batteries-will-soon-be-providing-much-of-the-power-you-use-a",
    "n": 1,
    "s": "Batteries domestiques pour l’électricité",
@@ -8662,6 +9189,26 @@
   "cuba-ne-capitulera-pas-en-cas-d-attaque-americaine-avertit-s": "2026-12-27",
   "study-finds-ai-chatbots-abandon-safe-medical-advice-when-use": "2026-12-27",
   "hasina-s-return-will-test-south-asia-s-new-order": "2026-12-27",
-  "my-baby-cries-day-and-night-mothers-go-hungry-as-famine-thre": "2026-12-27"
+  "my-baby-cries-day-and-night-mothers-go-hungry-as-famine-thre": "2026-12-27",
+  "radomir-sai-i-le-nationaliste-orthodoxe-porte-a-la-presidenc": "2026-12-28",
+  "jean-luc-melenchon-denonce-la-preparation-d-une-invasion-vio": "2026-12-28",
+  "hezbollah-senior-commander-killed-in-israeli-strike-armed-gr": "2026-12-28",
+  "l-engin-volant-abattu-en-finlande-etait-bien-un-missile-russ": "2026-12-28",
+  "le-bhv-emblematique-grand-magasin-parisien-a-ferme-ses-porte": "2026-12-28",
+  "je-veux-une-france-qui-n-oublie-aucun-de-ses-territoires-en-": "2026-12-28",
+  "police-officer-shot-dead-in-bangladesh-ahead-of-hasina-s-pla": "2026-12-28",
+  "caribbean-bloc-offers-to-mediate-as-tensions-between-us-and-": "2026-12-28",
+  "russian-attacks-kill-12-in-ukraine-as-european-nations-repor": "2026-12-28",
+  "liban-l-armee-israelienne-bombarde-l-est-du-pays-le-hezbolla": "2026-12-28",
+  "confidential-air-force-review-details-u-s-shortcomings-in-ir": "2026-12-28",
+  "houthis-launch-14-ballistic-missiles-drones-towards-yemen-s-": "2026-12-28",
+  "sheikh-hasina-exile-timeline-from-2024-ouster-to-december-28": "2026-12-28",
+  "sudanese-militia-launches-cross-border-assault-as-war-expand": "2026-12-28",
+  "trump-says-he-plans-to-ban-us-cash-transfers-to-somalia": "2026-12-28",
+  "comment-la-loi-d-urgence-agricole-destabilise-la-gouvernance": "2026-12-28",
+  "en-images-israel-elimine-un-chef-militaire-du-hezbollah-et-b": "2026-12-28",
+  "premier-cercle-cannois-famille-liberale-et-figures-mediatiqu": "2026-12-28",
+  "a-paris-28-personnes-interpellees-apres-des-degradations-lor": "2026-12-28",
+  "2026-l-annee-o-lecornu-a-depite-l-assemblee": "2026-12-28"
  }
 }

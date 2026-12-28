@@ -739,9 +739,9 @@
    "variation": -1
   },
   "2026-12-26": {
-   "score": 28,
+   "score": 27,
    "etiquette": "Inquiétant",
-   "nb": 35,
+   "nb": 34,
    "cote": "off",
    "facteurs": [
     {
@@ -779,21 +779,21 @@
     ]
    },
    "sur": 10,
-   "inquietent": 17,
+   "inquietent": 16,
    "rassurent": 3,
    "temps": [
     7,
-    10,
+    9,
     15,
     3,
     0
    ],
-   "variation": -12
+   "variation": -13
   },
   "2026-12-27": {
-   "score": 26,
+   "score": 28,
    "etiquette": "Inquiétant",
-   "nb": 46,
+   "nb": 50,
    "cote": "off",
    "facteurs": [
     {
@@ -801,42 +801,93 @@
      "titre": "Un drone probablement russe s'écrase dans le sud-est de la Pologne",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 7
+     "part": 8
     },
     {
-     "id": "le-hezbollah-confirme-la-mort-de-son-chef-militaire-dans-une",
-     "titre": "Le Hezbollah confirme la mort de son chef militaire dans une frappe israélienne",
+     "id": "apres-la-treve-de-noel-la-russie-multiplie-les-frappes-sur-l",
+     "titre": "La Russie intensifie ses frappes en Ukraine et touche un entrepôt de la Croix-Rouge",
      "sens": "off",
-     "facteur": "frappe",
-     "part": 7
+     "facteur": "avis du modèle",
+     "part": 6
     },
     {
-     "id": "the-ev-graveyard-claimed-over-20-electric-vehicles-in-the-us",
-     "titre": "États-Unis : les constructeurs ont abandonné plus de 20 modèles de voitures électriques en un an",
+     "id": "u-s-and-china-extend-trade-truce-to-july",
+     "titre": "Les États-Unis et la Chine prolongent leur trêve commerciale jusqu'en juillet 2027",
      "sens": "on",
-     "facteur": "accord",
+     "facteur": "avis du modèle",
      "part": 1
     }
    ],
    "cotes": {
     "off": [
      "Un drone probablement russe s'écrase dans le sud-est de la Pologne",
-     "Le Hezbollah confirme la mort de son chef militaire dans une frappe israélienne",
-     "Plus de 3 000 immeubles sans chauffage à Kiev après la trêve de Noël"
+     "La Russie intensifie ses frappes en Ukraine et touche un entrepôt de la Croix-Rouge",
+     "Le virus Ebola a fait plus de 7 000 morts en République démocratique du Congo"
     ],
     "on": [
-     "États-Unis : les constructeurs ont abandonné plus de 20 modèles de voitures électriques en un an",
-     "Bourse : un groupe chinois du secteur appelle à une aide coordonnée",
+     "Les États-Unis et la Chine prolongent leur trêve commerciale jusqu'en juillet 2027",
      "L'OSCE s'accorde sur ses présidences malgré les divisions sur l'Ukraine"
     ]
    },
    "sur": 10,
-   "inquietent": 37,
-   "rassurent": 3,
+   "inquietent": 35,
+   "rassurent": 2,
    "temps": [
     10,
+    25,
+    13,
+    2,
+    0
+   ],
+   "variation": 1
+  },
+  "2026-12-28": {
+   "score": 26,
+   "etiquette": "Inquiétant",
+   "nb": 53,
+   "cote": "off",
+   "facteurs": [
+    {
+     "id": "hezbollah-senior-commander-killed-in-israeli-strike-armed-gr",
+     "titre": "Une frappe israélienne tue un haut commandant du Hezbollah au sud de Beyrouth",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 6
+    },
+    {
+     "id": "radomir-sai-i-le-nationaliste-orthodoxe-porte-a-la-presidenc",
+     "titre": "Serbie : un professeur de chimie novice en politique remporte la présidentielle avec près de 83 % des voix",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 6
+    },
+    {
+     "id": "caribbean-bloc-offers-to-mediate-as-tensions-between-us-and-",
+     "titre": "La Caricom propose une médiation entre les États-Unis et Cuba alors que les tensions montent",
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "part": 2
+    }
+   ],
+   "cotes": {
+    "off": [
+     "Une frappe israélienne tue un haut commandant du Hezbollah au sud de Beyrouth",
+     "Serbie : un professeur de chimie novice en politique remporte la présidentielle avec près de 83 % des voix",
+     "Nigeria : au moins 20 femmes meurent dans une bousculade lors d'une distribution alimentaire de Noël"
+    ],
+    "on": [
+     "La Caricom propose une médiation entre les États-Unis et Cuba alors que les tensions montent",
+     "Un test sur les selles détecte 90 % des cancers colorectaux, selon une étude",
+     "800 km à pied contre le racisme : la marche s'achève à Trappes"
+    ]
+   },
+   "sur": 10,
+   "inquietent": 39,
+   "rassurent": 3,
+   "temps": [
+    12,
     27,
-    6,
+    11,
     3,
     0
    ],

@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "91414777becf6fdd2069493d0a356ac23e151f8ea832873a79cc1e373ae9776a"
+    "md_sha256": "678acce9dd0bce571f53278ba5e9ef79a2bb164d5c6ed7061425801f1feff842"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,269 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-un-rapport-secret-de-l-us-air-force-revele-des",
+          "titre": "Un rapport secret de l'US Air Force révèle des lacunes dans la guerre en Iran : la Chine peut-elle en profiter ?",
+          "question": "Les lacunes de l'US Air Force révélées par le rapport RAND vont-elles affaiblir la crédibilité militaire américaine face à la Chine d'ici 2030 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 28 décembre 2026, le New York Times révèle l'existence d'un rapport secret de la RAND Corporation, commandé par l'US Air Force, qui détaille les défaillances américaines lors de la guerre en Iran. Le rapport estime qu'il faudrait 5 à 10 ans pour reconstituer les stocks d'armes au niveau nécessaire pour un conflit avec la Chine. Les officiers ont utilisé l'application Signal pendant les pannes de communication.",
+          "rationnel": "La question : Les lacunes de l'US Air Force révélées par le rapport RAND vont-elles affaiblir la crédibilité militaire américaine face à la Chine d'ici 2030 ? L'issue est ouverte car le rapport confidentiel commandé par l'US Air Force elle-même identifie des défaillances majeures lors des premières semaines de la guerre en Iran, notamment l'utilisation de Signal pour les communications et des stocks de munitions insuffisants. Les forces en présence incluent le Pentagone qui doit décider des réformes, la Chine qui observe ces faiblesses, et le Congrès américain qui pourrait imposer des budgets supplémentaires. L'enjeu pour un lecteur français est la fiabilité de l'OTAN et la sécurité européenne.",
+          "angle": null,
+          "a_verifier": "Confirmer si le rapport a été officiellement publié et si des mesures correctives ont été annoncées par le Pentagone.",
+          "mots_cles": [
+            "US Air Force",
+            "rapport RAND",
+            "Iran",
+            "lacunes militaires",
+            "Chine",
+            "stocks d'armes",
+            "Signal"
+          ],
+          "scenarios": {
+            "favorable": "Le Pentagone obtient des budgets d'urgence, les stocks sont reconstitués en 5 ans, et les réformes des communications sont mises en œuvre.",
+            "stable": "Des réformes partielles sont engagées, mais les stocks restent insuffisants, et la crédibilité américaine est maintenue par la dissuasion nucléaire.",
+            "degrade": "Aucune réforme significative n'est entreprise, la Chine exploite les faiblesses américaines dans un conflit régional (Taïwan), et l'US Air Force subit des pertes initiales."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "New York Times — Secret Report Found Air Force Was Unprepared for Iran War",
+              "url": "https://www.nytimes.com/2026/12/27/us/politics/air-force-iran-war-china.html"
+            },
+            {
+              "titre": "Times of India — US 'vastly underestimated' Iran war campaign, secret report flags major failures",
+              "url": "https://timesofindia.indiatimes.com/world/middle-east/us-vastly-underestimated-iran-war-campaign-secret-report-flags-major-failures/articleshow/137091351.cms"
+            },
+            {
+              "titre": "Hindustan Times — Secret US Air Force study exposes Iran war preparedness failures, raises concerns over future conflicts: Report",
+              "url": "https://www.hindustantimes.com/world-news/us-news/secret-us-air-force-study-exposes-iran-war-preparedness-failures-raises-concerns-over-future-conflicts-report-101798389489605.html"
+            },
+            {
+              "titre": "Sydney Morning Herald — Iran war exposed US weaknesses an adversary like China could exploit, secret military report finds",
+              "url": "https://www.smh.com.au/world/north-america/iran-war-exposed-us-weaknesses-an-adversary-like-china-could-exploit-secret-military-report-finds-20261228-p61oxz.html?ref=rss&utm_medium=rss&utm_source=rss_feed"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-28 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : Haaretz, Hindustan Times, New York Times, Sydney Morning Herald, Times of India. Pays : AU, IL, IN, US. Registre de veille : geopolitique. Score de priorité 66/100 (rang 27). Titre d'origine : « Confidential Air Force Review Details U.S. Shortcomings in Iran War, Report says ». Articles de départ : https://www.nytimes.com/2026/12/27/us/politics/air-force-iran-war-china.html | https://timesofindia.indiatimes.com/world/middle-east/us-vastly-underestimated-iran-war-campaign-secret-report-flags-major-failures/articleshow/137091351.cms | https://www.hindustantimes.com/world-news/us-news/secret-us-air-force-study-exposes-iran-war-preparedness-failures-raises-concerns-over-future-conflicts-report-101798389489605.html | https://www.smh.com.au/world/north-america/iran-war-exposed-us-weaknesses-an-adversary-like-china-could-exploit-secret-military-report-finds-20261228-p61oxz.html?ref=rss&utm_medium=rss&utm_source=rss_feed. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-28",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-le-soudan-declare-l-ethiopie-etat-agresseur-la",
+          "titre": "Le Soudan déclare l'Éthiopie 'État agresseur' : la guerre civile va-t-elle s'étendre ?",
+          "question": "L'attaque transfrontalière des milices soudanaises depuis l'Éthiopie va-t-elle transformer la guerre civile soudanaise en conflit régional d'ici 2027 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 25 décembre 2026, les Forces de soutien rapide (RSF) soudanaises ont lancé une attaque transfrontalière depuis l'Éthiopie contre des zones de l'est du Soudan. Le Soudan a déclaré l'Éthiopie 'État agresseur', l'accusant d'avoir permis l'utilisation de ses bases militaires. La guerre civile soudanaise dure depuis près de quatre ans et menace désormais de s'étendre à toute la région.",
+          "rationnel": "La question : L'attaque transfrontalière des milices soudanaises depuis l'Éthiopie va-t-elle transformer la guerre civile soudanaise en conflit régional d'ici 2027 ? L'issue est ouverte car le Soudan a déclaré l'Éthiopie 'État agresseur' après que les Forces de soutien rapide (RSF) ont utilisé des bases éthiopiennes pour attaquer l'est du Soudan le 25 décembre. Les forces en présence incluent le gouvernement soudanais, les RSF, l'Éthiopie qui nie toute implication, et la communauté internationale qui craint un embrasement régional. L'enjeu pour un lecteur français est la déstabilisation de la Corne de l'Afrique, avec des conséquences migratoires et sécuritaires.",
+          "angle": null,
+          "a_verifier": "Vérifier si l'Éthiopie a officiellement répondu aux accusations et si des troupes supplémentaires ont été déployées à la frontière.",
+          "mots_cles": [
+            "Soudan",
+            "Éthiopie",
+            "RSF",
+            "attaque transfrontalière",
+            "guerre civile",
+            "Corne de l'Afrique"
+          ],
+          "scenarios": {
+            "favorable": "Une médiation internationale (UA, ONU) obtient un cessez-le-feu entre le Soudan et l'Éthiopie, et les RSF sont désarmées.",
+            "stable": "Les tensions restent élevées mais sans nouvelle escalade, le Soudan et l'Éthiopie évitent un conflit ouvert, et la guerre civile soudanaise continue sur son rythme.",
+            "degrade": "L'Éthiopie riposte militairement, entraînant une guerre régionale impliquant l'Érythrée et d'autres voisins, avec des centaines de milliers de déplacés."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Euronews — Sudan declares Ethiopia an ‘aggressor state’ over alleged cross-border attacks",
+              "url": "https://www.euronews.com/2026/12/27/sudan-declares-ethiopia-an-aggressor-state-over-alleged-cross-border-attacks"
+            },
+            {
+              "titre": "New York Times — Sudan Says Paramilitaries Launched Cross-Border Attack From Ethiopia",
+              "url": "https://www.nytimes.com/2026/12/27/world/africa/sudan-rsf-ethiopia.html"
+            },
+            {
+              "titre": "Al Jazeera — Sudan declares Ethiopia an aggressor state over alleged attacks",
+              "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/sudan-declares-ethiopia-an-aggressor-state-over-alleged-attacks?traffic_source=rss"
+            },
+            {
+              "titre": "The Globe and Mail (Canada) — Sudanese militia launches cross-border assault as war expands to Ethiopia",
+              "url": "https://www.theglobeandmail.com/world/article-sudanese-militia-launches-cross-border-assault-from-ethiopia/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-28 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 4 média(s) : Al Jazeera, Euronews, New York Times, The Globe and Mail. Pays : CA, EU, QA, US. Registre de veille : geopolitique. Score de priorité 67/100 (rang 25). Titre d'origine : « Sudanese militia launches cross-border assault as war expands to Ethiopia ». Articles de départ : https://www.euronews.com/2026/12/27/sudan-declares-ethiopia-an-aggressor-state-over-alleged-cross-border-attacks | https://www.nytimes.com/2026/12/27/world/africa/sudan-rsf-ethiopia.html | https://www.aljazeera.com/video/newsfeed/2026/12/27/sudan-declares-ethiopia-an-aggressor-state-over-alleged-attacks?traffic_source=rss | https://www.theglobeandmail.com/world/article-sudanese-militia-launches-cross-border-assault-from-ethiopia/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-28",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-caricom-propose-une-mediation-entre-les-etats",
+          "titre": "CARICOM propose une médiation entre les États-Unis et Cuba : la guerre peut-elle être évitée ?",
+          "question": "La médiation de la CARICOM peut-elle désamorcer les tensions entre les États-Unis et Cuba avant une escalade militaire d'ici 2027 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 28 décembre 2026, la CARICOM, bloc régional de 23 membres, a proposé sa médiation entre les États-Unis et Cuba alors que les tensions sont à leur plus haut niveau depuis des décennies. Trump a imposé des sanctions économiques sévères, bloquant presque toutes les importations de pétrole vers Cuba, et a menacé d'une action militaire. L'armée américaine mène des exercices amphibies dans les Caraïbes et renforce sa présence à Guantanamo.",
+          "rationnel": "La question : La médiation de la CARICOM peut-elle désamorcer les tensions entre les États-Unis et Cuba avant une escalade militaire d'ici 2027 ? L'issue est ouverte car Trump a imposé un blocus pétrolier quasi total et multiplie les menaces militaires, tandis que Cuba se prépare à une intervention et que la CARICOM propose une médiation. Les forces en présence incluent Trump qui envisage une action militaire, Cuba qui affiche sa fermeté, et la CARICOM qui tente de jouer les médiateurs. L'enjeu pour un lecteur français est la stabilité régionale dans les Caraïbes et les conséquences sur les flux migratoires et le commerce.",
+          "angle": null,
+          "a_verifier": "Vérifier si des exercices militaires américains sont toujours en cours et si Cuba a officiellement accepté la médiation.",
+          "mots_cles": [
+            "CARICOM",
+            "Cuba",
+            "États-Unis",
+            "Trump",
+            "médiation",
+            "blocus pétrolier",
+            "tensions militaires"
+          ],
+          "scenarios": {
+            "favorable": "La médiation de la CARICOM aboutit à un cessez-le-feu et à des négociations, les sanctions sont partiellement levées, et Cuba retrouve un approvisionnement pétrolier minimal.",
+            "stable": "Les tensions restent élevées mais sans affrontement direct, le blocus se maintient, et Cuba survit grâce à l'aide de ses alliés (Venezuela, Chine).",
+            "degrade": "Trump ordonne une intervention militaire américaine à Cuba, provoquant une crise humanitaire et des pertes civiles, avec une condamnation internationale."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "BBC World — Why are tensions high between the US and Cuba right now?",
+              "url": "https://www.bbc.co.uk/news/articles/c6vggln8l99do?at_medium=RSS&at_campaign=rss"
+            },
+            {
+              "titre": "Al Jazeera — CARICOM offers to mediate between Cuba and the US amid rising tensions",
+              "url": "https://www.aljazeera.com/news/2026/12/27/caricom-offers-to-mediate-between-cuba-and-the-us-amid-rising-tensions?traffic_source=rss"
+            },
+            {
+              "titre": "Straits Times — Explainer: What to know about rising tensions between the US and Cuba",
+              "url": "https://www.straitstimes.com/world/united-states/explainer-what-to-know-about-rising-tensions-between-the-us-and-cuba"
+            },
+            {
+              "titre": "The Hindu — What to know about rising tensions between the U.S. and Cuba",
+              "url": "https://www.thehindu.com/news/international/what-to-know-about-rising-tensions-between-the-us-and-cuba/article71863785.ece"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-28 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 7 média(s) : Al Jazeera, BBC, Hindustan Times, Korea Times, Straits Times, The Globe and Mail, The Hindu. Pays : CA, GB, IN, KR, QA, SG. Registre de veille : geopolitique. Score de priorité 73/100 (rang 17). Titre d'origine : « Caribbean bloc offers to mediate as tensions between US and Cuba escalate ». Articles de départ : https://www.bbc.co.uk/news/articles/c6vggln8l99do?at_medium=RSS&at_campaign=rss | https://www.aljazeera.com/news/2026/12/27/caricom-offers-to-mediate-between-cuba-and-the-us-amid-rising-tensions?traffic_source=rss | https://www.straitstimes.com/world/united-states/explainer-what-to-know-about-rising-tensions-between-the-us-and-cuba | https://www.thehindu.com/news/international/what-to-know-about-rising-tensions-between-the-us-and-cuba/article71863785.ece. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-28",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-trump-refuse-de-signer-la-loi-sur-les-puces-ia",
+          "titre": "Trump refuse de signer la loi sur les puces IA : quel avenir pour l'export vers la Chine ?",
+          "question": "La décision de Trump de ne pas signer la loi limitant les exportations de puces IA vers la Chine va-t-elle affaiblir le contrôle américain sur la technologie critique d'ici fin 2027 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 28 décembre 2026, Donald Trump a déclaré qu'il ne signerait pas le projet de loi imposant des limites strictes aux exportations de puces IA vers la Chine, mais qu'il le laisserait devenir loi sans son veto. Il a qualifié le texte de 'malavisé' et a averti que cela pourrait déclencher une invasion de Taïwan par la Chine. La loi avait été adoptée par le Congrès avec un large soutien bipartisan.",
+          "rationnel": "La question : La décision de Trump de ne pas signer la loi limitant les exportations de puces IA vers la Chine va-t-elle affaiblir le contrôle américain sur la technologie critique d'ici fin 2027 ? L'issue est ouverte car Trump a annoncé qu'il ne signerait pas le texte mais le laisserait devenir loi sans sa signature, créant une situation ambiguë : le cadre légal existe mais sans volonté présidentielle de l'appliquer. Les forces en présence incluent Trump qui craint une rupture avec la Chine et une escalade sur Taïwan, les républicains du Congrès qui ont voté la loi, et la Chine qui pourrait exploiter cette faiblesse. L'enjeu pour un lecteur français est que la régulation des puces IA affecte la compétitivité européenne et la sécurité des chaînes d'approvisionnement.",
+          "angle": null,
+          "a_verifier": "Confirmer si Trump a effectivement laissé la loi devenir loi sans signature, et si des mesures exécutives de contournement ont été annoncées.",
+          "mots_cles": [
+            "Trump",
+            "AI chip exports",
+            "China",
+            "bill",
+            "Taiwan",
+            "export controls",
+            "semiconductors"
+          ],
+          "scenarios": {
+            "favorable": "Trump applique mollement la loi, les exportations de puces IA vers la Chine restent limitées mais des contournements émergent, et la Chine accélère ses propres développements sans invasion de Taïwan.",
+            "stable": "La loi entre en vigueur sans application ferme, créant une zone grise où certaines entreprises américaines continuent d'exporter via des filiales, maintenant un statu quo tendu.",
+            "degrade": "Trump utilise son pouvoir exécutif pour contourner la loi, les exportations de puces IA vers la Chine explosent, et Pékin en profite pour renforcer son armée, augmentant le risque de conflit sur Taïwan."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "BBC News — Trump says he will not sign bill that puts tight limits on AI chip exports",
+              "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss"
+            },
+            {
+              "titre": "BBC World — Trump says he will not sign bill that puts tight limits on AI chip exports",
+              "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss"
+            },
+            {
+              "titre": "BBC — Trump says he will not sign bill that puts tight limits on AI chip exports",
+              "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss"
+            },
+            {
+              "titre": "South China Morning Post — In U-turn, Trump says he won’t sign ‘misguided’ China chip bill but will let it become law",
+              "url": "https://www.scmp.com/news/us/politics/article/3379474/trump-says-he-wont-sign-misguided-china-chip-bill-will-let-it-become-law"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-28 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 14 média(s) : Axios, BBC, Financial Times, Gizmodo, Japan Times, Korea Times, New York Times, RTE. Pays : CA, GB, HK, IE, IN, JP, KR, SG, US. Registre de veille : geopolitique. Score de priorité 73/100 (rang 16). Titre d'origine : « Trump says he will not sign bill that puts tight limits on AI chip exports ». Articles de départ : https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss | https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss | https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss | https://www.scmp.com/news/us/politics/article/3379474/trump-says-he-wont-sign-misguided-china-chip-bill-will-let-it-become-law. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-28",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-les-etats-unis-preparent-ils-une-invasion-de",
+          "titre": "Les États-Unis préparent-ils une invasion de Cuba après le déploiement militaire ?",
+          "question": "Le déploiement d'avions et de navires de guerre américains près de Cuba peut-il déboucher sur une intervention militaire américaine contre l'île, d'ici la fin de l'année 2027 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 26 décembre 2026, le président cubain Miguel Díaz-Canel a averti que son pays ne se rendrait pas si les États-Unis l'attaquaient, alors que des spéculations vont bon train sur une éventuelle opération militaire américaine. Des avions ravitailleurs et un navire de guerre porteur d'hélicoptères ont été déployés près de Cuba, un an après l'opération américaine au Venezuela. Jean-Luc Mélenchon a dénoncé la préparation d'une « invasion violente et destructrice ».",
+          "rationnel": "La question : le déploiement d'avions et de navires de guerre américains près de Cuba peut-il déboucher sur une intervention militaire américaine contre l'île, d'ici la fin de l'année 2027. L'issue est ouverte car les États-Unis ont déployé des avions ravitailleurs et un navire de guerre porteur d'hélicoptères près de Cuba, un an après l'opération américaine au Venezuela. Le président cubain Miguel Díaz-Canel a averti qu'il n'y aurait « ni reddition ni surprise », tandis que des parlementaires américains s'inquiètent d'une possible attaque. Jean-Luc Mélenchon a dénoncé une « invasion violente et destructrice ». Le scénario favorable verrait une désescalade diplomatique ; le stable, un renforcement des sanctions sans intervention ; le dégradé, une invasion ou des frappes ciblées. Pour un lecteur français, l'enjeu est la stabilité des Caraïbes, les relations UE-Cuba et le précédent d'une intervention unilatérale américaine.",
+          "angle": null,
+          "a_verifier": "Confirmer la nature exacte du déploiement américain (nombre d'avions, type de navire) ; vérifier les déclarations de parlementaires américains ; recouper les sources sur l'opération au Venezuela.",
+          "mots_cles": [
+            "déploiement militaire USA Cuba",
+            "Miguel Díaz-Canel attaque USA",
+            "invasion Cuba Trump",
+            "avions ravitailleurs Cuba",
+            "opération Venezuela Cuba",
+            "Mélenchon Cuba invasion"
+          ],
+          "scenarios": {
+            "favorable": "Les États-Unis renoncent à une intervention et engagent un dialogue diplomatique, Cuba accepte des réformes économiques en échange d'une levée partielle de l'embargo.",
+            "stable": "Les tensions restent élevées avec des exercices militaires et des menaces verbales, mais aucune action militaire directe n'est entreprise, le statu quo se maintient.",
+            "degrade": "Les États-Unis lancent une opération militaire limitée (frappes aériennes ou débarquement) pour renverser le régime cubain, provoquant une crise régionale et des condamnations internationales."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Libération — Les Etats-Unis déploient des avions près de Cuba, des parlementaires américains inquiets d’une possible attaque contre l’île",
+              "url": "https://www.liberation.fr/international/amerique/les-etats-unis-deploient-une-vingtaine-davions-pres-de-cuba-dont-le-president-balaye-toute-surprise-ou-reddition-20261227_OCIFLPFRZNGP5FPTHAZRHKF2MA/"
+            },
+            {
+              "titre": "Le Nouvel Obs — Déploiement des États-Unis autour de Cuba : ce que l’on sait",
+              "url": "https://www.nouvelobs.com/monde/20261227.OBS317195/deploiement-des-etats-unis-autour-de-cuba-ce-que-l-on-sait.html"
+            },
+            {
+              "titre": "Courrier international — Cuba ne capitulera pas en cas d’attaque américaine, avertit son président",
+              "url": "https://www.courrierinternational.com/article/cuba-le-president-cubain-avertit-que-son-pays-ne-capitulera-pas-en-cas-d-attaque-des-etats-unis_298158"
+            },
+            {
+              "titre": "Washington Post — Cuba’s president says any U.S. attack ‘would be unjustifiable’",
+              "url": "https://www.washingtonpost.com/world/2026/12/27/cubas-president-says-any-us-attack-would-be-unjustifiable/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-28 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 23 média(s) : Bangkok Post, Courrier international, Eurotopics, Foreign Policy, France Info, Hindustan Times, Japan Times, Korea Times. Pays : CA, EU, FR, GB, HK, IE, IN, JP, KR, PH, SG, TH, US. Registre de veille : geopolitique. Score de priorité 93/100 (rang 7). Titre d'origine : « Jean-Luc Mélenchon dénonce la préparation d'une \"invasion violente et destructrice\" de Cuba par les États-Unis ». Articles de départ : https://www.liberation.fr/international/amerique/les-etats-unis-deploient-une-vingtaine-davions-pres-de-cuba-dont-le-president-balaye-toute-surprise-ou-reddition-20261227_OCIFLPFRZNGP5FPTHAZRHKF2MA/ | https://www.nouvelobs.com/monde/20261227.OBS317195/deploiement-des-etats-unis-autour-de-cuba-ce-que-l-on-sait.html | https://www.courrierinternational.com/article/cuba-le-president-cubain-avertit-que-son-pays-ne-capitulera-pas-en-cas-d-attaque-des-etats-unis_298158 | https://www.washingtonpost.com/world/2026/12/27/cubas-president-says-any-us-attack-would-be-unjustifiable/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-28",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
@@ -4997,7 +5260,7 @@
           "question": "Les manifestations mondiales après la mort de Jacky Liang vont-elles provoquer des tensions diplomatiques entre la Chine et les États-Unis, ou rester un mouvement social sans conséquences bilatérales ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 12 décembre 2026, des milliers de personnes ont manifesté aux États-Unis, en Europe et en Asie pour honorer Jacky Liang, un chef chinois de 42 ans tué dans le métro de New York. Le 13 décembre a été déclaré 'National Jacky Liang Day' par les organisateurs. La famille de Liang est arrivée aux États-Unis, confirmé par Donald Trump. Les réseaux sociaux chinois exigent que les célébrités condamnent l'attaque, sous peine de sanctions économiques.",
           "rationnel": "La question : les manifestations mondiales après la mort de Jacky Liang vont-elles provoquer des tensions diplomatiques entre la Chine et les États-Unis, ou rester un mouvement social sans conséquences bilatérales ? L'issue est ouverte car la Chine n'a pas encore réagi officiellement, mais les appels au boycott des produits américains et les pressions sur les célébrités chinoises pourraient forcer Pékin à prendre position. L'enjeu pour un lecteur français est de comprendre si cet incident peut dégrader les relations déjà tendues entre les deux puissances, affectant le commerce et la stabilité mondiale.",
           "angle": null,
@@ -5037,7 +5300,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-13 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 7 média(s) : ABC Australie, BBC, Euronews, Sky News, The Diplomat, The Hindu, Washington Post. Pays : AU, EU, GB, IN, US. Registre de veille : geopolitique. Score de priorité 100/100 (rang 2). Titre d'origine : « Rallies worldwide honor Jacky Liang, Chinese chef who was killed on N.Y. subway ». Articles de départ : https://www.euronews.com/video/2026/12/13/us-killing-of-chinese-chef-sparks-nationwide-protests | https://www.bbc.co.uk/news/articles/c8vg2e9znv1go?at_medium=RSS&at_campaign=rss | https://www.washingtonpost.com/world/2026/12/12/rallies-worldwide-honor-jacky-liang-chinese-chef-who-was-killed-ny-subway/ | https://www.thehindu.com/news/international/nationwide-rallies-honor-chinese-immigrant-killed-by-youths-in-brutal-nyc-subway-attack/article71809005.ece. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-13 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 7 média(s) : ABC Australie, BBC, Euronews, Sky News, The Diplomat, The Hindu, Washington Post. Pays : AU, EU, GB, IN, US. Registre de veille : geopolitique. Score de priorité 100/100 (rang 2). Titre d'origine : « Rallies worldwide honor Jacky Liang, Chinese chef who was killed on N.Y. subway ». Articles de départ : https://www.euronews.com/video/2026/12/13/us-killing-of-chinese-chef-sparks-nationwide-protests | https://www.bbc.co.uk/news/articles/c8vg2e9znv1go?at_medium=RSS&at_campaign=rss | https://www.washingtonpost.com/world/2026/12/12/rallies-worldwide-honor-jacky-liang-chinese-chef-who-was-killed-ny-subway/ | https://www.thehindu.com/news/international/nationwide-rallies-honor-chinese-immigrant-killed-by-youths-in-brutal-nyc-subway-attack/article71809005.ece. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-28 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-13",
           "publie_le": null,
@@ -5102,7 +5365,7 @@
           "question": "La décision de Donald Trump d'inviter Vladimir Poutine (en visioconférence) au G20 de Miami sans inviter Volodymyr Zelensky peut-elle déboucher sur une avancée vers la paix en Ukraine (trêve de Noël, négociations), ou au contraire marginaliser Kiev et renforcer la position russe, ou n'aura-t-elle aucun effet concret ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 12 décembre 2026, Zelensky a renouvelé son invitation à Trump de visiter l'Ukraine, déclarant vouloir qu'il 'voie et entende par lui-même ce que les Ukrainiens pensent vraiment'. Le même jour, Zelensky a soutenu des trêves proposées pour les fêtes après un appel téléphonique avec Trump. Trump a répondu : 'Dès qu'ils auront la paix, j'irai'. Trump a invité Poutine à participer virtuellement au G20 de Miami, mais pas Zelensky. L'appel Trump-Zelensky incluait les envoyés spéciaux Steve Witkoff et Jared Kushner, ainsi que le secrétaire d'État Marco Rubio.",
           "rationnel": "La question : La décision de Donald Trump d'inviter Vladimir Poutine (en visioconférence) au G20 de Miami sans inviter Volodymyr Zelensky peut-elle déboucher sur une avancée vers la paix en Ukraine (trêve de Noël, négociations), ou au contraire marginaliser Kiev et renforcer la position russe, ou n'aura-t-elle aucun effet concret ? L'issue est ouverte car Zelensky a proposé une trêve de Noël et a invité Trump à visiter l'Ukraine, tandis que Trump a répondu 'As soon as they have peace, I'll go'. Les forces en présence : Trump veut un accord rapide, Poutine accepte une trêve mais sans concessions majeures, Zelensky exige des garanties de sécurité. L'enjeu pour un lecteur français : la guerre en Ukraine affecte la sécurité européenne, les prix de l'énergie et la stabilité du continent.",
           "angle": null,
@@ -5139,7 +5402,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-13 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : Korea Times, Kyiv Independent, RTE, The Globe and Mail, The Hindu. Pays : CA, IE, IN, KR, UA. Registre de veille : geopolitique. Score de priorité 66/100 (rang 41). Titre d'origine : « En invitant Poutine et pas Zelensky au G20, comment Trump pouvait-il espérer faire la paix en Ukraine ? ». Articles de départ : https://www.thehindu.com/news/international/zelenskyy-renews-invitation-for-trump-to-visit-ukraine-as-holiday-ceasefires-are-set/article71810009.ece | https://www.rte.ie/news/2026/1212/1602680-trump-invited-to-ukraine-to-see-what-they-really-think/ | https://kyivindependent.com/as-soon-as-they-have-peace-ill-go-trump-responds-to-zelensky-invitation-to-visit-ukraine/ | https://www.koreatimes.co.kr/world/20261213/zelenskyy-renews-invitation-for-trump-to-visit-ukraine-as-holiday-ceasefires-are-set?utm_source=rss. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-13 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : Korea Times, Kyiv Independent, RTE, The Globe and Mail, The Hindu. Pays : CA, IE, IN, KR, UA. Registre de veille : geopolitique. Score de priorité 66/100 (rang 41). Titre d'origine : « En invitant Poutine et pas Zelensky au G20, comment Trump pouvait-il espérer faire la paix en Ukraine ? ». Articles de départ : https://www.thehindu.com/news/international/zelenskyy-renews-invitation-for-trump-to-visit-ukraine-as-holiday-ceasefires-are-set/article71810009.ece | https://www.rte.ie/news/2026/1212/1602680-trump-invited-to-ukraine-to-see-what-they-really-think/ | https://kyivindependent.com/as-soon-as-they-have-peace-ill-go-trump-responds-to-zelensky-invitation-to-visit-ukraine/ | https://www.koreatimes.co.kr/world/20261213/zelenskyy-renews-invitation-for-trump-to-visit-ukraine-as-holiday-ceasefires-are-set?utm_source=rss. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-28 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-13",
           "publie_le": null,
@@ -5153,7 +5416,7 @@
           "question": "Les accords commerciaux annoncés entre les États-Unis, le Vietnam et l'Inde lors du G20 de décembre 2026 peuvent-ils aboutir à une normalisation durable des échanges, rester lettre morte, ou provoquer de nouvelles tensions avec la Chine ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 13 décembre 2026, des responsables de la Maison-Blanche annoncent que les États-Unis signeront un accord commercial avec le Vietnam lors du sommet du G20 à la mi-décembre, et que les négociations avec l'Inde progressent. Ces discussions font suite aux droits de douane massifs imposés par Trump le 2 avril 2025, dit 'liberation day'. Aucun accord n'est encore conclu avec la Chine.",
           "rationnel": "La question : les accords commerciaux annoncés entre les États-Unis, le Vietnam et l'Inde lors du G20 de décembre 2026 peuvent-ils aboutir à une normalisation durable des échanges, rester lettre morte, ou provoquer de nouvelles tensions avec la Chine ? L'issue est ouverte car les négociations sont en cours mais les détails restent à finaliser, et la réaction de la Chine n'est pas connue. Un accord signé réduirait les droits de douane et stabiliserait les chaînes d'approvisionnement ; un échec maintiendrait le statu quo protectionniste ; une escalade avec Pékin pourrait durcir la guerre commerciale. Pour un lecteur français, ces accords affectent les prix des importations et la compétitivité des entreprises européennes.",
           "angle": null,
@@ -5185,7 +5448,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-13 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Channel NewsAsia, The Diplomat. Pays : SG, US. Registre de veille : geopolitique. Score de priorité 68/100 (rang 31). Titre d'origine : « Trump plans Vietnam trade agreement at G20 as India talks make progress ». Articles de départ : https://www.channelnewsasia.com/asia/trump-plans-vietnam-trade-agreement-g20-india-talks-make-progress-6712621 | https://thediplomat.com/2026/12/vietnam-indonesia-on-cusp-of-concluding-trade-agreements-with-us/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-13 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Channel NewsAsia, The Diplomat. Pays : SG, US. Registre de veille : geopolitique. Score de priorité 68/100 (rang 31). Titre d'origine : « Trump plans Vietnam trade agreement at G20 as India talks make progress ». Articles de départ : https://www.channelnewsasia.com/asia/trump-plans-vietnam-trade-agreement-g20-india-talks-make-progress-6712621 | https://thediplomat.com/2026/12/vietnam-indonesia-on-cusp-of-concluding-trade-agreements-with-us/. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-28 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-13",
           "publie_le": null,
@@ -5199,7 +5462,7 @@
           "question": "Les manifestations rivales du 13 décembre 2026 à Tel-Aviv entre partisans de Gadi Eisenkot et de Benyamin Nétanyahou peuvent-elles déboucher sur une crise politique majeure en Israël d'ici la fin 2027 ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 10 décembre 2026, Gadi Eisenkot est investi Premier ministre d'Israël par la Knesset (58 voix), mettant fin à 19 ans de domination de Benyamin Nétanyahou. Le 13 décembre, des manifestations rivales ont lieu à Tel-Aviv : les partisans d'Eisenkot se rassemblent place des Otages, ceux de Nétanyahou rue Kaplan. Nétanyahou appelle à manifester contre le nouveau gouvernement. Eisenkot promet de restaurer l'État de droit et de privilégier la diplomatie.",
           "rationnel": "La question : Les manifestations rivales du 13 décembre 2026 à Tel-Aviv entre partisans de Gadi Eisenkot et de Benyamin Nétanyahou peuvent-elles déboucher sur une crise politique majeure en Israël d'ici la fin 2027 ? L'issue est ouverte car Eisenkot, investi le 10 décembre, dirige une coalition hétéroclite allant de l'extrême droite au centre gauche, tandis que Nétanyahou, désormais chef de l'opposition, mobilise ses partisans. Le scénario favorable verrait une stabilisation politique et un apaisement des tensions. Le scénario stable verrait des manifestations récurrentes sans effondrement du gouvernement. Le scénario dégradé verrait des violences entre factions et une chute du gouvernement. L'enjeu pour un lecteur français est la stabilité d'un acteur clé du Proche-Orient.",
           "angle": null,
@@ -5232,7 +5495,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-13 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 10 média(s) : BBC, Buenos Aires Times, Eurotopics, France 24, France Info, L'Express, Le Monde, Libération. Pays : AR, CH, EU, FR, GB. Registre de veille : geopolitique. Score de priorité 93/100 (rang 5). Titre d'origine : « En Israël, deux manifestations rivales entre partisans de Gadi Eisenkot et de Benyamin Nétanyahou ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/13/israel-manifestations-rivales-a-tel-aviv-entre-partisans-de-gadi-eisenkot-et-de-benyamin-netanyahou_6821341_3210.html | https://www.liberation.fr/international/moyen-orient/en-direct-israel-lheure-du-vote-de-confiance-pour-le-gouvernement-eisenkot-netanyahou-vers-la-sortie-20261210_LS6QXCLMRFBC3HCOWNEZK6YCWY/ | https://www.franceinfo.fr/monde/israel/en-israel-deux-manifestations-rivales-entre-partisans-de-gadi-eisenkot-et-de-benyamin-netanyahou_8327397.html#xtor=RSS-3-[lestitres]. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-13 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 10 média(s) : BBC, Buenos Aires Times, Eurotopics, France 24, France Info, L'Express, Le Monde, Libération. Pays : AR, CH, EU, FR, GB. Registre de veille : geopolitique. Score de priorité 93/100 (rang 5). Titre d'origine : « En Israël, deux manifestations rivales entre partisans de Gadi Eisenkot et de Benyamin Nétanyahou ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/13/israel-manifestations-rivales-a-tel-aviv-entre-partisans-de-gadi-eisenkot-et-de-benyamin-netanyahou_6821341_3210.html | https://www.liberation.fr/international/moyen-orient/en-direct-israel-lheure-du-vote-de-confiance-pour-le-gouvernement-eisenkot-netanyahou-vers-la-sortie-20261210_LS6QXCLMRFBC3HCOWNEZK6YCWY/ | https://www.franceinfo.fr/monde/israel/en-israel-deux-manifestations-rivales-entre-partisans-de-gadi-eisenkot-et-de-benyamin-netanyahou_8327397.html#xtor=RSS-3-[lestitres]. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-28 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-13",
           "publie_le": null,
@@ -5246,7 +5509,7 @@
           "question": "Le sommet du G20 à Miami, les 13-14 décembre 2026, peut-il aboutir à des engagements concrets sur la guerre en Ukraine et les relations avec la Chine, ou se soldera-t-il par une déclaration a minima ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le sommet du G20 se tient les 13-14 décembre 2026 dans le golf privé de Donald Trump à Miami. Vladimir Poutine participe par visioconférence, tandis que Volodymyr Zelensky n'est pas invité. Les discussions portent sur la guerre en Ukraine et les relations avec la Chine. Le contexte est marqué par un bombardement meurtrier à Zaporijia (27 morts) et la défaite du parti de Trump aux élections de mi-mandat.",
           "rationnel": "La question : Le sommet du G20 à Miami, les 13-14 décembre 2026, peut-il aboutir à des engagements concrets sur la guerre en Ukraine et les relations avec la Chine, ou se soldera-t-il par une déclaration a minima ? L'issue est ouverte car les positions des participants divergent fortement : Trump veut un accord rapide avec Poutine (présent en visioconférence), tandis que les Européens et Zelensky (non invité) exigent des conditions. Le scénario favorable verrait un communiqué commun appelant à un cessez-le-feu en Ukraine et à une désescalade commerciale avec la Chine. Le scénario stable verrait des discussions sans accord majeur, avec des déclarations séparées. Le scénario dégradé verrait un clash diplomatique, avec le retrait de certains participants. L'enjeu pour un lecteur français est l'impact sur la sécurité européenne et les relations transatlantiques.",
           "angle": null,
@@ -5283,7 +5546,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-13 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 10 média(s) : Euronews, Eurotopics, France 24, France Info, L'Express, La Libre, Le Monde, Libération. Pays : BE, CH, EU, FR. Registre de veille : geopolitique. Score de priorité 100/100 (rang 2). Titre d'origine : « G20 : Trump accueille les dirigeants mondiaux dans son golf à Miami, Poutine présent à distance ». Articles de départ : https://www.france24.com/fr/am%C3%A9riques/20261212-g20-trump-accueille-les-dirigeants-mondiaux-dans-son-golf-%C3%A0-miami-poutine-pr%C3%A9sent-%C3%A0-distance | https://www.eurotopics.net/fr/368633/conference-de-presse-de-poutine-un-dirigeant-hors-sol?pk_campaign=rss-fr&pk_kwd=2026-12-11 | https://www.rtbf.be/article/les-dirigeants-du-g20-arrivent-a-miami-poutine-attendu-en-visioconference-11829420 | https://www.lemonde.fr/international/live/2026/12/13/en-direct-guerre-en-ukraine-vladimir-poutine-participera-au-sommet-du-g20-par-visioconference-selon-donald-trump_6821338_3210.html. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-13 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 10 média(s) : Euronews, Eurotopics, France 24, France Info, L'Express, La Libre, Le Monde, Libération. Pays : BE, CH, EU, FR. Registre de veille : geopolitique. Score de priorité 100/100 (rang 2). Titre d'origine : « G20 : Trump accueille les dirigeants mondiaux dans son golf à Miami, Poutine présent à distance ». Articles de départ : https://www.france24.com/fr/am%C3%A9riques/20261212-g20-trump-accueille-les-dirigeants-mondiaux-dans-son-golf-%C3%A0-miami-poutine-pr%C3%A9sent-%C3%A0-distance | https://www.eurotopics.net/fr/368633/conference-de-presse-de-poutine-un-dirigeant-hors-sol?pk_campaign=rss-fr&pk_kwd=2026-12-11 | https://www.rtbf.be/article/les-dirigeants-du-g20-arrivent-a-miami-poutine-attendu-en-visioconference-11829420 | https://www.lemonde.fr/international/live/2026/12/13/en-direct-guerre-en-ukraine-vladimir-poutine-participera-au-sommet-du-g20-par-visioconference-selon-donald-trump_6821338_3210.html. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-28 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-13",
           "publie_le": null,
@@ -5297,7 +5560,7 @@
           "question": "La mobilisation du Hezbollah contre le gouvernement libanais, avec des affrontements à Beyrouth, peut-elle déstabiliser le pays et mener à un conflit interne d'ici 2027 ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Depuis le 12 décembre 2026, le Hezbollah mène des manifestations contre le gouvernement libanais après que treize de ses membres aient été renvoyés devant la Cour de justice pour avoir acheminé clandestinement des explosifs. Des affrontements violents ont eu lieu à Beyrouth, près du Grand Sérail, siège du gouvernement. Le Hezbollah, qui dispose d'une milice armée, conteste la légitimité du pouvoir en place. Le Liban est déjà affaibli par une crise économique et politique depuis 2019.",
           "rationnel": "La question : la mobilisation du Hezbollah contre le gouvernement libanais, avec des affrontements à Beyrouth, peut-elle déstabiliser le pays et mener à un conflit interne d'ici 2027 ? L'issue est ouverte car le Hezbollah, soutenu par l'Iran, conteste la décision de renvoyer treize de ses membres devant la justice, tandis que le gouvernement libanais, affaibli, tente de maintenir l'ordre. L'enjeu pour un lecteur français est de savoir si le Liban, déjà en crise économique et politique, peut éviter une nouvelle guerre civile qui aurait des répercussions sur la stabilité régionale et les flux migratoires vers l'Europe.",
           "angle": null,
@@ -5335,7 +5598,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-13 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : Daily Maverick, IRIS, Le Monde, Nations unies, RFI. Pays : FR, INT, ZA. Registre de veille : geopolitique. Score de priorité 84/100 (rang 22). Titre d'origine : « Liban: la mobilisation du Hezbollah contre le pouvoir s'étend, violents affrontements à Beyrouth ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/11/au-liban-le-hezbollah-manifeste-contre-le-pouvoir-hors-de-ses-bastions_6820707_3210.html | https://www.rfi.fr/fr/moyen-orient/20261213-liban-la-mobilisation-du-hezbollah-contre-le-pouvoir-s-%C3%A9tend-violents-affrontements-%C3%A0-beyrouth | https://www.iris-france.org/les-manifestations-du-hezbollah-mettent-a-lepreuve-letat-libanais/ | https://news.un.org/feed/view/en/story/2026/12/1168991. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-13 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : Daily Maverick, IRIS, Le Monde, Nations unies, RFI. Pays : FR, INT, ZA. Registre de veille : geopolitique. Score de priorité 84/100 (rang 22). Titre d'origine : « Liban: la mobilisation du Hezbollah contre le pouvoir s'étend, violents affrontements à Beyrouth ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/11/au-liban-le-hezbollah-manifeste-contre-le-pouvoir-hors-de-ses-bastions_6820707_3210.html | https://www.rfi.fr/fr/moyen-orient/20261213-liban-la-mobilisation-du-hezbollah-contre-le-pouvoir-s-%C3%A9tend-violents-affrontements-%C3%A0-beyrouth | https://www.iris-france.org/les-manifestations-du-hezbollah-mettent-a-lepreuve-letat-libanais/ | https://news.un.org/feed/view/en/story/2026/12/1168991. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-28 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-13",
           "publie_le": null,
@@ -5349,7 +5612,7 @@
           "question": "La candidature de Lana Nusseibeh au poste de secrétaire général de l'ONU peut-elle aboutir d'ici fin 2027, malgré les controverses sur le rôle des Émirats arabes unis dans la guerre au Soudan ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Lana Nusseibeh, diplomate émiratie, est candidate pour succéder à António Guterres au poste de secrétaire général de l'ONU. Les Émirats arabes unis sont impliqués dans la guerre au Soudan, où ils sont accusés de soutenir les Forces de soutien rapide (RSF) dans le conflit qui a débuté en avril 2023. Des articles de Jacobin et Libération critiquent Nusseibeh pour avoir blanchi des crimes de guerre. La campagne pour le poste de secrétaire général se déroule dans un contexte de tensions géopolitiques, avec des échéances électorales à l'ONU en 2027.",
           "rationnel": "La question : la candidature de Lana Nusseibeh au poste de secrétaire général de l'ONU peut-elle aboutir d'ici fin 2027, malgré les controverses sur le rôle des Émirats arabes unis dans la guerre au Soudan ? L'issue est ouverte car Nusseibeh bénéficie du soutien des Émirats et d'une campagne active, mais son bilan en matière de droits humains et le rôle des Émirats dans le conflit soudanais pourraient faire échouer sa candidature face à l'opposition de certains États membres. L'enjeu pour un lecteur français est de comprendre si l'ONU peut maintenir sa crédibilité en nommant une diplomate issue d'un pays accusé de complicité dans des crimes de guerre, ce qui affecte la perception de l'institution multilatérale.",
           "angle": null,
@@ -5387,7 +5650,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-13 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 4 média(s) : Jacobin, Libération, The Diplomat, The Interpreter. Pays : AU, FR, US. Registre de veille : geopolitique. Score de priorité 84/100 (rang 20). Titre d'origine : « ONU : l’ascension de Lana Nusseibeh, candidate controversée au poste de secrétaire générale ». Articles de départ : https://www.liberation.fr/international/moyen-orient/onu-lascension-de-lana-nusseibeh-candidate-controversee-au-poste-de-secretaire-generale-20261210_LS4K634IYBFWPP5S5XAGZ2VIKY/ | https://jacobin.com/2026/12/nusseibeh-un-secretary-general-war-crimes | https://www.lowyinstitute.org/the-interpreter/bougainville-independence-parliament-says-no-marape-says-not-yet | https://thediplomat.com/2026/12/why-was-bougainvilles-bid-for-independence-rejected-by-the-png-parliament/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-13 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 4 média(s) : Jacobin, Libération, The Diplomat, The Interpreter. Pays : AU, FR, US. Registre de veille : geopolitique. Score de priorité 84/100 (rang 20). Titre d'origine : « ONU : l’ascension de Lana Nusseibeh, candidate controversée au poste de secrétaire générale ». Articles de départ : https://www.liberation.fr/international/moyen-orient/onu-lascension-de-lana-nusseibeh-candidate-controversee-au-poste-de-secretaire-generale-20261210_LS4K634IYBFWPP5S5XAGZ2VIKY/ | https://jacobin.com/2026/12/nusseibeh-un-secretary-general-war-crimes | https://www.lowyinstitute.org/the-interpreter/bougainville-independence-parliament-says-no-marape-says-not-yet | https://thediplomat.com/2026/12/why-was-bougainvilles-bid-for-independence-rejected-by-the-png-parliament/. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-28 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-13",
           "publie_le": null,
@@ -5401,7 +5664,7 @@
           "question": "La fusillade dans un centre islamique de Milwaukee va-t-elle conduire à une augmentation des violences antimusulmanes aux États-Unis d'ici 2027, ou les autorités parviendront-elles à les endiguer ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 11 décembre 2026, un homme de 19 ans portant un gilet pare-balles avec une croix gammée a ouvert le feu devant un centre islamique à Milwaukee, tuant une personne et en blessant une autre. Il a été abattu par un témoin armé. La police enquête sur un motif de haine antimusulmane.",
           "rationnel": "La question : la fusillade dans un centre islamique de Milwaukee va-t-elle conduire à une augmentation des violences antimusulmanes aux États-Unis d'ici 2027, ou les autorités parviendront-elles à les endiguer ? L'issue est ouverte car l'attaque, perpétrée par un homme arborant une croix gammée, a fait un mort et un blessé, et le tireur a été abattu. L'enjeu pour un lecteur français est la montée des extrémismes et la sécurité des communautés.",
           "angle": null,
@@ -5441,7 +5704,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-13 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 9 média(s) : BBC, France Info, Haaretz, Le Monde, Libération, Mediapart, RTS, The Globe and Mail. Pays : CA, CH, FR, GB, IL, IN. Registre de veille : geopolitique. Score de priorité 80/100 (rang 27). Titre d'origine : « Etats-Unis : un tireur a fait un mort et un blessé dans un centre islamique de Milwaukee ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/12/etats-unis-deux-morts-et-un-blesse-dans-une-fusillade-au-centre-islamique-de-milwaukee_6820807_3210.html | https://www.liberation.fr/international/amerique/etats-unis-une-fusillade-dans-un-centre-islamique-fait-au-moins-un-mort-dans-le-wisconsin-20261211_QEXT3UHYFJCTBJMCBONEMCA4XM/ | https://www.franceinfo.fr/replay-jt/france-2/20-heures/un-gilet-pare-balles-avec-une-croix-gammee-un-tireur-fait-un-mort-devant-une-mosquee-aux-etats-unis-avant-d-etre-abattu_8327049.html#xtor=RSS-3-%5Bmonde%5D | https://www.mediapart.fr/journal/international/121226/aux-etats-unis-un-tireur-fait-un-mort-et-un-blesse-dans-un-centre-islamique. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-13 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 9 média(s) : BBC, France Info, Haaretz, Le Monde, Libération, Mediapart, RTS, The Globe and Mail. Pays : CA, CH, FR, GB, IL, IN. Registre de veille : geopolitique. Score de priorité 80/100 (rang 27). Titre d'origine : « Etats-Unis : un tireur a fait un mort et un blessé dans un centre islamique de Milwaukee ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/12/etats-unis-deux-morts-et-un-blesse-dans-une-fusillade-au-centre-islamique-de-milwaukee_6820807_3210.html | https://www.liberation.fr/international/amerique/etats-unis-une-fusillade-dans-un-centre-islamique-fait-au-moins-un-mort-dans-le-wisconsin-20261211_QEXT3UHYFJCTBJMCBONEMCA4XM/ | https://www.franceinfo.fr/replay-jt/france-2/20-heures/un-gilet-pare-balles-avec-une-croix-gammee-un-tireur-fait-un-mort-devant-une-mosquee-aux-etats-unis-avant-d-etre-abattu_8327049.html#xtor=RSS-3-%5Bmonde%5D | https://www.mediapart.fr/journal/international/121226/aux-etats-unis-un-tireur-fait-un-mort-et-un-blesse-dans-un-centre-islamique. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-28 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-13",
           "publie_le": null,
@@ -5455,7 +5718,7 @@
           "question": "L'enquête sur l'explosion de l'usine d'explosifs en Serbie va-t-elle conclure à un sabotage d'ici 2027, et cela va-t-il déstabiliser les relations de la Serbie avec ses voisins ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 12 décembre 2026, une série d'explosions dans une usine d'explosifs à Baric, près de Belgrade, a tué au moins 11 personnes et blessé plus de 1 700. Le Premier ministre par intérim Djuro Macut a déclaré trois jours de deuil. Les autorités enquêtent sur toutes les causes possibles, y compris le sabotage.",
           "rationnel": "La question : l'enquête sur l'explosion de l'usine d'explosifs en Serbie va-t-elle conclure à un sabotage d'ici 2027, et cela va-t-il déstabiliser les relations de la Serbie avec ses voisins ? L'issue est ouverte car les autorités n'ont pas exclu un sabotage, et les conséquences politiques pourraient être importantes. L'enjeu pour un lecteur français est la sécurité en Europe et la stabilité des Balkans.",
           "angle": null,
@@ -5495,7 +5758,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-13 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 17 média(s) : BBC, Dawn, Deutsche Welle, Euractiv, Euronews, Hindustan Times, Japan Times, Kyiv Independent. Pays : CA, DE, EU, GB, IN, JP, PK, UA, US. Registre de veille : geopolitique. Score de priorité 80/100 (rang 25). Titre d'origine : « 11 killed, over 1,600 injured in huge blast at Serbian explosives factory ». Articles de départ : https://www.euronews.com/2026/12/12/major-explosion-in-serbia-hundreds-injured-village-evacuated | https://www.bbc.co.uk/news/articles/c6vg2xje8mz2o?at_medium=RSS&at_campaign=rss | https://www.bbc.co.uk/news/articles/c6vg2xje8mz2o?at_medium=RSS&at_campaign=rss | https://www.theguardian.com/world/live/2026/dec/12/serbia-explosvies-factory-blast-belgrade-baric-explosion-latest-news-updates. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-13 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 17 média(s) : BBC, Dawn, Deutsche Welle, Euractiv, Euronews, Hindustan Times, Japan Times, Kyiv Independent. Pays : CA, DE, EU, GB, IN, JP, PK, UA, US. Registre de veille : geopolitique. Score de priorité 80/100 (rang 25). Titre d'origine : « 11 killed, over 1,600 injured in huge blast at Serbian explosives factory ». Articles de départ : https://www.euronews.com/2026/12/12/major-explosion-in-serbia-hundreds-injured-village-evacuated | https://www.bbc.co.uk/news/articles/c6vg2xje8mz2o?at_medium=RSS&at_campaign=rss | https://www.bbc.co.uk/news/articles/c6vg2xje8mz2o?at_medium=RSS&at_campaign=rss | https://www.theguardian.com/world/live/2026/dec/12/serbia-explosvies-factory-blast-belgrade-baric-explosion-latest-news-updates. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-28 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-13",
           "publie_le": null,
@@ -5509,7 +5772,7 @@
           "question": "La déclaration du vice-président américain J.D. Vance sur la fin du globalisme va-t-elle conduire à un protectionnisme accru des États-Unis d'ici 2027, ou les partenaires commerciaux parviendront-ils à maintenir la coopération ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le vice-président américain J.D. Vance a déclaré le 12 décembre 2026 lors du G20 que 'l'ère du globalisme est finie', avertissant les dirigeants d'entreprises que délocaliser des emplois n'est plus une efficacité mais un risque. Il a appelé à des politiques favorisant les travailleurs américains. La déclaration intervient alors que le Sénat américain a adopté un projet de loi pour éviter un shutdown.",
           "rationnel": "La question : la déclaration du vice-président américain J.D. Vance sur la fin du globalisme va-t-elle conduire à un protectionnisme accru des États-Unis d'ici 2027, ou les partenaires commerciaux parviendront-ils à maintenir la coopération ? L'issue est ouverte car Vance a clairement annoncé un changement de cap, mais les réactions des autres pays et des entreprises restent à voir. L'enjeu pour un lecteur français est l'impact sur les exportations européennes et la stabilité économique mondiale.",
           "angle": null,
@@ -5548,7 +5811,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-13 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 10 média(s) : Axios, BBC, Dawn, Hindustan Times, Japan Times, RTE, South China Morning Post, Straits Times. Pays : CA, GB, HK, IE, IN, JP, PK, SG, US. Registre de veille : geopolitique. Score de priorité 80/100 (rang 23). Titre d'origine : « Vance tells U.S. executives at G20 ‘era of globalism is over’ ». Articles de départ : https://www.scmp.com/news/us/politics/article/3377859/globalism-over-vance-says-vice-president-sets-tone-us-hosting-g20 | https://www.japantimes.co.jp/news/2026/12/13/world/politics/vance-us-executives-g20-globalism/ | https://www.straitstimes.com/world/united-states/era-of-globalism-is-over-vance-to-tell-ceos-ahead-of-g20 | https://www.thehindu.com/news/international/vance-tells-us-executives-at-g20-era-of-globalism-is-over/article71809900.ece. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-13 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 10 média(s) : Axios, BBC, Dawn, Hindustan Times, Japan Times, RTE, South China Morning Post, Straits Times. Pays : CA, GB, HK, IE, IN, JP, PK, SG, US. Registre de veille : geopolitique. Score de priorité 80/100 (rang 23). Titre d'origine : « Vance tells U.S. executives at G20 ‘era of globalism is over’ ». Articles de départ : https://www.scmp.com/news/us/politics/article/3377859/globalism-over-vance-says-vice-president-sets-tone-us-hosting-g20 | https://www.japantimes.co.jp/news/2026/12/13/world/politics/vance-us-executives-g20-globalism/ | https://www.straitstimes.com/world/united-states/era-of-globalism-is-over-vance-to-tell-ceos-ahead-of-g20 | https://www.thehindu.com/news/international/vance-tells-us-executives-at-g20-era-of-globalism-is-over/article71809900.ece. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-28 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-13",
           "publie_le": null,
@@ -5562,7 +5825,7 @@
           "question": "La culture d'opium au Myanmar, qui a atteint 58 100 hectares en 2026, son plus haut niveau depuis 2003, va-t-elle continuer à financer les conflits armés et aggraver la crise humanitaire d'ici 2028 ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Selon un rapport des Nations Unies publié en décembre 2026, les cultures de pavot à opium au Myanmar ont progressé de 9 % en un an, atteignant 58 100 hectares, leur plus haut niveau depuis 2003. La culture dans l'État Shan du Nord a augmenté de 48 %. L'ONU souligne que l'achat de nourriture est la principale raison invoquée par les agriculteurs. L'intensification du conflit depuis le coup d'État de 2021 pousse les familles vers l'économie de l'opium.",
           "rationnel": "La question : la culture d'opium au Myanmar, qui a atteint 58 100 hectares en 2026, son plus haut niveau depuis 2003, va-t-elle continuer à financer les conflits armés et aggraver la crise humanitaire d'ici 2028 ? L'issue est ouverte car l'augmentation de 9 % en un an est liée à l'intensification de la guerre civile depuis le coup d'État de 2021, et les mesures de contrôle international (ONU) sont limitées. Pour un lecteur français, cela a des implications sur le trafic de drogue en Europe et la stabilité régionale.",
           "angle": null,
@@ -5602,7 +5865,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-13 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : France 24, Le Monde, Les Jours, Nations unies, The Diplomat. Pays : FR, INT, US. Registre de veille : geopolitique. Score de priorité 91/100 (rang 12). Titre d'origine : « Myanmar : les cultures d’opium explosent sur fond de guerre ». Articles de départ : https://news.un.org/feed/view/fr/story/2026/12/1159989 | https://news.un.org/feed/view/en/story/2026/12/1168973 | https://thediplomat.com/2026/12/opium-poppy-cultivation-in-myanmar-surges-to-21-year-high-un-says/ | https://www.lemonde.fr/international/article/2026/12/12/guerre-en-ukraine-a-zaporijia-ou-le-bourdonnement-mortel-des-drones-va-croissant-on-comprend-a-quel-point-les-russes-veulent-nous-detruire_6821106_3210.html. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-13 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : France 24, Le Monde, Les Jours, Nations unies, The Diplomat. Pays : FR, INT, US. Registre de veille : geopolitique. Score de priorité 91/100 (rang 12). Titre d'origine : « Myanmar : les cultures d’opium explosent sur fond de guerre ». Articles de départ : https://news.un.org/feed/view/fr/story/2026/12/1159989 | https://news.un.org/feed/view/en/story/2026/12/1168973 | https://thediplomat.com/2026/12/opium-poppy-cultivation-in-myanmar-surges-to-21-year-high-un-says/ | https://www.lemonde.fr/international/article/2026/12/12/guerre-en-ukraine-a-zaporijia-ou-le-bourdonnement-mortel-des-drones-va-croissant-on-comprend-a-quel-point-les-russes-veulent-nous-detruire_6821106_3210.html. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-28 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-13",
           "publie_le": null,
@@ -9872,7 +10135,7 @@
           "question": "La nomination de l'archevêque de Paris comme cardinal par le pape Léon XIV va-t-elle renforcer l'influence de l'Église de France au Vatican, ou rester une décision symbolique sans conséquence majeure ?",
           "tag": "Actu. française",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le pape Léon XIV a annoncé le 13 décembre 2026 la nomination de sept nouveaux cardinaux, dont l'archevêque de Paris, pour la première fois depuis son élection en mai 2025. La cérémonie d'installation aura lieu le 22 février 2027. Tous les nouveaux cardinaux sont en âge de voter lors d'un futur conclave.",
           "rationnel": "La question : la nomination de l'archevêque de Paris comme cardinal par le pape Léon XIV va-t-elle renforcer l'influence de l'Église de France au Vatican, ou rester une décision symbolique sans conséquence majeure ? L'issue est ouverte car les sept nouveaux cardinaux, tous jeunes, pourraient peser dans un futur conclave, mais leur influence dépendra des alliances. L'enjeu pour un lecteur français est de savoir si cette nomination change le poids de la France dans l'Église catholique.",
           "angle": null,
@@ -9912,7 +10175,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-13 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 11 média(s) : 20 Minutes, BFM TV, Deutsche Welle, France 24, France Info, Le Monde, RFI, South China Morning Post. Pays : CA, DE, FR, HK, IN, SG. Registre de veille : france. Score de priorité 80/100 (rang 11). Titre d'origine : « \"Une profonde reconnaissance\": l'archevêque de Paris \"surpris\" d'être nommé cardinal par le pape Léon XIV ». Articles de départ : https://www.dw.com/en/pope-leo-xiv-appoints-7-new-cardinals-in-first-papal-picks/a-80212320?maca=en-rss-en-all-1573-rdf | https://www.scmp.com/news/world/europe/article/3377904/pope-leo-appoint-first-7-cardinals-his-papacy-including-new-york-archbishop | https://www.straitstimes.com/world/europe/pope-leo-to-appoint-first-seven-cardinals-of-his-papacy-including-new-york-archbishop | https://www.thehindu.com/news/international/pope-leo-xiv-announces-his-first-new-cardinals-adding-7-new-princes-of-the-church/article71810970.ece. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-13 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 11 média(s) : 20 Minutes, BFM TV, Deutsche Welle, France 24, France Info, Le Monde, RFI, South China Morning Post. Pays : CA, DE, FR, HK, IN, SG. Registre de veille : france. Score de priorité 80/100 (rang 11). Titre d'origine : « \"Une profonde reconnaissance\": l'archevêque de Paris \"surpris\" d'être nommé cardinal par le pape Léon XIV ». Articles de départ : https://www.dw.com/en/pope-leo-xiv-appoints-7-new-cardinals-in-first-papal-picks/a-80212320?maca=en-rss-en-all-1573-rdf | https://www.scmp.com/news/world/europe/article/3377904/pope-leo-appoint-first-7-cardinals-his-papacy-including-new-york-archbishop | https://www.straitstimes.com/world/europe/pope-leo-to-appoint-first-seven-cardinals-of-his-papacy-including-new-york-archbishop | https://www.thehindu.com/news/international/pope-leo-xiv-announces-his-first-new-cardinals-adding-7-new-princes-of-the-church/article71810970.ece. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-28 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-13",
           "publie_le": null,
@@ -9926,7 +10189,7 @@
           "question": "Le ralliement des Écologistes à Jean-Luc Mélenchon, approuvé à 67 % par les militants le 13 décembre 2026, peut-il créer une dynamique suffisante pour porter la gauche au second tour de la présidentielle de 2027, ou va-t-il se heurter à des divisions internes et à un rejet des électeurs modérés ?",
           "tag": "Actu. française",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 13 décembre 2026, les militants des Écologistes (ex-EELV) approuvent à 67 % l'accord de coalition conclu le 30 novembre avec La France insoumise. Cet accord prévoit l'abandon de la candidature autonome de Marine Tondelier à la présidentielle de 2027 au profit du soutien à Jean-Luc Mélenchon. Jean-Luc Mélenchon salue un « formidable encouragement » et un possible « chemin de victoire ». Marine Tondelier était favorable à l'approbation.",
           "rationnel": "La question : le ralliement des Écologistes à Jean-Luc Mélenchon, approuvé à 67 % par les militants le 13 décembre 2026, peut-il créer une dynamique suffisante pour porter la gauche au second tour de la présidentielle de 2027, ou va-t-il se heurter à des divisions internes et à un rejet des électeurs modérés ? L'issue est ouverte car l'accord de coalition, conclu le 30 novembre 2026, abandonne la candidature autonome de Marine Tondelier au profit du soutien à Mélenchon. Les forces en présence : d'un côté, une base militante qui valide l'union (67 %), de l'autre des voix critiques au sein d'EELV et de LFI, et un électorat de centre-gauche qui pourrait se détourner. L'enjeu pour un lecteur français est de savoir si cette alliance peut réellement concurrencer le RN et la droite modérée, ou si elle fragilise la gauche en l'identifiant à une figure clivante.",
           "angle": null,
@@ -9965,7 +10228,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-13 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 8 média(s) : France 24, France Info, L'Express, La Libre, Le Monde, Le Nouvel Obs, RTBF, RTS. Pays : BE, CH, FR. Registre de veille : france. Score de priorité 64/100 (rang 52). Titre d'origine : « Les militants des Ecologistes approuvent à 67% le ralliement à Jean-Luc Mélenchon pour la présidentielle ». Articles de départ : https://www.franceinfo.fr/elections/direct-presidentielle-2027-les-militants-ecologistes-votent-pour-ou-contre-l-accord-de-coalition-et-le-soutien-a-jean-luc-melenchon_8327415.html#xtor=RSS-3-[lestitres] | https://www.france24.com/fr/france/20261213-pr%C3%A9sidentielle-2027-les-%C3%A9cologistes-choisissent-67-soutenir-jean-luc-m%C3%A9lenchon-abandon-marine-tondelier | https://www.lexpress.fr/politique/eelv/presidentielle-2027-les-adherents-ecologistes-approuvent-le-ralliement-a-jean-luc-melenchon-YMFPZVRVHJAN5MEBABSQUQA5OY/ | https://www.nouvelobs.com/politique/20261213.OBS220035/les-militants-ecologistes-approuvent-a-67-le-ralliement-a-melenchon-tondelier-retire-sa-candidature.html. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-13 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 8 média(s) : France 24, France Info, L'Express, La Libre, Le Monde, Le Nouvel Obs, RTBF, RTS. Pays : BE, CH, FR. Registre de veille : france. Score de priorité 64/100 (rang 52). Titre d'origine : « Les militants des Ecologistes approuvent à 67% le ralliement à Jean-Luc Mélenchon pour la présidentielle ». Articles de départ : https://www.franceinfo.fr/elections/direct-presidentielle-2027-les-militants-ecologistes-votent-pour-ou-contre-l-accord-de-coalition-et-le-soutien-a-jean-luc-melenchon_8327415.html#xtor=RSS-3-[lestitres] | https://www.france24.com/fr/france/20261213-pr%C3%A9sidentielle-2027-les-%C3%A9cologistes-choisissent-67-soutenir-jean-luc-m%C3%A9lenchon-abandon-marine-tondelier | https://www.lexpress.fr/politique/eelv/presidentielle-2027-les-adherents-ecologistes-approuvent-le-ralliement-a-jean-luc-melenchon-YMFPZVRVHJAN5MEBABSQUQA5OY/ | https://www.nouvelobs.com/politique/20261213.OBS220035/les-militants-ecologistes-approuvent-a-67-le-ralliement-a-melenchon-tondelier-retire-sa-candidature.html. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-28 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-13",
           "publie_le": null,
@@ -9979,7 +10242,7 @@
           "question": "La Belgique parviendra-t-elle à former un nouveau gouvernement et à adopter un budget avant la fin de l'année 2027, ou restera-t-elle en crise politique prolongée ?",
           "tag": "Actu. française",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le Premier ministre belge Bart De Wever a démissionné le 13 décembre 2026 après l'échec des négociations budgétaires au sein de sa coalition de cinq partis. Le roi Philippe a accepté sa démission et a chargé le gouvernement de continuer à expédier les affaires courantes. Les négociations ont duré plus d'un an sans parvenir à un accord sur des économies budgétaires.",
           "rationnel": "La question : la Belgique parviendra-t-elle à former un nouveau gouvernement et à adopter un budget avant la fin de l'année 2027, ou restera-t-elle en crise politique prolongée ? L'issue est ouverte car le Premier ministre Bart De Wever a démissionné après l'échec des négociations budgétaires, et le roi a accepté sa démission, laissant le gouvernement en affaires courantes. Les forces en présence incluent une coalition de cinq partis qui n'a pas réussi à s'entendre sur des économies, et l'incertitude sur la capacité à former une nouvelle coalition. L'enjeu pour un lecteur français est la stabilité politique d'un voisin et partenaire européen majeur, avec des implications pour l'UE.",
           "angle": null,
@@ -10018,7 +10281,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-13 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 20 média(s) : BBC, Challenges, Courrier international, Deutsche Welle, Euractiv, Euronews, France 24, France Info. Pays : CA, CH, DE, EU, FR, GB, HK, IN, UA, US. Registre de veille : france. Score de priorité 86/100 (rang 17). Titre d'origine : « La première réaction du Premier ministre belge poussé à la démission à cause du budget ». Articles de départ : https://www.bbc.co.uk/news/articles/c9772g3v4ng6o?at_medium=RSS&at_campaign=rss | https://www.theguardian.com/world/2026/dec/12/belgium-government-resigns-failure-agree-cost-cutting-budget | https://www.nytimes.com/2026/12/12/world/europe/belgium-prime-minister-bart-de-dewever-resigns.html | https://www.dw.com/en/belgium-prime-minister-bart-de-wever-resigns-over-budget-impasse/a-80209316?maca=en-rss-en-all-1573-rdf. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-13 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 20 média(s) : BBC, Challenges, Courrier international, Deutsche Welle, Euractiv, Euronews, France 24, France Info. Pays : CA, CH, DE, EU, FR, GB, HK, IN, UA, US. Registre de veille : france. Score de priorité 86/100 (rang 17). Titre d'origine : « La première réaction du Premier ministre belge poussé à la démission à cause du budget ». Articles de départ : https://www.bbc.co.uk/news/articles/c9772g3v4ng6o?at_medium=RSS&at_campaign=rss | https://www.theguardian.com/world/2026/dec/12/belgium-government-resigns-failure-agree-cost-cutting-budget | https://www.nytimes.com/2026/12/12/world/europe/belgium-prime-minister-bart-de-dewever-resigns.html | https://www.dw.com/en/belgium-prime-minister-bart-de-wever-resigns-over-budget-impasse/a-80209316?maca=en-rss-en-all-1573-rdf. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-28 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-13",
           "publie_le": null,
@@ -16254,7 +16517,7 @@
           "question": "L'accord de libre-échange Canada-Inde, qui élimine les droits de douane sur 95 % du commerce bilatéral, va-t-il doper les échanges et la réconciliation diplomatique d'ici 2027 ?",
           "tag": "Économie & finance",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 13 décembre 2026, le Premier ministre canadien Mark Carney a reçu son homologue indien Narendra Modi à Ottawa pour signer un accord de libre-échange. Les négociations ont abouti à la suppression ou à la réduction des droits de douane sur 95 % du commerce bilatéral. Les relations entre les deux pays s'étaient détériorées en 2023 lorsque le Canada avait accusé l'Inde d'avoir orchestré le meurtre d'un séparatiste sikh sur son sol. L'accord intervient alors que les négociations commerciales avec les États-Unis sous Donald Trump restent tendues.",
           "rationnel": "La question : l'accord de libre-échange Canada-Inde, qui élimine les droits de douane sur 95 % du commerce bilatéral, va-t-il doper les échanges et la réconciliation diplomatique d'ici 2027 ? L'issue est ouverte car l'accord, signé après une grave crise diplomatique en 2023, doit encore être ratifié et mis en œuvre ; les tensions commerciales avec les États-Unis sous Trump pourraient influencer son application ; l'Inde cherche à diversifier ses partenaires, mais des obstacles internes (protectionnisme, sensibilités politiques) subsistent. Pour un lecteur français, cet accord pourrait redessiner les flux commerciaux mondiaux et affecter les relations de l'UE avec l'Inde et le Canada.",
           "angle": null,
@@ -16286,7 +16549,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-13 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 9 média(s) : BBC, Foreign Policy, Japan Times, Le Devoir, Le Monde, RTS, Radio-Canada, The Hindu. Pays : CA, CH, FR, GB, IN, JP, US. Registre de veille : economie. Score de priorité 100/100 (rang 3). Titre d'origine : « Le Canada et l’Inde ont conclu les négociations sur un accord de libre-échange ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/12/mark-carney-recoit-narendra-modi-pour-parachever-la-reconciliation-entre-le-canada-et-l-inde-apres-une-grave-crise-diplomatique_6821132_3210.html | https://foreignpolicy.com/2026/12/09/modi-canada-visit-carney-g20-diplomacy-trade/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-13 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 9 média(s) : BBC, Foreign Policy, Japan Times, Le Devoir, Le Monde, RTS, Radio-Canada, The Hindu. Pays : CA, CH, FR, GB, IN, JP, US. Registre de veille : economie. Score de priorité 100/100 (rang 3). Titre d'origine : « Le Canada et l’Inde ont conclu les négociations sur un accord de libre-échange ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/12/mark-carney-recoit-narendra-modi-pour-parachever-la-reconciliation-entre-le-canada-et-l-inde-apres-une-grave-crise-diplomatique_6821132_3210.html | https://foreignpolicy.com/2026/12/09/modi-canada-visit-carney-g20-diplomacy-trade/. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-28 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-13",
           "publie_le": null,
