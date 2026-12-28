@@ -30,6 +30,13 @@ class T(unittest.TestCase):
         self.assertEqual(f("Puces IA : les États-Unis bloquent la Chine", "La nouvelle loi américaine parviendra-t-elle à priver la Chine des puces d'IA de pointe d'ici fin 2027 ?"), "")
         self.assertEqual(f("Tchad : Boko Haram tue 56 soldats, le Sahel s'embrase-t-il ?", "L'armée tchadienne contiendra-t-elle les attaques de Boko Haram dans la région du lac Tchad d'ici fin 2027 ?"), "")
 
+    def test_bandeau_d_ouverture_toujours_present(self):
+        bloc = '<div class="enjeu-box">\n  <p class="enjeu-lead">Accroche.</p>\n  <p class="enjeu-text">Le contexte en bref. La suite. La fin.</p>\n</div>'
+        neuf = ej.ouverture_de_contexte(bloc)
+        self.assertIn('<p class="enjeu-lead">Le contexte en bref.</p>', neuf)
+        self.assertIn('<p class="enjeu-text">La suite. La fin.</p>', neuf)
+        self.assertNotIn("Accroche", neuf)
+
 
 if __name__ == "__main__":
     unittest.main()

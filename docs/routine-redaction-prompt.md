@@ -387,7 +387,7 @@ réseaux : jamais une paraphrase du titre, jamais « soulève la question de… 
 total avec `lead`. Elle pose le contexte avant les faits du jour, pour quelqu'un qui n'a rien suivi : qui sont
 les acteurs, depuis quand et pourquoi le sujet existe, ce qui a mené à la situation actuelle. Si le sujet ne
 change rien au quotidien des gens, dire quel est alors l'enjeu. Des faits et des dates, jamais « dans un
-contexte de tensions ». Elle ne raconte pas l'événement du jour : c'est le rôle du premier paragraphe de `dek`.
+contexte de tensions ». Sa première phrase, 20 mots au plus, peut s'afficher en grand : elle dit l'essentiel du contexte et se comprend seule. Elle ne raconte pas l'événement du jour : c'est le rôle du premier paragraphe de `dek`.
 Aucun terme technique non expliqué, aucun sigle. Il ne répète pas le
 premier paragraphe du `dek` : il le prépare. Ne jamais y affirmer plus
 que le brief (`a_ne_pas_affirmer` reste valable).
