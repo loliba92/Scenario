@@ -291,3 +291,5 @@ Total OpenRouter du jour : 1,19 $. L'actualité et les réseaux, cinq passages :
 Le reste, environ 0,50 $ : surtout les essais et corrections demandés en conversation, et quelques appels qui ne notaient pas leur coût (photos, voix, images).
 Décision du propriétaire : Claude, sur son forfait, relit l'édition (`docs/relecture-edition.md`) et écrit les textes demandés en conversation ; le reste demeure sur OpenRouter.
 Tous les appels sauf la voix du podcast notent désormais leur coût ; comparer leur somme à `usage_daily` (`/api/v1/key`).
+
+Secours de la relecture (`relecture_claude.py`, `MODELE_SECOURS`) : `google/gemini-3.7-flash`, seulement si le jeton du forfait est refusé ou si le forfait est trop entamé.

@@ -2,12 +2,13 @@
 """Relecture de l'édition de demain par Claude depuis GitHub, sur le forfait du propriétaire (28 décembre 2026).
 
 Claude reçoit le texte et les articles cités, et rend une liste de corrections. Il n'a ni fichier, ni commande : seulement la recherche web.
+Jeton refusé, panne ou forfait trop entamé : la même relecture passe par OpenRouter (Gemini), sans recherche web.
 C'est ce programme qui applique les corrections, dans des limites strictes (`appliquer`), puis reconstruit l'aperçu.
 Le dépôt est public : le pourcentage restant du forfait n'est jamais écrit dans le journal.
 
     CLAUDE_CODE_OAUTH_TOKEN=… python3 scripts/edition/relecture_claude.py [--date 2026-12-30] [--essai]
 
-Codes de sortie : 0 = terminé (corrigé, rien à corriger ou forfait à préserver), 1 = panne."""
+Codes de sortie : 0 = terminé (corrigé ou rien à corriger), 1 = Claude et le secours en panne."""
 from __future__ import annotations
 
 import argparse
@@ -20,13 +21,20 @@ import re
 import subprocess
 import sys
 import tempfile
+import urllib.request
 from pathlib import Path
 
 import pedagogie
+import point_focal
 import relecture_edition as dossier
 
 ROOT = Path(__file__).resolve().parents[2]
 MODELE, MODELE_SONDE = "opus", "haiku"
+MODELE_SECOURS = "google/gemini-3.7-flash"            # par OpenRouter : jeton refusé, panne ou forfait à préserver (choix du propriétaire)
+SANS_RECHERCHE = """
+RÈGLE QUI L'EMPORTE SUR LES PRÉCÉDENTES : tu n'as pas de recherche web, et certains articles sont illisibles. Un fait absent du dossier peut donc être vrai :
+ne le corrige pas, ne le retire pas, écris-le dans « a_signaler ». Corrige seulement ce qu'une phrase du dossier contredit (cite-la dans « raison »),
+une exagération ou une attribution manquante."""
 CORRECTIONS_MAX = 15
 # Seuls ces champs se corrigent : la réponse, les pourcentages et la question restent ceux de l'édition (une incohérence se signale).
 INTOUCHABLES = re.compile(r"^(question_text|reponse\.(mot|pct)|meta\b.*|sources.*)$|(\.|^)(pct|slug|kind|score|url|href|france_impact|gauge_word|date)$")
@@ -86,6 +94,49 @@ def claude(texte: str, modele: str, *options: str, delai: int = 900) -> list[dic
     return sortie
 
 
+def secours(consigne: str) -> dict:
+    """La même relecture par OpenRouter (environ 3 centimes), sans recherche web."""
+    corps = {"model": MODELE_SECOURS, "temperature": 0, "max_tokens": 12000, "reasoning": {"effort": "low"}, "messages": [{"role": "user", "content": consigne}],
+             "response_format": {"type": "json_schema", "json_schema": {"name": "relecture", "schema": SCHEMA}}}
+    req = urllib.request.Request(point_focal.URL_API, data=json.dumps(corps).encode(), headers={
+        "Content-Type": "application/json", "Authorization": f"Bearer {os.environ.get('OPENROUTER_API_KEY', '')}"})
+    with urllib.request.urlopen(req, timeout=240) as r:
+        rep = json.load(r)
+    point_focal.noter_cout(rep, MODELE_SECOURS)
+    avis = json.loads(rep["choices"][0]["message"]["content"])
+    return {"sujet_depasse": avis.get("sujet_depasse") or "", "corrections": [c for c in avis.get("corrections") or [] if {"chemin", "ancien", "nouveau", "raison"} <= set(c)],
+            "a_signaler": avis.get("a_signaler") or []}
+
+
+def par_claude(consigne: str, maintenant: dt.datetime) -> tuple[dict | None, str, bool]:
+    """(avis, raison du passage au secours, le propriétaire doit-il agir ?)."""
+    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
+        return None, "le jeton Claude est absent", True
+    try:
+        avant = fenetres(claude("Réponds seulement : OK", MODELE_SONDE, "--tools", "", delai=120))
+    except (RuntimeError, OSError, subprocess.TimeoutExpired) as err:
+        print(f"::warning::{str(err)[:300]}")
+        perime = bool(re.search(r"auth|token|401|expired|login", str(err), re.I))
+        return None, "le jeton Claude est refusé ou expiré, à refaire avec « claude setup-token »" if perime else "Claude n'a pas répondu", perime
+    print("Jeton accepté par Claude.")
+    if None in avant:
+        return None, "la part restante du forfait est illisible", True
+    if not dossier.peut_relire(*avant, maintenant)[0]:
+        return None, "le forfait est à préserver", False
+    try:
+        ev = claude(consigne, MODELE, "--tools", "WebSearch", "--allowedTools", "WebSearch", "--json-schema", json.dumps(SCHEMA))
+    except (RuntimeError, OSError, subprocess.TimeoutExpired) as err:
+        print(f"::warning::{str(err)[:300]}")
+        return None, "Claude n'a pas terminé la relecture", False
+    apres = (None, None)
+    with contextlib.suppress(RuntimeError, subprocess.TimeoutExpired):      # le chiffre envoyé pendant l'appel date de son début
+        apres = fenetres(claude("Réponds seulement : OK", MODELE_SONDE, "--tools", "", delai=120))
+    if None not in apres:
+        print(f"Part du forfait prise par cette relecture : {apres[0] - avant[0]:.1f} point(s) de la semaine, {apres[1] - avant[1]:.1f} point(s) de la tranche de cinq heures")
+    avis = next(e for e in reversed(ev) if e.get("type") == "result").get("structured_output")
+    return avis, "" if avis else "Claude n'a pas rendu de liste de corrections", False
+
+
 def _acces(contenu, chemin: str):
     """(conteneur, clé) d'une adresse comme « cards.stable.why[0] »."""
     cles = [int(i) if i else c for c, i in re.findall(r"([^.\[\]]+)|\[(\d+)\]", chemin)]
@@ -141,44 +192,25 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", default="")
     ap.add_argument("--essai", action="store_true", help="relit et montre les corrections sans rien modifier")
+    ap.add_argument("--secours", action="store_true", help="passe directement par OpenRouter (essai du secours)")
     a = ap.parse_args()
     maintenant = dt.datetime.now(dossier.PARIS)
     date = a.date or str(maintenant.date() + dt.timedelta(days=1))
-    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
-        print("::error::Le secret CLAUDE_CODE_OAUTH_TOKEN est absent.")
-        return 1
-    try:
-        avant = fenetres(claude("Réponds seulement : OK", MODELE_SONDE, "--tools", "", delai=120))
-    except (RuntimeError, subprocess.TimeoutExpired) as err:
-        print(f"::error::{err}")
-        return 1
-    print("Jeton accepté par Claude.")
-    if None in avant:
-        print("::error::Part restante du forfait illisible : pas de relecture, par prudence.")
-        return 1
-    if not dossier.peut_relire(*avant, maintenant)[0]:
-        print("Forfait à préserver : pas de relecture aujourd'hui, l'édition paraît telle quelle.")
-        return 0
     tampon = io.StringIO()
     with contextlib.redirect_stdout(tampon):
         dossier.main(["--date", date, "--brut"])
     consigne = CONSIGNE.format(jour=maintenant.strftime("%d/%m/%Y"), regle=pedagogie.REGLE_TITRES)
-    try:
-        ev = claude(f"{consigne}\n\n<dossier>\n{tampon.getvalue()}\n</dossier>", MODELE, "--tools", "WebSearch", "--allowedTools", "WebSearch",
-                    "--json-schema", json.dumps(SCHEMA))
-    except (RuntimeError, subprocess.TimeoutExpired) as err:
-        print(f"::error::{str(err)[:300]}")
-        return 1
-    fin = next(e for e in reversed(ev) if e.get("type") == "result")
-    avis = fin.get("structured_output")
+    matiere = f"\n\n<dossier>\n{tampon.getvalue()}\n</dossier>"
+    avis, raison, agir = (None, "essai du secours", False) if a.secours else par_claude(consigne + matiere, maintenant)
     if not avis:
-        print("::error::Réponse de Claude sans liste de corrections.")
-        return 1
-    apres = (None, None)
-    with contextlib.suppress(RuntimeError, subprocess.TimeoutExpired):      # le chiffre envoyé pendant l'appel date de son début
-        apres = fenetres(claude("Réponds seulement : OK", MODELE_SONDE, "--tools", "", delai=120))
-    if None not in apres:
-        print(f"Part du forfait prise par cette relecture : {apres[0] - avant[0]:.1f} point(s) de la semaine, {apres[1] - avant[1]:.1f} point(s) de la tranche de cinq heures")
+        print(f"Relecture par OpenRouter ({MODELE_SECOURS}) : {raison}.")
+        try:
+            avis = secours(consigne + SANS_RECHERCHE + matiere)
+        except Exception as err:  # noqa: BLE001 — l'alerte habituelle prévient, l'édition paraît telle quelle
+            print(f"::error::Secours en panne aussi : {type(err).__name__}")
+            return 1
+        if agir:
+            avis["a_signaler"].insert(0, f"Relecture faite par OpenRouter : {raison}.")
     fichier = ROOT / "editorial-previews" / f"{date}.content.json"
     contenu = json.loads(fichier.read_text(encoding="utf-8"))
     faites, refus = appliquer(contenu, avis["corrections"])
