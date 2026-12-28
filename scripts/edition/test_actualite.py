@@ -1443,6 +1443,17 @@ class DoublonsTest(unittest.TestCase):
         it["titre_fr"] = "Un tout autre titre"
         self.assertEqual(a.classer_nouvelles(d, appel=reponse, journal=muet), 1)
 
+    def test_un_grand_groupe_se_reunit_en_entier_mais_pas_la_reaction_francaise(self):
+        lieux = "port chantier dépôt caserne radar hangar usine".split()
+        f = lambda i, titre, zone: {"id": i, "titre": titre, "titre_fr": titre, "en_clair": "Un fait.", "note": 5, "date": "2026-12-28", "recent": "2026-12-28T08:00:00+00:00",
+                                    "domaine": "politique-institutions", "zone": zone, "classe": 1, "medias": ["A"], "liens": []}
+        items = [f(f"m{n}", f"Frappes américaines Cuba {x}", "international") for n, x in enumerate(lieux)] + [f("macron", "Macron dénonce les frappes américaines à Cuba", "france")]
+        d = {"genere_le": "2026-12-28", "jours": {"2026-12-28": items}}
+        with unittest.mock.patch.object(a, "doublons_evidents", lambda *_, **__: 0):
+            a.regrouper_doublons(d, appel=lambda p: {"groupes": [[i["id"] for i in items]]}, journal=lambda *_: None)
+        self.assertEqual(len([i for i in items if not i.get("doublon_de")]), 2)
+        self.assertNotIn("doublon_de", items[-1])
+
     def test_une_fiche_sans_resume_est_relue_aussi(self):
         j = {"id": "j", "titre": "JOURNAL DE 7H, du samedi 26 décembre", "medias": ["France Culture"], "liens": []}
         h = {"id": "h", "titre": "Nos meilleurs profils de 2026", "titre_fr": "Nos meilleurs profils de 2026", "medias": [], "liens": []}

@@ -173,7 +173,6 @@
     "ancien_relu": "L'ex-première ministre du Bangladesh promet de retenter son ",
     "zone": "international",
     "classe": 1,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -182,7 +181,8 @@
     },
     "theme_v": 3,
     "theme": "Asie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "did-cuba-s-missiles-drones-really-pose-a-threat-to-the-us",
@@ -833,7 +833,9 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "doublon_de": "radomir-sai-i-le-nationaliste-orthodoxe-porte-a-la-presidenc",
+    "depassee": true
    },
    {
     "id": "frappes-americaines-a-cuba-de-melenchon-a-le-pen-en-passant-",
@@ -954,7 +956,8 @@
      "force": 3,
      "importance": 100
     },
-    "etiquette_relue": "71d8232434-international"
+    "etiquette_relue": "71d8232434-international",
+    "doublon_de": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba"
    },
    {
     "id": "trump-says-u-s-strike-on-cuba-targeted-large-accumulation-of",
@@ -1110,7 +1113,8 @@
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "image": "https://www.rollingstone.com/wp-content/uploads/2026/12/GettyImages-2310719485-1.jpg?w=1600&h=900&crop=1",
-    "image_source": "Rolling Stone"
+    "image_source": "Rolling Stone",
+    "doublon_de": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba"
    },
    {
     "id": "etats-unis-trump-refuse-de-signer-les-contr-les-a-l-export-s",
@@ -1199,7 +1203,6 @@
     "ancien_relu": "Trump refuse de signer la loi sur les puces électroniques ma",
     "zone": "international",
     "classe": 1,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -1208,7 +1211,8 @@
     },
     "theme_v": 3,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "suivez-en-direct-la-conference-de-presse-de-donald-trump-apr",
@@ -1280,7 +1284,8 @@
     },
     "theme_v": 3,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "doublon_de": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba"
    },
    {
     "id": "le-quartier-de-little-havana-a-miami-celebre-les-frappes-ame",
@@ -1351,7 +1356,8 @@
     },
     "theme_v": 3,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "doublon_de": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba"
    },
    {
     "id": "singapore-charges-megaspeed-over-transfer-of-servers-with-nv",
@@ -1471,7 +1477,6 @@
     "titre_relu": "5c4fb527f3",
     "zone": "international",
     "classe": 1,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -1480,7 +1485,8 @@
     },
     "theme_v": 3,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "what-did-we-do-to-deserve-this-cubans-fear-what-will-come-ne",
@@ -1535,7 +1541,8 @@
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "image": "https://cassette.sphdigital.com.sg/image/straitstimes/65655876b12f4145abf42e0f22d70aa9f998d5f36a5a9398eb5d01ad996ec043?t=og",
-    "image_source": "Straits Times"
+    "image_source": "Straits Times",
+    "doublon_de": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba"
    },
    {
     "id": "the-year-s-most-popular-moneyist-letter-came-from-a-walmart-",
@@ -1578,7 +1585,6 @@
     "titre_relu": "ddffd7d906",
     "zone": "international",
     "classe": 1,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -1587,7 +1593,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "entre-memoire-nationale-et-querelle-familiale-la-demeure-du-",
@@ -1656,14 +1663,14 @@
     "en_clair": "Le domaine de la Boisserie, à Colombey-les-Deux-Églises, reste la propriété des trois petits-fils de l'ancien président. Le classement met fin à une querelle familiale sur une éventuelle vente.",
     "titre_court": "La maison de Gaulle classée monument historique",
     "ancien_relu": "La maison du général de Gaulle classée monument historique a",
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 20
     },
-    "etiquette_relue": "88a6dc6340-france"
+    "etiquette_relue": "88a6dc6340-france",
+    "climat_ia": true
    },
    {
     "id": "the-athlete-who-made-history-11-seconds-too-late",
@@ -1771,7 +1778,8 @@
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 8
-    }
+    },
+    "doublon_de": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba"
    },
    {
     "id": "raisons-de-securite-ou-volonte-de-renverser-le-regime-pourqu",
@@ -1799,7 +1807,7 @@
     },
     "note": 4,
     "texte_du": "2026-12-28T17:24:46+01:00",
-    "importance": "normale",
+    "importance": "haute",
     "une": false,
     "sans_fait": true,
     "titre_relu": "4096082eab",
@@ -2088,7 +2096,8 @@
     },
     "theme_v": 3,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "doublon_de": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba"
    },
    {
     "id": "les-neuf-theatres-d-interventions-militaires-de-trump",
@@ -2164,7 +2173,8 @@
     },
     "theme_v": 3,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "doublon_de": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba"
    },
    {
     "id": "liban-l-armee-israelienne-bombarde-l-est-du-pays-le-hezbolla",
@@ -2290,7 +2300,6 @@
     "titre_relu": "e453159d14",
     "zone": "international",
     "classe": 1,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -2299,7 +2308,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "loi-du-11-decembre-2026-visant-a-reconna-tre-une-politique-n",
@@ -2349,14 +2359,14 @@
     "classe": 1,
     "importance": "haute",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 8
     },
-    "etiquette_relue": "4bf7d2234a-france"
+    "etiquette_relue": "4bf7d2234a-france",
+    "climat_ia": true
    },
    {
     "id": "scientists-found-the-missing-nutrients-bees-need-boosting-co",
@@ -2406,13 +2416,13 @@
     "image_source": "ScienceDaily",
     "importance": "normale",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "la-france-produit-moins-d-un-tiers-des-medicaments-qu-elle-c",
@@ -2467,13 +2477,13 @@
     "une": false,
     "en_clair": "Malgré les milliards d'euros investis par l'État et les industriels, la relocalisation des médicaments essentiels avance à petits pas et ne donnera des résultats qu'à long terme.",
     "titre_court": "La France produit moins d'un tiers de ses médicaments",
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 8
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "the-year-mathematics-changed-forever",
@@ -2598,7 +2608,6 @@
     "ancien_relu": "Le Premier ministre slovaque rencontre Poutine au Kremlin",
     "zone": "international",
     "classe": 1,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -2607,7 +2616,8 @@
     },
     "theme_v": 3,
     "theme": "Ukraine et Russie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "a-leverkusen-en-allemagne-deux-morts-et-plusieurs-personnes-",
@@ -2812,7 +2822,7 @@
     },
     "note": 5,
     "texte_du": "2026-12-28T16:55:37+00:00",
-    "importance": "normale",
+    "importance": "haute",
     "une": false,
     "titre_fr": "Cuba : l'attaque américaine découle de l'échec des négociations",
     "en_clair": null,
@@ -2925,7 +2935,6 @@
     "titre_relu": "6e0402b29e",
     "zone": "international",
     "classe": 1,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -2934,7 +2943,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "donald-trump-tient-la-sa-nouvelle-bataille-estime-le-general",
@@ -3009,7 +3019,8 @@
     },
     "theme_v": 3,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "doublon_de": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba"
    },
    {
     "id": "broken-ties-missiles-and-threats-nearly-seven-decades-of-hos",
@@ -3184,7 +3195,8 @@
     },
     "theme_v": 3,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "doublon_de": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba"
    },
    {
     "id": "linking-imaging-data-of-lab-grown-3d-tissues-with-their-mech",
@@ -3227,7 +3239,6 @@
     "titre_relu": "29563b88e3",
     "zone": "international",
     "classe": 1,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -3236,7 +3247,8 @@
     },
     "theme_v": 3,
     "theme": "Asie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "new-technology-enables-gut-bacteria-to-record-environmental-",
@@ -3279,7 +3291,6 @@
     "ancien_relu": "Des bactéries intestinales modifiées pour enregistrer leur e",
     "zone": "international",
     "classe": 1,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -3288,7 +3299,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "cryptographie-google-interdit-a-gemini-de-s-attaquer-au-chif",
@@ -3351,7 +3363,6 @@
     "titre_relu": "bcfba84e24",
     "zone": "international",
     "classe": 1,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -3360,7 +3371,8 @@
     },
     "theme_v": 3,
     "theme": "Cybersécurité",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "search-platforms-have-turned-job-hunting-into-a-toxic-game",
@@ -3438,7 +3450,6 @@
     "titre_relu": "87c10d0baf",
     "zone": "international",
     "classe": 1,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -3447,7 +3458,8 @@
     },
     "theme_v": 3,
     "theme": "Asie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "herault-une-fillette-meurt-apres-un-accident-de-manege-a-la-",
@@ -3569,13 +3581,13 @@
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 16
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "presidentielle-2027-l-election-avancee-d-une-semaine-se-tien",
@@ -3745,7 +3757,6 @@
     "titre_relu": "05ca82ea2b",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -3754,7 +3765,8 @@
     },
     "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "iran-russie-mexique-bresil-france-les-reactions-politiques-s",
@@ -3810,7 +3822,8 @@
     "theme_v": 3,
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
-    "etiquette_relue": "287001492f-international"
+    "etiquette_relue": "287001492f-international",
+    "doublon_de": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba"
    },
    {
     "id": "transferts-top-14-un-double-champion-du-monde-a-paris-la-pis",
@@ -3862,7 +3875,6 @@
     "titre_relu": "59f2265324",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -3871,7 +3883,8 @@
     },
     "theme_v": 3,
     "theme": "Autres sports",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "climat_ia": true
    },
    {
     "id": "a-kaliningrad-la-russie-se-dote-d-un-radar-pour-surveiller-l",
@@ -3924,7 +3937,6 @@
     "ancien_relu": "La Russie installe un radar à Kaliningrad capable de surveil",
     "zone": "international",
     "classe": 1,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -3934,7 +3946,8 @@
     "theme_v": 3,
     "theme": "Ukraine et Russie",
     "theme_origine": "modele",
-    "etiquette_relue": "66a089e17d-international"
+    "etiquette_relue": "66a089e17d-international",
+    "climat_ia": true
    },
    {
     "id": "l-ambassadrice-de-cuba-en-france-denonce-l-agression-militai",
@@ -4004,7 +4017,8 @@
     },
     "theme_v": 3,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "doublon_de": "frappes-americaines-a-cuba-emmanuel-macron-deplore-une-actio"
    },
    {
     "id": "risque-d-incendie-alpine-demande-a-pres-de-1-800-fran-ais-de",
@@ -4147,13 +4161,13 @@
     "classe": 1,
     "importance": "normale",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 0
-    }
+    },
+    "climat_ia": true
    },
    {
     "id": "l-ex-premiere-ministre-bangladaise-sheikh-hasina-dit-s-etre-",
@@ -4797,8 +4811,8 @@
     "theme_v": 3,
     "theme": "",
     "theme_origine": "modele",
-    "climat_ia": true,
-    "etiquette_relue": "80b20c43f1-france"
+    "etiquette_relue": "80b20c43f1-france",
+    "climat_ia": true
    },
    {
     "id": "trump-says-he-will-not-veto-bill-to-toughen-controls-on-ai-c",
@@ -5054,7 +5068,7 @@
    },
    {
     "id": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba",
-    "titre": "Cuba : l’attaque de Trump n’est pas une surprise après des mois de pression économique et politique",
+    "titre": "US strikes on Cuba: What we know so far",
     "domaine": "politique-institutions",
     "score": 73.0,
     "medias": [
@@ -5062,6 +5076,7 @@
      "ABC Australie",
      "ANSA",
      "Al Jazeera",
+     "Asia Times",
      "Axios",
      "BBC",
      "BFM",
@@ -5073,15 +5088,20 @@
      "Courrier international",
      "Dawn",
      "Deutsche Welle",
+     "DutchNews",
      "El País",
      "Euractiv",
+     "Euronews",
      "Financial Times",
      "Foreign Affairs",
+     "Foreign Policy",
      "France 24",
      "France Culture",
      "France Info",
+     "Haaretz",
      "Hacker News",
      "Hindustan Times",
+     "Investing.com",
      "Japan Times",
      "Korea Times",
      "Kyiv Independent",
@@ -5098,6 +5118,8 @@
      "NDTV",
      "NPR",
      "New York Times",
+     "Ouest-France",
+     "RFI",
      "RTBF",
      "RTE",
      "Radio-Canada",
@@ -5163,7 +5185,7 @@
      "Washington previously imposed an oil blockade and sanctions, devastating Cuba’s health systems and public services US attacks Cuba – latest updates Donald Trump has said the ⁠US ​military launched a precision strike on C"
     ],
     "contexte": "Le 28 décembre 2026, Donald Trump a annoncé que les États-Unis avaient lancé une frappe 'de précision' contre une installation militaire à Cuba, visant à 'éliminer son programme de drones et de missiles offensifs'.",
-    "recent": "2026-12-28T15:34:24+00:00",
+    "recent": "2026-12-28T16:58:21+00:00",
     "date": "2026-12-28",
     "couverture": {
      "etat": "file",
@@ -5171,13 +5193,13 @@
      "titre": "Trump annonce une frappe de précision à La Havane : Cuba en état d'alerte"
     },
     "note": 5,
-    "texte_du": "2026-12-28T14:01:03+00:00",
-    "image": "https://img.lemde.fr/2026/12/28/624/0/3164/1582/644/322/60/0/8f77581_upload-1-v7rp67d1bgxm-8dc66f8-ftp-1-js5wkdnvxjqf-2026-12-28t084909z-1177661354-rc2wgpaftpvo-rtrmadp-3-cuba-crisis-usa-copie02.jpg",
-    "image_source": "Le Monde",
+    "texte_du": "2026-12-28T16:57:03+00:00",
+    "image": "https://newsimg.koreatimes.co.kr/2026/12/29/82f5c452-1716-4c85-943c-ad53d0afd23b.jpg",
+    "image_source": "Korea Times",
     "importance": "haute",
-    "une": false,
-    "titre_fr": "Donald Trump annonce une frappe américaine contre le programme de missiles et de drones de Cuba",
-    "en_clair": "Cette opération ciblée intervient après des mois de blocus pétrolier et de pression économique imposés par les États-Unis.",
+    "une": true,
+    "titre_fr": "Les États-Unis bombardent des installations militaires à Cuba et détruisent des drones",
+    "en_clair": "Donald Trump a qualifié l'opération de frappe de précision. Il menace le pays d'une riposte plus puissante en cas d'action offensive contre les États-Unis.",
     "titre_relu": "89928d90db",
     "ancien_relu": "Donald Trump annonce une frappe militaire américaine de préc",
     "zone": "international",
@@ -5185,15 +5207,14 @@
     "coherence": "cd831dd1693e",
     "climat": {
      "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
+     "facteur": "bombard, frappe, offensive",
      "importance": 100
     },
     "theme_v": 3,
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
-    "titre_court": "Donald Trump annonce une frappe sur le programme de missiles de Cuba",
-    "climat_ia": true
+    "classe_titre": "b7e766edfd",
+    "titre_court": "Les États-Unis frappent des sites militaires à Cuba"
    },
    {
     "id": "u-s-attacks-naval-shipyard-in-havana-after-months-of-trump-s",
@@ -5501,7 +5522,9 @@
      "force": 2,
      "importance": 36
     },
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba",
+    "depassee": true
    },
    {
     "id": "what-we-know-about-the-us-strikes-on-cuba",
@@ -5785,6 +5808,7 @@
      "France Info",
      "L'Express",
      "LCP",
+     "Le Figaro",
      "Le Monde"
     ],
     "liens": [
@@ -5799,6 +5823,12 @@
       "url": "https://www.franceinfo.fr/monde/cuba/jamais-l-ingerence-militaire-ne-produit-le-changement-emmanuel-macron-deplore-une-violation-du-droit-international-apres-les-frappes-americaines-a-cuba_8347058.html#xtor=RSS-3-[lestitres]",
       "titre": "\"Jamais l’ingérence militaire ne produit le changement\" : Emmanuel Macron déplore une \"violation du droit international\" après les frappes américaines à Cuba",
       "extrait": "Le président français pointe \"les aspirations du peuple cuba"
+     },
+     {
+      "source": "France 24",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261228-l-ambassadrice-de-cuba-en-france-d%C3%A9nonce-l-agression-militaire-des-%C3%A9tats-unis",
+      "titre": "L'ambassadrice de Cuba en France dénonce l'agression militaire des États-Unis",
+      "extrait": "L’ambassadrice de Cuba en France, Yurielkys Sarduy-Martinez,"
      }
     ],
     "a_lire": [
@@ -5810,14 +5840,19 @@
      "https://www.courrierinternational.com/article/vu-de-la-havane-a-cuba-silence-a-tous-les-etages-apres-la-frappe-americaine_298389",
      "https://www.lemonde.fr/international/live/2026/12/28/en-direct-cuba-le-president-miguel-diaz-canel-affirme-que-l-attaque-americaine-a-fait-un-blesse-et-que-l-armee-est-en-etat-d-alerte-maximale_6826037_3210.html",
      "https://lcp.fr/actualites/cuba-emmanuel-macron-deplore-une-attaque-americaine-menee-en-violation-du-droit",
-     "https://news.google.com/rss/articles/CBMitgJBVV95cUxQRDc4R0JkSWhjUHJDa0ltMEFzMVEwWFZEbEhiRkJaMm9fb1BrT3dRR1NRS1FUbG03ZGk4ZHF0UUI1M01neDhpeTJBU01iNHlac1VrNlZXaG5EQ0VHMElodEVtMUtJVU1vcVdhZmpHMVJUNzNtZEtORWdJTTVOeFBwY041RkF3SmRXNmVpWk5qYzFBOXVKVnNUNDhBdUdITWp0bDNDVU02X1pQcHE3c3JaQkdHY2RBUmZCRHZMa3poamg1OEhwTmJmSlA5Tm82QzA1OGl4bGltMkxtLV83S01TeUNvVXFFX1o1SW5sSE8xZmUzTXk4eGhWV2ppb0lIdE85VGVBN2dpQnFZWVg1a25LMmstazVoalNrbEl0aDNQTVd3OTZudlNWeFdBekNGU3oyc0VLU2tn?oc=5"
+     "https://news.google.com/rss/articles/CBMitgJBVV95cUxQRDc4R0JkSWhjUHJDa0ltMEFzMVEwWFZEbEhiRkJaMm9fb1BrT3dRR1NRS1FUbG03ZGk4ZHF0UUI1M01neDhpeTJBU01iNHlac1VrNlZXaG5EQ0VHMElodEVtMUtJVU1vcVdhZmpHMVJUNzNtZEtORWdJTTVOeFBwY041RkF3SmRXNmVpWk5qYzFBOXVKVnNUNDhBdUdITWp0bDNDVU02X1pQcHE3c3JaQkdHY2RBUmZCRHZMa3poamg1OEhwTmJmSlA5Tm82QzA1OGl4bGltMkxtLV83S01TeUNvVXFFX1o1SW5sSE8xZmUzTXk4eGhWV2ppb0lIdE85VGVBN2dpQnFZWVg1a25LMmstazVoalNrbEl0aDNQTVd3OTZudlNWeFdBekNGU3oyc0VLU2tn?oc=5",
+     "https://www.franceinfo.fr/monde/cuba/le-president-cubain-denonce-une-attaque-lache-des-etats-unis-et-avertit-que-ses-forces-armees-sont-pretes-a-repousser-toute-agression_8347118.html#xtor=RSS-3-%5Bmonde%5D",
+     "https://www.france24.com/fr/vid%C3%A9o/20261228-cuba-l-ambassadrice-de-cuba-en-france-d%C3%A9nonce-une-agression-militaire",
+     "https://www.lefigaro.fr/conjoncture/frappe-americaine-a-cuba-que-pesent-les-echanges-commerciaux-entre-la-france-et-l-ile-communiste-20261228",
+     "https://www.franceinfo.fr/monde/cuba/les-cubains-de-miami-celebrent-les-frappes-americaines-a-cuba_8347160.html#xtor=RSS-3-%5Bmonde%5D",
+     "https://www.bfmtv.com/international/amerique-nord/etats-unis/video-frappes-americaines-sur-cuba-le-quai-d-orsay-exprime-la-grave-preoccupation-de-la-france_VN-202612280276.html"
     ],
     "extraits": [
      "Dans un communiqué posté sur X, le président de la République juge que \"l'action militaire des États-Unis contre Cuba a été menée en violation du droit international\". Le chef de l'État déplore par ailleurs une \"ingérenc",
      "Le président français pointe \"les aspirations du peuple cubain à la liberté et à la prospérité\" et demande \"au régime en place à La Havane d’y faire droit\". Il appelle les Etats-Unis à faire \"preuve de retenue\"."
     ],
     "contexte": "Le 28 décembre 2026, les États-Unis ont mené des frappes de précision sur le port de La Havane, ciblant des installations militaires et détruisant des drones et missiles qualifiés d'offensifs par le président Trump.",
-    "recent": "2026-12-28T13:56:36+00:00",
+    "recent": "2026-12-28T15:51:47+01:00",
     "date": "2026-12-28",
     "couverture": {
      "etat": "file",
@@ -5825,14 +5860,13 @@
      "titre": "Les frappes américaines sur Cuba vont-elles déclencher une guerre ouverte entre les deux pays ?"
     },
     "note": 5,
-    "texte_du": "2026-12-28T12:54:40+01:00",
+    "texte_du": "2026-12-28T15:51:47+01:00",
     "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/Vdk6vrUoZty_GzrCqRsafMaJfRU=/0x0:1280x720/800x0/images/Frappes-americaines-a-Cuba-Emmanuel-Macron-deplore-une-action-militaire-menee-en-violation-du-droit-international-2407935.jpg",
     "image_source": "BFM TV",
     "importance": "haute",
     "une": false,
     "titre_fr": "Emmanuel Macron dénonce une « violation du droit international » après les frappes à Cuba",
     "en_clair": "Le président français appelle les États-Unis à la retenue et demande au gouvernement cubain de répondre aux aspirations de liberté de sa population.",
-    "titre_court": "Macron dénonce les frappes américaines à Cuba",
     "titre_relu": "4dff0f23b7",
     "ancien_relu": "Emmanuel Macron dénonce une « violation du droit internation",
     "zone": "france",
@@ -5842,11 +5876,12 @@
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
-     "importance": 32
+     "importance": 36
     },
     "theme_v": 3,
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
+    "titre_court": "Macron dénonce les frappes américaines à Cuba",
     "climat_ia": true
    },
    {
@@ -6190,7 +6225,8 @@
     "theme_v": 3,
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba"
    },
    {
     "id": "lawmakers-warn-trump-not-to-attack-cuba-as-us-flexes-its-mus",
@@ -6330,7 +6366,8 @@
     "theme_v": 3,
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba"
    },
    {
     "id": "l-annee-2026-vue-par-matteo-trabelsi",
@@ -6689,7 +6726,8 @@
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "titre_court": "Frappes américaines à Cuba : la France très préoccupée",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "frappes-americaines-a-cuba-emmanuel-macron-deplore-une-actio"
    },
    {
     "id": "peche-industrielle-un-marin-ivoirien-met-en-cause-une-entrep",
@@ -7579,7 +7617,8 @@
     "theme_v": 3,
     "theme": "Présidentielle 2027",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba"
    },
    {
     "id": "cuba-en-direct-trump-annonce-une-frappe-de-precision-dans-le",
@@ -7658,7 +7697,8 @@
     "theme_v": 3,
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba"
    },
    {
     "id": "attaque-sur-cuba-revendiquee-par-trump",
@@ -7725,7 +7765,8 @@
     "theme_v": 3,
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba"
    },
    {
     "id": "megaspeed-la-societe-soup-onnee-d-avoir-detourne-des-puces-n",
@@ -8167,7 +8208,8 @@
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "titre_court": "Les États-Unis frappent des sites militaires à Cuba",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba"
    },
    {
     "id": "sweden-made-history-with-its-feminist-foreign-policy-a-decad",
@@ -8600,16 +8642,14 @@
     "coherence": "cbe3ce4dd57a",
     "climat": {
      "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
+     "facteur": "frappe, offensive, escalade",
      "importance": 20
     },
     "theme_v": 3,
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "image": "https://www.rappler.com/tachyon/2026/12/cuba-diaz-canel-may-22-2026-reuters.jpg",
-    "image_source": "Rappler (Philippines)",
-    "climat_ia": true
+    "image_source": "Rappler (Philippines)"
    },
    {
     "id": "un-drame-horrible-une-fillette-de-6-ans-meurt-apres-un-grave",
@@ -8939,7 +8979,8 @@
     "theme_v": 3,
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba"
    },
    {
     "id": "a-trappes-la-marche-contre-le-racisme-s-acheve-par-un-hommag",
@@ -9074,7 +9115,8 @@
     "theme_v": 3,
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "doublon_de": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba"
    },
    {
     "id": "hundreds-gather-in-indian-city-ahead-of-hasina-s-planned-ret",
@@ -11397,7 +11439,7 @@
     "image": "https://img.lemde.fr/2026/12/27/174/0/6943/3471/644/322/60/0/2aff787_ftp-1-xrqnxnc2maop-2026-12-27t203017z-585632966-rc2kgpaksn5e-rtrmadp-3-serbia-election-president.JPG",
     "image_source": "Le Monde",
     "importance": "haute",
-    "une": true,
+    "une": false,
     "titre_fr": "En Serbie, le professeur de chimie Radomir Saicic remporte l'élection présidentielle",
     "en_clair": "Ce professeur de chimie novice en politique a été élu dès le premier tour, avec une participation de seulement 33 %. Le scrutin était considéré comme un premier test pour le mouvement étudiant, qui avait déjà gagné les législatives il y a deux mois.",
     "titre_relu": "d4ed55a941",
@@ -11829,8 +11871,8 @@
     "image": "https://img.lemde.fr/2024/10/24/187/0/2250/1125/644/322/60/0/d05c97a_1729786778834-frame-161.jpg",
     "image_source": "Le Monde",
     "titre_court": "Une fillette de 6 ans meurt dans un accident de manège à La Grande-Motte",
-    "climat_ia": true,
-    "etiquette_relue": "93be56b524-france"
+    "etiquette_relue": "93be56b524-france",
+    "climat_ia": true
    },
    {
     "id": "caribbean-bloc-offers-to-mediate-as-tensions-between-us-and-",
@@ -13169,8 +13211,8 @@
      "importance": 48
     },
     "titre_court": "Le grand magasin du BHV ferme définitivement",
-    "climat_ia": true,
-    "etiquette_relue": "06dd9a9067-france"
+    "etiquette_relue": "06dd9a9067-france",
+    "climat_ia": true
    },
    {
     "id": "drame-aerien-au-nepal-quatre-corps-retrouves-apres-le-crash-",
@@ -15111,8 +15153,8 @@
      "force": 2,
      "importance": 4
     },
-    "climat_ia": true,
-    "etiquette_relue": "3b0a501632-france"
+    "etiquette_relue": "3b0a501632-france",
+    "climat_ia": true
    },
    {
     "id": "vanishing-beavers-may-have-helped-spread-the-ancestral-langu",
@@ -15932,8 +15974,8 @@
      "force": 2,
      "importance": 8
     },
-    "climat_ia": true,
-    "etiquette_relue": "88361e6c62-international"
+    "etiquette_relue": "88361e6c62-international",
+    "climat_ia": true
    },
    {
     "id": "le-cabinet-d-avocat-de-nicolas-sarkozy-et-de-pavel-durov-vic",
@@ -16614,8 +16656,8 @@
      "force": 1,
      "importance": 4
     },
-    "climat_ia": true,
-    "etiquette_relue": "dce2c95e04-france"
+    "etiquette_relue": "dce2c95e04-france",
+    "climat_ia": true
    },
    {
     "id": "cinq-siecles-de-festins-a-chambord",
@@ -17177,8 +17219,8 @@
      "force": 3,
      "importance": 8
     },
-    "climat_ia": true,
-    "etiquette_relue": "cfc1ca1c3b-france"
+    "etiquette_relue": "cfc1ca1c3b-france",
+    "climat_ia": true
    },
    {
     "id": "nouvelle-sortie-spatiale-de-deux-astronautes-de-l-iss-pour-e",
@@ -19305,8 +19347,8 @@
      "importance": 8
     },
     "titre_relu": "547544d496",
-    "climat_ia": true,
-    "etiquette_relue": "b38620a38a-international"
+    "etiquette_relue": "b38620a38a-international",
+    "climat_ia": true
    },
    {
     "id": "sebastien-lecornu-passera-le-reveillon-du-nouvel-an-en-guyan",
@@ -20102,8 +20144,8 @@
      "force": 1,
      "importance": 12
     },
-    "climat_ia": true,
-    "etiquette_relue": "4d8d8353eb-france"
+    "etiquette_relue": "4d8d8353eb-france",
+    "climat_ia": true
    },
    {
     "id": "attaque-raciste-contre-des-enfants-a-lisieux-pas-vu-a-la-tel",
@@ -20174,8 +20216,8 @@
      "force": 2,
      "importance": 20
     },
-    "climat_ia": true,
-    "etiquette_relue": "16ae2f0c3a-france"
+    "etiquette_relue": "16ae2f0c3a-france",
+    "climat_ia": true
    },
    {
     "id": "unrest-grows-in-bangladesh-border-town-ahead-of-sheikh-hasin",
@@ -20840,8 +20882,8 @@
     "liens_ecartes": [
      "https://www.lemonde.fr/international/article/2026/12/24/liban-le-hezbollah-annonce-la-suspension-des-manifestations-pour-noel_6825065_3210.html"
     ],
-    "climat_ia": true,
-    "etiquette_relue": "c169aa2493-international"
+    "etiquette_relue": "c169aa2493-international",
+    "climat_ia": true
    },
    {
     "id": "en-israel-benyamin-netanyahou-appelle-a-une-nouvelle-manifes",
@@ -21281,8 +21323,8 @@
      "importance": 12
     },
     "coherence": "e83fa6852dd8",
-    "climat_ia": true,
-    "etiquette_relue": "215b634a9f-international"
+    "etiquette_relue": "215b634a9f-international",
+    "climat_ia": true
    },
    {
     "id": "le-lanceur-d-alerte-cedric-gouagout-qui-denon-ait-les-poussi",
@@ -21340,8 +21382,8 @@
     "coherence": "ae749397c853",
     "titre_fr": "Le lanceur d'alerte Cédric Gouagout meurt d'une maladie respiratoire à 44 ans",
     "titre_court": "Le lanceur d'alerte Cédric Gouagout meurt à 44 ans",
-    "climat_ia": true,
-    "etiquette_relue": "464eb6c001-france"
+    "etiquette_relue": "464eb6c001-france",
+    "climat_ia": true
    },
    {
     "id": "donald-tusk-annonce-qu-un-drone-probablement-russe-a-viole-l",
@@ -22683,8 +22725,8 @@
      "importance": 84
     },
     "coherence": "75de19d06360",
-    "climat_ia": true,
-    "etiquette_relue": "f167004fc2-international"
+    "etiquette_relue": "f167004fc2-international",
+    "climat_ia": true
    },
    {
     "id": "en-conflit-avec-le-gouvernement-le-hezbollah-bloque-l-acces-",
@@ -23108,8 +23150,8 @@
      "importance": 48
     },
     "titre_court": "Le suspect des bébés défenestrés mis en examen pour meurtre",
-    "climat_ia": true,
-    "etiquette_relue": "52636b6cb0-france"
+    "etiquette_relue": "52636b6cb0-france",
+    "climat_ia": true
    },
    {
     "id": "sheikh-hasina-vows-to-return-to-bangladesh-says-death-warran",
@@ -24668,8 +24710,8 @@
      "importance": 12
     },
     "coherence": "ebc138d26966",
-    "climat_ia": true,
-    "etiquette_relue": "799f79d905-france"
+    "etiquette_relue": "799f79d905-france",
+    "climat_ia": true
    },
    {
     "id": "le-kenya-declare-la-fin-de-la-premiere-epidemie-d-ebola-sur-",
@@ -25411,8 +25453,8 @@
      "importance": 8
     },
     "coherence": "bc4aa3f4bcfc",
-    "climat_ia": true,
-    "etiquette_relue": "2d837ddaee-france"
+    "etiquette_relue": "2d837ddaee-france",
+    "climat_ia": true
    },
    {
     "id": "la-reunion-une-enseignante-retrouvee-morte-dans-sa-piscine-s",
@@ -27075,8 +27117,8 @@
      "force": 1,
      "importance": 4
     },
-    "climat_ia": true,
-    "etiquette_relue": "4bb3ebedaa-international"
+    "etiquette_relue": "4bb3ebedaa-international",
+    "climat_ia": true
    },
    {
     "id": "des-aliments-conformes-aux-normes-peuvent-contribuer-a-une-e",
@@ -27127,8 +27169,8 @@
      "force": 2,
      "importance": 4
     },
-    "climat_ia": true,
-    "etiquette_relue": "1861cef00d-france"
+    "etiquette_relue": "1861cef00d-france",
+    "climat_ia": true
    },
    {
     "id": "qu-y-a-t-il-de-plus-sain-que-les-controverses-politiques-de-",
@@ -30220,8 +30262,8 @@
      "importance": 4
     },
     "coherence": "719a7e4bd6c9",
-    "climat_ia": true,
-    "etiquette_relue": "a10c279c2d-france"
+    "etiquette_relue": "a10c279c2d-france",
+    "climat_ia": true
    },
    {
     "id": "what-did-thailand-s-war-on-cambodian-scams-achieve",
@@ -34358,8 +34400,8 @@
     "zone": "international",
     "classe": 1,
     "coherence": "c9d0f11a8b47",
-    "climat_ia": true,
-    "etiquette_relue": "343b8c6c4c-international"
+    "etiquette_relue": "343b8c6c4c-international",
+    "climat_ia": true
    },
    {
     "id": "autorisation-de-survol-stationnement-gratuit-des-tra-neaux-d",
@@ -34517,8 +34559,8 @@
     "zone": "international",
     "classe": 1,
     "coherence": "ced6901f1ce8",
-    "climat_ia": true,
-    "etiquette_relue": "c1113796aa-international"
+    "etiquette_relue": "c1113796aa-international",
+    "climat_ia": true
    },
    {
     "id": "je-joue-la-comedie-et-je-le-cede-en-cachette-la-revente-de-c",
@@ -37012,8 +37054,8 @@
     },
     "zone": "france",
     "classe": 1,
-    "climat_ia": true,
-    "etiquette_relue": "8576e16eb3-france"
+    "etiquette_relue": "8576e16eb3-france",
+    "climat_ia": true
    },
    {
     "id": "mythe-carceral-quand-les-medias-vont-dans-le-mur",
@@ -40003,8 +40045,8 @@
     "titre_relu": "fbc64526fb",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true,
-    "etiquette_relue": "a89ca3a31a-france"
+    "etiquette_relue": "a89ca3a31a-france",
+    "climat_ia": true
    },
    {
     "id": "une-evolution-favorable-alerte-cyclonique-levee-face-a-l-app",
@@ -41031,8 +41073,8 @@
     "titre_relu": "faef65e194",
     "zone": "international",
     "classe": 1,
-    "climat_ia": true,
-    "etiquette_relue": "8ef6e63f22-international"
+    "etiquette_relue": "8ef6e63f22-international",
+    "climat_ia": true
    },
    {
     "id": "the-most-popular-moneyist-column-of-2026-came-from-a-man-in-",
@@ -42654,8 +42696,8 @@
     "coherence": "e150d7c01ee0",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true,
-    "etiquette_relue": "c22fc5cd4a-france"
+    "etiquette_relue": "c22fc5cd4a-france",
+    "climat_ia": true
    },
    {
     "id": "molecular-shape-helps-sensor-tell-similar-gas-molecules-apar",
@@ -43494,8 +43536,8 @@
     "titre_relu": "10073739e7",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true,
-    "etiquette_relue": "2e4a9c0b75-france"
+    "etiquette_relue": "2e4a9c0b75-france",
+    "climat_ia": true
    },
    {
     "id": "o-est-le-pere-noel-dans-sa-tournee-de-cadeaux-ces-sites-pour",
@@ -43756,8 +43798,8 @@
     "titre_relu": "19b65dc0b1",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true,
-    "etiquette_relue": "02ddbd3c93-france"
+    "etiquette_relue": "02ddbd3c93-france",
+    "climat_ia": true
    },
    {
     "id": "grippe-aviaire-plus-aucun-foyer-en-france-mais-le-risque-res",
@@ -44818,8 +44860,8 @@
     "titre_relu": "5f4e8326bc",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true,
-    "etiquette_relue": "c8eea88d20-france"
+    "etiquette_relue": "c8eea88d20-france",
+    "climat_ia": true
    },
    {
     "id": "l-etat-de-catastrophe-climatique-decrete-au-paraguay-apres-l",
@@ -45094,8 +45136,8 @@
     "image_source": "Arrêt sur images",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true,
-    "etiquette_relue": "f9fad1fd21-france"
+    "etiquette_relue": "f9fad1fd21-france",
+    "climat_ia": true
    },
    {
     "id": "sainte-soline-la-prefecture-autorise-le-remplissage-de-la-me",
@@ -45158,8 +45200,8 @@
     "titre_relu": "d3d3453a34",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true,
-    "etiquette_relue": "eee3301c16-france"
+    "etiquette_relue": "eee3301c16-france",
+    "climat_ia": true
    },
    {
     "id": "android-18-google-veut-son-iphone-handoff-mais-la-france-ris",
@@ -47385,8 +47427,8 @@
     "coherence": "b2a0c3cb8a5a",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true,
-    "etiquette_relue": "e72079d98c-france"
+    "etiquette_relue": "e72079d98c-france",
+    "climat_ia": true
    },
    {
     "id": "darren-star-realisateur-et-scenariste-avec-emily-in-paris-je",
@@ -47442,8 +47484,8 @@
     "titre_relu": "9c7b167f14",
     "zone": "international",
     "classe": 1,
-    "climat_ia": true,
-    "etiquette_relue": "da06741a83-international"
+    "etiquette_relue": "da06741a83-international",
+    "climat_ia": true
    },
    {
     "id": "gaza-43-palestiniens-evacues-lors-de-la-visite-de-jean-noel-",
@@ -47771,8 +47813,8 @@
     "titre_relu": "f3a72c5b37",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true,
-    "etiquette_relue": "d55f97e8c9-france"
+    "etiquette_relue": "d55f97e8c9-france",
+    "climat_ia": true
    },
    {
     "id": "la-fiction-c-est-aussi-de-l-information",
@@ -48145,8 +48187,8 @@
     "titre_relu": "67eee63e27",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true,
-    "etiquette_relue": "4fcf27c956-france"
+    "etiquette_relue": "4fcf27c956-france",
+    "climat_ia": true
    },
    {
     "id": "l-acteur-clint-eastwood-legende-d-hollywood-est-mort-a-l-age",
@@ -49521,8 +49563,8 @@
     "coherence": "c4826d40fa75",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true,
-    "etiquette_relue": "e17f2f120c-france"
+    "etiquette_relue": "e17f2f120c-france",
+    "climat_ia": true
    },
    {
     "id": "apod-2026-december-24-a-christmas-tree-star-cluster-in-x-ray",
@@ -54256,8 +54298,8 @@
     "coherence": "175593fed9b9",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true,
-    "etiquette_relue": "9872b9a1fb-france"
+    "etiquette_relue": "9872b9a1fb-france",
+    "climat_ia": true
    },
    {
     "id": "anthropic-peine-a-contr-ler-ses-propres-agents-ia-selon-une-",
@@ -54477,8 +54519,8 @@
     "coherence": "d8bdb8ded534",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true,
-    "etiquette_relue": "766a65567a-france"
+    "etiquette_relue": "766a65567a-france",
+    "climat_ia": true
    },
    {
     "id": "a-security-camera-caught-the-ground-splitting-open-in-japan-",
@@ -56215,8 +56257,8 @@
     "coherence": "549afd998684",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true,
-    "etiquette_relue": "8c71fb766e-france"
+    "etiquette_relue": "8c71fb766e-france",
+    "climat_ia": true
    },
    {
     "id": "abracadabra-histoire-de-la-magie-nicolas-flamel-et-la-pierre",
@@ -62125,8 +62167,8 @@
     "zone": "international",
     "classe": 1,
     "titre_court": "Michel Aoun accuse la justice libanaise",
-    "climat_ia": true,
-    "etiquette_relue": "49578d8c10-international"
+    "etiquette_relue": "49578d8c10-international",
+    "climat_ia": true
    },
    {
     "id": "onu-la-guyanienne-catherine-pollard-pressentie-pour-succeder",
@@ -64363,8 +64405,8 @@
     "theme_origine": "modele",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true,
-    "etiquette_relue": "06ddb8cd3a-france"
+    "etiquette_relue": "06ddb8cd3a-france",
+    "climat_ia": true
    },
    {
     "id": "frankie-valli-voix-emblematique-des-four-seasons-interprete-",
@@ -64471,8 +64513,8 @@
     "theme_origine": "modele",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true,
-    "etiquette_relue": "ffbcd551d1-france"
+    "etiquette_relue": "ffbcd551d1-france",
+    "climat_ia": true
    },
    {
     "id": "le-danger-principal-ne-vient-pas-de-l-exterieur-cumhuriyet-t",
@@ -65506,8 +65548,8 @@
     "coherence": "2a97ad8bf90a",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true,
-    "etiquette_relue": "8f3967d7e1-france"
+    "etiquette_relue": "8f3967d7e1-france",
+    "climat_ia": true
    },
    {
     "id": "abracadabra-histoire-de-la-magie-anges-et-demons-magie-ritue",
@@ -65942,8 +65984,8 @@
     "coherence": "ff04de6182aa",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true,
-    "etiquette_relue": "1ff8f17657-france"
+    "etiquette_relue": "1ff8f17657-france",
+    "climat_ia": true
    },
    {
     "id": "a-flurry-of-new-quantum-computer-designs-has-entered-the-rac",
@@ -66390,8 +66432,8 @@
     "classe": 1,
     "image": "https://img.lemde.fr/2026/12/23/0/302/1992/996/644/322/60/0/89598f2_upload-1-lp1zojttletd-capture-d-e-cran-2026-12-23-a-11-37-26.png",
     "image_source": "Le Monde",
-    "climat_ia": true,
-    "etiquette_relue": "be8e71a68e-france"
+    "etiquette_relue": "be8e71a68e-france",
+    "climat_ia": true
    },
    {
     "id": "guerre-en-ukraine-la-russie-intensifie-les-transferts-vers-k",
@@ -66804,8 +66846,8 @@
     "coherence": "58b621cb05ec",
     "zone": "france",
     "classe": 1,
-    "climat_ia": true,
-    "etiquette_relue": "d3dca31927-france"
+    "etiquette_relue": "d3dca31927-france",
+    "climat_ia": true
    },
    {
     "id": "pourquoi-emmanuel-macron-se-rend-il-au-liban-a-la-rencontre-",
@@ -68583,80 +68625,54 @@
    }
   ]
  },
- "doublons_vus": "0547aa5609e4",
+ "doublons_vus": "3df103b69b96",
  "depassees_vues": "6c4999a77260",
  "doublons_compares": [
   "au-bangladesh-la-tentative-de-retour-avortee-de-sheikh-hasin:b0b293",
-  "presidentielle-en-serbie-le-nouveau-pouvoir-sous-pression-en:759f40",
-  "frappes-americaines-a-cuba-de-melenchon-a-le-pen-en-passant-:9ea488",
-  "us-launches-precision-strike-against-cuba-as-it-happened:98ed36",
   "etats-unis-trump-refuse-de-signer-les-contr-les-a-l-export-s:b9bad2",
-  "suivez-en-direct-la-conference-de-presse-de-donald-trump-apr:4cb963",
-  "le-quartier-de-little-havana-a-miami-celebre-les-frappes-ame:8cd58f",
   "trump-s-cuba-campaign-has-a-dominican-ally:c74574",
-  "what-did-we-do-to-deserve-this-cubans-fear-what-will-come-ne:b3b135",
   "the-year-s-most-popular-moneyist-letter-came-from-a-walmart-:d5f0c7",
   "entre-memoire-nationale-et-querelle-familiale-la-demeure-du-:69891e",
-  "conte-says-attack-on-cuba-illegal-govt-must-condemn-it-unequ:d12fb8",
-  "raisons-de-securite-ou-volonte-de-renverser-le-regime-pourqu:454a9e",
-  "trump-u-s-strikes-in-cuba-a-complete-success-warns-of-furthe:2a4c3a",
-  "les-neuf-theatres-d-interventions-militaires-de-trump:15e6ff",
   "this-retirement-tax-move-spiked-25-over-the-past-year-but-mi:059dde",
   "loi-du-11-decembre-2026-visant-a-reconna-tre-une-politique-n:e90fbb",
   "scientists-found-the-missing-nutrients-bees-need-boosting-co:1421a0",
   "la-france-produit-moins-d-un-tiers-des-medicaments-qu-elle-c:26c1cb",
   "slovak-pm-fico-meets-putin-in-kremlin-calls-for-more-ceasefi:672b81",
-  "entretien-frappes-americaines-sur-cuba-cette-attaque-est-l-a:7b9dde",
   "scientists-find-strange-magnetic-behaviour-in-material-when-:5c8a04",
-  "donald-trump-tient-la-sa-nouvelle-bataille-estime-le-general:6182a3",
-  "respect-international-law-on-cuba-avoid-escalation-pm-s-offi:2df00f",
   "linking-imaging-data-of-lab-grown-3d-tissues-with-their-mech:4aee62",
   "new-technology-enables-gut-bacteria-to-record-environmental-:93f0e9",
   "cryptographie-google-interdit-a-gemini-de-s-attaquer-au-chif:9be77b",
-  "search-platforms-have-turned-job-hunting-into-a-toxic-game:3378d7",
   "a-lipid-in-the-cell-membrane-speeds-up-a-receptor-that-helps:864931",
   "paracetamol-les-premieres-bo-tes-du-medicament-fabrique-en-f:b670a7",
   "france-un-an-apres-crans-montana-les-contr-les-de-securite-i:a4bf10",
-  "iran-russie-mexique-bresil-france-les-reactions-politiques-s:1e75b5",
   "transferts-top-14-un-double-champion-du-monde-a-paris-la-pis:45fe3a",
   "a-kaliningrad-la-russie-se-dote-d-un-radar-pour-surveiller-l:5fa9f0",
-  "l-ambassadrice-de-cuba-en-france-denonce-l-agression-militai:fc296b",
   "presidentielle-2027-la-conversion-de-marine-le-pen-a-la-retraite-par-capitalisat:fd9fae",
   "des-frappes-russes-font-quatre-morts-en-ukraine-et-coupent-l:bd3074",
   "a-leverkusen-en-allemagne-un-mort-et-des-dizaines-de-personn:86a64a",
   "at-least-6-killed-as-boat-capsizes-off-ecuador-s-coast-as-he:fa92a4",
   "disparition-de-joy-le-corps-repeche-est-tres-probablement-ce:74491b",
-  "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba:6f9ebe",
+  "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba:5953e5",
   "ukraine-strikes-russia-with-domestic-ballistic-missiles-for-:15176d",
   "ukrainian-drone-strikes-injure-nine-in-southern-russia-offic:9ed0c5",
-  "us-lawmakers-warn-against-launching-cuba-military-action:d48339",
   "le-chef-du-parti-d-extreme-droite-espagnol-vox-dit-soutenir-:304e43",
   "frappes-americaines-a-cuba-emmanuel-macron-deplore-une-actio:896992",
   "rd-congo-un-pere-noel-redonne-le-sourire-aux-enfants-de-goma:a2d787",
-  "strike-on-cuba-targeted-drone-missile-sites-us-says:9684c2",
-  "j-en-tremble-encore-ces-habitants-de-la-havane-racontent-les:b95935",
   "the-initial-stages-of-seafloor-spreading-are-not-necessarily:c8cc27",
-  "frappes-americaines-sur-cuba-le-quai-d-orsay-exprime-la-grav:813211",
   "peche-industrielle-un-marin-ivoirien-met-en-cause-une-entrep:b8a138",
-  "l-attaque-americaine-a-cuba-fait-reagir-les-candidats-a-la-p:9fc665",
-  "cuba-en-direct-trump-annonce-une-frappe-de-precision-dans-le:4f3acb",
-  "attaque-sur-cuba-revendiquee-par-trump:be75c4",
   "megaspeed-la-societe-soup-onnee-d-avoir-detourne-des-puces-n:b80e17",
   "racisme-en-france-de-marseille-a-trappes-la-marche-contre-le:fe5e70",
-  "donald-trump-annonce-que-les-etats-unis-ont-mene-une-frappe-:5953e5",
   "sweden-made-history-with-its-feminist-foreign-policy-a-decad:b9b9b3",
   "kao-miura-captures-first-national-title-and-punches-ticket-t:35e04e",
   "japan-executes-killer-behind-care-centre-mass-murder-of-19:3085eb",
   "beau-greaves-history-making-darts-player-aiming-for-world-ti:5db111",
-  "cuba-s-diaz-canel-rejects-us-justification-for-strike-says-m:b682d7",
+  "cuba-s-diaz-canel-rejects-us-justification-for-strike-says-m:16c763",
   "the-last-of-us-fungus-zombie-ant-corpses-really-do-last:13b6ed",
   "12-reasons-to-be-optimistic-about-global-health-in-2026:3e8eb5",
   "the-ambitious-plan-to-catalogue-all-life-on-earth-through-dn:5772b2",
-  "les-etats-unis-lancent-une-frappe-de-precision-contre-cuba-l:40e903",
-  "frappe-americaine-a-cuba-que-pesent-les-echanges-commerciaux:2580d5",
   "russian-drone-attacks-kill-1-injure-at-least-5-despite-cease:ffe74a",
   "l-engin-volant-abattu-en-finlande-etait-bien-un-missile-russ:d25048",
-  "le-cameroun-sidere-apres-la-bousculade-meurtriere-lors-d-un-:00f5af",
+  "le-cameroun-sidere-apres-la-bousculade-meurtriere-lors-d-un-:14f43c",
   "comment-la-loi-d-urgence-agricole-destabilise-la-gouvernance:b8c166",
   "caricom-offers-to-mediate-between-cuba-and-the-us-amid-risin:49f3cd",
   "zelensky-warns-that-russia-is-planning-massive-strike-after-:e90a19",

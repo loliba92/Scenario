@@ -285,7 +285,7 @@
   "source": "France Info, La Libre, The Conversation",
   "liens": [],
   "une": false,
-  "importance": "normale",
+  "importance": "haute",
   "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
@@ -396,6 +396,51 @@
    "https://www.theguardian.com/world/2026/dec/28/trump-justification-cuba-strike-danger-us-analysis",
    "https://www.nytimes.com/live/2026/12/28/world/cuba-us-strikes-attack-military",
    "https://www.aljazeera.com/news/2026/12/28/did-cubas-missiles-drones-really-pose-a-threat-to-the-us?traffic_source=rss"
+  ]
+ },
+ {
+  "id": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba",
+  "titre": "Les États-Unis bombardent des installations militaires à Cuba et détruisent des drones",
+  "titre_presse": "US strikes on Cuba: What we know so far",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "zone": "international",
+  "date": "2026-12-28",
+  "resume": "Donald Trump a qualifié l'opération de frappe de précision. Il menace le pays d'une riposte plus puissante en cas d'action offensive contre les États-Unis.",
+  "source": "20 Minutes, ABC Australie, ANSA",
+  "liens": [
+   "https://www.japantimes.co.jp/news/2026/12/28/world/trump-cuba-drone-missile/",
+   "https://www.theguardian.com/world/2026/dec/28/cuba-attack-trump-administration",
+   "https://www.lemonde.fr/international/video/2026/12/28/bombardements-des-etats-unis-a-cuba-les-images-verifiees_6826058_3210.html"
+  ],
+  "une": true,
+  "importance": "haute",
+  "importance_note": 5,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "a_lire": [
+   "https://www.theguardian.com/world/2026/dec/28/cuba-attack-trump-administration",
+   "https://www.nytimes.com/2026/12/28/world/americas/cuba-us-strike-attack-trump.html",
+   "https://www.npr.org/2026/12/28/nx-s1-6093249/trump-cuba-us-strike",
+   "https://www.aljazeera.com/news/2026/12/28/trump-says-us-launched-strike-against-cuba?traffic_source=rss",
+   "https://www.dw.com/en/trump-says-us-military-launched-strike-on-cuba/a-80303103?maca=en-rss-en-all-1573-rdf",
+   "https://www.japantimes.co.jp/news/2026/12/28/world/trump-cuba-drone-missile/",
+   "https://www.straitstimes.com/world/south-africa-condemns-us-military-strikes-against-cuba-foreign-ministry-says",
+   "https://www.ft.com/content/dd340af7-5b38-408c-b66c-db241ef2b1b5?syn-25a6b1a6=1",
+   "https://www.nytimes.com/live/2026/12/28/world/cuba-us-strikes-attack-military",
+   "https://variety.com/2026/politics/global/trump-attacks-cuba-first-reactions-analysis-1236984927/",
+   "https://www.rollingstone.com/politics/politics-news/donald-trump-cuba-precision-strike-port-of-havana-1235683954/",
+   "https://www.axios.com/2026/12/28/trump-cuba-attack-strikes-drones",
+   "https://www.lemonde.fr/international/video/2026/12/28/bombardements-des-etats-unis-a-cuba-les-images-verifiees_6826058_3210.html",
+   "https://www.lefigaro.fr/international/300-appareils-iraniens-et-russes-la-base-navale-de-guantanamo-pour-cible-que-sait-on-du-programme-de-drones-cubain-frappe-par-les-etats-unis-20261228",
+   "https://www.liberation.fr/international/amerique/diktat-de-la-force-contre-cuba-et-programme-imperialiste-la-communaute-internationale-condamne-lagression-des-etats-unis-20261228_2N6WPP3V3JABZETTCNPWBYTX2M/",
+   "https://www.franceinfo.fr/monde/cuba/en-quoi-l-arsenal-de-drones-cubains-detruit-par-washington-pouvait-etre-une-menace-pour-les-etats-unis_8347022.html#xtor=RSS-3-[lestitres]",
+   "https://www.france24.com/fr/vid%C3%A9o/20261228-cuba-les-%C3%A9tats-unis-frappent-des-cibles-militaires-sur-l-%C3%AEle-communiste",
+   "https://www.20minutes.fr/monde/4272386-20261228-direct-cuba-explosions-havane-etats-unis-revendiquent-frappe?at_medium=display&at_campaign=149",
+   "https://www.lexpress.fr/monde/amerique/cuba-les-etats-unis-ont-mene-des-frappes-de-precision-sur-la-havane-EZLUA4BRENBZPFRXQUAOVW2UKU/",
+   "https://www.nouvelobs.com/histoire/20261228.OBS324233/pourquoi-cuba-est-l-ennemi-historique-des-etats-unis.html"
   ]
  },
  {
@@ -659,7 +704,7 @@
   "source": "Euronews, Jeune Afrique, Le Nouvel Obs",
   "liens": [],
   "une": false,
-  "importance": "normale",
+  "importance": "haute",
   "importance_note": 5,
   "scenario_existe": false,
   "scenario_url": null,
@@ -950,7 +995,7 @@
    "https://www.euronews.com/2026/12/28/student-movement-backed-radomir-saicic-wins-serbian-presidency-vows-to-be-president-for-al",
    "https://www.liberation.fr/international/europe/ce-sera-un-nouveau-tournant-pour-le-pays-en-serbie-une-presidentielle-cruciale-pour-le-mouvement-etudiant-20261225_BKL33FELJZCYRHOLJJYTXRLRVM/"
   ],
-  "une": true,
+  "une": false,
   "importance": "haute",
   "importance_note": 5,
   "scenario_existe": false,
@@ -1122,6 +1167,45 @@
   ]
  },
  {
+  "id": "frappes-americaines-a-cuba-emmanuel-macron-deplore-une-actio",
+  "titre": "Emmanuel Macron dénonce une « violation du droit international » après les frappes à Cuba",
+  "titre_presse": "Frappes américaines à Cuba: Emmanuel Macron déplore une action militaire \"menée en violation du droit international\"",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "zone": "france",
+  "date": "2026-12-28",
+  "resume": "Le président français appelle les États-Unis à la retenue et demande au gouvernement cubain de répondre aux aspirations de liberté de sa population.",
+  "source": "20 Minutes, BFM TV, Courrier international",
+  "liens": [
+   "https://www.bfmtv.com/international/amerique-nord/etats-unis/video-frappes-americaines-a-cuba-emmanuel-macron-deplore-une-action-militaire-menee-en-violation-du-droit-international_VN-202612280280.html",
+   "https://www.franceinfo.fr/monde/cuba/jamais-l-ingerence-militaire-ne-produit-le-changement-emmanuel-macron-deplore-une-violation-du-droit-international-apres-les-frappes-americaines-a-cuba_8347058.html#xtor=RSS-3-[lestitres]",
+   "https://www.france24.com/fr/vid%C3%A9o/20261228-l-ambassadrice-de-cuba-en-france-d%C3%A9nonce-l-agression-militaire-des-%C3%A9tats-unis"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 5,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "a_lire": [
+   "https://www.franceinfo.fr/monde/cuba/jamais-l-ingerence-militaire-ne-produit-le-changement-emmanuel-macron-deplore-une-violation-du-droit-international-apres-les-frappes-americaines-a-cuba_8347058.html#xtor=RSS-3-[lestitres]",
+   "https://www.france24.com/fr/vid%C3%A9o/20261228-cuba-le-droit-international-vole-en-%C3%A9clats",
+   "https://www.20minutes.fr/monde/etats-unis/4272427-20261228-attaque-contre-cuba-macron-deplore-violation-droit-international-appelle-trump-retenue?at_medium=display&at_campaign=149",
+   "https://www.lexpress.fr/monde/amerique/en-direct-les-etats-unis-annoncent-avoir-frappe-des-sites-militaires-a-cuba-URIZZHILUNHVXABYRWKALJKY6A/",
+   "https://www.bfmtv.com/politique/elysee/frappes-americaines-sur-cuba-emmanuel-macron-denonce-une-violation-du-droit-international-et-appelle-les-etats-unis-a-faire-preuve-de-retenue_AN-202612280287.html",
+   "https://www.courrierinternational.com/article/vu-de-la-havane-a-cuba-silence-a-tous-les-etages-apres-la-frappe-americaine_298389",
+   "https://www.lemonde.fr/international/live/2026/12/28/en-direct-cuba-le-president-miguel-diaz-canel-affirme-que-l-attaque-americaine-a-fait-un-blesse-et-que-l-armee-est-en-etat-d-alerte-maximale_6826037_3210.html",
+   "https://lcp.fr/actualites/cuba-emmanuel-macron-deplore-une-attaque-americaine-menee-en-violation-du-droit",
+   "https://news.google.com/rss/articles/CBMitgJBVV95cUxQRDc4R0JkSWhjUHJDa0ltMEFzMVEwWFZEbEhiRkJaMm9fb1BrT3dRR1NRS1FUbG03ZGk4ZHF0UUI1M01neDhpeTJBU01iNHlac1VrNlZXaG5EQ0VHMElodEVtMUtJVU1vcVdhZmpHMVJUNzNtZEtORWdJTTVOeFBwY041RkF3SmRXNmVpWk5qYzFBOXVKVnNUNDhBdUdITWp0bDNDVU02X1pQcHE3c3JaQkdHY2RBUmZCRHZMa3poamg1OEhwTmJmSlA5Tm82QzA1OGl4bGltMkxtLV83S01TeUNvVXFFX1o1SW5sSE8xZmUzTXk4eGhWV2ppb0lIdE85VGVBN2dpQnFZWVg1a25LMmstazVoalNrbEl0aDNQTVd3OTZudlNWeFdBekNGU3oyc0VLU2tn?oc=5",
+   "https://www.franceinfo.fr/monde/cuba/le-president-cubain-denonce-une-attaque-lache-des-etats-unis-et-avertit-que-ses-forces-armees-sont-pretes-a-repousser-toute-agression_8347118.html#xtor=RSS-3-%5Bmonde%5D",
+   "https://www.france24.com/fr/vid%C3%A9o/20261228-cuba-l-ambassadrice-de-cuba-en-france-d%C3%A9nonce-une-agression-militaire",
+   "https://www.lefigaro.fr/conjoncture/frappe-americaine-a-cuba-que-pesent-les-echanges-commerciaux-entre-la-france-et-l-ile-communiste-20261228",
+   "https://www.franceinfo.fr/monde/cuba/les-cubains-de-miami-celebrent-les-frappes-americaines-a-cuba_8347160.html#xtor=RSS-3-%5Bmonde%5D",
+   "https://www.bfmtv.com/international/amerique-nord/etats-unis/video-frappes-americaines-sur-cuba-le-quai-d-orsay-exprime-la-grave-preoccupation-de-la-france_VN-202612280276.html"
+  ]
+ },
+ {
   "id": "l-ambassadrice-de-cuba-en-france-denonce-l-agression-militai",
   "titre": "L'ambassadrice de Cuba en France dénonce une « agression militaire » après des frappes américaines",
   "titre_presse": "L'ambassadrice de Cuba en France dénonce l'agression militaire des États-Unis",
@@ -1203,51 +1287,6 @@
    "https://www.challenges.fr/politique/je-veux-une-france-qui-noublie-aucun-de-ses-territoires-en-guadeloupe-teddy-riner-defend-sa-candidature-lors-de-son-premier-meeting_647797",
    "https://www.euronews.com/2026/12/26/french-candidate-teddy-riner-holds-first-major-rally-in-guadeloupe-amid-poll-struggles",
    "https://lcp.fr/actualites/plan-eau-vie-chere-education-teddy-riner-devoile-de-premieres-mesures-lors-d-un-meeting"
-  ]
- },
- {
-  "id": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba",
-  "titre": "Donald Trump annonce une frappe américaine contre le programme de missiles et de drones de Cuba",
-  "titre_presse": "Cuba : l’attaque de Trump n’est pas une surprise après des mois de pression économique et politique",
-  "domaine": "Politique",
-  "domaine_slug": "politique-institutions",
-  "zone": "international",
-  "date": "2026-12-28",
-  "resume": "Cette opération ciblée intervient après des mois de blocus pétrolier et de pression économique imposés par les États-Unis.",
-  "source": "20 Minutes, ABC Australie, ANSA",
-  "liens": [
-   "https://www.japantimes.co.jp/news/2026/12/28/world/trump-cuba-drone-missile/",
-   "https://www.theguardian.com/world/2026/dec/28/cuba-attack-trump-administration",
-   "https://www.lemonde.fr/international/video/2026/12/28/bombardements-des-etats-unis-a-cuba-les-images-verifiees_6826058_3210.html"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 5,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null,
-  "a_lire": [
-   "https://www.theguardian.com/world/2026/dec/28/cuba-attack-trump-administration",
-   "https://www.nytimes.com/2026/12/28/world/americas/cuba-us-strike-attack-trump.html",
-   "https://www.npr.org/2026/12/28/nx-s1-6093249/trump-cuba-us-strike",
-   "https://www.aljazeera.com/news/2026/12/28/trump-says-us-launched-strike-against-cuba?traffic_source=rss",
-   "https://www.dw.com/en/trump-says-us-military-launched-strike-on-cuba/a-80303103?maca=en-rss-en-all-1573-rdf",
-   "https://www.japantimes.co.jp/news/2026/12/28/world/trump-cuba-drone-missile/",
-   "https://www.straitstimes.com/world/south-africa-condemns-us-military-strikes-against-cuba-foreign-ministry-says",
-   "https://www.ft.com/content/dd340af7-5b38-408c-b66c-db241ef2b1b5?syn-25a6b1a6=1",
-   "https://www.nytimes.com/live/2026/12/28/world/cuba-us-strikes-attack-military",
-   "https://variety.com/2026/politics/global/trump-attacks-cuba-first-reactions-analysis-1236984927/",
-   "https://www.rollingstone.com/politics/politics-news/donald-trump-cuba-precision-strike-port-of-havana-1235683954/",
-   "https://www.axios.com/2026/12/28/trump-cuba-attack-strikes-drones",
-   "https://www.lemonde.fr/international/video/2026/12/28/bombardements-des-etats-unis-a-cuba-les-images-verifiees_6826058_3210.html",
-   "https://www.lefigaro.fr/international/300-appareils-iraniens-et-russes-la-base-navale-de-guantanamo-pour-cible-que-sait-on-du-programme-de-drones-cubain-frappe-par-les-etats-unis-20261228",
-   "https://www.liberation.fr/international/amerique/diktat-de-la-force-contre-cuba-et-programme-imperialiste-la-communaute-internationale-condamne-lagression-des-etats-unis-20261228_2N6WPP3V3JABZETTCNPWBYTX2M/",
-   "https://www.franceinfo.fr/monde/cuba/en-quoi-l-arsenal-de-drones-cubains-detruit-par-washington-pouvait-etre-une-menace-pour-les-etats-unis_8347022.html#xtor=RSS-3-[lestitres]",
-   "https://www.france24.com/fr/vid%C3%A9o/20261228-cuba-les-%C3%A9tats-unis-frappent-des-cibles-militaires-sur-l-%C3%AEle-communiste",
-   "https://www.20minutes.fr/monde/4272386-20261228-direct-cuba-explosions-havane-etats-unis-revendiquent-frappe?at_medium=display&at_campaign=149",
-   "https://www.lexpress.fr/monde/amerique/cuba-les-etats-unis-ont-mene-des-frappes-de-precision-sur-la-havane-EZLUA4BRENBZPFRXQUAOVW2UKU/",
-   "https://www.nouvelobs.com/histoire/20261228.OBS324233/pourquoi-cuba-est-l-ennemi-historique-des-etats-unis.html"
   ]
  },
  {
@@ -1848,39 +1887,6 @@
    "https://www.npr.org/2026/12/27/nx-s1-6093325/lawmakers-warn-trump-not-to-attack-cuba-as-us-flexes-its-muscle",
    "https://www.ansa.it/english/news/world/2026/12/28/we-dont-want-war-but-change-says-cuban-doctor-in-calabria_2a2f5af2-4519-41e6-a44b-b4e4c973a2d5.html",
    "https://www.haaretz.com/us-news/2026-12-28/ty-article/trump-says-u-s-struck-cuban-military-facility-in-havana/000001a2-bb83-dcd0-adbf-bf97f9de0000"
-  ]
- },
- {
-  "id": "frappes-americaines-a-cuba-emmanuel-macron-deplore-une-actio",
-  "titre": "Emmanuel Macron dénonce une « violation du droit international » après les frappes à Cuba",
-  "titre_presse": "Frappes américaines à Cuba: Emmanuel Macron déplore une action militaire \"menée en violation du droit international\"",
-  "domaine": "Politique",
-  "domaine_slug": "politique-institutions",
-  "zone": "france",
-  "date": "2026-12-28",
-  "resume": "Le président français appelle les États-Unis à la retenue et demande au gouvernement cubain de répondre aux aspirations de liberté de sa population.",
-  "source": "20 Minutes, BFM TV, Courrier international",
-  "liens": [
-   "https://www.bfmtv.com/international/amerique-nord/etats-unis/video-frappes-americaines-a-cuba-emmanuel-macron-deplore-une-action-militaire-menee-en-violation-du-droit-international_VN-202612280280.html",
-   "https://www.franceinfo.fr/monde/cuba/jamais-l-ingerence-militaire-ne-produit-le-changement-emmanuel-macron-deplore-une-violation-du-droit-international-apres-les-frappes-americaines-a-cuba_8347058.html#xtor=RSS-3-[lestitres]"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 5,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null,
-  "a_lire": [
-   "https://www.franceinfo.fr/monde/cuba/jamais-l-ingerence-militaire-ne-produit-le-changement-emmanuel-macron-deplore-une-violation-du-droit-international-apres-les-frappes-americaines-a-cuba_8347058.html#xtor=RSS-3-[lestitres]",
-   "https://www.france24.com/fr/vid%C3%A9o/20261228-cuba-le-droit-international-vole-en-%C3%A9clats",
-   "https://www.20minutes.fr/monde/etats-unis/4272427-20261228-attaque-contre-cuba-macron-deplore-violation-droit-international-appelle-trump-retenue?at_medium=display&at_campaign=149",
-   "https://www.lexpress.fr/monde/amerique/en-direct-les-etats-unis-annoncent-avoir-frappe-des-sites-militaires-a-cuba-URIZZHILUNHVXABYRWKALJKY6A/",
-   "https://www.bfmtv.com/politique/elysee/frappes-americaines-sur-cuba-emmanuel-macron-denonce-une-violation-du-droit-international-et-appelle-les-etats-unis-a-faire-preuve-de-retenue_AN-202612280287.html",
-   "https://www.courrierinternational.com/article/vu-de-la-havane-a-cuba-silence-a-tous-les-etages-apres-la-frappe-americaine_298389",
-   "https://www.lemonde.fr/international/live/2026/12/28/en-direct-cuba-le-president-miguel-diaz-canel-affirme-que-l-attaque-americaine-a-fait-un-blesse-et-que-l-armee-est-en-etat-d-alerte-maximale_6826037_3210.html",
-   "https://lcp.fr/actualites/cuba-emmanuel-macron-deplore-une-attaque-americaine-menee-en-violation-du-droit",
-   "https://news.google.com/rss/articles/CBMitgJBVV95cUxQRDc4R0JkSWhjUHJDa0ltMEFzMVEwWFZEbEhiRkJaMm9fb1BrT3dRR1NRS1FUbG03ZGk4ZHF0UUI1M01neDhpeTJBU01iNHlac1VrNlZXaG5EQ0VHMElodEVtMUtJVU1vcVdhZmpHMVJUNzNtZEtORWdJTTVOeFBwY041RkF3SmRXNmVpWk5qYzFBOXVKVnNUNDhBdUdITWp0bDNDVU02X1pQcHE3c3JaQkdHY2RBUmZCRHZMa3poamg1OEhwTmJmSlA5Tm82QzA1OGl4bGltMkxtLV83S01TeUNvVXFFX1o1SW5sSE8xZmUzTXk4eGhWV2ppb0lIdE85VGVBN2dpQnFZWVg1a25LMmstazVoalNrbEl0aDNQTVd3OTZudlNWeFdBekNGU3oyc0VLU2tn?oc=5"
   ]
  },
  {

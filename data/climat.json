@@ -841,38 +841,38 @@
    "variation": 2
   },
   "2026-12-28": {
-   "score": 24,
+   "score": 28,
    "etiquette": "Inquiétant",
-   "nb": 85,
+   "nb": 63,
    "cote": "off",
    "facteurs": [
     {
-     "id": "frappes-americaines-a-cuba-de-melenchon-a-le-pen-en-passant-",
-     "titre": "Donald Trump salue les frappes américaines à Cuba, qui nie toute arme offensive",
+     "id": "hezbollah-senior-commander-killed-in-israeli-strike-armed-gr",
+     "titre": "Une frappe israélienne tue le chef militaire du Hezbollah près de Beyrouth",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 4
+     "part": 6
     },
     {
-     "id": "radomir-sai-i-le-nationaliste-orthodoxe-porte-a-la-presidenc",
-     "titre": "En Serbie, le professeur de chimie Radomir Saicic remporte l'élection présidentielle",
+     "id": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba",
+     "titre": "Les États-Unis bombardent des installations militaires à Cuba et détruisent des drones",
      "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 4
+     "facteur": "bombard, frappe, offensive",
+     "part": 6
     },
     {
      "id": "caricom-offers-to-mediate-between-cuba-and-the-us-amid-risin",
      "titre": "Les pays des Caraïbes proposent leur médiation entre les États-Unis et Cuba",
      "sens": "on",
      "facteur": "avis du modèle",
-     "part": 1
+     "part": 2
     }
    ],
    "cotes": {
     "off": [
-     "Donald Trump salue les frappes américaines à Cuba, qui nie toute arme offensive",
-     "En Serbie, le professeur de chimie Radomir Saicic remporte l'élection présidentielle",
-     "Donald Trump annonce une frappe américaine contre le programme de missiles et de drones de Cuba"
+     "Une frappe israélienne tue le chef militaire du Hezbollah près de Beyrouth",
+     "Les États-Unis bombardent des installations militaires à Cuba et détruisent des drones",
+     "Au moins 21 morts dans une bousculade avant un concert du rappeur Tiakola au Cameroun"
     ],
     "on": [
      "Les pays des Caraïbes proposent leur médiation entre les États-Unis et Cuba",
@@ -881,16 +881,16 @@
     ]
    },
    "sur": 10,
-   "inquietent": 63,
+   "inquietent": 41,
    "rassurent": 9,
    "temps": [
-    29,
-    34,
+    14,
+    27,
     13,
     9,
     0
    ],
-   "variation": -5
+   "variation": -1
   }
  }
 }
