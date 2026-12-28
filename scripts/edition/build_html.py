@@ -57,6 +57,8 @@ MOIS_EN_ABBR = [
     "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
 ]
 
+SIGNAL = re.compile(r"^(Signa(?:l|ux) à surveiller\s*:)")
+
 
 def _unwrap_own_tag(html, tag, cls):
     """Défense contre un modèle qui renvoie déjà la balise que ce module
@@ -746,7 +748,8 @@ def build_scenarios(content):
         _card_html(kind, labels[kind], content["cards"][kind])
         for kind in ("favorable", "stable", "degrade")
     )
-    essentiel_paras = "\n".join(f'<p class="essentiel-text">{p}</p>' for p in content["essentiel_box"])
+    # « Signal à surveiller : » en gras, comme « Notre réponse : » (demande du propriétaire, 28 décembre 2026).
+    essentiel_paras = "\n".join(f'<p class="essentiel-text">{re.sub(SIGNAL, r"<strong>\1</strong>", p)}</p>' for p in content["essentiel_box"])
     df = content["delta_france"]
     # phrase_a_retenir — ajouté le 19 septembre 2026, remplace l'ancienne
     # extraction a posteriori du "chiffre" pub (voir docs/ARCHITECTURE.md) :
