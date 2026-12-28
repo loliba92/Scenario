@@ -33,11 +33,12 @@ Toute modification visuelle se vérifie à l'écran avant de la livrer, pas seul
 7. Vérifier le résultat sur la page réelle générée (accueil, Éditions, édition du jour), puis relire le rendu avant de dire que c'est fait.
 
 ### Présentation « journal » (28 décembre 2026)
-- Choix du propriétaire pour **toutes les pages vivantes, puis les prochaines éditions** ; les éditions parues gardent l'ancien style. En place : l’accueil, L’actualité, Scénarios, matières, glossaire, revue de presse, Le projet, contact, mentions légales, confidentialité, cookies. Cadre commun des générateurs : `scripts/edition/page_journal.py`. Pages fixes : `python3 scripts/seo/pages_journal.py <pages>` après toute retouche de la feuille commune.
+- Choix du propriétaire pour **toutes les pages vivantes, puis les prochaines éditions** ; les éditions parues gardent l'ancien style. En place : toutes les pages vivantes (dont météo, quiz, dossiers, décryptages, suivis, newsletter, guide, recherche). Reste le gabarit des prochaines éditions : à montrer au propriétaire avant toute mise en ligne. Cadre commun des générateurs : `scripts/edition/page_journal.py`. Pages fixes : `python3 scripts/seo/pages_journal.py <pages>` après toute retouche de la feuille commune. Suivis : `python3 scripts/seo/align_suivi_design.py` (`suivi/_gabarit.html` garde ses anciens repères, la page est convertie à sa création).
 - Feuille commune : `assets/journal.css`, activée par `<html class="journal">` ; en-tête : `build_html.tete_journal()`. Claire ou sombre selon l'appareil : toujours vérifier les deux.
 - Une seule police (Archivo), des filets, pas de cadres, d'émojis, de pictogrammes, de flèches ni de visuel de remplacement ; titres de section dans la couleur du texte, ocre pour les petits libellés.
 - `index.html` garde le gabarit des éditions, inactif, dans `<template id="gabarit-editions">` : ne pas le retirer. Refaire l'accueil sans refaire d'édition : `python3 scripts/edition/refaire_accueil.py`.
 - Jamais de petite photo étirée, ni de grand vide entre deux colonnes ou sous un article (retours du propriétaire) : mesurer le blanc sous chaque texte, photos chargées, avant de montrer une image.
+- `archives.html` et `glossaire.html` sont lus par la recherche et plusieurs programmes : après toute retouche de leur structure, essayer une recherche (« retraite » doit trouver des scénarios).
 - Revue de presse : seuls les articles vérifiés (`verifie`, `source_links.article_verifie`) sont publiés.
 
 ## Podcast

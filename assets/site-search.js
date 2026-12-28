@@ -23,9 +23,9 @@
   var EXAMPLES = ["inflation", "retraite", "bitcoin", "climat", "OTAN", "intelligence artificielle"];
 
   var MATIERES = [
-    ["economie-entreprises", "Économie & entreprises"], ["politique-institutions", "Politique & institutions"],
-    ["international", "International"], ["sciences-environnement", "Sciences & environnement"],
-    ["tech-numerique", "Tech & numérique"], ["culture-divertissement", "Culture & divertissement"], ["sport", "Sport"]
+    ["economie-entreprises", "Économie"], ["politique-institutions", "Politique"],
+    ["international", "International"], ["sciences-environnement", "Sciences"],
+    ["tech-numerique", "Tech"], ["culture-divertissement", "Culture"], ["sport", "Sport"]
   ];
   var matiere = "";  // slug de la matière choisie, "" = toutes
   var chips = document.getElementById("site-search-matieres");
@@ -56,11 +56,11 @@
   function loadEditions(doc) {
     var rows = doc.querySelectorAll("tr[data-date]");
     Array.prototype.forEach.call(rows, function (tr) {
-      var a = tr.querySelector(".col-title a");
+      var a = tr.querySelector(".col-title a[title]");      // le premier lien est celui de la matière
       if (!a) return;
       var dom = tr.querySelector(".col-domain");
       editions.push({
-        title: a.textContent.replace(/\s+/g, " ").trim(),
+        title: a.textContent.replace(/\u2060/g, "").replace(/\s+/g, " ").trim(),
         question: (a.getAttribute("title") || "").replace(/^[^\p{L}\p{N}«"'(]+/u, "").trim(),
         href: a.getAttribute("href"),
         domain: dom ? prettyDomain(dom.textContent.replace(/\s+/g, " ").trim()) : "",

@@ -1,18 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="journal fiche">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Guide pédagogique — Scénario</title>
 <link rel="canonical" href="https://lesscenarios.fr/guide-pedagogique.html">
-<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#10151c">
-<link rel="apple-touch-icon" href="assets/icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Scénario">
-<link rel="stylesheet" href="assets/pwa-install.css">
 <meta name="description" content="Comment lire un scénario, comprendre une probabilité et utiliser Scénario en classe (HGGSP, SES) — guide pratique pour lycéens, étudiants et enseignants.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Scénario">
@@ -28,548 +20,19 @@
 <meta name="twitter:title" content="Guide pédagogique — Scénario">
 <meta name="twitter:description" content="Comment lire un scénario, comprendre une probabilité et utiliser Scénario en classe (HGGSP, SES) — guide pratique pour lycéens, étudiants et enseignants.">
 <meta name="twitter:image" content="https://lesscenarios.fr/assets/social/og-image-v2.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --ink: #10151c;
-    --surface: #1a212b;
-    --surface-2: #212a35;
-    --hairline: #2c3644;
-    --paper: #ece7da;
-    --paper-dim: #a9a89c;
-    --gold: #cf9d4c;
-    --favorable: #5e9c78;
-    --stable: #6f8fae;
-    --degrade: #bd6248;
-  }
-
-  *,*::before,*::after{ box-sizing: border-box; }
-
-  html{ scroll-behavior: smooth; }
-
-  body{
-    margin:0;
-    background: var(--ink);
-    color: var(--paper);
-    font-family: "Inter", system-ui, sans-serif;
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  a{ color: inherit; }
-
-  ::selection{ background: var(--gold); color: var(--ink); }
-
-  :focus-visible{
-    outline: 2px solid var(--gold);
-    outline-offset: 3px;
-  }
-
-  .wrap{
-    max-width: 920px;
-    margin: 0 auto;
-    padding: 0 24px;
-  }
-
-  header.masthead{
-    border-bottom: 1px solid var(--hairline);
-    padding: 28px 0 22px;
-  }
-
-  .masthead-row{
-    display:flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .wordmark{
-    font-family: "Fraunces", serif;
-    font-weight: 600;
-    font-size: 1.5rem;
-    letter-spacing: 0.01em;
-    text-decoration: none;
-  }
-
-  .wordmark span{ color: var(--gold); }
-
-  .brand-rio{ color: var(--gold); }
-
-  .brand{
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-
-  .brand-row{
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    row-gap: 4px;
-    gap: 11px;
-  }
-
-
-  .brand-mark{
-    width: 30px;
-    height: 30px;
-    display: block;
-    flex: none;
-  }
-
-  nav.topnav{
-    background: var(--surface);
-    border-bottom: 1px solid var(--hairline);
-  }
-
-  nav.topnav .wrap{
-    display: flex;
-    gap: 16px;
-    padding: 12px 24px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  nav.topnav .wrap::-webkit-scrollbar{ display: none; }
-
-  .topnav a{ flex-shrink: 0; }
-
-  .topnav a{
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.76rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--paper-dim);
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-    padding-bottom: 2px;
-  }
-
-  .topnav a svg{ display: block; flex-shrink: 0; }
-
-  .topnav a:hover{ color: var(--paper); }
-
-  .topnav a[aria-current="page"]{
-    color: var(--gold);
-    border-bottom-color: var(--gold);
-  }
-
-  .hero{
-    padding: 64px 0 40px;
-    border-bottom: 1px solid var(--hairline);
-  }
-
-  .eyebrow{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--gold);
-    margin: 0 0 18px;
-  }
-
-  h1{
-    font-family: "Fraunces", serif;
-    font-weight: 600;
-    font-size: clamp(2.1rem, 5vw, 3.4rem);
-    line-height: 1.08;
-    letter-spacing: -0.01em;
-    margin: 0 0 16px;
-  }
-
-  .dek{
-    font-size: 1.1rem;
-    color: var(--paper-dim);
-    max-width: 62ch;
-    margin: 0;
-  }
-
-  section.body-section{ padding: 48px 0; border-bottom: 1px solid var(--hairline); }
-  section.body-section:last-of-type{ border-bottom: none; }
-
-  .section-label{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--gold);
-    margin: 0 0 8px;
-  }
-
-  .section-title{
-    font-family: "Fraunces", serif;
-    font-size: 1.6rem;
-    font-weight: 600;
-    margin: 0 0 20px;
-  }
-
-  .body-section p{
-    max-width: 62ch;
-    color: var(--paper-dim);
-    margin: 0 0 16px;
-  }
-
-  .body-section p:last-child{ margin-bottom: 0; }
-
-  .body-section strong{ color: var(--paper); font-weight: 500; }
-
-  .cross-link{
-    display: inline-block;
-    margin-top: 28px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.82rem;
-    color: var(--gold);
-    text-decoration: none;
-    border-bottom: 1px dotted var(--gold);
-    padding-bottom: 1px;
-  }
-
-  .cross-link:hover{ color: var(--paper); border-bottom-color: var(--paper); }
-
-  .toc{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 22px 0 0;
-  }
-
-  .toc a{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--paper-dim);
-    text-decoration: none;
-    border: 1px solid var(--hairline);
-    border-radius: 100px;
-    padding: 6px 12px;
-    transition: color .15s, border-color .15s;
-  }
-
-  .toc a:hover{ color: var(--paper); border-color: var(--paper-dim); }
-
-  .perks{
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    max-width: 62ch;
-    margin: 20px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .perks li{
-    position: relative;
-    padding-left: 26px;
-    color: var(--paper-dim);
-    font-size: 0.95rem;
-  }
-
-  .perks li::before{
-    content: "✓";
-    position: absolute;
-    left: 2px;
-    top: 0;
-    color: var(--favorable);
-    font-family: "JetBrains Mono", monospace;
-  }
-
-  /* ---------- Étapes numérotées ---------- */
-  .steps{
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin: 24px 0 0;
-    padding: 0;
-    list-style: none;
-    counter-reset: step;
-  }
-
-  .steps li{
-    display: flex;
-    gap: 14px;
-    background: var(--surface);
-    border: 1px solid var(--hairline);
-    border-radius: 8px;
-    padding: 16px 18px;
-  }
-
-  .steps li::before{
-    counter-increment: step;
-    content: counter(step);
-    flex: none;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: var(--gold);
-    color: var(--ink);
-    font-family: "JetBrains Mono", monospace;
-    font-weight: 700;
-    font-size: 0.82rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .steps .step-title{
-    display: block;
-    color: var(--paper);
-    font-weight: 500;
-    margin: 0 0 4px;
-  }
-
-  .steps .step-body{
-    display: block;
-    color: var(--paper-dim);
-    font-size: 0.92rem;
-  }
-
-  /* ---------- Cartes scénario (rappel visuel favorable/stable/dégradé) ---------- */
-  .scenario-mini-grid{
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 12px;
-    margin: 16px 0 0;
-  }
-
-  .scenario-mini{
-    border: 1px solid var(--hairline);
-    border-radius: 8px;
-    padding: 14px 16px;
-    background: var(--surface);
-    border-top: 3px solid var(--hairline);
-  }
-
-  .scenario-mini.is-favorable{ border-top-color: var(--favorable); }
-  .scenario-mini.is-stable{ border-top-color: var(--stable); }
-  .scenario-mini.is-degrade{ border-top-color: var(--degrade); }
-
-  .scenario-mini .label{
-    display: block;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin-bottom: 6px;
-  }
-
-  .scenario-mini.is-favorable .label{ color: var(--favorable); }
-  .scenario-mini.is-stable .label{ color: var(--stable); }
-  .scenario-mini.is-degrade .label{ color: var(--degrade); }
-
-  .scenario-mini p{
-    margin: 0;
-    font-size: 0.86rem;
-    color: var(--paper-dim);
-  }
-
-  /* ---------- Bloc "en classe" ---------- */
-  .classroom-block{
-    background: var(--surface);
-    border: 1px solid var(--hairline);
-    border-radius: 8px;
-    padding: 20px 22px;
-    margin: 24px 0 0;
-  }
-
-  .classroom-block h3{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.76rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--gold);
-    margin: 0 0 10px;
-  }
-
-  .classroom-block ul{
-    margin: 0;
-    padding-left: 20px;
-    color: var(--paper-dim);
-    font-size: 0.92rem;
-  }
-
-  .classroom-block li{ margin-bottom: 8px; }
-  .classroom-block + .classroom-block{ margin-top: 16px; }
-  .classroom-block li:last-child{ margin-bottom: 0; }
-
-  footer{
-    border-top: 1px solid var(--hairline);
-    padding: 32px 0 48px;
-  }
-
-  .legal-links{
-    display: flex;
-    gap: 18px;
-    flex-wrap: wrap;
-    margin: 24px 0 0;
-  }
-
-  .legal-links a{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.76rem;
-    color: var(--paper-dim);
-    text-decoration: none;
-    border-bottom: 1px dotted transparent;
-  }
-
-  .legal-links a:hover{ color: var(--paper); border-bottom-color: var(--paper-dim); }
-
-  footer .caveat{
-    font-size: 0.84rem;
-    color: var(--paper-dim);
-    max-width: 62ch;
-    margin: 0;
-  }
-
-  /* ---------- Nous suivre (ancre du menu #nous-suivre) ---------- */
-  section.follow-block{
-    padding: 28px 0 32px;
-    border-top: 1px dashed var(--hairline);
-  }
-  .follow-block-label{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--gold);
-    margin: 0 0 14px;
-  }
-  .follow-block-row{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .follow-btn{
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.74rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    text-decoration: none;
-    color: var(--gold);
-    background: transparent;
-    border: 1px solid var(--gold);
-    border-radius: 100px;
-    padding: 8px 16px;
-    flex-shrink: 0;
-    transition: background .15s, color .15s;
-  }
-  .follow-btn:hover{ background: var(--gold); color: var(--ink); }
-  .follow-btn svg{ display: block; flex-shrink: 0; }
-
-  /* ---- Devise du site (5 oct. 2026) ---- */
-  .devise-footer{
-    flex: 1 0 100%; margin: 0 0 14px;
-    font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 1.05rem;
-    color: var(--gold, #cf9d4c);
-  }
-
-  /* ---------- Ajouts du guide (11 oct. 2026) ---------- */
-  section.body-section[id]{ scroll-margin-top: 16px; }
-
-  .body-section .perks + p{ margin-top: 28px; }
-
-  .sub-title{
-    font-family: "Fraunces", serif;
-    font-size: 1.1rem;
-    font-weight: 600;
-    margin: 32px 0 0;
-  }
-
-  @media (min-width: 760px){
-    .steps{ display: grid; grid-template-columns: 1fr 1fr; }
-  }
-
-  /* Exemple de lecture */
-  .example{
-    margin: 24px 0 20px;
-    padding: 20px 22px;
-    background: var(--surface);
-    border: 1px solid var(--hairline);
-    border-radius: 8px;
-  }
-  .example p{ max-width: none; }
-  .example-tag{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--gold) !important;
-    margin: 0 0 12px !important;
-  }
-  .example-question{
-    font-family: "Fraunces", serif;
-    font-size: 1.15rem;
-    color: var(--paper) !important;
-    margin: 0 0 18px !important;
-  }
-  .example-step{
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 20px;
-    height: 20px;
-    margin-right: 8px;
-    border-radius: 50%;
-    background: var(--gold);
-    color: var(--ink);
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.7rem;
-    font-weight: 700;
-    vertical-align: middle;
-  }
-  .example-bars{ list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 10px; }
-  .example-bars li{
-    display: grid;
-    grid-template-columns: 8.5rem 1fr 4.5rem;
-    align-items: center;
-    gap: 12px;
-    font-size: 0.92rem;
-  }
-  .example-name{ color: var(--paper); white-space: nowrap; }
-  .example-pct{ color: var(--paper); text-align: right; white-space: nowrap; }
-  .example-track{ height: 10px; background: var(--surface-2); border-radius: 100px; overflow: hidden; }
-  .example-fill{ display: block; height: 100%; border-radius: 100px; }
-  .example-bars .is-favorable .example-fill{ background: var(--favorable); }
-  .example-bars .is-stable .example-fill{ background: var(--stable); }
-  .example-bars .is-degrade .example-fill{ background: var(--degrade); }
-  .example-france{ color: var(--paper-dim); font-size: 0.9rem; margin: 0 !important; }
-
-  /* Erreurs de lecture */
-  .mistakes{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 0; }
-  .mistake{
-    background: var(--surface);
-    border: 1px solid var(--hairline);
-    border-radius: 8px;
-    padding: 14px 16px;
-  }
-  .body-section .mistake p{ margin: 0; max-width: none; font-size: 0.9rem; }
-  .body-section .mistake .mistake-wrong{ color: var(--paper); font-style: italic; margin-bottom: 8px; }
-
-  /* Séance type */
-  .timeline{ list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-  .timeline li{ display: grid; grid-template-columns: 4.5rem 1fr; gap: 12px; margin: 0; font-size: 0.92rem; }
-  .timeline .time{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.78rem;
-    color: var(--gold);
-    padding-top: 2px;
-  }
-
-  @media (max-width: 759px){
-    .mistakes{ grid-template-columns: 1fr; }
-    .example-bars li{ grid-template-columns: 6.5rem 1fr 3.6rem; gap: 8px; font-size: 0.86rem; }
-    .example{ padding: 16px; }
-  }
-</style>
+<!-- journal:start -->
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Scénario">
+<link rel="preload" href="assets/polices/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/pwa-install.css">
+<link rel="stylesheet" href="assets/journal.css?v=c41965f9">
+<!-- journal:end -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -613,22 +76,13 @@
 
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">Guide pédagogique</p>
     <h1>Lire un scénario, en classe ou seul</h1>
-    <p class="dek">Une méthode courte pour lire une édition de <strong>Scéna<span class="brand-rio">rio</span></strong>, comprendre ses chiffres et s'en servir en classe (HGGSP, SES) ou en autonomie. Pour savoir ce qu'est le site, voir <a href="le-projet.html">Le projet</a>.</p>
-    <nav class="toc" aria-label="Sommaire de la page">
-      <a href="#lire">4 étapes</a>
-      <a href="#exemple">Un exemple</a>
-      <a href="#probabilite">Les probabilités</a>
-      <a href="#classe">En classe</a>
-      <a href="#aller-plus-loin">Aller plus loin</a>
-    </nav>
+    <p class="dek">Une méthode courte pour lire une édition de Scénario, comprendre ses chiffres et s'en servir en classe (HGGSP, SES) ou en autonomie. Pour savoir ce qu'est le site, voir <a href="le-projet.html">Le projet</a>.</p>
   </div>
 </section>
 
 <section class="body-section" id="lire">
   <div class="wrap">
-    <p class="section-label">Méthode</p>
     <h2 class="section-title">Lire une édition en 4 étapes</h2>
     <p>Chaque édition suit la même structure. Une fois qu'on la repère, la lecture va vite. Et ce réflexe d'analyse sert bien au-delà de Scénario.</p>
     <ol class="steps">
@@ -667,7 +121,6 @@
 
 <section class="body-section" id="exemple">
   <div class="wrap">
-    <p class="section-label">Un exemple</p>
     <h2 class="section-title">Une édition, lue pas à pas</h2>
     <p>Voici une édition imaginaire, avec des chiffres inventés pour l'exercice. Les quatre étapes y sont repérées.</p>
     <figure class="example" aria-labelledby="example-q">
@@ -698,7 +151,6 @@
 
 <section class="body-section" id="probabilite">
   <div class="wrap">
-    <p class="section-label">Notions de base</p>
     <h2 class="section-title">Lire une probabilité sans se tromper</h2>
     <p>Le piège le plus fréquent&nbsp;: lire «&nbsp;60&nbsp;%&nbsp;» comme une quasi-certitude. Or l'issue contraire reste réelle <strong>4 fois sur 10</strong>. Trois repères évitent le contresens&nbsp;:</p>
     <ul class="perks">
@@ -721,17 +173,16 @@
         <p class="mistake-right">Pas forcément. Une issue à 25&nbsp;% se produit une fois sur quatre&nbsp;: c'est la règle du jeu.</p>
       </div>
     </div>
-    <a class="cross-link" href="le-projet.html#probabilite">La définition complète, avec l'exemple de la météo →</a>
+    <a class="cross-link" href="le-projet.html#probabilite">La définition complète, avec l'exemple de la météo</a>
   </div>
 </section>
 
 <section class="body-section" id="classe">
   <div class="wrap">
-    <p class="section-label">En classe</p>
     <h2 class="section-title">Utiliser Scénario en HGGSP, SES ou culture générale</h2>
     <p>Scénario ne donne pas de réponse toute faite. Il entraîne à peser le pour et le contre, à mesurer une incertitude et à comparer plusieurs issues. C'est l'exercice attendu en HGGSP comme en SES.</p>
     <div class="classroom-block">
-      <h3>Séance type · 30 minutes</h3>
+      <h3>Une séance de 30 minutes</h3>
       <ol class="timeline">
         <li><span class="time">5 min</span><span><strong>Lecture individuelle.</strong> Chacun lit la question et les trois titres de scénarios.</span></li>
         <li><span class="time">10 min</span><span><strong>Trois groupes.</strong> Chaque groupe prend un scénario et relève les indicateurs et les chiffres qui le soutiennent.</span></li>
@@ -760,27 +211,24 @@
 
 <section class="body-section" id="aller-plus-loin">
   <div class="wrap">
-    <p class="section-label">Aller plus loin</p>
     <h2 class="section-title">Les autres ressources du site</h2>
     <ul class="perks">
-      <li><span><a href="le-projet.html">Le projet</a> — la méthode complète, l'équipe, le rythme des 7 jours.</span></li>
-      <li><span><a href="glossaire.html">Glossaire</a> — tous les termes techniques, avec recherche et filtres.</span></li>
-      <li><span><a href="archives.html">Scénarios</a> — toutes les éditions passées, à parcourir par matière.</span></li>
-      <li><span><a href="newsletter.html">Newsletter</a> — l'édition du jour directement par e-mail.</span></li>
-      <li><span><a href="#nous-suivre">Podcast</a> — l'édition à écouter chaque jour, sur Spotify.</span></li>
+      <li><span><a href="le-projet.html">Le projet</a>&nbsp;: la méthode complète, l'équipe.</span></li>
+      <li><span><a href="glossaire.html">Glossaire</a>&nbsp;: tous les termes techniques, avec recherche et filtres.</span></li>
+      <li><span><a href="archives.html">Scénarios</a>&nbsp;: toutes les éditions passées, à parcourir par matière.</span></li>
+      <li><span><a href="newsletter.html">Newsletter</a>&nbsp;: l'édition du jour directement par e-mail.</span></li>
+      <li><span><a href="#nous-suivre">Podcast</a>&nbsp;: l'édition à écouter chaque jour, sur Spotify.</span></li>
     </ul>
   </div>
 </section>
 
 <section class="follow-block" id="nous-suivre">
   <div class="wrap">
-    <p class="follow-block-label">Nous suivre</p>
     <div class="follow-block-row">
       <a class="follow-btn" href="https://www.facebook.com/share/1DZVhe3KtR/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#000" stroke="currentColor" stroke-width="1"></rect><rect x="10.3" y="9.5" width="2.4" height="9" fill="#fff"></rect><rect x="10.3" y="6" width="4.7" height="2.6" rx="1" fill="#fff"></rect><rect x="7.8" y="11.6" width="6.5" height="2" fill="#fff"></rect></svg> Facebook</a>
       <a class="follow-btn" href="https://www.instagram.com/scenarios.actu/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg> Instagram</a>
       <a class="follow-btn" href="https://www.threads.com/@scenarios.actu" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M16 8v5.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-4 7.5"></path></svg> Threads</a>
       <a class="follow-btn" href="https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M6.8 9.4c3.6-1 7.4-.7 10.6 1"></path><path d="M7.4 12.6c3-.8 6-.5 8.6.9"></path><path d="M8 15.6c2.4-.6 4.7-.4 6.6.7"></path></svg> Spotify</a>
-      <span style="flex-basis:100%" aria-hidden="true"></span>
       <a class="follow-btn" href="newsletter.html">Newsletter</a>
       <a class="follow-btn" href="https://buymeacoffee.com/scenario" target="_blank" rel="noopener noreferrer">Soutenir</a>
       <a class="follow-btn" href="https://google.com/preferences/source?q=lesscenarios.fr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg> Source préférée Google</a>

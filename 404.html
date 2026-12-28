@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="journal">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,18 +9,15 @@
   // Anciennes adresses anglaises (/en/...) : retour à l'accueil.
   if (/^\/en(\/|$)/.test(location.pathname)) location.replace("/");
 </script>
-<style>
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0b0d12;color:#e9e6dd;font-family:Georgia,serif;text-align:center;padding:24px}
-  h1{font-size:1.6rem;margin:0 0 12px}
-  p{margin:0 0 20px;color:#b9b6ad}
-  a{color:#c9a24a}
-</style>
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/journal.css?v=c41965f9">
 </head>
 <body>
-<main>
+<header class="masthead"><div class="wrap"><div class="brand"><div class="brand-row"><img class="brand-mark" src="/assets/logo.svg" alt=""><a class="wordmark" href="/">Scéna<span>rio</span></a></div></div></div></header>
+<main class="hero"><div class="wrap">
   <h1>Cette page n'existe pas</h1>
-  <p>L'adresse a peut-être changé. Vous pouvez revenir à l'accueil ou consulter les scénarios.</p>
-  <p><a href="/">Accueil</a> · <a href="/archives.html">Scénarios</a></p>
-</main>
+  <p class="dek">Son adresse a peut-être changé.</p>
+  <p class="p404"><a class="suite" href="/">Accueil</a><a class="suite" href="/archives.html">Tous les scénarios</a><a class="suite" href="/recherche.html">Rechercher</a></p>
+</div></main>
 </body>
 </html>

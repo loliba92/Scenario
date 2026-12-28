@@ -15,7 +15,8 @@ import build_html  # noqa: E402
 DEBUT, FIN = "<!-- journal:start -->", "<!-- journal:end -->"
 ANCIENS = re.compile(r'<(?:meta name="(?:theme-color|apple-mobile-web-app-[a-z-]+)"|link rel="(?:icon|manifest|apple-touch-icon|preconnect)"|'
                      r'link rel="stylesheet" href="assets/pwa-install\.css"|link href="https://fonts\.googleapis)[^>]*>\n?')
-FICHES = {"mentions-legales.html", "politique-de-confidentialite.html", "cookies.html", "contact.html"}   # titre à gauche, texte à droite
+FICHES = {"mentions-legales.html", "politique-de-confidentialite.html", "cookies.html", "contact.html",
+          "guide-pedagogique.html", "bienvenue.html", "confirmez-votre-email.html"}   # titre à gauche, texte à droite
 
 
 def convertir(page: str, nom: str) -> str:

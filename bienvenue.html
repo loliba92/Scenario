@@ -1,17 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="journal fiche">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Bienvenue — Scénario</title>
-<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#10151c">
-<link rel="apple-touch-icon" href="assets/icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Scénario">
-<link rel="stylesheet" href="assets/pwa-install.css">
 <meta name="robots" content="noindex,follow">
 <meta name="description" content="Votre inscription à Scénario est confirmée — vous recevrez votre prochain email dès la prochaine édition publiée.">
 <meta property="og:type" content="website">
@@ -28,350 +20,19 @@
 <meta name="twitter:title" content="Bienvenue — Scénario">
 <meta name="twitter:description" content="Votre inscription à Scénario est confirmée — vous recevrez votre prochain email dès la prochaine édition publiée.">
 <meta name="twitter:image" content="https://lesscenarios.fr/assets/social/og-image-v2.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --ink: #10151c;
-    --surface: #1a212b;
-    --surface-2: #212a35;
-    --hairline: #2c3644;
-    --paper: #ece7da;
-    --paper-dim: #a9a89c;
-    --gold: #cf9d4c;
-    --favorable: #5e9c78;
-    --stable: #6f8fae;
-    --degrade: #bd6248;
-  }
-
-  *,*::before,*::after{ box-sizing: border-box; }
-
-  html{ scroll-behavior: smooth; }
-
-  body{
-    margin:0;
-    background: var(--ink);
-    color: var(--paper);
-    font-family: "Inter", system-ui, sans-serif;
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  a{ color: inherit; }
-
-  ::selection{ background: var(--gold); color: var(--ink); }
-
-  :focus-visible{
-    outline: 2px solid var(--gold);
-    outline-offset: 3px;
-  }
-
-  .wrap{
-    max-width: 920px;
-    margin: 0 auto;
-    padding: 0 24px;
-  }
-
-  header.masthead{
-    border-bottom: 1px solid var(--hairline);
-    padding: 28px 0 22px;
-  }
-
-  .masthead-row{
-    display:flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .wordmark{
-    font-family: "Fraunces", serif;
-    font-weight: 600;
-    font-size: 1.5rem;
-    letter-spacing: 0.01em;
-    text-decoration: none;
-  }
-
-  .wordmark span{ color: var(--gold); }
-
-  .brand-rio{ color: var(--gold); }
-
-  .brand{
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-
-  .brand-row{
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    row-gap: 4px;
-    gap: 11px;
-  }
-
-
-  .brand-mark{
-    width: 30px;
-    height: 30px;
-    display: block;
-    flex: none;
-  }
-
-  nav.topnav{
-    background: var(--surface);
-    border-bottom: 1px solid var(--hairline);
-  }
-
-  nav.topnav .wrap{
-    display: flex;
-    gap: 16px;
-    padding: 12px 24px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  nav.topnav .wrap::-webkit-scrollbar{ display: none; }
-
-  .topnav a{ flex-shrink: 0; }
-
-  .topnav a{
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.76rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--paper-dim);
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-    padding-bottom: 2px;
-  }
-
-  .topnav a svg{ display: block; flex-shrink: 0; }
-
-  .topnav a:hover{ color: var(--paper); }
-
-  .topnav a[aria-current="page"]{
-    color: var(--gold);
-    border-bottom-color: var(--gold);
-  }
-
-  .hero{
-    padding: 64px 0 40px;
-    border-bottom: 1px solid var(--hairline);
-  }
-
-  .eyebrow{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--gold);
-    margin: 0 0 18px;
-  }
-
-  h1{
-    font-family: "Fraunces", serif;
-    font-weight: 600;
-    font-size: clamp(2.1rem, 5vw, 3.4rem);
-    line-height: 1.08;
-    letter-spacing: -0.01em;
-    margin: 0 0 16px;
-    max-width: 16ch;
-  }
-
-  .dek{
-    font-size: 1.1rem;
-    color: var(--paper-dim);
-    max-width: 62ch;
-    margin: 0;
-  }
-
-  section.body-section{ padding: 48px 0; border-bottom: 1px solid var(--hairline); }
-  section.body-section:last-of-type{ border-bottom: none; }
-
-  .section-label{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--paper-dim);
-    margin: 0 0 8px;
-  }
-
-  .section-title{
-    font-family: "Fraunces", serif;
-    font-size: 1.6rem;
-    font-weight: 600;
-    margin: 0 0 20px;
-  }
-
-  .body-section p{
-    max-width: 62ch;
-    color: var(--paper-dim);
-    margin: 0 0 16px;
-  }
-
-  .body-section p:last-child{ margin-bottom: 0; }
-
-  .body-section strong{ color: var(--paper); font-weight: 500; }
-
-  .perks{
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    max-width: 62ch;
-    margin: 24px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .perks li{
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    color: var(--paper-dim);
-    font-size: 0.95rem;
-  }
-
-  .perks li::before{
-    content: "✓";
-    color: var(--favorable);
-    font-family: "JetBrains Mono", monospace;
-  }
-
-  .submit-btn{
-    align-self: flex-start;
-    display: inline-block;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    text-decoration: none;
-    color: var(--ink);
-    background: var(--gold);
-    border: 1px solid var(--gold);
-    border-radius: 100px;
-    padding: 10px 24px;
-    cursor: pointer;
-    transition: opacity .15s;
-  }
-
-  .submit-btn:hover{ opacity: 0.9; }
-
-  .telegram-card{
-    border: 1px solid var(--gold);
-    border-radius: 14px;
-    padding: 28px;
-    margin: 24px 0 0;
-    max-width: 62ch;
-    background: var(--surface);
-  }
-
-  .telegram-card-title{
-    font-family: "Fraunces", serif;
-    font-weight: 600;
-    font-size: 1.2rem;
-    color: var(--paper);
-    margin: 0 0 12px;
-  }
-
-  .telegram-card p{ margin: 0 0 20px; }
-  .telegram-card p:last-of-type{ margin-bottom: 24px; }
-
-  .cross-link{
-    display: inline-block;
-    margin-top: 28px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.82rem;
-    color: var(--gold);
-    text-decoration: none;
-    border-bottom: 1px dotted var(--gold);
-    padding-bottom: 1px;
-  }
-
-  .cross-link:hover{ color: var(--paper); border-bottom-color: var(--paper); }
-
-  footer{
-    border-top: 1px solid var(--hairline);
-    padding: 32px 0 48px;
-  }
-
-
-  .legal-links{
-    display: flex;
-    gap: 18px;
-    flex-wrap: wrap;
-    margin: 24px 0 0;
-  }
-
-  .legal-links a{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.76rem;
-    color: var(--paper-dim);
-    text-decoration: none;
-    border-bottom: 1px dotted transparent;
-  }
-
-  .legal-links a:hover{ color: var(--paper); border-bottom-color: var(--paper-dim); }
-
-  footer .caveat{
-    font-size: 0.84rem;
-    color: var(--paper-dim);
-    max-width: 62ch;
-    margin: 0;
-  }
-
-  /* ---------- Nous suivre (ancre du menu #nous-suivre) ---------- */
-  section.follow-block{
-    padding: 28px 0 32px;
-    border-top: 1px dashed var(--hairline);
-  }
-  .follow-block-label{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--gold);
-    margin: 0 0 14px;
-  }
-  .follow-block-row{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .follow-btn{
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.74rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    text-decoration: none;
-    color: var(--gold);
-    background: transparent;
-    border: 1px solid var(--gold);
-    border-radius: 100px;
-    padding: 8px 16px;
-    flex-shrink: 0;
-    transition: background .15s, color .15s;
-  }
-  .follow-btn:hover{ background: var(--gold); color: var(--ink); }
-  .follow-btn svg{ display: block; flex-shrink: 0; }
-
-  /* ---- Devise du site (5 oct. 2026) ---- */
-  .devise-footer{
-    flex: 1 0 100%; margin: 0 0 14px;
-    font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 1.05rem;
-    color: var(--gold, #cf9d4c);
-  }
-  .telegram-card .follow-btn{ margin:0 6px 10px 0; }
-</style>
+<!-- journal:start -->
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Scénario">
+<link rel="preload" href="assets/polices/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/pwa-install.css">
+<link rel="stylesheet" href="assets/journal.css?v=c41965f9">
+<!-- journal:end -->
 </head>
 <body>
 
@@ -401,43 +62,39 @@
 
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">Newsletter · Inscription confirmée</p>
     <h1>Bienvenue dans Scénario</h1>
-    <p class="dek">C'est fait : votre adresse est confirmée. Vous recevrez votre premier email dès la prochaine édition publiée.</p>
+    <p class="dek">Votre adresse est confirmée. Vous recevrez votre premier email dès la prochaine édition publiée.</p>
   </div>
 </section>
 
 <section class="body-section">
   <div class="wrap">
-    <p class="section-label">Ce qui vous attend</p>
     <h2 class="section-title">Ce que vous allez recevoir</h2>
-    <p>Selon les formules cochées lors de l'inscription, vous recevrez l'édition quotidienne, le récap hebdomadaire, ou les deux — indépendamment l'une de l'autre.</p>
+    <p>Les lettres que vous avez cochées à l'inscription : l'une, l'autre ou les deux.</p>
     <ul class="perks">
-      <li>Quotidienne : un email chaque matin, dès qu'une nouvelle édition est publiée</li>
-      <li>Hebdomadaire : un seul email le dimanche soir, avec les 7 sujets de la semaine</li>
-      <li>100 % gratuit, sans engagement — désinscription en un clic, à tout moment</li>
-      <li>Votre email ne sert qu'à ça — jamais revendu, jamais partagé</li>
+      <li>Le scénario du jour : un email chaque matin</li>
+      <li>Le récap de la semaine : un email le dimanche, avec les sept sujets</li>
+      <li>Gratuit, et vous vous désinscrivez en un clic</li>
+      <li>Votre adresse ne sert qu'à cet envoi</li>
     </ul>
-    <a class="submit-btn" href="/" style="margin-top:24px;">Lire l'édition du jour</a>
+    <a class="submit-btn" href="/">Lire l'édition du jour</a>
   </div>
 </section>
 
 <section class="body-section">
   <div class="wrap">
-    <p class="section-label">Bonus</p>
     <h2 class="section-title">Écouter et suivre Scénario</h2>
     <div class="telegram-card">
       <p>Le podcast du jour, en quelques minutes, et nos actualités en priorité dans Google.</p>
       <a class="follow-btn" href="https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M6.8 9.4c3.6-1 7.4-.7 10.6 1"></path><path d="M7.4 12.6c3-.8 6-.5 8.6.9"></path><path d="M8 15.6c2.4-.6 4.7-.4 6.6.7"></path></svg> Spotify</a>
       <a class="follow-btn" href="https://google.com/preferences/source?q=lesscenarios.fr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg> Source préférée Google</a>
     </div>
-    <a class="cross-link" href="le-projet.html">Comment nous travaillons → Le projet</a>
+    <a class="cross-link" href="le-projet.html">Comment nous travaillons</a>
   </div>
 </section>
 
 <section class="follow-block" id="nous-suivre">
   <div class="wrap">
-    <p class="follow-block-label">Nous suivre</p>
     <div class="follow-block-row">
       <a class="follow-btn" href="https://www.facebook.com/share/1DZVhe3KtR/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#000" stroke="currentColor" stroke-width="1"></rect><rect x="10.3" y="9.5" width="2.4" height="9" fill="#fff"></rect><rect x="10.3" y="6" width="4.7" height="2.6" rx="1" fill="#fff"></rect><rect x="7.8" y="11.6" width="6.5" height="2" fill="#fff"></rect></svg> Facebook</a>
       <a class="follow-btn" href="https://www.instagram.com/scenarios.actu/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg> Instagram</a>
