@@ -113,6 +113,11 @@ orale/conversationnelle ou adresse directe au lecteur qui casserait ce ton \
 au milieu d'un paragraphe d'analyse (le tutoiement reste normal dans les \
 éléments d'interface : essentiel, retenir-box, CTA — ne les signale pas).
 
+   Le texte est court et aéré, avec des intertitres (`intertitres`) : c'est \
+voulu, ne demande jamais de l'allonger. Signale en revanche toute phrase \
+creuse, qu'on peut retirer sans perdre un fait, et tout intertitre qui \
+n'est pas un fait du paragraphe qu'il annonce.
+
 4. **Répétitions lexicales.** Un même mot ou une même image répétés 3 fois \
 ou plus sous des formes proches dans l'édition (hors termes techniques du \
 lexique, répétés par nature).

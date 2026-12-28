@@ -12,7 +12,7 @@ import re
 import sys
 
 MODELE = "google/gemini-3.7-flash"
-CHAMPS = ("enjeu_en_clair", "dek", "comprendre_box", "cards", "essentiel_box", "delta_france", "phrase_a_retenir")
+CHAMPS = ("enjeu_en_clair", "dek", "intertitres", "comprendre_box", "cards", "essentiel_box", "delta_france", "phrase_a_retenir")
 NOMBRE = re.compile(r"\d+(?:[ \u00a0\u202f]\d{3})*(?:[.,]\d+)?")
 
 

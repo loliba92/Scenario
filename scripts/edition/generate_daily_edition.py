@@ -58,7 +58,9 @@ REDACTION_PROMPT_PATH = REPO_ROOT / "docs" / "routine-redaction-prompt.md"
 # l'aperçu). Décision de l'éditeur : 1000 mots au 1er essai, 900 au 2e, 800 au 3e. La consigne donnée au modèle
 # reste de viser plus haut ; seul le REFUS est assoupli.
 # 25 décembre 2026 : scénarios de 40 mots (titre, un paragraphe, une ligne France), les seuils baissent d'autant.
-MIN_WORDS_PAR_ESSAI = (650, 600, 550)
+MIN_WORDS_PAR_ESSAI = (450, 420, 380)   # texte aéré demandé par le propriétaire le 28 décembre 2026 (650 avant : « trop dense »)
+MAX_WORDS_DEK, MAX_WORDS_PARAGRAPHE = 520, 75   # refus au-delà ; la consigne demande 350 à 450 mots et 60 mots par paragraphe
+INTERTITRES = (3, 5)
 MAX_WORDS_CARTE = {"h3": 14, "why": 38, "france_line": 18}   # refus au-delà ; la consigne demande 10, 28 et 12
 MIN_WORDS = MIN_WORDS_PAR_ESSAI[0]
 MIN_WORDS_FINAL = MIN_WORDS_PAR_ESSAI[-1]  # seuil du contrôle final du HTML : le plus tolérant, sinon un texte accepté au 3e essai serait refusé après coup
@@ -550,20 +552,11 @@ def build_retry_reinforcement(errors):
             f"**PROBLÈME PRINCIPAL, non négociable : {length_errors[0]}**\n\n"
             "Ce n'est pas un ajustement à la marge — la réponse précédente était "
             "nettement trop courte, et une réponse encore plus courte serait un "
-            "nouvel échec. Vise 800 à 900 mots au total pour dek + why + lexique, "
-            "PAS 650 pile — une cible pile sur le minimum retombe presque toujours "
-            "en dessous une fois comptée. Pour corriger, développe réellement le "
-            "contenu, jamais en délayant les phrases existantes avec des mots creux :\n"
-            "- `dek` : exactement 6 paragraphes complets, **chacun au moins 90 mots, "
-            "idéalement 100 à 130**, couvrant chacun un aspect distinct du sujet "
-            "(acteurs, chiffres, causes de fond, calendrier, enjeu, contexte "
-            "international).\n"
+            "nouvel échec. Vise 500 à 600 mots au total pour dek + why + lexique. Pour corriger, "
+            "ajoute des faits du brief, jamais des mots creux :\n"
+            "- `dek` : 7 à 9 paragraphes courts, 30 à 60 mots chacun, 350 à 450 mots en tout, une idée par paragraphe.\n"
             "- Chaque carte (`favorable`/`stable`/`degrade`) : un seul "
-            "paragraphe `why`, **28 mots au plus** ; développer `dek`, pas les scénarios.\n"
-            "- Arithmétique de vérification avant de répondre : 6 × ~110 (dek) + "
-            "3 × ~25 (why) + lexique (~100) ≈ 835 mots — si ton brouillon "
-            "interne est nettement en dessous, ajoute du contenu avant de renvoyer, "
-            "ne renvoie jamais un brouillon dont tu sais qu'il est trop court.\n"
+            "paragraphe `why`, **28 mots au plus**.\n"
             "- Utilise systématiquement TOUS les faits chiffrés du brief, pas "
             "seulement les plus évidents — chaque fait du brief encore inutilisé "
             "est une occasion d'ajouter du contenu réel, jamais du remplissage "
@@ -584,7 +577,7 @@ def build_retry_reinforcement(errors):
             "paragraphe de TON PROPRE tableau `dek` juste après lequel cet "
             "encart doit apparaître. Sans ce champ, l'encart n'apparaît nulle "
             "part dans la page finale, même s'il est par ailleurs bien rédigé. "
-            "Exemple concret, pour un `dek` de 6 paragraphes où l'encart doit "
+            "Exemple concret, pour un `dek` de 8 paragraphes où l'encart doit "
             "suivre le 2e paragraphe (index 1) :\n"
             '```json\n'
             '"comprendre_box": [{"lead": "...", "text": "...", "apres_dek_index": 1}]\n'
@@ -1170,6 +1163,20 @@ def apply_apres_dek_index_fallback(content):
 # ---------------------------------------------------------------------------
 # Validation du contenu retourné par le modèle (avant construction HTML)
 # ---------------------------------------------------------------------------
+def defauts_d_aeration(content):
+    """Texte trop dense : paragraphes longs, total trop long, intertitres absents (demande du propriétaire, 28 décembre 2026)."""
+    dek = [re.sub(r"<[^>]+>", "", p) for p in content.get("dek") or [] if isinstance(p, str)]
+    longs = [i for i, p in enumerate(dek) if len(p.split()) > MAX_WORDS_PARAGRAPHE]
+    total, n = sum(len(p.split()) for p in dek), len(build_html.intertitres_valides(content))
+    d = [f"dek : paragraphe(s) {longs} de plus de {MAX_WORDS_PARAGRAPHE} mots, à couper ou à alléger (60 mots au plus)"] if longs else []
+    if total > MAX_WORDS_DEK:
+        d.append(f"dek : {total} mots, trop dense (350 à 450 attendus) ; retirer les phrases qui n'apportent aucun fait")
+    if not INTERTITRES[0] <= n <= INTERTITRES[1]:
+        d.append(f"intertitres : {n} valide(s), {INTERTITRES[0]} à {INTERTITRES[1]} attendus, {{\"avant\": index du paragraphe, \"titre\": 3 à 8 mots}}, "
+                 "index croissants, jamais 0, au plus un par paragraphe")
+    return d
+
+
 def validate_content_schema(content, brief, min_words=MIN_WORDS):
     errors = []
     required = ["h1", "question_text", "section_title", "dek",
@@ -1184,6 +1191,8 @@ def validate_content_schema(content, brief, min_words=MIN_WORDS):
 
     if len(content["dek"]) < 3:
         errors.append(f"dek : {len(content['dek'])} paragraphes (minimum 3 attendu)")
+    if min_words > MIN_WORDS_FINAL:      # dernier essai : une page un peu dense vaut mieux que pas de page
+        errors.extend(defauts_d_aeration(content))
 
     # « L'enjeu en clair » : obligatoire sur tous les sujets depuis le 24 décembre 2026
     # (demande du propriétaire : des articles pédagogiques et simples à comprendre, sans exception).

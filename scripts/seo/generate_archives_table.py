@@ -74,7 +74,7 @@ def extract_title(text):
 
 def extract_question(text):
     """Extrait la problématique du bloc .question-text."""
-    m = re.search(r'<p class="question-text">([^<]+)</p>', text)
+    m = re.search(r'<p class="question-text(?: sr)?">([^<]+)</p>', text)
     if m:
         return html.unescape(m.group(1))
     return None
