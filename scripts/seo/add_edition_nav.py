@@ -63,7 +63,8 @@ def lien(classe, rel, sens, date, dossier):
             f'      </a>\n')
 
 
-def bloc(date, dates, dossier):
+def bloc(date, dates, dossier, journal=False):
+    """journal : présentation actuelle du site, sans flèche ni libellé (la mise en forme est dans assets/journal.css)."""
     i = dates.index(date)
     liens = ""
     if i > 0:
@@ -72,20 +73,24 @@ def bloc(date, dates, dossier):
         liens += lien("next", "next", "Édition suivante", dates[i + 1], dossier)
     if not liens:
         return ""
+    if journal:
+        liens = re.sub(r"← | →", "", liens)
+    label = "" if journal else '    <p class="section-label">Autres éditions</p>\n'
     return (f'{DEBUT}\n<nav class="edition-nav" aria-label="Autres éditions">\n  <div class="wrap">\n'
-            f'    <p class="section-label">Autres éditions</p>\n    <div class="edition-nav-row">\n{liens}'
+            f'{label}    <div class="edition-nav-row">\n{liens}'
             f'    </div>\n  </div>\n</nav>\n{FIN}\n\n')
 
 
 def appliquer(texte, date, dates, dossier):
     """Renvoie le texte avec le bloc à jour (ou inchangé si la page n'a pas la structure attendue)."""
     texte = BLOC.sub("", texte)
-    html = bloc(date, dates, dossier)
-    ancre = next((a for a in ('<section class="share-block"', "<footer") if a in texte), None)
+    journal = '<html lang="fr" class="journal">' in texte
+    html = bloc(date, dates, dossier, journal)
+    ancre = next((a for a in ('<section class="share-block"', '<section class="follow-block"' if journal else "<footer", "<footer") if a in texte), None)
     if not html or ancre is None:
         return texte
     texte = texte.replace(ancre, html + ancre, 1)
-    if CSS_ID not in texte and "</head>" in texte:
+    if not journal and CSS_ID not in texte and "</head>" in texte:
         texte = texte.replace("</head>", CSS + "</head>", 1)
     return texte
 

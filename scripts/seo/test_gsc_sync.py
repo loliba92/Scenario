@@ -120,6 +120,17 @@ class TestExecution(unittest.TestCase):
             self.assertEqual(summ["totaux"]["clicks"], 2)
             self.assertEqual(json.loads((Path(d) / "indexation.json").read_text())["pages"][0]["verdict"], "PASS")
 
+    def test_annonce_les_deux_plans(self):
+        vus = []
+        base = self._http_factice([g.DEFAULT_SITE])
+
+        def suivi(method, url, headers=None, body=None, timeout=60):
+            vus.append((method, url))
+            return base(method, url, headers, body, timeout)
+        with mock.patch.object(g, "_http", suivi):
+            self.assertEqual(g.annoncer(_faux_compte(), g.DEFAULT_SITE), 0)
+        self.assertEqual([u.rsplit("%2F", 1)[1] for m, u in vus if m == "PUT"], list(g.SITEMAPS))
+
     def test_site_absent_explique_la_cause(self):
         info = _faux_compte()
         with mock.patch.object(g, "_http", self._http_factice(["https://autre.fr/"])):

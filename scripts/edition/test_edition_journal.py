@@ -29,6 +29,28 @@ class EditionJournal(unittest.TestCase):
         for bloc in ["t0", "t4", ">n<", ">c<", ">m<"]:
             self.assertEqual(h.count(bloc), 1)
 
+    def test_phrase_perdue_reperee(self):
+        avant = "<main><p>Une première phrase. La seconde manque !</p><script>var x = 'rien';</script></main>"
+        self.assertEqual(ej.manques(avant, "<main><p>Une première phrase.</p></main>"), ["La seconde manque !"])
+
+    def test_coupe_entre_deux_phrases(self):
+        p = "Un début. " + "<strong>Mot en gras.</strong> Puis une phrase assez longue pour compter dans la mesure. " * 6
+        debut, suite = ej.debut_et_suite(p)
+        self.assertEqual((debut + " " + suite).split(), p.split())
+        self.assertEqual(debut.count("<strong>"), debut.count("</strong>"))
+        self.assertTrue(suite)
+
+    def test_graphique_en_barres_dessinees(self):
+        svg = ('<div class="dc-chart-box"><p class="dc-chart-lead">T</p><svg aria-label="a"><text class="dc-bar-label">France</text>'
+               '<rect class="dc-bar" width="200"></rect><text class="dc-bar-value">12 %</text></svg><p class="dc-chart-caption">S</p></div>')
+        h = ej.graphique(ej.BeautifulSoup(svg, "html.parser").div)
+        self.assertIn("width:70%", h)
+        self.assertIn("France", h)
+
+    def test_toutes_les_editions_semblables_converties(self):
+        anciennes = [f.name for f in ARCHIVES.glob("20??-??-??.html") if "2026-08-12" <= f.stem <= "2026-12-28" and '<main class="ed">' not in f.read_text(encoding="utf-8")]
+        self.assertEqual(anciennes, [])
+
     def test_eventail_vingt_traits(self):
         h = ej.eventail_trois([("Favorable", 35), ("Stable", 45), ("Dégradé", 20)])
         self.assertEqual(h.count("<path"), 20)

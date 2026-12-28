@@ -13,8 +13,9 @@ Intégré dans generate_daily_edition.py après rédaction, avant build_html.py.
 
 import json
 import re
-from datetime import datetime
 from typing import Optional
+
+from generate_seo_head import heure_publication
 
 
 def generate_seo_title(h1: str, domain: str, keywords: list[str]) -> str:
@@ -149,11 +150,7 @@ def generate_newsarticle_json(
     """
 
     # Formater date ISO
-    try:
-        dt = datetime.fromisoformat(date_published.replace("Z", "+00:00"))
-        iso_date = dt.isoformat()
-    except:
-        iso_date = date_published
+    iso_date = heure_publication(date_published[:10])
 
     # Mapper domaine → section
     section_map = {

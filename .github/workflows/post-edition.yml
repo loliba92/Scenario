@@ -375,6 +375,11 @@ jobs:
         if: steps.config.outputs.publish == 'true'
         run: python3 scripts/seo/add_edition_nav.py || echo "add_edition_nav.py a échoué (non bloquant)"
 
+      # Présentation actuelle du site (demande du propriétaire, 28 décembre 2026). Si une phrase manquait, la page garde l'ancienne présentation.
+      - name: Mettre l'édition du jour dans la présentation du site
+        if: steps.config.outputs.publish == 'true'
+        run: python3 scripts/edition/edition_journal.py --derniere || echo "::warning::Édition gardée dans l'ancienne présentation (voir le message ci-dessus)."
+
       # Même convention que reads.yml : commit d'abord,
       # rebase ensuite (git pull --rebase refuse de tourner avec des
       # changements déjà indexés). Rien à committer si generate_post_edition.py
@@ -433,6 +438,14 @@ jobs:
         run: |
           sleep 120
           python3 scripts/seo/indexnow.py || echo "indexnow.py a échoué (non bloquant)"
+
+      # Google lit les nouvelles pages dans les plans du site : on les lui redonne dès la parution, sans attendre gsc.yml.
+      - name: Annoncer l'édition à Google (plans du site)
+        if: steps.config.outputs.publish == 'true'
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_SITE: ${{ vars.GSC_SITE }}
+        run: python3 scripts/seo/gsc_sync.py --annoncer || echo "Annonce à Google échouée (non bloquant)"
 
       # sujets-prioritaires.md, séparé et sécurisé : check_off_priority_topic()
       # (voir generate_post_edition.py --recheck-priority-only) est bon marché

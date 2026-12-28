@@ -17,6 +17,7 @@ import zlib
 from datetime import datetime
 from pathlib import Path
 from typing import Dict, Any, Optional
+from zoneinfo import ZoneInfo
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 BRIEFS_DIR = REPO_ROOT / "editorial-briefs"
@@ -203,6 +204,16 @@ def _build_description(brief: Dict[str, Any]) -> str:
     return _truncate_at_word_boundary(question, 160)
 
 
+def heure_publication(date: str) -> str:
+    """Le moment de la parution, à l'heure de Paris (été comme hiver) : l'heure réelle le jour même, 7 h 15 pour une autre date.
+    Avant le 28 décembre 2026 la page annonçait minuit en heure d'été, soit la veille au soir pour Google en hiver."""
+    paris = ZoneInfo("Europe/Paris")
+    maintenant = datetime.now(paris).replace(second=0, microsecond=0)
+    if maintenant.date().isoformat() == date:
+        return maintenant.isoformat()
+    return datetime.strptime(date, "%Y-%m-%d").replace(hour=7, minute=15, tzinfo=paris).isoformat()
+
+
 def _build_h1(brief: Dict[str, Any]) -> str:
     """H1 for schema: h1 from brief."""
     return brief.get("sujet", {}).get("h1", "")
@@ -246,8 +257,7 @@ def _build_article_tags(brief: Dict[str, Any], date: str) -> str:
     """Article-specific meta tags (author, timestamps, section)."""
     domain = _get_domain(brief)
     section = _normalize_domain(domain)
-    dt = datetime.strptime(date, "%Y-%m-%d")
-    iso_time = dt.isoformat() + "+02:00"
+    iso_time = heure_publication(date)
 
     tags = [
         f'<meta property="article:author" content="{AUTHOR}">',
@@ -282,8 +292,7 @@ def _build_newsarticle_schema(brief: Dict[str, Any], date: str) -> str:
     description = _build_description(brief)
     canonical = _build_canonical_url(date)
     image_url = _build_social_image_url(date)
-    dt = datetime.strptime(date, "%Y-%m-%d")
-    iso_time = dt.isoformat() + "+02:00"
+    iso_time = heure_publication(date)
     domain = _get_domain(brief)
     section = _normalize_domain(domain)
 

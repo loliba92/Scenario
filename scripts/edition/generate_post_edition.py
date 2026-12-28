@@ -668,7 +668,6 @@ def update_sitemap_xml(sitemap_text, edition_id, bump_glossaire=False):
         "  <url>\n"
         f"    <loc>{SITE_URL}/archives/{edition_id}.html</loc>\n"
         f"    <lastmod>{date_str}</lastmod>\n"
-        "    <changefreq>never</changefreq>\n"
         "    <priority>0.6</priority>\n"
         "  </url>\n"
     )

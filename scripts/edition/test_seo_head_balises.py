@@ -4,6 +4,12 @@ import unittest
 import generate_seo_head as g
 
 
+class HeureDeParution(unittest.TestCase):
+    def test_heure_de_paris(self):
+        self.assertEqual(g.heure_publication("2026-12-10"), "2026-12-10T07:15:00+01:00")
+        self.assertEqual(g.heure_publication("2026-07-20"), "2026-07-20T07:15:00+02:00")
+
+
 def brief(titre="", question="", h1=""):
     return {"sujet": {"titre_propose": titre, "question_posee": question, "h1": h1}}
 

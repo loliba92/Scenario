@@ -37,6 +37,8 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
+import generate_seo_head
+
 MOIS_FR = [
     "janvier", "février", "mars", "avril", "mai", "juin",
     "juillet", "août", "septembre", "octobre", "novembre", "décembre",
@@ -210,7 +212,7 @@ def build_head_dynamic(content, brief, date_str, canonical_url, photo=None):
         og_image = "https://lesscenarios.fr/assets/social/og-image-v2.png"
         og_image_width, og_image_height = "2508", "1412"
         og_image_alt = meta["og_image_alt"]
-    published = f"{date_str}T07:15:00+02:00"
+    published = generate_seo_head.heure_publication(date_str)
     domain = brief["sujet"]["domain"]
     section_name = domain.replace("-", " ").title()
 

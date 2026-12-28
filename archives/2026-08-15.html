@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="journal">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Traduction littéraire : le métier en sursis ? — Scénario</title>
 <link rel="canonical" href="https://lesscenarios.fr/archives/2026-08-15.html">
-<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
 <meta name="description" content="Traduction littéraire : le métier en sursis ? Trois scénarios chiffrés — favorable, stable, dégradé — pour comprendre la suite.">
 <meta name="domain" content="culture-divertissement">
 <meta property="og:type" content="article">
@@ -43,1182 +42,17 @@
   }
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --ink: #10151c;
-    --surface: #1a212b;
-    --surface-2: #212a35;
-    --hairline: #2c3644;
-    --paper: #ece7da;
-    --paper-dim: #a9a89c;
-    --gold: #cf9d4c;
-    --favorable: #5e9c78;
-    --stable: #6f8fae;
-    --degrade: #bd6248;
-  }
-
-  *,*::before,*::after{ box-sizing: border-box; }
-
-  html{ scroll-behavior: smooth; }
-
-  body{
-    margin:0;
-    background: var(--ink);
-    color: var(--paper);
-    font-family: "Inter", system-ui, sans-serif;
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  a{ color: inherit; }
-
-  ::selection{ background: var(--gold); color: var(--ink); }
-
-  :focus-visible{
-    outline: 2px solid var(--gold);
-    outline-offset: 3px;
-  }
-
-  .wrap{
-    max-width: 920px;
-    margin: 0 auto;
-    padding: 0 24px;
-  }
-
-  /* ---------- Masthead ---------- */
-
-  header.masthead{
-    border-bottom: 1px solid var(--hairline);
-    padding: 28px 0 22px;
-  }
-
-  .masthead-row{
-    display:flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .wordmark{
-    font-family: "Fraunces", serif;
-    font-weight: 600;
-    font-size: 1.5rem;
-    letter-spacing: 0.01em;
-  }
-
-  .wordmark span{ color: var(--gold); }
-
-  .brand{
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-
-  .brand-row{
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    row-gap: 4px;
-    gap: 11px;
-  }
-
-
-  .brand-mark{
-    width: 30px;
-    height: 30px;
-    display: block;
-    flex: none;
-  }
-
-  .edition{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.78rem;
-    color: var(--paper-dim);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-  }
-
-  .masthead-nav{
-    display: flex;
-    align-items: baseline;
-    gap: 20px;
-    flex-wrap: wrap;
-  }
-
-  .nav-link{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--paper-dim);
-    text-decoration: none;
-    border-bottom: 1px dotted transparent;
-  }
-
-  .nav-link:hover{
-    color: var(--paper);
-    border-bottom-color: var(--paper-dim);
-  }
-
-  /* ---------- Top nav bar ---------- */
-
-  nav.topnav{
-    background: var(--surface);
-    border-bottom: 1px solid var(--hairline);
-  }
-
-  nav.topnav .wrap{
-    display: flex;
-    gap: 24px;
-    padding: 12px 24px;
-    flex-wrap: wrap;
-  }
-
-  .topnav a{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.76rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--paper-dim);
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-    padding-bottom: 2px;
-  }
-
-  .topnav a:hover{ color: var(--paper); }
-
-  .topnav a[aria-current="page"]{
-    color: var(--gold);
-    border-bottom-color: var(--gold);
-  }
-
-  /* ---------- Bande "mises à jour" (suivi actif + récap hebdo) ---------- */
-  /* Reproduite telle quelle par la routine quotidienne (fait partie de la
-     structure générale du gabarit). Le lien "Sujet révisé" pointe vers un
-     filtre archives.html?tag=revise toujours à jour tout seul (voir JS
-     d'archives.html) ; le lien "Récap de la semaine" est mis à jour par
-     la routine hebdo elle-même (11 août). Voir docs/ARCHITECTURE.md.
-     Allégée le 9 août (retour utilisateur : version pill trop lourde) —
-     simple ligne de texte, même style discret que les liens .dek. */
-  .top-updates{
-    border-bottom: 1px solid var(--hairline);
-  }
-
-  .top-updates .wrap{
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 7px 24px;
-    flex-wrap: wrap;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.72rem;
-  }
-
-  .update-link{
-    color: var(--gold);
-    text-decoration: none;
-    border-bottom: 1px dotted var(--gold);
-  }
-
-  .update-link:hover{ color: var(--paper); border-bottom-color: var(--paper); }
-
-  .top-updates .sep{ color: var(--paper-dim); opacity: .5; }
-
-  /* ---------- Hero ---------- */
-
-  .hero{
-    padding: 64px 0 40px;
-    border-bottom: 1px solid var(--hairline);
-  }
-
-  .eyebrow{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--gold);
-    margin: 0 0 18px;
-  }
-
-  .pubdate{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.78rem;
-    letter-spacing: 0.02em;
-    color: var(--paper-dim);
-    margin: 0 0 8px;
-  }
-
-  .share-inline{
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 0 0 22px;
-  }
-
-  .share-inline-label{
-    font-size: 0.8rem;
-    color: var(--paper-dim);
-    margin-right: 2px;
-  }
-
-  .share-inline a,
-  .share-inline button{
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 30px;
-    height: 30px;
-    color: var(--gold);
-    background: none;
-    border: 1px solid var(--hairline);
-    border-radius: 100px;
-    padding: 0;
-    cursor: pointer;
-    text-decoration: none;
-    transition: color .15s, border-color .15s;
-  }
-
-  .share-inline a svg,
-  .share-inline button svg{ width: 15px; height: 15px; }
-
-  .share-inline a:hover,
-  .share-inline button:hover{ color: var(--paper); border-color: var(--paper-dim); }
-
-  .share-inline button .share-icon-check{ display: none; }
-  .share-inline button.is-copied .share-icon-link{ display: none; }
-  .share-inline button.is-copied .share-icon-check{ display: inline-flex; }
-  .share-inline button.is-copied{ color: var(--favorable); border-color: var(--favorable); }
-
-  .toc{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 0 0 24px;
-  }
-
-  .toc a{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--paper-dim);
-    text-decoration: none;
-    border: 1px solid var(--hairline);
-    border-radius: 100px;
-    padding: 6px 12px;
-    transition: color .15s, border-color .15s;
-  }
-
-  .toc a:hover{ color: var(--paper); border-color: var(--paper-dim); }
-
-  h1{
-    font-family: "Fraunces", serif;
-    font-weight: 600;
-    font-size: clamp(2.1rem, 5vw, 3.4rem);
-    line-height: 1.08;
-    letter-spacing: -0.01em;
-    margin: 0 0 24px;
-    max-width: 14ch;
-  }
-
-  .dek{
-    font-size: 1.1rem;
-    color: var(--paper-dim);
-    max-width: 62ch;
-    margin: 0 0 20px;
-  }
-
-  .dek:last-of-type{ margin: 0 0 32px; }
-
-  .dek strong{ color: var(--paper); font-weight: 600; }
-
-  /* Liste à puces dans le contexte (pas seulement dans les cartes de
-     scénarios) — même motif que .field li plus bas dans ce fichier (tiret
-     coloré), pour un passage dense à lire d'un coup d'œil plutôt qu'en
-     phrase continue. */
-  .dek-list{
-    list-style: none;
-    margin: 0 0 20px;
-    padding: 0;
-    max-width: 62ch;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .dek-list li{
-    font-size: 1.1rem;
-    line-height: 1.55;
-    color: var(--paper-dim);
-    padding-left: 20px;
-    position: relative;
-  }
-  .dek-list li::before{
-    content: "–";
-    position: absolute;
-    left: 0;
-    color: var(--gold);
-  }
-  .dek-list strong{ color: var(--paper); font-weight: 600; }
-
-  .dek a{ color: var(--gold); text-decoration: none; border-bottom: 1px dotted var(--gold); }
-  .dek a:hover{ color: var(--paper); border-bottom-color: var(--paper); }
-
-  .lex-ref{
-    color: var(--gold);
-    text-decoration: none;
-    font-size: 0.7em;
-    vertical-align: super;
-    margin-left: 1px;
-  }
-  .lex-ref:hover{ color: var(--paper); }
-
-  .article-image{ margin: 28px 0 32px; }
-  .article-image-photo-wrap{
-    position: relative;
-    border-radius: 6px;
-    overflow: hidden;
-    aspect-ratio: 16 / 9;
-  }
-  .article-image-photo{
-    position: absolute; inset: 0;
-    width: 100%; height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .article-image-scrim{
-    position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(16,21,28,.97) 0%, rgba(16,21,28,.75) 16%, rgba(16,21,28,.3) 32%, transparent 50%, transparent 100%);
-  }
-  .article-image-masthead{
-    position: absolute; top: 4px; left: 6px;
-    display: flex; align-items: center; gap: 7px;
-  }
-  .article-image-logo{ width: 33px; height: 33px; display: block; }
-  .article-image-wordmark{
-    font-family: "Fraunces", serif; font-weight: 600; font-size: clamp(1.15rem, 2.3vw, 1.5rem); color: var(--paper);
-  }
-  .article-image-wordmark span{ color: var(--gold); }
-  .article-image-caption{ font-size: 0.8rem; color: var(--paper-dim); margin: 10px 0 0; }
-  .article-image-caption a{ color: var(--gold); text-decoration: none; border-bottom: 1px dotted var(--gold); }
-  .article-image-caption a:hover{ color: var(--paper); border-bottom-color: var(--paper); }
-
-  .question-box{
-    background: var(--surface);
-    border-left: 3px solid var(--gold);
-    border-radius: 4px;
-    padding: 18px 22px;
-    margin: 0 0 32px;
-    max-width: 62ch;
-  }
-
-  .question-label{
-    display: block;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--gold);
-    margin: 0 0 8px;
-  }
-
-  .question-text{
-    font-family: "Fraunces", serif;
-    font-size: 1.2rem;
-    font-weight: 500;
-    line-height: 1.35;
-    margin: 0;
-    color: var(--paper);
-  }
-
-  /* Encart pédagogique en aparté dans le corps d'un article — même recette
-     que .question-box (fond surface, filet doré à gauche, radius 4px),
-     mais label "Comprendre" pour une explication de fond plutôt qu'une
-     question ou un enjeu. */
-  .comprendre-box{
-    background: var(--surface);
-    border-left: 3px solid var(--gold);
-    border-radius: 4px;
-    padding: 18px 22px;
-    margin: 24px 0 0;
-    max-width: 62ch;
-  }
-
-  .comprendre-label{
-    display: block;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--gold);
-    margin: 0 0 8px;
-  }
-
-  .comprendre-lead{
-    font-family: "Fraunces", serif;
-    font-size: 1.1rem;
-    font-weight: 500;
-    line-height: 1.35;
-    margin: 0 0 10px;
-    color: var(--paper);
-  }
-
-  .comprendre-text{
-    font-size: 0.95rem;
-    line-height: 1.55;
-    margin: 0;
-    color: var(--paper-dim);
-  }
-
-  .stakes-box{
-    background: var(--surface);
-    border-left: 3px solid var(--gold);
-    border-radius: 4px;
-    padding: 18px 22px;
-    margin: 8px 0 32px;
-    max-width: 62ch;
-  }
-
-  .stakes-label{
-    display: block;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--gold);
-    margin: 0 0 8px;
-  }
-
-  .stakes-text{
-    font-size: 1rem;
-    line-height: 1.5;
-    margin: 0;
-    color: var(--paper);
-  }
-
-  .stakes-text strong{ color: var(--paper); font-weight: 600; }
-
-  .essentiel-box{
-    background: var(--surface);
-    border: 1px solid var(--gold);
-    border-radius: 10px;
-    padding: 24px 26px;
-    margin: 36px 0 0;
-    max-width: 62ch;
-  }
-
-  .essentiel-label{
-    display: block;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--gold);
-    margin: 0 0 10px;
-  }
-
-  .essentiel-text{
-    font-size: 1rem;
-    line-height: 1.5;
-    margin: 0;
-    color: var(--paper);
-  }
-
-  .essentiel-text strong{ color: var(--paper); font-weight: 600; }
-
-  .essentiel-text + .essentiel-text{ margin-top: 12px; }
-
-  /* Delta France — indice de sens pondéré des 3 scénarios pour la France,
-     dernier paragraphe de L'essentiel. Jauge en arc continu (dégradé
-     rouge→or→vert, même géométrie que .gauge des cartes) avec un repère
-     positionné par script à l'endroit du score (-1 à +1). Voir
-     docs/ARCHITECTURE.md pour la méthode de calcul et les seuils. */
-  .delta-france{
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 18px;
-    margin-top: 16px;
-    padding-top: 16px;
-    border-top: 1px solid var(--hairline);
-  }
-
-  .delta-gauge{ position: relative; width: 108px; height: 78px; flex: 0 0 108px; }
-  .delta-gauge svg{ width: 100%; height: 64px; overflow: visible; display: block; }
-  .delta-gauge-track{ fill: none; stroke-width: 10; stroke-linecap: round; }
-  .delta-gauge-marker{
-    fill: var(--paper);
-    stroke: var(--ink);
-    stroke-width: 2;
-    transition: cx 1.1s cubic-bezier(.16,.8,.3,1), cy 1.1s cubic-bezier(.16,.8,.3,1);
-  }
-  /* Repère dans la jauge, sur 2 lignes contenues dans la largeur de la
-     boîte (108px) — jamais nowrap/débordant, voir docs/ARCHITECTURE.md
-     pour l'historique des essais précédents (débordement, une seule
-     ligne trop tassée...). Redondant avec .delta-word dans la phrase,
-     volontairement : un repère visuel rapide sur la jauge + le mot
-     développé et coloré dans le texte. */
-  .delta-gauge-word{
-    display: block;
-    margin-top: 4px;
-    text-align: center;
-    line-height: 1.2;
-    font-size: 0.66rem;
-    color: var(--paper-dim);
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-  }
-
-  /* flex: 1 1 220px, pas juste "1" : force le retour à la ligne sous la
-     jauge dès que la colonne de texte tomberait sous ~220px, plutôt que
-     de dépendre d'un seul seuil de largeur d'écran fixe (ne marchait pas
-     avec un zoom de texte système, une tablette, etc. — repéré via un
-     retour utilisateur avec la police système agrandie). */
-  .delta-text{ margin: 0; flex: 1 1 220px; min-width: 220px; }
-  .delta-text .delta-flag{ border-radius: 2px; vertical-align: 1px; margin-right: 2px; }
-  /* Mot du sens ("léger négatif"...) coloré directement dans la phrase
-     plutôt qu'en légende séparée sous la jauge — retour utilisateur :
-     plus de doublon, un seul endroit où le mot apparaît. Couleur fixée
-     par data-kind sur .delta-france (favorable/dégradé déjà utilisées
-     partout ailleurs sur le site). */
-  .delta-word{ color: var(--paper); }
-  .delta-france[data-kind="positif"] .delta-word{ color: var(--favorable); }
-  .delta-france[data-kind="negatif"] .delta-word{ color: var(--degrade); }
-
-  @media (prefers-reduced-motion: reduce){
-    .delta-gauge-marker{ transition: none; }
-  }
-
-  /* ---------- Encart liste (sorties, classements...) ---------- */
-  /* Composant réutilisable pour toute liste mise en avant dans un article —
-     même recette que .essentiel-box (fond surface, bordure dorée, label
-     JetBrains Mono) mais pensé pour une liste d'items scannables plutôt
-     qu'un paragraphe. Le repère (.list-box-rank) accepte un numéro
-     (classement) ou un emoji (liste non classée) selon le contexte.
-     Voir docs/ARCHITECTURE.md pour l'usage détaillé. */
-  .list-box{
-    background: var(--surface);
-    border: 1px solid var(--gold);
-    border-radius: 10px;
-    padding: 22px 26px 6px;
-    margin: 0 0 28px;
-    max-width: 62ch;
-  }
-
-  .list-box-label{
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--gold);
-    margin: 0 0 4px;
-  }
-
-  .list-box-items{
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .list-box-items li{
-    display: flex;
-    align-items: baseline;
-    gap: 14px;
-    padding: 14px 0;
-    border-top: 1px dashed var(--hairline);
-  }
-
-  .list-box-rank{
-    flex: none;
-    font-family: "JetBrains Mono", monospace;
-    font-weight: 700;
-    font-size: 0.95rem;
-    color: var(--gold);
-    min-width: 1.7em;
-  }
-
-  .list-box-body{
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-
-  .list-box-title{
-    display: block;
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--paper);
-  }
-
-  .list-box-meta{
-    display: block;
-    font-size: 0.86rem;
-    color: var(--paper-dim);
-    margin-top: 3px;
-    line-height: 1.45;
-  }
-
-  .list-box-foot{
-    font-size: 0.86rem;
-    color: var(--paper-dim);
-    padding: 14px 0 16px;
-    border-top: 1px dashed var(--hairline);
-    margin: 0;
-  }
-
-  .indicator-strip{
-    display: flex;
-    gap: 28px;
-    flex-wrap: wrap;
-    padding-top: 24px;
-    border-top: 1px dashed var(--hairline);
-  }
-
-  .indicator{
-    display:flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .indicator .label{
-    font-size: 0.78rem;
-    color: var(--paper-dim);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-  }
-
-  .indicator .value{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 1.15rem;
-    font-weight: 500;
-  }
-
-  .indicator .value .delta{
-    color: var(--degrade);
-    font-size: 0.92rem;
-  }
-
-  /* ---------- Section labels ---------- */
-
-  .section-label{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--paper-dim);
-    margin: 0 0 8px;
-  }
-
-  .section-title{
-    font-family: "Fraunces", serif;
-    font-size: 1.6rem;
-    font-weight: 600;
-    margin: 0 0 36px;
-  }
-
-  section.scenarios{ padding: 56px 0 24px; }
-
-  /* ---------- Scenario cards ---------- */
-
-  .cards{
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-  }
-
-  .card{
-    background: var(--surface);
-    border: 1px solid var(--hairline);
-    border-radius: 6px;
-    padding: 26px 26px 24px;
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 30px;
-  }
-
-  .card-head{
-    flex: 0 0 210px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 14px;
-  }
-
-  .card-body{
-    flex: 1 1 auto;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-  }
-
-  @media (max-width: 720px){
-    .card{ flex-direction: column; gap: 18px; }
-    .card-head{ flex: 0 0 auto; width: 100%; }
-  }
-
-  .card[data-kind="favorable"]{ --accent: var(--favorable); }
-  .card[data-kind="stable"]{ --accent: var(--stable); }
-  .card[data-kind="degrade"]{ --accent: var(--degrade); }
-
-  .card-top{
-    display:flex;
-    align-items:center;
-    justify-content: space-between;
-  }
-
-  /* Style "point plein" ajouté le 14 août (retour utilisateur, option C
-     validée sur mockup — code couleur qui scanne vite façon feu
-     tricolore, sans pastille pleine/badge qui aurait fait trop "app
-     mobile"). Mots (favorable/stable/dégradé) et palette (--favorable/
-     --stable/--degrade) inchangés — habillage visuel uniquement,
-     jamais appliqué rétroactivement aux archives déjà publiées. */
-  .kind-tag{
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: "JetBrains Mono", monospace;
-    font-weight: 700;
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--accent);
-  }
-  .kind-tag::before{
-    content: "";
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 8px var(--accent);
-    flex-shrink: 0;
-  }
-
-  /* gauge */
-  .gauge{ position: relative; width: 108px; height: 64px; margin: 4px auto 0; }
-  .gauge svg{ width: 100%; height: 100%; overflow: visible; }
-  .gauge-track{ fill: none; stroke: var(--hairline); stroke-width: 10; stroke-linecap: round; }
-  .gauge-value{
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 10;
-    stroke-linecap: round;
-    stroke-dasharray: 141.4;
-    stroke-dashoffset: 141.4;
-    transition: stroke-dashoffset 1.1s cubic-bezier(.16,.8,.3,1);
-  }
-  .gauge-num{
-    position:absolute;
-    bottom: -2px;
-    left: 0; right: 0;
-    text-align:center;
-    font-family: "JetBrains Mono", monospace;
-    font-weight: 700;
-    font-size: 1.35rem;
-  }
-  .gauge-word{
-    text-align:center;
-    font-size: 0.76rem;
-    color: var(--paper-dim);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-top: 2px;
-  }
-
-  @media (prefers-reduced-motion: reduce){
-    .gauge-value{ transition: none; }
-  }
-
-  .card h3{
-    font-family: "Fraunces", serif;
-    font-size: 1.2rem;
-    font-weight: 600;
-    margin: 0;
-    text-align: center;
-  }
-
-  .card .why{
-    font-size: 0.92rem;
-    color: var(--paper-dim);
-  }
-
-  .card .why + .why{
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 1px dashed var(--hairline);
-  }
-
-  .card .why strong{ color: var(--paper); font-weight: 500; }
-
-  .divider{ border: none; border-top: 1px solid var(--hairline); margin: 0; }
-
-  .field{ font-size: 0.88rem; }
-  .field .field-label{
-    display:block;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.68rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--accent);
-    margin-bottom: 4px;
-  }
-
-  .field ul{
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-  }
-
-  .field li{
-    padding-left: 15px;
-    position: relative;
-  }
-
-  .field li::before{
-    content: "–";
-    position: absolute;
-    left: 0;
-    color: var(--accent);
-  }
-
-  .field-name{
-    display: block;
-    font-size: 0.82rem;
-    color: var(--paper-dim);
-    margin-bottom: 2px;
-  }
-
-  .evo-current{ font-size: 1.5rem; font-weight: 700; color: var(--paper); line-height: 1; }
-  .evo-arrow{ display: inline-block; font-weight: 700; font-size: 1.1rem; }
-  .evo-arrow.is-up{ color: var(--favorable); }
-  .evo-arrow.is-down{ color: var(--degrade); }
-  .evo-arrow.is-flat{ color: var(--paper-dim); }
-  .evo-prev{ font-size: 0.76rem; color: var(--paper-dim); font-weight: 400; }
-
-  .field li .evo-current{ font-size: 1.15rem; }
-  .field li .evo-arrow{ font-size: 0.95rem; }
-  .field li .evo-prev{ font-size: 0.74rem; }
-
-  .france-line{
-    background: var(--surface-2);
-    border-radius: 4px;
-    padding: 10px 12px;
-    font-size: 0.88rem;
-  }
-
-  .france-line .field-label{ color: var(--accent); }
-
-  /* ---------- Footer ---------- */
-
-  footer{
-    border-top: 1px solid var(--hairline);
-    padding: 40px 0 56px;
-    margin-top: 56px;
-  }
-
-  footer .caveat{
-    font-size: 0.84rem;
-    color: var(--paper-dim);
-    max-width: 62ch;
-    margin: 0 0 24px;
-  }
-
-  .indicators-note{
-    font-size: 0.78rem;
-    color: var(--paper-dim);
-    max-width: 62ch;
-    margin: 4px 0 0;
-  }
-
-  .indicators-note a{ color: var(--paper-dim); text-decoration: underline; text-decoration-style: dotted; }
-  .indicators-note a:hover{ color: var(--paper); }
-
-    .social-links{
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    flex-wrap: wrap;
-    margin: 24px 0 0;
-  }
-  .social-links-label{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.76rem;
-    color: var(--paper-dim);
-  }
-  .social-links a{
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.76rem;
-    color: var(--paper-dim);
-    text-decoration: none;
-    border-bottom: 1px dotted transparent;
-  }
-  .social-links a:hover{ color: var(--paper); border-bottom-color: var(--paper-dim); }
-  .social-links svg{ display: block; flex-shrink: 0; }
-
-  .legal-links{
-    display: flex;
-    gap: 18px;
-    flex-wrap: wrap;
-    margin: 24px 0 0;
-  }
-
-  .legal-links a{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.76rem;
-    color: var(--paper-dim);
-    text-decoration: none;
-    border-bottom: 1px dotted transparent;
-  }
-
-  .legal-links a:hover{ color: var(--paper); border-bottom-color: var(--paper-dim); }
-
-  .archive-list{
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .archive-list a{
-    text-decoration: none;
-    font-size: 0.92rem;
-    color: var(--paper-dim);
-    border-bottom: 1px dotted transparent;
-  }
-
-  .archive-list a:hover{
-    color: var(--paper);
-    border-bottom-color: var(--paper-dim);
-  }
-
-  /* ---------- Lexique ---------- */
-
-  section.lexique{ padding: 8px 0 48px; }
-
-  .cross-link{
-    display: inline-block;
-    margin-top: 20px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.82rem;
-    color: var(--gold);
-    text-decoration: none;
-    border-bottom: 1px dotted var(--gold);
-    padding-bottom: 1px;
-  }
-
-  .cross-link:hover{ color: var(--paper); border-bottom-color: var(--paper); }
-
-  .glossary{
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px 28px;
-    margin: 0;
-  }
-
-  @media (max-width: 640px){
-    .glossary{ grid-template-columns: 1fr; }
-  }
-
-  .glossary dt{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.78rem;
-    color: var(--gold);
-    margin: 0 0 3px;
-  }
-
-  .glossary dd{
-    font-size: 0.88rem;
-    color: var(--paper-dim);
-    margin: 0;
-  }
-
-  /* ---------- Sources ---------- */
-
-  section.sources{
-    padding: 32px 0 48px;
-    border-top: 1px dashed var(--hairline);
-  }
-
-  .sources-list{
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .sources-list a{
-    font-size: 0.95rem;
-    color: var(--paper-dim);
-    text-decoration: none;
-    border-bottom: 1px dotted transparent;
-  }
-
-  .sources-list a:hover{
-    color: var(--paper);
-    border-bottom-color: var(--paper-dim);
-  }
-
-  .btn-outline{
-    display: inline-block;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    text-decoration: none;
-    color: var(--gold);
-    background: transparent;
-    border: 1px solid var(--gold);
-    border-radius: 100px;
-    padding: 9px 22px;
-    transition: background .15s, color .15s;
-  }
-
-  .btn-outline:hover{
-    background: var(--gold);
-    color: var(--ink);
-  }
-
-  /* ---------- Partage ---------- */
-
-  section.share-block{
-    padding: 32px 0 48px;
-    border-top: 1px dashed var(--hairline);
-  }
-
-  .share-block p{
-    color: var(--paper-dim);
-    max-width: 62ch;
-    margin: 0 0 20px;
-  }
-
-  .share-row{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 8px;
-  }
-
-  .share-block .tomorrow-teaser{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.78rem;
-    color: var(--paper-dim);
-    max-width: none;
-    margin: 18px 0 0;
-  }
-
-  button.btn-outline{
-    cursor: pointer;
-    appearance: none;
-    -webkit-appearance: none;
-  }
-
-  /* ---------- Bandeau d'accueil (premier passage uniquement) ---------- */
-  /* Ajouté le 28 août, retour utilisateur : un premier visiteur qui
-     atterrit sur l'édition du jour ne comprend pas ce qu'est Scénario
-     sans lire ou cliquer ailleurs — « on l'aime dans les 20 premières
-     secondes sinon on zappe à jamais ». Visible une seule fois par
-     navigateur (localStorage, voir le script en bas de page), jamais
-     revu ensuite — server-rendu avec l'attribut `hidden`, dévoilé par le
-     script seulement si le visiteur ne l'a jamais fermé/vu. Icône du
-     logo (tronc qui se sépare en 3 flèches favorable/stable/dégradé)
-     plutôt que les libellés en toutes lettres, déjà répétés une ligne
-     plus bas par les vraies cartes de l'article — retour utilisateur du
-     28 août : « tu répètes ». */
-  .intro-banner{
-    background: var(--surface);
-    border-bottom: 1px solid var(--hairline);
-  }
-
-  .intro-banner-inner{
-    position: relative;
-    padding: 30px 24px 28px;
-  }
-
-  .intro-banner-close{
-    position: absolute;
-    top: 14px;
-    right: 24px;
-    display: flex;
-    background: none;
-    border: none;
-    padding: 6px;
-    color: var(--paper-dim);
-    cursor: pointer;
-  }
-  .intro-banner-close:hover{ color: var(--paper); }
-
-  .intro-banner-body{
-    display: flex;
-    align-items: flex-start;
-    gap: 20px;
-  }
-
-  .intro-banner-icon{
-    width: 52px;
-    height: 52px;
-    flex-shrink: 0;
-    margin-top: 4px;
-  }
-
-  @media (max-width: 480px){
-    .intro-banner-icon{ display: none; }
-  }
-
-  .intro-banner-lead{
-    font-family: "Fraunces", serif;
-    font-weight: 600;
-    font-size: 1.4rem;
-    line-height: 1.32;
-    max-width: 34ch;
-    margin: 0 0 10px;
-  }
-
-  .intro-banner-text{
-    font-size: 0.94rem;
-    color: var(--paper-dim);
-    line-height: 1.55;
-    max-width: 58ch;
-    margin: 0;
-  }
-
-  @media (max-width: 560px){
-    .intro-banner-inner{ padding: 24px 20px 22px; padding-right: 46px; }
-    .intro-banner-lead{ font-size: 1.18rem; }
-  }
-
-</style>
-<style id="edition-nav-css">
-  .edition-nav{ padding: 28px 0 8px; }
-  .edition-nav-row{ display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
-  .edition-nav-link{ display: block; padding: 14px 16px; border: 1px solid var(--border, rgba(128,128,128,.3)); border-radius: 10px; text-decoration: none; color: inherit; }
-  .edition-nav-link:hover{ border-color: var(--gold); }
-  .edition-nav-link.next{ text-align: right; grid-column: 2; }
-  .edition-nav-dir{ display: block; font-size: .8rem; color: var(--gold); margin-bottom: 4px; }
-  .edition-nav-title{ display: block; font-weight: 600; line-height: 1.35; }
-  @media (max-width: 600px){
-    .edition-nav-row{ grid-template-columns: 1fr; }
-    .edition-nav-link.next{ grid-column: auto; text-align: left; }
-  }
-  @media print{ .edition-nav{ display: none !important; } }
-</style>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Scénario">
+<link rel="preload" href="../assets/polices/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/pwa-install.css">
+<link rel="stylesheet" href="../assets/journal.css?v=df07ebe3">
 </head>
 <body>
 
@@ -1227,332 +61,172 @@
     <div class="brand">
       <div class="brand-row">
         <img class="brand-mark" src="../assets/logo.svg" alt="">
-        <div class="wordmark">Scéna<span>rio</span></div>
+        <a class="wordmark" href="/">Scéna<span>rio</span></a>
       </div>
-      <div class="edition">Édition du 15 août 2026 · N°23</div>
+      <div class="edition">15 août 2026 · N°23</div>
     </div>
   </div>
 </header>
 
 <nav class="topnav">
   <div class="wrap">
-    <a href="../index.html">Accueil</a>
-    <a href="../archives.html" aria-current="page">Archives</a>
-    <a href="../glossaire.html">Glossaire</a>
-    <a href="../le-projet.html">Le projet</a>
-    <a href="../newsletter.html">Newsletter</a>
-    <a href="../contact.html">Contact</a>
-    <a href="https://buymeacoffee.com/scenario" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">☕ Soutenir</a>
+    <a href="/"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9a1 1 0 0 0 1 1h3v-6h4v6h3a1 1 0 0 0 1-1v-9"/></svg> Accueil</a>
+<a href="../actualite.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.5" width="16" height="15" rx="2"/><path d="M8 9h8M8 12.5h8M8 16h5"/></svg> Actualité</a>
+<a href="../climat.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.2"/></svg> Météo</a>
+    <a href="../archives.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.5" width="16" height="4" rx="1"/><path d="M5 8.5v9.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5"/><line x1="10" y1="13" x2="14" y2="13"/></svg> Scénarios</a>
+    <a href="../glossaire.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5c-1.6-1.2-3.7-1.7-6-1.7v13c2.3 0 4.4.5 6 1.7 1.6-1.2 3.7-1.7 6-1.7v-13c-2.3 0-4.4.5-6 1.7Z"/><line x1="12" y1="6.5" x2="12" y2="19.5"/></svg> Glossaire</a>
+    <a href="../sources.html"><svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="14"><rect height="14" rx="1.5" width="13" x="3.5" y="5.5"></rect><path d="M16.5 8.5h2.5a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-13"></path><line x1="7" x2="13" y1="9.5" y2="9.5"></line><line x1="7" x2="13" y1="13" y2="13"></line><line x1="7" x2="11" y1="16.5" y2="16.5"></line></svg> Revue de presse</a>
+    <a href="../le-projet.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5-8 4.5-8-4.5Z"/><path d="m4 12 8 4.5 8-4.5"/><path d="m4 16.5 8 4.5 8-4.5"/></svg> Le projet</a>
+    <a href="#nous-suivre"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10.5a6 6 0 0 1 12 0c0 3.2 1 4.7 1.5 5.3H4.5C5 15.2 6 13.7 6 10.5Z"/><path d="M10.3 18.5a1.8 1.8 0 0 0 3.4 0"/></svg> Nous suivre</a>
   </div>
 </nav>
 
-<div class="top-updates">
-  <div class="wrap">
-    <a class="update-link" href="../archives.html?tag=revise">🔄 Sujet révisé →</a>
-    <span class="sep">·</span>
-    <a class="update-link" href="../hebdo/2026-08-09.html">🗓️ Récap de la semaine →</a>
-  </div>
-</div>
-
-<div class="intro-banner" id="intro-banner" hidden>
-  <div class="wrap intro-banner-inner">
-    <button type="button" class="intro-banner-close" id="intro-banner-close" aria-label="Fermer ce message">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg>
-    </button>
-    <div class="intro-banner-body">
-      <img class="intro-banner-icon" src="../assets/logo.svg" alt="" aria-hidden="true">
-      <div>
-        <p class="intro-banner-lead">L'actu, oui. Et après ?</p>
-        <p class="intro-banner-text">Chaque jour, un sujet qui compte, décortiqué en trois scénarios chiffrés, avec une probabilité pour chacun. Jamais figée : elle évolue si la situation change.</p>
-      </div>
-    </div>
-  </div>
-</div>
-
+<main class="ed">
 <section class="hero" id="contexte">
+  <div class="wrap ed-une">
+    <figure class="ed-photo"><img class="article-image-photo" src="../assets/social/topic-images/2026-08-15-wide.jpg" alt="" width="1200" height="675" fetchpriority="high" data-secours="../assets/social/topic-images/2026-08-15.jpg" onerror="this.onerror=null;this.src=this.dataset.secours"><figcaption>Photo&nbsp;: Sami TÜRK / <a href="https://www.pexels.com/photo/typewriter-in-library-14697602/" rel="noopener noreferrer" target="_blank">Pexels</a></figcaption></figure>
+    <div class="ed-titre">
+      <p class="eyebrow">Samedi, culture · Depuis que le premier éditeur français a basculé vers la traduction automatique</p>
+      <h1>Traduction littéraire : le métier en sursis ?</h1>
+      <p class="question-text">Depuis que Harlequin a basculé sa collection de romans à l'eau de rose vers la traduction automatique et que la loi censée mieux protéger les auteurs français reste bloquée au Parlement, le reste de l'édition va-t-il suivre le même chemin, ou les traducteurs et écrivains vont-ils réussir à préserver leur place face à l'IA ?</p>
+      <svg class="eventail" viewBox="0 0 345 146" role="img" aria-label="Favorable : 20 %, Stable : 50 %, Dégradé : 30 %"><path d="M0,61.5 C85,61.5 105,8.0 178,8.0"/><path d="M0,62.6 C85,62.6 105,12.4 178,12.4"/><path d="M0,63.8 C85,63.8 105,16.8 178,16.8"/><path d="M0,64.8 C85,64.8 105,21.2 178,21.2"/><path class="ev-r" d="M0,66.0 C85,66.0 105,45.6 178,45.6"/><path class="ev-r" d="M0,67.0 C85,67.0 105,50.0 178,50.0"/><path class="ev-r" d="M0,68.2 C85,68.2 105,54.4 178,54.4"/><path class="ev-r" d="M0,69.2 C85,69.2 105,58.8 178,58.8"/><path class="ev-r" d="M0,70.3 C85,70.3 105,63.2 178,63.2"/><path class="ev-r" d="M0,71.5 C85,71.5 105,67.6 178,67.6"/><path class="ev-r" d="M0,72.5 C85,72.5 105,72.0 178,72.0"/><path class="ev-r" d="M0,73.7 C85,73.7 105,76.4 178,76.4"/><path class="ev-r" d="M0,74.8 C85,74.8 105,80.8 178,80.8"/><path class="ev-r" d="M0,75.8 C85,75.8 105,85.2 178,85.2"/><path d="M0,77.0 C85,77.0 105,109.6 178,109.6"/><path d="M0,78.0 C85,78.0 105,114.0 178,114.0"/><path d="M0,79.2 C85,79.2 105,118.4 178,118.4"/><path d="M0,80.2 C85,80.2 105,122.8 178,122.8"/><path d="M0,81.3 C85,81.3 105,127.2 178,127.2"/><path d="M0,82.5 C85,82.5 105,131.6 178,131.6"/><text x="188" y="21">Favorable 20 %</text><text class="ev-r" x="188" y="71">Stable 50 %</text><text x="188" y="127">Dégradé 30 %</text></svg>
+    </div>
+  </div>
+  <div class="wrap ed-barre">
+    <nav class="toc" aria-label="Sommaire de l'édition"><a href="#scenarios">Les scénarios</a><a href="#essentiel">L'essentiel</a></nav>
+    <button type="button" id="partager" hidden>Partager</button>
+  </div>
+</section>
+
+<section class="ed-faits">
   <div class="wrap">
-    <p class="eyebrow">Samedi, culture · Depuis que le premier éditeur français a basculé vers la traduction automatique</p>
-    <h1>Traduction littéraire : le métier en sursis ?</h1>
-    <p class="pubdate">Publié le 15 août 2026</p>
-    <p class="share-inline">
-      <span class="share-inline-label">Partager :</span>
-      <a href="#" id="share-x" aria-label="Partager sur X" title="Partager sur X">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg>
-      </a>
-      <a href="#" id="share-facebook" aria-label="Partager sur Facebook" title="Partager sur Facebook">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15 4h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h2.6l.4-4H13V8a1 1 0 0 1 1-1h2V4z"/></svg>
-      </a>
-      <a href="#" id="share-linkedin" aria-label="Partager sur LinkedIn" title="Partager sur LinkedIn">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="6" r="2"/><rect x="4.5" y="10" width="3" height="9"/><path d="M11 10h3v1.5c.7-1 1.8-1.8 3.3-1.8 2.6 0 4.2 1.7 4.2 5.1V19h-3v-3.7c0-1.6-.6-2.6-1.9-2.6-1 0-1.6.7-1.9 1.4-.1.3-.1.6-.1 1V19h-3V10z"/></svg>
-      </a>
-      <a href="#" id="share-whatsapp" aria-label="Partager sur WhatsApp" title="Partager sur WhatsApp">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.4L3 21l4.8-1.2A9 9 0 1 0 12 3zm4.7 12.4c-.2.6-1.2 1.1-1.7 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.4-3.9-4.6-4.1-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.1.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.4.2.5.7 1.7.8 1.8.1.1.1.3 0 .5-.1.2-.1.3-.3.5-.1.2-.3.4-.4.5-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.5 1.5.3.1.5.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.2.1 1.5.7 1.7.8.2.1.4.2.5.3.1.2.1.7-.1 1.3z"/></svg>
-      </a>
-      <a href="#" id="share-telegram" aria-label="Partager sur Telegram" title="Partager sur Telegram">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 12l19-9-7 19-3-7-6-3z"/></svg>
-      </a>
-      <button type="button" id="share-copy" aria-label="Copier le lien" title="Copier le lien">
-        <svg class="share-icon-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1-1"/></svg>
-        <svg class="share-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
-      </button>
-    </p>
 
-    <nav class="toc" aria-label="Sommaire de l'édition">
-      <a href="#scenarios">Scénarios</a>
-      <a href="#essentiel">L'essentiel</a>
-      <a href="#lexique">Référence</a>
-    </nav>
-
-    <figure class="article-image">
-      <div class="article-image-photo-wrap">
-        <img class="article-image-photo" src="../assets/social/topic-images/2026-08-15-wide.jpg" alt="Une machine à écrire vintage posée devant une bibliothèque de livres anciens, dans une lumière chaleureuse et feutrée.">
-        <div class="article-image-scrim"></div>
-        <div class="article-image-masthead">
-          <img class="article-image-logo" src="../assets/logo.svg" alt="">
-          <span class="article-image-wordmark">Scéna<span>rio</span></span>
-        </div>
-      </div>
-      <figcaption class="article-image-caption">Photo d'illustration. Sami TÜRK / <a href="https://www.pexels.com/photo/typewriter-in-library-14697602/" target="_blank" rel="noopener noreferrer">Pexels ↗</a></figcaption>
-    </figure>
-
-    <div class="question-box">
-      <span class="question-label">La question posée</span>
-      <p class="question-text">Depuis que Harlequin a basculé sa collection de romans à l'eau de rose vers la traduction automatique et que la loi censée mieux protéger les auteurs français reste bloquée au Parlement, le reste de l'édition va-t-il suivre le même chemin, ou les traducteurs et écrivains vont-ils réussir à préserver leur place face à l'IA ?</p>
-    </div>
-
-    <p class="dek">En novembre 2025, plusieurs traductrices de la collection <strong>Azur</strong>, chez Harlequin (filiale française du géant HarperCollins), ont reçu un simple appel téléphonique : à partir de 2026, leurs romans seraient d'abord traduits par un prestataire externe, Fluent Planet, avant une relecture humaine appelée <strong>post-édition</strong><a class="lex-ref" href="#lex-post-edition" aria-label="Voir la définition dans le lexique">*</a>. Les premiers titres traduits de cette façon arrivent en librairie dès ce second semestre 2026. Une vingtaine de traductrices sont concernées selon HarperCollins, plusieurs dizaines selon les premiers témoignages recueillis par l'association professionnelle <strong>ATLF</strong><a class="lex-ref" href="#lex-atlf" aria-label="Voir la définition dans le lexique">*</a>.</p>
-
-    <p class="dek">Le tarif proposé fait bondir la profession : <strong>3 centimes du mot</strong> pour cette relecture, contre environ <strong>9,6 centimes</strong> pour une traduction littéraire classique au tarif minimum recommandé par le Centre national du livre (<strong>CNL</strong><a class="lex-ref" href="#lex-cnl" aria-label="Voir la définition dans le lexique">*</a>, 24 € le feuillet depuis juillet 2025). L'ATLF et le collectif « En chair et en os<a class="lex-ref" href="#lex-en-chair-et-en-os" aria-label="Voir la définition dans le lexique">*</a> » parlent d'un <strong>plan social</strong><a class="lex-ref" href="#lex-plan-social" aria-label="Voir la définition dans le lexique">*</a> invisible : les traductrices concernées, comme tous les traducteurs, ont un statut d'auteur qui ne donne droit ni à indemnités de licenciement ni à l'assurance chômage.</p>
-
-    <div class="comprendre-box">
-      <span class="comprendre-label">Comprendre</span>
-      <p class="comprendre-lead">Ce n'est pas la traduction qui disparaît avec l'IA, c'est le métier qui change de nature — d'autrice à correctrice d'un texte déjà écrit par une machine.</p>
-      <p class="comprendre-text">Traduire un roman, c'est choisir chaque mot depuis une page blanche. Faire de la post-édition, c'est corriger un texte déjà produit par l'IA, ligne par ligne, sans repartir de zéro. Le travail va plus vite, il est donc payé beaucoup moins — mais la responsabilité littéraire, elle, reste entière.</p>
-    </div>
-
-    <p class="dek">Ce basculement n'est pas isolé : partout, la justice commence à chiffrer le prix du pillage des livres par l'IA. Le 20 juillet 2026, la justice américaine a validé définitivement l'accord entre Anthropic et des centaines de milliers d'auteurs et éditeurs, l'entreprise s'engageant à verser <strong>1,5 milliard de dollars</strong> — environ 3 000 dollars par livre utilisé sans autorisation pour entraîner son IA Claude. Mais cet accord ne couvre que l'usage passé, jusqu'à août 2025 : il ne dit rien de ce que ces IA font aujourd'hui, ni des textes qu'elles génèrent. D'autres géants, comme Meta, restent visés par des <strong>recours collectifs</strong><a class="lex-ref" href="#lex-recours-collectif" aria-label="Voir la définition dans le lexique">*</a> similaires, portés notamment par les éditeurs Hachette et Macmillan.</p>
-
-    <p class="dek">En France, une loi censée mieux protéger les auteurs face à l'IA existe déjà sur le papier : la proposition de la sénatrice Laure Darcos instaure une <strong>présomption d'utilisation</strong><a class="lex-ref" href="#lex-presomption-d-utilisation" aria-label="Voir la définition dans le lexique">*</a> des œuvres par les IA, qui inverserait la charge de la preuve. Adoptée par le Sénat le 8 avril 2026, elle a été bloquée à l'Assemblée nationale le 11 juin par le dépôt de plus de 100 amendements, qui a empêché tout examen ; la prochaine fenêtre parlementaire n'arrivera pas avant décembre 2026 — on avait déjà vu passer un sujet similaire sur cette même présomption d'utilisation appliquée à la musique, n'hésite pas à <a href="2026-08-01.html">lire notre article sur l'IA et la musique</a> pour en savoir plus.</p>
-
-    <p class="dek">Reste à savoir si ce test chez Harlequin restera une exception isolée dans la romance, ou si le reste de l'édition française finira par y passer, faute de protection légale à temps.</p>
-
-    <div class="indicator-strip">
-      <div class="indicator">
-        <span class="label">Tarif de post-édition IA (Harlequin/Fluent Planet)</span>
-        <span class="value">3 c€/mot <span class="delta">▼ 69 % sous le minimum CNL (9,6 c€/mot)</span></span>
-      </div>
-      <div class="indicator">
-        <span class="label">Maisons d'édition françaises basculées vers l'IA</span>
-        <span class="value">1 <span class="delta">— pour l'instant Harlequin, seule à l'assumer publiquement</span></span>
-      </div>
-    </div>
-
+  <div class="ed-texte" style="--m:35%">
+<div class="note" style="--o:0"><div class="indicator-strip"><h2>Les chiffres</h2>
+    <div class="indicator"><span class="value">3 c€/mot</span> <span class="label">Tarif de post-édition IA (Harlequin/Fluent Planet)</span> <span class="delta">▼ 69 % sous le minimum CNL (9,6 c€/mot)</span></div>
+    <div class="indicator"><span class="value">1</span> <span class="label">Maisons d'édition françaises basculées vers l'IA</span> <span class="delta">pour l'instant Harlequin, seule à l'assumer publiquement</span></div>
+  </div></div>
+<div class="fil-texte" style="--o:1"><p class="dek">En novembre 2025, plusieurs traductrices de la collection <strong>Azur</strong>, chez Harlequin (filiale française du géant HarperCollins), ont reçu un simple appel téléphonique : à partir de 2026, leurs romans seraient d'abord traduits par un prestataire externe, Fluent Planet, avant une relecture humaine appelée <strong>post-édition</strong><a aria-label="Voir la définition dans le lexique" class="lex-ref" href="#lex-post-edition">*</a>. Les premiers titres traduits de cette façon arrivent en librairie dès ce second semestre 2026. Une vingtaine de traductrices sont concernées selon HarperCollins, plusieurs dizaines selon les premiers témoignages recueillis par l'association professionnelle <strong>ATLF</strong><a aria-label="Voir la définition dans le lexique" class="lex-ref" href="#lex-atlf">*</a>.</p></div>
+<div class="note" style="--o:99"><div class="lexique" id="lexique"><h2>Les mots difficiles</h2><dl class="glossary"><dt id="lex-post-edition">Post-édition</dt><dd>Le fait de corriger et d'améliorer un texte déjà traduit par une intelligence artificielle, plutôt que de traduire soi-même depuis le texte original.</dd><dt id="lex-cnl">CNL</dt><dd>Le Centre national du livre, l'organisme public qui soutient l'édition française et fixe des tarifs minimums de référence pour les aides à la traduction.</dd><dt id="lex-atlf">ATLF</dt><dd>L'Association des traducteurs littéraires de France, l'organisation professionnelle qui défend les intérêts et les conditions de travail des traducteurs et traductrices de livres.</dd><dt id="lex-en-chair-et-en-os">En chair et en os</dt><dd>Un collectif de traducteurs et traductrices qui milite pour une traduction littéraire humaine face à la généralisation de l'intelligence artificielle.</dd><dt id="lex-plan-social">Plan social</dt><dd>Un plan de suppressions de postes décidé par une entreprise en difficulté.</dd><dt id="lex-presomption-d-utilisation">Présomption d'utilisation</dt><dd>Principe juridique proposé qui inverserait la charge de la preuve : ce serait à l'IA de prouver qu'elle n'a pas utilisé une œuvre, et non à l'artiste de le démontrer.</dd><dt id="lex-recours-collectif">Recours collectif</dt><dd>Une procédure judiciaire, courante aux États-Unis, où de nombreuses personnes lésées par la même entreprise se regroupent pour l'attaquer ensemble en justice.</dd></dl></div></div>
+<div class="fil-texte" style="--o:3"><p class="dek">Le tarif proposé fait bondir la profession : <strong>3 centimes du mot</strong> pour cette relecture, contre environ <strong>9,6 centimes</strong> pour une traduction littéraire classique au tarif minimum recommandé par le Centre national du livre (<strong>CNL</strong><a aria-label="Voir la définition dans le lexique" class="lex-ref" href="#lex-cnl">*</a>, 24 € le feuillet depuis juillet 2025). L'ATLF et le collectif « En chair et en os<a aria-label="Voir la définition dans le lexique" class="lex-ref" href="#lex-en-chair-et-en-os">*</a> » parlent d'un <strong>plan social</strong><a aria-label="Voir la définition dans le lexique" class="lex-ref" href="#lex-plan-social">*</a> invisible : les traductrices concernées, comme tous les traducteurs, ont un statut d'auteur qui ne donne droit ni à indemnités de licenciement ni à l'assurance chômage.</p></div>
+<div class="fil-texte" style="--o:5"><div class="comprendre-box">
+  <span class="comprendre-label">Comprendre</span>
+  <p class="comprendre-lead">Ce n'est pas la traduction qui disparaît avec l'IA, c'est le métier qui change de nature — d'autrice à correctrice d'un texte déjà écrit par une machine.</p>
+  <p class="comprendre-text">Traduire un roman, c'est choisir chaque mot depuis une page blanche. Faire de la post-édition, c'est corriger un texte déjà produit par l'IA, ligne par ligne, sans repartir de zéro. Le travail va plus vite, il est donc payé beaucoup moins — mais la responsabilité littéraire, elle, reste entière.</p>
+</div></div>
+<div class="fil-texte" style="--o:7"><p class="dek">Ce basculement n'est pas isolé : partout, la justice commence à chiffrer le prix du pillage des livres par l'IA. Le 20 juillet 2026, la justice américaine a validé définitivement l'accord entre Anthropic et des centaines de milliers d'auteurs et éditeurs, l'entreprise s'engageant à verser <strong>1,5 milliard de dollars</strong> — environ 3 000 dollars par livre utilisé sans autorisation pour entraîner son IA Claude. Mais cet accord ne couvre que l'usage passé, jusqu'à août 2025 : il ne dit rien de ce que ces IA font aujourd'hui, ni des textes qu'elles génèrent. D'autres géants, comme Meta, restent visés par des <strong>recours collectifs</strong><a aria-label="Voir la définition dans le lexique" class="lex-ref" href="#lex-recours-collectif">*</a> similaires, portés notamment par les éditeurs Hachette et Macmillan.</p></div>
+<div class="fil-texte" style="--o:9"><p class="dek">En France, une loi censée mieux protéger les auteurs face à l'IA existe déjà sur le papier : la proposition de la sénatrice Laure Darcos instaure une <strong>présomption d'utilisation</strong><a aria-label="Voir la définition dans le lexique" class="lex-ref" href="#lex-presomption-d-utilisation">*</a> des œuvres par les IA, qui inverserait la charge de la preuve. Adoptée par le Sénat le 8 avril 2026, elle a été bloquée à l'Assemblée nationale le 11 juin par le dépôt de plus de 100 amendements, qui a empêché tout examen ; la prochaine fenêtre parlementaire n'arrivera pas avant décembre 2026 — on avait déjà vu passer un sujet similaire sur cette même présomption d'utilisation appliquée à la musique, n'hésite pas à <a href="2026-08-01.html">lire notre article sur l'IA et la musique</a> pour en savoir plus.</p></div>
+<div class="fil-texte" style="--o:11"><p class="dek">Reste à savoir si ce test chez Harlequin restera une exception isolée dans la romance, ou si le reste de l'édition française finira par y passer, faute de protection légale à temps.</p></div>
+  </div>
+  
   </div>
 </section>
 
 <section class="scenarios" id="scenarios">
   <div class="wrap">
-    <p class="section-label">Favorable, stable ou dégradé</p>
-    <h2 class="section-title">Les traducteurs vont-ils résister à l'IA ?</h2>
-
-    <div class="stakes-box">
-      <span class="stakes-label">Ce qu'on évalue</span>
-      <p class="stakes-text">Est-ce que la pression syndicale et une éventuelle loi de protection vont pousser Harlequin et les éditeurs à mieux rémunérer et encadrer l'usage de l'IA, sans qu'aucune autre maison ne suive dans l'immédiat ; est-ce que le test Harlequin va rester un cas isolé, cantonné à la romance, pendant que la loi Darcos patiente au Parlement ; ou est-ce que d'autres éditeurs vont suivre son exemple pour réduire leurs coûts, généralisant une traduction low-cost sans protection légale pour l'encadrer ?</p>
-    </div>
-
+    <h2 class="section-title">Les traducteurs vont-ils résister à l'IA ?</h2>
+    <p class="stakes-text">Est-ce que la pression syndicale et une éventuelle loi de protection vont pousser Harlequin et les éditeurs à mieux rémunérer et encadrer l'usage de l'IA, sans qu'aucune autre maison ne suive dans l'immédiat ; est-ce que le test Harlequin va rester un cas isolé, cantonné à la romance, pendant que la loi Darcos patiente au Parlement ; ou est-ce que d'autres éditeurs vont suivre son exemple pour réduire leurs coûts, généralisant une traduction low-cost sans protection légale pour l'encadrer ?</p>
     <div class="cards">
 
-      <article class="card" data-kind="favorable">
-        <div class="card-head">
-        <span class="kind-tag">Favorable</span>
-        <div class="gauge">
-          <svg viewBox="0 0 108 64">
-            <path class="gauge-track" d="M9,58 A45,45 0 0,1 99,58"/>
-            <path class="gauge-value" data-pct="20" d="M9,58 A45,45 0 0,1 99,58"/>
-          </svg>
-          <div class="gauge-num">20%</div>
-        </div>
-        <div class="gauge-word">Peu probable</div>
-        <h3>Le sursaut des traducteurs</h3>
-        </div>
-        <div class="card-body">
-        <p class="why">Sous la pression de l'ATLF et du collectif « En chair et en os », la loi Darcos est finalement inscrite à une nouvelle niche parlementaire avant la fin de l'année et adoptée, instaurant une vraie présomption d'utilisation qui oblige les éditeurs à mieux justifier et rémunérer le recours à l'IA. Harlequin revoit son accord avec Fluent Planet à la hausse, et aucune autre grande maison ne suit son exemple dans l'immédiat.</p>
-        <p class="why"><strong>C'est le scénario le moins probable des trois</strong> : la proposition Darcos a déjà été bloquée une première fois par une obstruction massive, et le lobbying de l'industrie de l'IA reste actif auprès des groupes parlementaires. <strong>Moins probable que le scénario stable</strong>, où rien ne change vraiment, et <strong>moins probable que le scénario dégradé</strong>, porté par une pression économique sur l'édition qui n'a fait que s'accentuer.</p>
-        <hr class="divider">
-        <div class="field">
-          <span class="field-label">Indicateurs touchés</span>
-          <ul>
-            <li>
-              <span class="field-name">Tarif de post-édition IA</span>
-              <span class="evo-current">6-8 c€/mot</span> <span class="evo-arrow is-up">↑</span> <span class="evo-prev">(vs 3 c€/mot en 2026)</span>
-            </li>
-            <li>
-              <span class="field-name">Maisons d'édition basculées vers l'IA</span>
-              <span class="evo-current">Toujours 1</span> <span class="evo-arrow is-flat">→</span> <span class="evo-prev">(vs 1 en 2026)</span>
-            </li>
-          </ul>
-        </div>
-        <div class="france-line" data-france-impact="favorable">
-          <span class="field-label">Concrètement en France</span>
-          Un signal positif pour les auteurs et traducteurs, dont le statut reste l'un des plus précaires d'Europe : une meilleure rémunération et un cadre légal plus clair, sans que cela change grand-chose au prix des livres pour les lecteurs. → Plutôt favorable pour la France.
-        </div>
-        </div>
-      </article>
+<article class="card" data-kind="favorable">
+  <div class="card-head"><span class="kind-tag">Favorable</span> <div class="gauge" data-pct="20"><div class="gauge-num">20%</div></div></div>
+  <div class="card-body">
+  <h3>Le sursaut des traducteurs</h3>
+  <p class="why">Sous la pression de l'ATLF et du collectif « En chair et en os », la loi Darcos est finalement inscrite à une nouvelle niche parlementaire avant la fin de l'année et adoptée, instaurant une vraie présomption d'utilisation qui oblige les éditeurs à mieux justifier et rémunérer le recours à l'IA.</p>
+  <details class="card-suite"><summary>Lire l'analyse complète</summary>
+  <p class="why">Harlequin revoit son accord avec Fluent Planet à la hausse, et aucune autre grande maison ne suit son exemple dans l'immédiat.</p>
+  <p class="why"><strong>C'est le scénario le moins probable des trois</strong> : la proposition Darcos a déjà été bloquée une première fois par une obstruction massive, et le lobbying de l'industrie de l'IA reste actif auprès des groupes parlementaires. <strong>Moins probable que le scénario stable</strong>, où rien ne change vraiment, et <strong>moins probable que le scénario dégradé</strong>, porté par une pression économique sur l'édition qui n'a fait que s'accentuer.</p>
+  <div class="field"><span class="field-label">Ce que cela changerait</span><ul>
+    <li><span class="field-name">Tarif de post-édition IA</span> <b class="evo-current">6-8 c€/mot</b> <span class="evo-prev">(vs 3 c€/mot en 2026)</span></li>
+    <li><span class="field-name">Maisons d&#x27;édition basculées vers l&#x27;IA</span> <b class="evo-current">Toujours 1</b> <span class="evo-prev">(vs 1 en 2026)</span></li>
+  </ul></div>
+  </details>
+  <div class="france-line" data-france-impact="favorable"><span class="field-label">En France</span> Un signal positif pour les auteurs et traducteurs, dont le statut reste l'un des plus précaires d'Europe : une meilleure rémunération et un cadre légal plus clair, sans que cela change grand-chose au prix des livres pour les lecteurs. <span>Plutôt favorable pour la France.</span></div>
+  </div>
+</article>
 
-      <article class="card" data-kind="stable">
-        <div class="card-head">
-        <span class="kind-tag">Stable</span>
-        <div class="gauge">
-          <svg viewBox="0 0 108 64">
-            <path class="gauge-track" d="M9,58 A45,45 0 0,1 99,58"/>
-            <path class="gauge-value" data-pct="50" d="M9,58 A45,45 0 0,1 99,58"/>
-          </svg>
-          <div class="gauge-num">50%</div>
-        </div>
-        <div class="gauge-word">Probable</div>
-        <h3>Harlequin reste un cas isolé</h3>
-        </div>
-        <div class="card-body">
-        <p class="why">La loi Darcos reste bloquée au Parlement, sans nouvel examen avant fin 2026, mais le test Harlequin ne fait pas d'émules immédiates : les autres grandes maisons françaises attendent de voir comment le public et la critique accueillent les premiers romans Azur traduits par IA avant de se lancer à leur tour. Le tarif de post-édition reste bas, mais ne baisse pas davantage.</p>
-        <p class="why"><strong>Plus probable que le scénario favorable</strong> : aucun signe concret d'un sursaut politique ou syndical suffisant pour inverser la tendance à court terme. <strong>Mais plus probable aussi que le scénario dégradé</strong>, car la romance reste un genre à part, perçu par les éditeurs eux-mêmes comme moins risqué à confier à l'IA que la littérature générale.</p>
-        <hr class="divider">
-        <div class="field">
-          <span class="field-label">Indicateurs touchés</span>
-          <ul>
-            <li>
-              <span class="field-name">Tarif de post-édition IA</span>
-              <span class="evo-current">3-4 c€/mot</span> <span class="evo-arrow is-flat">→</span> <span class="evo-prev">(vs 3 c€/mot en 2026)</span>
-            </li>
-            <li>
-              <span class="field-name">Maisons d'édition basculées vers l'IA</span>
-              <span class="evo-current">2-3</span> <span class="evo-arrow is-up">↑</span> <span class="evo-prev">(vs 1 en 2026)</span>
-            </li>
-          </ul>
-        </div>
-        <div class="france-line" data-france-impact="stable">
-          <span class="field-label">Concrètement en France</span>
-          Le quotidien des traducteurs ne change pas vraiment : toujours une poignée de contrats perdus, un revenu qui stagne, une loi de protection en suspens — sans bascule générale qui menacerait tout le secteur du livre. → Neutre pour la France.
-        </div>
-        </div>
-      </article>
+<article class="card" data-kind="stable">
+  <div class="card-head"><span class="kind-tag">Stable</span> <div class="gauge" data-pct="50"><div class="gauge-num">50%</div></div></div>
+  <div class="card-body">
+  <h3>Harlequin reste un cas isolé</h3>
+  <p class="why">La loi Darcos reste bloquée au Parlement, sans nouvel examen avant fin 2026, mais le test Harlequin ne fait pas d'émules immédiates : les autres grandes maisons françaises attendent de voir comment le public et la critique accueillent les premiers romans Azur traduits par IA avant de se lancer à leur tour.</p>
+  <details class="card-suite"><summary>Lire l'analyse complète</summary>
+  <p class="why">Le tarif de post-édition reste bas, mais ne baisse pas davantage.</p>
+  <p class="why"><strong>Plus probable que le scénario favorable</strong> : aucun signe concret d'un sursaut politique ou syndical suffisant pour inverser la tendance à court terme. <strong>Mais plus probable aussi que le scénario dégradé</strong>, car la romance reste un genre à part, perçu par les éditeurs eux-mêmes comme moins risqué à confier à l'IA que la littérature générale.</p>
+  <div class="field"><span class="field-label">Ce que cela changerait</span><ul>
+    <li><span class="field-name">Tarif de post-édition IA</span> <b class="evo-current">3-4 c€/mot</b> <span class="evo-prev">(vs 3 c€/mot en 2026)</span></li>
+    <li><span class="field-name">Maisons d&#x27;édition basculées vers l&#x27;IA</span> <b class="evo-current">2-3</b> <span class="evo-prev">(vs 1 en 2026)</span></li>
+  </ul></div>
+  </details>
+  <div class="france-line" data-france-impact="stable"><span class="field-label">En France</span> Le quotidien des traducteurs ne change pas vraiment : toujours une poignée de contrats perdus, un revenu qui stagne, une loi de protection en suspens — sans bascule générale qui menacerait tout le secteur du livre. Neutre pour la France.</div>
+  </div>
+</article>
 
-      <article class="card" data-kind="degrade">
-        <div class="card-head">
-        <span class="kind-tag">Dégradé</span>
-        <div class="gauge">
-          <svg viewBox="0 0 108 64">
-            <path class="gauge-track" d="M9,58 A45,45 0 0,1 99,58"/>
-            <path class="gauge-value" data-pct="30" d="M9,58 A45,45 0 0,1 99,58"/>
-          </svg>
-          <div class="gauge-num">30%</div>
-        </div>
-        <div class="gauge-word">Probable</div>
-        <h3>La traduction low-cost se généralise</h3>
-        </div>
-        <div class="card-body">
-        <p class="why">Le mouvement enclenché par Harlequin s'étend à d'autres collections commerciales (thrillers, romans sentimentaux, young adult) chez plusieurs éditeurs, qui y voient un moyen de réduire leurs coûts face à un marché du livre traduit toujours plus concurrentiel. La loi Darcos, écartée du calendrier parlementaire faute de majorité, ne voit pas le jour avant 2027 au plus tôt. Les tarifs de post-édition continuent de baisser à mesure que l'offre de traducteurs volontaires ou contraints augmente.</p>
-        <p class="why"><strong>Plus probable que le scénario favorable</strong> : la tendance actuelle (blocages politiques répétés, pression économique sur l'édition) va clairement dans ce sens. <strong>Mais moins probable que le scénario stable</strong>, qui reste la trajectoire la plus vraisemblable des trois — il faudrait que plusieurs grandes maisons franchissent le pas la même année pour parler vraiment de généralisation plutôt que de cas isolés qui s'accumulent.</p>
-        <hr class="divider">
-        <div class="field">
-          <span class="field-label">Indicateurs touchés</span>
-          <ul>
-            <li>
-              <span class="field-name">Tarif de post-édition IA</span>
-              <span class="evo-current">1-2 c€/mot</span> <span class="evo-arrow is-down">↓</span> <span class="evo-prev">(vs 3 c€/mot en 2026)</span>
-            </li>
-            <li>
-              <span class="field-name">Maisons d'édition basculées vers l'IA</span>
-              <span class="evo-current">5 et plus</span> <span class="evo-arrow is-up">↑</span> <span class="evo-prev">(vs 1 en 2026)</span>
-            </li>
-          </ul>
-        </div>
-        <div class="france-line" data-france-impact="degrade">
-          <span class="field-label">Concrètement en France</span>
-          Un basculement rapide fragiliserait un peu plus une profession déjà précaire (revenus stagnants, pas de droit au chômage), avec un risque à terme sur la diversité et la qualité de la littérature traduite en France. → Plutôt défavorable pour la France.
-        </div>
-        </div>
-      </article>
+<article class="card" data-kind="degrade">
+  <div class="card-head"><span class="kind-tag">Dégradé</span> <div class="gauge" data-pct="30"><div class="gauge-num">30%</div></div></div>
+  <div class="card-body">
+  <h3>La traduction low-cost se généralise</h3>
+  <p class="why">Le mouvement enclenché par Harlequin s'étend à d'autres collections commerciales (thrillers, romans sentimentaux, young adult) chez plusieurs éditeurs, qui y voient un moyen de réduire leurs coûts face à un marché du livre traduit toujours plus concurrentiel.</p>
+  <details class="card-suite"><summary>Lire l'analyse complète</summary>
+  <p class="why">La loi Darcos, écartée du calendrier parlementaire faute de majorité, ne voit pas le jour avant 2027 au plus tôt. Les tarifs de post-édition continuent de baisser à mesure que l'offre de traducteurs volontaires ou contraints augmente.</p>
+  <p class="why"><strong>Plus probable que le scénario favorable</strong> : la tendance actuelle (blocages politiques répétés, pression économique sur l'édition) va clairement dans ce sens. <strong>Mais moins probable que le scénario stable</strong>, qui reste la trajectoire la plus vraisemblable des trois — il faudrait que plusieurs grandes maisons franchissent le pas la même année pour parler vraiment de généralisation plutôt que de cas isolés qui s'accumulent.</p>
+  <div class="field"><span class="field-label">Ce que cela changerait</span><ul>
+    <li><span class="field-name">Tarif de post-édition IA</span> <b class="evo-current">1-2 c€/mot</b> <span class="evo-prev">(vs 3 c€/mot en 2026)</span></li>
+    <li><span class="field-name">Maisons d&#x27;édition basculées vers l&#x27;IA</span> <b class="evo-current">5 et plus</b> <span class="evo-prev">(vs 1 en 2026)</span></li>
+  </ul></div>
+  </details>
+  <div class="france-line" data-france-impact="degrade"><span class="field-label">En France</span> Un basculement rapide fragiliserait un peu plus une profession déjà précaire (revenus stagnants, pas de droit au chômage), avec un risque à terme sur la diversité et la qualité de la littérature traduite en France. <span>Plutôt défavorable pour la France.</span></div>
+  </div>
+</article>
 
     </div>
-
-    <p class="indicators-note">Ordres de grandeur indicatifs pour les 3 scénarios ci-dessus, pas des prévisions garanties. <a href="../le-projet.html">En savoir plus sur notre méthode →</a></p>
-
-    <div class="essentiel-box" id="essentiel">
-      <span class="essentiel-label">L'essentiel</span>
-      <p class="essentiel-text">Après le passage de Harlequin à la traduction automatique, le reste de l'édition française va-t-il suivre, ou les traducteurs et auteurs vont-ils réussir à préserver leur métier ?</p>
-      <p class="essentiel-text">Depuis novembre 2025, la collection de romans Azur est traduite par IA puis relue par des traductrices payées <strong>3 centimes du mot</strong>, contre environ <strong>9,6 centimes</strong> au tarif minimum recommandé pour une traduction littéraire classique — et la loi censée mieux protéger les auteurs français reste bloquée au Parlement depuis juin 2026.</p>
-      <p class="essentiel-text">Le scénario le plus probable <strong>(50 %)</strong> : le test Harlequin reste un cas isolé dans la romance, sans vraie bascule du reste de l'édition ni sursaut légal à court terme — un statu quo précaire plutôt qu'une rupture nette dans un sens ou dans l'autre.</p>
-      <p class="essentiel-text">Signal à surveiller : la prochaine niche parlementaire où la loi Darcos pourrait être réexaminée, pas avant décembre 2026, et la réception critique et commerciale des premiers romans Azur traduits par IA en librairie.</p>
-      <div class="delta-france" data-kind="negatif">
-        <div class="delta-gauge">
-          <svg viewBox="0 0 108 64">
-            <defs>
-              <linearGradient id="deltaGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" style="stop-color:var(--degrade)"/>
-                <stop offset="50%" style="stop-color:var(--stable)"/>
-                <stop offset="100%" style="stop-color:var(--favorable)"/>
-              </linearGradient>
-            </defs>
-            <path class="delta-gauge-track" d="M9,58 A45,45 0 0,1 99,58" stroke="url(#deltaGrad)"/>
-            <circle class="delta-gauge-marker" data-score="-0.10" cx="54" cy="13" r="5"/>
-          </svg>
-          <div class="delta-gauge-word">Léger négatif</div>
-        </div>
-        <p class="essentiel-text delta-text"><svg class="delta-flag" viewBox="0 0 21 15" width="16" height="11" aria-hidden="true"><rect x="0" y="0" width="7" height="15" fill="#2a4d8f"/><rect x="7" y="0" width="7" height="15" fill="#ece7da"/><rect x="14" y="0" width="7" height="15" fill="#bd6248"/></svg> <strong>Notre évaluation de l'impact pour la France : <span class="delta-word">léger négatif</span>.</strong> Le risque d'une généralisation de la traduction low-cost (30 %) l'emporte de peu sur la chance d'un vrai sursaut légal et syndical (20 %) — mais c'est bien le scénario stable (50 %), un statu quo précaire sans bascule nette, qui reste de loin le plus probable des trois.</p>
-      </div>
-    </div>
-
+    <p class="indicators-note">Ordres de grandeur indicatifs pour les 3 scénarios ci-dessus, pas des prévisions garanties. <a href="../le-projet.html">En savoir plus sur notre méthode</a></p>
   </div>
 </section>
 
-<section class="lexique" id="lexique">
+<section class="ed-essentiel" id="essentiel">
+  <div class="wrap ed-grille seul">
+  <div class="essentiel-box"><h2>L'essentiel</h2>
+    <p class="essentiel-text">Après le passage de Harlequin à la traduction automatique, le reste de l'édition française va-t-il suivre, ou les traducteurs et auteurs vont-ils réussir à préserver leur métier ?</p>
+    <p class="essentiel-text">Depuis novembre 2025, la collection de romans Azur est traduite par IA puis relue par des traductrices payées <strong>3 centimes du mot</strong>, contre environ <strong>9,6 centimes</strong> au tarif minimum recommandé pour une traduction littéraire classique — et la loi censée mieux protéger les auteurs français reste bloquée au Parlement depuis juin 2026.</p>
+    <p class="essentiel-text">Le scénario le plus probable <strong>(50 %)</strong> : le test Harlequin reste un cas isolé dans la romance, sans vraie bascule du reste de l'édition ni sursaut légal à court terme — un statu quo précaire plutôt qu'une rupture nette dans un sens ou dans l'autre.</p>
+    <p class="essentiel-text">Signal à surveiller : la prochaine niche parlementaire où la loi Darcos pourrait être réexaminée, pas avant décembre 2026, et la réception critique et commerciale des premiers romans Azur traduits par IA en librairie.</p>
+  </div>
+  <div class="ed-cote">
+    <div class="delta-france" data-kind="negatif"><p class="essentiel-text delta-text"><strong>Pour la France&nbsp;: <span class="delta-word">léger négatif</span>.</strong> Le risque d'une généralisation de la traduction low-cost (30 %) l'emporte de peu sur la chance d'un vrai sursaut légal et syndical (20 %) — mais c'est bien le scénario stable (50 %), un statu quo précaire sans bascule nette, qui reste de loin le plus probable des trois.</p></div>
+  </div>
+  </div>
+</section>
+
+<section class="related-articles">
   <div class="wrap">
-    <p class="section-label">Pour ceux qui découvrent le sujet</p>
-    <h2 class="section-title">Petit lexique</h2>
-    <dl class="glossary">
-      <dt id="lex-post-edition">Post-édition</dt>
-      <dd>Le fait de corriger et d'améliorer un texte déjà traduit par une intelligence artificielle, plutôt que de traduire soi-même depuis le texte original.</dd>
-      <dt id="lex-cnl">CNL</dt>
-      <dd>Le Centre national du livre, l'organisme public qui soutient l'édition française et fixe des tarifs minimums de référence pour les aides à la traduction.</dd>
-      <dt id="lex-atlf">ATLF</dt>
-      <dd>L'Association des traducteurs littéraires de France, l'organisation professionnelle qui défend les intérêts et les conditions de travail des traducteurs et traductrices de livres.</dd>
-      <dt id="lex-en-chair-et-en-os">En chair et en os</dt>
-      <dd>Un collectif de traducteurs et traductrices qui milite pour une traduction littéraire humaine face à la généralisation de l'intelligence artificielle.</dd>
-      <dt id="lex-plan-social">Plan social</dt>
-      <dd>Un plan de suppressions de postes décidé par une entreprise en difficulté.</dd>
-      <dt id="lex-presomption-d-utilisation">Présomption d'utilisation</dt>
-      <dd>Principe juridique proposé qui inverserait la charge de la preuve : ce serait à l'IA de prouver qu'elle n'a pas utilisé une œuvre, et non à l'artiste de le démontrer.</dd>
-      <dt id="lex-recours-collectif">Recours collectif</dt>
-      <dd>Une procédure judiciaire, courante aux États-Unis, où de nombreuses personnes lésées par la même entreprise se regroupent pour l'attaquer ensemble en justice.</dd>
-    </dl>
-    <a class="cross-link" href="../glossaire.html">Voir tous les termes déjà expliqués → Glossaire</a>
+    <a class="suite" href="../themes/culture-divertissement.html">Tous les scénarios «&nbsp;Culture &amp; divertissement&nbsp;»</a>
   </div>
 </section>
 
 <section class="sources" id="sources">
   <div class="wrap">
-    <p class="section-label">Pour aller plus loin</p>
     <h2 class="section-title">Sources</h2>
     <ul class="sources-list">
-      <li><a href="https://www.livreshebdo.fr/article/harlequin-souvre-la-traduction-automatique-par-ia-des-traducteurs-denoncent-un-plan-social" target="_blank" rel="noopener noreferrer">Livres Hebdo — Harlequin s'ouvre à la traduction automatique par IA, des traducteurs dénoncent un « plan social » ↗</a></li>
-      <li><a href="https://actualitte.com/article/128192/acteurs-numeriques/harlequin-premier-editeur-qui-assume-l-ia-les-traducteurs-se-rebiffent" target="_blank" rel="noopener noreferrer">Actualitté — Harlequin, premier éditeur qui assume l'IA : les traducteurs se rebiffent ↗</a></li>
-      <li><a href="https://www.mind.eu.com/media/article/droit-dauteur-et-ia-les-ayants-droit-fustigent-le-blocage-de-la-proposition-de-loi-darcos-a-lassemblee-nationale/" target="_blank" rel="noopener noreferrer">Mind Media — Droit d'auteur et IA : les ayants droit fustigent le blocage de la proposition de loi Darcos ↗</a></li>
-      <li><a href="https://publishingperspectives.com/2026/07/court-grants-final-approval-to-landmark-1-5-billion-anthropic-settlement/" target="_blank" rel="noopener noreferrer">Publishing Perspectives — Court Grants Final Approval to Landmark $1.5 Billion Anthropic Settlement ↗</a></li>
+      <li><a href="https://www.livreshebdo.fr/article/harlequin-souvre-la-traduction-automatique-par-ia-des-traducteurs-denoncent-un-plan-social" rel="noopener noreferrer" target="_blank">Livres Hebdo — Harlequin s'ouvre à la traduction automatique par IA, des traducteurs dénoncent un « plan social »</a></li>
+      <li><a href="https://actualitte.com/article/128192/acteurs-numeriques/harlequin-premier-editeur-qui-assume-l-ia-les-traducteurs-se-rebiffent" rel="noopener noreferrer" target="_blank">Actualitté — Harlequin, premier éditeur qui assume l'IA : les traducteurs se rebiffent</a></li>
+      <li><a href="https://www.mind.eu.com/media/article/droit-dauteur-et-ia-les-ayants-droit-fustigent-le-blocage-de-la-proposition-de-loi-darcos-a-lassemblee-nationale/" rel="noopener noreferrer" target="_blank">Mind Media — Droit d'auteur et IA : les ayants droit fustigent le blocage de la proposition de loi Darcos</a></li>
+      <li><a href="https://publishingperspectives.com/2026/07/court-grants-final-approval-to-landmark-1-5-billion-anthropic-settlement/" rel="noopener noreferrer" target="_blank">Publishing Perspectives — Court Grants Final Approval to Landmark $1.5 Billion Anthropic Settlement</a></li>
     </ul>
+    <a class="suite" href="../sources.html#2026-08-15">La revue de presse du jour</a>
   </div>
 </section>
-
+</main>
 <!-- edition-nav -->
 <nav class="edition-nav" aria-label="Autres éditions">
   <div class="wrap">
-    <p class="section-label">Autres éditions</p>
     <div class="edition-nav-row">
       <a class="edition-nav-link prev" rel="prev" href="2026-08-14.html">
-        <span class="edition-nav-dir">← Édition précédente · 14 août</span>
+        <span class="edition-nav-dir">Édition précédente · 14 août</span>
         <span class="edition-nav-title">Canicules à répétition&nbsp;: qui paie l'addition&nbsp;?</span>
       </a>
       <a class="edition-nav-link next" rel="next" href="2026-08-16.html">
-        <span class="edition-nav-dir">Édition suivante · 16 août →</span>
+        <span class="edition-nav-dir">Édition suivante · 16 août</span>
         <span class="edition-nav-title">Rugby&nbsp;: le choc de trop&nbsp;?</span>
       </a>
     </div>
@@ -1560,36 +234,26 @@
 </nav>
 <!-- /edition-nav -->
 
-<section class="share-block">
+<section class="follow-block" id="nous-suivre">
   <div class="wrap">
-    <p class="section-label">En plus</p>
-    <h2 class="section-title">Vote avant de connaître le résultat</h2>
-    <p>Chaque jour, un sondage sur notre canal Telegram : vote pour le scénario que tu juges le plus probable avant même de découvrir les vraies probabilités ci-dessus.</p>
-    <div class="share-row">
-      <a class="btn-outline" href="https://t.me/scenario_fr" target="_blank" rel="noopener noreferrer">Rejoindre le canal Telegram</a>
-      <a class="btn-outline" href="https://buymeacoffee.com/scenario" target="_blank" rel="noopener noreferrer">☕ Nous offrir un café</a>
+    <div class="follow-block-row">
+      <a class="follow-btn" href="https://www.facebook.com/share/1DZVhe3KtR/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#000" stroke="currentColor" stroke-width="1"></rect><rect x="10.3" y="9.5" width="2.4" height="9" fill="#fff"></rect><rect x="10.3" y="6" width="4.7" height="2.6" rx="1" fill="#fff"></rect><rect x="7.8" y="11.6" width="6.5" height="2" fill="#fff"></rect></svg> Facebook</a>
+      <a class="follow-btn" href="https://www.instagram.com/scenarios.actu/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg> Instagram</a>
+      <a class="follow-btn" href="https://www.threads.com/@scenarios.actu" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M16 8v5.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-4 7.5"></path></svg> Threads</a>
+      <a class="follow-btn" href="https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M6.8 9.4c3.6-1 7.4-.7 10.6 1"></path><path d="M7.4 12.6c3-.8 6-.5 8.6.9"></path><path d="M8 15.6c2.4-.6 4.7-.4 6.6.7"></path></svg> Spotify</a>
+      <a class="follow-btn" href="../newsletter.html">Newsletter</a>
+      <a class="follow-btn" href="https://buymeacoffee.com/scenario" target="_blank" rel="noopener noreferrer">Soutenir</a>
+      <a class="follow-btn" href="https://google.com/preferences/source?q=lesscenarios.fr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg> Source préférée Google</a>
     </div>
-    <p class="tomorrow-teaser" id="tomorrow-teaser"></p>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <p class="caveat">Les pourcentages et indicateurs sont des ordres de grandeur indicatifs, construits à partir de données réelles et de précédents comparables — pas des prévisions garanties ni des calculs statistiques certifiés.</p>
-    <p class="section-label">Éditions précédentes</p>
-    <ul class="archive-list">
-      <li><a href="../archives.html">Voir toutes les éditions →</a></li>
-    </ul>
-    <div class="social-links">
-      <span class="social-links-label">Suivez-nous sur :</span>
-      <a href="https://t.me/scenario_fr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg> Telegram</a>
-      <a href="https://www.linkedin.com/company/136694258/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"></rect><circle cx="7.7" cy="7.6" r="1.3" fill="currentColor"></circle><line x1="7.7" y1="10.6" x2="7.7" y2="17.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></line><path d="M11.6 17.3v-4.2c0-1.5 1-2.4 2.3-2.4s2.3.9 2.3 2.4v4.2M11.6 10.6v.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg> LinkedIn</a>
-      <a href="https://x.com/scenario_fr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="4" x2="20" y2="20"></line><line x1="20" y1="4" x2="4" y2="20"></line></svg> X</a>
-      <a href="https://www.facebook.com/share/1DZVhe3KtR/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#000" stroke="currentColor" stroke-width="1"></rect><rect x="10.3" y="9.5" width="2.4" height="9" fill="#fff"></rect><rect x="10.3" y="6" width="4.7" height="2.6" rx="1" fill="#fff"></rect><rect x="7.8" y="11.6" width="6.5" height="2" fill="#fff"></rect></svg> Facebook</a>
-      <a href="https://www.instagram.com/scenarios.actu/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg> Instagram</a>
-      <a href="https://bsky.app/profile/scenario-actu.bsky.social" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M3.468 1.948C5.303 3.325 7.276 6.118 8 7.616c.725-1.498 2.698-4.29 4.532-5.668C13.855.955 16 .186 16 2.632c0 .489-.28 4.105-.444 4.692-.572 2.04-2.653 2.561-4.504 2.246 3.236.551 4.06 2.375 2.281 4.2-3.376 3.464-4.852-.87-5.23-1.98-.07-.204-.103-.3-.103-.218 0-.081-.033.014-.102.218-.379 1.11-1.855 5.444-5.231 1.98-1.778-1.825-.955-3.65 2.28-4.2-1.85.315-3.932-.205-4.503-2.246C.28 6.737 0 3.12 0 2.632 0 .186 2.145.955 3.468 1.948"></path></svg> Bluesky</a>
-    </div>
-    <div class="legal-links">
+    <p class="caveat"><strong>Scéna<span class="brand-rio">rio</span></strong> publie une édition chaque jour. Chaque édition reste figée à sa date de publication.</p>
+    <p class="devise-footer">Rien n'est écrit à l'avance.</p>
+<div class="legal-links">
+      <a href="../contact.html">Contact</a>
       <a href="../mentions-legales.html">Mentions légales</a>
       <a href="../politique-de-confidentialite.html">Politique de confidentialité</a>
       <a href="../cookies.html">Politique de cookies</a>
@@ -1597,176 +261,44 @@
   </div>
 </footer>
 
-<script>
-  document.querySelectorAll('.gauge-value').forEach(function(el){
-    var pct = parseFloat(el.dataset.pct) / 100;
-    var offset = 141.4 * (1 - pct);
-    requestAnimationFrame(function(){
-      setTimeout(function(){ el.style.strokeDashoffset = offset; }, 120);
-    });
-  });
-
-  document.querySelectorAll('.delta-gauge-marker').forEach(function(el){
-    var score = parseFloat(el.dataset.score);
-    var angleRad = (90 - score * 90) * Math.PI / 180;
-    var cx = 54 + 45 * Math.cos(angleRad);
-    var cy = 58 - 45 * Math.sin(angleRad);
-    requestAnimationFrame(function(){
-      setTimeout(function(){ el.setAttribute('cx', cx); el.setAttribute('cy', cy); }, 120);
-    });
-  });
-</script>
-
-<script>
-  (function(){
-    var ed = document.querySelector(".edition");
-    var pd = document.querySelector(".pubdate");
-    var datePart = "";
-    if (ed && pd) {
-      var m = ed.textContent.match(/Édition du\s+(.+?)\s+·/);
-      if (m) { datePart = "Publié le " + m[1]; }
-    }
-
-    var contentEls = document.querySelectorAll(".dek, .why, dd");
-    var text = "";
-    contentEls.forEach(function(el){ text += " " + el.textContent; });
-    var words = text.trim().split(/\s+/).filter(Boolean).length;
-    var minutes = words ? Math.max(1, Math.round(words / 200)) : 0;
-    var readingPart = minutes ? "~" + minutes + " min de lecture" : "";
-
-    if (pd) {
-      pd.textContent = [datePart, readingPart].filter(Boolean).join(" · ");
-    }
-
-    if (pd) {
-      var rcCanon = document.querySelector('link[rel="canonical"]');
-      var rcPath = rcCanon
-        ? rcCanon.getAttribute("href").replace(/^https?:\/\/[^/]+\//, "")
-        : location.pathname.replace(/^\//, "");
-      fetch("https://scenario.goatcounter.com/counter/" + rcPath + ".json")
-        .then(function(r){ return r.ok ? r.json() : null; })
-        .then(function(d){
-          var n = d && parseInt(d.count, 10);
-          if (n) {
-            var base = pd.textContent || "";
-            pd.textContent = base ? base + " · Lu " + n.toLocaleString("fr-FR") + " fois" : "Lu " + n.toLocaleString("fr-FR") + " fois";
-          }
-        })
-        .catch(function(){});
-    }
-
-    var registres = {
-      0: "🏆 sport",
-      1: "🌍 géopolitique",
-      2: "🎲 carte blanche",
-      3: "🇫🇷 actualité française",
-      4: "📈 économie & finance mondiale",
-      5: "🔬 sciences",
-      6: "🎬 culture"
-    };
-    var parisNow = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Paris" }));
-    parisNow.setDate(parisNow.getDate() + 1);
-    var teaser = document.getElementById("tomorrow-teaser");
-    var label = registres[parisNow.getDay()];
-    if (teaser && label) {
-      teaser.textContent = "📅 Demain : " + label;
-    }
-  })();
-</script>
-
-<script>
-  (function(){
-    var pageUrl = window.location.href;
-    // Sur index.html (pas sur une archive), l'URL de la page est toujours la
-    // même (l'accueil) alors que le contenu change chaque jour : la première
-    // fois qu'une plateforme (Telegram, Facebook, LinkedIn...) scrape cette
-    // URL pour générer un aperçu, elle met en cache ce résultat — l'aperçu
-    // partagé reste alors celui de l'édition du jour du scrape, plus vieux
-    // au fil du temps, même si le site a changé depuis. L'URL pérenne et
-    // sans ce problème est celle de l'archive du jour, qui ne change jamais
-    // après publication. Bug trouvé le 5 août (retour utilisateur, partage
-    // Telegram de l'édition EPR2 affichant l'aperçu de l'édition Gaza de la
-    // veille) : les boutons de partage doivent donc utiliser cette URL
-    // d'archive plutôt que `location.href` quand on n'est pas déjà dessus.
-    if (window.location.pathname.indexOf("/archives/") === -1) {
-      var parisNow = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Paris" }));
-      var yyyy = parisNow.getFullYear();
-      var mm = String(parisNow.getMonth() + 1).padStart(2, "0");
-      var dd = String(parisNow.getDate()).padStart(2, "0");
-      pageUrl = "https://lesscenarios.fr/archives/" + yyyy + "-" + mm + "-" + dd + ".html";
-    }
-    var titleEl = document.querySelector("h1");
-    var pageTitle = titleEl ? titleEl.textContent.trim() : document.title;
-    var encodedUrl = encodeURIComponent(pageUrl);
-    var encodedTitle = encodeURIComponent(pageTitle);
-
-    var xBtn = document.getElementById("share-x");
-    if (xBtn) xBtn.href = "https://twitter.com/intent/tweet?url=" + encodedUrl + "&text=" + encodedTitle;
-
-    var fbBtn = document.getElementById("share-facebook");
-    if (fbBtn) fbBtn.href = "https://www.facebook.com/sharer/sharer.php?u=" + encodedUrl;
-
-    var liBtn = document.getElementById("share-linkedin");
-    if (liBtn) liBtn.href = "https://www.linkedin.com/sharing/share-offsite/?url=" + encodedUrl;
-
-    var waBtn = document.getElementById("share-whatsapp");
-    if (waBtn) waBtn.href = "https://api.whatsapp.com/send?text=" + encodedTitle + "%20" + encodedUrl;
-
-    var tgBtn = document.getElementById("share-telegram");
-    if (tgBtn) tgBtn.href = "https://t.me/share/url?url=" + encodedUrl + "&text=" + encodedTitle;
-
-    var copyBtn = document.getElementById("share-copy");
-    if (copyBtn){
-      copyBtn.addEventListener("click", function(){
-        if (navigator.clipboard && navigator.clipboard.writeText){
-          navigator.clipboard.writeText(pageUrl).then(function(){
-            copyBtn.classList.add("is-copied");
-            copyBtn.setAttribute("aria-label", "Lien copié");
-            copyBtn.setAttribute("title", "Lien copié");
-            setTimeout(function(){
-              copyBtn.classList.remove("is-copied");
-              copyBtn.setAttribute("aria-label", "Copier le lien");
-              copyBtn.setAttribute("title", "Copier le lien");
-            }, 2000);
-          });
-        }
-      });
-    }
-  })();
-</script>
-
 <script data-goatcounter="https://scenario.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 
-<script>
-  // Bandeau d'accueil premier passage, ajouté le 28 août. Rendu masqué
-  // (attribut hidden) côté HTML pour ne jamais clignoter chez les
-  // lecteurs qui reviennent — dévoilé ici seulement si la clé n'existe
-  // pas encore dans localStorage. Marqué comme vu dès l'affichage (pas
-  // besoin d'attendre la fermeture) : un lecteur qui scrolle direct vers
-  // l'article ne doit pas le revoir à sa prochaine visite.
-  (function(){
-    var KEY = "scenario_intro_seen";
-    var banner = document.getElementById("intro-banner");
-    if (!banner) return;
-    try {
-      if (!localStorage.getItem(KEY)) {
-        banner.hidden = false;
-        localStorage.setItem(KEY, "1");
-      }
-    } catch (e) {
-      // localStorage indisponible (navigation privée stricte, etc.) :
-      // le bandeau reste masqué par défaut, pas d'erreur visible.
-    }
-    var closeBtn = document.getElementById("intro-banner-close");
-    if (closeBtn) {
-      closeBtn.addEventListener("click", function(){
-        banner.hidden = true;
-      });
-    }
-  })();
-</script>
+<script src="../assets/pwa-install.js" defer></script>
+<script src="../assets/google-source-banner.js" defer></script>
 <script defer src="../assets/bottom-nav.js"></script>
-<script defer src="../assets/scenarios-reader.v1.js"></script>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(function (OneSignal) {
+    OneSignal.init({
+      appId: "1f47412d-5688-4ce7-8288-df1ed44bdad3",
+      serviceWorkerPath: "../OneSignalSDKWorker.js",
+    });
+  });
+</script>
+<script defer src="../assets/edition-audio.js"></script>
+<script>
+  (function(){
+    var b = document.getElementById("partager");
+    if (!b) return;
+    var url = (document.querySelector('link[rel="canonical"]') || {}).href || location.href;
+    b.hidden = false;
+    b.addEventListener("click", function(){
+      if (navigator.share) { navigator.share({ title: document.querySelector("h1").textContent, url: url }).catch(function(){}); return; }
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(function(){
+        b.textContent = "Lien copié";
+        setTimeout(function(){ b.textContent = "Partager"; }, 2000);
+      });
+    });
+  })();
+  // Sur grand écran, les trois analyses s'ouvrent ensemble : les colonnes passent l'une sous l'autre, sans trou.
+  document.querySelectorAll(".card-suite").forEach(function(d, i, tous){
+    d.firstElementChild.addEventListener("click", function(e){
+      e.preventDefault();
+      (innerWidth < 800 ? [d] : tous).forEach(function(x){ x.open = true; });
+      if (innerWidth >= 800) d.closest(".card").scrollIntoView();
+    });
+  });
+</script>
 </body>
 </html>
-
