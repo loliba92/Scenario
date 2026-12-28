@@ -54,6 +54,11 @@ from zoneinfo import ZoneInfo
 
 from bs4 import BeautifulSoup
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "edition"))
+import build_html  # noqa: E402
+import page_journal  # noqa: E402
+import pedagogie  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 SUJETS_A_SUIVRE = ROOT / "docs" / "sujets-a-suivre.md"
 FEED_WEEKLY = ROOT / "feed-weekly.xml"
@@ -424,12 +429,45 @@ Tâche 1 — Conclusion de la semaine :
   constat. Si les sujets n'ont vraiment aucun lien réel, renvoie null :
   ne force jamais un faux fil conducteur. Si non-null, commence par
   "Le fil commun de la semaine : ". Texte brut, jamais de **gras**.
+- "titre" : le grand titre de la page. Les deux ou trois faits les plus forts
+  de la semaine, en 6 à 14 mots, séparés par des virgules. Applique la règle
+  ci-dessous.
+- "jours" : EXACTEMENT {n} éléments, dans le même ordre, pour la page du site :
+  - "titre" : ce qui s'est passé, 12 mots au plus, un verbe conjugué.
+  - "fait" : une ou deux phrases courtes (35 mots au plus en tout) qui
+    apprennent autre chose que le titre : pourquoi, combien, ce que cela change.
+    Présente chaque personne ou organisme peu connu.
+  - "prevision" : ce que dit le scénario gagnant, en une phrase affirmative de
+    20 mots au plus, SANS pourcentage (il est affiché à côté).
+  Jamais de tiret long, jamais de point-virgule.
+  Écris comme on raconte sa semaine à un ami de douze ans. Trois exemples du
+  ton attendu (d'une autre semaine : ne reprends pas leurs phrases) :
+  · titre « L'explosion d'une usine serbe menace la fabrication d'obus en
+    Europe » ; fait « Elle produisait environ 6 000 tonnes de TNT, un explosif
+    militaire, par an. L'Europe en a besoin d'au moins 35 000. » ; prevision
+    « L'Europe achète ailleurs, plus cher et avec des retards. »
+  · titre « Des milliers de journalistes se font voler leurs données » ; fait
+    « Les pirates ont visé la commission qui délivre la carte de presse.
+    Coordonnées privées et photos sont exposées. » ; prevision « La faille est
+    corrigée en urgence, sans refonte complète du système. »
+  · titre « SpaceX rattrape en vol le premier étage de sa fusée géante » ; fait
+    « Réutiliser toute la fusée ferait passer le prix d'un kilo envoyé dans
+    l'espace de plus de 4 000 dollars à moins de 1 000. » ; prevision « La fusée
+    devient entièrement réutilisable dès 2027. »
+  À éviter : « statu quo », « s'enlisent », « affronte », « milieux
+  d'affaires », « éradiquer », « correctifs techniques », et tout nom propre
+  inconnu du grand public dans un titre (dis « une diplomate du Guyana »).
+  Une information donnée par une seule partie reste attribuée (« l'armée
+  affirme… »).
+
+{pedagogie.REGLE}
+
 - "meta_description" : ~150-160 caractères, condensé factuel de
   l'opening et du fait le plus marquant, texte brut sans HTML, sans les
   dates.
 
 Il n'y a qu'une seule tâche : le résumé de la semaine ci-dessus. Le résumé
-par jour, lui, n'est PAS écrit par toi — il reprend tel quel « L'essentiel »
+par jour envoyé par e-mail, lui, n'est PAS écrit par toi — il reprend tel quel « L'essentiel »
 déjà publié sur chaque édition (voir day_bullet_html()/build_day_paragraph()
 dans ce script), pour ne jamais introduire de reformulation qui s'écarte du
 texte déjà relu et publié.
@@ -439,6 +477,8 @@ Réponds avec un JSON unique, exactement :
   "opening": "...",
   "bullets": ["...", "... (exactement {n} éléments)"],
   "thread": "..." ou null,
+  "titre": "...",
+  "jours": [{{"titre": "...", "fait": "...", "prevision": "..."}}, "... (exactement {n} éléments)"],
   "meta_description": "..."
 }}
 """
@@ -584,87 +624,6 @@ def day_bullet_html(e, prefix):
     )
 
 
-WEEK_DAYS_CSS = """
-  .week-days{
-    padding: 32px 0 4px;
-  }
-
-  .week-days-label{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.76rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--gold);
-    margin: 0 0 14px;
-  }
-
-  .week-days-list{
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  /* Repère visuel discret : une bordure gauche colorée selon le scénario
-     le plus probable du jour (mêmes couleurs que .scenario-mini ailleurs
-     sur le site) — donne un repère de lecture immédiat sans image ni
-     détail supplémentaire à ouvrir (voir day_bullet_html()). */
-  .week-days-list li{
-    --accent: var(--hairline);
-    padding: 16px 0 16px 16px;
-    border-bottom: 1px solid var(--hairline);
-    border-left: 3px solid var(--accent);
-    font-size: 0.96rem;
-    color: var(--paper);
-    line-height: 1.6;
-  }
-
-  .week-days-list li[data-scenario="favorable"]{ --accent: var(--favorable); }
-  .week-days-list li[data-scenario="stable"]{ --accent: var(--stable); }
-  .week-days-list li[data-scenario="degrade"]{ --accent: var(--degrade); }
-
-  .week-days-list li:first-child{ padding-top: 4px; }
-  .week-days-list li:last-child{ border-bottom: none; padding-bottom: 4px; }
-
-  .week-day-eyebrow{
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--paper-dim);
-    margin: 0 0 6px;
-  }
-
-  /* Titre du jour isolé sur sa propre ligne (Fraunces, comme les h1
-     d'édition) — avant, le jour/registre en gras précédait directement
-     le paragraphe « L'essentiel », sans hiérarchie visuelle entre le
-     titre du sujet et son résumé. */
-  .week-day-title{
-    font-family: "Fraunces", serif;
-    font-weight: 600;
-    font-size: 1.08rem;
-    line-height: 1.35;
-    color: var(--paper);
-    text-decoration: none;
-    border-bottom: 1px dotted transparent;
-    display: block;
-    margin: 0 0 8px;
-  }
-  .week-day-title:hover{ border-bottom-color: var(--paper-dim); }
-
-  .week-day-text{
-    margin: 0;
-  }
-
-  .week-day-link{
-    color: var(--gold);
-    text-decoration: none;
-    border-bottom: 1px dotted var(--gold);
-    white-space: nowrap;
-  }
-  .week-day-link:hover{ border-bottom-style: solid; }
-"""
-
-
 def build_week_days_html(editions, prefix):
     li = "\n".join(day_bullet_html(e, prefix) for e in editions)
     n_word = NUM_WORDS_FR.get(len(editions), str(len(editions)))
@@ -678,99 +637,61 @@ def build_week_days_html(editions, prefix):
     )
 
 
-def ensure_week_days_css(text):
-    """Ajoute la CSS de .week-days au gabarit copié si elle n'y est pas déjà
-    — idempotent, car ce gabarit devient lui-même la base de la semaine
-    suivante (voir latest_hebdo_template())."""
-    if ".week-days-list" in text:
-        return text
-    return text.replace("</style>", WEEK_DAYS_CSS + "</style>", 1)
+JOURS_FR = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"]
 
 
-def latest_hebdo_template():
-    """Le gabarit à copier est toujours le dernier hebdo/*.html publié (voir
-    docs/routine-hebdo-prompt.md étape 4) — jamais un gabarit figé dans ce
-    script, qui dériverait silencieusement du CSS/de la structure réels
-    dès le prochain changement de gabarit humain."""
-    candidates = sorted(
-        p for p in HEBDO_DIR.glob("*.html")
-        if re.fullmatch(r"\d{4}-\d{2}-\d{2}\.html", p.name)
-    )
-    if not candidates:
-        raise HebdoError("aucun hebdo/*.html existant à utiliser comme gabarit")
-    return candidates[-1]
+def _nombres(texte):
+    return set(re.findall(r"\d+(?:,\d+)?", re.sub(r"(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))", "", str(texte))))
 
 
-# Menu du haut du récap : le gabarit étant le récap de la semaine précédente, son menu
-# resterait figé ; on le remplace à chaque fois par celui du site (mêmes pages, mêmes libellés).
-NAV_HEBDO = """<nav class="topnav">
-  <div class="wrap">
-    <a href="/">Accueil</a>
-    <a href="../actualite.html">Actualité</a>
-    <a href="../climat.html">Climat</a>
-    <a href="../archives.html">Scénarios</a>
-    <a href="../glossaire.html">Glossaire</a>
-    <a href="../sources.html">Revue de presse</a>
-    <a href="../le-projet.html">Le projet</a>
-    <a href="https://buymeacoffee.com/scenario" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">☕ Soutenir</a>
-  </div>
-</nav>"""
+def jours_verifies(jours, editions, bullets):
+    """Les textes par jour de la page. Un jour incomplet, ou qui contient un nombre absent de l'édition,
+    est remplacé par le titre de l'édition et la phrase de la synthèse : jamais un chiffre inventé."""
+    sortie = []
+    for k, ed in enumerate(editions):
+        x = jours[k] if isinstance(jours, list) and k < len(jours) and isinstance(jours[k], dict) else {}
+        x = {c: str(x.get(c) or "").strip() for c in ("titre", "fait", "prevision")}
+        w = ed["scenarios"][ed["winner_kind"]]
+        source = " ".join([ed["h1"], ed["question"], *ed["essentiel"], w["title"], w["text"]])
+        if not all(x.values()) or _nombres(" ".join(x.values())) - _nombres(source):
+            x = {"titre": ed["h1"], "fait": bullets[k] if k < len(bullets) else "", "prevision": w["title"]}
+        sortie.append(x)
+    return sortie
 
 
-def mettre_nav_a_jour(text):
-    return re.sub(r'<nav class="topnav">.*?</nav>', lambda m: NAV_HEBDO, text, count=1, flags=re.S)
-
-
-def build_hebdo_page(template_path, sunday, title, dek, meta_description,
-                      week_conclusion_html, week_days_html):
-    text = template_path.read_text(encoding="utf-8")
-    text = ensure_week_days_css(text)
-    text = mettre_nav_a_jour(text)
-    # Le lien d'accueil est « / » : Google ne doit pas découvrir /index.html (audit SEO du 14 décembre 2026).
-    text = text.replace('href="../index.html"', 'href="/"')
-    date_str = sunday.isoformat()
-    full_title = f"{title} — Scénario"
-    published_time = f"{date_str}T14:00:00+02:00"
-
-    text, n = re.subn(r"<title>.*?</title>", f"<title>{esc_text(full_title)}</title>", text, count=1)
-    check(n, "title")
-    text, n = re.subn(r'<link rel="canonical" href="[^"]*">',
-                       f'<link rel="canonical" href="https://lesscenarios.fr/hebdo/{date_str}.html">',
-                       text, count=1)
-    check(n, "canonical")
-    text, n = re.subn(r'<meta name="description" content="[^"]*">',
-                       f'<meta name="description" content="{esc_attr(meta_description)}">', text, count=1)
-    check(n, "meta description")
-    text, n = re.subn(r'<meta property="og:url" content="[^"]*">',
-                       f'<meta property="og:url" content="https://lesscenarios.fr/hebdo/{date_str}.html">',
-                       text, count=1)
-    check(n, "og:url")
-    text, n = re.subn(r'<meta property="og:title" content="[^"]*">',
-                       f'<meta property="og:title" content="{esc_attr(full_title)}">', text, count=1)
-    check(n, "og:title")
-    text, n = re.subn(r'<meta property="og:description" content="[^"]*">',
-                       f'<meta property="og:description" content="{esc_attr(meta_description)}">', text, count=1)
-    check(n, "og:description")
-    text, n = re.subn(r'<meta property="article:published_time" content="[^"]*">',
-                       f'<meta property="article:published_time" content="{published_time}">', text, count=1)
-    check(n, "article:published_time")
-    text, n = re.subn(r'<meta name="twitter:title" content="[^"]*">',
-                       f'<meta name="twitter:title" content="{esc_attr(full_title)}">', text, count=1)
-    check(n, "twitter:title")
-    text, n = re.subn(r'<meta name="twitter:description" content="[^"]*">',
-                       f'<meta name="twitter:description" content="{esc_attr(meta_description)}">', text, count=1)
-    check(n, "twitter:description")
-    text, n = re.subn(r'<p class="dek">.*?</p>', f'<p class="dek">{esc_text(dek)}</p>', text, count=1)
-    check(n, "dek")
-
-    inner = week_conclusion_html + "\n\n" + week_days_html
-    text, n = re.subn(
-        r'<div class="week-conclusion week-conclusion-lead">.*?</section>',
-        inner + "\n  </div>\n</section>",
-        text, count=1, flags=re.S,
-    )
-    check(n, "week-conclusion/week-days")
-    return text
+def build_hebdo_page(sunday, titre, meta_description, jours, editions):
+    """La page du récap, dans la présentation « journal » : un grand titre, puis un sujet par jour (photo, titre,
+    un ou deux faits, le scénario le plus probable). Chaque sujet n'est raconté qu'une fois (28 décembre 2026)."""
+    date_str, monday = sunday.isoformat(), sunday - timedelta(days=6)
+    e, mots, typo = page_journal.e, build_html.mots_entiers, lambda s: re.sub(rf"(\d) (?={'|'.join(MONTHS_FR)})", "\\1\u00a0", build_html.fr_typo(s))
+    periode = f"{monday.day if monday.month == sunday.month else fmt_day_month(monday)} au {fmt_day_month(sunday)}"
+    lignes = ""
+    for n, (x, ed) in enumerate(zip(jours, editions)):
+        entree = build_html.build_archive_entry(ROOT, ed["date_str"], ARCHIVES_DIR / f'{ed["date_str"]}.html')
+        domaine = build_html.MATIERE_SHORT.get(build_html.theme_slug_du_domaine(entree["domain"])) if entree.get("domain") else ""
+        photo = f'assets/social/topic-images/{ed["date_str"]}-wide.jpg'
+        if not (ROOT / photo).exists():
+            photo = entree["image_url"]
+        fin = x["prevision"].rstrip(".") + "."
+        lignes += (
+            f'<article class="fl"><a class="fl-a" href="archives/{ed["date_str"]}.html">'
+            f'<figure class="nw-fig"><img src="{e(photo)}" alt="" width="1600" height="900"{" loading=" + chr(34) + "lazy" + chr(34) if n else ""} decoding="async"></figure>'
+            f'<div class="fl-txt"><p class="fl-tag">{JOURS_FR[ed["date"].weekday()]}{" · " + e(domaine) if domaine else ""}</p>'
+            f'<h2 class="fl-t">{mots(typo(e(x["titre"])))}</h2></div>'
+            f'<div class="sem-corps"><p class="fl-res">{typo(e(x["fait"]))}</p>'
+            f'<p class="sem-prev"><b>Le plus probable, à {ed["scenarios"][ed["winner_kind"]]["pct"]}\u00a0%\u00a0:</b> {typo(e(fin[0].lower() + fin[1:] if re.match(r"(?:Le|La|Les|Un|Une|Des|L['’]) ?", fin) else fin))}</p>'
+            f'<span class="suite">Lire le scénario</span></div></a></article>\n')
+    contenu = (
+        '<main id="contenu" class="fil sem">\n<section class="hero"><div class="wrap">'
+        f'<p class="art-date">Le récap de la semaine, du {e(periode)}</p>'
+        f'<h1>{mots(typo(e(titre)))}</h1></div></section>\n<div class="wrap">\n{lignes}'
+        '<p class="dos-fin">Chaque pourcentage est celui du jour de parution du scénario.</p>\n</div>\n</main>')
+    # L'intitulé de la période, dans <title>, est relu par scripts/seo/generate_archives_table.py.
+    page = page_journal.rendre(f"On refait le scénario de la semaine — {format_range(monday, sunday)} — Scénario",
+                               meta_description, f"https://lesscenarios.fr/hebdo/{date_str}.html", contenu, sous_dossier=True)
+    page = page.replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">\n'
+                        f'<meta property="article:published_time" content="{date_str}T14:00:00+02:00">', 1)
+    return re.sub(r'(<meta (?:property="og|name="twitter):title" content=")[^"]*', lambda m: m[1] + e(titre), page)
 
 
 # ---------------------------------------------------------------------------
@@ -994,12 +915,13 @@ def main():
         return 0
 
     week_conclusion_page = build_week_conclusion_lead_html(opening_html, bullets_html, thread_html)
-    week_days_page = build_week_days_html(editions, "../")
     week_days_fragment = build_week_days_html(editions, "")
 
-    template_path = latest_hebdo_template()
-    hebdo_html = build_hebdo_page(template_path, sunday, title, dek, meta_description,
-                                   week_conclusion_page, week_days_page)
+    jours = jours_verifies(result.get("jours"), editions, bullets)
+    titre = str(result.get("titre") or "").strip()
+    if not titre or _nombres(titre) - _nombres(json.dumps(llm_days, ensure_ascii=False)):
+        titre = "La semaine en sept scénarios" if len(editions) == 7 else "Les scénarios de la semaine"
+    hebdo_html = build_hebdo_page(sunday, titre, meta_description, jours, editions)
     HEBDO_DIR.mkdir(parents=True, exist_ok=True)
     (HEBDO_DIR / f"{date_str}.html").write_text(hebdo_html, encoding="utf-8")
 
