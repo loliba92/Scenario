@@ -71,7 +71,7 @@ def lire_edition(path: Path) -> dict:
         "date": path.stem,
         "titre": _txt(soup.h1),
         "faits": [_txt(p) for p in soup.select("p.dek")],
-        "essentiel": [_txt(p) for p in soup.select(".essentiel-box p.essentiel-text")],
+        "essentiel": [_txt(p) for p in soup.select(".essentiel-box p.essentiel-text, .delta-france p.essentiel-text")],
         "comprendre": _txt(soup.select_one(".comprendre-text")),
         "question": _txt(soup.select_one("#scenarios .section-title")),
         "scenarios": [],

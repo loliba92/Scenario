@@ -48,7 +48,7 @@
 
   function build(ep) {
     var style = document.createElement("style");
-    style.textContent = css;
+    style.textContent = document.documentElement.classList.contains("journal") ? "" : css;  /* présentation « journal » : style dans journal.css */
     document.head.appendChild(style);
 
     var wrap = document.createElement("div");
