@@ -2,7 +2,7 @@
 <html><head><meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@500;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{ --ink:#10151c; --paper:#ece7da; --gold:#cf9d4c; }
   *{ box-sizing:border-box; margin:0; padding:0; }
@@ -58,10 +58,13 @@
   .headline:empty{ display:none; }
   .fiche .headline, .fiche .headline.long{ font-size:58px; line-height:1.16; }
   .fiche .resume{ font-size:40px; line-height:1.36; }
-  /* Décryptage : pas de pourcentage à montrer, le texte prend la place (28 décembre 2026) */
-  .explique .headline, .explique .headline.long{ font-size:78px; line-height:1.1; }
-  .explique .resume{ font-size:52px; line-height:1.38; }
-  .explique .photo{ inset:0 !important; width:100% !important; height:100% !important; filter:blur(9px) brightness(.4); -webkit-mask-image:none; mask-image:none; }
+  /* Décryptage : photo nette en haut, texte noir sur fond blanc comme sur le site (« le fond sombre est un peu triste », 28 décembre 2026) */
+  body.explique{ background:#fff; }
+  .explique .photo{ inset:0 0 auto 0 !important; width:100% !important; height:440px !important; filter:none; transform:none; -webkit-mask-image:none; mask-image:none; }
+  .explique .scrim{ bottom:auto; height:440px; background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.36) 25%,rgba(0,0,0,.14) 55%,rgba(0,0,0,0) 80%); }
+  .explique .content{ top:440px; justify-content:flex-start; padding:56px 64px 56px; gap:30px; }
+  .explique .headline, .explique .headline.long{ font-size:76px; line-height:1.1; color:var(--ink); text-shadow:none; }
+  .explique .resume{ font-weight:500; font-size:52px; line-height:1.36; color:var(--ink); text-shadow:none; }
   .insecable{ white-space:nowrap; }
   .contexte .resume{ font-size:47px; line-height:1.42; }
   .pct{ font-weight:900; font-size:220px; line-height:.9; letter-spacing:-.04em; }
@@ -95,6 +98,10 @@
 /* Texte long : il se resserre pour ne pas monter trop haut sur la photo, puis la photo remonte un peu pour garder le visage visible. */
 document.fonts.ready.then(function(){
   var bloc=document.querySelector('.content'), img=document.querySelector('img.photo');
+  if(document.body.classList.contains('explique')){       // un texte long se resserre pour garder une marge en bas
+    var r=document.querySelector('.resume');
+    for(var k=0; k<16 && r.getBoundingClientRect().bottom>1280; k++) r.style.fontSize=(parseFloat(getComputedStyle(r).fontSize)-1)+'px';
+  }
   if(!img || document.body.classList.contains('fiche')) return;
   var textes=[document.querySelector('.headline'),document.querySelector('.resume')], mini=[54,38];
   function haut(){ return bloc.getBoundingClientRect().top+190; }      // début réel du texte, sous le dégradé
