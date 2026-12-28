@@ -1,6 +1,88 @@
 {
   "audits": [
     {
+      "date": "2026-12-28",
+      "titre": "exploration en reprise partielle ; dossiers mieux reliés entre eux, répétitions retirées",
+      "verdict": "Rapport critique par son seuil (4 éditions de plus de 7 jours inconnues), mais aucun défaut trouvé sur ces pages. L'exploration reprend en partie : 13 pages inspectées lues entre le 21 et le 24 décembre, éditions des 10, 11 et 12 désormais indexées. L'accueil, Éditions et L'actualité n'ont pas été relus depuis les 11, 9 et 7 décembre : Google n'a pas encore vu leur nouvelle présentation. Le point corrigé concerne les dossiers : 14 sur 22 n'étaient cités par aucun autre dossier, dont les deux que Google a écartés.",
+      "agents": "gsc-expert, seo-technical, seo-sitemap, seo-content",
+      "constats": [
+        {
+          "titre": "Éditions des 8, 9, 19 et 20 décembre inconnues de Google",
+          "certitude": "mesuré (cause probable, non prouvée)",
+          "cause": "Exploration rare. Pages en ligne, présentes dans le plan du site, liées depuis l'accueil et Éditions, sans différence trouvée avec leurs voisines indexées.",
+          "statut": "proprietaire",
+          "action": "Demander l'indexation dans Search Console."
+        },
+        {
+          "titre": "Dossiers « Énergie et nucléaire » et « Musique » lus mais non indexés",
+          "certitude": "mesuré (cause non prouvée)",
+          "cause": "Google les a lus les 17 et 18 décembre, avec environ 6 actualités chacun ; ils en ont maintenant 15 et 16. Des dossiers aussi courts sont indexés : la longueur n'explique pas tout.",
+          "statut": "a_faire",
+          "action": "Pages améliorées (voir ci-dessous) ; demander l'indexation, puis vérifier au prochain contrôle."
+        },
+        {
+          "titre": "Quatorze dossiers cités par aucun autre dossier",
+          "certitude": "certain (mesuré)",
+          "cause": "Le bas de page proposait toujours les huit dossiers les plus fournis.",
+          "statut": "corrige",
+          "action": "dossiers.py : chaque dossier est maintenant cité par au moins quatre autres."
+        },
+        {
+          "titre": "Même nouvelle répétée le même jour dans un dossier",
+          "certitude": "certain (mesuré)",
+          "cause": "Les fiches sorties de l'actualité échappaient à la recherche de doublons (mort de Frankie Valli racontée trois fois).",
+          "statut": "corrige",
+          "action": "dossiers.py : 12 répétitions retirées ; bilans révisés et étapes d'un autre jour conservés."
+        },
+        {
+          "titre": "Descriptions des dossiers promettant des scénarios absents, ou trop longues",
+          "certitude": "certain (mesuré)",
+          "cause": "Texte unique pour tous les dossiers, coupé parfois au milieu d'un mot.",
+          "statut": "corrige",
+          "action": "160 caractères au plus, sans mot coupé ; les scénarios ne sont annoncés que si une édition est liée."
+        },
+        {
+          "titre": "Trois titres de plus de 82 caractères (8, 15 et 24 décembre)",
+          "certitude": "certain (mesuré)",
+          "cause": "Le générateur garde entiers les titres longs, par choix.",
+          "statut": "proprietaire",
+          "action": "Non modifié : la règle attend votre décision depuis le 14 décembre. Des titres courts sont proposés dans le journal."
+        },
+        {
+          "titre": "Aucun lien de L'actualité vers les dossiers",
+          "certitude": "certain (code lu)",
+          "cause": "Seule la page Météo mène aux 22 dossiers.",
+          "statut": "proprietaire",
+          "action": "Ajouter une liste « Dossiers » au bas de L'actualité : changement visuel à décider."
+        },
+        {
+          "titre": "Édition du 10 septembre vue 11 fois sans clic",
+          "certitude": "certain (calcul)",
+          "cause": "Trop peu d'affichages pour conclure.",
+          "statut": "ecarte",
+          "action": "Rien."
+        },
+        {
+          "titre": "Page Météo absente du suivi Search Console",
+          "certitude": "certain (code lu)",
+          "cause": "Elle ne figurait pas dans la liste des pages inspectées.",
+          "statut": "corrige",
+          "action": "Ajoutée dans gsc_sync.py."
+        }
+      ],
+      "proprietaire": [
+        "Dans Search Console, demander l'indexation dans cet ordre : /archives.html, l'accueil, les éditions des 20, 19, 9 et 8 décembre, l'édition du jour, puis /dossiers/energie-et-nucleaire.html et /dossiers/musique.html (quota quotidien).",
+        "Ouvrir Paramètres, puis Statistiques sur l'exploration : relever le nombre de requêtes par jour depuis le 1er décembre.",
+        "Décider : règle des titres longs, liste des dossiers au bas de L'actualité."
+      ],
+      "inconnu": [
+        "Cause du ralentissement de l'exploration (statistiques non accessibles par l'API).",
+        "Si les indexations des 21 et 24 décembre viennent de vos demandes manuelles.",
+        "Raison exacte du refus des deux dossiers par Google."
+      ],
+      "prochain_controle": "2027-01-04"
+    },
+    {
       "date": "2026-12-21",
       "titre": "éditions des 8 au 12 décembre inconnues de Google ; aucun défaut du site trouvé",
       "verdict": "Rapport critique, mais aucun défaut technique : les éditions des 8 au 12 sont identiques à leurs voisines indexées (canonique, robots, plan du site, liens à un clic depuis l'accueil et Éditions). Google a presque cessé de revenir sur le site depuis le 8 décembre (accueil lu le 11, Éditions le 9) ; les éditions des 13 à 15 semblent indexées grâce à des demandes manuelles. Les éditions du 16 au 20 ont moins de 7 jours selon le retard de Google. Aucune correction de code n'a été jugée utile.",
@@ -92,80 +174,6 @@
         "État d'indexation de l'édition du 22 novembre (hors échantillon)."
       ],
       "prochain_controle": "2026-12-21"
-    },
-    {
-      "date": "2026-12-07",
-      "titre": "une seule édition ancienne inconnue de Google (22 novembre), sans blocage technique",
-      "verdict": "L'édition du 22 novembre (15 jours) n'a jamais été traitée par Google, alors que ses voisines des 21 et 23 sont indexées. Rien ne l'explique côté site : même gabarit, canonique correcte, présente dans le plan du site, à un clic de l'accueil et de la page Éditions, aucune consigne de blocage. La cause la plus probable est la rareté des explorations d'un site jeune. Aucune correction n'est justifiée ; seule une demande d'indexation dans Search Console peut débloquer la situation.",
-      "agents": "gsc-expert, seo-technical, seo-sitemap",
-      "constats": [
-        {
-          "titre": "Édition du 22 novembre inconnue de Google (« Google ne reconnaît pas cette URL »)",
-          "certitude": "mesuré ; cause probable, non prouvée",
-          "cause": "Aucun défaut relevé : balises, canonique, plan du site, liens internes et poids identiques aux éditions voisines indexées. Exploration rare d'un site jeune et peu cité.",
-          "statut": "proprietaire",
-          "action": "Demande d'indexation dans Search Console (édition figée, rien à modifier sur la page)."
-        },
-        {
-          "titre": "Édition du 5 décembre inconnue de Google",
-          "certitude": "mesuré",
-          "cause": "Publiée il y a deux jours : délai normal.",
-          "statut": "ecarte",
-          "action": "Rien ; à revérifier au prochain contrôle."
-        },
-        {
-          "titre": "Plan du site : « 0 page indexée » dans le champ de l'API",
-          "certitude": "faible",
-          "cause": "Ce champ ne correspond pas aux 24 éditions que l'inspection d'adresses donne comme indexées ; les plans sont lus sans erreur (279 et 4 adresses).",
-          "statut": "ecarte",
-          "action": "Se fier à l'inspection d'adresses, pas à ce compteur."
-        },
-        {
-          "titre": "Dates lastmod et lignes changefreq/priority du plan du site",
-          "certitude": "moyenne",
-          "cause": "Quelques dates anglaises ou de pages vivantes ne suivent pas la vraie modification ; changefreq et priority sont ignorés par Google.",
-          "statut": "a_faire",
-          "action": "Non modifié : gain nul pour l'indexation, risque de brouiller le plan que Google lit sans erreur. À décider avec le propriétaire."
-        },
-        {
-          "titre": "Liens vers /index.html dans les gabarits hebdo et suivi",
-          "certitude": "certain",
-          "cause": "Déjà signalé le 16 novembre ; l'accueil n'en contient aucun et sa canonique est correcte.",
-          "statut": "a_faire",
-          "action": "Impact faible, pages à venir seulement ; non traité ce jour."
-        },
-        {
-          "titre": "Liens « Sources » en redirection temporaire (Google) sur les éditions des 12, 22 et 25 novembre",
-          "certitude": "certain (pages relues)",
-          "cause": "Adresses de redirection du moteur de recherche recopiées au lieu de l'adresse réelle ; les éditions du 1er au 6 décembre n'en contiennent plus.",
-          "statut": "proprietaire",
-          "action": "Éditions figées : non modifiées. Sans lien avec l'absence d'indexation."
-        },
-        {
-          "titre": "Aucun récapitulatif hebdomadaire depuis le 15 novembre",
-          "certitude": "mesuré (cause inconnue)",
-          "cause": "Dernier fichier hebdo/2026-11-15.html ; arrêt voulu ou panne du workflow hebdo.yml, non vérifié.",
-          "statut": "proprietaire",
-          "action": "À confirmer par le propriétaire avant toute relance."
-        },
-        {
-          "titre": "/archives.html non relue par Google depuis le 17 novembre",
-          "certitude": "mesuré",
-          "cause": "Google n'a pas vu le lien vers l'édition du 22 novembre placé sur cette page.",
-          "statut": "proprietaire",
-          "action": "Demander l'indexation de /archives.html en premier."
-        }
-      ],
-      "proprietaire": [
-        "Dans Search Console, demander l'indexation de /archives.html, puis de /archives/2026-11-22.html, puis de l'édition du jour.",
-        "Dire si les récapitulatifs hebdomadaires sont arrêtés volontairement depuis le 15 novembre.",
-        "Décider si le plan du site doit être allégé (changefreq, priority) et ses dates alignées."
-      ],
-      "inconnu": [
-        "Pourquoi Google a ignoré uniquement le 22 novembre parmi ses voisines.",
-        "Effet du titre et de la description de l'accueil (décision du 23 novembre toujours ouverte)."
-      ],
-      "prochain_controle": "2026-12-14"
     }
   ]
 }
