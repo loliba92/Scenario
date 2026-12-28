@@ -690,6 +690,7 @@ class DecryptageTest(unittest.TestCase):
             [f] = x.ajouter_decryptage({}, quand, lambda d, g, _p: (faites.append((d, g.name)), g.write_bytes(b"jpg")), [pages])
             self.assertEqual([g for _, g in faites], [f"{f.stem}-{n}.jpg" for n in range(2, 6)] + [f.name])
             self.assertEqual([d["tag"] for d, _ in faites[:4]], ["1/4", "2/4", "3/4", "4/4"])
+            self.assertEqual([d["suivant"] for d, _ in faites[:4]], [True, True, True, False])      # la flèche, sauf sur la dernière
             self.assertEqual(len({e["id"] for e in etat.values()}), 2)
 
 

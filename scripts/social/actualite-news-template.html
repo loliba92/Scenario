@@ -65,6 +65,7 @@
   .explique .content{ top:440px; justify-content:flex-start; padding:56px 64px 56px; gap:30px; }
   .explique .headline, .explique .headline.long{ font-size:76px; line-height:1.1; color:var(--ink); text-shadow:none; }
   .explique .resume{ font-weight:500; font-size:52px; line-height:1.36; color:var(--ink); text-shadow:none; }
+  .explique.suivant::after{ content:"→"; position:absolute; right:60px; bottom:44px; font:800 76px/1 "Inter",sans-serif; color:#a8701a; }      /* il y a une carte après */
   .insecable{ white-space:nowrap; }
   .contexte .resume{ font-size:47px; line-height:1.42; }
   .pct{ font-weight:900; font-size:220px; line-height:.9; letter-spacing:-.04em; }
@@ -100,7 +101,7 @@ document.fonts.ready.then(function(){
   var bloc=document.querySelector('.content'), img=document.querySelector('img.photo');
   if(document.body.classList.contains('explique')){       // un texte long se resserre pour garder une marge en bas
     var r=document.querySelector('.resume');
-    for(var k=0; k<16 && r.getBoundingClientRect().bottom>1280; k++) r.style.fontSize=(parseFloat(getComputedStyle(r).fontSize)-1)+'px';
+    for(var k=0; k<16 && r.getBoundingClientRect().bottom>(document.body.classList.contains('suivant')?1222:1280); k++) r.style.fontSize=(parseFloat(getComputedStyle(r).fontSize)-1)+'px';
   }
   if(!img || document.body.classList.contains('fiche')) return;
   var textes=[document.querySelector('.headline'),document.querySelector('.resume')], mini=[54,38];

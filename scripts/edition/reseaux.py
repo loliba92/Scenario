@@ -955,7 +955,7 @@ def _ajouter_un_decryptage(etat: dict, quand: dt.datetime, jour: str, d: dict, g
         DOSSIER.mkdir(parents=True, exist_ok=True)
         try:
             for n, c in enumerate(d.get("cartes") or [], 2):          # le carrousel explicatif : envoi_buffer.py joint ces images dans l'ordre
-                generer({"style": "actu", "fiche": True, "explique": True, "rubrique": RUBRIQUE_DECRYPTAGE, "tag": f"{n - 1}/{len(d['cartes'])}", "title": c["titre"],
+                generer({"style": "actu", "fiche": True, "explique": True, "suivant": n <= len(d["cartes"]), "rubrique": RUBRIQUE_DECRYPTAGE, "tag": f"{n - 1}/{len(d['cartes'])}", "title": c["titre"],
                          "resume": c["texte"], "credit": ""}, fichier.with_name(f"{fichier.stem}-{n}.jpg"), photo if photo.exists() else None)
             generer({"style": "actu", "title": d["titre"], "rubrique": RUBRIQUE_DECRYPTAGE, "tag": d["domaine"], "resume": d["chapeau"],
                      "credit": f"{d['credit']} / Pexels", "appel": f"Comprendre en {len(d['cartes'])} cartes" if d.get("cartes") else ""}, fichier, photo if photo.exists() else None)
