@@ -762,7 +762,9 @@ def build_scenarios(content):
         for kind in ("favorable", "stable", "degrade")
     )
     # « Signal à surveiller : » en gras, comme « Notre réponse : » (demande du propriétaire, 28 décembre 2026).
-    essentiel_paras = "\n".join(f'<p class="essentiel-text">{re.sub(SIGNAL, r"<strong>\1</strong>", p)}</p>' for p in content["essentiel_box"])
+    # Le quatrième paragraphe est toujours le signal : le libellé est ajouté si le modèle l'a oublié.
+    textes = [f"Signal à surveiller\u00a0: {p}" if i == 3 and not re.search(r"signal", p[:60], re.I) else p for i, p in enumerate(content["essentiel_box"])]
+    essentiel_paras = "\n".join(f'<p class="essentiel-text">{re.sub(SIGNAL, r"<strong>\1</strong>", p)}</p>' for p in textes)
     df = content["delta_france"]
     # phrase_a_retenir — ajouté le 19 septembre 2026, remplace l'ancienne
     # extraction a posteriori du "chiffre" pub (voir docs/ARCHITECTURE.md) :
