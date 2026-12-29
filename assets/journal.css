@@ -86,7 +86,9 @@ nav.topnav .wrap>a[aria-current]{box-shadow:inset 0 -3px var(--trait)}
 .home-jeux{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--encre);border-bottom:1px solid var(--encre);margin-top:12px}
 .home-jeux a{padding:12px 0}
 .home-jeux a+a{border-left:1px solid var(--fin);padding-left:18px}
-.home-jeux strong{display:block;font-weight:800;font-stretch:75%;font-size:22px;line-height:1.15}
+.home-jeux svg{float:left;width:24px;height:24px;margin:1px 10px 0 0;color:var(--gris)}
+.home-jeux strong,.home-jeux small{display:block;margin-left:34px}
+.home-jeux strong{font-weight:800;font-stretch:75%;font-size:22px;line-height:1.15}
 .home-jeux small{color:var(--gris);font-size:15px}
 .home-cote{display:flex;flex-direction:column}
 .home-cote .home-jeux{order:-1}
@@ -708,4 +710,5 @@ html.journal .pwa-install-btn{font:700 15px var(--police);letter-spacing:0;text-
 /* Téléphone : « On rembobine » et le quiz juste sous la nouvelle principale (28 décembre 2026), puis les autres nouvelles et la météo. */
 @media (max-width:799px){.home-duo-grille{display:flex;flex-direction:column}.home-duo-col,.ac-home,.ac-home .wrap,.ach-liste{display:contents}
   .ach-liste li:first-child{order:1}.home-cote .home-jeux{order:2;grid-template-columns:1.45fr 1fr;margin:4px 0 2px}.ach-liste li:not(:first-child){order:3}.ach-liste li:nth-child(2){border-top:0}.home-cote .mh{order:4}}
+@media(max-width:380px){.home-jeux svg{width:20px;height:20px;margin:3px 7px 0 0}.home-jeux strong,.home-jeux small{margin-left:27px}.home-jeux small{font-size:14px}.home-jeux a+a{padding-left:12px}}
 @media print{nav.topnav,.weekly-banner,.home-jeux,.share-block,.hs-actions{display:none}body{background:#fff;color:#000}}
