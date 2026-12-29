@@ -1826,12 +1826,18 @@ class AuditRembobineTest(unittest.TestCase):
         self.assertIn("function rangJour", a.JS_LECTEUR)
         self.assertNotIn("st-simple", a.JS_LECTEUR)
 
+    def test_lecteur_au_style_du_journal(self):
+        """« On rembobine » suit la feuille commune (claire ou sombre), avec les dessins de la page météo."""
+        self.assertNotIn("__TEMPS__", a.js_lecteur())
+        self.assertIn("background:var(--fond)", a.CSS_LECTEUR)
+        for ancien in ("border-radius:999px", "letter-spacing:.08em", "linear-gradient", "color-scheme"):
+            self.assertNotIn(ancien, a.CSS_LECTEUR)
+
 
 class PhotoMeteoTest(unittest.TestCase):
     def test_chaque_meteo_a_sa_photo(self):
         racine = Path(__file__).resolve().parents[2]
         for nom in ("tempete", "pluie", "partage", "eclaircies", "soleil"):
-            self.assertIn(f"'{nom}'", a.JS_LECTEUR)
             self.assertTrue((racine / "assets" / "meteo" / f"{nom}.jpg").exists(), nom)
 
 

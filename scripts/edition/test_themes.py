@@ -250,7 +250,7 @@ class PageTest(unittest.TestCase):
     def test_carte_masquee_par_un_filtre_ne_reste_jamais_affichee(self):
         """Régression : `.nw-liste .nw.avec-photo{display:grid}` l'emportait sur `.nw[hidden]` : le filtre comptait juste mais
         les cartes restaient à l'écran. La règle de masquage doit être prioritaire."""
-        self.assertIn(".nw[hidden], .nw-reste[hidden]{ display:none !important; }", a.CSS_PAGE)
+        self.assertIn("[hidden]{display:none!important}", (Path(a.__file__).resolve().parents[2] / "assets/journal.css").read_text(encoding="utf-8"))
 
     def test_pas_assez_de_themes_pas_de_bloc(self):
         d = {"genere_le": "2026-12-08", "sources": {}, "jours": {"2026-12-08": [it(f"i{n}", f"Sujet {n}", theme="") for n in range(8)]}}
