@@ -18,11 +18,12 @@ class T(unittest.TestCase):
         r._ferme[0] = False
 
     def test_claude_ecrit(self):
-        with mock.patch.dict("os.environ", {"CLAUDE_CODE_OAUTH_TOKEN": "x"}), mock.patch.object(r.rc, "claude", side_effect=[flux(0.1), flux(0.1, '```json\n{"h1": "Titre"}\n```')]), \
+        with mock.patch.dict("os.environ", {"CLAUDE_CODE_OAUTH_TOKEN": "x"}), mock.patch.object(r.rc, "claude", side_effect=[flux(0.1), flux(0.1, '```json\n{"h1": "Titre"}\n```')]) as c, \
                 mock.patch.object(g, "call_openrouter") as secours:
             contenu, usage = g.ecrire_edition("p", "m", "c")
         self.assertEqual((contenu, usage["cost"]), ({"h1": "Titre"}, 0))
         secours.assert_not_called()
+        self.assertEqual((c.call_args_list[1].args[1], r.rc.MODELE), ("sonnet", "opus"))      # l'un écrit, l'autre vérifie
 
     def test_forfait_entame_ou_jeton_refuse(self):
         for effet in ([flux(0.95)], RuntimeError("401")):
@@ -33,14 +34,14 @@ class T(unittest.TestCase):
                 g.ecrire_edition("p", "m", "c")
             self.assertEqual((c.call_count, secours.call_count), (1, 2))      # Claude n'est pas rappelé après un refus
 
-    def test_titres_par_haiku_puis_secours(self):
+    def test_titres_par_sonnet_puis_secours(self):
         rep = '{"items": [{"id": "x"}]}'
         with mock.patch.dict("os.environ", {"CLAUDE_CODE_OAUTH_TOKEN": "x"}), \
                 mock.patch.object(r.rc, "claude", side_effect=[flux(0.1), flux(0.1, rep), flux(0.1, "illisible"), flux(0.95, rep)]) as c:
             secours = mock.Mock(return_value="gemini")
             appel = r.pour_titres(secours, lambda *_: None)
             self.assertEqual([appel("p") for _ in range(5)], [{"items": [{"id": "x"}]}, "gemini", {"items": [{"id": "x"}]}, "gemini", "gemini"])
-            self.assertEqual((c.call_count, c.call_args_list[1].args[1]), (4, "haiku"))      # réserve atteinte en route : plus aucun appel
+            self.assertEqual((c.call_count, c.call_args_list[1].args[1]), (4, "sonnet"))      # réserve atteinte en route : plus aucun appel
 
     def test_titres_forfait_entame_panne_ou_sans_jeton(self):
         for jeton, effet, appels in (("x", [flux(0.95)], 1), ("x", RuntimeError("401"), 1), ("x", FileNotFoundError(), 1), ("", None, 0)):
@@ -65,6 +66,7 @@ class T(unittest.TestCase):
             self.assertEqual(d.rediger(sujet, faits, "k", journal, [], claude=True), article)
             self.assertEqual(journal[0]["cout"], 0)
             self.assertIn("FAITS et les REPÈRES", c.call_args_list[1].args[0])
+            self.assertEqual(c.call_args_list[1].args[1], "opus")
             self.assertEqual(d.rediger(sujet, faits, "k", journal, [], claude=True), {"titre": "secours"})      # réponse illisible : Gemini
             d.rediger(sujet, faits, "k", journal, [])                                                             # troisième essai : sans Claude
         self.assertEqual((c.call_count, secours.call_count), (4, 2))

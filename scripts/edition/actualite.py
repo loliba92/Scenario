@@ -54,7 +54,7 @@ URL = "https://lesscenarios.fr/actualite.html"
 MODELE = "deepseek/deepseek-v4-flash"   # rédaction : modèle par défaut du dépôt (CLAUDE.md) ; jamais Claude par défaut
 MODELE_VERIF = MODELE                     # relecture sur DeepSeek aussi (choix du propriétaire, 22 décembre 2026 : coût) ; avant : google/gemini-3.7-flash
 # La recherche de doublons reste sur Gemini : DeepSeek réunissait des nouvelles sans rapport (Yémen et Irak, 23 décembre 2026).
-MODELE_TITRES = "google/gemini-3.7-flash"         # secours : Haiku écrit titres et sous-titres sur le forfait (redaction_claude.pour_titres, décision du propriétaire, 29 décembre 2026) ; leur contrôle reste sur MODELE_VERIF
+MODELE_TITRES = "google/gemini-3.7-flash"         # secours : Sonnet écrit titres et sous-titres sur le forfait (redaction_claude.pour_titres, décision du propriétaire, 29 décembre 2026) ; leur contrôle reste sur MODELE_VERIF
 NOTE_TITRES = 3                                      # sous cette note, une nouvelle ne monte ni sur l'accueil ni sur les réseaux : son titre est écrit par MODELE (propriétaire, 27 décembre 2026)
 MODELE_DOUBLONS = "google/gemini-3.7-flash"
 MODELE_DEPASSEES = "google/gemini-3.7-flash"      # nouvelles démenties par une plus récente (DeepSeek essayé le 26 décembre : un oubli sur trois, une contradiction inventée)
