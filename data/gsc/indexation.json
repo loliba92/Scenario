@@ -1,5 +1,5 @@
 {
-  "mis_a_jour": "2026-12-28",
+  "mis_a_jour": "2026-12-29",
   "pages": [
     {
       "url": "https://lesscenarios.fr/",
@@ -13,13 +13,7 @@
     },
     {
       "url": "https://lesscenarios.fr/archives.html",
-      "verdict": "PASS",
-      "etat": "Envoyée et indexée",
-      "derniere_exploration": "2026-12-09T09:36:30Z",
-      "canonique_google": "https://lesscenarios.fr/archives.html",
-      "canonique_declaree": "https://lesscenarios.fr/archives.html",
-      "robots": "ALLOWED",
-      "indexation": "INDEXING_ALLOWED"
+      "erreur": "Erreur API (500) sur https://searchconsole.googleapis.com/v1/urlInspection/index:inspect : Internal error encountered."
     },
     {
       "url": "https://lesscenarios.fr/actualite.html",
@@ -37,19 +31,13 @@
       "etat": "Envoyée et indexée",
       "derniere_exploration": "2026-12-24T01:36:53Z",
       "canonique_google": "https://lesscenarios.fr/climat.html",
-      "canonique_declaree": "https://lesscenarios.fr/climat.html",
+      "canonique_declaree": null,
       "robots": "ALLOWED",
       "indexation": "INDEXING_ALLOWED"
     },
     {
       "url": "https://lesscenarios.fr/guide-pedagogique.html",
-      "verdict": "PASS",
-      "etat": "Envoyée et indexée",
-      "derniere_exploration": "2026-11-18T15:07:26Z",
-      "canonique_google": "https://lesscenarios.fr/guide-pedagogique.html",
-      "canonique_declaree": "https://lesscenarios.fr/guide-pedagogique.html",
-      "robots": "ALLOWED",
-      "indexation": "INDEXING_ALLOWED"
+      "erreur": "Erreur API (500) sur https://searchconsole.googleapis.com/v1/urlInspection/index:inspect : Internal error encountered."
     },
     {
       "url": "https://lesscenarios.fr/le-projet.html",
@@ -83,13 +71,13 @@
     },
     {
       "url": "https://lesscenarios.fr/archives/2026-12-28.html",
-      "verdict": "NEUTRAL",
-      "etat": "Google ne reconnaît pas cette URL",
-      "derniere_exploration": null,
-      "canonique_google": null,
-      "canonique_declaree": null,
-      "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
-      "indexation": "INDEXING_STATE_UNSPECIFIED"
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-28T19:10:23Z",
+      "canonique_google": "https://lesscenarios.fr/archives/2026-12-28.html",
+      "canonique_declaree": "https://lesscenarios.fr/archives/2026-12-28.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
     },
     {
       "url": "https://lesscenarios.fr/archives/2026-12-27.html",
@@ -123,13 +111,7 @@
     },
     {
       "url": "https://lesscenarios.fr/archives/2026-12-24.html",
-      "verdict": "NEUTRAL",
-      "etat": "Google ne reconnaît pas cette URL",
-      "derniere_exploration": null,
-      "canonique_google": null,
-      "canonique_declaree": null,
-      "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
-      "indexation": "INDEXING_STATE_UNSPECIFIED"
+      "erreur": "Erreur API (500) sur https://searchconsole.googleapis.com/v1/urlInspection/index:inspect : Internal error encountered."
     },
     {
       "url": "https://lesscenarios.fr/archives/2026-12-23.html",
@@ -137,7 +119,7 @@
       "etat": "Envoyée et indexée",
       "derniere_exploration": "2026-12-24T05:33:05Z",
       "canonique_google": "https://lesscenarios.fr/archives/2026-12-23.html",
-      "canonique_declaree": "https://lesscenarios.fr/archives/2026-12-23.html",
+      "canonique_declaree": null,
       "robots": "ALLOWED",
       "indexation": "INDEXING_ALLOWED"
     },
@@ -147,7 +129,7 @@
       "etat": "Envoyée et indexée",
       "derniere_exploration": "2026-12-24T06:05:21Z",
       "canonique_google": "https://lesscenarios.fr/archives/2026-12-22.html",
-      "canonique_declaree": "https://lesscenarios.fr/archives/2026-12-22.html",
+      "canonique_declaree": null,
       "robots": "ALLOWED",
       "indexation": "INDEXING_ALLOWED"
     },
@@ -163,13 +145,7 @@
     },
     {
       "url": "https://lesscenarios.fr/archives/2026-12-20.html",
-      "verdict": "NEUTRAL",
-      "etat": "Google ne reconnaît pas cette URL",
-      "derniere_exploration": null,
-      "canonique_google": null,
-      "canonique_declaree": null,
-      "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
-      "indexation": "INDEXING_STATE_UNSPECIFIED"
+      "erreur": "Erreur API (500) sur https://searchconsole.googleapis.com/v1/urlInspection/index:inspect : Internal error encountered."
     },
     {
       "url": "https://lesscenarios.fr/archives/2026-12-19.html",
