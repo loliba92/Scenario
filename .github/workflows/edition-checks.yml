@@ -17,6 +17,7 @@ on:
   push:
     branches: [main]
     paths:
+      - "scripts/**/*.py"
       - "scripts/edition/generate_daily_edition.py"
       - "scripts/edition/controle_doublon.py"
       - "scripts/edition/test_controle_doublon.py"
@@ -60,6 +61,7 @@ on:
       - "scripts/edition/fixtures/**"
   pull_request:
     paths:
+      - "scripts/**/*.py"
       - "scripts/edition/generate_daily_edition.py"
       - "scripts/edition/controle_doublon.py"
       - "scripts/edition/test_controle_doublon.py"
@@ -127,6 +129,13 @@ jobs:
           python3 -m unittest discover -s scripts/edition -p "test_controle_doublon.py" -v
           python3 -m unittest discover -s scripts/edition -p "test_veille_flux.py" -v
           python3 -m unittest discover -s scripts/edition -p "test_alimenter_depuis_flux.py" -v
+
+      # Un nom utilisé sans être importé ne se voit qu'à l'exécution (29 décembre 2026 : les cartes du scénario n'étaient pas parties).
+      - name: Aucun nom utilisé sans être défini
+        run: |
+          pip install -q pyflakes
+          python3 -m pyflakes $(git ls-files 'scripts/*.py') > /tmp/noms.txt || true
+          ! grep "undefined name" /tmp/noms.txt
 
       - name: Tests du format court des dates (cartes)
         run: python3 -m unittest discover -s scripts/edition -p "test_dates.py" -v

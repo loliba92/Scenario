@@ -9,6 +9,7 @@ Python standard uniquement (pas de numpy). Demandé le 3 octobre 2026 pour « sc
 from __future__ import annotations
 
 import math
+from pathlib import Path
 from array import array
 
 SR = 24000

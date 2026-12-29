@@ -37,6 +37,7 @@ from xml.sax.saxutils import escape, quoteattr
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import actualite as a  # noqa: E402
 import banque_photos  # noqa: E402
+import cartes_scenario  # noqa: E402
 import decryptage_publication  # noqa: E402
 import actualite_diffusion as diff  # noqa: E402
 import themes  # noqa: E402
@@ -1055,7 +1056,11 @@ def main(donnees: dict | None = None, generer=None, creneau_force: str | None = 
     ajouter_meteo(etat, quand, creneau)                        # idem
     images = generer_images(donnees, generer, etat, creneau) if creneau else []
     etat = mettre_a_jour_etat(etat, images, quand, creneau)
-    ajoutee = ajouter_edition(etat, a.date_iso(donnees["genere_le"]).isoformat(), generer, quand=quand)
+    try:
+        ajoutee = ajouter_edition(etat, a.date_iso(donnees["genere_le"]).isoformat(), generer, quand=quand)
+    except Exception as err:  # noqa: BLE001 — une panne ici ne prive pas les réseaux du reste (29 décembre 2026 : rien n'était parti)
+        ajoutee = None
+        print(f"::error::Scénario du jour non ajouté aux réseaux : {type(err).__name__} : {err}")
     pub = ajouter_pub_spotify(etat, quand, creneau, generer)
     ajouter_annonce_rembobine(etat, quand)
     ajouter_decryptage(etat, quand, generer)
