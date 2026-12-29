@@ -534,7 +534,10 @@
   },
   "reseaux-2026-12-29-etats-unis-trump-refuse-de-signer-les-contr-les-a-l-export-s.jpg#2026-12-29-11h15": {
    "quand": "2026-12-29T14:00:00Z",
-   "reseaux": {}
+   "reseaux": {
+    "facebook": "6b33bb65131484acaefcaed7",
+    "instagram": "6b33bb65f825697b2241656f"
+   }
   },
   "reseaux-2026-12-29-etats-unis-trump-refuse-de-signer-les-contr-les-a-l-export-s.jpg": {
    "quand": "2026-12-29T14:00:00Z",
@@ -603,12 +606,24 @@
   },
   {
    "quand": "2026-12-29T14:00:00.000Z",
+   "reseau": "facebook",
+   "titre": "Trump refuse de signer la loi sur les puces électroniques mais la laisse entrer ",
+   "statut": "scheduled"
+  },
+  {
+   "quand": "2026-12-29T14:00:00.000Z",
+   "reseau": "instagram",
+   "titre": "Trump refuse de signer la loi sur les puces électroniques mais la laisse entrer ",
+   "statut": "scheduled"
+  },
+  {
+   "quand": "2026-12-29T14:00:00.000Z",
    "reseau": "threads",
    "titre": "Trump refuse de signer la loi sur les puces électroniques mais la laisse entrer ",
    "statut": "scheduled"
   }
  ],
- "quota": 2363,
+ "quota": 2356,
  "republiees": [
   "reseaux-2026-12-29-etats-unis-trump-refuse-de-signer-les-contr-les-a-l-export-s.jpg",
   "reseaux-2026-12-29-etats-unis-trump-refuse-de-signer-les-contr-les-a-l-export-s.jpg#2026-12-29-11h15"
