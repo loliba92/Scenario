@@ -66,7 +66,7 @@ class T(unittest.TestCase):
             self.assertEqual(d.rediger(sujet, faits, "k", journal, [], claude=True), article)
             self.assertEqual(journal[0]["cout"], 0)
             self.assertIn("FAITS et les REPÈRES", c.call_args_list[1].args[0])
-            self.assertEqual(c.call_args_list[1].args[1], "opus")
+            self.assertEqual(c.call_args_list[1].args[1], "sonnet")
             self.assertEqual(d.rediger(sujet, faits, "k", journal, [], claude=True), {"titre": "secours"})      # réponse illisible : Gemini
             d.rediger(sujet, faits, "k", journal, [])                                                             # troisième essai : sans Claude
         self.assertEqual((c.call_count, secours.call_count), (4, 2))

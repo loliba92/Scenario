@@ -25,11 +25,11 @@ Le propriétaire du site refuse un texte qui « sonne IA ». Avant de répondre,
 Réponds avec l'objet JSON seul, sans phrase avant ni après."""
 LIMITE_EDITION = "rien qui ne soit dans le dossier, sauf un repère historique incontestable et connu de tous dans `enjeu_en_clair`."
 LIMITE_DECRYPTAGE = "rien qui ne soit dans les FAITS et les REPÈRES fournis, même si tu le sais par ailleurs : chaque phrase sera comparée à ces listes. Si des points à corriger te sont signalés, ne touche qu'à eux."
-MODELE_EDITION = "sonnet"     # rédaction de l'édition ; Opus la vérifie ensuite, fait par fait (relecture_claude.py) — choix du propriétaire, 29 décembre 2026
+MODELE_REDACTION = "sonnet"     # rédaction de l'édition et des décryptages ; Opus vérifie ensuite l'édition, fait par fait (relecture_claude.py) — choix du propriétaire, 29 décembre 2026
 _ferme = [False]                      # après un refus ou une panne, le reste du passage va directement au secours
 
 
-def ecrire(prompt: str, limite: str = LIMITE_EDITION, quoi: str = "Édition", modele: str = MODELE_EDITION):
+def ecrire(prompt: str, limite: str = LIMITE_EDITION, quoi: str = "Édition", modele: str = MODELE_REDACTION):
     """(texte de la réponse, usage), ou None s'il faut passer par OpenRouter. Ne lève jamais, sauf en essai (SANS_SECOURS)."""
     if _ferme[0] or not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN", "").strip():
         return None
