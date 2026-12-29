@@ -45,7 +45,7 @@ la journée (compteur d'OpenRouter), aucun article n'est écrit. Coût mesuré d
 
 | Workflow | Fréquence | Script | Modèle par défaut | Changeable au run ? |
 | --- | --- | --- | --- | --- |
-| `daily-preview.yml` — rédaction de l'aperçu | quotidien, vers 12 h 15 UTC | `generate_daily_edition.py` | Claude Sonnet, sur le forfait du propriétaire (`redaction_claude.MODELE_EDITION`, ses décisions des 28 et 29 décembre 2026 ; Opus vérifie, `relecture-edition.yml`) ; secours `google/gemini-3.7-flash` par OpenRouter | Non |
+| `daily-preview.yml` — rédaction de l'aperçu | quotidien, vers 12 h 15 UTC | `generate_daily_edition.py` | Claude Sonnet, sur le forfait du propriétaire (`redaction_claude.MODELE_REDACTION`, ses décisions des 28 et 29 décembre 2026 ; Opus vérifie, `relecture-edition.yml`) ; secours `google/gemini-3.7-flash` par OpenRouter | Non |
 | `post-edition.yml` — rédaction | quotidien, 4h30 et 5h30 UTC | `generate_daily_edition.py` | `google/gemini-3.7-flash` | Oui — input `model` ou variable de dépôt `OPENROUTER_MODEL` (à garder hors Claude) |
 | `hot-topics.yml` — cartes du scénario sur les réseaux | une fois par jour | `cartes_scenario.py` | `google/gemini-3.7-flash` (écriture), `deepseek/deepseek-v4-flash` (vérification) ; environ 0,3 centime par jour | Non |
 | `post-edition.yml` — question courte de l'accueil | une fois par jour | `question_accueil.py` | `google/gemini-3.7-flash` (écriture), `deepseek/deepseek-v4-flash` (vérification) ; environ 0,3 à 1,5 centime par jour | Non |
@@ -311,7 +311,7 @@ Premier poste : la relecture de L'actualité par Gemini, 0,26 à 0,36 $ par jour
 Première économie décidée le même jour : les titres de note 3 et plus sont écrits par Claude sur le forfait, Gemini en secours quand la réserve du
 propriétaire est atteinte (`relecture_edition.peut_relire`). Essai de Haiku sur dix nouvelles des 28 et 29 décembre : aucun fait inventé, meilleur que Gemini 5 fois,
 égal 3 fois, moins bon 2 fois ; neuf titres sur dix acceptés au premier contrôle (DeepSeek). Le même jour, Sonnet sur les dix mêmes nouvelles : titres plus naturels, un écart avec les sources, six acceptés au premier contrôle ; le
-propriétaire choisit Sonnet pour les titres et la rédaction de l'édition, Opus gardant la vérification et les décryptages. Économie attendue : 0,12 à 0,20 $ les jours où le forfait le permet.
+propriétaire choisit Sonnet pour les titres et la rédaction de l'édition et des décryptages, Opus gardant la vérification de l'édition. Économie attendue : 0,12 à 0,20 $ les jours où le forfait le permet.
 
 ## Réseaux : fait nouveau ou répétition (29 décembre 2026)
 

@@ -71,7 +71,7 @@ Toute modification visuelle se vérifie à l'écran avant de la livrer, pas seul
 
 ## Relecture de l'édition et forfait du propriétaire (28 décembre 2026)
 - L'édition de demain est écrite par Claude Sonnet sur le forfait, depuis GitHub (`redaction_claude.py`, 28 décembre 2026 ; Sonnet depuis le 29), puis vérifiée par Opus ; OpenRouter ne sert qu'en secours. La recherche des faits (le dossier) reste sur OpenRouter. Essai sans rien publier : workflow « Essai de rédaction par Claude ».
-- Les décryptages sont écrits par Claude de la même façon (29 décembre 2026), après l'édition de demain ; recherche et vérification des faits restent sur OpenRouter, Gemini écrit en secours.
+- Les décryptages sont écrits par Claude Sonnet de la même façon (29 décembre 2026), après l'édition de demain ; recherche et vérification des faits restent sur OpenRouter, Gemini écrit en secours.
 - Puis Claude vérifie : chaque jour, dès l'aperçu prêt, GitHub fait relire l'édition de demain à Claude, fait par fait (`relecture-edition.yml`, jeton du forfait, jamais de clé API ; `docs/relecture-edition.md`), s'il reste assez du forfait (`relecture_edition.peut_relire`) ; sinon, ou si le jeton est refusé, la même relecture passe par OpenRouter (Gemini).
 - Textes demandés par le propriétaire en conversation (correction, réécriture, décryptage à la demande) : Claude les écrit et les vérifie lui-même. OpenRouter seulement pour essayer un programme qui en dépend, avec le moins d'essais possible.
 - Les titres de L'actualité (note 3 et plus) sont écrits par Claude Sonnet sur le forfait, Gemini en secours (29 décembre 2026) ; le reste de L'actualité, les réseaux et le podcast automatiques restent sur OpenRouter.
@@ -86,7 +86,7 @@ Toute modification visuelle se vérifie à l'écran avant de la livrer, pas seul
 ## Modèles (OpenRouter)
 - Modèle par défaut de toute tâche automatisée nouvelle : **DeepSeek** (`deepseek/deepseek-v4-flash`) ou **Gemini** (`google/gemini-3.7-flash`). Jamais Claude (Sonnet ou autre) par défaut : seulement si le propriétaire le demande explicitement.
 - Changer le modèle d'une tâche est une décision du propriétaire : proposer, ne pas décider. Chaque modèle et sa raison sont notés dans `docs/modeles-openrouter.md`.
-- Jamais Claude Sonnet **sur OpenRouter** (il est autorisé sur le forfait, pour l'édition et les titres de L'actualité, décision du propriétaire du 29 décembre 2026) : aucune tâche automatique n'en utilise par défaut (état vérifié dans le code le 10 novembre 2026, tableau dans `docs/modeles-openrouter.md`). Ne jamais en remettre, ni dans un script, ni dans un workflow, ni dans la variable de dépôt `OPENROUTER_MODEL`.
+- Jamais Claude Sonnet **sur OpenRouter** (il est autorisé sur le forfait, pour l'édition, les décryptages et les titres de L'actualité, décision du propriétaire du 29 décembre 2026) : aucune tâche automatique n'en utilise par défaut (état vérifié dans le code le 10 novembre 2026, tableau dans `docs/modeles-openrouter.md`). Ne jamais en remettre, ni dans un script, ni dans un workflow, ni dans la variable de dépôt `OPENROUTER_MODEL`.
 - Vérification des résultats de `a-venir.json` : recherche sur DeepSeek, confirmation sur Gemini (voir `docs/a-venir.md`).
 
 ## SEO

@@ -537,7 +537,7 @@ def rediger(sujet: dict, faits: list[dict], cle: str, journal: list, corrections
         prompt += ("\n\nTA VERSION PRÉCÉDENTE\n" + json.dumps(avant, ensure_ascii=False) if avant else "")
         prompt += ("\n\nElle a été relue. Rends l'article entier : corrige ou supprime seulement les passages signalés, recopie le reste "
                    "mot pour mot. Points à corriger :\n- " + "\n- ".join(corrections[:15]))
-    if claude and (reponse := redaction_claude.ecrire(prompt, redaction_claude.LIMITE_DECRYPTAGE, "Décryptage", redaction_claude.rc.MODELE)):
+    if claude and (reponse := redaction_claude.ecrire(prompt, redaction_claude.LIMITE_DECRYPTAGE, "Décryptage")):
         try:
             article = json.loads(strip_markdown_json_fence(reponse[0]))
             if isinstance(article, dict) and article.get("sections"):
