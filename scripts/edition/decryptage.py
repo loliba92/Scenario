@@ -658,6 +658,8 @@ def automatique(cle: str, maintenant: dt.datetime | None = None) -> str:
     jour = maintenant.date().isoformat()
     if not reglage.get("actif"):
         return "inactif"
+    if reglage.get("retire_le") == jour:        # article du jour retiré par le propriétaire : pas de second article, ni de seconde dépense
+        return "article du jour retiré, pas d'autre aujourd'hui"
     publies = publication.index()
     tentes = list(reglage.get("tentes") or []) if reglage.get("dernier_essai") == jour else []      # déjà refusés aujourd'hui
     if maintenant.hour < HEURE_MIN or len(tentes) >= SUJETS_PAR_JOUR or any(p["jour"] == jour for p in publies):
