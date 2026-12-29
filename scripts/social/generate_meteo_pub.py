@@ -340,9 +340,10 @@ CRIME = re.compile(r"meurtre|assassin|\bviols?\b|homicide|terroris|fraude|corrup
 def titre_court(t: dict) -> str:
     """Le titre écrit en très grand (demande du propriétaire, 26 décembre 2026) : le court s'il existe et s'il garde la prudence du long ; une
     accusation garde sa source."""
+    from actualite import court_trahit          # à l'appel : actualite est lourd
     f = t.get("fiche") or {}
     court = f.get("titre_court") or t["titre"]
-    if PRUDENCE.search(t["titre"]) and not PRUDENCE.search(court) or CRIME.search(court) and not CRIME.search(t["titre"]):
+    if PRUDENCE.search(t["titre"]) and not PRUDENCE.search(court) or CRIME.search(court) and not CRIME.search(t["titre"]) or court_trahit({**f, "titre_court": court}):
         return t["titre"]
     source = re.search(r", selon .+$", f.get("titre_fr") or "")
     return court + (source.group(0) if source and "selon" not in court else "")

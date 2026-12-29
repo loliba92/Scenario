@@ -917,3 +917,14 @@ class TexteUtileTest(unittest.TestCase):
             contenu = {"enjeu_en_clair": {"lead": "Le piratage des données de milliers de journalistes."}}
             self.assertEqual(r.etiquette_edition({"jour": "x", "titre": "Carte de presse"}, contenu), "Cybersécurité")
             self.assertEqual(r.etiquette_edition({"jour": "x", "titre": "Atomes froids"}, {}), "Sciences")
+
+
+class ImageCommeLegendeTest(unittest.TestCase):
+    def test_le_titre_de_l_image_garde_le_refus(self):
+        fiche = {"id": "x", "titre": "T", "domaine": "economie-entreprises", "en_clair": "",
+                 "titre_fr": "Trump refuse de signer la loi sur les puces électroniques mais la laisse entrer en vigueur"}
+        titre = lambda court, **k: r.donnees_image({**fiche, "titre_court": court, **k})["title"]
+        self.assertEqual(titre("Trump laisse entrer en vigueur la loi sur les puces"), fiche["titre_fr"])
+        self.assertEqual(titre("Trump laisse passer la loi sans la signer"), "Trump laisse passer la loi sans la signer")
+        self.assertEqual(titre("Trump attaque", titre_fr="Trump n'attaquera pas Cuba"), "Trump n'attaquera pas Cuba")
+        self.assertEqual(titre("Le pape prie", titre_fr="Le pape prie pour la paix"), "Le pape prie")
