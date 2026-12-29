@@ -68,6 +68,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pedagogie  # noqa: E402
 from generate_daily_edition import GenerationError, call_openrouter  # noqa: E402
 
 # Passé à DeepSeek le 18 septembre 2026 pour réduire les coûts, puis revenu aux
@@ -351,7 +352,7 @@ def build_prompt(existing_by_registre, priorite_absolue_titles, carte_blanche_ti
         "maximum) ; le sujet réel (nom propre, pays, objet) dans les premiers mots, tel "
         "qu'un lecteur le chercherait ; une seule idée, des mots simples ; pas d'acronyme "
         "inconnu du grand public, pas de métaphore, pas d'enchaînement de plusieurs "
-        "propositions ni plus d'un deux-points.",
+        "propositions ni plus d'un deux-points. " + pedagogie.REGLE_SUJET,
         "- 'question' (optionnel) : la problématique à issue ouverte, en UNE phrase "
         "précise, seulement si elle diffère de l'accroche (sinon omets-la).",
         "- 'tag' : 1-3 mots-clés courts, ex. 'géopolitique & Arctique'.",

@@ -30,6 +30,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pedagogie  # noqa: E402
 import veille_sources  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
@@ -436,6 +437,13 @@ def a_lire(articles, maximum=12):
     return list(par_media.values())[:maximum]
 
 
+def articles_du_titre_d_abord(g):
+    """L'article dont vient le titre, puis les plus proches de lui. Le 29 décembre 2026, un groupe mêlait trois cyberattaques : les huit articles
+    gardés parlaient d'une autre que le titre, et la nouvelle (le vol de données du cadastre) a été écartée comme contradictoire."""
+    mots = _racines_defaut(g["titre"])
+    return sorted(g["articles"], key=lambda a: (a["titre"] != g["titre"], -len(mots & _racines_defaut(a["titre"]))))
+
+
 def candidats_json(groupes, nb_articles, pannes, nb_sources, aujourdhui, deja_traites=()):
     """Document `data/veille-candidats.json` (schéma décrit dans docs/veille-flux.md)."""
     return {
@@ -459,7 +467,7 @@ def candidats_json(groupes, nb_articles, pannes, nb_sources, aujourdhui, deja_tr
             "articles": [{"source": a["source"], "titre": a["titre"], "lien": a["lien"],
                           "date": a["date"].isoformat() if a["date"] else None, "resume": a["resume"],
                           **({"image": a["image"]} if a.get("image") else {})}
-                         for a in g["articles"][:8]],
+                         for a in articles_du_titre_d_abord(g)[:8]],
             "a_lire": a_lire(g["articles"]),
             "dossier": g.get("dossier"),
         } for g in groupes],
@@ -567,7 +575,7 @@ def prompt_problematique(candidats, aujourdhui, existants=(), forcer=False):
         "PUBLIÉS listés en fin de message, recopie ce titre exactement ; sinon null. Deux sujets sont des doublons s'ils ont les "
         "mêmes acteurs et le même enjeu, même si l'angle, la langue ou les mots diffèrent.",
         "- 'accroche' : une QUESTION de 60 à 110 caractères, compréhensible sans avoir suivi l'actualité, sujet réel "
-        "dans les premiers mots, un seul deux-points au plus, aucun acronyme inconnu.",
+        "dans les premiers mots, un seul deux-points au plus, aucun acronyme inconnu. " + pedagogie.REGLE_SUJET,
         "- 'question' : la problématique à issue ouverte en UNE phrase précise, avec l'horizon.",
         "- 'rationnel' : commence par « La question : » suivi de la question elle-même, précise, avec l'horizon (jamais "
         "« l'issue est ouverte car… »), puis pourquoi l'issue est ouverte (forces en présence, ce qui ferait pencher vers "

@@ -419,5 +419,14 @@ class LargeurImageTest(unittest.TestCase):
         self.assertEqual(vf.parser_flux(flux)[0]["image"], "https://i/p/1.jpg?width=700")
 
 
+class ArticlesDuTitre(unittest.TestCase):
+    def test_l_article_du_titre_passe_devant(self):
+        autres = [{"titre": f"Springer Nature websites offline after cyberattack {n}"} for n in range(9)]
+        vrai = {"titre": "Bercy annonce un vol de données sur le site du cadastre"}
+        proche = {"titre": "Le cadastre victime d'un vol de données"}
+        ordre = vf.articles_du_titre_d_abord({"titre": vrai["titre"], "articles": autres + [proche, vrai]})
+        self.assertEqual(ordre[:2], [vrai, proche])
+
+
 if __name__ == "__main__":
     unittest.main()

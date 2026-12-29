@@ -415,18 +415,11 @@
     "france"
    ],
    "medias": [
-    "01net",
     "20 Minutes",
-    "Clubic",
     "France Info",
-    "Gizmodo",
-    "Hacker News",
     "Le Figaro",
     "Le Monde",
-    "Libération",
-    "Next",
-    "Science",
-    "The Verge"
+    "Libération"
    ],
    "pays": [
     "FR",
@@ -439,40 +432,34 @@
    "date_la_plus_recente": "2026-12-29T01:05:50+00:00",
    "articles": [
     {
-     "source": "Science",
-     "titre": "Springer Nature websites offline for days after cyberattack",
-     "lien": "https://www.science.org/content/article/springer-nature-websites-offline-days-after-cyberattack",
-     "date": null,
-     "resume": "Minimal information offered about protracted outage raises questions and frustration"
+     "source": "France Info",
+     "titre": "Le site des données cadastrales victime d'une cyberattaque",
+     "lien": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/le-site-des-donnees-cadastrales-victime-d-une-cyberattaque_8347592.html",
+     "date": "2026-12-28T18:00:00+00:00",
+     "resume": "",
+     "image": "https://www.franceinfo.fr/pictures/asYiJjChN3d1icp-_Ohfhw7S1ls/0x302:5808x3569/1500x843/2026/08/08/6a76e6be8f1f3251959310.jpg"
     },
     {
-     "source": "The Verge",
-     "titre": "Springer Nature’s websites have been offline for days after a cyberattack",
-     "lien": "https://www.theverge.com/tech/1062898/springer-nature-outage-cyberattack",
-     "date": "2026-12-28T10:46:39-05:00",
-     "resume": "Nature, BioMed Central, and other websites from Springer Nature have been unavailable for three days after the publisher detected a cyberattack on December 24th, Bleeping Computer reports. Springer Nature said in a Linke"
+     "source": "20 Minutes",
+     "titre": "Cyberattaque : Bercy annonce un vol de données au service de consultation du plan cadastral",
+     "lien": "https://www.20minutes.fr/high-tech/4272483-20261228-cyberattaque-bercy-annonce-vol-donnees-service-consultation-plan-cadastral",
+     "date": "2026-12-28T18:00:00+00:00",
+     "resume": ""
     },
     {
-     "source": "Hacker News",
-     "titre": "Springer Nature websites offline for days after cyberattack",
-     "lien": "https://www.science.org/content/article/springer-nature-websites-offline-days-after-cyberattack",
-     "date": "2026-12-29T01:05:50+00:00",
-     "resume": "Article URL: https://www.science.org/content/article/springer-nature-websites-offline-days-after-cyberattack Comments URL: https://news.ycombinator.com/item?id=51097345 Points: 64 # Comments: 38"
+     "source": "Le Monde",
+     "titre": "Bercy annonce avoir été victime d'un nouveau vol de données",
+     "lien": "https://www.lemonde.fr/pixels/article/2026/12/28/bercy-annonce-avoir-ete-victime-d-un-nouveau-vol-de-donnees-apres-une-intrusion-sur-son-service-de-consultation-du-plan-cadastral_6826092_4408996.html",
+     "date": "2026-12-28T18:00:00+00:00",
+     "resume": ""
     }
    ],
    "a_lire": [
-    "https://www.science.org/content/article/springer-nature-websites-offline-days-after-cyberattack",
-    "https://www.theverge.com/tech/1062898/springer-nature-outage-cyberattack",
-    "https://www.science.org/content/article/springer-nature-websites-offline-days-after-cyberattack",
-    "https://next.ink/275699/lediteur-scientifique-springer-nature-inaccessible-depuis-4-jours-apres-un-incident-cyber/",
-    "https://gizmodo.com/springer-nature-reels-from-cyberattack-with-services-still-down-days-later-2000857301",
     "https://www.lemonde.fr/pixels/article/2026/12/28/bercy-annonce-avoir-ete-victime-d-un-nouveau-vol-de-donnees-apres-une-intrusion-sur-son-service-de-consultation-du-plan-cadastral_6826092_4408996.html",
     "https://www.lefigaro.fr/secteur/high-tech/bercy-annonce-un-vol-de-donnees-apres-une-intrusion-sur-le-site-de-consultation-du-cadastre-20261228",
     "https://www.liberation.fr/societe/police-justice/le-fisc-a-nouveau-victime-dun-vol-de-donnees-20261228_5MES3ZZ2UZFLDGPINRTCS5PHPA/",
     "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/le-site-des-donnees-cadastrales-victime-d-une-cyberattaque_8347592.html#xtor=RSS-3-[lestitres]",
-    "https://www.20minutes.fr/high-tech/4272483-20261228-cyberattaque-bercy-annonce-vol-donnees-service-consultation-plan-cadastral?at_medium=display&at_campaign=149",
-    "https://www.clubic.com/actualite-645997-la-poste-mobile-victime-d-une-cyberattaque-avec-une-fuite-de-donnees-a-la-cle.html",
-    "https://www.01net.com/actualites/la-poste-mobile-une-cyberattaque-expose-les-donnees-de-ses-clients-une-vague-darnaques-sannonce.html"
+    "https://www.20minutes.fr/high-tech/4272483-20261228-cyberattaque-bercy-annonce-vol-donnees-service-consultation-plan-cadastral?at_medium=display&at_campaign=149"
    ],
    "dossier": {
     "rationnel": "",

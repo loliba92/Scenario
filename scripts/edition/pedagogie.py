@@ -13,6 +13,13 @@ REGLE_TITRES = """TITRE ET SOUS-TITRE (règle permanente de Scénario)
   Titre : « Un drone probablement russe s'écrase en Pologne ». Mauvais sous-titre : « Un drone est tombé en Pologne, selon les autorités. » Bon : « L'appareil n'était pas armé. La Pologne craint que la guerre en Ukraine ne déborde chez elle. »
 - Un sous-titre creux est aussi mauvais qu'une redite : jamais « cela soulève des questions », « l'enjeu est de taille », « cela montre l'importance de ». Un fait ou une conséquence précise, sinon rien."""
 
+# Titre d'un sujet de la file (29 décembre 2026 : « 2,7 millions d'amendes fuient : la cybersécurité publique peut-elle tenir ? », incompréhensible).
+REGLE_SUJET = (
+    "Relis la question comme quelqu'un qui n'a rien lu : il doit savoir ce qui s'est passé, qui est concerné et ce qu'on se demande. "
+    "Chaque verbe est pris dans son sens courant (écris « des données volées », pas « des amendes fuient » ; « l'État va-t-il mieux protéger vos "
+    "données ? », pas « la cybersécurité publique peut-elle tenir ? »). Pas de notion abstraite comme sujet du verbe : dis qui agit (l'État, le "
+    "fisc, une entreprise). On doit pouvoir répondre par oui ou par non, et vérifier la réponse à une date.")
+
 REGLE = REGLE_TITRES + """
 
 PÉDAGOGIE (règle commune à tout Scénario)
