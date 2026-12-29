@@ -3534,6 +3534,19 @@ JS_LECTEUR = """<script>
     });
     return out;
   }
+  // Ordinateur (900 px et plus) : deux nouvelles par page, toujours du même jour (demande du propriétaire, 29 décembre 2026) ; trois sur la
+  // dernière page d'un jour au nombre impair, pour ne jamais en laisser une seule au milieu du vide. Téléphone et tablette : une par page.
+  var LARGE = window.matchMedia ? window.matchMedia('(min-width:900px)') : { matches: false };
+  function page(k) {          // [première carte, nombre de cartes] de la page où se trouve la carte k
+    if (!LARGE.matches || k >= cartes.length || estJour(cartes[k])) return [k, 1];
+    var d = cartes[k].getAttribute('data-date'), a = k, b = k;
+    function meme(q) { return cartes[q] && !estJour(cartes[q]) && cartes[q].getAttribute('data-date') === d; }
+    while (meme(a - 1)) a--;
+    while (meme(b + 1)) b++;
+    var n = b - a + 1, debut = a + 2 * Math.floor((k - a) / 2);
+    if (n % 2 && n > 1 && k >= b - 2) return [b - 2, 3];
+    return [debut, Math.min(2, n)];
+  }
   function nbActu() { return cartes.filter(function (c) { return !estJour(c); }).length; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   // La note du jour (0 à 10) et son temps, avec les mêmes dessins que la page météo (climat_page.TEMPS).
@@ -3590,7 +3603,7 @@ JS_LECTEUR = """<script>
   ouvrir.hidden = false; if (aide) aide.hidden = false;
   function construire() {
     couche = document.createElement('div');
-    couche.className = 'lect'; couche.setAttribute('role', 'dialog'); couche.setAttribute('aria-modal', 'true'); couche.setAttribute('aria-label', 'Lecture des actualités une par une');
+    couche.className = 'lect'; couche.setAttribute('role', 'dialog'); couche.setAttribute('aria-modal', 'true'); couche.setAttribute('aria-label', 'Lecture des actualités');
     couche.innerHTML =
       '<div class="lect-haut"><p class="lect-cpt" aria-live="polite"></p><button type="button" class="lect-fermer">Fermer</button></div>' +
       '<div class="lect-barre" aria-hidden="true"><span></span></div>' +
@@ -3600,8 +3613,8 @@ JS_LECTEUR = """<script>
     document.body.appendChild(couche);
     try { if (localStorage.getItem('lect-geste')) couche.classList.add('geste-vu'); } catch (x) {}     // l'indication disparaît pour de bon après un premier balayage
     couche.querySelector('.lect-fermer').addEventListener('click', fermer);
-    couche.querySelector('.lect-prec').addEventListener('click', function () { aller(i - 1); });
-    couche.querySelector('.lect-suiv').addEventListener('click', function () { aller(i + 1); });
+    couche.querySelector('.lect-prec').addEventListener('click', precedente);
+    couche.querySelector('.lect-suiv').addEventListener('click', suivante);
     // Balayage : écouté sur toute la couche et déclenché dès que le doigt a assez bougé (sans attendre qu'il se lève :
     // certains téléphones annulent le geste en cours de route). Pouce vers la gauche = actualité plus ancienne (sens validé par le propriétaire sur son téléphone).
     var fait = false;
@@ -3610,7 +3623,7 @@ JS_LECTEUR = """<script>
       if (x0 === null || fait) return;
       var t = ev.touches ? ev.touches[0] : ev; if (!t) return;
       var dx = t.clientX - x0, dy = t.clientY - y0;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) { fait = true; aller(dx < 0 ? i + 1 : i - 1); couche.classList.add('geste-vu'); try { localStorage.setItem('lect-geste', '1'); } catch (x) {} }
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) { fait = true; (dx < 0 ? suivante : precedente)(); couche.classList.add('geste-vu'); try { localStorage.setItem('lect-geste', '1'); } catch (x) {} }
     }
     function fin() { x0 = null; }
     couche.addEventListener('touchstart', debut, { passive: true });
@@ -3676,6 +3689,38 @@ JS_LECTEUR = """<script>
       ['serre1', 'serre2', 'serre3', 'serre4'].some(function (cl) { if (sc.scrollHeight - sc.clientHeight <= 1) return true; couche.classList.add(cl); return false; });
     }
   }
+  function carteLue(k) {          // la carte du fil, remise en page pour la lecture
+    var c = cartes[k].cloneNode(true);
+    c.removeAttribute('id'); c.removeAttribute('hidden'); c.classList.add('lect-carte');
+    if (sens) c.classList.add(sens > 0 ? 'vers-ancien' : 'vers-recent');
+    var fig = c.querySelector('.nw-fig'), txt = document.createElement('div'), meta = c.querySelector('.nw-meta'), imp = parseInt(c.getAttribute('data-imp') || '1', 10);
+    txt.className = 'lc-txt';                                                      // comme dans un journal : la photo et son crédit, puis la rubrique, le titre et le texte
+    Array.prototype.slice.call(c.childNodes).forEach(function (n) { if (n !== fig) txt.appendChild(n); });
+    c.appendChild(txt);
+    if (meta && imp) { var mot = document.createElement('span'); mot.className = 'lc-imp'; mot.textContent = imp >= 3 ? 'Majeure' : 'Importante'; meta.appendChild(mot); }
+    var srcA = c.querySelector('.nw-src-a[target]'); if (srcA) srcA.insertAdjacentHTML('beforebegin', '<span class="lc-src">Source\u00a0: </span>');
+    var im = c.querySelector('.nw-fig img');                                       // ordinateur : la photo de la carte aussi en grand
+    if (im && im.getAttribute('src')) {
+      var o2 = im.getAttribute('src'), gr2 = agrandir(o2);
+      if (gr2 !== o2) {
+        im.removeAttribute('onerror'); im.removeAttribute('loading');
+        im.addEventListener('error', function () {
+          if (im.getAttribute('src') === gr2) { im.src = o2; return; }
+          var f2 = im.parentNode, cap = f2 && f2.querySelector('figcaption'); if (cap) cap.remove(); im.remove();
+        });
+        im.src = gr2;
+      }
+    }
+    var ti = c.querySelector('.nw-titre'), por = ti && (ti.querySelector('a') || ti);          // « États-Unis » ne se coupe pas en fin de ligne
+    if (por && !por.children.length) por.innerHTML = por.innerHTML.replace(/[^\\s<>-]+(?:-[^\\s<>-]+)+/g, function (m) { return m.length < 16 ? '<span style="white-space:nowrap">' + m + '</span>' : m; });
+    Array.prototype.forEach.call(c.querySelectorAll('.st-prevu, .st-file'), function (b) { b.remove(); });   // « en préparation » n'apporte rien au lecteur : seul le lien vers une édition parue reste
+    var pr = c.getAttribute('data-risque');                                        // bande « inquiète → rassure » : la note de la nouvelle
+    if (pr !== null && pr !== '') {
+      txt.insertAdjacentHTML('beforeend', echelle(Math.max(0, Math.min(100, parseInt(pr, 10)))));
+    }
+    Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
+    return c;
+  }
   function afficher() {
     var sc = couche.querySelector('.lect-scene'), fin = i >= cartes.length;
     sc.innerHTML = ''; sc.classList.remove('frise-bas');
@@ -3691,34 +3736,9 @@ JS_LECTEUR = """<script>
     }
     else {
       sc.appendChild(frise(cartes[i].getAttribute('data-date')));
-      var c = cartes[i].cloneNode(true);
-      c.removeAttribute('id'); c.removeAttribute('hidden'); c.classList.add('lect-carte');
-      if (sens) c.classList.add(sens > 0 ? 'vers-ancien' : 'vers-recent');
-      var fig = c.querySelector('.nw-fig'), txt = document.createElement('div'), meta = c.querySelector('.nw-meta'), imp = parseInt(c.getAttribute('data-imp') || '1', 10);
-      txt.className = 'lc-txt';                                                      // comme dans un journal : la photo et son crédit, puis la rubrique, le titre et le texte
-      Array.prototype.slice.call(c.childNodes).forEach(function (n) { if (n !== fig) txt.appendChild(n); });
-      c.appendChild(txt);
-      if (meta && imp) { var mot = document.createElement('span'); mot.className = 'lc-imp'; mot.textContent = imp >= 3 ? 'Majeure' : 'Importante'; meta.appendChild(mot); }
-      var srcA = c.querySelector('.nw-src-a[target]'); if (srcA) srcA.insertAdjacentHTML('beforebegin', '<span class="lc-src">Source\u00a0: </span>');
-      var im = c.querySelector('.nw-fig img');                                       // ordinateur : la photo de la carte aussi en grand
-      if (im && im.getAttribute('src')) {
-        var o2 = im.getAttribute('src'), gr2 = agrandir(o2);
-        if (gr2 !== o2) {
-          im.removeAttribute('onerror'); im.removeAttribute('loading');
-          im.addEventListener('error', function () {
-            if (im.getAttribute('src') === gr2) { im.src = o2; return; }
-            var f2 = im.parentNode, cap = f2 && f2.querySelector('figcaption'); if (cap) cap.remove(); im.remove();
-          });
-          im.src = gr2;
-        }
-      }
-      Array.prototype.forEach.call(c.querySelectorAll('.st-prevu, .st-file'), function (b) { b.remove(); });   // « en préparation » n'apporte rien au lecteur : seul le lien vers une édition parue reste
-      var pr = c.getAttribute('data-risque');                                        // bande « inquiète → rassure » : la note de la nouvelle
-      if (pr !== null && pr !== '') {
-        txt.insertAdjacentHTML('beforeend', echelle(Math.max(0, Math.min(100, parseInt(pr, 10)))));
-      }
-      Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
-      sc.appendChild(c);
+      var pg = page(i), hote = sc;
+      if (pg[1] > 1) { hote = document.createElement('div'); hote.className = 'lect-pages lect-' + pg[1]; sc.appendChild(hote); }
+      for (var q = pg[0]; q < pg[0] + pg[1]; q++) hote.appendChild(carteLue(q));
       var tp = sc.querySelector('.lect-temps');
       if (window.matchMedia('(max-width:699px)').matches && tp) friseEnBas(sc);   // téléphone : la frise des jours est toujours en bas, avec ou sans photo
       // Téléphone : si la carte déborde, on serre d'abord un peu les textes puis les espaces, avant de laisser défiler.
@@ -3726,7 +3746,7 @@ JS_LECTEUR = """<script>
     }
     couche.classList.toggle('est-fin', fin);
     couche.querySelector('.lect-cpt').innerHTML = '<strong>On rembobine</strong> <span>' + (fin ? 'terminé' : estJour(cartes[i]) ? 'météo' : rangJour(i)) + '</span>';
-    couche.querySelector('.lect-barre span').style.width = Math.round(100 * Math.min(i + 1, cartes.length) / cartes.length) + '%';
+    couche.querySelector('.lect-barre span').style.width = Math.round(100 * Math.min(i + page(i)[1], cartes.length) / cartes.length) + '%';
     couche.querySelector('.lect-prec').disabled = i === 0;
     couche.querySelector('.lect-suiv').disabled = fin;
     sc.scrollTop = 0;
@@ -3734,16 +3754,22 @@ JS_LECTEUR = """<script>
   function rangJour(k) {             // « 3 sur 18 » : la progression dans la journée, pas sur toute la semaine
     var d = cartes[k].getAttribute('data-date'), r = 0, n = 0;
     cartes.forEach(function (c, q) { if (!estJour(c) && c.getAttribute('data-date') === d) { n++; if (q <= k) r++; } });
-    return r + ' sur ' + n;
+    var nb = page(k)[1];             // « 3 et 4 sur 18 » quand la page en montre deux
+    return r + (nb > 2 ? ' à ' + (r + nb - 1) : nb > 1 ? ' et ' + (r + 1) : '') + ' sur ' + n;
   }
   function rang(k) { var r = 0; for (var q = 0; q <= k && q < cartes.length; q++) { if (!estJour(cartes[q])) r++; } return r; }
+  function suivante() { aller(i + page(i)[1]); }
+  function precedente() { aller(i - 1); }
   function aller(n) {
-    var m = Math.max(0, Math.min(cartes.length, n));
+    var m = page(Math.max(0, Math.min(cartes.length, n)))[0];
     if (m === i && couche) {          // butée : petit rebond pour montrer que le geste est reconnu
       var sc = couche.querySelector('.lect-scene'); sc.classList.remove('rebond'); void sc.offsetWidth; sc.classList.add('rebond'); return;
     }
     sens = m > i ? 1 : -1; i = m; afficher();
   }
+  if (LARGE.addEventListener) LARGE.addEventListener('change', function () {          // fenêtre élargie ou rétrécie : la même nouvelle, remise en page
+    if (couche && !couche.hidden) { sens = 0; i = page(i)[0]; afficher(); }
+  });
   function ouvrirLecteur() {
     cartes = avecJours(recolter()); avant = document.activeElement;
     if (!couche) construire();
@@ -3764,8 +3790,8 @@ JS_LECTEUR = """<script>
   document.addEventListener('keydown', function (ev) {
     if (!couche || couche.hidden) return;
     if (ev.key === 'Escape') fermer();
-    else if (ev.key === 'ArrowRight') aller(i + 1);
-    else if (ev.key === 'ArrowLeft') aller(i - 1);
+    else if (ev.key === 'ArrowRight') suivante();
+    else if (ev.key === 'ArrowLeft') precedente();
     else if (ev.key === 'Tab') {
       var f = Array.prototype.filter.call(couche.querySelectorAll('button:not([disabled]), a[href]'), function (n) { return n.offsetParent !== null; });
       if (!f.length) return;
@@ -3972,7 +3998,7 @@ JS_FILTRE = """<script>
 </script>"""
 
 CSS_LECTEUR = """
-/* « On rembobine » : une nouvelle par page, comme un journal qu'on feuillette. Couleurs et police de assets/journal.css, claires ou sombres. */
+/* « On rembobine » : une nouvelle par page (deux sur ordinateur), comme un journal qu'on feuillette. Couleurs et police de assets/journal.css, claires ou sombres. */
 html.lect-ouvert{overflow:hidden;overscroll-behavior-x:none}
 .lect,.lect-scene{touch-action:pan-y}          /* le balayage horizontal revient à la lecture */
 .lect{position:fixed;inset:0;z-index:99000;background:var(--fond);color:var(--encre);display:flex;flex-direction:column;align-items:center;padding-top:env(safe-area-inset-top,0px)}
@@ -4115,6 +4141,44 @@ html.lect-ouvert{overflow:hidden;overscroll-behavior-x:none}
   .jc-deux{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
   .jc-meteo{gap:20px}.lect-jc .lect-risque{max-width:560px}.jc-ico svg{width:78px;height:78px}.jc-temp b{font-size:78px}.jc-txt h2{font-size:34px}.jc-txt p{font-size:17px}
   .jc-dom{font-size:16px}.jc-dom b{font-size:28px}
+  /* Deux nouvelles par page, côte à côte, un filet entre elles ; les photos ont la même hauteur et prennent la place libre, sans devenir plus hautes que larges */
+  .lect .lect-pages{flex:1 1 auto;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(170px,1fr) auto;gap:0 49px;max-height:var(--haut,760px)}
+  .lect-pages .lect-carte{grid-row:1/3;display:grid;grid-template-columns:1fr;grid-template-rows:subgrid;gap:0;position:relative}
+  .lect-pages .lect-carte+.lect-carte::before{content:"";position:absolute;left:-25px;top:0;bottom:0;border-left:1px solid var(--fin)}
+  .lect-pages .nw-fig{display:flex;flex-direction:column;min-height:0}
+  .lect-pages .nw-fig img{flex:1 1 0;min-height:0;aspect-ratio:auto!important}
+  .lect-pages .nw-meta{margin-top:10px}
+  .lect-pages .nw-titre{font-size:30px}
+  .lect-pages .nw-resume{font-size:17px;margin-top:8px}
+  .lect-pages .lect-carte:not(:has(.nw-fig img)) .nw-fig{display:none}          /* sans photo : le texte prend toute la place */
+  .lect-pages .lect-carte:not(:has(.nw-fig img)) .lc-txt{grid-row:1/-1;grid-column:1/-1}
+  .lect-3{grid-template-columns:repeat(3,1fr)!important;gap:0 37px!important;--haut:640px}
+  .lect-3 .lect-carte+.lect-carte::before{left:-19px}
+  .lect-3 .nw-titre{font-size:25px}.lect-3 .nw-resume{font-size:16px}
+  .lect-pages .lect-carte:not(:has(.nw-fig img)) .nw-meta{margin-top:-4px}
+}
+/* Fenêtre basse (petit portable) : on resserre pour tout voir sans défiler */
+@media (min-width:900px) and (max-height:759px){
+  .lect>*{max-width:1180px}
+  .lect-haut{padding-top:0}.lect-quand{padding:5px 0}.lect-jour{padding:4px 0}.lect-rail{margin-bottom:12px}
+  .lect .lect-pages{grid-template-rows:minmax(150px,1fr) auto}
+  .lect-pages .nw-meta{margin:6px 0 3px}.lect-pages .nw-titre{font-size:26px}.lect-pages .nw-resume{font-size:16px;line-height:1.36;margin-top:6px}
+  .lect-pages .nw-pied2{margin-top:6px}.lect-pages .lect-risque{margin-top:8px}.lect-3 .nw-titre{font-size:23px}
+}
+/* Fenêtre haute : l'une sous l'autre, la photo à gauche */
+@media (min-width:900px) and (min-height:1100px){
+  .lect .lect-2{display:block;max-height:none}
+  .lect-2 .lect-carte{grid-template-columns:1.25fr 1fr;grid-template-rows:auto;gap:32px}
+  .lect-2 .lect-carte+.lect-carte{margin-top:22px;padding-top:23px;border-top:1px solid var(--fin)}
+  .lect-2 .lect-carte+.lect-carte::before{content:none}
+  .lect-2 .nw-fig{display:block}.lect-2 .nw-fig img{aspect-ratio:5/4!important}.lect-2 .nw-meta{margin-top:-4px}
+  .lect-2 .nw-titre{font-size:36px}.lect-2 .nw-resume{font-size:18px}
+  .lect .lect-3{display:block;max-height:none}
+  .lect-3 .lect-carte{grid-template-columns:1fr 1.5fr;grid-template-rows:auto;gap:30px}
+  .lect-3 .lect-carte+.lect-carte{margin-top:16px;padding-top:17px;border-top:1px solid var(--fin)}
+  .lect-3 .lect-carte+.lect-carte::before{content:none}
+  .lect-3 .nw-fig{display:block}.lect-3 .nw-fig img{aspect-ratio:3/2!important}.lect-3 .nw-meta{margin-top:-4px}
+  .lect-3 .nw-titre{font-size:28px}
 }
 """
 
