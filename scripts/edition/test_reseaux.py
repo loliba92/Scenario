@@ -3,6 +3,7 @@ import json
 import sys
 import tempfile
 import unittest
+from unittest import mock
 import unittest.mock
 from pathlib import Path
 
@@ -298,6 +299,20 @@ class FluxTest(unittest.TestCase):
         def panne(prompt):
             raise OSError("service indisponible")
         self.assertEqual([it["id"] for it in r.candidates(self.donnees, etat, panne)], ["seisme"])      # secours : les réseaux ne s'arrêtent pas
+
+    def test_la_question_n_est_posee_qu_une_fois_par_passage(self):
+        """29 décembre 2026 : posée deux fois, la seconde réponse a laissé passer une bousculade déjà racontée la veille."""
+        self.donnees["genere_le"] = "2026-12-14"
+        self.donnees["jours"]["2026-12-12"] = [item("a", "Une bousculade fait 21 morts au Cameroun", n=4), item("b", "Un séisme fait des dizaines de morts en Chine", n=4)]
+        demandes = []
+
+        def appel(prompt):
+            demandes.append(prompt)
+            return {"avis": [{"n": 1, "avis": "nouveau" if len(demandes) > 1 else "repetition"}, {"n": 2, "avis": "nouveau"}], "ordre": [2, 1]}
+        with mock.patch.dict(r.os.environ, {"OPENROUTER_API_KEY": "x"}), mock.patch.dict(r._juge, clear=True), \
+                mock.patch.object(r.a, "_appel_modele", return_value=appel):
+            self.assertEqual([[it["id"] for it in r.candidates(self.donnees, {})] for _ in range(2)], [["b"], ["b"]])
+        self.assertEqual(len(demandes), 1)
 
     def test_un_sujet_publie_il_y_a_plus_de_trois_jours_peut_revenir(self):
         self.donnees["genere_le"] = "2026-12-14"

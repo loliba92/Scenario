@@ -376,16 +376,25 @@ def importantes(donnees: dict, etat: dict) -> list[dict]:
     return sorted(out, key=lambda x: (-(x.get("note") or 0), -parle_au_public(x)))     # les notes 4 et 5 d'abord ; à note égale, ce qui parle le plus au public français
 
 
+_juge: dict = {}          # le choix du passage : {"passage", "ids" jugés, "ordre" retenu}
+
+
 def candidates(donnees: dict, etat: dict, appel=None) -> list[dict]:
     """Les actualités à envoyer, dans l'ordre. Une seule règle (propriétaire, 29 décembre 2026) : la nouvelle apprend-elle un fait nouveau par rapport
     à ce que nous avons publié ? Le modèle lit les textes ; comparer des mots bloquait de vraies nouvelles et demandait sans cesse une exception.
     S'il ne répond pas, la comparaison de mots sert de secours : les réseaux ne s'arrêtent pas."""
     liste = importantes(donnees, etat)
     if appel is None and os.environ.get("OPENROUTER_API_KEY"):
+        # La question n'est posée qu'une fois par passage : posée deux fois, la seconde réponse a laissé passer une répétition (29 décembre 2026).
+        par_id = {it["id"]: it for it in liste}
+        if _juge.get("passage") == donnees["genere_le"] and set(par_id) <= _juge["ids"]:
+            return [par_id[i] for i in _juge["ordre"] if i in par_id]
         appel = a._appel_modele(MODELE_NOUVEAU, os.environ["OPENROUTER_API_KEY"])
     if liste and appel:
         try:
-            return faits_nouveaux(liste, donnees, etat, appel)
+            choix = faits_nouveaux(liste, donnees, etat, appel)
+            _juge.update(passage=donnees["genere_le"], ids={it["id"] for it in liste}, ordre=[it["id"] for it in choix])
+            return choix
         except Exception as err:  # noqa: BLE001
             print(f"::warning::Réseaux : fait nouveau ou répétition, le modèle n'a pas répondu ({type(err).__name__}) ; comparaison des mots à la place")
     return sans_mots_communs(liste, donnees, etat)
