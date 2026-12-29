@@ -146,6 +146,9 @@ class FluxTest(unittest.TestCase):
     def test_kiev_ne_revient_pas_sous_un_autre_titre(self):
         self.assertTrue(r.meme_affaire("Kiev frappée par la Russie avant une trêve de Noël", "Nouvelles frappes russes sur Kiev et Zaporijjia avant la trêve de Noël"))
         self.assertFalse(r.meme_affaire("Les États-Unis mènent des exercices militaires près de Cuba", "La météo perturbe les transports aux États-Unis"))
+        # 29 décembre 2026 : « trois » et « 000 morts » faisaient passer deux nouvelles sans rapport pour des redites
+        self.assertFalse(r.meme_affaire("Une attaque russe fait trois morts à Zaporijjia, dans le sud de l'Ukraine", "Attaque raciste contre trois enfants noirs à Lisieux"))
+        self.assertFalse(r.meme_affaire("Le bilan des morts à Gaza atteint 75 000 personnes", "Le virus Ebola a fait plus de 7 000 morts en République démocratique du Congo"))
         self.assertFalse(r.meme_affaire("Emmanuel Macron écrit au président iranien", "Emmanuel Macron annonce un traitement contre le cancer"))
         fiches = {"jours": {"2026-12-24": [{"id": "a", "doublon_de": "b"}, {"id": "b", "doublon_de": "c"}, {"id": "c"}]}}
         self.assertEqual(r.fiche_principale(fiches), {"a": "c", "b": "c", "c": "c"})

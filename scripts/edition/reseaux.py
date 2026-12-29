@@ -270,7 +270,10 @@ def nouvelles_meteo(debut: str, sauf: str = "") -> list[dict]:
 # Mots de 5 lettres et plus qui ne disent rien du sujet (six premières lettres, comme mots_du_titre).
 MOTS_VAGUES = {m[:6] for m in ("après avant contre entre selon encore depuis pendant toujours nouveau nouvelle nouveaux nouvelles premier première "
                                "ministre président présidente gouvernement annonce plusieurs personnes journée monde année années décembre janvier "
-                               "février mars avril juillet septembre octobre novembre scénario pourquoi comment faire moins autre autres").split()}
+                               "février mars avril juillet septembre octobre novembre scénario pourquoi comment faire moins autre autres "
+                               "trois quatre mille milliers million millions milliard milliards centaines dizaines morts mortes blessés").split()}
+# Ni un nombre écrit en lettres ni « morts » : le 29 décembre 2026, « trois morts à Zaporijjia » passait pour une redite de « trois enfants à Lisieux »,
+# et le bilan de Gaza (« 75 000 morts ») pour une redite d'Ebola (« 7 000 morts »).
 
 
 MOTS_VAGUES = {unicodedata.normalize("NFD", m).encode("ascii", "ignore").decode() for m in MOTS_VAGUES} | {"noel", "emmanu", "donald"}      # un prénom et son nom ne comptent pas double
@@ -281,7 +284,7 @@ def mots_sujet(titre: str) -> set[str]:
     """Les mots qui disent le sujet d'un titre, sans accents : cinq lettres et plus, nombres, et noms propres de quatre lettres (« Kiev »,
     « Cuba », « Iran » étaient ignorés, et « frappée » ne valait pas « frappes » : l'attaque de Kiev revenait, 25 décembre 2026)."""
     plat = unicodedata.normalize("NFD", titre.replace("’", " ")).encode("ascii", "ignore").decode()
-    mots = re.findall(r"\w+", plat)
+    mots = re.findall(r"\w+", re.sub(r"(?<=\d)[ .](?=\d{3}\b)", "", plat))          # « 75 000 » est un seul nombre
     return {m.lower()[:6] for m in mots if len(m) >= 5 or m.isdigit() or len(m) == 4 and m[0].isupper() and m.lower() not in COURTS_VAGUES} - MOTS_VAGUES
 
 
