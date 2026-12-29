@@ -34,7 +34,8 @@ Appelé par `hot-topics.yml` : un article par jour au plus, au premier passage a
 | Tâche | Modèle | Pourquoi |
 |---|---|---|
 | Choix du sujet, relevé des faits, première relecture | `deepseek/deepseek-v4-flash` | peu cher ; relit le texte de Gemini, donc un regard différent |
-| Confirmation et vérification des faits, rédaction, seconde relecture | `google/gemini-3.7-flash` | rédaction choisie par le propriétaire le 24 décembre 2026, après comparaison |
+| Rédaction (premier jet et une correction) | Claude, sur le forfait du propriétaire (`redaction_claude.py`) | sa décision du 29 décembre 2026 ; après l'édition de demain, et s'il reste assez du forfait |
+| Confirmation et vérification des faits, seconde relecture, rédaction de secours | `google/gemini-3.7-flash` | rédaction choisie par le propriétaire le 24 décembre 2026, après comparaison |
 
 Budget du propriétaire : **moins de 1 € par jour, toutes tâches confondues**. `DEPENSE_MAX = 0.80` : au-delà de 0,80 $ déjà dépensés dans
 la journée (compteur d'OpenRouter), aucun article n'est écrit. Coût mesuré d'un article : environ 0,12 $ avant réduction des textes lus à

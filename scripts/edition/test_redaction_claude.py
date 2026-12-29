@@ -37,6 +37,35 @@ class T(unittest.TestCase):
         with mock.patch.dict("os.environ", {}, clear=True):
             self.assertIsNone(r.ecrire("p"))
 
+    def test_decryptage(self):
+        import decryptage as d
+        sujet, faits = {"titre": "t"}, [{"id": 1, "fait": "f"}]
+        article = {"titre": "T", "sections": [{"intertitre": "i"}]}
+        import json
+        with mock.patch.dict("os.environ", {"CLAUDE_CODE_OAUTH_TOKEN": "x"}), mock.patch.object(d, "demander", return_value={"titre": "secours"}) as secours, \
+                mock.patch.object(r.rc, "claude", side_effect=[flux(0.1), flux(0.1, json.dumps(article)), flux(0.1), flux(0.1, "illisible")]) as c:
+            journal = []
+            self.assertEqual(d.rediger(sujet, faits, "k", journal, [], claude=True), article)
+            self.assertEqual(journal[0]["cout"], 0)
+            self.assertIn("FAITS et les REPÈRES", c.call_args_list[1].args[0])
+            self.assertEqual(d.rediger(sujet, faits, "k", journal, [], claude=True), {"titre": "secours"})      # réponse illisible : Gemini
+            d.rediger(sujet, faits, "k", journal, [])                                                             # troisième essai : sans Claude
+        self.assertEqual((c.call_count, secours.call_count), (4, 2))
+
+    def test_l_edition_de_demain_d_abord(self):
+        import datetime as dt
+        import tempfile
+        import decryptage as d
+        with tempfile.TemporaryDirectory() as t, mock.patch.dict("os.environ", {"CLAUDE_CODE_OAUTH_TOKEN": "x"}), mock.patch.object(d, "APERCUS", Path(t)), \
+                mock.patch.object(d, "REGLAGE", Path(t) / "r.json"), mock.patch.object(d.publication, "index", return_value=[]), \
+                mock.patch.object(d, "depense_du_jour", return_value=None):
+            (Path(t) / "r.json").write_text('{"actif": true}')
+            quand = dt.datetime(2026, 12, 29, 13, 5, tzinfo=d.publication.PARIS)
+            self.assertIn("passe d'abord", d.automatique("k", quand))
+            self.assertIn("dépense", d.automatique("k", quand.replace(hour=18)))
+            (Path(t) / "2026-12-30.content.json").write_text("{}")
+            self.assertIn("dépense", d.automatique("k", quand))
+
 
 if __name__ == "__main__":
     unittest.main()

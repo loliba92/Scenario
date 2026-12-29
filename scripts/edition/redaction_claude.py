@@ -1,6 +1,6 @@
-"""L'édition de demain écrite par Claude depuis GitHub, sur le forfait du propriétaire (sa décision du 28 décembre 2026).
+"""L'édition de demain et les décryptages écrits par Claude depuis GitHub, sur le forfait du propriétaire (ses décisions des 28 et 29 décembre 2026).
 
-Appelé par generate_daily_edition.py. Claude n'a aucun outil : il reçoit la consigne et le dossier déjà vérifié, et rend le texte.
+Appelé par generate_daily_edition.py et decryptage.py. Claude n'a aucun outil : il reçoit la consigne et le dossier déjà vérifié, et rend le texte.
 Jeton absent ou refusé, forfait à préserver, panne : `ecrire` renvoie None et le programme écrit par OpenRouter, comme avant.
 Le dépôt est public : la part restante du forfait n'est jamais affichée."""
 from __future__ import annotations
@@ -21,12 +21,14 @@ Le propriétaire du site refuse un texte qui « sonne IA ». Avant de répondre,
 - chaque phrase s'enchaîne avec la précédente ; « il », « cette », « ce » renvoient à un mot déjà écrit ;
 - un verbe précis plutôt qu'une tournure abstraite ; jamais deux idées collées par une virgule ou un « alors que » artificiel ;
 - aucune formule passe-partout, aucune phrase qu'on pourrait retirer sans perdre un fait ;
-- rien qui ne soit dans le dossier, sauf un repère historique incontestable et connu de tous dans `enjeu_en_clair`.
+- {limite}
 Réponds avec l'objet JSON seul, sans phrase avant ni après."""
+LIMITE_EDITION = "rien qui ne soit dans le dossier, sauf un repère historique incontestable et connu de tous dans `enjeu_en_clair`."
+LIMITE_DECRYPTAGE = "rien qui ne soit dans les FAITS et les REPÈRES fournis, même si tu le sais par ailleurs : chaque phrase sera comparée à ces listes. Si des points à corriger te sont signalés, ne touche qu'à eux."
 _ferme = [False]                      # après un refus ou une panne, le reste du passage va directement au secours
 
 
-def ecrire(prompt: str):
+def ecrire(prompt: str, limite: str = LIMITE_EDITION, quoi: str = "Édition"):
     """(texte de la réponse, usage), ou None s'il faut passer par OpenRouter. Ne lève jamais, sauf en essai (SANS_SECOURS)."""
     if _ferme[0] or not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN", "").strip():
         return None
@@ -36,7 +38,7 @@ def ecrire(prompt: str):
         if not ok:      # la limite atteinte, jamais le chiffre : le journal est public
             raise RuntimeError("part du forfait illisible" if "illisible" in motif else
                                "forfait à préserver (limite des cinq heures)" if "cinq heures" in motif else "forfait à préserver (limite de la semaine)")
-        fin = next(e for e in reversed(rc.claude(prompt + FRANCAIS, rc.MODELE, "--tools", "")) if e.get("type") == "result")
+        fin = next(e for e in reversed(rc.claude(prompt + FRANCAIS.replace("{limite}", limite), rc.MODELE, "--tools", "")) if e.get("type") == "result")
         texte = str(fin.get("result") or "")
         if not texte.strip():
             raise RuntimeError("réponse vide")
@@ -45,9 +47,9 @@ def ecrire(prompt: str):
         motif = str(err)[:200] if isinstance(err, RuntimeError) else type(err).__name__
         if os.environ.get("SANS_SECOURS"):      # essai : inutile de payer OpenRouter pour un texte qu'on ne cherche pas
             raise SystemExit(f"::error::Claude n'a pas écrit : {motif}") from None
-        print(f"::warning::Édition écrite par OpenRouter : {motif}", flush=True)
+        print(f"::warning::{quoi} par OpenRouter : {motif}", flush=True)
         return None
     u = fin.get("usage") or {}
-    print("[edition] écrit par Claude, sur le forfait", flush=True)
-    return texte, {"cost": 0, "model": "Claude (forfait)", "prompt_tokens": sum(u.get(k) or 0 for k in ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")),
-                   "completion_tokens": u.get("output_tokens") or 0}
+    lus = sum(u.get(k) or 0 for k in ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"))
+    print(f"[{quoi.lower()}] écrit par Claude, sur le forfait ({lus} jetons lus, {u.get('output_tokens') or 0} écrits)", flush=True)
+    return texte, {"cost": 0, "model": "Claude (forfait)", "prompt_tokens": lus, "completion_tokens": u.get("output_tokens") or 0}

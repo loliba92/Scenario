@@ -38,10 +38,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from generate_daily_edition import GenerationError, call_openrouter, fetch_source_full_text, strip_markdown_json_fence  # noqa: E402
 import decryptage_publication as publication  # noqa: E402
 import pedagogie  # noqa: E402
+import redaction_claude  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 ACTUALITES = ROOT / "data" / "actualites.json"
 REGLAGE = ROOT / "data" / "decryptage.json"      # {"actif": true} : l'interrupteur de la publication automatique
+APERCUS = ROOT / "editorial-previews"
 HEURE_MIN = 11                                 # pas avant 11 h (Paris) : le passage de 13 h a plus de sources du jour
 DEPENSE_MAX = 0.80                               # $ déjà dépensés dans la journée, toutes tâches confondues : au-delà, pas d'article (budget : 1 € par jour)
 SUJETS_PAR_PASSAGE = 2                         # essais au plus à chaque passage (un seul article publié par jour), pour borner le coût
@@ -50,7 +52,9 @@ SPECULATION = re.compile(r"\b(?:pourrai(?:t|ent)|devrai(?:t|ent)|risque(?:nt)? d
 BROUILLONS = ROOT / "data" / "decryptages" / "brouillons"
 
 RELEVEUR = "deepseek/deepseek-v4-flash"          # choix du sujet et relevé des faits
-REDACTEUR = "google/gemini-3.7-flash"           # rédaction (choix du 24 décembre 2026, après comparaison)
+REDACTEUR = "google/gemini-3.7-flash"           # rédaction de secours (choix du 24 décembre 2026) : Claude écrit d'abord, sur le forfait (29 décembre 2026)
+ESSAIS_CLAUDE = 2                              # premier jet et une correction : au-delà, Gemini, pour ménager le forfait
+HEURE_LIMITE = 17                              # l'édition de demain passe avant le décryptage, mais on ne l'attend pas au-delà
 CONTROLEUR = "google/gemini-3.7-flash"          # confirme les faits ; relit aussi l'article, après DeepSeek
 RELECTEURS = (RELEVEUR, CONTROLEUR)             # deux modèles différents : le rédacteur n'est jamais seul juge de son texte
 MEDIAS_MIN = 3                                  # trois médias au moins, à la présélection comme à la lecture
@@ -519,7 +523,7 @@ RIGUEUR
 
 
 def rediger(sujet: dict, faits: list[dict], cle: str, journal: list, corrections: list[str], modele: str = REDACTEUR,
-            avant: dict | None = None) -> dict:
+            avant: dict | None = None, claude: bool = False) -> dict:
     prompt = (
         STYLE + "\n\nRéponds en JSON {\"titre\": \"...\", \"chapeau\": \"...\", \"sections\": [{\"intertitre\": \"...\", "
         "\"paragraphes\": [{\"texte\": \"...\", \"faits\": [1, 2]}]}], \"lexique\": [{\"terme\": \"...\", \"definition\": \"...\"}], "
@@ -531,6 +535,15 @@ def rediger(sujet: dict, faits: list[dict], cle: str, journal: list, corrections
         prompt += ("\n\nTA VERSION PRÉCÉDENTE\n" + json.dumps(avant, ensure_ascii=False) if avant else "")
         prompt += ("\n\nElle a été relue. Rends l'article entier : corrige ou supprime seulement les passages signalés, recopie le reste "
                    "mot pour mot. Points à corriger :\n- " + "\n- ".join(corrections[:15]))
+    if claude and (reponse := redaction_claude.ecrire(prompt, redaction_claude.LIMITE_DECRYPTAGE, "Décryptage")):
+        try:
+            article = json.loads(strip_markdown_json_fence(reponse[0]))
+            if isinstance(article, dict) and article.get("sections"):
+                journal.append({"modele": reponse[1]["model"], "cout": 0})
+                return article
+        except ValueError:
+            pass
+        print("décryptage : réponse de Claude illisible, Gemini écrit", file=sys.stderr)
     return demander(prompt, modele, cle, temperature=0.5, journal=journal)
 
 
@@ -645,6 +658,9 @@ def automatique(cle: str, maintenant: dt.datetime | None = None) -> str:
     tentes = list(reglage.get("tentes") or []) if reglage.get("dernier_essai") == jour else []      # déjà refusés aujourd'hui
     if maintenant.hour < HEURE_MIN or len(tentes) >= SUJETS_PAR_JOUR or any(p["jour"] == jour for p in publies):
         return "rien à faire à ce passage"
+    demain = maintenant.date() + dt.timedelta(days=1)
+    if os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") and maintenant.hour < HEURE_LIMITE and not (APERCUS / f"{demain.isoformat()}.content.json").exists():
+        return "l'édition de demain passe d'abord : décryptage au prochain passage"
     depense = depense_du_jour(cle)
     if depense is None or depense > DEPENSE_MAX:      # dépense inconnue : on s'abstient aussi ; le passage suivant réessaiera
         return "pas d'article : " + ("dépense du jour inconnue" if depense is None else f"{depense:.2f} $ déjà dépensés aujourd'hui (limite {DEPENSE_MAX:.2f} $)")
@@ -720,7 +736,7 @@ def produire(sujet: dict, cle: str, sources: list[dict], journal: list | None = 
     soucis: list[str] = []
     article: dict | None = None
     for essai in range(4):                        # trois rédactions, puis retrait des phrases encore contestées
-        article = rediger(sujet, faits, cle, journal, soucis, avant=article) if essai < 3 else elaguer(article, soucis)
+        article = rediger(sujet, faits, cle, journal, soucis, avant=article, claude=essai < ESSAIS_CLAUDE) if essai < 3 else elaguer(article, soucis)
         soucis = controler(article, faits, sources, cle, journal)
         fiche.update(article=article, problemes=soucis)
         if not soucis and longueur(article) >= MOTS_MIN:

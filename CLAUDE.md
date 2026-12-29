@@ -64,6 +64,7 @@ Toute modification visuelle se vérifie à l'écran avant de la livrer, pas seul
 
 ## Relecture de l'édition et forfait du propriétaire (28 décembre 2026)
 - L'édition de demain est écrite par Claude sur le forfait, depuis GitHub (`redaction_claude.py`, 28 décembre 2026) ; OpenRouter ne sert qu'en secours. La recherche des faits (le dossier) reste sur OpenRouter. Essai sans rien publier : workflow « Essai de rédaction par Claude ».
+- Les décryptages sont écrits par Claude de la même façon (29 décembre 2026), après l'édition de demain ; recherche et vérification des faits restent sur OpenRouter, Gemini écrit en secours.
 - Puis Claude vérifie : chaque jour, dès l'aperçu prêt, GitHub fait relire l'édition de demain à Claude, fait par fait (`relecture-edition.yml`, jeton du forfait, jamais de clé API ; `docs/relecture-edition.md`), s'il reste assez du forfait (`relecture_edition.peut_relire`) ; sinon, ou si le jeton est refusé, la même relecture passe par OpenRouter (Gemini).
 - Textes demandés par le propriétaire en conversation (correction, réécriture, décryptage à la demande) : Claude les écrit et les vérifie lui-même. OpenRouter seulement pour essayer un programme qui en dépend, avec le moins d'essais possible.
 - L'actualité, les réseaux et le podcast automatiques restent sur OpenRouter.
