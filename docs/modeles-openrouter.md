@@ -307,3 +307,8 @@ Même affaire (`alimenter_depuis_flux.juge_affaire`) : `deepseek/deepseek-v4-fla
 Mesure dans les journaux, tâches automatiques et relances : 0,71 $ le 27 décembre, 0,79 $ le 28 (dont 0,09 $ d'essai), 0,59 $ le 29 à 15 h 15.
 Premier poste : la relecture de L'actualité par Gemini, 0,26 à 0,36 $ par jour ; DeepSeek sur les mêmes passages : 0,14 à 0,17 $.
 `DEPENSE_MAX` (décryptage) reste à 0,80 $ tant que les économies ne sont pas décidées : à 0,50 $, le décryptage ne serait presque jamais écrit.
+
+## Réseaux : fait nouveau ou répétition (29 décembre 2026)
+
+`deepseek/deepseek-v4-flash` (`reseaux.MODELE_NOUVEAU`), une question par passage. Choix du propriétaire, après essai sur dix passages du 27 au 29 décembre :
+environ 0,0006 $ par passage, moins d'un centime par jour. Remplace les comparaisons de mots, gardées en secours.

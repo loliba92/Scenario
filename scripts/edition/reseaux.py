@@ -353,31 +353,75 @@ def des_24h(donnees: dict) -> list[dict]:
             and not it.get("titre_a_revoir")]          # titre encore douteux après tous les essais : la nouvelle ne part pas (27 décembre 2026)
 
 
-def candidates(donnees: dict, etat: dict) -> list[dict]:
-    """Les actualités diffusables, de la plus à la moins importante : jamais déjà diffusées (identifiant ou articles sources
-    communs, quel que soit le jour), de note suffisante, et qui ne reprennent pas un sujet déjà publié récemment sous un autre
-    titre (même événement : « va lancer une commission d'enquête » puis « approuve une commission d'enquête »). Deux actualités
-    voisines du même lot ne passent pas non plus ensemble : la plus importante garde la place."""
+MODELE_NOUVEAU = "deepseek/deepseek-v4-flash"      # choix du propriétaire, 29 décembre 2026 (docs/modeles-openrouter.md)
+JOURS_LUS = 5                # publications des cinq derniers jours, relues avec les candidates
+CONSIGNE_NOUVEAU = """Tu choisis les nouvelles qu'un journal français envoie sur Threads. Le lecteur a déjà lu les publications de la liste DÉJÀ PUBLIÉ.
+Pour chaque nouvelle de la liste CANDIDATES, une seule question : apprend-elle à ce lecteur un fait nouveau et important ?
+- "nouveau" : un événement qu'aucune publication ne raconte, ou une étape concrète d'une affaire déjà racontée : une décision qui s'applique, une rupture, un vote, une arrestation, un bilan nettement plus lourd, une conséquence directe pour les gens.
+- "repetition" : le même événement raconté autrement, même avec un détail ou un chiffre de plus ; et toujours, dans une affaire déjà racontée : une réaction, une condamnation, un soutien, une déclaration, une menace, une justification, une manifestation, une analyse, un rappel.
+Si plusieurs candidates racontent le même fait, une seule est "nouveau", la plus claire.
+Dans "ordre", classe les "nouveau" : d'abord l'effet sur la vie des gens et le nombre de personnes touchées, la France à égalité devant ; alterne les affaires, jamais deux de suite sur la même.
+Réponds en JSON : {"avis":[{"n":1,"avis":"nouveau"|"repetition","raison":"dix mots au plus"}],"ordre":[numéros]}"""
+
+
+def importantes(donnees: dict, etat: dict) -> list[dict]:
+    """Les nouvelles assez importantes dont ni la fiche ni les articles ne sont déjà partis, de la plus à la moins importante."""
     principale = fiche_principale(donnees)
     ids = {i for e in etat.values() for i in (e["id"], principale.get(e["id"], e["id"]))}      # une fiche regroupée depuis compte aussi
     urls = set().union(*(set(e.get("urls") or ()) for e in etat.values())) if etat else set()
+    tete = diff.choix_du_jour(donnees, a.NB_TOP)
+    vues = {it["id"] for it in tete}
+    out = [it for it in tete + [x for x in des_24h(donnees) if x["id"] not in vues]
+           if it["id"] not in ids and not urls_de(it) & urls and importante(it) and not a.hors_actualite(it.get("titre_fr") or it["titre"])]
+    return sorted(out, key=lambda x: (-(x.get("note") or 0), -parle_au_public(x)))     # les notes 4 et 5 d'abord ; à note égale, ce qui parle le plus au public français
+
+
+def candidates(donnees: dict, etat: dict, appel=None) -> list[dict]:
+    """Les actualités à envoyer, dans l'ordre. Une seule règle (propriétaire, 29 décembre 2026) : la nouvelle apprend-elle un fait nouveau par rapport
+    à ce que nous avons publié ? Le modèle lit les textes ; comparer des mots bloquait de vraies nouvelles et demandait sans cesse une exception.
+    S'il ne répond pas, la comparaison de mots sert de secours : les réseaux ne s'arrêtent pas."""
+    liste = importantes(donnees, etat)
+    if appel is None and os.environ.get("OPENROUTER_API_KEY"):
+        appel = a._appel_modele(MODELE_NOUVEAU, os.environ["OPENROUTER_API_KEY"])
+    if liste and appel:
+        try:
+            return faits_nouveaux(liste, donnees, etat, appel)
+        except Exception as err:  # noqa: BLE001
+            print(f"::warning::Réseaux : fait nouveau ou répétition, le modèle n'a pas répondu ({type(err).__name__}) ; comparaison des mots à la place")
+    return sans_mots_communs(liste, donnees, etat)
+
+
+def faits_nouveaux(liste: list[dict], donnees: dict, etat: dict, appel) -> list[dict]:
+    debut = (a.date_iso(donnees["genere_le"]) - dt.timedelta(days=JOURS_LUS - 1)).isoformat()
+    publies = [(date_paris(e), e["titre"], e.get("texte") or "") for e in etat.values()
+               if e.get("titre") and e.get("vu") and date_paris(e) >= debut and not str(e.get("id", "")).startswith(("meteo-", "carrousel"))]
+    publies += [(n["jour"], n["titre"], "") for n in nouvelles_meteo(debut)]
+    rep = appel(CONSIGNE_NOUVEAU + "\n\nDÉJÀ PUBLIÉ\n" + "\n".join(f"- ({j}) {t} — {x[:220]}" for j, t, x in sorted(publies))
+                + "\n\nCANDIDATES\n" + "\n".join(f"{n}. {it.get('titre_fr') or it['titre']} — {(it.get('en_clair') or '')[:260]}" for n, it in enumerate(liste, 1)))
+    avis = {x["n"]: x for x in rep["avis"] if isinstance(x.get("n"), int) and 1 <= x["n"] <= len(liste)}
+    if len(avis) < len(liste) / 2:
+        raise ValueError("réponse incomplète")
+    nouvelles = [n for n, x in avis.items() if x.get("avis") == "nouveau"]
+    ordre = [n for n in dict.fromkeys(rep.get("ordre") or []) if n in nouvelles]
+    ordre += [n for n in sorted(nouvelles) if n not in ordre]
+    for n, x in sorted(avis.items()):
+        print(f"[reseaux] {'fait nouveau' if n in ordre else 'répétition'} : {(liste[n - 1].get('titre_fr') or liste[n - 1]['titre'])[:90]} ({x.get('raison', '')})")
+    return [liste[n - 1] for n in ordre]
+
+
+def sans_mots_communs(liste: list[dict], donnees: dict, etat: dict) -> list[dict]:
+    """Le secours : jamais un sujet dont les mots ressemblent à ceux d'une publication récente, ni deux nouvelles voisines du même lot."""
     vus = titres_recents(donnees, etat)
     recits = [(e["titre"], e["texte"]) for e in etat.values() if e.get("titre") in vus and e.get("texte")]
     out = []
-    tete = diff.choix_du_jour(donnees, a.NB_TOP)
-    vues = {it["id"] for it in tete}
-    suite = [it for it in des_24h(donnees) if it["id"] not in vues]
-    for it in tete + suite:
-        if it["id"] in ids or (urls_de(it) & urls) or not importante(it) or a.hors_actualite(it.get("titre_fr") or it["titre"]):
-            continue
-        titre = it.get("titre_fr") or it["titre"]
-        texte = it.get("en_clair") or ""
+    for it in liste:
+        titre, texte = it.get("titre_fr") or it["titre"], it.get("en_clair") or ""
         if any(meme_affaire(titre, t) for t in vus) or any(meme_recit(titre, texte, t, x) for t, x in recits):
             continue
         vus.append(titre)
         recits.append((titre, texte))
         out.append(it)
-    return sorted(out, key=lambda x: (-(x.get("note") or 0), -parle_au_public(x)))     # les notes 4 et 5 d'abord ; à note égale, ce qui parle le plus au public français
+    return out
 
 
 def places(etat: dict, jour: str, creneau: str) -> int:
@@ -586,13 +630,9 @@ def generer_images(donnees: dict, generer=None, etat: dict | None = None, crenea
     DOSSIER.mkdir(parents=True, exist_ok=True)
     restant = max(places(etat, jour, creneau), 0)
     sortie = []
-    pris = {e.get("sujet") for e in etat.values() if e.get("jour") == jour and e.get("creneau") == creneau} - {None, ""}
     for it in candidates(donnees, etat):
         if len(sortie) >= restant:
             break
-        sujet = etiquette_de(it)                      # un seul sujet par thème ou lieu à chaque créneau (« Ukraine et Russie »)
-        if sujet and sujet in pris:
-            continue
         fichier = DOSSIER / nom_image(jour, it)
         if not fichier.exists():
             tmp = DOSSIER / (fichier.stem + ".photo")
@@ -610,7 +650,6 @@ def generer_images(donnees: dict, generer=None, etat: dict | None = None, crenea
             finally:
                 tmp.unlink(missing_ok=True)
         if fichier.exists():
-            pris.add(sujet)
             sortie.append((jour, it, fichier))
     return sortie
 

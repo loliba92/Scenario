@@ -90,6 +90,9 @@ class Garde(unittest.TestCase):
         titre = "Ukraine : Starlink bridé par SpaceX"
         self.assertTrue(d.deja_traite({"id": "y", "titre": titre, "date": "2026-12-24"}, publies))
         self.assertFalse(d.deja_traite({"id": "y", "titre": titre, "date": "2027-01-10"}, publies))
+        cuba = [{"sujet": "z", "sujet_titre": "Pourquoi Cuba est la cible des États-Unis", "titre": "Pourquoi les États-Unis frappent Cuba, l’île des vacances", "jour": "2026-12-28"}]
+        self.assertTrue(d.deja_traite({"id": "y", "titre": "Les États-Unis mènent une frappe militaire contre un site de drones à Cuba", "date": "2026-12-29"}, cuba))
+        self.assertFalse(d.deja_traite({"id": "y", "titre": "Le Sénat vote le budget de la Sécurité sociale", "date": "2026-12-29"}, cuba))
         self.assertFalse(d.deja_traite({"id": "y", "titre": "Le budget est voté au Sénat", "date": "2026-12-24"}, publies))
 
 

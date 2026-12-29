@@ -323,7 +323,7 @@ def choisir(liste: list[dict], cle: str, journal: list) -> dict:
     return liste[n] if isinstance(n, int) and 0 <= n < len(liste) else liste[0]
 
 
-def classer(liste: list[dict], cle: str, journal: list) -> list[dict]:
+def classer(liste: list[dict], cle: str, journal: list, recents: list[str] = ()) -> list[dict]:
     """Les sujets à lire d'abord : ceux qui s'expliquent. Constat du 25 décembre 2026 : seuls les huit premiers sujets étaient ouverts, tous sur
     la même trêve ou une déclaration, et un nouveau médicament ou une loi sur les puces n'étaient jamais proposés."""
     if len(liste) < 3:
@@ -333,12 +333,14 @@ def classer(liste: list[dict], cle: str, journal: list) -> list[dict]:
         r = demander("Voici des actualités. Classe les 8 qui méritent le plus un article d'EXPLICATION pour un lecteur français : une règle, une loi, un "
                      "médicament, une technologie, un mécanisme économique ou institutionnel que l'on comprend mal. Écarte les cérémonies, la météo, les "
                      "déclarations sans mesure concrète, les bilans d'accident ou de combat et les titres qui mêlent deux sujets. Une seule actualité par "
-                     "affaire. Réponds en JSON {\"numeros\": [n, …]}, le meilleur d'abord.\n\n" + lignes, RELEVEUR, cle, journal=journal)
-        rangs = [n for n in dict.fromkeys(r.get("numeros") or []) if isinstance(n, int) and 0 <= n < len(liste)]
+                     "affaire. Dans « deja », donne TOUS les numéros qui portent sur une affaire que nous avons déjà expliquée cette semaine, même sous un autre angle : "
+                     + (" ; ".join(recents) or "aucune") + ". Réponds en JSON {\"numeros\": [n, …], \"deja\": [n, …]}, le meilleur d'abord.\n\n" + lignes, RELEVEUR, cle, journal=journal)
+        deja = set(r.get("deja") or []) if recents else set()
+        rangs = [n for n in dict.fromkeys(r.get("numeros") or []) if isinstance(n, int) and 0 <= n < len(liste) and n not in deja]
     except Exception as err:  # noqa: BLE001 — sans classement, l'ordre d'importance suffit
         print(f"classement indisponible ({type(err).__name__})", file=sys.stderr)
-        rangs = []
-    return [liste[n] for n in rangs] + [x for i, x in enumerate(liste) if i not in rangs]
+        rangs, deja = [], set()
+    return [liste[n] for n in rangs] + [x for i, x in enumerate(liste) if i not in rangs and i not in deja]
 
 
 RELEVES = (
@@ -612,10 +614,12 @@ def cartes(article: dict, cle: str, journal: list) -> list[dict]:
 
 
 def deja_traite(sujet: dict, publies: list[dict]) -> bool:
-    """Même fiche, ou titre très proche d'un article récent (sept jours : au-delà, une affaire qui dure peut revenir)."""
+    """Même fiche, ou même affaire qu'un article récent (sept jours : au-delà, une affaire qui dure peut revenir). Le titre de la nouvelle et celui
+    de l'article comptent tous les deux : le 29 décembre 2026, un second article sur les frappes à Cuba était paru le lendemain du premier."""
+    from reseaux import meme_affaire
     limite = (dt.date.fromisoformat(sujet["date"]) - dt.timedelta(days=7)).isoformat() if sujet.get("date") else ""
     return any(p["sujet"] == sujet["id"] or (p.get("jour", "9999") >= limite
-               and len(mots_du_titre({"titre": p["sujet_titre"]}) & mots_du_titre(sujet)) >= 3) for p in publies)
+               and any(meme_affaire(t, sujet["titre"]) for t in (p.get("sujet_titre"), p.get("titre")) if t)) for p in publies)
 
 
 def lire_sources(liens: list[str], lire=fetch_source_full_text) -> list[dict]:
@@ -667,7 +671,8 @@ def automatique(cle: str, maintenant: dt.datetime | None = None) -> str:
     items = json.loads(ACTUALITES.read_text(encoding="utf-8"))
     bilan, erreurs, couts = [], [], []
     ecartes = publies + [{"sujet": x["id"], "sujet_titre": x["titre"]} for x in tentes]
-    liste = classer([x for x in candidats(items, set(), jour) if not deja_traite(x, ecartes)], cle, couts)
+    liste = classer([x for x in candidats(items, set(), jour) if not deja_traite(x, ecartes)], cle, couts,
+                    [p["titre"] for p in publies if p.get("titre") and p.get("jour", "") >= (dt.date.fromisoformat(jour) - dt.timedelta(days=7)).isoformat()])
     # Lire d'abord (gratuit) : seuls les sujets que l'on peut vraiment recouper sont proposés au modèle.
     lisibles: list[tuple[dict, list[dict]]] = []
     for sujet in liste:

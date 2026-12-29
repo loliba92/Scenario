@@ -70,6 +70,12 @@ def est_scenario(guid: str) -> bool:
     return re.search(r"-scenario-du-jour\b", guid) is not None
 
 
+def est_edition(p: dict) -> bool:
+    """Le scénario du jour part à 9 h : seul dans la matinée, il ne vaut pas une nouvelle."""
+    local = heure(p).astimezone(PARIS)
+    return (local.hour, local.minute) == (9, 0)
+
+
 def titre(p: dict) -> str:
     return (p.get("text") or "").split("\n")[0].strip()
 
@@ -139,6 +145,8 @@ def regles(posts: list[dict], maintenant: dt.datetime) -> list[str]:
             soucis.append(f"Texte abîmé (« {ABIME.search(p['text']).group(0)} ») : {ou}")
         if p["status"] != "sent" and EMOJI.search(p.get("text") or ""):          # déjà partie : trop tard pour corriger
             soucis.append(f"Émoji dans le texte : {ou}")
+    if 12 <= local.hour < 19 and not any(p["channelService"] == "threads" and heure(p).astimezone(PARIS).hour < 12 and not est_edition(p) for p in jour):
+        soucis.append("Aucune nouvelle sur Threads ce matin, à part le scénario")      # 29 décembre 2026 : une panne à 7 h était passée inaperçue
     if local.hour * 60 + local.minute >= 19 * 60 and jour:       # à 19 h, le rendez-vous du soir doit être programmé (sauf le dimanche : carrousel de la semaine)
         meteo = {p["channelService"] for p in jour if est_meteo(p)}
         attendus = {"facebook", "instagram", "threads"} if local.weekday() != 6 else set()
