@@ -153,9 +153,9 @@ def candidates(nom: str, interroger=appel) -> list[str]:
             if wiki == "fr" and page.get("langlinks"):
                 titre_en = page["langlinks"][0]["title"]
             fichiers.update(dict.fromkeys(i["title"].split(":", 1)[1] for i in page.get("images", [])))
-    rep = interroger("commons.wikimedia.org", {"action": "query", "list": "categorymembers", "cmtype": "file", "cmlimit": 200, "cmsort": "timestamp", "cmdir": "desc",
+    rep = interroger("commons.wikimedia.org", {"action": "query", "list": "categorymembers", "cmnamespace": 6, "cmlimit": 200, "cmsort": "timestamp", "cmdir": "desc",
                                                "cmtitle": f"Category:{titre_en}"})
-    fichiers.update(dict.fromkeys(i["title"].split(":", 1)[1] for i in (rep.get("query") or {}).get("categorymembers") or []))
+    fichiers.update(dict.fromkeys(i["title"].split(":", 1)[1] for i in (rep.get("query") or {}).get("categorymembers") or [] if ":" in i["title"]))
     return [f for f in fichiers if re.search(r"\.jpe?g$", f, re.I) and nom_seul(f, nom)]
 
 
@@ -357,6 +357,9 @@ def enrichir(banque: dict, refus: dict, titres: list[str], dossier: Path, ajoute
             echecs += 1
             if echecs == min(3, len(servis)):
                 raise
+            continue
+        except Exception as err:  # noqa: BLE001 — une réponse inattendue pour une personne ne prive pas les autres (29 décembre 2026)
+            print(f"{nom} : réponse inattendue ({type(err).__name__}: {str(err)[:80]})")
             continue
         trouvees.sort(key=lambda f: f["nom"] not in retenues)
         print(f"{nom} : {citations} citations, {place} place(s), {len(trouvees)} photo(s) à examiner")
