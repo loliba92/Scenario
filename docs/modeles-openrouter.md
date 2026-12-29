@@ -259,6 +259,10 @@ Mistral 5 Flash : sans réponse dans 5 essais sur 6.
 une seconde lecture seulement si un défaut est vu. C'est le second des deux contrôles indépendants, le premier n'appelle aucun modèle.
 Coût à relever sur OpenRouter après une journée complète ; il compte dans le plafond quotidien.
 
+## Portraits de la banque : aucun texte sur la photo (29 décembre 2026)
+
+`google/gemini-3.7-flash` (`enrichir_banque.sans_texte`) : un avis par portrait nouveau, après les contrôles gratuits (licence, un seul visage). Environ 0,2 centime la photo, moins de 2 centimes un jour ordinaire. Une photo refusée n'est plus jamais regardée. Essai du 29 décembre : neuf réponses justes sur neuf.
+
 ## Photos de thème de la banque (24 décembre 2026)
 
 `google/gemini-3.7-flash` (`OPENROUTER_MODEL_THEME`, `scripts/edition/enrichir_banque.py`) : un avis par photo nouvelle, neuf au plus par thème, seulement quand un passage

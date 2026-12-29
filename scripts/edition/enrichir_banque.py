@@ -208,8 +208,23 @@ def photos_de_theme(recherches: list[str], interroger=appel) -> list[list[str]]:
     return listes
 
 
+QUESTION_PERSONNE = ("Cette image doit illustrer un article sur une personnalité, sur un site d'information. Convient-elle ? Non si l'on peut y lire un texte, "
+                     "un slogan ou le nom ou le logo d'un média, d'un parti ou d'une marque (pupitre, affiche, mur, écran, vêtement) ; non si ce n'est pas une vraie photo "
+                     "(dessin, pièce, montage) ; non si elle est floue ou ridicule. Un drapeau, un insigne minuscule ou un texte illisible ne gênent pas. "
+                     'Réponds en JSON : {"convient": true ou false, "raison": "une phrase courte"}')
+
+
+def sans_texte(im) -> bool | None:
+    """29 décembre 2026 : un pupitre « Le moment politique » et un mur de slogans étaient entrés ; le propriétaire ne veut aucun texte sur les photos."""
+    return demander(im, QUESTION_PERSONNE)
+
+
 def passe_partout(im, theme: str) -> bool | None:
-    """L'avis de Gemini sur une photo de thème ; None s'il ne répond pas (la photo attendra)."""
+    return demander(im, QUESTION_THEME.format(theme=theme))
+
+
+def demander(im, question: str) -> bool | None:
+    """L'avis de Gemini sur une photo ; None s'il ne répond pas (la photo attendra)."""
     cle = os.environ.get("OPENROUTER_API_KEY", "").strip()
     if not cle:
         return None
@@ -218,7 +233,7 @@ def passe_partout(im, theme: str) -> bool | None:
     tampon = io.BytesIO()
     petite.save(tampon, "JPEG", quality=80)
     corps = {"model": MODELE_THEME, "temperature": 0, "max_tokens": 600, "response_format": {"type": "json_object"}, "messages": [{"role": "user", "content": [
-        {"type": "text", "text": QUESTION_THEME.format(theme=theme)},
+        {"type": "text", "text": question},
         {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(tampon.getvalue()).decode()}}]}]}
     try:
         r = urllib.request.Request("https://openrouter.ai/api/v1/chat/completions", data=json.dumps(corps).encode(),
@@ -325,8 +340,12 @@ def ajouter(banque: dict, nom: str, f: dict, octets: bytes, dossier: Path) -> bo
     if im.width < LARGEUR_MIN or point_focal.nombre_de_visages(im) != 1 \
             or deja_vue(im, [rep / p["fichier"] for p in banque[nom]["photos"] for rep in {b.DOSSIER, dossier}]):
         return False
-    enregistrer(im, banque, nom, f, dossier)
-    return True
+    avis = sans_texte(im)
+    if avis is None:
+        raise OSError("sans avis")
+    if avis:
+        enregistrer(im, banque, nom, f, dossier)
+    return avis
 
 
 def enrichir(banque: dict, refus: dict, titres: list[str], dossier: Path, ajoutees: list[str], interroger=appel, lire_image=telecharger,
@@ -385,7 +404,7 @@ def enrichir(banque: dict, refus: dict, titres: list[str], dossier: Path, ajoute
                 place -= 1
                 print(f"  + {f['nom'][:80]} · {credit(f)}")
             else:
-                refus[f["nom"]] = f"{nom} : pas un visage seul, ou déjà vue"
+                refus[f["nom"]] = f"{nom} : pas un visage seul, déjà vue, ou un texte sur la photo"
         if len(ajoutees) == avant and not non_lues and len(ajoutees) < PAR_JOUR:
             mettre_en_pause(nom, recherches, PAUSE_VAINE)
 
