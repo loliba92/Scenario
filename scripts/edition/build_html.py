@@ -1853,7 +1853,7 @@ def assemble_home_page(shell, date_str, edition_number, repo_root, today_entry=N
     else:
         milieu = "\n\n".join(x for x in (featured, dernier_suivi, hero, also_today, cards) if x)
         tete = f'{shell["head_static"]}\n{shell["style_block"]}'
-    footer_html = f'<footer>\n  <div class="wrap">\n    <div class="footer-bottom">\n      <p class="devise-footer">Rien n\'est écrit à l\'avance.</p>\n      {shell["legal_links_html"]}\n    </div>\n  </div>\n</footer>'
+    footer_html = f'<footer>\n  <div class="wrap">\n    <div class="footer-bottom">\n      {shell["legal_links_html"]}\n    </div>\n  </div>\n</footer>'
 
     html_result = f"""<!DOCTYPE html>
 <html lang="{lang}"{' class="journal"' if editorial else ''}>
@@ -1946,7 +1946,7 @@ def assemble_index_html(shell, content, brief, date_str, photo=None):
             f'rel="noopener noreferrer">{source_label} ↗</a>{licence_html}</p>'
         )
 
-    footer_html = f'<footer>\n  <div class="wrap">{photo_credit_html}\n    <div class="footer-bottom">\n      <p class="devise-footer">Rien n\'est écrit à l\'avance.</p>\n      {shell["legal_links_html"]}\n    </div>\n  </div>\n</footer>'
+    footer_html = f'<footer>\n  <div class="wrap">{photo_credit_html}\n    <div class="footer-bottom">\n      {shell["legal_links_html"]}\n    </div>\n  </div>\n</footer>'
 
     html_result = f"""<!DOCTYPE html>
 <html lang="fr">
