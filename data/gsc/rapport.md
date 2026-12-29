@@ -7,7 +7,7 @@ Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-29 au 2026-12-26 
 ## Chiffres (28 jours)
 
 - 2 clics, 303 impressions, taux de clic 0,7 %, position moyenne 15,4.
-- Pages indexées : 41 sur 50 inspectées ; éditions inconnues de Google : 5 (dont 2 de plus de 7 jours).
+- Pages indexées : 44 sur 50 inspectées ; éditions inconnues de Google : 6 (dont 2 de plus de 7 jours).
 - Requêtes : 22 (dont 7 avec le nom du site).
 - Tendance (14 jours, jusqu'au 2026-12-26) : impressions 182 contre 121, clics 2 contre 0.
 
@@ -17,7 +17,6 @@ Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-29 au 2026-12-26 
 
 ## À résoudre — important
 
-- 4 pages : État non reconnu : inconnu (`/archives.html`, `/guide-pedagogique.html`, `/archives/2026-12-24.html`, `/archives/2026-12-20.html`). **Action** : Inspecter la page dans Search Console. **Agent à envoyer** : seo-technical. **Mission** : Diagnostiquer et corriger la cause (canonique, blocage, redirection, adresse introuvable).
 - Éditions en français : 3 titres trop longs. **Action** : Corriger via les générateurs (voir .claude/seo-routage.md). **Mission** : Correction directe dans les générateurs (generate_seo_head.py), puis régénération et tests.
 
 ## À surveiller
@@ -27,16 +26,15 @@ Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-29 au 2026-12-26 
 ## Ce qui fonctionne
 
 - Visibilité en hausse : 182 impressions sur les 14 derniers jours contre 121 avant.
-- 28 pages principales indexées : `/`, `/actualite.html`, `/climat.html`, `/le-projet.html`, `/sources.html`, `/glossaire.html`.
-- 13 éditions indexées par Google.
-- Plan du site `/sitemap.xml` lu par Google sans erreur (235 adresses envoyées).
+- 30 pages principales indexées : `/`, `/archives.html`, `/actualite.html`, `/climat.html`, `/guide-pedagogique.html`, `/le-projet.html`.
+- 14 éditions indexées par Google.
+- Plan du site `/sitemap.xml` lu par Google sans erreur (237 adresses envoyées).
 - Plan du site `/sitemap-news.xml` lu par Google sans erreur (5 adresses envoyées).
 
 ## Ce qui ne fonctionne pas
 
 - Presque aucune visite venue de Google : 2 clics en 28 jours.
 - Découverte trop lente : 2 éditions publiées depuis plus d’une semaine ne sont pas connues de Google.
-- Pages principales non indexées : `/archives.html`, `/guide-pedagogique.html`.
 
 ## Ce que seul le propriétaire peut faire
 
@@ -134,22 +132,23 @@ Prochain contrôle : 2026-12-28.
 ## Indexation page par page
 
 - `/` : ok
-- `/archives.html` : erreur
+- `/archives.html` : ok
 - `/actualite.html` : ok
 - `/climat.html` : ok
-- `/guide-pedagogique.html` : erreur
+- `/guide-pedagogique.html` : ok
 - `/le-projet.html` : ok
 - `/sources.html` : ok
 - `/glossaire.html` : ok
+- `/archives/2026-12-29.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 0 j
 - `/archives/2026-12-28.html` : ok, publiée il y a 1 j
-- `/archives/2026-12-27.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 2 j
+- `/archives/2026-12-27.html` : ok, publiée il y a 2 j
 - `/archives/2026-12-26.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 3 j
 - `/archives/2026-12-25.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 4 j
-- `/archives/2026-12-24.html` : erreur, publiée il y a 5 j
+- `/archives/2026-12-24.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 5 j
 - `/archives/2026-12-23.html` : ok, publiée il y a 6 j
 - `/archives/2026-12-22.html` : ok, publiée il y a 7 j
 - `/archives/2026-12-21.html` : ok, publiée il y a 8 j
-- `/archives/2026-12-20.html` : erreur, publiée il y a 9 j
+- `/archives/2026-12-20.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 9 j
 - `/archives/2026-12-19.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 10 j
 - `/archives/2026-12-18.html` : ok, publiée il y a 11 j
 - `/archives/2026-12-17.html` : ok, publiée il y a 12 j
@@ -160,7 +159,6 @@ Prochain contrôle : 2026-12-28.
 - `/archives/2026-12-12.html` : ok, publiée il y a 17 j
 - `/archives/2026-12-11.html` : ok, publiée il y a 18 j
 - `/archives/2026-12-10.html` : ok, publiée il y a 19 j
-- `/archives/2026-12-09.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 20 j
 - `/dossiers/asie.html` : ok
 - `/dossiers/autres-sports.html` : ok
 - `/dossiers/budget-de-la-france.html` : ok
