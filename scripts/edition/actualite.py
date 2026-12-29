@@ -3165,17 +3165,20 @@ def rendre_fil(donnees: dict, histo_climat: dict | None = None) -> str:
     for it in semaine_affichee(donnees)[0]:            # même ordre que l'accueil et « On rembobine »
         par_jour.setdefault(date_de(it) or donnees["genere_le"], []).append(it)
     h, toutes = [], [dict(it, date=date_de(it) or j) for j, l in donnees["jours"].items() for it in l]
+    import build_html
     for jour in sorted(par_jour, reverse=True):
         cartes = [c for c in (carte_fil(it, aujourdhui, grande=(k == 0)) for k, it in enumerate(par_jour[jour])) if c]
         if cartes:
             for d in (d for d in decryptage_publication.index() if d["jour"] == jour):      # à sa place, selon son importance
                 cartes.insert(decryptage_publication.place(d, par_jour[jour], toutes), carte_maison(d))
+            if not h:                                       # téléphone : sous la nouvelle principale, comme sur l'accueil ; ordinateur : colonne de droite
+                cartes.insert(1, build_html.JEUX)
             h.append(f'<section class="fl-j" data-jour="{e(jour)}">' + entete_jour(jour, histo) + "".join(cartes) + "</section>")
     presentes = {r for x in re.findall(r' data-rub="([^"]*)"', "".join(h)) for r in x.split()}
     h.insert(0, '<main id="contenu" class="fil"><section class="hero actu-hero"><div class="wrap"><div class="fil-tete"><h1>L\'actualité</h1>'
              + choix_rubrique(presentes) + '</div></div></section>\n'
              '<div class="wrap fil-z"><p class="fil-theme" id="fil-theme" hidden>Thème : <strong></strong> <a href="actualite.html">Tout afficher</a></p><div class="fil-liste">')
-    h.append('</div><aside class="fil-fin">' + scenario_du_jour(derniere_edition(donnees["genere_le"][:10])) + "</aside></div></main>")
+    h.append('</div><aside class="fil-fin">' + scenario_du_jour(derniere_edition(donnees["genere_le"][:10])) + build_html.JEUX + "</aside></div></main>")
     h.append(source_rembobine(donnees))
     h.append(climat_pour_lecteur(donnees=donnees))
     h.append(JS_FIL)
@@ -3786,7 +3789,10 @@ JS_LECTEUR = """<script>
     if (avant && avant.focus) avant.focus();
   }
   ouvrir.addEventListener('click', ouvrirLecteur);
-  // Lien « On rembobine » de l'accueil : ouvre directement le lecteur.
+  // Sur cette page, les liens « On rembobine » ouvrent le lecteur sans recharger ; depuis l'accueil, ?rembobine=1 l'ouvre à l'arrivée.
+  document.querySelectorAll('.home-jeux a[href$="?rembobine=1"]').forEach(function (l) {
+    l.addEventListener('click', function (ev) { if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return; ev.preventDefault(); ouvrirLecteur(); });
+  });
   if (/[?&]rembobine=1/.test(location.search)) { ouvrirLecteur(); if (history.replaceState) history.replaceState(null, '', location.pathname + location.hash); }
   document.addEventListener('keydown', function (ev) {
     if (!couche || couche.hidden) return;

@@ -85,6 +85,7 @@ nav.topnav .wrap>a[aria-current]{box-shadow:inset 0 -3px var(--trait)}
 .ach-liste li:first-child .nw-fig:not(.petite) img{aspect-ratio:3/2}
 .home-jeux{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--encre);border-bottom:1px solid var(--encre);margin-top:12px}
 .home-jeux a{padding:12px 0}
+.fl-j .home-jeux{grid-template-columns:1.45fr 1fr;margin:-1px 0 2px}.fil-fin .home-jeux{display:none}
 .home-jeux a+a{border-left:1px solid var(--fin);padding-left:18px}
 .home-jeux svg{float:left;width:24px;height:24px;margin:1px 10px 0 0;color:var(--gris)}
 .home-jeux strong,.home-jeux small{display:block;margin-left:34px}
@@ -619,6 +620,8 @@ html.journal .pwa-install-btn{font:700 15px var(--police);letter-spacing:0;text-
   .fl-jour,.fil-fin h2{font-size:25px;min-height:58px;padding:12px 0 9px;display:flex;align-items:center}
   .fil-fin h2{margin-bottom:14px;font-size:22px;white-space:nowrap}
   .fil-liste{padding-bottom:44px}
+  .fl-j .home-jeux{display:none}
+  .fil-fin .home-jeux{display:grid;grid-template-columns:1fr;margin-top:28px}.fil-fin .home-jeux a{padding:13px 0}.fil-fin .home-jeux a+a{border-left:0;border-top:1px solid var(--fin);padding-left:0}
   .fl-a{padding:16px 0}
   .fl-a:has(>.nw-fig){grid-template-columns:minmax(0,1fr) 150px;column-gap:26px}
   .fl-a>.nw-fig img{aspect-ratio:3/2}
