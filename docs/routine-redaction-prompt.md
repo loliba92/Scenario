@@ -487,7 +487,7 @@ plus bas).
    puis `reponse_nette` mot pour mot (« non, à 70 % ») et ce qui va se passer, sans expliquer le calcul ni citer les autres chiffres ; puis une phrase pour la raison (`pronostic.raison`) ; puis une
    phrase qui commence par « <strong>Ce qui nous donnerait tort :</strong> » (`pronostic.contraire`). Affirmer simplement, jamais « il se pourrait »
    ou « cela dépendra ». C'est un pronostic sur les faits, jamais une opinion ni un jugement sur un camp.
-4. Signal à surveiller : événement daté et vérifiable.
+4. Signal à surveiller : événement daté et vérifiable. Le paragraphe commence par « Signal à surveiller : », puis une minuscule.
 
 **Minimum 110 mots au total sur ces 4 paragraphes** (retour utilisateur du
 15 septembre 2026 : trop léger sans cette contrainte — les éditions de
