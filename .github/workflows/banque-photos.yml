@@ -53,7 +53,7 @@ jobs:
         run: |
           git config user.name "scenario-topics-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add assets/banque data/banque-photos.json data/banque-refus.json
+          git add assets/banque data/banque-photos.json data/banque-refus.json data/banque-recherches.json
           git diff --cached --quiet && { echo "Rien de nouveau aujourd'hui."; exit 0; }
           git commit -m "[banque] photos libres du jour"
           for i in 1 2 3; do git push origin HEAD:main && exit 0; git pull --rebase origin main; done

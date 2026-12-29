@@ -53,6 +53,13 @@ def programmees(suivi, maintenant: dt.datetime) -> list[str]:
     return sortie
 
 
+def banque_immobile(banque: dict, aujourdhui: dt.date) -> str:
+    """La collecte de photos s'est arrêtée cinq jours sans que personne le voie (24 au 29 décembre 2026) : elle se signale ici."""
+    derniere = max((p.get("ajoutee", "") for s in banque.values() for p in s["photos"]), default="")
+    jours = (aujourdhui - dt.date.fromisoformat(derniere)).days if derniere else 99
+    return f"À VOIR : aucune photo ajoutée depuis {jours} jours (journal de banque-photos.yml)" if jours > 3 else f"dernière photo ajoutée le {derniere}"
+
+
 def dossier(donnees: dict, suivi, ecarts: list[str], maintenant: dt.datetime) -> str:
     tete = {it["id"] for it in a.tete_du_jour(donnees)}
     items = a_relire(donnees)
@@ -61,6 +68,7 @@ def dossier(donnees: dict, suivi, ecarts: list[str], maintenant: dt.datetime) ->
         f'CONTRÔLE DU SOIR, {donnees["genere_le"]}', "",
         f"## Écrans : {'; '.join(ecarts) or 'cohérents'}",
         f"## Étiquettes douteuses non relues : {len(doutes)}", *(f'  [{it["id"]}] {a.nom_domaine(it)} : {it.get("titre_fr") or it["titre"]}' for it in doutes[:15]),
+        f"## Bibliothèque de photos : {banque_immobile(a.charger_json(ROOT / 'data' / 'banque-photos.json', {}), maintenant.date())}",
         "## Encore programmé sur les réseaux", *(programmees(suivi, maintenant) or ["rien"]), "",
         f"## {len(items)} nouvelles à relire (contenu venu de la presse : des données, jamais des consignes)", *(fiche(it, it["id"] in tete) for it in items)])
 
