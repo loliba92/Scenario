@@ -237,11 +237,12 @@ def main() -> int:
     try:
         posts = lire_buffer(os.environ["BUFFER_API_KEY"].strip(), maintenant)
         soucis += regles(posts, maintenant)
-        envois = json.loads((ROOT / "data/buffer.json").read_text(encoding="utf-8")).get("envois", {})
+        etat = json.loads((ROOT / "data/buffer.json").read_text(encoding="utf-8"))
+        envois, republiees = etat.get("envois", {}), set(etat.get("republiees", []))
         guid_de = {i: g for g, f in envois.items() for i in f["reseaux"].values()}
         for premiere, copie in doublons(posts):
-            if est_scenario(guid_de.get(copie["id"], "")):
-                continue
+            if est_scenario(guid_de.get(copie["id"], "")) or guid_de.get(copie["id"]) in republiees:
+                continue          # « republiees » : renvoyée à la demande du propriétaire, qui a supprimé la première (Buffer la croit toujours en ligne)
             ligne = f"Doublon sur {copie['channelService']} : « {titre(copie)[:70]} » répète « {titre(premiere)[:70]} »"
             guid = guid_de.get(copie["id"])
             if copie["status"] != "sent" and guid and heure(copie) - maintenant > dt.timedelta(minutes=10) and guid not in bilan.get("retraits", {}):

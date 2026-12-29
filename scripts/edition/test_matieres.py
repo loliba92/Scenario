@@ -26,11 +26,11 @@ class Matieres(unittest.TestCase):
 
 
 class Devise(unittest.TestCase):
-    def test_devise_sur_l_accueil_et_en_pied_de_page(self):
+    def test_plus_de_devise_en_pied_de_page(self):
         from pathlib import Path
         self.assertIn('class="devise"', b.build_home_hero())
         src = (Path(b.__file__)).read_text(encoding="utf-8")
-        self.assertEqual(src.count('class="devise-footer"'), 2, "pied de page de l'accueil et des éditions")
+        self.assertNotIn('class="devise-footer"', src, "retirée des pieds de page à la demande du propriétaire (29 décembre 2026)")
 
     def test_bloc_suivre_garde_newsletter_cafe_et_notifications(self):
         # régression du 5 octobre : le bouton Newsletter avait été posé dans un autre bloc et disparaissait à la régénération

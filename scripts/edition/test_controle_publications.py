@@ -81,5 +81,26 @@ class Images(unittest.TestCase):
         self.assertIn('{"defauts"', c.QUESTION.format(titres="- a"))
 
 
+class RepublicationTest(unittest.TestCase):
+    def test_une_republication_demandee_n_est_pas_retiree(self):
+        import json
+        import tempfile
+        from unittest import mock
+        quand = lambda h: (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        texte = "Trump refuse de signer la loi sur les puces électroniques"
+        posts = [{"id": "1", "channelService": "instagram", "status": "sent", "dueAt": quand(-3), "text": texte},
+                 {"id": "2", "channelService": "instagram", "status": "scheduled", "dueAt": quand(3), "text": texte}]
+        for republiees, attendu in (([], True), (["g"], False)):
+            with tempfile.TemporaryDirectory() as d:
+                racine = Path(d)
+                (racine / "data").mkdir()
+                (racine / "data/buffer.json").write_text(json.dumps({"envois": {"g": {"quand": quand(3), "reseaux": {"instagram": "2"}}}, "republiees": republiees}))
+                with mock.patch.multiple(c, ROOT=racine, BILAN=racine / "b.json", ALERTE=racine / "a.md", A_RETIRER=racine / "r.txt",
+                                         lire_buffer=lambda *a: posts, regles=lambda *a: [], relire_images=lambda *a: []), \
+                        mock.patch.dict(c.os.environ, {"BUFFER_API_KEY": "x"}):
+                    c.main()
+                self.assertEqual((racine / "r.txt").exists(), attendu)
+
+
 if __name__ == "__main__":
     unittest.main()
