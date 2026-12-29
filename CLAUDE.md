@@ -49,6 +49,7 @@ Toute modification visuelle se vérifie à l'écran avant de la livrer, pas seul
 - Pages privées (`dashboard.html`, `seo.html`, `file-sujets.html`, `sujets-detectes.html`) : même présentation ; `assets/prive.css` complète la feuille commune pour les trois dernières.
 - `archives.html` et `glossaire.html` sont lus par la recherche et plusieurs programmes : après toute retouche de leur structure, essayer une recherche (« retraite » doit trouver des scénarios).
 - Récap de la semaine (`hebdo/`, `scripts/hebdo/generate_weekly_recap.py`) : même présentation ; chaque sujet raconté une seule fois (photo, titre, un ou deux faits, le scénario le plus probable). Les récaps d'avant le 27 décembre 2026 gardent l'ancien style.
+- Jamais de texte ni de logo de média sur une photo, sur le site comme sur les réseaux (rappel du propriétaire, 29 décembre 2026, après un gros mot sur une vignette de BFM TV) : `photos_site.py` regarde chaque photo affichée une seule fois, puis prend notre photothèque (`assets/banque`), sinon la photo d'un autre article.
 - Revue de presse : seuls les articles vérifiés (`verifie`, `source_links.article_verifie`) sont publiés.
 - Nos décryptages : sur l'accueil, une carte comme les autres ; dans L'actualité, fond doré très clair, grande photo, chapeau, « Lire le décryptage » (seul bloc teinté du site). Sur les deux pages, l'actualité la plus importante vient d'abord, puis le décryptage prend sa place selon son importance (`decryptage_publication.place`).
 

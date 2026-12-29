@@ -143,7 +143,7 @@ PROMPT_PERSONNES = ("Combien de personnes voit-on sur cette photo ? Compte toute
 
 PROMPT_TEXTE = ("Un média a-t-il AJOUTÉ du texte ou un logo sur cette photo : titre, bandeau de télévision, logo de chaîne, sous-titre, infographie, "
                 "capture d'écran, montage ? Ce qui se trouve vraiment dans la scène ne compte pas : enseigne, pancarte, maillot, panneau, écran filmé, "
-                "ni une petite signature d'agence dans un coin. "
+                "ni une petite signature d'agence dans un coin. Exception : un gros mot ou une insulte lisible, dans n'importe quelle langue, compte toujours comme du texte. "
                 "Seconde question : la scène est-elle dure (incendie, explosion, ruines, affrontement, arme pointée, blessé, corps) ? "
                 "Réponds uniquement en JSON : {\"texte\": true ou false, \"dure\": true ou false}.")
 _TEXTES: dict[str, dict] = {}       # une même photo n'est regardée qu'une fois par passage

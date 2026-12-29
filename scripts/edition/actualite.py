@@ -403,7 +403,12 @@ def est_direct(titre: str) -> bool:
 
 # Médias dont la photo ne se charge pas de façon fiable chez le lecteur (signalé par le propriétaire) : l'article reste cité,
 # la carte prend la photo d'un autre média du sujet. Ajouter un domaine ici suffit à l'écarter.
+PHOTOTHEQUE = "https://lesscenarios.fr/assets/banque/"      # nos photos libres, vérifiées avant d'entrer
 PHOTOS_ECARTEES = ("japantimes.co.jp", "investing.com")     # Investing.com : photos passe-partout sans rapport (des graines pour une frappe au Yémen, 26 décembre 2026)
+
+# Captures d'antenne : bandeaux, citations en gros, parfois un gros mot (29 décembre 2026). BFM les sert toujours entières en 1280 x 720 ; ses
+# vraies photos ont d'autres dimensions (19 images vérifiées à l'œil).
+CAPTURE_TV = re.compile(r"nextradiotv\.com/[^/]+/0x0:1280x720/", re.I)
 
 
 @functools.lru_cache(maxsize=1)
@@ -418,7 +423,7 @@ def est_francophone(source: str) -> bool:
 
 
 def image_valable(url: str) -> bool:
-    if not (url and url.startswith("https://") and len(url) < 600 and not IMAGE_GENERIQUE.search(url)):
+    if not (url and url.startswith("https://") and len(url) < 600 and not IMAGE_GENERIQUE.search(url) and not CAPTURE_TV.search(url)):
         return False
     hote = url[8:].split("/", 1)[0].lower()
     return not any(hote == d or hote.endswith("." + d) for d in PHOTOS_ECARTEES)
@@ -1877,6 +1882,8 @@ def controle_fixe(donnees: dict, journal=print) -> dict[str, int]:
                 it["liens"] = uniques
                 bilan["liens"] += len(liens) - len(uniques)
             cites = {l.get("source") for l in it.get("liens") or []} | set(it.get("medias") or [])
+            if (it.get("image") or "").startswith(PHOTOTHEQUE):      # choisie par photos_site : pas la photo d'un média
+                continue
             if it.get("image") and (not image_valable(it["image"].strip()) or (cites and it.get("image_source") and it["image_source"] not in cites)):
                 it.pop("image", None)
                 it.pop("image_source", None)
@@ -3190,19 +3197,25 @@ def rendre_fil(donnees: dict, histo_climat: dict | None = None) -> str:
 REMBOBINE_PAR_JOUR = 20        # comme MAX_JOUR du lecteur
 
 
+def fiches_affichees(donnees: dict) -> list[dict]:
+    """Les nouvelles montrées sur la page et dans « On rembobine », dans l'ordre de l'accueil, sans les redites."""
+    par_jour, retenues = {}, []
+    ordre, _, redites = semaine_affichee(donnees)     # même ordre que l'accueil et le fil ; le lecteur n'en lit pas plus de 20 par jour
+    for it in ordre:
+        j = date_de(it)
+        if it["id"] not in redites and it.get("en_clair") and par_jour.get(j, 0) < REMBOBINE_PAR_JOUR:
+            par_jour[j] = par_jour.get(j, 0) + 1
+            retenues.append(it)
+    return retenues
+
+
 def source_rembobine(donnees: dict) -> str:
     """Cartes complètes (avec résumé) que lit « On rembobine », rangées dans un <template> : invisibles sur la page,
     sans ancre (les liens #n-… arrivent sur le fil), le lecteur les clone à l'ouverture."""
     aujourdhui = date_iso(donnees["genere_le"])
     passage_de = {it["id"]: j for j, items in donnees["jours"].items() for it in items}
     rangs = _rangs_suite(donnees)
-    par_jour, retenues = {}, []
-    ordre, tete, redites = semaine_affichee(donnees)     # même ordre que l'accueil et le fil, sans les redites ; le lecteur n'en lit pas plus de 20 par jour
-    for it in ordre:
-        j = date_de(it)
-        if it["id"] not in redites and it.get("en_clair") and par_jour.get(j, 0) < REMBOBINE_PAR_JOUR:
-            par_jour[j] = par_jour.get(j, 0) + 1
-            retenues.append(it)
+    retenues, (_, tete, _) = fiches_affichees(donnees), semaine_affichee(donnees)
     maison: dict[str, list[dict]] = {}
     for d in decryptage_publication.index():
         maison.setdefault(d["jour"], []).append(d)
@@ -4213,6 +4226,8 @@ def main(argv=None) -> int:
     histo_themes, registre_themes = classer_themes(donnees, avec_modele=not args.sans_modele and not args.dry_run, ecrire=not args.dry_run)
     if not args.dry_run:
         print(f"Photos ajoutées depuis les pages des articles : {completer_images(donnees)}")
+        import photos_site
+        etape_sans_bloquer("Texte sur les photos", photos_site.controler, donnees)
         try:
             import point_focal
             print(f"Points focaux calculés : {point_focal.completer(sources_photos(donnees))}")
