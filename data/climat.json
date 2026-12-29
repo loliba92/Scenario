@@ -843,7 +843,7 @@
   "2026-12-28": {
    "score": 28,
    "etiquette": "Inquiétant",
-   "nb": 50,
+   "nb": 49,
    "cote": "off",
    "facteurs": [
     {
@@ -851,11 +851,11 @@
      "titre": "Une frappe israélienne tue le chef militaire du Hezbollah près de Beyrouth",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 8
+     "part": 9
     },
     {
      "id": "le-cameroun-sidere-apres-la-bousculade-meurtriere-lors-d-un-",
-     "titre": "Une bousculade avant un concert fait au moins 21 morts au Cameroun",
+     "titre": "Une bousculade avant un concert de rap fait au moins 21 morts au Cameroun",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 8
@@ -871,7 +871,7 @@
    "cotes": {
     "off": [
      "Une frappe israélienne tue le chef militaire du Hezbollah près de Beyrouth",
-     "Une bousculade avant un concert fait au moins 21 morts au Cameroun",
+     "Une bousculade avant un concert de rap fait au moins 21 morts au Cameroun",
      "L'Ukraine frappe la Russie avec ses propres missiles balistiques pour la première fois"
     ],
     "on": [
@@ -881,11 +881,11 @@
     ]
    },
    "sur": 10,
-   "inquietent": 30,
+   "inquietent": 29,
    "rassurent": 8,
    "temps": [
     9,
-    21,
+    20,
     12,
     8,
     0
@@ -893,28 +893,28 @@
    "variation": -1
   },
   "2026-12-29": {
-   "score": 28,
+   "score": 29,
    "etiquette": "Inquiétant",
-   "nb": 80,
+   "nb": 95,
    "cote": "off",
    "facteurs": [
     {
-     "id": "ukraine-strikes-russia-with-domestic-ballistic-missiles-for-",
-     "titre": "L'Ukraine frappe la Russie avec ses propres missiles balistiques pour la première fois",
+     "id": "palestine-le-bilan-des-morts-a-gaza-atteint-les-75-000-perso",
+     "titre": "Le bilan des morts à Gaza atteint 75 000 personnes, selon les autorités locales",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 2
     },
     {
      "id": "bombardement-de-cuba-discours-de-trump-reaction-de-macron-to",
-     "titre": "Donald Trump justifie les frappes américaines sur Cuba par la sécurité de son pays",
+     "titre": "Le Premier ministre australien ne soutient pas les frappes américaines à Cuba",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 4
     },
     {
      "id": "paracetamol-made-in-france-les-premieres-bo-tes-arriveront-d",
-     "titre": "Les premières boîtes de paracétamol produit en France arriveront en pharmacie en juillet 2027",
+     "titre": "Le paracétamol fabriqué en France arrivera en pharmacie dès juillet 2027",
      "sens": "on",
      "facteur": "avis du modèle",
      "part": 1
@@ -922,27 +922,27 @@
    ],
    "cotes": {
     "off": [
-     "L'Ukraine frappe la Russie avec ses propres missiles balistiques pour la première fois",
-     "Donald Trump justifie les frappes américaines sur Cuba par la sécurité de son pays",
-     "Des frappes russes font quatre morts en Ukraine et coupent l'électricité"
+     "Le bilan des morts à Gaza atteint 75 000 personnes, selon les autorités locales",
+     "Le Premier ministre australien ne soutient pas les frappes américaines à Cuba",
+     "Le président cubain défie Donald Trump après les frappes américaines"
     ],
     "on": [
-     "Les premières boîtes de paracétamol produit en France arriveront en pharmacie en juillet 2027",
+     "Le paracétamol fabriqué en France arrivera en pharmacie dès juillet 2027",
      "Une loi inscrit le plan d'adaptation au climat dans le code de l'environnement",
-     "Des scientifiques trouvent les nutriments qui manquent aux abeilles"
+     "La France renforce les contrôles de sécurité incendie dans les lieux de nuit"
     ]
    },
    "sur": 10,
-   "inquietent": 57,
+   "inquietent": 69,
    "rassurent": 7,
    "temps": [
-    13,
-    44,
-    16,
+    14,
+    55,
+    19,
     7,
     0
    ],
-   "variation": 0
+   "variation": 1
   }
  }
 }
