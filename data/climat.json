@@ -841,24 +841,24 @@
    "variation": 2
   },
   "2026-12-28": {
-   "score": 28,
+   "score": 27,
    "etiquette": "Inquiétant",
-   "nb": 49,
+   "nb": 48,
    "cote": "off",
    "facteurs": [
+    {
+     "id": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba",
+     "titre": "Trump défend les frappes sur La Havane et menace Cuba d'une attaque bien plus puissante en cas de riposte",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 9
+    },
     {
      "id": "hezbollah-senior-commander-killed-in-israeli-strike-armed-gr",
      "titre": "Une frappe israélienne tue le chef militaire du Hezbollah près de Beyrouth",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 9
-    },
-    {
-     "id": "le-cameroun-sidere-apres-la-bousculade-meurtriere-lors-d-un-",
-     "titre": "Une bousculade avant un concert de rap fait au moins 21 morts au Cameroun",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 8
     },
     {
      "id": "cryptographie-google-interdit-a-gemini-de-s-attaquer-au-chif",
@@ -870,9 +870,9 @@
    ],
    "cotes": {
     "off": [
+     "Trump défend les frappes sur La Havane et menace Cuba d'une attaque bien plus puissante en cas de riposte",
      "Une frappe israélienne tue le chef militaire du Hezbollah près de Beyrouth",
-     "Une bousculade avant un concert de rap fait au moins 21 morts au Cameroun",
-     "L'Ukraine frappe la Russie avec ses propres missiles balistiques pour la première fois"
+     "Une bousculade avant un concert de rap fait au moins 21 morts au Cameroun"
     ],
     "on": [
      "Google empêche ses modèles Gemini de casser le chiffrement qui protège Internet",
@@ -881,40 +881,40 @@
     ]
    },
    "sur": 10,
-   "inquietent": 29,
+   "inquietent": 28,
    "rassurent": 8,
    "temps": [
     9,
-    20,
+    19,
     12,
     8,
     0
    ],
-   "variation": -1
+   "variation": -2
   },
   "2026-12-29": {
-   "score": 29,
+   "score": 30,
    "etiquette": "Inquiétant",
-   "nb": 95,
+   "nb": 98,
    "cote": "off",
    "facteurs": [
     {
-     "id": "palestine-le-bilan-des-morts-a-gaza-atteint-les-75-000-perso",
-     "titre": "Le bilan des morts à Gaza atteint 75 000 personnes, selon les autorités locales",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 2
-    },
-    {
-     "id": "bombardement-de-cuba-discours-de-trump-reaction-de-macron-to",
-     "titre": "Le Premier ministre australien ne soutient pas les frappes américaines à Cuba",
+     "id": "le-cameroun-sidere-apres-la-bousculade-meurtriere-lors-d-un-",
+     "titre": "Une bousculade avant un concert de rap fait au moins 21 morts au Cameroun",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 4
     },
     {
+     "id": "une-nouvelle-attaque-russe-fait-trois-morts-a-zaporijjia-dan",
+     "titre": "Une attaque russe fait trois morts à Zaporijjia, dans le sud de l'Ukraine",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 3
+    },
+    {
      "id": "paracetamol-made-in-france-les-premieres-bo-tes-arriveront-d",
-     "titre": "Le paracétamol fabriqué en France arrivera en pharmacie dès juillet 2027",
+     "titre": "Le paracétamol fabriqué en France arrivera en pharmacie dès juillet",
      "sens": "on",
      "facteur": "avis du modèle",
      "part": 1
@@ -922,27 +922,27 @@
    ],
    "cotes": {
     "off": [
-     "Le bilan des morts à Gaza atteint 75 000 personnes, selon les autorités locales",
-     "Le Premier ministre australien ne soutient pas les frappes américaines à Cuba",
-     "Le président cubain défie Donald Trump après les frappes américaines"
+     "Une bousculade avant un concert de rap fait au moins 21 morts au Cameroun",
+     "Une attaque russe fait trois morts à Zaporijjia, dans le sud de l'Ukraine",
+     "Le bilan des morts à Gaza atteint 75 000 personnes, selon les autorités locales"
     ],
     "on": [
-     "Le paracétamol fabriqué en France arrivera en pharmacie dès juillet 2027",
-     "Une loi inscrit le plan d'adaptation au climat dans le code de l'environnement",
+     "Le paracétamol fabriqué en France arrivera en pharmacie dès juillet",
+     "Kyiv et Moscou annoncent un échange de 700 prisonniers de guerre cette semaine",
      "La France renforce les contrôles de sécurité incendie dans les lieux de nuit"
     ]
    },
    "sur": 10,
-   "inquietent": 69,
+   "inquietent": 68,
    "rassurent": 7,
    "temps": [
     14,
-    55,
-    19,
+    54,
+    23,
     7,
     0
    ],
-   "variation": 1
+   "variation": 3
   }
  }
 }
