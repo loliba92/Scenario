@@ -105,6 +105,15 @@
         "lemonde-20261227"
       ],
       "confiance": "haute"
+    },
+    {
+      "affirmation": "Un sondage de mi-novembre 2026 donnait 4,5 % à Teddy Riner ; un baromètre Toluna Harris Interactive de décembre lui donne 1 %.",
+      "chiffre": "1 %",
+      "date_du_chiffre": "2026-12",
+      "sources": [
+        "france24-20261115"
+      ],
+      "confiance": "haute"
     }
   ],
   "acteurs": [
@@ -123,50 +132,54 @@
       "evenement": "Premier meeting de campagne de Teddy Riner en Guadeloupe"
     },
     {
-      "date": "2027-04-10",
-      "evenement": "Premier tour de la présidentielle 2027 (date prévisionnelle)"
+      "date": "2027-03-05",
+      "evenement": "Date limite de dépôt des parrainages"
     },
     {
-      "date": "2027-05-08",
-      "evenement": "Second tour de la présidentielle 2027 (date prévisionnelle)"
+      "date": "2027-04-11",
+      "evenement": "Premier tour de la présidentielle 2027"
+    },
+    {
+      "date": "2027-04-25",
+      "evenement": "Second tour de la présidentielle 2027"
     }
   ],
   "scenarios_prospectifs": {
     "favorable": {
       "resume": "Teddy Riner relance sa campagne, rassemble les soutiens nécessaires et termine parmi les deux premiers candidats au premier tour d'avril 2027.",
       "reponse": "oui",
-      "probabilite_suggeree": 15
+      "probabilite_suggeree": 3
     },
     "stable": {
       "resume": "Teddy Riner maintient sa candidature jusqu'au premier tour d'avril 2027 mais échoue à obtenir suffisamment de voix pour accéder au second tour.",
       "reponse": "non",
-      "probabilite_suggeree": 55
+      "probabilite_suggeree": 57
     },
     "degrade": {
-      "resume": "Teddy Riner ne surmonte pas ses débuts de campagne difficiles et retire sa candidature avant le premier tour d'avril 2027.",
+      "resume": "Teddy Riner renonce, ou ne réunit pas 500 parrainages avant le 5 mars 2027 : il n'est pas candidat au premier tour.",
       "reponse": "non",
-      "probabilite_suggeree": 30
+      "probabilite_suggeree": 40
     }
   },
   "pronostic": {
     "favori": "stable",
-    "echeance": "Mai 2027",
-    "raison": "Avec un premier meeting tenu à moins de quatre mois du premier tour et des débuts jugés difficiles, le retard à combler pour atteindre le second tour reste trop important.",
-    "second": "Le retrait de sa candidature devance l'accès au second tour en raison du très court calendrier restant pour structurer sa campagne.",
+    "echeance": "25 avril 2027",
+    "raison": "Un sondage de décembre lui donne 1 % des voix, très loin des deux premières places, à moins de quatre mois du vote.",
+    "second": "Ne pas être candidat devance l'accès au second tour : il revendique une centaine de promesses de parrainage sur les 500 nécessaires.",
     "contraire": "Une adhésion électorale rapide et massive lors de ses déplacements en Guadeloupe puis sur le reste du territoire qui le hisserait parmi les deux premiers.",
     "precedents": [],
     "indecision": ""
   },
   "indicateurs_kpi": [
     {
-      "label": "Parrainages obtenus",
-      "valeur": "inconnue",
-      "tendance": "à vérifier"
+      "label": "Parrainages",
+      "valeur": "une centaine de promesses revendiquées sur 500",
+      "tendance": "non vérifié"
     },
     {
-      "label": "Intentions de vote dans les sondages",
-      "valeur": "inconnue",
-      "tendance": "à vérifier"
+      "label": "Intentions de vote",
+      "valeur": "4,5 % mi-novembre, 1 % début décembre",
+      "tendance": "baisse"
     }
   ],
   "graphique_dc_chart": {
@@ -193,14 +206,10 @@
     "list_box": null
   },
   "elements_incertains": [
-    "Nombre exact de parrainages déjà obtenus par Teddy Riner",
-    "Intentions de vote dans les sondages récents",
-    "Calendrier des prochains meetings de campagne"
+    "Nombre exact de parrainages déjà obtenus par Teddy Riner"
   ],
   "a_ne_pas_affirmer": [
-    "Teddy Riner a obtenu les 500 parrainages nécessaires",
-    "Teddy Riner a atteint un certain pourcentage d'intentions de vote",
-    "Teddy Riner se qualifiera ou ne se qualifiera pas pour le second tour"
+    "Teddy Riner a obtenu les 500 parrainages nécessaires"
   ],
   "sources": [
     {
@@ -235,6 +244,17 @@
       "domain": "politique-institutions",
       "summary": "Teddy Riner a défendu sa candidature lors de son premier meeting en Guadeloupe, les médias qualifiant ses débuts de campagne de difficiles.",
       "read_minutes": 2
+    },
+    {
+      "id": "france24-20261115",
+      "title": "Présidentielle 2027 : Teddy Riner affronte son premier sondage",
+      "source": "France 24",
+      "url": "https://www.france24.com/fr/france/20261115-pr%C3%A9sidentielle-2027-teddy-riner-cr%C3%A9dit%C3%A9-de-4-5-dans-un-sondage-david-lisnard-gagne-des-points",
+      "image": null,
+      "lang": "fr",
+      "domain": "politique-institutions",
+      "summary": "Premier sondage après sa candidature : 4,5 %.",
+      "read_minutes": 3
     }
   ],
   "revue_de_presse": [],
@@ -256,7 +276,7 @@
     }
   ],
   "recommandations_redaction": [
-    "Préciser que le nombre de parrainages et les intentions de vote restent inconnus : ne pas avancer de chiffre non vérifié.",
+    "La centaine de promesses est revendiquée par le candidat : toujours le dire ainsi.",
     "Mettre en garde contre la confusion entre notoriété sportive et capacité à fédérer un appareil électoral.",
     "Souligner que le premier meeting en Guadeloupe s'inscrit dans une logique de relance de campagne, sans pour l'instant de dynamique nationale visible."
   ]

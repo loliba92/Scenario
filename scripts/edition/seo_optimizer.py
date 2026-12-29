@@ -55,7 +55,7 @@ def generate_seo_description(
     Stratégie :
       1. Utiliser la question (accroche) si disponible
       2. Ajouter 1-2 mots-clés principaux en contexte
-      3. Terminer par domaine (ex: "Analyse et scénarios prospectifs pour 2030")
+      3. Terminer par domaine (ex: "Trois scénarios, avec leurs probabilités.")
 
     Args:
         h1: Titre H1
@@ -77,12 +77,12 @@ def generate_seo_description(
     # Ajouter contexte de domaine et horizon temporel
     domain_context = {
         "sciences": "Analyse fondée sur données scientifiques.",
-        "politique": "Analyse prospective pour 2030.",
+        "politique": "Trois scénarios, avec leurs probabilités.",
         "economie": "Analyse économique et scénarios.",
         "geopolitique": "Enjeux géopolitiques et scénarios prospectifs.",
     }
 
-    context_suffix = domain_context.get(domain, "3 scénarios prospectifs pour 2030.")
+    context_suffix = domain_context.get(domain, "Trois scénarios, avec leurs probabilités.")
 
     # Assembler description (cible 155-160)
     full_desc = f"{desc} {context_suffix}"
