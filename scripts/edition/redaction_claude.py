@@ -53,3 +53,40 @@ def ecrire(prompt: str, limite: str = LIMITE_EDITION, quoi: str = "Édition"):
     lus = sum(u.get(k) or 0 for k in ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"))
     print(f"[{quoi.lower()}] écrit par Claude, sur le forfait ({lus} jetons lus, {u.get('output_tokens') or 0} écrits)", flush=True)
     return texte, {"cost": 0, "model": "Claude (forfait)", "prompt_tokens": lus, "completion_tokens": u.get("output_tokens") or 0}
+
+
+# ---------------------------------------------------------------- titres de L'actualité
+MODELE_TITRES = "haiku"      # le modèle le plus léger, donc le moins gourmand pour le forfait (choix du propriétaire, 29 décembre 2026, dix titres comparés à ceux de Gemini)
+
+
+def pour_titres(secours, journal=print):
+    """Une fonction consigne → réponse JSON : Haiku sur le forfait, ou `secours` (Gemini, OpenRouter) dès qu'un appel est refusé ou échoue.
+    La part du forfait est lue une fois au début, puis dans chaque réponse : la réserve du propriétaire vaut aussi en cours de passage."""
+    from generate_daily_edition import InvalidModelJSON, lire_json_du_modele
+    etat = {"ouvert": bool(os.environ.get("CLAUDE_CODE_OAUTH_TOKEN", "").strip()), "part": None}
+
+    def fermer(motif: str) -> None:
+        etat["ouvert"] = False
+        journal(f"[titres] la suite par OpenRouter : {motif}")
+
+    def appel(prompt: str):
+        if etat["ouvert"]:
+            try:
+                if etat["part"] is None:
+                    etat["part"] = rc.fenetres(rc.claude("Réponds seulement : OK", rc.MODELE_SONDE, "--tools", "", delai=60))
+                if not dossier.peut_relire(*etat["part"], dt.datetime.now(dossier.PARIS))[0]:      # jamais le chiffre : le journal est public
+                    fermer("forfait à préserver")
+                    return secours(prompt)
+                evenements = rc.claude(prompt, MODELE_TITRES, "--tools", "", "--system-prompt", "Tu réponds uniquement par l'objet JSON demandé.", delai=180)
+                etat["part"] = tuple(neuf if neuf is not None else ancien for neuf, ancien in zip(rc.fenetres(evenements), etat["part"]))
+                fin = next(e for e in reversed(evenements) if e.get("type") == "result")
+                u = fin.get("usage") or {}
+                lus = sum(u.get(k) or 0 for k in ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"))
+                journal(f"[titres] écrits par Haiku, sur le forfait ({lus} jetons lus, {u.get('output_tokens') or 0} écrits)")
+                return lire_json_du_modele(str(fin.get("result") or ""))
+            except InvalidModelJSON:
+                journal("[titres] réponse de Haiku illisible : ce lot passe par OpenRouter")
+            except (RuntimeError, OSError, subprocess.TimeoutExpired) as err:
+                fermer(str(err)[:200] if isinstance(err, RuntimeError) else type(err).__name__)
+        return secours(prompt)
+    return appel

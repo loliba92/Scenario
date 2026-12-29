@@ -33,6 +33,23 @@ class T(unittest.TestCase):
                 g.ecrire_edition("p", "m", "c")
             self.assertEqual((c.call_count, secours.call_count), (1, 2))      # Claude n'est pas rappelé après un refus
 
+    def test_titres_par_haiku_puis_secours(self):
+        rep = '{"items": [{"id": "x"}]}'
+        with mock.patch.dict("os.environ", {"CLAUDE_CODE_OAUTH_TOKEN": "x"}), \
+                mock.patch.object(r.rc, "claude", side_effect=[flux(0.1), flux(0.1, rep), flux(0.1, "illisible"), flux(0.95, rep)]) as c:
+            secours = mock.Mock(return_value="gemini")
+            appel = r.pour_titres(secours, lambda *_: None)
+            self.assertEqual([appel("p") for _ in range(5)], [{"items": [{"id": "x"}]}, "gemini", {"items": [{"id": "x"}]}, "gemini", "gemini"])
+            self.assertEqual((c.call_count, c.call_args_list[1].args[1]), (4, "haiku"))      # réserve atteinte en route : plus aucun appel
+
+    def test_titres_forfait_entame_panne_ou_sans_jeton(self):
+        for jeton, effet, appels in (("x", [flux(0.95)], 1), ("x", RuntimeError("401"), 1), ("x", FileNotFoundError(), 1), ("", None, 0)):
+            lignes = []
+            with mock.patch.dict("os.environ", {"CLAUDE_CODE_OAUTH_TOKEN": jeton}), mock.patch.object(r.rc, "claude", side_effect=effet) as c:
+                appel = r.pour_titres(lambda p: "gemini", lignes.append)
+                self.assertEqual((appel("p"), appel("p"), c.call_count), ("gemini", "gemini", appels))
+            self.assertNotRegex(" ".join(lignes), r"\d+ ?%")      # journal public : jamais la part restante
+
     def test_sans_jeton(self):
         with mock.patch.dict("os.environ", {}, clear=True):
             self.assertIsNone(r.ecrire("p"))
