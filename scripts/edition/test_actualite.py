@@ -1822,6 +1822,8 @@ class AuditRembobineTest(unittest.TestCase):
 
     def test_lecteur_plafond_par_jour_et_compteur_du_jour(self):
         self.assertIn("MAX_JOUR = 20", a.JS_LECTEUR)
+        self.assertIn("(min-width:900px)", a.JS_LECTEUR)          # deux nouvelles par page sur ordinateur, une sur téléphone
+        self.assertIn(".lect .lect-pages", a.CSS_LECTEUR)
         self.assertIn("var SEUILS = [5,", a.JS_LECTEUR)
         self.assertIn("function rangJour", a.JS_LECTEUR)
         self.assertNotIn("st-simple", a.JS_LECTEUR)
