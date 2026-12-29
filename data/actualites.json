@@ -1260,11 +1260,12 @@
   "domaine_slug": "tech-numerique",
   "zone": "france",
   "date": "2026-12-29",
-  "resume": "Le ministère de l'Économie a détecté une intrusion et un vol de données sur le site de consultation du cadastre. L'ampleur des données dérobées et les conséquences pour les propriétaires ne sont pas encore connues.",
-  "source": "01net, 20 Minutes, Clubic",
+  "resume": "Des pirates sont entrés sur le site du cadastre dans la nuit du 23 au 24 décembre. Ils ont volé des comptes d'utilisateurs et des informations sur des propriétaires. Les espaces personnels d'impots.gouv.fr ne sont pas touchés, selon le fisc.",
+  "source": "20 Minutes, France Info, Le Figaro",
   "liens": [
-   "https://www.science.org/content/article/springer-nature-websites-offline-days-after-cyberattack",
-   "https://www.theverge.com/tech/1062898/springer-nature-outage-cyberattack"
+   "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/le-site-des-donnees-cadastrales-victime-d-une-cyberattaque_8347592.html",
+   "https://www.20minutes.fr/high-tech/4272483-20261228-cyberattaque-bercy-annonce-vol-donnees-service-consultation-plan-cadastral",
+   "https://www.lemonde.fr/pixels/article/2026/12/28/bercy-annonce-avoir-ete-victime-d-un-nouveau-vol-de-donnees-apres-une-intrusion-sur-son-service-de-consultation-du-plan-cadastral_6826092_4408996.html"
   ],
   "une": false,
   "importance": "haute",
@@ -1274,18 +1275,11 @@
   "scenario_statut": "veille",
   "scenario_date": null,
   "a_lire": [
-   "https://www.science.org/content/article/springer-nature-websites-offline-days-after-cyberattack",
-   "https://www.theverge.com/tech/1062898/springer-nature-outage-cyberattack",
-   "https://www.science.org/content/article/springer-nature-websites-offline-days-after-cyberattack",
-   "https://next.ink/275699/lediteur-scientifique-springer-nature-inaccessible-depuis-4-jours-apres-un-incident-cyber/",
-   "https://gizmodo.com/springer-nature-reels-from-cyberattack-with-services-still-down-days-later-2000857301",
    "https://www.lemonde.fr/pixels/article/2026/12/28/bercy-annonce-avoir-ete-victime-d-un-nouveau-vol-de-donnees-apres-une-intrusion-sur-son-service-de-consultation-du-plan-cadastral_6826092_4408996.html",
    "https://www.lefigaro.fr/secteur/high-tech/bercy-annonce-un-vol-de-donnees-apres-une-intrusion-sur-le-site-de-consultation-du-cadastre-20261228",
    "https://www.liberation.fr/societe/police-justice/le-fisc-a-nouveau-victime-dun-vol-de-donnees-20261228_5MES3ZZ2UZFLDGPINRTCS5PHPA/",
    "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/le-site-des-donnees-cadastrales-victime-d-une-cyberattaque_8347592.html#xtor=RSS-3-[lestitres]",
-   "https://www.20minutes.fr/high-tech/4272483-20261228-cyberattaque-bercy-annonce-vol-donnees-service-consultation-plan-cadastral?at_medium=display&at_campaign=149",
-   "https://www.clubic.com/actualite-645997-la-poste-mobile-victime-d-une-cyberattaque-avec-une-fuite-de-donnees-a-la-cle.html",
-   "https://www.01net.com/actualites/la-poste-mobile-une-cyberattaque-expose-les-donnees-de-ses-clients-une-vague-darnaques-sannonce.html"
+   "https://www.20minutes.fr/high-tech/4272483-20261228-cyberattaque-bercy-annonce-vol-donnees-service-consultation-plan-cadastral?at_medium=display&at_campaign=149"
   ]
  },
  {

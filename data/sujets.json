@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "b81926ac3c62ede941478070de6eb489047deb29a8dd3631146b77033881b06f"
+    "md_sha256": "46c0303a2c6a3fb94b1f5172d22a990cb3411f462cc67e68bf3e1f151dcf0b1a"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -11779,43 +11779,53 @@
         {
           "type": "sujet",
           "id": "sciences-2-7-millions-d-amendes-francaises-fuient-la",
-          "titre": "2,7 millions d'amendes françaises fuient : la cybersécurité publique peut-elle tenir ?",
-          "question": "La fuite de 2,7 millions d'amendes et de données bancaires sur le portail Amendes.gouv.fr va-t-elle entraîner une refonte de la sécurité des sites publics français d'ici 2027 ?",
+          "titre": "Impôts, amendes, cadastre piratés : l'État va-t-il mieux protéger vos données ?",
+          "question": "Le fisc prouvera-t-il à la Cnil, d'ici le 30 septembre 2027, qu'il protège correctement les données des contribuables ?",
           "tag": "Sciences",
           "statut": "a_traiter",
           "validation": "valide",
-          "contexte": "Le 24 décembre 2026, un pirate a publié sur un forum cybercriminel une base de données de 2,7 millions d'amendes issues du site Amendes.gouv.fr, représentant 21 ans de contraventions et des données bancaires partiellement masquées. Les fichiers pèsent 6,3 gigaoctets. Le portail officiel de paiement des contraventions est géré par l'État français.",
-          "rationnel": "La question : la fuite de 2,7 millions d'amendes et de données bancaires sur le portail Amendes.gouv.fr va-t-elle entraîner une refonte de la sécurité des sites publics français d'ici 2027 ? L'issue est ouverte car le gouvernement peut soit renforcer massivement la cybersécurité (scénario favorable), soit adopter des mesures partielles insuffisantes (stable), soit subir d'autres fuites et une perte de confiance (dégradé). L'enjeu pour un lecteur français est la protection de ses données personnelles et bancaires face aux cyberattaques.",
+          "contexte": "En quelques mois, trois services de l'État ont été piratés. À l'été 2026, des pirates ont volé au fisc les données de plus d'un million de particuliers et de professionnels : nom, adresse, revenu, biens immobiliers. Le 24 décembre 2026, un pirate a publié les données de 2,7 millions d'amendes du site amendes.gouv.fr ; selon le ministère de l'Intérieur, la fuite viendrait d'un prestataire et ne contient que des références, des montants et des numéros de carte bancaire incomplets. La même nuit, le site du cadastre, qui recense les propriétés, a été piraté à son tour : des comptes d'utilisateurs et des informations sur des propriétaires ont été volés. Le 10 décembre 2026, avant ces deux dernières attaques, la Cnil, l'autorité qui protège les données personnelles, avait donné six mois au fisc pour corriger de nombreux manquements.",
+          "rationnel": "La question : le fisc prouvera-t-il à la Cnil, d'ici le 30 septembre 2027, qu'il protège correctement les données des contribuables ? Oui si la Cnil annonce qu'elle clôt la procédure : le fisc dit avoir déjà pris plusieurs des mesures demandées. Non si le délai de six mois passe sans feu vert, ou si la Cnil engage une sanction : l'attaque du cadastre, survenue deux semaines après l'avertissement, montre que des failles demeurent. Pour les lecteurs, l'enjeu est concret : avec un nom, une adresse et un bien immobilier, un escroc peut se faire passer pour l'administration de façon crédible.",
           "angle": null,
-          "a_verifier": "Vérifier la date exacte de la publication, le nombre exact de données bancaires exposées, et les mesures déjà annoncées par le gouvernement.",
+          "a_verifier": "Date exacte de fin du délai (décision Cnil MED-2026-199 du 26 novembre 2026, six mois) ; nombre de personnes touchées par le vol du cadastre ; réouverture d'amendes.gouv.fr et délai de tolérance pour payer ; mesures annoncées par Bercy. Ne pas écrire que les données bancaires des amendes suffisent à payer : le ministère dit le contraire.",
           "mots_cles": [
-            "Amendes.gouv.fr",
-            "fuite de données",
-            "2,7 millions",
-            "cybersécurité",
-            "données bancaires",
-            "piratage",
-            "France",
-            "2026"
+            "Cnil mise en demeure DGFiP six mois",
+            "cadastre.gouv.fr vol de données",
+            "amendes.gouv.fr ANTAI 2,7 millions",
+            "e-contacts DGFiP piratage",
+            "Bercy cyberattaque décembre 2026",
+            "MED-2026-199",
+            "double authentification impôts"
           ],
           "scenarios": {
-            "favorable": "Le gouvernement annonce un plan d'urgence de cybersécurité pour tous les sites publics, avec audit et chiffrement renforcé, rétablissant la confiance d'ici fin 2027.",
-            "stable": "Des correctifs ciblés sont appliqués sur Amendes.gouv.fr, mais d'autres sites publics restent vulnérables, sans refonte globale.",
-            "degrade": "De nouvelles fuites sur d'autres portails publics surviennent dans les mois suivants, entraînant une défiance massive des citoyens et des sanctions européennes."
+            "favorable": "Le fisc corrige ses failles dans les six mois et la Cnil annonce publiquement, avant le 30 septembre 2027, qu'elle clôt la procédure.",
+            "stable": "Une partie des mesures est en place, mais la Cnil n'a ni clos la procédure ni engagé de sanction au 30 septembre 2027.",
+            "degrade": "Un nouveau vol de données touche le fisc ou les délais ne sont pas tenus : la présidente de la Cnil saisit la formation chargée des sanctions."
           },
-          "echeance": null,
+          "echeance": {
+            "date": "2027-09-30",
+            "raison": "Le délai de six mois donné par la Cnil au fisc s'achève à la fin du printemps 2027 ; la Cnil doit ensuite vérifier et annoncer sa décision."
+          },
           "sources": [
             {
-              "titre": "Le Monde Informatique — Amendes.gouv.fr : un pirate revendique la fuite de 2,7 millions d'amendes et de données bancaires",
-              "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/amendes-gouv-fr-un-pirate-revendique-la-fuite-de-2-7-millions-d-amendes-et-de-donnees-bancaires"
+              "titre": "Cnil — Mise en demeure de la DGFiP",
+              "url": "https://www.cnil.fr/fr/mise-en-demeure-dgfip"
             },
             {
-              "titre": "Frandroid — Un cadeau de Noël pour les escrocs : 2,7 millions d’amendes françaises et des données bancaires publiées sur un forum pirate",
-              "url": "https://www.frandroid.com/culture-tech/securite-applications/3377575_un-cadeau-de-noel-pour-les-escrocs-27-millions-damendes-francaises-et-des-donnees-bancaires-publiees-sur-un-forum-pirate"
+              "titre": "Next — Vol de données : la CNIL met en demeure la DGFIP pour ses « nombreux manquements »",
+              "url": "https://next.ink/273425/vol-de-donnees-la-cnil-met-en-demeure-la-dgfip-pour-ses-nombreux-manquements/"
+            },
+            {
+              "titre": "France Info — Le site des données cadastrales victime d'une cyberattaque",
+              "url": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/le-site-des-donnees-cadastrales-victime-d-une-cyberattaque_8347592.html"
+            },
+            {
+              "titre": "ICI — Un « délai de tolérance » pour le paiement des amendes en ligne",
+              "url": "https://ici.fr/infos/faits-divers-justice/un-delai-de-tolerance-mis-en-place-pour-le-paiement-des-amendes-en-ligne-apres-une-possible-cyberattaque-du-site-dedie-6083795"
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-25 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Frandroid, Le Monde Informatique. Pays : FR. Registre de veille : sciences. Score de priorité 46/100 (rang 1015). Titre d'origine : « Un cadeau de Noël pour les escrocs : 2,7 millions d’amendes françaises et des données bancaires publiées sur un forum pirate ». Articles de départ : https://www.lemondeinformatique.fr/cybersecurite-conformite/amendes-gouv-fr-un-pirate-revendique-la-fuite-de-2-7-millions-d-amendes-et-de-donnees-bancaires | https://www.frandroid.com/culture-tech/securite-applications/3377575_un-cadeau-de-noel-pour-les-escrocs-27-millions-damendes-francaises-et-des-donnees-bancaires-publiees-sur-un-forum-pirate. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-25 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Frandroid, Le Monde Informatique. Pays : FR. Registre de veille : sciences. Score de priorité 46/100 (rang 1015). Titre d'origine : « Un cadeau de Noël pour les escrocs : 2,7 millions d’amendes françaises et des données bancaires publiées sur un forum pirate ». Articles de départ : https://www.lemondeinformatique.fr/cybersecurite-conformite/amendes-gouv-fr-un-pirate-revendique-la-fuite-de-2-7-millions-d-amendes-et-de-donnees-bancaires | https://www.frandroid.com/culture-tech/securite-applications/3377575_un-cadeau-de-noel-pour-les-escrocs-27-millions-damendes-francaises-et-des-donnees-bancaires-publiees-sur-un-forum-pirate. Les faits restent à recouper avant rédaction (champ « à vérifier »). Réécrit le 29 décembre 2026 à la demande du propriétaire (titre incompréhensible), faits vérifiés à la source.",
           "donnees": null,
           "ajoute_le": "2026-12-25",
           "publie_le": null,

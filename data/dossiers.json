@@ -9925,6 +9925,25 @@
   "Cybersécurité": {
    "entrees": [
     {
+     "id": "bercy-annonce-un-vol-de-donnees-apres-une-intrusion-sur-le-s",
+     "date": "2026-12-29",
+     "titre": "Bercy annonce un vol de données après une intrusion sur le site du cadastre",
+     "en_clair": "Des pirates sont entrés sur le site du cadastre dans la nuit du 23 au 24 décembre. Ils ont volé des comptes d'utilisateurs et des informations sur des propriétaires. Les espaces personnels d'impots.gouv.fr ne sont pas touchés, selon le fisc.",
+     "liens": [
+      {
+       "source": "France Info",
+       "url": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/le-site-des-donnees-cadastrales-victime-d-une-cyberattaque_8347592.html"
+      },
+      {
+       "source": "20 Minutes",
+       "url": "https://www.20minutes.fr/high-tech/4272483-20261228-cyberattaque-bercy-annonce-vol-donnees-service-consultation-plan-cadastral"
+      }
+     ],
+     "medias": 5,
+     "note": 2,
+     "edition": null
+    },
+    {
      "id": "cryptographie-google-interdit-a-gemini-de-s-attaquer-au-chif",
      "date": "2026-12-28",
      "titre": "Google empêche ses modèles Gemini de casser le chiffrement qui protège Internet",
