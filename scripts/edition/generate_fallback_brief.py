@@ -515,6 +515,14 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--date", required=True, help="date du brief à produire, AAAA-MM-JJ")
     parser.add_argument("--model", default=None, help="modèle OpenRouter (défaut : FALLBACK_MODEL/variable OPENROUTER_MODEL)")
+    parser.add_argument("--timeout", type=int, default=480, help="délai max de l'appel OpenRouter, en secondes (défaut 480 — plusieurs recherches web côté serveur peuvent prendre du temps)")
+    parser.add_argument(
+        "--slug", default=None,
+        help="Écrit vers editorial-briefs/{date}-{slug}.json au lieu de editorial-briefs/{date}.json — "
+             "pour préparer une édition SUPPLÉMENTAIRE le même jour (voir generate_post_edition.py --slug, "
+             "chantier multi-éditions/jour du 28 septembre 2026) sans écraser le brief déjà utilisé par "
+             "l'édition IA du jour. Minuscules/chiffres/tirets uniquement.",
+    )
     args = parser.parse_args()
 
     if args.slug and not re.fullmatch(r"[a-z0-9-]+", args.slug):

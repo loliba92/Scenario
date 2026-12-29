@@ -137,6 +137,10 @@ jobs:
           python3 -m pyflakes $(git ls-files 'scripts/*.py') > /tmp/noms.txt || true
           ! grep "undefined name" /tmp/noms.txt
 
+      # Une option retirée d'un programme encore appelé avec bloque la publication (29 décembre 2026 : édition du lendemain non préparée).
+      - name: Les options passées aux programmes existent
+        run: python3 -m unittest discover -s scripts/edition -p "test_options.py" -v
+
       - name: Tests du format court des dates (cartes)
         run: python3 -m unittest discover -s scripts/edition -p "test_dates.py" -v
 
