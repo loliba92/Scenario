@@ -17,8 +17,8 @@ def fiche(nom, **k):
 class Enrichir(unittest.TestCase):
     def test_le_fichier_ne_nomme_que_la_personne(self):
         oui = ["Emmanuel Macron February 2025 (cropped).jpg", "Macron au Salon de l'agriculture.jpg"]
-        non = ["Emmanuel Macron, Xi Jinping.jpg", "Macron and Merz.jpg", "Protest against Macron.jpg", "Isaac Herzog 2025.jpg", "Signature of Macron.jpg", "Macron banner on a building.jpg"]
-        self.assertEqual([x.nom_seul(f, "Emmanuel Macron") for f in oui + non], [True] * 2 + [False] * 6)
+        non = ["Emmanuel Macron, Xi Jinping.jpg", "Macron and Merz.jpg", "Protest against Macron.jpg", "Isaac Herzog 2025.jpg", "Signature of Macron.jpg", "Macron banner on a building.jpg", "Macron coin reverse.jpg"]
+        self.assertEqual([x.nom_seul(f, "Emmanuel Macron") for f in oui + non], [True] * 2 + [False] * 7)
 
     def test_plus_on_est_cite_plus_on_a_de_photos(self):
         self.assertEqual([x.droit(n) for n in (0, 4, 11, 44)], [2, 2, 4, 8])
