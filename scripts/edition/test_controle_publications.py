@@ -47,6 +47,15 @@ class Regles(unittest.TestCase):
             self.assertTrue(any(mot in s for s in c.regles(meteo + [p], SOIR)), mot)
 
 
+    def test_une_matinee_sans_nouvelle_sur_threads_est_signalee(self):
+        import datetime as dt
+        midi = dt.datetime(2026, 12, 24, 12, 20, tzinfo=dt.timezone.utc)
+        scenario = post("Le scénario du jour, une question", "threads", quand="2026-12-24T08:00:00Z")
+        nouvelle = post("Une nouvelle importante du matin", "threads", quand="2026-12-24T09:00:00Z")
+        self.assertTrue(any("Aucune nouvelle sur Threads" in s for s in c.regles([scenario], midi)))
+        self.assertFalse(any("Aucune nouvelle sur Threads" in s for s in c.regles([scenario, nouvelle], midi)))
+
+
 class Images(unittest.TestCase):
     def test_format_et_image_vide(self):
         from PIL import Image

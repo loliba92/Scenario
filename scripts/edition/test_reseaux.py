@@ -279,6 +279,26 @@ class FluxTest(unittest.TestCase):
         etat = {"a.jpg": self._publie("2026-12-14", "Gadi Eisenkot va lancer une commission d'enquête sur le 7-Octobre")}
         self.assertEqual([it["id"] for it in r.candidates(self.donnees, etat)], ["autre"])
 
+    def test_une_seule_regle_le_modele_dit_ce_qui_est_un_fait_nouveau(self):
+        """29 décembre 2026 : la comparaison de mots bloquait la rupture entre Cuba et les États-Unis ; le modèle lit les textes et décide."""
+        self.donnees["genere_le"] = "2026-12-14"
+        self.donnees["jours"]["2026-12-12"] = [item("reaction", "Le Royaume-Uni refuse de soutenir les frappes américaines sur Cuba", n=5),
+                                               item("rupture", "Cuba rompt ses relations avec les États-Unis après les frappes", n=4),
+                                               item("seisme", "Un séisme fait des dizaines de morts en Chine", n=4)]
+        etat = {"a.jpg": self._publie("2026-12-14", "Les États-Unis mènent des frappes sur Cuba")}
+        lus = []
+        def appel(prompt):
+            lus.append(prompt)
+            num = {t: int(l.split(".")[0]) for l in prompt.split("CANDIDATES")[-1].splitlines() for t in ("Royaume", "rompt", "séisme") if t in l}
+            return {"avis": [{"n": num["Royaume"], "avis": "repetition"}, {"n": num["rompt"], "avis": "nouveau"}, {"n": num["séisme"], "avis": "nouveau"}],
+                    "ordre": [num["séisme"], num["rompt"]]}
+        self.assertEqual([it["id"] for it in r.candidates(self.donnees, etat, appel)], ["seisme", "rupture"])
+        self.assertIn("Les États-Unis mènent des frappes sur Cuba", lus[0])
+
+        def panne(prompt):
+            raise OSError("service indisponible")
+        self.assertEqual([it["id"] for it in r.candidates(self.donnees, etat, panne)], ["seisme"])      # secours : les réseaux ne s'arrêtent pas
+
     def test_un_sujet_publie_il_y_a_plus_de_trois_jours_peut_revenir(self):
         self.donnees["genere_le"] = "2026-12-14"
         self.donnees["jours"]["2026-12-12"] = [item("nouvelle", "Israël : le nouveau Premier ministre Eisenkot approuve une commission d'enquête sur le 7 Octobre", n=4)]
