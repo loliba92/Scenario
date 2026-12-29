@@ -86,10 +86,12 @@ jobs:
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}      # Claude écrit l'article sur le forfait ; à défaut OpenRouter (redaction_claude.py)
         run: |
           git config user.name "scenario-topics-bot"
           git config user.email "actions@users.noreply.github.com"
           git fetch origin main && git reset --hard origin/main
+          [ "$(TZ=Europe/Paris date +%-H)" -lt 11 ] || npm install -g --silent @anthropic-ai/claude-code@2.1.358 || echo "::warning::Claude Code non installé, OpenRouter écrira"
           python3 scripts/edition/decryptage.py --auto || echo "Décryptage : le script s'est arrêté (voir ci-dessus)."
           rm -rf /tmp/dc && mkdir /tmp/dc
           for f in decryptages assets/decryptage data/decryptages.json data/decryptage.json; do
