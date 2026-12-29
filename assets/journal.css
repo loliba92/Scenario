@@ -472,8 +472,8 @@ footer .caveat{color:var(--gris);font-size:14px;margin-bottom:8px}
 .enjeu-lead{font-weight:800;font-stretch:75%;font-size:25px;line-height:1.12;margin-bottom:9px;text-wrap:pretty}
 .ed .dek{font-size:inherit;color:inherit;margin:15px 0 0;max-width:none}
 .ed .dek-titre{font-size:22px;line-height:1.15;margin:26px 0 0}.ed .dek-titre+.dek{margin-top:7px}
-.ed-faits>.wrap{padding-top:20px;padding-bottom:18px}.ed-texte{display:flex;flex-direction:column}.ed-texte>*{order:var(--o)}.note{margin:22px 0}.note>.comprendre-box{margin:0}.note h2{border-top:1px solid var(--encre);padding:13px 0 6px;font-size:23px!important}
-.comprendre-box{border-top:1px solid var(--trait);border-bottom:1px solid var(--trait);padding:12px 0 13px;margin:20px 0}
+.ed-faits>.wrap{padding-top:20px;padding-bottom:18px}.ed-texte{display:flex;flex-direction:column}.ed-texte>*{order:var(--o)}.note{margin:22px 0}.note>.comprendre-box{margin:0 -20px}.note h2{border-top:1px solid var(--encre);padding:13px 0 6px;font-size:23px!important}
+.comprendre-box{background:color-mix(in srgb,var(--trait) 13%,var(--fond));border-top:3px solid var(--trait);padding:13px 20px 16px;margin:24px -20px}
 .comprendre-label{color:var(--ocre);font-weight:700;font-size:15px}.comprendre-lead{font-weight:700;margin:2px 0 4px}
 .lex-ref{color:var(--ocre);font-weight:700;padding:0 2px}
 .ed-cote h2{border-top:1px solid var(--encre);padding:14px 0 6px;font-size:23px!important}.ed-cote{margin-top:26px}
