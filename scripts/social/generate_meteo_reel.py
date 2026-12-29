@@ -3,7 +3,7 @@
 
 Mêmes chiffres et mêmes titres que les images météo (generate_meteo_pub.contenu). Aucun modèle, aucun coût : une page HTML est
 photographiée image par image par Chromium, puis assemblée par ffmpeg avec la musique de Scénario. Les changements d'image et
-les battements tombent sur le rythme du morceau (125 battements par minute).
+les battements tombent sur le rythme du morceau (128 battements par minute).
 
 Usage : python3 scripts/social/generate_meteo_reel.py <dossier de sortie>    → reel.mp4, reel.json (texte et date), planche.jpg
 """
@@ -30,8 +30,8 @@ import reseaux  # noqa: E402
 from _chromium import chromium_launch_kwargs  # noqa: E402
 
 FPS = 30
-TEMPS = .48                       # un battement de la musique, en secondes
-MUSIQUE = ROOT / "assets" / "social" / "musique-reel.mp3"      # commence pile sur un battement
+TEMPS = 60 / 128                  # un battement de la musique, en secondes
+MUSIQUE = ROOT / "assets" / "social" / "musique-reel.mp3"      # 62 battements : six cartes. Morceau choisi par le propriétaire (29 décembre 2026)
 CARTE, FIN = 8, 6                 # durée d'une carte et de la fin, en battements (3,8 s : le temps de lire)
 
 
@@ -217,9 +217,10 @@ def main(sortie: Path) -> int:
         total = round(temps[-1] * FPS)
         with ProcessPoolExecutor(4) as fils:
             list(fils.map(_images, [(dossier, k, total) for k in range(4)]))
+        debut = max(0, CARTE * (CARTES - len(cartes)) * TEMPS)      # moins de cartes : l'introduction est raccourcie, l'accord final reste sur le dernier écran
         son = f"loudnorm=I=-14:TP=-1.5,afade=t=in:d=0.05,afade=t=out:st={temps[-1] - .5:.2f}:d=0.5"
         ff = ["ffmpeg", "-y", "-loglevel", "error"]
-        subprocess.run(ff + ["-framerate", str(FPS), "-i", str(dossier / "%04d.jpg"), "-i", str(MUSIQUE), "-t", str(temps[-1]),
+        subprocess.run(ff + ["-framerate", str(FPS), "-i", str(dossier / "%04d.jpg"), "-ss", f"{debut:.3f}", "-i", str(MUSIQUE), "-t", str(temps[-1]),
                              "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p", "-af", son, "-ar", "48000", "-c:a", "aac",
                              "-b:a", "192k", "-movflags", "+faststart", str(sortie / "reel.mp4")], check=True)
         # Planche de contrôle : chaque écran juste avant qu'il change.
