@@ -3,8 +3,9 @@
 
 1. Les personnalités les plus citées dans les titres des derniers jours sont servies d'abord ; plus une personne est citée, plus elle a
    droit à des photos (2 au moins, 8 au plus).
-2. Une personne citée souvent et absente de la banque y entre, si Wikipédia et Wikidata confirment qu'il s'agit d'une personne vivante.
-3. Les photos viennent des articles de Wikipédia sur la personne : des rédacteurs les ont déjà choisies et vérifiées.
+2. Une personne citée souvent et absente de la banque y entre, si Wikipédia confirme qu'il s'agit d'une personne vivante.
+3. Les photos viennent des articles de Wikipédia sur la personne, puis de sa catégorie sur Wikimedia Commons.
+4. Une personne pour qui rien n'a été trouvé n'est recherchée à nouveau qu'une semaine plus tard (data/banque-recherches.json) : les autres ont leur tour.
 
 Une photo n'entre que si tout est vrai : licence libre, nom de la personne (et d'elle seule) dans le nom du fichier, un seul visage visible,
 moins de quatre ans, 700 px de large au moins, rien qui dégrade la personne. Au moindre doute, elle est laissée de côté.
@@ -35,6 +36,7 @@ import point_focal
 
 ACTUALITE = b.ROOT / "data" / "actualite.json"
 REFUS = b.ROOT / "data" / "banque-refus.json"
+RECHERCHES = b.ROOT / "data" / "banque-recherches.json"      # nom → jour à partir duquel on le recherche à nouveau
 UA = "NewsImageLookup/1.0 (low volume)"
 THEMES = b.ROOT / "data" / "banque-themes.json"
 THEMES_PAR_JOUR, PHOTOS_PAR_THEME, AGE_MAX_THEME = 6, 5, 15
@@ -46,8 +48,9 @@ QUESTION_THEME = ("Un média veut une photo passe-partout pour illustrer n'impor
                   "reconnaît pas, un visage est reconnaissable, une personne est au premier plan, une arme, un accident, une guerre, une fête ou un "
                   "événement précis est visible, une marque sans rapport domine, "
                   "l'image est sombre, démodée, touristique au point d'être déplacée, ou retouchée à l'excès. Réponds en JSON : {{\"convient\": true ou false, \"raison\": \"…\"}}.")
-PAR_JOUR, SUJETS_PAR_JOUR, NOUVEAUX_PAR_JOUR = 8, 6, 3
-MAX_PAR_SUJET, CITATIONS_NOUVEAU, LARGEUR_MIN, AGE_MAX_ANS = 8, 4, 700, 4
+PAR_JOUR, SUJETS_PAR_JOUR, NOUVEAUX_PAR_JOUR = 8, 6, 6
+MAX_PAR_SUJET, CITATIONS_NOUVEAU, LARGEUR_MIN, AGE_MAX_ANS = 8, 3, 700, 4
+PAUSE_VAINE, PAUSE_PAS_UNE_PERSONNE = 7, 30        # jours avant de rechercher à nouveau un nom qui n'a rien donné : les suivants ont leur tour
 MODELE_THEME = os.environ.get("OPENROUTER_MODEL_THEME", "google/gemini-3.7-flash")
 WIKIS = ("fr", "en")
 LICENCE = re.compile(r"^(public domain|pdm|cc0|cc by(-sa)? \d)", re.I)
@@ -96,27 +99,36 @@ def droit(citations: int) -> int:
     return min(MAX_PAR_SUJET, 2 + citations // 5)
 
 
-def a_servir(titres: list[str], banque: dict) -> list[tuple[str, int]]:
+def en_pause(nom: str, recherches: dict) -> bool:
+    return recherches.get(nom, "") > dt.date.today().isoformat()
+
+
+def mettre_en_pause(nom: str, recherches: dict, jours: int) -> None:
+    recherches[nom] = (dt.date.today() + dt.timedelta(days=jours)).isoformat()
+
+
+def a_servir(titres: list[str], banque: dict, recherches: dict | None = None) -> list[tuple[str, int]]:
     """Les personnes de la banque à qui il manque des photos, les plus citées d'abord."""
     citations = collections.Counter(b.sujet_de(t, banque) for t in titres)
-    manque = [(nom, citations[nom]) for nom, s in banque.items() if s["type"] == "personne" and len(s["photos"]) < droit(citations[nom])]
+    manque = [(nom, citations[nom]) for nom, s in banque.items() if s["type"] == "personne" and len(s["photos"]) < droit(citations[nom])
+              and (s.get("a_prendre") or not en_pause(nom, recherches or {}))]
     return sorted(manque, key=lambda x: -x[1])[:SUJETS_PAR_JOUR]
 
 
-def nouveaux_noms(titres: list[str], banque: dict) -> list[str]:
+def nouveaux_noms(titres: list[str], banque: dict, recherches: dict | None = None) -> list[str]:
     connus = {sans_accents(n) for n in banque}
     vus = collections.Counter(n for t in titres if not b.sujet_de(t, banque) for n in {m.group(0) for m in NOM.finditer(t)})
-    return [n for n, k in vus.most_common(12) if k >= CITATIONS_NOUVEAU and sans_accents(n) not in connus][:NOUVEAUX_PAR_JOUR]
+    return [n for n, k in vus.most_common() if k >= CITATIONS_NOUVEAU and sans_accents(n) not in connus and not re.match(r"(La|Le|Les|Des|Un|Une) ", n)
+            and not en_pause(n, recherches or {})][:NOUVEAUX_PAR_JOUR]
 
 
 def personne_vivante(nom: str, interroger=appel) -> bool:
-    page = (interroger("fr.wikipedia.org", {"action": "query", "titles": nom, "redirects": 1, "prop": "pageprops"}).get("query") or {}).get("pages") or [{}]
-    ident = (page[0].get("pageprops") or {}).get("wikibase_item")
-    if not ident or sans_accents(page[0].get("title", "")) != sans_accents(nom):        # renvoi vers une autre page : pas sûr
+    """Wikipédia range chaque biographie dans « Naissance en… », et « Décès en… » le cas échéant. (Wikidata, interrogé avant, était saturé un jour sur deux.)"""
+    page = ((interroger("fr.wikipedia.org", {"action": "query", "titles": nom, "redirects": 1, "prop": "categories", "cllimit": 500}).get("query") or {}).get("pages") or [{}])[0]
+    if sans_accents(page.get("title", "")) != sans_accents(nom):        # renvoi vers une autre page : pas sûr
         return False
-    fiche = ((interroger("www.wikidata.org", {"action": "wbgetentities", "ids": ident, "props": "claims"}).get("entities") or {}).get(ident) or {}).get("claims") or {}
-    nature = {(c["mainsnak"].get("datavalue") or {}).get("value", {}).get("id") for c in fiche.get("P31", [])}
-    return "Q5" in nature and "P570" not in fiche         # un être humain, sans date de décès
+    categories = [c["title"].split(":", 1)[-1] for c in page.get("categories", [])]
+    return any(c.startswith("Naissance ") for c in categories) and not any(c.startswith(("Décès ", "Mort ")) for c in categories)
 
 
 def nom_seul(fichier: str, nom: str) -> bool:
@@ -131,7 +143,7 @@ def nom_seul(fichier: str, nom: str) -> bool:
 
 
 def candidates(nom: str, interroger=appel) -> list[str]:
-    """Les photos des articles de Wikipédia sur la personne qui portent son seul nom."""
+    """Les photos des articles de Wikipédia sur la personne, puis de sa catégorie sur Commons, qui portent son seul nom."""
     fichiers: dict[str, None] = {}
     titre_en = nom
     for wiki in WIKIS:
@@ -141,6 +153,9 @@ def candidates(nom: str, interroger=appel) -> list[str]:
             if wiki == "fr" and page.get("langlinks"):
                 titre_en = page["langlinks"][0]["title"]
             fichiers.update(dict.fromkeys(i["title"].split(":", 1)[1] for i in page.get("images", [])))
+    rep = interroger("commons.wikimedia.org", {"action": "query", "list": "categorymembers", "cmtype": "file", "cmlimit": 200, "cmsort": "timestamp", "cmdir": "desc",
+                                               "cmtitle": f"Category:{titre_en}"})
+    fichiers.update(dict.fromkeys(i["title"].split(":", 1)[1] for i in (rep.get("query") or {}).get("categorymembers") or []))
     return [f for f in fichiers if re.search(r"\.jpe?g$", f, re.I) and nom_seul(f, nom)]
 
 
@@ -311,18 +326,41 @@ def ajouter(banque: dict, nom: str, f: dict, octets: bytes, dossier: Path) -> bo
     return True
 
 
-def enrichir(banque: dict, refus: dict, titres: list[str], dossier: Path, ajoutees: list[str], interroger=appel, lire_image=telecharger) -> None:
-    for nom in nouveaux_noms(titres, banque):
-        if personne_vivante(nom, interroger):
+def enrichir(banque: dict, refus: dict, titres: list[str], dossier: Path, ajoutees: list[str], interroger=appel, lire_image=telecharger,
+             recherches: dict | None = None) -> None:
+    """Un site occupé pour une personne n'arrête plus la journée : on passe à la suivante, et l'on renonce après trois refus de suite."""
+    recherches = {} if recherches is None else recherches
+    echecs = 0
+    for nom in nouveaux_noms(titres, banque, recherches):
+        try:
+            vivante, echecs = personne_vivante(nom, interroger), 0
+        except Sature as err:
+            print(f"{nom} : pas de réponse ({err})")
+            echecs += 1
+            if echecs == 3:
+                raise
+            continue
+        if vivante:
             print(f"Nouveau sujet : {nom}")
             banque[nom] = {"type": "personne", "mots": [nom], "photos": []}
+        else:
+            mettre_en_pause(nom, recherches, PAUSE_PAS_UNE_PERSONNE)
     connues = {urllib.parse.unquote(p["origine"]) for s in banque.values() for p in s["photos"]}
-    for nom, citations in a_servir(titres, banque):
+    servis, echecs = a_servir(titres, banque, recherches), 0
+    for nom, citations in servis:
         place = droit(citations) - len(banque[nom]["photos"])
         retenues = banque[nom].get("a_prendre", [])           # photos déjà choisies à l'œil : elles passent en premier
-        trouvees = fiches([x for x in dict.fromkeys(retenues + candidates(nom, interroger)) if x not in refus], interroger)
+        try:
+            trouvees, echecs = fiches([x for x in dict.fromkeys(retenues + candidates(nom, interroger)) if x not in refus], interroger), 0
+        except Sature as err:
+            print(f"{nom} : pas de réponse ({err})")
+            echecs += 1
+            if echecs == min(3, len(servis)):
+                raise
+            continue
         trouvees.sort(key=lambda f: f["nom"] not in retenues)
         print(f"{nom} : {citations} citations, {place} place(s), {len(trouvees)} photo(s) à examiner")
+        avant, non_lues = len(ajoutees), 0
         for f in trouvees:
             if len(ajoutees) >= PAR_JOUR or place <= 0:
                 break
@@ -332,6 +370,7 @@ def enrichir(banque: dict, refus: dict, titres: list[str], dossier: Path, ajoute
                 bonne = ajouter(banque, nom, f, lire_image(f["image"]), dossier)
             except Exception as err:  # noqa: BLE001 — image non servie : on réessaiera demain
                 print(f"  photo non lue ({type(err).__name__}) : {f['nom'][:70]}")
+                non_lues += 1
                 continue
             if bonne:
                 ajoutees.append(f["nom"])
@@ -341,19 +380,21 @@ def enrichir(banque: dict, refus: dict, titres: list[str], dossier: Path, ajoute
                 print(f"  + {f['nom'][:80]} · {credit(f)}")
             else:
                 refus[f["nom"]] = f"{nom} : pas un visage seul, ou déjà vue"
+        if len(ajoutees) == avant and not non_lues and len(ajoutees) < PAR_JOUR:
+            mettre_en_pause(nom, recherches, PAUSE_VAINE)
 
 
 def main(argv: list[str]) -> int:
     essai = "--essai" in argv
     dossier = Path("/tmp/banque-essai") if essai else b.DOSSIER
-    banque, refus = b._lire(b.BANQUE), b._lire(REFUS)
+    banque, refus, recherches = b._lire(b.BANQUE), b._lire(REFUS), b._lire(RECHERCHES)
     titres = titres_recents(json.loads(ACTUALITE.read_text(encoding="utf-8")))
     ajoutees: list[str] = []
     themes = b._lire(THEMES)
     choisis = [n.strip() for n in os.environ.get("THEMES", "").split(",") if n.strip() in themes]      # demandés à la main : les portraits attendent
     try:
         if not choisis:
-            enrichir(banque, refus, titres, dossier, ajoutees)
+            enrichir(banque, refus, titres, dossier, ajoutees, recherches=recherches)
     except Sature as err:
         print(f"Arrêt pour aujourd'hui, site saturé ({err}).")
     n_themes = 0
@@ -370,6 +411,8 @@ def main(argv: list[str]) -> int:
         (dossier / "refus.json").write_text(json.dumps(refus, ensure_ascii=False, indent=1), encoding="utf-8")
     else:
         b.BANQUE.write_text(json.dumps(banque, ensure_ascii=False, indent=1), encoding="utf-8")
+        recherches = {n: j for n, j in recherches.items() if en_pause(n, recherches)}
+        RECHERCHES.write_text(json.dumps(recherches, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
         REFUS.write_text(json.dumps(refus, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     print(f"Banque : {len(ajoutees)} portrait(s) et {n_themes} photo(s) de thème ajoutés, {sum(len(s['photos']) for s in banque.values())} photos pour {len(banque)} sujets.")
     return 0

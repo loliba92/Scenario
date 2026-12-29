@@ -32,14 +32,30 @@ class Enrichir(unittest.TestCase):
         self.assertEqual(x.credit(fiche("a.jpg", licence="Public domain")), "Jeanne Roy")
 
     def test_un_mort_ou_une_page_douteuse_n_entre_pas(self):
-        def wiki(titre, **claims):
-            return lambda hote, p: ({"query": {"pages": [{"title": titre, "pageprops": {"wikibase_item": "Q1"}}]}} if "wikipedia" in hote else
-                                    {"entities": {"Q1": {"claims": claims}}})
-        humain = [{"mainsnak": {"datavalue": {"value": {"id": "Q5"}}}}]
-        self.assertTrue(x.personne_vivante("Jean Dupont", wiki("Jean Dupont", P31=humain)))
-        self.assertFalse(x.personne_vivante("Jean Dupont", wiki("Jean Dupont", P31=humain, P570=[{}])))
-        self.assertFalse(x.personne_vivante("Jean Dupont", wiki("Affaire Dupont", P31=humain)))
-        self.assertFalse(x.personne_vivante("La Chine", wiki("La Chine", P31=[])))
+        def wiki(titre, *categories):
+            return lambda hote, p: {"query": {"pages": [{"title": titre, "categories": [{"title": "Catégorie:" + c} for c in categories]}]}}
+        self.assertTrue(x.personne_vivante("Jean Dupont", wiki("Jean Dupont", "Naissance en mai 1970")))
+        self.assertFalse(x.personne_vivante("Jean Dupont", wiki("Jean Dupont", "Naissance en mai 1930", "Décès en mai 2026")))
+        self.assertFalse(x.personne_vivante("Jean Dupont", wiki("Affaire Dupont", "Naissance en mai 1970")))
+        self.assertFalse(x.personne_vivante("La Chine", wiki("La Chine", "Pays d'Asie")))
+
+    def test_chacun_son_tour(self):
+        """24 au 29 décembre 2026 : les mêmes noms revenaient chaque jour et plus aucune photo n'entrait."""
+        titres = ["La Havane sous les bombes"] * 9 + ["Clint Eastwood est mort"] * 8 + ["Teddy Riner en campagne"] * 3
+        self.assertEqual(x.nouveaux_noms(titres, {}), ["Clint Eastwood", "Teddy Riner"])
+        banque = {f"Jean Dupont{i}": {"type": "personne", "mots": [f"Dupont{i}"], "photos": []} for i in range(3)}
+        vus, recherches = [], {}
+
+        def candidates(nom, _):
+            vus.append(nom)
+            if nom.endswith("0"):
+                raise x.Sature("maxlag")
+            return []
+        with mock.patch.object(x, "candidates", candidates), mock.patch.object(x, "personne_vivante", return_value=False):
+            x.enrichir(banque, {}, titres, Path("/nonexistent"), [], None, None, recherches)
+            self.assertEqual((len(vus), sorted(recherches)), (3, ["Clint Eastwood", "Jean Dupont1", "Jean Dupont2", "Teddy Riner"]))
+            self.assertEqual(x.nouveaux_noms(titres, {}, recherches), [])
+            self.assertEqual([n for n, _ in x.a_servir(titres, banque, recherches)], ["Jean Dupont0"])      # pas de réponse : réessayé dès demain
 
     def test_un_visage_seul_sinon_refus_et_un_site_sature_n_efface_rien(self):
         from PIL import Image
