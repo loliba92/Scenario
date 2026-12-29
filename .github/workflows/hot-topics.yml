@@ -168,7 +168,7 @@ jobs:
             git add dossiers/ data/dossiers.json data/alertes-pipeline.json sujets-prioritaires.md data/sujets.json data/echeances-fermes.json data/veille-candidats.json dashboard.html assets/data/hot-topics-history.json data/actualite.json data/actualites.json data/points-focaux.json data/themes.json actualite.html feed-actualite.xml index.html sitemap.xml feed-reseaux.xml data/reseaux.json assets/social/actualite climat.html quiz.html data/quiz.json data/climat.json data/climat-ia.json
             git add carrousel.json assets/social/carrousel 2>/dev/null || true
             git add assets/social/meteo data/meteo-pub.json 2>/dev/null || true
-            git add data/banque-usage.json 2>/dev/null || true
+            git add data/banque-usage.json data/photos-controle.json 2>/dev/null || true
             if git diff --cached --quiet; then
               echo "Aucun changement — rien à committer."
               exit 0

@@ -1834,6 +1834,15 @@ class AuditRembobineTest(unittest.TestCase):
             self.assertNotIn(ancien, a.CSS_LECTEUR)
 
 
+class CaptureTeleTest(unittest.TestCase):
+    def test_une_capture_d_antenne_n_est_pas_une_photo(self):
+        """29 décembre 2026 : une vignette de BFM TV affichait un gros mot en grandes lettres."""
+        base = "https://io-fsly-bfmtv.cdn.nextradiotv.com/abc=/%s/800x0/images/Cuba-1.jpg"
+        self.assertFalse(a.image_valable(base % "0x0:1280x720"))
+        for photo in ("0x40:768x472", "0x0:1920x1080", "0x0:2048x1152"):
+            self.assertTrue(a.image_valable(base % photo), photo)
+
+
 class PhotoMeteoTest(unittest.TestCase):
     def test_chaque_meteo_a_sa_photo(self):
         racine = Path(__file__).resolve().parents[2]

@@ -32,12 +32,12 @@ EVENEMENT = re.compile(r"séisme|tremblement|explosion|incendie|inondation|coul�
                        r"|\bmorts?\b|\btuée?s?\b|blessé|victime|\bfrapp|bombard|\battaqu|\bviol|décès|mortel|\bbombes?\b|pilonn|missile|\bdrones?\b|écras|abatt|accident|tempête|\bimages?\b|\bphotos?\b|dévoile", re.I)
 
 
-def sujet_de(titre: str, banque: dict) -> str | None:
-    """Le sujet de la banque nommé dans le titre : une personne avant un lieu, un lieu avant un thème, puis le premier nommé. « sauf » écarte les homonymes."""
+def sujet_de(titre: str, banque: dict, decor: bool = False) -> str | None:
+    """`decor` : dernier recours, une vue du pays même pour un événement. Le sujet de la banque nommé dans le titre : une personne avant un lieu, un lieu avant un thème, puis le premier nommé. « sauf » écarte les homonymes."""
     titre = (titre or "").replace("’", "'").replace("\u00a0", " ")
     trouves = []
     for nom, s in banque.items():
-        if s["type"] == "theme" and (len(s["photos"]) < THEME_MIN or EVENEMENT.search(titre)):
+        if s["type"] == "theme" and (len(s["photos"]) < THEME_MIN or EVENEMENT.search(titre) and not decor):
             continue
         if s.get("sauf") and re.search(s["sauf"], titre, re.I):
             continue
@@ -48,10 +48,10 @@ def sujet_de(titre: str, banque: dict) -> str | None:
     return min(trouves)[2] if trouves else None
 
 
-def choisir(titre: str, banque: dict | None = None, usage: Path = USAGE, dossier: Path = DOSSIER, exclues=()) -> tuple[Path, str] | None:
+def choisir(titre: str, banque: dict | None = None, usage: Path = USAGE, dossier: Path = DOSSIER, exclues=(), decor: bool = False) -> tuple[Path, str] | None:
     """(fichier, crédit) de la photo à montrer pour ce titre, ou None si la banque n'a rien de juste."""
     banque = _lire(BANQUE) if banque is None else banque
-    nom = sujet_de(titre, banque)
+    nom = sujet_de(titre, banque, decor)
     photos = [p for p in banque[nom]["photos"] if p["fichier"] not in exclues and (dossier / p["fichier"]).is_file()] if nom else []
     if not photos:
         return None
