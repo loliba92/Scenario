@@ -2732,6 +2732,39 @@ def place_france(ordre: list[dict], jour: str | None) -> list[dict]:
     return reste[:PLACE_FRANCE - 1] + [choisie] + reste[PLACE_FRANCE - 1:]
 
 
+MEME_AFFAIRE_MAX = 2             # sur les cinq cartes de l'accueil
+# Présents dans des nouvelles sans rapport entre elles : ils ne désignent pas une affaire.
+NOMS_COURANTS = {"etat", "unis", "trum", "dona", "amer", "wash", "fran", "pari", "euro", "macr", "emma", "mais", "blan", "prem", "mini", "pres", "gouv", "asse", "nati", "sena"}
+
+
+def _noms(it: dict) -> tuple[set[str], set[str]]:
+    """(débuts des noms propres du titre, débuts de tous ses mots) : « Cuba » et « cubain » commencent pareil."""
+    mots = re.findall(r"[^\W\d_]{4,}", it.get("titre_fr") or it.get("titre") or "")
+    debut = lambda m: norm(m)[:4]
+    return {debut(m) for m in mots if m[0].isupper()} - NOMS_COURANTS, {debut(m) for m in mots}
+
+
+def varier(ordre: list[dict], jour: str | None) -> list[dict]:
+    """Pas plus de deux cartes sur la même affaire parmi les cinq de l'accueil (29 décembre 2026 : quatre cartes sur Cuba, sous un scénario sur Cuba).
+    La troisième passe derrière, seulement si une autre nouvelle du jour assez importante (NOTE_FRANCE) peut prendre sa place."""
+    tete, reportees, reste = [], [], list(ordre)
+    while reste and len(tete) < PLACE_FRANCE:
+        it = reste.pop(0)
+        noms, mots = _noms(it)
+        trop = any(sum(n in _noms(x)[1] for x in tete) >= MEME_AFFAIRE_MAX for n in noms) or any(
+            sum(n in _noms(x)[1] for x in tete) >= MEME_AFFAIRE_MAX for n in mots & set().union(*(_noms(x)[0] for x in tete)))
+        if trop:
+            reportees.append(it)
+        elif reportees and not (date_de(it) == jour and (it.get("note") or 0) >= NOTE_FRANCE):
+            reste.insert(0, it)
+            break
+        else:
+            tete.append(it)
+    suite = tete + reportees + reste
+    rang = {id(it): i for i, it in enumerate(ordre)}      # parmi les cinq choisies, la plus importante reste devant
+    return sorted(suite[:PLACE_FRANCE], key=lambda it: rang[id(it)]) + suite[PLACE_FRANCE:]
+
+
 def tete_du_jour(donnees: dict, nb: int = NB_TOP) -> list[dict]:
     """Les `nb` premières actualités du jour, dans l'ordre où TOUS les écrans les montrent : accueil, fil, « On rembobine », réseaux.
     Les nouvelles du jour passent avant celles d'hier (demande du propriétaire, 26 décembre 2026 : un veto de Trump annoncé l'avant-veille tenait la
@@ -2745,7 +2778,7 @@ def tete_du_jour(donnees: dict, nb: int = NB_TOP) -> list[dict]:
     du_jour = [it for it in neuves if date_de(it) == jour and (it.get("une") or (it.get("note") or 0) >= NOTE_TETE)]
     suites = [it for it in base if not est_suite(it, rangs) or (it.get("note") or 0) >= NOTE_SUIVI_ACCUEIL]
     ordre = list({it["id"]: it for it in du_jour + neuves + suites if it.get("liens") or edition_de(it)}.values())
-    return place_france(sans_repetition(ordre), jour)[:nb]
+    return varier(place_france(sans_repetition(ordre), jour), jour)[:nb]
 
 
 def semaine_affichee(donnees: dict) -> tuple[list[dict], set[str], set[str]]:

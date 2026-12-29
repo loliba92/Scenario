@@ -1443,6 +1443,16 @@ class DoublonsTest(unittest.TestCase):
         it["titre_fr"] = "Un tout autre titre"
         self.assertEqual(a.classer_nouvelles(d, appel=reponse, journal=muet), 1)
 
+    def test_pas_plus_de_deux_cartes_sur_la_meme_affaire(self):
+        f = lambda i, titre, note=5, d="2026-12-29": {"id": i, "titre_fr": titre, "note": note, "date": d, "publie_le": d}
+        cuba = [f("1", "Trump justifie les frappes sur Cuba"), f("2", "Cuba : les démocrates protestent"), f("3", "Le président cubain manifeste à La Havane")]
+        autres = [f("4", "Un séisme fait douze morts au Pérou", 4), f("5", "La Poste supprime des bureaux", 3), f("6", "Le prix du blé recule", 3)]
+        with unittest.mock.patch.object(a, "date_de", lambda it: it["date"]):
+            ids = lambda l: [x["id"] for x in a.varier(l, "2026-12-29")]
+            self.assertEqual(ids(cuba + autres), ["1", "2", "4", "5", "6", "3"])
+            self.assertEqual(ids(cuba + autres[:1]), ["1", "2", "3", "4"])                              # rien pour la remplacer : elle reste à sa place
+            self.assertEqual(ids(cuba + [f("7", "Vieille nouvelle", 5, "2026-12-27")]), ["1", "2", "3", "7"])
+
     def test_une_place_pour_la_france_sur_l_accueil(self):
         f = lambda i, titre, zone, note=4: {"id": i, "titre": titre, "titre_fr": titre, "en_clair": "", "note": note, "date": "2026-12-28", "zone": zone,
                                             "classe": 1, "domaine": "societe"}

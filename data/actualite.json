@@ -156,19 +156,18 @@
     "texte_du": "2026-12-28T19:34:59+01:00",
     "image": "https://www.franceinfo.fr/pictures/cbhAH-XgVAQtV242Ls59NBAILnM/0x0:6387x3592/432x243/filters:format(jpg)/2026/12/28/6b32a9d23cdfb092615102.jpg",
     "image_source": "France Info",
+    "titre_fr": "Frappes russes en Ukraine : au moins 10 morts et plus de 60 blessés, Kyiv privé de chauffage",
+    "titre_court": "Au moins 10 morts dans des frappes russes en Ukraine",
+    "en_clair": "Des frappes russes ont visé Kyiv et la région de Kharkiv, faisant au moins 10 morts et plus de 60 blessés. À Kyiv, 3 000 immeubles sont privés de chauffage après une attaque survenue peu après la fin de la trêve de Noël.",
+    "theme": "Ukraine et Russie",
+    "theme_origine": "modele",
     "titre_relu": "a39594eccb",
     "zone": "international",
     "classe": 1,
     "classe_titre": "7476de8055",
-    "theme": "Ukraine et Russie",
-    "theme_origine": "modele",
-    "theme_v": 3,
     "incoherent": "Le titre mentionne 10 morts et 60 blessés, mais les articles parlent de 4 morts et de blackouts. Les extraits ajoutent des frappes ukrainiennes sur la Russie, ce qui est un autre événement.",
     "importance": "haute",
-    "une": false,
-    "titre_fr": "Frappes russes en Ukraine : au moins 10 morts et plus de 60 blessés, Kyiv privé de chauffage",
-    "en_clair": "Des frappes russes ont visé Kyiv et la région de Kharkiv, faisant au moins 10 morts et plus de 60 blessés. À Kyiv, 3 000 immeubles sont privés de chauffage après une attaque survenue peu après la fin de la trêve de Noël.",
-    "titre_court": "Au moins 10 morts dans des frappes russes en Ukraine"
+    "une": false
    },
    {
     "id": "bercy-annonce-un-vol-de-donnees-apres-une-intrusion-sur-le-s",
@@ -232,20 +231,19 @@
     "note": 2,
     "texte_du": "2026-12-28T10:46:39-05:00",
     "titre_fr": "Bercy annonce un vol de données après une intrusion sur le site du cadastre",
+    "titre_court": "Le site du cadastre français a été piraté",
+    "en_clair": "Le ministère de l'Économie a détecté une intrusion et un vol de données sur le site de consultation du cadastre. L'ampleur des données dérobées et les conséquences pour les propriétaires ne sont pas encore connues.",
+    "theme": "Cybersécurité",
+    "theme_origine": "modele",
     "titre_relu": "06e1a764ff",
     "zone": "france",
     "classe": 1,
     "classe_titre": "cf352859a9",
-    "theme": "Cybersécurité",
-    "theme_origine": "modele",
-    "theme_v": 3,
+    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/23318433/akrales_220309_4977_0182.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+    "image_source": "The Verge",
     "incoherent": "Le titre et le résumé parlent du cadastre français piraté, mais les articles traitent d'une cyberattaque chez Springer Nature, un éditeur scientifique.",
     "importance": "haute",
-    "une": false,
-    "en_clair": "Le ministère de l'Économie a détecté une intrusion et un vol de données sur le site de consultation du cadastre. L'ampleur des données dérobées et les conséquences pour les propriétaires ne sont pas encore connues.",
-    "titre_court": "Le site du cadastre français a été piraté",
-    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/23318433/akrales_220309_4977_0182.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
-    "image_source": "The Verge"
+    "une": false
    },
    {
     "id": "frappes-americaines-sur-la-havane-de-sao-paulo-a-paris-la-so",
@@ -310,18 +308,18 @@
     },
     "note": 5,
     "texte_du": "2026-12-28T20:02:11+00:00",
-    "importance": "haute",
-    "une": false,
     "titre_relu": "3abb08bcef",
     "zone": "international",
     "classe": 1,
     "classe_titre": "b6877d5020",
-    "doublon_de": "replay-conference-de-presse-a-mar-a-lago-apres-les-frappes-a",
-    "theme_v": 3,
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
+    "theme_v": 3,
     "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/ap_6b32aedada38a-1798483674.jpg?resize=1920%2C1440",
-    "image_source": "Al Jazeera"
+    "image_source": "Al Jazeera",
+    "doublon_de": "replay-conference-de-presse-a-mar-a-lago-apres-les-frappes-a",
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "bombardement-de-cuba-discours-de-trump-reaction-de-macron-to",
@@ -404,19 +402,17 @@
     "image": "https://i.guim.co.uk/img/media/e0b5e7f06f285f12eb09abc2e5104dbd31c42acb/0_376_3000_2400/master/3000.jpg?width=700&quality=85&auto=format&fit=max&s=8e4bdd777a281871f97e8b1407fb9d25",
     "image_source": "The Guardian",
     "titre_fr": "Donald Trump justifie les frappes américaines sur Cuba par la sécurité de son pays",
+    "titre_court": "Donald Trump justifie les frappes sur Cuba",
+    "en_clair": "Le président américain a invoqué la doctrine Monroe pour défendre l'attaque d'un chantier naval à La Havane. Le Premier ministre australien a déclaré ne pas soutenir ces frappes, sans toutefois les condamner.",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
     "titre_relu": "af2b15df28",
     "zone": "international",
     "classe": 1,
     "classe_titre": "d031e79f31",
     "etiquette_relue": "29e3428797-international",
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele",
-    "theme_v": 3,
     "importance": "haute",
     "une": true,
-    "en_clair": "Le président américain a invoqué la doctrine Monroe pour défendre l'attaque d'un chantier naval à La Havane. Le Premier ministre australien a déclaré ne pas soutenir ces frappes, sans toutefois les condamner.",
-    "titre_court": "Donald Trump justifie les frappes sur Cuba",
-    "ancien_relu": "Donald Trump justifie les frappes américaines sur Cuba par l",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -478,20 +474,18 @@
     "texte_du": "2026-12-28T21:28:17+01:00",
     "image": "https://img.lemde.fr/2026/12/24/308/0/6851/3425/644/322/60/0/08545ba_ftp-1-rhosqs0um3ra-afp-e3db3qd.jpg",
     "image_source": "Le Monde",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Les avions de ligne ont interdiction de survoler Cuba après les frappes américaines",
-    "en_clair": "Les autorités aéronautiques craignent des tirs de missiles et de défense antiaérienne, ce qui complique les trajets dans toute la région.",
     "titre_court": "Les avions de ligne ne peuvent plus survoler Cuba",
+    "en_clair": "Les autorités aéronautiques craignent des tirs de missiles et de défense antiaérienne, ce qui complique les trajets dans toute la région.",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
     "titre_relu": "d940e7de11",
-    "ancien_relu": "Les avions de ligne ont interdiction de survoler Cuba après ",
     "zone": "international",
     "classe": 1,
     "classe_titre": "658cb8a6ee",
     "doublon_de": "frappes-americaines-sur-cuba-donald-trump-veut-imposer-son-t",
-    "theme_v": 3,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "a-la-havane-apres-les-frappes-des-etats-unis-si-trump-veut-c",
@@ -553,18 +547,17 @@
     "image": "https://img.lemde.fr/2026/12/28/492/0/4896/2448/644/322/60/0/42dcaf6_ftp-1-reyiuxao1row-53d8915992944b50ae6666d804abc865-0-993152e1a9854294bd9736d75fc817b9.jpg",
     "image_source": "Le Monde",
     "titre_fr": "Cuba : les États-Unis bombardent le port de La Havane, première offensive depuis 1961",
+    "titre_court": "Les États-Unis bombardent le port de La Havane, une première depuis 1961",
+    "en_clair": "La population cubaine, déjà touchée par la crise économique, s'interroge sur l'avenir de l'île face à cette pression militaire. Trump s'est félicité des bombardements, tandis que Cuba dément avoir développé des armes offensives.",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
     "titre_relu": "e3dbf67ee7",
     "zone": "international",
     "classe": 1,
     "classe_titre": "014d395231",
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele",
-    "theme_v": 3,
     "doublon_de": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba",
     "importance": "haute",
-    "une": false,
-    "en_clair": "La population cubaine, déjà touchée par la crise économique, s'interroge sur l'avenir de l'île face à cette pression militaire. Trump s'est félicité des bombardements, tandis que Cuba dément avoir développé des armes offensives.",
-    "titre_court": "Les États-Unis bombardent le port de La Havane, une première depuis 1961"
+    "une": false
    },
    {
     "id": "cameroun-une-bousculade-fait-au-moins-21-morts-avant-un-conc",
@@ -628,18 +621,18 @@
      "https://www.france24.com/fr/vid%C3%A9o/20261227-cameroun-au-moins-neuf-morts-dans-une-bousculade-avant-un-concert"
     ],
     "titre_fr": "Cameroun : une bousculade fait au moins 21 morts avant un concert à Yaoundé",
+    "titre_court": "Une bousculade avant un concert fait 21 morts au Cameroun",
+    "en_clair": "Le drame a eu lieu avant le concert du rappeur français Tiakola, samedi 26 décembre, à Yaoundé. Les autorités pointent une affluence trop forte, une possible billetterie parallèle et des tensions avec le service d'ordre.",
+    "theme_origine": "modele",
     "titre_relu": "c85e61f73a",
     "zone": "international",
     "classe": 1,
     "classe_titre": "9776e55909",
     "theme": "",
-    "theme_origine": "modele",
     "theme_v": 3,
     "doublon_de": "le-cameroun-sidere-apres-la-bousculade-meurtriere-lors-d-un-",
     "importance": "normale",
-    "une": false,
-    "en_clair": "Le drame a eu lieu avant le concert du rappeur français Tiakola, samedi 26 décembre, à Yaoundé. Les autorités pointent une affluence trop forte, une possible billetterie parallèle et des tensions avec le service d'ordre.",
-    "titre_court": "Une bousculade avant un concert fait 21 morts au Cameroun"
+    "une": false
    },
    {
     "id": "disparition-de-joy-valentin-le-corps-retrouve-dans-un-canal-",
@@ -814,26 +807,24 @@
     "texte_du": "2026-12-28T20:40:08+01:00",
     "image": "https://img.lemde.fr/2026/12/28/1318/0/7906/3953/644/322/60/0/e8b1ba4_ftp-1-rxxaww3gj3qz-afp-e3jb9kp.jpg",
     "image_source": "Le Monde",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Trump n'exclut pas de nouvelles frappes sur Cuba et affirme sans preuve que l'île s'armait",
-    "en_clair": "Le président américain a défendu les bombardements sur La Havane sans apporter de preuves, alimentant les craintes d'une escalade militaire.",
     "titre_court": "Trump laisse planer le doute sur de nouvelles frappes à Cuba",
+    "en_clair": "Le président américain a défendu les bombardements sur La Havane sans apporter de preuves, alimentant les craintes d'une escalade militaire.",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
     "titre_relu": "cd653563aa",
-    "ancien_relu": "Trump n'exclut pas de nouvelles frappes sur Cuba et affirme ",
     "zone": "international",
     "classe": 1,
     "classe_titre": "92a76060fd",
+    "importance": "haute",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 16
-    },
-    "theme_v": 3,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "number-of-deaths-in-gaza-since-start-of-war-reaches-75-000-h",
@@ -895,26 +886,25 @@
     "note": 3,
     "texte_du": "2026-12-29T04:21:57+00:00",
     "titre_fr": "La guerre à Gaza a fait 75 000 morts, selon le ministère local de la Santé",
+    "titre_court": "La guerre à Gaza a fait 75 000 morts",
+    "en_clair": "Un nombre indéterminé de corps reste enfoui sous les décombres dans ce territoire de 2,1 millions d'habitants, où les opérations militaires israéliennes se poursuivent.",
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
     "titre_relu": "6e77187670",
     "zone": "international",
     "classe": 1,
     "classe_titre": "f0b0488ff4",
-    "theme": "Proche-Orient",
-    "theme_origine": "modele",
-    "theme_v": 3,
+    "image": "https://cassette.sphdigital.com.sg/image/straitstimes/eea45e5536b668595fa6f8d312bf1316c46a037f7a730a2de7ed65633ff1bc44?t=og",
+    "image_source": "Straits Times",
     "importance": "normale",
     "une": false,
-    "en_clair": "Un nombre indéterminé de corps reste enfoui sous les décombres dans ce territoire de 2,1 millions d'habitants, où les opérations militaires israéliennes se poursuivent.",
-    "titre_court": "La guerre à Gaza a fait 75 000 morts",
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
      "importance": 32
-    },
-    "image": "https://cassette.sphdigital.com.sg/image/straitstimes/eea45e5536b668595fa6f8d312bf1316c46a037f7a730a2de7ed65633ff1bc44?t=og",
-    "image_source": "Straits Times"
+    }
    },
    {
     "id": "trump-says-he-ll-let-chip-export-bill-move-forward-but-won-t",
@@ -943,7 +933,14 @@
      "Wall Street Journal",
      "Washington Post"
     ],
-    "liens": [],
+    "liens": [
+     {
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&at_campaign=rss",
+      "titre": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
+      "extrait": "The firm is under scrutiny over alleged chip smuggling and a"
+     }
+    ],
     "a_lire": [
      "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&at_campaign=rss",
      "https://www.theguardian.com/technology/2026/dec/28/singapore-charges-megaspeed-case-linked-nvidia-chips-china",
@@ -958,8 +955,10 @@
      "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
      "https://news.sky.com/story/trump-wont-sign-ai-chip-export-bill-over-china-concerns-but-it-will-become-law-anyway-13627980"
     ],
-    "extraits": [],
-    "contexte": "",
+    "extraits": [
+     "The firm is under scrutiny over alleged chip smuggling and an ex-executive's affair with Jensen Huang."
+    ],
+    "contexte": "Le 28 décembre 2026, Donald Trump a indiqué qu'il laisserait la loi sur l'exportation de puces 'avancer' mais ne la signerait pas. Cette loi vise à restreindre l'exportation de puces avancées vers la Chine.",
     "recent": "2026-12-29T04:54:17+00:00",
     "date": "2026-12-29",
     "couverture": {
@@ -969,16 +968,16 @@
     },
     "note": 4,
     "texte_du": "2026-12-28T03:37:58+00:00",
-    "importance": "haute",
-    "une": false,
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c1ff/live/6ce91760-026e-11f2-a70b-6d17543dc6e0.jpg",
+    "image_source": "BBC",
     "titre_fr": "Trump dit qu'il laissera le projet de loi sur l'exportation de puces « avancer » mais ne le signera pas",
     "titre_relu": "193a52569c",
-    "ancien_relu": "Trump dit qu'il laissera le projet de loi sur l'exportation ",
-    "incoherent": "fait ancien, déjà raconté",
-    "en_clair": null,
-    "theme_v": 3,
     "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "incoherent": "fait ancien, déjà raconté",
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "how-new-us-chip-export-curbs-could-affect-china-and-the-worl",
@@ -1083,26 +1082,24 @@
     "texte_du": "2026-12-29T00:43:34+00:00",
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/44c3/live/94fb85f0-ee67-11f1-99a1-253766e7ad8b.jpg",
     "image_source": "BBC News",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Jusqu'à 100 étoiles filantes par heure attendues début janvier",
-    "en_clair": "L'essaim des Quadrantides est actif jusqu'au 12 janvier, avec un pic d'observation prévu entre le 3 et le 4 janvier. Ce phénomène est visible notamment aux Pays-Bas.",
     "titre_court": "100 étoiles filantes par heure début janvier",
+    "en_clair": "L'essaim des Quadrantides est actif jusqu'au 12 janvier, avec un pic d'observation prévu entre le 3 et le 4 janvier. Ce phénomène est visible notamment aux Pays-Bas.",
+    "theme": "Espace et astronomie",
+    "theme_origine": "modele",
     "titre_relu": "2c25c7a4e0",
-    "ancien_relu": "Jusqu'à 100 étoiles filantes par heure attendues début janvi",
     "zone": "international",
     "classe": 1,
     "classe_titre": "cf4ed8182a",
+    "importance": "normale",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 12
-    },
-    "theme_v": 3,
-    "theme": "Espace et astronomie",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "india-in-2026-despite-sparks-of-popular-discontent-modi-s-bj",
@@ -1113,12 +1110,28 @@
      "The Diplomat",
      "Times of India"
     ],
-    "liens": [],
+    "liens": [
+     {
+      "source": "The Diplomat",
+      "url": "https://thediplomat.com/2026/12/india-in-2026-despite-sparks-of-popular-discontent-modis-bjp-expanded-power/",
+      "titre": "India in 2026: Despite Sparks of Popular Discontent, Modi’s BJP Expanded Power",
+      "extrait": "Even as economic insecurity and poor employment prospects fu"
+     },
+     {
+      "source": "Times of India",
+      "url": "https://timesofindia.indiatimes.com/defence/news/from-htt-40-to-prachand-how-hal-expanded-indias-air-power-in-2026/articleshow/137128370.cms",
+      "titre": "From HTT-40 to Prachand: How HAL expanded India's air power in 2026",
+      "extrait": "HAL inducted the HTT-40, named Ankur, into IAF service in De"
+     }
+    ],
     "a_lire": [
      "https://timesofindia.indiatimes.com/defence/news/from-htt-40-to-prachand-how-hal-expanded-indias-air-power-in-2026/articleshow/137128370.cms",
      "https://thediplomat.com/2026/12/india-in-2026-despite-sparks-of-popular-discontent-modis-bjp-expanded-power/"
     ],
-    "extraits": [],
+    "extraits": [
+     "Even as economic insecurity and poor employment prospects fueled one of the most remarkable youth uprisings of Narendra Modi’s tenure, his BJP conquered new territories.",
+     "HAL inducted the HTT-40, named Ankur, into IAF service in December, advancing pilot training programmes. HAL completed Tejas Mk1 trainer deliveries and delivered four ALH MkIII helicopters under Coast Guard contract. It"
+    ],
     "contexte": "",
     "recent": "2026-12-29T11:11:05+05:30",
     "date": "2026-12-29",
@@ -1128,19 +1141,20 @@
     },
     "note": 2,
     "texte_du": "2026-12-29T11:11:05+05:30",
-    "importance": "normale",
-    "une": false,
+    "image": "https://images.thediplomat.com/v1/td-list-l-2/2026/10/thediplomat_2026-10-13-141907.jpeg",
+    "image_source": "The Diplomat",
     "titre_fr": "Inde en 2026 : malgré des étincelles de mécontentement populaire, le BJP de Modi a étendu son pouvoir",
-    "sans_fait": true,
     "titre_relu": "d385ac2b0c",
+    "sans_fait": true,
     "zone": "international",
     "classe": 1,
     "classe_titre": "abdeb30c77",
-    "incoherent": "ne rapporte aucun fait",
-    "en_clair": null,
-    "theme_v": 3,
     "theme": "Asie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "incoherent": "ne rapporte aucun fait",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "thousands-flee-sudan-border-fighting-as-ethiopia-tensions-ri",
@@ -1197,7 +1211,6 @@
     "theme_v": 3,
     "importance": "haute",
     "une": false,
-    "ancien_relu": "Des milliers de personnes fuient les combats à la frontière ",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -1377,27 +1390,25 @@
     "texte_du": "2026-12-28T20:30:59+00:00",
     "image": "https://www.franceinfo.fr/pictures/O3yV3D17QGuRNZFkPgNaEf6KqDc/0x125:1200x800/432x243/filters:format(jpg)/2026/12/28/6b32ae7d40103730870174.jpg",
     "image_source": "France Info",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Frappes américaines sur Cuba : le Conseil de sécurité de l'ONU se réunira en urgence mardi",
-    "en_clair": "Cuba, la Russie et la Chine ont demandé cette réunion après une attaque aérienne américaine sur une installation militaire à La Havane. La France soutient la tenue de cette réunion.",
     "titre_court": "L'ONU se réunira en urgence mardi après des frappes à Cuba",
-    "titre_a_revoir": "Le sous-titre dit que Cuba, la Russie et la Chine ont réclamé la convocation, mais les sources précisent que c'est Cuba qui a réclamé, et que la Russie et la Chine ont seulement demandé à l'ONU de se ",
+    "en_clair": "Cuba, la Russie et la Chine ont demandé cette réunion après une attaque aérienne américaine sur une installation militaire à La Havane. La France soutient la tenue de cette réunion.",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
     "titre_relu": "f2419d7898",
     "zone": "international",
     "classe": 1,
     "classe_titre": "0b0e522ba3",
     "etiquette_relue": "0b0e522ba3-international",
+    "importance": "haute",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 28
-    },
-    "theme_v": 3,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "a-miami-des-exiles-cubains-esperent-un-changement-de-regime-",
@@ -1453,25 +1464,24 @@
     "texte_du": "2026-12-29T05:18:56+00:00",
     "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/ikuEwGm_DZJEeQmTCufU_qFLd2Y=/0x0:1280x720/800x0/images/A-Miami-des-exiles-cubains-esperent-un-changement-de-regime-apres-les-frappes-americaines-a-Cuba-2408154.jpg",
     "image_source": "BFM TV",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "À Miami, des centaines d'exilés cubains célèbrent les frappes américaines à La Havane",
-    "en_clair": "Les manifestants espèrent un changement de régime sur l'île. Donald Trump a affirmé avoir visé des sites de fabrication de drones et de missiles.",
     "titre_court": "À Miami, des exilés cubains fêtent les frappes américaines",
+    "en_clair": "Les manifestants espèrent un changement de régime sur l'île. Donald Trump a affirmé avoir visé des sites de fabrication de drones et de missiles.",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
     "titre_relu": "d9b86423e0",
     "zone": "international",
     "classe": 1,
     "classe_titre": "81e03ba0ac",
+    "importance": "haute",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 16
-    },
-    "theme_v": 3,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "rer-b-la-circulation-reste-interrompue-pour-une-duree-indete",
@@ -1530,7 +1540,6 @@
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "ancien_relu": "Le trafic du RER B reste interrompu au sud de Paris pour une",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -1615,7 +1624,7 @@
    },
    {
     "id": "trump-set-for-showdown-with-congress-over-cuba-strikes",
-    "titre": "Trump a bombardé Cuba sans l’aval du Congrès, les démocrates veulent le brider",
+    "titre": "Trump set for showdown with Congress over Cuba strikes",
     "domaine": "politique-institutions",
     "score": 66.3,
     "medias": [
@@ -1680,28 +1689,26 @@
     },
     "note": 5,
     "texte_du": "2026-12-29T10:57:58+05:30",
-    "image": "https://focus.courrierinternational.com/2026/12/28/0/0/5551/3903/644/0/60/0/5912a53_ftp-1-jzalesa0zmj2-2311994973.jpg",
-    "image_source": "Courrier international",
-    "importance": "haute",
-    "une": false,
+    "image": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fd1e00ek4ebabms.cloudfront.net%2Fproduction%2Fb0d6764d-0cbc-4dfd-beba-b565ab653eee.jpg?source=next-home-page&dpr=2&width=580&fit=scale-down",
+    "image_source": "Financial Times",
     "titre_fr": "Cuba : les démocrates veulent limiter les pouvoirs de guerre de Trump",
+    "titre_court": "Les démocrates veulent limiter les pouvoirs de guerre de Trump",
     "en_clair": "La Maison-Blanche a justifié l'attaque en invoquant une menace directe de drones cubains, sans fournir de preuve. Bientôt majoritaires au Congrès, les élus démocrates promettent d'encadrer l'usage de la force armée.",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
     "titre_relu": "2accfa5681",
-    "ancien_relu": "Cuba : Trump affronte le Congrès américain après les frappes",
     "zone": "international",
     "classe": 1,
     "classe_titre": "8dd4f10431",
-    "titre_court": "Les démocrates veulent limiter les pouvoirs de guerre de Trump",
+    "importance": "haute",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 48
-    },
-    "theme_v": 3,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "cuba-s-president-says-any-u-s-attack-would-be-unjustifiable",
@@ -1834,17 +1841,17 @@
     "image": "https://i.f1g.fr/media/cms/3000x2000_crop/2026/12/28/c1552f7f8d3508a4a021b1922189f84d0d7af83dec7a826faae759c7eb2b2c5d.JPG",
     "image_source": "Le Figaro",
     "titre_fr": "Les premières boîtes de paracétamol produit en France arriveront en pharmacie en juillet 2027",
+    "titre_court": "Le paracétamol fabriqué en France arrive en pharmacie en juillet 2027",
+    "en_clair": "L'État, Seqens, Opella et Upsa se sont engagés sur cinq ans. Le tarif est revalorisé de 6 centimes d'euro pour les industriels, sans surcoût pour le patient.",
+    "theme_origine": "modele",
     "titre_relu": "6fe7aa8ebc",
     "zone": "france",
     "classe": 1,
     "classe_titre": "2fad86d162",
     "theme": "",
-    "theme_origine": "modele",
     "theme_v": 3,
     "importance": "normale",
     "une": false,
-    "en_clair": "L'État, Seqens, Opella et Upsa se sont engagés sur cinq ans. Le tarif est revalorisé de 6 centimes d'euro pour les industriels, sans surcoût pour le patient.",
-    "titre_court": "Le paracétamol fabriqué en France arrive en pharmacie en juillet 2027",
     "climat_ia": true,
     "climat": {
      "sens": "on",
@@ -2028,26 +2035,24 @@
     "texte_du": "2026-12-29T05:30:00+00:00",
     "image": "https://www.radiofrance.fr/pikapi/images/14553c30-3197-4890-9541-cd11d1b4eea1/720x405?webp=false",
     "image_source": "France Culture",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "L'Union européenne appelle à la désescalade après des frappes américaines sur La Havane",
-    "en_clair": "Tous les pays membres de l'UE sauf la Slovaquie ont soutenu cette déclaration. Les États-Unis ont mené une frappe aérienne sur le port de La Havane, la première depuis 1961.",
     "titre_court": "L'Union européenne appelle à la désescalade à Cuba",
+    "en_clair": "Tous les pays membres de l'UE sauf la Slovaquie ont soutenu cette déclaration. Les États-Unis ont mené une frappe aérienne sur le port de La Havane, la première depuis 1961.",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
     "titre_relu": "b6865fc7af",
-    "ancien_relu": "L'Union européenne appelle à la désescalade après des frappe",
     "zone": "international",
     "classe": 1,
     "classe_titre": "2154bb8c38",
+    "importance": "haute",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "ce-n-est-pas-vraiment-une-surprise-temoignage-et-images-de-c",
@@ -2097,25 +2102,24 @@
     "texte_du": "2026-12-28T21:46:30+00:00",
     "image": "https://s.france24.com/media/display/2b7b332c-02fe-11f2-a65a-c96e65c7c051/w:1024/p:16x9/image2-159.png",
     "image_source": "France 24",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Frappes américaines : des centaines de manifestants défilent à Paris pour soutenir Cuba",
-    "en_clair": "Des drapeaux cubains ont été brandis place de la République pour condamner le président américain, après des bombardements nocturnes sur le port de La Havane.",
     "titre_court": "Paris : des centaines de manifestants soutiennent Cuba",
+    "en_clair": "Des drapeaux cubains ont été brandis place de la République pour condamner le président américain, après des bombardements nocturnes sur le port de La Havane.",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
     "titre_relu": "9b5fe4a9f1",
     "zone": "france",
     "classe": 1,
     "classe_titre": "ee4a54e33e",
+    "importance": "haute",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 20
-    },
-    "theme_v": 3,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "did-china-s-mineral-dominance-play-a-role-in-trump-s-cuba-st",
@@ -2160,19 +2164,18 @@
     "image": "https://media.jacobin.com/images/2026/12/389381357020.jpg",
     "image_source": "Jacobin",
     "titre_fr": "Cuba : des élus américains évoquent un motif minéral aux frappes",
+    "titre_court": "Des élus américains évoquent un motif minéral aux frappes sur Cuba",
+    "en_clair": "Washington justifie son attaque par la destruction du programme de drones et de missiles cubains. Des élus suggèrent que les États-Unis veulent aussi extraire les richesses minières de l'île.",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
     "titre_relu": "5bdb22fd61",
     "sans_fait": true,
     "zone": "international",
     "classe": 1,
     "classe_titre": "046788e87f",
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele",
-    "theme_v": 3,
     "incoherent": "ne rapporte aucun fait",
     "importance": "normale",
-    "une": false,
-    "en_clair": "Washington justifie son attaque par la destruction du programme de drones et de missiles cubains. Des élus suggèrent que les États-Unis veulent aussi extraire les richesses minières de l'île.",
-    "titre_court": "Des élus américains évoquent un motif minéral aux frappes sur Cuba"
+    "une": false
    },
    {
     "id": "the-moon-and-sun-team-up-for-another-banner-year-of-space-sp",
@@ -2183,12 +2186,28 @@
      "Phys.org",
      "Stuff"
     ],
-    "liens": [],
+    "liens": [
+     {
+      "source": "Phys.org",
+      "url": "https://phys.org/news/2026-12-moon-sun-team-banner-year.html",
+      "titre": "The moon and sun team up for another banner year of space spectaculars in 2027",
+      "extrait": "The moon and sun team up in 2027 for another banner year of "
+     },
+     {
+      "source": "Stuff (Nouvelle-Zélande)",
+      "url": "https://www.stuff.co.nz/business/361075218/moon-and-sun-team-another-banner-year-space-sp",
+      "titre": "The moon and sun team up for another banner year of space spectaculars in 2027",
+      "extrait": "CAPE CANAVERAL, Fla. (AP) — The moon and sun team up in 2027"
+     }
+    ],
     "a_lire": [
      "https://phys.org/news/2026-12-moon-sun-team-banner-year.html",
      "https://www.stuff.co.nz/business/361075218/moon-and-sun-team-another-banner-year-space-sp"
     ],
-    "extraits": [],
+    "extraits": [
+     "The moon and sun team up in 2027 for another banner year of space spectaculars.",
+     "CAPE CANAVERAL, Fla. (AP) — The moon and sun team up in 2027 for another banner year of space spectaculars."
+    ],
     "contexte": "",
     "recent": "2026-12-28T15:40:01-05:00",
     "date": "2026-12-28",
@@ -2198,20 +2217,20 @@
     },
     "note": 1,
     "texte_du": "2026-12-28T15:40:01-05:00",
-    "importance": "normale",
-    "une": false,
+    "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/ye-space-year-to-come-1.jpg",
+    "image_source": "Phys.org",
     "titre_fr": "La Lune et le Soleil offrent un grand spectacle spatial en 2027",
-    "en_clair": null,
-    "titre_court": "Spectacle spatial en 2027",
-    "sans_fait": true,
     "titre_relu": "002aa45179",
+    "sans_fait": true,
     "zone": "international",
     "classe": 1,
     "classe_titre": "26944cfd87",
-    "incoherent": "ne rapporte aucun fait",
-    "theme_v": 3,
     "theme": "Espace et astronomie",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "incoherent": "ne rapporte aucun fait",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "india-deeply-concerned-over-cuba-strike-calls-for-restraint",
@@ -2334,19 +2353,18 @@
     "texte_du": "2026-12-29T10:57:58+05:30",
     "image": "https://focus.courrierinternational.com/2026/12/28/0/0/5551/3903/644/0/60/0/5912a53_ftp-1-jzalesa0zmj2-2311994973.jpg",
     "image_source": "Courrier international",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Cuba : les démocrates veulent limiter les pouvoirs de guerre de Trump",
-    "en_clair": "La Maison-Blanche a justifié l'attaque en invoquant une menace directe de drones cubains, sans fournir de preuve. Bientôt majoritaires au Congrès, les élus démocrates promettent d'encadrer l'usage de la force armée.",
     "titre_court": "Les démocrates veulent limiter les pouvoirs de guerre de Trump",
+    "en_clair": "La Maison-Blanche a justifié l'attaque en invoquant une menace directe de drones cubains, sans fournir de preuve. Bientôt majoritaires au Congrès, les élus démocrates promettent d'encadrer l'usage de la force armée.",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
     "titre_relu": "eed058b641",
     "zone": "international",
     "classe": 1,
     "classe_titre": "8dd4f10431",
     "doublon_de": "trump-set-for-showdown-with-congress-over-cuba-strikes",
-    "theme_v": 3,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "jailed-british-couple-plead-for-international-help-from-iran",
@@ -2401,25 +2419,24 @@
     "texte_du": "2026-12-28T23:34:13+00:00",
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/df05/live/89b9de10-6a7a-11f1-8e56-530bbb41ec43.jpg",
     "image_source": "BBC News",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Un couple britannique en grève de la faim en Iran appelle à l'aide",
-    "en_clair": "Craig et Lindsay Foreman sont détenus depuis janvier 2025 et condamnés à dix ans de prison. Ils demandent aux gouvernements et aux organisations internationales de les aider.",
     "titre_court": "Un couple britannique en grève de la faim en Iran",
+    "en_clair": "Craig et Lindsay Foreman sont détenus depuis janvier 2025 et condamnés à dix ans de prison. Ils demandent aux gouvernements et aux organisations internationales de les aider.",
+    "theme": "Proche-Orient",
+    "theme_origine": "modele",
     "titre_relu": "f366e1be63",
     "zone": "international",
     "classe": 1,
     "classe_titre": "d47bd4411d",
+    "importance": "normale",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 16
-    },
-    "theme_v": 3,
-    "theme": "Proche-Orient",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "attaque-contre-cuba-entre-soutien-et-condamnation-le-point-s",
@@ -2460,26 +2477,24 @@
     "texte_du": "2026-12-28T15:54:10+00:00",
     "image": "https://img.20mn.fr/s6oh6LY8ShCXOuhkzZ4E2ik/1200x768_des-personnes-manifestent-en-soutien-aux-frappes-militaires-americaines-a-cuba-dans-le-quartier-de-little-havana-a-miami-le-lundi-28-decembre-2026-ap-photo-rebecca-blackwell-nbb104-26362446171791-2612281325",
     "image_source": "20 Minutes",
-    "importance": "haute",
-    "une": false,
     "titre_fr": "Frappes américaines sur Cuba : seule la Colombie soutient l'attaque de Donald Trump",
-    "en_clair": "De nombreux représentants internationaux ont condamné l'offensive menée contre le port de La Havane.",
     "titre_court": "Frappes sur Cuba : seule la Colombie soutient Donald Trump",
+    "en_clair": "De nombreux représentants internationaux ont condamné l'offensive menée contre le port de La Havane.",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
     "titre_relu": "ac8a23cc96",
-    "ancien_relu": "Frappes américaines sur Cuba : seule la Colombie soutient l'",
     "zone": "international",
     "classe": 1,
     "classe_titre": "598d26bfba",
+    "importance": "haute",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 3,
      "importance": 16
-    },
-    "theme_v": 3,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "des-momies-retirees-de-musees-britanniques-faute-de-consente",
@@ -2514,25 +2529,25 @@
     "texte_du": "2026-12-29T06:00:38+01:00",
     "image": "https://img.lemde.fr/2026/12/28/381/0/3000/1500/644/322/60/0/4ac8e30_upload-1-7ns8gakdbttl-2012-02-10t120000z-2088645294-lm1e82a14vi01-rtrmadp-3-britain.JPG",
     "image_source": "Le Monde",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Des musées britanniques retirent des momies par respect pour les défunts",
-    "en_clair": "Plusieurs établissements culturels du Royaume-Uni ont revu leurs règles éthiques pour mieux préserver la dignité des restes humains.",
     "titre_court": "Des musées britanniques retirent des momies",
+    "en_clair": "Plusieurs établissements culturels du Royaume-Uni ont revu leurs règles éthiques pour mieux préserver la dignité des restes humains.",
+    "theme_origine": "modele",
     "titre_relu": "c0f98462bb",
     "zone": "international",
     "classe": 1,
     "classe_titre": "4c55a49f99",
+    "theme": "",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "la-france-a-l-heure-du-declassement-le-declin-fran-ais-une-n",
@@ -2542,13 +2557,29 @@
     "medias": [
      "Le Monde"
     ],
-    "liens": [],
+    "liens": [
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/politique/article/2026/12/28/la-france-a-l-heure-du-declassement-le-declin-francais-une-notion-aussi-vieille-que-la-revolution-francaise_6826065_823448.html",
+      "titre": "La France à l’heure du déclassement : le « déclin français », une notion aussi vieille que la Révolution française",
+      "extrait": "« La peur du déclassement français » (2/10). Le sentiment d’"
+     },
+     {
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/societe/article/2026/12/29/la-france-a-l-heure-du-declassement-trouver-l-equilibre-entre-les-jeunes-et-les-vieux-un-defi-pour-maintenir-notre-modele-social_6826194_3224.html",
+      "titre": "La France à l’heure du déclassement : trouver « l’équilibre entre les jeunes et les vieux », un défi pour maintenir notre modèle social",
+      "extrait": "« La peur du déclassement français » (3/10). Depuis 2025, le"
+     }
+    ],
     "a_lire": [
      "https://www.lemonde.fr/societe/article/2026/12/29/la-france-a-l-heure-du-declassement-trouver-l-equilibre-entre-les-jeunes-et-les-vieux-un-defi-pour-maintenir-notre-modele-social_6826194_3224.html",
      "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOSmVkQzRqMlFqVFg3TU9rUXpnaHl0TDRpSXUxWVVtaVc3WjZCemxTTTBfSVNDMjlVeDVXbG9BdlRDNDdEVkRfRnJKS3Bpa1pfVTFSc2FmLXBfZzRJWm5hM05ENE9aMXZob2QtQ3NZeDZ2WWdRQmJzZHBYU3BzbnRiVmlES2xtUjgwdE1yaGxVeUh4dGlRdG9ZWXVNVFBRSWRna2loWWlLNlpEWEpGMDVMeGI2c1B0WkNyYXBoMG12REFQVm1DeXgzS2lBR2JVbkdlOW1PY3pjUEQ?oc=5"
     ],
-    "extraits": [],
-    "contexte": "",
+    "extraits": [
+     "« La peur du déclassement français » (2/10). Le sentiment d’un déclassement du pays des droits de l’homme a pris de multiples formes selon les époques, et s’accentue depuis les années 1980.",
+     "« La peur du déclassement français » (3/10). Depuis 2025, le nombre de décès est supérieur à celui des naissances. Couplé au vieillissement de la population, il fait peser une menace existentielle sur le financement de l"
+    ],
+    "contexte": "Depuis 2025, le nombre de décès en France est supérieur à celui des naissances. Le vieillissement de la population s'accélère, avec une part croissante de personnes âgées. La dette publique atteint un niveau record.",
     "recent": "2026-12-29T06:00:23+01:00",
     "date": "2026-12-29",
     "couverture": {
@@ -2557,20 +2588,20 @@
     },
     "note": 4,
     "texte_du": "2026-12-29T06:00:23+01:00",
-    "importance": "normale",
-    "une": false,
+    "image": "https://img.lemde.fr/2026/12/06/1032/0/3146/1573/644/322/60/0/b1bae82_upload-1-ydvtkmpsivbz-mmagnin-meeting-raphael-glucksman-30.jpg",
+    "image_source": "Le Monde",
     "titre_fr": "En France, les décès dépassent désormais les naissances",
-    "en_clair": null,
-    "titre_court": "En France, les décès dépassent désormais les naissances",
-    "sans_fait": true,
     "titre_relu": "118244ef8b",
+    "sans_fait": true,
     "zone": "france",
     "classe": 1,
     "classe_titre": "51c5742750",
-    "incoherent": "ne rapporte aucun fait",
-    "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "incoherent": "ne rapporte aucun fait",
+    "importance": "haute",
+    "une": false
    },
    {
     "id": "cannabis-a-usage-medical-nous-refusons-qu-une-loi-votee-deme",
@@ -2605,25 +2636,25 @@
     "texte_du": "2026-12-29T06:00:05+01:00",
     "image": "https://img.lemde.fr/2026/02/25/125/0/1500/750/644/322/60/0/dc9d72f_upload-1-a6jqqhcprc7r-frame-813.jpg",
     "image_source": "Le Monde",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Cannabis médical : des élus dénoncent l'absence de décrets trois ans après le vote de la loi",
-    "en_clair": "Dans une tribune au « Monde », ce collectif dénonce une loi restée lettre morte au détriment direct des malades, privés d'accès pérenne à ces traitements.",
     "titre_court": "Cannabis médical : des élus dénoncent l'absence de décrets d'application",
+    "en_clair": "Dans une tribune au « Monde », ce collectif dénonce une loi restée lettre morte au détriment direct des malades, privés d'accès pérenne à ces traitements.",
+    "theme_origine": "modele",
     "titre_relu": "12a6fc17bd",
     "zone": "france",
     "classe": 1,
     "classe_titre": "542fe6fb5b",
+    "theme": "",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "counting-down-to-2027-three",
@@ -2656,28 +2687,26 @@
     },
     "note": 1,
     "texte_du": "2026-12-29T05:00:00+00:00",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "La Nasa publie une photo d'un glacier islandais en forme de 3",
-    "en_clair": "Le bord du glacier Vatnajökull forme un 3 à côté d'une coulée de lave de 2014 et 2015.",
     "titre_court": "Un glacier islandais en forme de 3",
+    "en_clair": "Le bord du glacier Vatnajökull forme un 3 à côté d'une coulée de lave de 2014 et 2015.",
+    "theme": "Espace et astronomie",
+    "theme_origine": "modele",
     "titre_relu": "265838eec2",
-    "ancien_relu": "La Nasa publie une photo d'un glacier islandais en forme de ",
     "zone": "international",
     "classe": 1,
     "classe_titre": "5f4d321e61",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/counting-down-to-2027--three/countdownthree_oli_20140906_th.jpg?w=720&h=480&fit=clip",
+    "image_source": "NASA",
+    "importance": "normale",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "Espace et astronomie",
-    "theme_origine": "modele",
-    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/counting-down-to-2027--three/countdownthree_oli_20140906_th.jpg?w=720&h=480&fit=clip",
-    "image_source": "NASA"
+    }
    },
    {
     "id": "the-double-cluster-in-perseus-isn-t-a-true-binary-after-all",
@@ -2712,25 +2741,24 @@
     "texte_du": "2026-12-28T17:40:01-05:00",
     "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/the-double-cluster-in.jpg",
     "image_source": "Phys.org",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Le Double Amas de Persée n'est pas un vrai couple d'amas",
-    "en_clair": "Les astronomes le considéraient comme le seul exemple connu d'un amas double. Les données du satellite Gaia montrent qu'il ne s'agit pas d'un vrai couple.",
     "titre_court": "Le Double Amas de Persée n'est pas un vrai couple",
+    "en_clair": "Les astronomes le considéraient comme le seul exemple connu d'un amas double. Les données du satellite Gaia montrent qu'il ne s'agit pas d'un vrai couple.",
+    "theme": "Espace et astronomie",
+    "theme_origine": "modele",
     "titre_relu": "335ab6a152",
     "zone": "international",
     "classe": 1,
     "classe_titre": "555e835e15",
+    "importance": "normale",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "Espace et astronomie",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "blending-storm-motion-and-deep-learning-to-improve-short-ter",
@@ -2765,25 +2793,24 @@
     "texte_du": "2026-12-28T16:20:01-05:00",
     "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/blending-storm-motion.jpg",
     "image_source": "Phys.org",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Un nouveau modèle améliore les prévisions de pluie pour les bassins inondables",
-    "en_clair": "La Corée du Sud a développé une méthode qui combine le mouvement des tempêtes et l'apprentissage profond. Elle vise à mieux prévoir les crues dans les zones de montagne.",
     "titre_court": "Un nouveau modèle améliore les prévisions de pluie",
+    "en_clair": "La Corée du Sud a développé une méthode qui combine le mouvement des tempêtes et l'apprentissage profond. Elle vise à mieux prévoir les crues dans les zones de montagne.",
+    "theme": "Climat et météo",
+    "theme_origine": "modele",
     "titre_relu": "164e5fcf92",
     "zone": "international",
     "classe": 1,
     "classe_titre": "d3f5c4c406",
+    "importance": "normale",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "Climat et météo",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "microscope-tip-focuses-infrared-light-to-excite-carbon-monox",
@@ -2818,25 +2845,25 @@
     "texte_du": "2026-12-28T16:00:01-05:00",
     "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/driving-surface-molecu-1.jpg",
     "image_source": "Phys.org",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Un microscope excite une molécule de monoxyde de carbone étape par étape",
-    "en_clair": "Des chercheurs ont utilisé la pointe d'un microscope pour concentrer de la lumière infrarouge. Ils ont ainsi fait vibrer la molécule un niveau d'énergie après l'autre.",
     "titre_court": "Un microscope excite une molécule de monoxyde de carbone",
+    "en_clair": "Des chercheurs ont utilisé la pointe d'un microscope pour concentrer de la lumière infrarouge. Ils ont ainsi fait vibrer la molécule un niveau d'énergie après l'autre.",
+    "theme_origine": "modele",
     "titre_relu": "3c04b7a990",
     "zone": "international",
     "classe": 1,
     "classe_titre": "57ebe0578b",
+    "theme": "",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "surveillance-cameras-more-focused-on-diverse-communities-stu",
@@ -2871,25 +2898,25 @@
     "texte_du": "2026-12-28T15:28:43-05:00",
     "image": "https://scx1.b-cdn.net/csz/news/tmb/2022/surveillance-camera.jpg",
     "image_source": "Phys.org",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Les caméras de surveillance visent davantage les quartiers diversifiés",
-    "en_clair": "Une étude révèle que les déplacements dans ces zones sont plus souvent enregistrés dans une base de données accessible à la police. Les caméras sont installées dans des lieux comme les magasins de bricolage ou les écoles.",
     "titre_court": "Les caméras de surveillance visent davantage les quartiers diversifiés",
+    "en_clair": "Une étude révèle que les déplacements dans ces zones sont plus souvent enregistrés dans une base de données accessible à la police. Les caméras sont installées dans des lieux comme les magasins de bricolage ou les écoles.",
+    "theme_origine": "modele",
     "titre_relu": "3c2efd4d27",
     "zone": "international",
     "classe": 1,
     "classe_titre": "d68536d8ff",
+    "theme": "",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "survey-results-offer-paths-to-overcoming-resistance-to-edibl",
@@ -2924,25 +2951,25 @@
     "texte_du": "2026-12-28T15:00:04-05:00",
     "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/survey-results-offer-p.jpg",
     "image_source": "Phys.org",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Une étude explore comment faire accepter les insectes comestibles en Espagne",
-    "en_clair": "L'université de Grenade a publié une étude sur l'acceptation des insectes comme alternative alimentaire durable. Elle cherche à surmonter les réticences des consommateurs.",
     "titre_court": "Une étude explore comment faire accepter les insectes comestibles",
+    "en_clair": "L'université de Grenade a publié une étude sur l'acceptation des insectes comme alternative alimentaire durable. Elle cherche à surmonter les réticences des consommateurs.",
+    "theme_origine": "modele",
     "titre_relu": "51bdfc5f55",
     "zone": "international",
     "classe": 1,
     "classe_titre": "11576d0261",
+    "theme": "",
+    "theme_v": 3,
+    "importance": "normale",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "new-study-reveals-masses-of-both-stars-in-hd-70510",
@@ -2977,25 +3004,24 @@
     "texte_du": "2026-12-28T14:40:01-05:00",
     "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/new-study-reveals-mass.jpg",
     "image_source": "Phys.org",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Les masses des deux étoiles du système HD 70510 enfin mesurées",
-    "en_clair": "La masse des étoiles est essentielle pour comprendre leur structure et leur évolution. L'inclinaison inconnue de l'orbite empêchait jusqu'ici les astronomes de la déterminer.",
     "titre_court": "Les masses des deux étoiles de HD 70510 mesurées",
+    "en_clair": "La masse des étoiles est essentielle pour comprendre leur structure et leur évolution. L'inclinaison inconnue de l'orbite empêchait jusqu'ici les astronomes de la déterminer.",
+    "theme": "Espace et astronomie",
+    "theme_origine": "modele",
     "titre_relu": "ef896f5cc4",
     "zone": "international",
     "classe": 1,
     "classe_titre": "52177159a7",
+    "importance": "normale",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
      "force": 1,
      "importance": 4
-    },
-    "theme_v": 3,
-    "theme": "Espace et astronomie",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "presidentielle-comment-fonctionne-la-regle-des-500-parrainag",
@@ -3006,12 +3032,28 @@
      "Public Sénat",
      "Vie-publique"
     ],
-    "liens": [],
+    "liens": [
+     {
+      "source": "Public Sénat",
+      "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-comment-fonctionne-la-regle-des-500-parrainages-delus-pour-etre-candidat",
+      "titre": "Présidentielle : comment fonctionne la règle des 500 parrainages d’élus pour être candidat ?",
+      "extrait": "Pour pouvoir être candidat à la magistrature suprême, tout c"
+     },
+     {
+      "source": "Vie-publique",
+      "url": "https://www.vie-publique.fr/eclairage/23872-parrainage-des-candidats-la-presidentielle-les-500-signatures?egn-publisher=dila_vp&egn-name=informer_rss_actualites",
+      "titre": "Élection présidentielle : les règles pour les parrainages des candidats",
+      "extrait": "Le dispositif de parrainage (les \"500 signatures\") existe de"
+     }
+    ],
     "a_lire": [
      "https://www.vie-publique.fr/eclairage/23872-parrainage-des-candidats-la-presidentielle-les-500-signatures?egn-publisher=dila_vp&egn-name=informer_rss_actualites",
      "https://www.publicsenat.fr/actualites/politique/presidentielle-comment-fonctionne-la-regle-des-500-parrainages-delus-pour-etre-candidat"
     ],
-    "extraits": [],
+    "extraits": [
+     "Pour pouvoir être candidat à la magistrature suprême, tout candidat doit passer au travers d’un filtre bien connu : obtenir 500 parrainages d’élus, condition nécessaire pour avoir un bulletin à son nom le jour du vote. L",
+     "Le dispositif de parrainage (les \"500 signatures\") existe depuis l'élection du président de la République au suffrage universel direct. L'étape des parrainages détermine la capacité d’un candidat à se présenter à l'élect"
+    ],
     "contexte": "",
     "recent": "2026-12-28T08:00:00+00:00",
     "date": "2026-12-28",
@@ -3021,21 +3063,20 @@
     },
     "note": 0,
     "texte_du": "2026-12-28T08:00:00+00:00",
-    "importance": "normale",
-    "une": false,
+    "image": "https://www.publicsenat.fr/app/uploads/2026/03/SIPA_01259503_000005-1-scaled-e1791993828704-845x563.jpg",
+    "image_source": "Public Sénat",
     "titre_fr": "500 parrainages d'élus sont nécessaires pour être candidat à la présidentielle",
-    "en_clair": null,
-    "titre_court": "500 parrainages d'élus pour la présidentielle",
-    "sans_fait": true,
     "titre_relu": "57cf0f4b33",
-    "ancien_relu": "500 parrainages d'élus sont nécessaires pour être candidat à",
+    "sans_fait": true,
     "zone": "france",
     "classe": 1,
     "classe_titre": "bd2d8c2f4d",
-    "incoherent": "ne rapporte aucun fait",
-    "theme_v": 3,
     "theme": "Présidentielle 2027",
-    "theme_origine": "modele"
+    "theme_origine": "modele",
+    "theme_v": 3,
+    "incoherent": "ne rapporte aucun fait",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "frappes-americaines-il-n-y-a-aucune-raison-militaire-d-attaq",
@@ -3088,26 +3129,24 @@
     "texte_du": "2026-12-29T05:58:48+00:00",
     "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/yhxJ6KmjuiGPYpdTX-x16MOPYpM=/0x0:1280x720/800x0/images/Frappes-americaines-Il-n-y-a-aucune-raison-militaire-d-attaquer-Cuba-denonce-Jean-Luc-Melenchon-candidat-LFI-a-l-election-presidentielle-2408142.jpg",
     "image_source": "BFM TV",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Jean-Luc Mélenchon propose d'envoyer la marine française à Cuba après les frappes américaines",
-    "en_clair": "La classe politique française condamne largement l'opération de Donald Trump. Certains regrettent la réaction jugée trop mesurée du président français.",
     "titre_court": "Mélenchon propose la marine française à Cuba",
+    "en_clair": "La classe politique française condamne largement l'opération de Donald Trump. Certains regrettent la réaction jugée trop mesurée du président français.",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
     "titre_relu": "4e41e1bab3",
-    "ancien_relu": "Jean-Luc Mélenchon propose d'envoyer la marine française à C",
     "zone": "france",
     "classe": 1,
     "classe_titre": "cf5b3df3a1",
+    "importance": "normale",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 12
-    },
-    "theme_v": 3,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "ce-sont-les-civils-qui-trinquent-la-situation-est-dramatique",
@@ -3151,26 +3190,24 @@
     "texte_du": "2026-12-29T05:35:00+00:00",
     "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/Oyq875sPMggA-ehgmyVq1XejNX8=/7x109:2039x1252/800x0/images/Le-centre-ville-de-La-Havane-a-Cuba-en-mai-2025-Photo-d-llustration-2407958.jpg",
     "image_source": "BFM TV",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "La diaspora cubaine en France partagée entre colère et espoir après les frappes américaines",
-    "en_clair": "Certains condamnent une violation du territoire cubain, d'autres espèrent un changement politique. Les échanges commerciaux entre la France et Cuba restent limités.",
     "titre_court": "Cubains de France partagés après les frappes",
+    "en_clair": "Certains condamnent une violation du territoire cubain, d'autres espèrent un changement politique. Les échanges commerciaux entre la France et Cuba restent limités.",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
     "titre_relu": "979c103d25",
-    "ancien_relu": "La diaspora cubaine en France partagée entre colère et espoi",
     "zone": "france",
     "classe": 1,
     "classe_titre": "36b2945fb7",
+    "importance": "normale",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 8
-    },
-    "theme_v": 3,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "yvelines-la-doyenne-des-fran-ais-est-morte-a-l-age-de-114-an",
@@ -3221,19 +3258,19 @@
     "texte_du": "2026-12-28T19:21:12+00:00",
     "image": "https://img.20mn.fr/lZJwv3kOSA2Ypbw3aD0k-Sk/1200x768_madeleine-dellamonica-est-decedee-a-l-age-de-114-ans",
     "image_source": "20 Minutes",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "Madeleine Dellamonica, doyenne des Français, est morte à 114 ans dans les Yvelines",
-    "en_clair": "Née en 1912, elle était devenue la doyenne de France en février dernier. Elle vivait au Vésinet, où elle s'est éteinte.",
     "titre_court": "La doyenne des Français est morte à 114 ans",
+    "en_clair": "Née en 1912, elle était devenue la doyenne de France en février dernier. Elle vivait au Vésinet, où elle s'est éteinte.",
+    "theme_origine": "modele",
     "titre_relu": "c62bd37d91",
     "zone": "france",
     "classe": 1,
     "classe_titre": "08a27000c6",
-    "doublon_de": "une-femme-de-savoir-et-de-passion-la-doyenne-des-fran-ais-ma",
-    "theme_v": 3,
     "theme": "",
-    "theme_origine": "modele"
+    "theme_v": 3,
+    "doublon_de": "une-femme-de-savoir-et-de-passion-la-doyenne-des-fran-ais-ma",
+    "importance": "normale",
+    "une": false
    },
    {
     "id": "un-radar-russe-surpuissant-permettant-de-surveiller-toute-la",
@@ -3290,7 +3327,6 @@
     "etiquette_relue": "dd4cec6e8b-international",
     "importance": "normale",
     "une": false,
-    "ancien_relu": "La Russie installe un radar à Kaliningrad capable de surveil",
     "climat_ia": true,
     "climat": {
      "sens": "off",
@@ -3336,27 +3372,25 @@
     "texte_du": "2026-12-29T05:39:30+01:00",
     "image": "https://img.lemde.fr/2026/12/29/300/0/3734/1867/644/322/60/0/572d52a_ftp-1-0s9lzs37tomt-2026-12-29t035522z-217943681-rc2dhpaemo09-rtrmadp-3-cuba-crisis-usa-china.JPG",
     "image_source": "Le Monde",
-    "importance": "normale",
-    "une": false,
     "titre_fr": "L'Europe prudente, la Chine et la Russie condamnent les frappes américaines sur Cuba",
-    "en_clair": "Paris, Berlin et Londres appellent au respect du droit international sans condamner explicitement Washington. La Chine et la Russie ont dénoncé l'attaque.",
     "titre_court": "Europe prudente, Chine et Russie condamnent les frappes",
+    "en_clair": "Paris, Berlin et Londres appellent au respect du droit international sans condamner explicitement Washington. La Chine et la Russie ont dénoncé l'attaque.",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
     "titre_relu": "00595366d3",
-    "ancien_relu": "L'Europe prudente, la Chine et la Russie condamnent les frap",
     "zone": "international",
     "classe": 1,
     "classe_titre": "ebbabdcb94",
     "etiquette_relue": "ebbabdcb94-international",
+    "importance": "normale",
+    "une": false,
     "climat_ia": true,
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
      "force": 2,
      "importance": 12
-    },
-    "theme_v": 3,
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele"
+    }
    },
    {
     "id": "cuba-emmanuel-macron-deplore-une-attaque-americaine-menee-en",
@@ -4284,9 +4318,9 @@
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "titre_court": "Des milliers de personnes manifestent en Europe contre les frappes sur Cuba",
-    "climat_ia": true,
     "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/P8OUk623HHDPPlPzSV-n_7fmc40=/0x40:768x472/768x0/images/Manifestation-a-Francfort-en-Allemagne-contre-les-frappes-americaines-a-Cuba-le-28-decembre-2026-2408125.jpg",
-    "image_source": "BFM TV"
+    "image_source": "BFM TV",
+    "climat_ia": true
    },
    {
     "id": "cuban-exiles-in-miami-celebrate-us-attack-the-dictatorship-m",
