@@ -848,7 +848,7 @@
    "facteurs": [
     {
      "id": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba",
-     "titre": "Trump défend les frappes sur La Havane et menace Cuba d'une attaque bien plus puissante en cas de riposte",
+     "titre": "Les États-Unis ont bombardé des sites militaires à Cuba, annonce Donald Trump",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 9
@@ -870,7 +870,7 @@
    ],
    "cotes": {
     "off": [
-     "Trump défend les frappes sur La Havane et menace Cuba d'une attaque bien plus puissante en cas de riposte",
+     "Les États-Unis ont bombardé des sites militaires à Cuba, annonce Donald Trump",
      "Une frappe israélienne tue le chef militaire du Hezbollah près de Beyrouth",
      "Une bousculade avant un concert de rap fait au moins 21 morts au Cameroun"
     ],
@@ -893,9 +893,9 @@
    "variation": -2
   },
   "2026-12-29": {
-   "score": 30,
+   "score": 31,
    "etiquette": "Inquiétant",
-   "nb": 97,
+   "nb": 101,
    "cote": "off",
    "facteurs": [
     {
@@ -906,15 +906,15 @@
      "part": 4
     },
     {
-     "id": "palestine-le-bilan-des-morts-a-gaza-atteint-les-75-000-perso",
-     "titre": "Le bilan des morts à Gaza atteint 75 000 personnes, selon les autorités locales",
+     "id": "frappes-americaines-sur-cuba-donald-trump-veut-imposer-son-t",
+     "titre": "Les avions de ligne sont interdits de survol de Cuba par crainte de tirs de missiles",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 3
     },
     {
      "id": "paracetamol-made-in-france-les-premieres-bo-tes-arriveront-d",
-     "titre": "Le paracétamol fabriqué en France arrivera en pharmacie dès juillet",
+     "titre": "Pour produire du paracétamol en France, le gouvernement accepte six centimes de plus par boîte",
      "sens": "on",
      "facteur": "avis du modèle",
      "part": 1
@@ -923,26 +923,26 @@
    "cotes": {
     "off": [
      "Une bousculade avant un concert de rap fait au moins 21 morts au Cameroun",
-     "Le bilan des morts à Gaza atteint 75 000 personnes, selon les autorités locales",
-     "Une attaque russe fait trois morts à Zaporijjia, dans le sud de l'Ukraine"
+     "Les avions de ligne sont interdits de survol de Cuba par crainte de tirs de missiles",
+     "Le bilan des morts à Gaza atteint 75 000 personnes, selon les autorités locales"
     ],
     "on": [
-     "Le paracétamol fabriqué en France arrivera en pharmacie dès juillet",
-     "Kyiv et Moscou annoncent un échange de 700 prisonniers de guerre cette semaine",
-     "La France renforce les contrôles de sécurité incendie dans les lieux de nuit"
+     "Pour produire du paracétamol en France, le gouvernement accepte six centimes de plus par boîte",
+     "Donald Trump annonce un échange de 1 400 prisonniers russes et ukrainiens fin décembre",
+     "La Grèce interdira les réseaux sociaux aux moins de 15 ans dès janvier 2027"
     ]
    },
    "sur": 10,
-   "inquietent": 68,
+   "inquietent": 74,
    "rassurent": 7,
    "temps": [
-    14,
-    54,
-    22,
+    13,
+    61,
+    20,
     7,
     0
    ],
-   "variation": 3
+   "variation": 4
   }
  }
 }

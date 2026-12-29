@@ -18,8 +18,8 @@
        "url": "https://www.liberation.fr/international/moyen-orient/le-bilan-des-morts-a-gaza-atteint-75-000-selon-le-ministere-de-la-sante-20261229_7O4F6DXKSBCJBIB7KC4D3GQCIU/"
       }
      ],
-     "medias": 16,
-     "note": 4,
+     "medias": 17,
+     "note": 5,
      "edition": null
     },
     {
@@ -1335,8 +1335,8 @@
     {
      "id": "frappe-unilaterale-folie-meurtriere-crime-la-classe-politiqu",
      "date": "2026-12-29",
-     "titre": "Les chefs politiques français condamnent unanimement l'attaque des États-Unis contre Cuba",
-     "en_clair": "De Jean-Luc Mélenchon à Marine Le Pen en passant par Emmanuel Macron, tous les principaux candidats à la présidentielle ont critiqué l'opération américaine. Le président sortant a appelé à la « retenue », une position jugée insuffisante par certains.",
+     "titre": "Jean-Luc Mélenchon propose d'envoyer la marine française à Cuba après les frappes américaines",
+     "en_clair": "La classe politique française condamne largement l'opération de Donald Trump. Certains regrettent la réaction jugée trop mesurée du président français.",
      "liens": [
       {
        "source": "LCP (La Chaîne parlementaire)",
@@ -1347,7 +1347,7 @@
        "url": "https://www.liberation.fr/politique/frappes-americaines-a-cuba-de-melenchon-a-le-pen-une-attaque-unanimement-condamnee-20261228_5DBQJ5YBHJBPZJYOR7EOWUHRWY/"
       }
      ],
-     "medias": 3,
+     "medias": 5,
      "note": 5,
      "edition": null
     },
@@ -1371,21 +1371,21 @@
      "edition": null
     },
     {
-     "id": "presidentielle-fetes-religieuses-le-plan-vigipirate-maintenu",
+     "id": "vigipirate-le-niveau-d-alerte-actuellement-intermediaire-vig",
      "date": "2026-12-29",
      "titre": "Le plan Vigipirate maintenu au niveau « vigilance renforcée » jusqu'à la présidentielle",
      "en_clair": "Le Premier ministre a confirmé le maintien de ce niveau pour la période hiver-printemps 2027, incluant les fêtes et les élections. Sébastien Lecornu a justifié cette décision par l'analyse de la menace, qui ne justifie pas de relever l'alerte.",
      "liens": [
       {
-       "source": "BFM TV",
-       "url": "https://www.bfmtv.com/police-justice/presidentielle-fetes-religieuses-le-plan-vigipirate-maintenu-en-2027-au-niveau-intermediaire-vigilance-renforcee-pour-la-periode-hiver-printemps_AD-202612290254.html"
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/societe/article/2026/12/29/vigipirate-sebastien-lecornu-annonce-le-maintien-des-niveaux-d-alerte-actuels-cette-posture-marque-l-effort-sur-la-securisation-des-grandes-fetes-religieuses-et-des-echeances-electorales-nationales-du-printemps_6826240_3224.html"
       },
       {
-       "source": "France Info",
-       "url": "https://www.franceinfo.fr/societe/armee-securite-defense/le-plan-vigipirate-maintenu-a-son-niveau-intermediaire-vigilance-renforcee-jusqu-a-la-presidentielle_8348513.html#xtor=RSS-3-[lestitres]"
+       "source": "BFM TV",
+       "url": "https://www.bfmtv.com/police-justice/presidentielle-fetes-religieuses-le-plan-vigipirate-maintenu-en-2027-au-niveau-intermediaire-vigilance-renforcee-pour-la-periode-hiver-printemps_AD-202612290254.html"
       }
      ],
-     "medias": 2,
+     "medias": 3,
      "note": 2,
      "edition": null
     },
@@ -2580,6 +2580,25 @@
   "Réseaux sociaux": {
    "entrees": [
     {
+     "id": "la-grece-interdira-les-reseaux-sociaux-aux-enfants-de-moins-",
+     "date": "2026-12-29",
+     "titre": "La Grèce interdira les réseaux sociaux aux moins de 15 ans dès janvier 2027",
+     "en_clair": "Ce sont les plateformes, et non les parents, qui devront vérifier l'âge des utilisateurs et désactiver les comptes des enfants concernés.",
+     "liens": [
+      {
+       "source": "BFM TV",
+       "url": "https://www.bfmtv.com/tech/actualites/reseaux-sociaux/la-grece-interdira-les-reseaux-sociaux-aux-enfants-de-moins-de-15-ans-des-le-1er-janvier-2027_AD-202612290367.html"
+      },
+      {
+       "source": "Euronews (fr)",
+       "url": "https://fr.euronews.com/2026/12/29/la-grece-appliquera-des-janvier-2027-linterdiction-des-reseaux-sociaux-pour-les-moins-de-1"
+      }
+     ],
+     "medias": 6,
+     "note": 3,
+     "edition": null
+    },
+    {
      "id": "teddy-riner-intervenant-pour-stopper-une-bagarre-en-pleine-r",
      "date": "2026-12-25",
      "titre": "Teddy Riner sépare deux individus qui se bagarrent en pleine rue, la vidéo fait réagir",
@@ -2881,8 +2900,8 @@
     {
      "id": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba",
      "date": "2026-12-29",
-     "titre": "Trump défend les frappes sur La Havane et menace Cuba d'une attaque bien plus puissante en cas de riposte",
-     "en_clair": "Des avions américains ont bombardé des installations militaires pour détruire des armes. Le gouvernement cubain affirme son droit à se défendre et nie posséder un tel arsenal.",
+     "titre": "Les États-Unis ont bombardé des sites militaires à Cuba, annonce Donald Trump",
+     "en_clair": "Le président américain invoque une « menace directe » et promet une attaque bien plus puissante en cas de riposte. Cuba revendique son droit à se défendre et nie posséder les armes visées.",
      "liens": [
       {
        "source": "Japan Times",
@@ -2917,10 +2936,29 @@
      "edition": null
     },
     {
+     "id": "experts-and-officials-question-what-s-next-after-trump-s-str",
+     "date": "2026-12-29",
+     "titre": "Donald Trump menace Cuba d'« aller jusqu'au bout » avec de nouvelles frappes aériennes",
+     "en_clair": "Washington dit avoir détruit un site militaire et des stocks présumés de drones. Des élus et des experts doutent d'une menace sérieuse, et le but poursuivi reste flou.",
+     "liens": [
+      {
+       "source": "The Guardian",
+       "url": "https://www.theguardian.com/world/2026/dec/29/whats-next-trump-airstrikes-cuba"
+      },
+      {
+       "source": "Straits Times",
+       "url": "https://www.straitstimes.com/world/trump-faces-mounting-questions-over-cuba-strikes-as-us-weighs-next-steps"
+      }
+     ],
+     "medias": 22,
+     "note": 5,
+     "edition": null
+    },
+    {
      "id": "frappes-americaines-sur-cuba-donald-trump-veut-imposer-son-t",
      "date": "2026-12-29",
-     "titre": "Les avions de ligne interdits de survoler Cuba après les frappes américaines",
-     "en_clair": "Les perturbations s'ajoutent aux intempéries qui paralysent déjà une grande partie de l'Amérique du Nord. De nombreux voyageurs sont bloqués, notamment à Miami et à Cuba.",
+     "titre": "Les avions de ligne sont interdits de survol de Cuba par crainte de tirs de missiles",
+     "en_clair": "Prise lundi par les principales autorités aéronautiques mondiales après le bombardement américain d'un site militaire, la décision perturbe les routes aériennes.",
      "liens": [
       {
        "source": "Le Monde",
@@ -2931,7 +2969,7 @@
        "url": "https://www.thehindu.com/news/international/flight-disruptions-ripple-across-the-americas-after-us-attack-on-cuba/article71866558.ece"
       }
      ],
-     "medias": 20,
+     "medias": 21,
      "note": 5,
      "edition": null
     },
@@ -2974,21 +3012,21 @@
      "edition": null
     },
     {
-     "id": "direct-frappes-americaines-sur-cuba-le-conseil-de-securite-d",
+     "id": "a-quoi-peut-servir-la-reunion-du-conseil-de-securite-de-l-on",
      "date": "2026-12-29",
-     "titre": "Cuba déclare n'attaquer jamais les États-Unis ni aucune autre nation",
-     "en_clair": "Le Conseil de sécurité de l'ONU se réunit mardi à la demande de la Russie et de la Chine après les frappes américaines sur le port de La Havane. La Pologne craint que l'attention américaine portée à Cuba ne détourne les États-Unis de l'Europe.",
+     "titre": "Frappes américaines sur Cuba : le Conseil de sécurité des Nations unies se réunit en urgence",
+     "en_clair": "Cuba, la Russie et la Chine l'ont réclamé. Le Conseil peut prendre des mesures pour réduire les tensions, mais les États-Unis y disposent d'un droit de veto.",
      "liens": [
+      {
+       "source": "France Info",
+       "url": "https://www.franceinfo.fr/monde/cuba/frappes-americaines-sur-cuba/a-quoi-peut-servir-la-reunion-du-conseil-de-securite-de-l-onu-apres-les-frappes-americaines-sur-cuba_8348303.html#xtor=RSS-3-[lestitres]"
+      },
       {
        "source": "Libération",
        "url": "https://www.liberation.fr/international/amerique/en-direct-les-etats-unis-ont-mene-une-frappe-de-precision-contre-cuba-annonce-donald-trump-20261228_66G4PTGA3JHCJCWPYF5QLQ7ZRE/"
-      },
-      {
-       "source": "France Info",
-       "url": "https://www.franceinfo.fr/monde/cuba/info-franceinfo-cuba-la-france-soutient-la-tenue-d-une-reunion-d-urgence-du-conseil-de-securite-des-nations-unies_8347559.html#xtor=RSS-3-[lestitres]"
       }
      ],
-     "medias": 14,
+     "medias": 15,
      "note": 5,
      "edition": null
     },
@@ -3052,8 +3090,8 @@
     {
      "id": "manuel-cuesta-morua-une-figure-de-la-dissidence-cubaine-empr",
      "date": "2026-12-29",
-     "titre": "Cuba arrête le dissident Manuel Cuesta Morúa après l'attaque américaine",
-     "en_clair": "Des agents de la sécurité d'État ont interpellé l'historien de 63 ans à son domicile. Il dirige le Conseil pour la transition démocratique à Cuba.",
+     "titre": "Cuba arrête une figure de l'opposition après les bombardements américains, selon son organisation",
+     "en_clair": "Manuel Cuesta a été interpellé lundi par des agents de la sécurité d'État, à son domicile d'Alamar, à l'est de La Havane.",
      "liens": [
       {
        "source": "France Info",
@@ -3064,26 +3102,26 @@
        "url": "https://www.lefigaro.fr/international/cuba-le-dissident-politique-manuel-cuesta-morua-arrete-denonce-un-collectif-d-opposition-20261228"
       }
      ],
-     "medias": 8,
+     "medias": 10,
      "note": 5,
      "edition": null
     },
     {
-     "id": "trump-says-us-may-go-all-the-way-on-cuba",
+     "id": "direct-bombardements-americains-a-cuba-le-chef-de-l-onu-appe",
      "date": "2026-12-29",
-     "titre": "Trump menace d'aller jusqu'au bout à Cuba, qui rompt ses liens avec Washington",
-     "en_clair": "Le président américain a prévenu que des attaques supplémentaires pourraient avoir lieu si Cuba ne cédait pas. Cuba a rompu ses relations diplomatiques avec Washington, et des manifestations ont éclaté en Europe.",
+     "titre": "Frappe américaine à Cuba : le chef des Nations unies appelle à renoncer à toute action militaire",
+     "en_clair": "Antonio Guterres a lancé cet appel mardi lors d'une réunion d'urgence du Conseil de sécurité. Il a jugé qu'il fallait d'abord empêcher une escalade du conflit.",
      "liens": [
       {
-       "source": "Euractiv",
-       "url": "https://www.rapporteur.com/news/trump-says-us-may-go-all-the-way-on-cuba/"
+       "source": "RFI",
+       "url": "https://www.rfi.fr/fr/am%C3%A9riques/20261229-frappes-am%C3%A9ricaines-sur-cuba-le-conseil-de-s%C3%A9curit%C3%A9-de-l-onu-tiendra-une-r%C3%A9union-d-urgence"
       },
       {
-       "source": "Korea Times",
-       "url": "https://www.koreatimes.co.kr/world/20261229/trump-says-us-is-not-finished-in-cuba?utm_source=rss"
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/international/live/2026/12/29/en-direct-cuba-a-la-reunion-d-urgence-de-l-onu-apres-le-bombardement-americain-le-secretaire-general-demande-aux-deux-pays-de-renoncer-a-toute-action-militaire_6826037_3210.html"
       }
      ],
-     "medias": 6,
+     "medias": 8,
      "note": 5,
      "edition": null
     },
@@ -3179,6 +3217,25 @@
      "edition": null
     },
     {
+     "id": "from-siege-to-open-attack-trump-s-actions-against-cuba",
+     "date": "2026-12-29",
+     "titre": "Après avoir frappé Cuba, Trump la met en garde contre toute riposte : « Nous n'avons pas fini »",
+     "en_clair": "La frappe de lundi, menée sans l'aval du Congrès, repose sur des affirmations non vérifiées au sujet de drones. Des milliers de Cubains ont ensuite manifesté à La Havane.",
+     "liens": [
+      {
+       "source": "The Hindu",
+       "url": "https://www.thehindu.com/news/international/from-siege-to-open-attack-trumps-actions-against-cuba/article71865801.ece"
+      },
+      {
+       "source": "Hindustan Times",
+       "url": "https://www.hindustantimes.com/world-news/wanted-that-feeling-again-trump-ally-claims-venezuela-link-behind-us-attack-in-cuba-101798550430658.html"
+      }
+     ],
+     "medias": 5,
+     "note": 5,
+     "edition": null
+    },
+    {
      "id": "us-prepared-for-cuba-retaliation-that-never-came",
      "date": "2026-12-29",
      "titre": "Les États-Unis s'étaient préparés à une riposte de Cuba qui n'a pas eu lieu",
@@ -3228,6 +3285,63 @@
       }
      ],
      "medias": 4,
+     "note": 5,
+     "edition": null
+    },
+    {
+     "id": "pourquoi-les-etats-unis-ont-ils-attaque-cuba-et-que-pourrait",
+     "date": "2026-12-29",
+     "titre": "La Pologne craint que l'attaque contre Cuba ne détourne les États-Unis de l'Europe",
+     "en_clair": "Les Américains disent avoir visé des installations de drones et de missiles à La Havane. De nombreux analystes soupçonnent que ce n'est peut-être que le début de l'action militaire.",
+     "liens": [
+      {
+       "source": "The Conversation France",
+       "url": "https://theconversation.com/pourquoi-les-etats-unis-ont-ils-attaque-cuba-et-que-pourrait-il-se-passer-ensuite-299645"
+      },
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/international/live/2026/12/29/en-direct-guerre-en-ukraine-la-pologne-craint-un-desinteret-de-la-part-des-etats-unis-apres-leur-attaque-sur-cuba_6825724_3210.html"
+      }
+     ],
+     "medias": 4,
+     "note": 5,
+     "edition": null
+    },
+    {
+     "id": "us-military-attack-on-cuba-violates-international-law-says-u",
+     "date": "2026-12-29",
+     "titre": "Le chef des Nations unies juge que l'attaque américaine sur Cuba viole le droit international",
+     "en_clair": "Pour António Guterres, la frappe menée lundi à l'aube contre La Havane est condamnable. Des manifestations ont eu lieu à Paris, Berlin et Madrid.",
+     "liens": [
+      {
+       "source": "Nations unies (en)",
+       "url": "https://news.un.org/feed/view/en/story/2026/12/1169081"
+      },
+      {
+       "source": "Euronews",
+       "url": "https://www.euronews.com/2026/12/29/un-chief-guterres-says-us-strikes-on-cuba-violated-international-law"
+      }
+     ],
+     "medias": 3,
+     "note": 5,
+     "edition": null
+    },
+    {
+     "id": "bombardements-americains-a-cuba-donald-trump-frustre-de-l-en",
+     "date": "2026-12-29",
+     "titre": "En bombardant Cuba, Donald Trump cherchait un coup d'éclat, selon une politiste",
+     "en_clair": "Pour Marie-Cécile Naves, le président américain, frustré par l'enlisement en Iran, voulait entretenir sa marque. Les pays d'Amérique latine, bien que divisés, ne voient pas ces frappes comme un incident isolé.",
+     "liens": [
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/idees/article/2026/12/29/bombardements-americains-a-cuba-donald-trump-frustre-de-l-enlisement-en-iran-avait-envie-d-un-coup-d-eclat-pour-entretenir-sa-marque_6826284_3232.html"
+      },
+      {
+       "source": "The Hindu",
+       "url": "https://www.thehindu.com/news/international/as-us-bombs-hit-cuba-latin-america-hears-trumps-drums-of-war/article71868222.ece"
+      }
+     ],
+     "medias": 3,
      "note": 5,
      "edition": null
     },
@@ -3287,8 +3401,8 @@
     {
      "id": "ce-n-est-pas-vraiment-une-surprise-temoignage-et-images-de-c",
      "date": "2026-12-29",
-     "titre": "À Paris, des centaines de soutiens à Cuba manifestent contre les frappes américaines",
-     "en_clair": "La place de la République s'est remplie de drapeaux cubains et de partis de gauche, quelques heures après les bombardements sur La Havane. Les manifestants condamnent le président américain.",
+     "titre": "Des centaines de manifestants à Paris contre les frappes américaines sur Cuba",
+     "en_clair": "La place de la République s'est remplie de drapeaux cubains et de partis de gauche quelques heures après les bombardements sur La Havane. La communauté cubaine en France est partagée entre peur pour ses proches et espoir de changement.",
      "liens": [
       {
        "source": "Libération",
@@ -3299,7 +3413,7 @@
        "url": "https://www.lemonde.fr/politique/article/2026/12/29/cuba-la-gauche-francaise-se-retrouve-dans-la-critique-de-donald-trump-malgre-quelques-divergences_6826153_823448.html"
       }
      ],
-     "medias": 11,
+     "medias": 14,
      "note": 4,
      "edition": null
     },
@@ -3325,8 +3439,8 @@
     {
      "id": "foreign-minister-says-britain-can-t-support-us-strikes-on-cu",
      "date": "2026-12-29",
-     "titre": "Le Royaume-Uni refuse de soutenir la frappe américaine contre Cuba",
-     "en_clair": "Andy Burnham a déclaré que son pays n'avait pas vu les preuves justifiant cette action militaire en droit international. Le Royaume-Uni mise sur la désescalade et la diplomatie, tout en restant en contact avec les États-Unis.",
+     "titre": "Le Royaume-Uni refuse de soutenir les frappes américaines contre Cuba",
+     "en_clair": "Londres dit ne pas avoir vu de preuves justifiant cette action en droit international. Le gouvernement britannique appelle à la désescalade, mais assure que sa relation étroite avec les États-Unis perdure.",
      "liens": [
       {
        "source": "Euractiv",
@@ -3337,7 +3451,7 @@
        "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/britain-cannot-support-us-strike-on-cuba-foreign-secretary-says?traffic_source=rss"
       }
      ],
-     "medias": 6,
+     "medias": 5,
      "note": 4,
      "edition": null
     },
@@ -3418,6 +3532,25 @@
      "edition": null
     },
     {
+     "id": "critics-around-the-globe-rebuke-us-attack-on-cuba-as-trump-s",
+     "date": "2026-12-29",
+     "titre": "L'attaque américaine contre Cuba est critiquée dans le monde entier",
+     "en_clair": "Donald Trump affirme que Cuba avait des drones capables d'atteindre les États-Unis en quelques minutes. La République dominicaine a expulsé des diplomates cubains et ouvert ses aéroports à l'armée américaine.",
+     "liens": [
+      {
+       "source": "Stuff (Nouvelle-Zélande)",
+       "url": "https://www.stuff.co.nz/world-news/361075461/critics-around-globe-rebuke-us-attack-cuba-trump-s"
+      },
+      {
+       "source": "Jacobin",
+       "url": "https://jacobin.com/2026/12/trump-dominican-republic-cuba-war"
+      }
+     ],
+     "medias": 2,
+     "note": 3,
+     "edition": null
+    },
+    {
      "id": "frappes-americaines-a-cuba-presidentielle-2027-le-8h30-franc",
      "date": "2026-12-29",
      "titre": "Frappes à Cuba : Trump a peut-être visé un dernier coup d'éclat, selon un historien",
@@ -3429,6 +3562,25 @@
       }
      ],
      "medias": 5,
+     "note": 2,
+     "edition": null
+    },
+    {
+     "id": "ce-qu-il-faut-savoir-de-la-doctrine-monroe-un-texte-vieux-de",
+     "date": "2026-12-29",
+     "titre": "Trump ressuscite la doctrine Monroe pour justifier ses frappes à Cuba",
+     "en_clair": "Ce principe vieux de deux siècles affirme que les Amériques sont la zone d'influence exclusive des États-Unis. Donald Trump l'a invoqué après avoir bombardé la capitale cubaine.",
+     "liens": [
+      {
+       "source": "France Info",
+       "url": "https://www.franceinfo.fr/monde/venezuela/attaque-americaine-sur-le-venezuela/la-doctrine-monroe-un-texte-vieux-de-deux-siecles-exhume-par-donald-trump-pour-justifier-sa-politique-etrangere_7719877.html#xtor=RSS-3-[lestitres]"
+      },
+      {
+       "source": "France Culture",
+       "url": "https://www.radiofrance.fr/franceculture/podcasts/l-info-de-france-culture/macron-trump-entre-mano-a-mano-et-bras-de-fer-7836772"
+      }
+     ],
+     "medias": 3,
      "note": 2,
      "edition": null
     },
@@ -3445,21 +3597,6 @@
      ],
      "medias": 2,
      "note": 2,
-     "edition": null
-    },
-    {
-     "id": "frappes-americaines-il-n-y-a-aucune-raison-militaire-d-attaq",
-     "date": "2026-12-29",
-     "titre": "Jean-Luc Mélenchon propose d'envoyer la marine française à Cuba après les frappes américaines",
-     "en_clair": "La classe politique française condamne largement l'opération de Donald Trump. Certains regrettent la réaction jugée trop mesurée du président français.",
-     "liens": [
-      {
-       "source": "BFM TV",
-       "url": "https://www.bfmtv.com/international/video-frappes-americaines-il-n-y-a-aucune-raison-militaire-d-attaquer-cuba-denonce-jean-luc-melenchon-candidat-lfi-a-l-election-presidentielle_VN-202612280514.html"
-      }
-     ],
-     "medias": 3,
-     "note": 0,
      "edition": null
     },
     {
@@ -6018,6 +6155,21 @@
      "edition": null
     },
     {
+     "id": "cuba-strikes-will-deepen-n-korea-s-distrust-of-u-s-ex-n-k-di",
+     "date": "2026-12-29",
+     "titre": "Les frappes américaines à Cuba devraient braquer la Corée du Nord, selon un de ses ex-diplomates",
+     "en_clair": "Aux yeux du régime, ces bombardements confirment que les États-Unis sont une menace, estime cet ancien représentant. Cela risque de compliquer toute future négociation de désarmement.",
+     "liens": [
+      {
+       "source": "Yonhap (Corée du Sud)",
+       "url": "https://en.yna.co.kr/view/AEN20261229007800315"
+      }
+     ],
+     "medias": 5,
+     "note": 3,
+     "edition": null
+    },
+    {
      "id": "chinese-foreign-minister-hails-historic-year-in-u-s-ties",
      "date": "2026-12-29",
      "titre": "Le chef de la diplomatie chinoise salue une année « historique » dans les relations avec les États-Unis",
@@ -8383,7 +8535,7 @@
      "id": "megaspeed-la-societe-soup-onnee-d-avoir-detourne-des-puces-n",
      "date": "2026-12-29",
      "titre": "Singapour inculpe Megaspeed pour un trafic présumé de puces d'intelligence artificielle",
-     "en_clair": "L'affaire montre comment Singapour peut contrôler le commerce de ces composants sans appliquer les restrictions américaines.",
+     "en_clair": "C'est le premier pays à poursuivre l'entreprise dans ce scandale des puces Nvidia. L'affaire montre comment il peut contrôler ce commerce sans appliquer les restrictions américaines.",
      "liens": [
       {
        "source": "BBC News",
@@ -8396,6 +8548,25 @@
      ],
      "medias": 23,
      "note": 4,
+     "edition": null
+    },
+    {
+     "id": "google-says-gemini-ai-models-code-stolen-hacker-used-employe",
+     "date": "2026-12-29",
+     "titre": "Un pirate a volé le code de deux intelligences artificielles de Google, selon l'entreprise",
+     "en_clair": "Un pirate a exploité une faille liée à un identifiant d'employé pour accéder à l'environnement de test. L'entreprise ne sait pas encore exactement ce qui a été dérobé.",
+     "liens": [
+      {
+       "source": "NDTV (Inde)",
+       "url": "https://www.ndtv.com/world-news/google-says-hacker-stole-code-of-its-ai-models-gemini-4-hydrogen-and-gemini-4-carbon-12527115#publisher=newsstand"
+      },
+      {
+       "source": "The Guardian",
+       "url": "https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas"
+      }
+     ],
+     "medias": 11,
+     "note": 3,
      "edition": null
     },
     {
@@ -9674,6 +9845,25 @@
   "Extrême droite en Europe": {
    "entrees": [
     {
+     "id": "legislatives-en-espagne-le-roi-felipe-vi-charge-le-chef-de-l",
+     "date": "2026-12-29",
+     "titre": "Le roi d'Espagne charge le chef de la droite de former un gouvernement",
+     "en_clair": "Alberto Núñez Feijoo, président du Parti populaire, était arrivé en tête des élections législatives il y a un mois.",
+     "liens": [
+      {
+       "source": "BFM TV",
+       "url": "https://www.bfmtv.com/international/europe/espagne/legislatives-en-espagne-le-roi-felipe-vi-charge-le-chef-de-la-droite-alberto-nunez-feijoo-de-former-un-gouvernement_AD-202612290308.html"
+      },
+      {
+       "source": "Google News",
+       "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxNdTl2UkpEaEFpNk5TeXF5S0Jhb3RUOTFRRlBKM1RSV2tHdndRaXJ1cUd0S2FwV1pzZ3VhRWxxS09aSFNsOW4xd0hkcVBtWXA1eFhESl90VnprZlNRLUNMQmo0MXZ6Y01lX2tzcjlaYnNHQzU4MHF0VGhYcVA4cVFwa0ZNbXYtazd1U2FZWjcyQjlSdHFleGc0N0JuT3hnRVQ3STN3bGE5eVUwSUctUGtObDAxUmV3TjRHalY1Tl9RR01NYlNvWjVCZjBVUWZsVGRnaFVIM1ZuN3BBcFZWUVBnQXJHNjl6ZmYtNEprckRzc2pEYmFGVnlBcktHY3ozUTAxVGdzSGQtR1o0bld3VXF3eEFFbWd5dw?oc=5"
+      }
+     ],
+     "medias": 5,
+     "note": 4,
+     "edition": null
+    },
+    {
      "id": "le-chef-du-parti-d-extreme-droite-espagnol-vox-dit-soutenir-",
      "date": "2026-12-28",
      "titre": "Le chef du parti d'extrême droite espagnol Vox soutient les frappes américaines à Cuba",
@@ -10257,8 +10447,8 @@
     {
      "id": "bercy-accorde-un-delai-de-tolerance-pour-payer-les-amendes-e",
      "date": "2026-12-29",
-     "titre": "Bercy accorde un délai de tolérance pour payer les amendes en ligne après une cyberattaque",
-     "en_clair": "Le site amendes.gouv.fr est toujours suspendu, a annoncé la direction générale des finances publiques ce mardi. Les usagers ne seront pas pénalisés pour les retards de paiement.",
+     "titre": "Panne d'Amendes.gouv.fr : un délai supplémentaire pour payer, pas pour contester",
+     "en_clair": "Le site de paiement des contraventions est inaccessible depuis le 24 décembre à cause d'une cyberattaque. Les automobilistes qui veulent contester leur PV doivent surveiller les dates limites.",
      "liens": [
       {
        "source": "Le Figaro",
@@ -10270,6 +10460,21 @@
       }
      ],
      "medias": 12,
+     "note": 2,
+     "edition": null
+    },
+    {
+     "id": "cyberattaque-contre-le-grand-orient-de-france-un-homme-de-22",
+     "date": "2026-12-29",
+     "titre": "Un homme de 22 ans jugé le 8 janvier pour la cyberattaque contre le Grand Orient de France",
+     "en_clair": "Les enquêteurs de la DGSI l'ont aussi lié à des attaques contre un hôpital de Perpignan et un lycée de Cholet.",
+     "liens": [
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/pixels/article/2026/12/29/cyberattaque-contre-le-grand-orient-de-france-un-homme-de-22-ans-juge-le-8-janvier_6826236_4408996.html"
+      }
+     ],
+     "medias": 4,
      "note": 2,
      "edition": null
     },
@@ -10289,7 +10494,7 @@
       }
      ],
      "medias": 7,
-     "note": 2,
+     "note": 3,
      "edition": null
     },
     {
@@ -10324,6 +10529,25 @@
       {
        "source": "Clubic",
        "url": "https://www.clubic.com/actualite-645997-la-poste-mobile-victime-d-une-cyberattaque-avec-une-fuite-de-donnees-a-la-cle.html"
+      }
+     ],
+     "medias": 2,
+     "note": 2,
+     "edition": null
+    },
+    {
+     "id": "springer-nature-reels-from-cyberattack-with-services-still-d",
+     "date": "2026-12-28",
+     "titre": "L'éditeur scientifique Springer Nature paralysé par une cyberattaque",
+     "en_clair": "Sites et services de l'éditeur sont hors ligne depuis plusieurs jours. Le manque d'informations sur l'incident suscite l'inquiétude des chercheurs et des abonnés.",
+     "liens": [
+      {
+       "source": "Gizmodo",
+       "url": "https://gizmodo.com/springer-nature-reels-from-cyberattack-with-services-still-down-days-later-2000857301"
+      },
+      {
+       "source": "Science",
+       "url": "https://www.science.org/content/article/springer-nature-websites-offline-days-after-cyberattack"
       }
      ],
      "medias": 2,
@@ -11386,6 +11610,21 @@
   "Ukraine et Russie": {
    "entrees": [
     {
+     "id": "la-fin-du-gaz-russe-en-france-c-est-maintenant",
+     "date": "2026-12-29",
+     "titre": "La fin du gaz russe en France, c’est maintenant",
+     "en_clair": "Les sanctions internationales liées à la guerre en Ukraine prennent effet au 1er janvier 2027, interdisant toute importation de gaz russe par l'UE et la France. Le gaz russe représentait environ 15 % de la consommation européenne de gaz en 2026.",
+     "liens": [
+      {
+       "source": "BFM TV",
+       "url": "https://www.bfmtv.com/economie/video-la-fin-du-gaz-russe-en-france-c-est-maintenant_VN-202612290362.html"
+      }
+     ],
+     "medias": 2,
+     "note": 4,
+     "edition": null
+    },
+    {
      "id": "missile-abattu-en-finlande-vladimir-poutine-reconna-t-la-res",
      "date": "2026-12-29",
      "titre": "Vladimir Poutine présente ses excuses à la Finlande après le tir d'un missile",
@@ -11400,34 +11639,72 @@
        "url": "https://www.bfmtv.com/international/asie/russie/video-missile-russe-abattu-en-finlande-vladimir-poutine-reconnait-une-defaillance-technique-et-presente-ses-excuses_VN-202612290218.html"
       }
      ],
-     "medias": 16,
+     "medias": 15,
      "note": 3,
      "edition": null
     },
     {
-     "id": "kyiv-et-moscou-annoncent-un-echange-de-700-prisonniers-cette",
+     "id": "donald-trump-annonce-un-echange-de-prisonniers-russes-et-ukr",
      "date": "2026-12-29",
-     "titre": "Kyiv et Moscou annoncent un échange de 700 prisonniers de guerre cette semaine",
-     "en_clair": "Les retours auront lieu entre mercredi et jeudi. Le jour de l'annonce, une frappe russe a tué trois personnes dans le nord-est de l'Ukraine.",
+     "titre": "Donald Trump annonce un échange de 1 400 prisonniers russes et ukrainiens fin décembre",
+     "en_clair": "Les libérations sont prévues mercredi et jeudi, avec 700 prisonniers pour chaque camp, avant un cessez-le-feu entre les deux pays pour le Nouvel An.",
      "liens": [
-      {
-       "source": "Libération",
-       "url": "https://www.liberation.fr/international/europe/kyiv-et-moscou-annoncent-un-echange-de-700-prisonniers-cette-semaine-20261229_SRDTY2JLIFB4XPKO443QKCGHZQ/"
-      },
       {
        "source": "France 24",
        "url": "https://www.france24.com/fr/europe/20261229-kiev-et-moscou-annoncent-un-%C3%A9change-de-700-prisonniers-cette-semaine"
+      },
+      {
+       "source": "France Info",
+       "url": "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/l-ukraine-et-la-russie-annoncent-un-echange-de-700-prisonniers-fin-decembre_8348213.html#xtor=RSS-3-[lestitres]"
       }
      ],
-     "medias": 4,
+     "medias": 8,
+     "note": 3,
+     "edition": null
+    },
+    {
+     "id": "finlande-la-russie-soup-onnee-d-une-nouvelle-violation-de-l-",
+     "date": "2026-12-29",
+     "titre": "La Finlande dénonce une nouvelle intrusion dans son ciel, par un avion probablement russe",
+     "en_clair": "Le 23 décembre, un missile de croisière chargé d'explosifs et venu de Russie avait déjà été abattu au-dessus du pays.",
+     "liens": [
+      {
+       "source": "La Tribune",
+       "url": "https://www.latribune.fr/article/la-tribune-dimanche/dans-le-monde/198958102225514/finlande-la-russie-soupconnee-d-une-nouvelle-violation-de-l-espace-aerien"
+      },
+      {
+       "source": "Vie-publique",
+       "url": "https://www.vie-publique.fr/en-bref/305879-finlande-un-missile-russe-abattu-dans-son-espace-aerien?egn-publisher=dila_vp&egn-name=informer_rss_actualites"
+      }
+     ],
+     "medias": 3,
+     "note": 3,
+     "edition": null
+    },
+    {
+     "id": "le-cessez-le-feu-n-a-absolument-pas-ete-respecte-sur-le-fron",
+     "date": "2026-12-29",
+     "titre": "En Ukraine, la trêve de Noël a été violée sur le front, affirme une pilote de drone belge",
+     "en_clair": "À quelques jours de la fin de son mandat, le chef de l'ONU presse Kiev et Moscou de profiter des pauses de Noël et du Nouvel An pour négocier un véritable cessez-le-feu.",
+     "liens": [
+      {
+       "source": "La Libre (Belgique)",
+       "url": "https://www.lalibre.be/international/europe/guerre-ukraine-russie/2026/12/29/le-cessez-le-feu-na-absolument-pas-ete-respecte-sur-le-front-une-pilote-de-drone-belge-en-ukraine-denonce-la-violation-de-la-treve-de-noel-GZTIXGFU2VGS7FEPBLWMUAUE4Q/"
+      },
+      {
+       "source": "Nations unies (fr)",
+       "url": "https://news.un.org/feed/view/fr/story/2026/12/1160060"
+      }
+     ],
+     "medias": 2,
      "note": 3,
      "edition": null
     },
     {
      "id": "une-nouvelle-attaque-russe-fait-trois-morts-a-zaporijjia-dan",
      "date": "2026-12-29",
-     "titre": "Une attaque russe fait trois morts à Zaporijjia, dans le sud de l'Ukraine",
-     "en_clair": "La ville, située à une vingtaine de kilomètres des positions russes, est régulièrement frappée par Moscou. Ce nouveau bombardement rappelle la proximité du front.",
+     "titre": "Des frappes russes font au moins trois morts à Zaporijjia, en Ukraine",
+     "en_clair": "La police ukrainienne a annoncé que les frappes de mardi ont aussi fait huit blessés. Zaporijjia, proche du front, est régulièrement ciblée par la Russie.",
      "liens": [
       {
        "source": "France Info",
@@ -11438,7 +11715,26 @@
        "url": "https://www.20minutes.fr/monde/ukraine/4272469-20261229-direct-guerre-ukraine-kiev-redoute-bombardements-massifs-juste-avant-nouvel-an?at_medium=display&at_campaign=149"
       }
      ],
-     "medias": 11,
+     "medias": 12,
+     "note": 2,
+     "edition": null
+    },
+    {
+     "id": "un-radar-russe-surpuissant-permettant-de-surveiller-toute-la",
+     "date": "2026-12-29",
+     "titre": "La Russie installe un radar à Kaliningrad capable de surveiller le ciel jusqu'en France",
+     "en_clair": "Depuis le bilan de fin d'année de Vladimir Poutine du 10 décembre, l'enclave de Kaliningrad est au centre des discussions militaires.",
+     "liens": [
+      {
+       "source": "Challenges",
+       "url": "https://www.challenges.fr/economie/un-radar-russe-surpuissant-permettant-de-surveiller-toute-la-france-et-leurope_647817"
+      },
+      {
+       "source": "Le Figaro",
+       "url": "https://www.lefigaro.fr/international/a-kaliningrad-la-russie-se-dote-d-un-radar-pour-surveiller-l-europe-20261228"
+      }
+     ],
+     "medias": 4,
      "note": 2,
      "edition": null
     },
@@ -11553,22 +11849,18 @@
      "edition": null
     },
     {
-     "id": "un-radar-russe-surpuissant-permettant-de-surveiller-toute-la",
+     "id": "nearly-half-of-russian-smbs-have-considered-closing-as-econo",
      "date": "2026-12-28",
-     "titre": "La Russie installe un radar à Kaliningrad capable de surveiller le ciel jusqu'en France",
-     "en_clair": "L'installation, située dans l'enclave russe entre la Lituanie et la Pologne, devrait permettre d'observer les mouvements aériens. Cette base militaire renforce les tensions dans la région.",
+     "titre": "Près de la moitié des petites entreprises russes envisagent de fermer",
+     "en_clair": "La hausse des impôts, le crédit cher et la baisse de la demande les mettent sous pression. La guerre en Ukraine aggrave leurs difficultés économiques.",
      "liens": [
       {
-       "source": "Challenges",
-       "url": "https://www.challenges.fr/economie/un-radar-russe-surpuissant-permettant-de-surveiller-toute-la-france-et-leurope_647817"
-      },
-      {
-       "source": "Le Figaro",
-       "url": "https://www.lefigaro.fr/international/a-kaliningrad-la-russie-se-dote-d-un-radar-pour-surveiller-l-europe-20261228"
+       "source": "TechRadar",
+       "url": "https://www.techradar.com/pro/nearly-half-of-russian-smbs-have-considered-closing-as-economic-pressure-builds-and-the-ukraine-war-drags-on"
       }
      ],
      "medias": 2,
-     "note": 3,
+     "note": 2,
      "edition": null
     },
     {
@@ -13512,8 +13804,8 @@
     {
      "id": "la-nouvelle-serie-harry-potter-de-hbo-bat-un-record-d-audien",
      "date": "2026-12-29",
-     "titre": "La série « Harry Potter à l'école des sorciers » bat tous les records d'audience sur HBO Max",
-     "en_clair": "Les chiffres de lancement pulvérisent le précédent record détenu par « House of the Dragon » depuis 2022. Ce succès confirme l'attrait durable de l'univers de J.K. Rowling.",
+     "titre": "La série « Harry Potter » bat un record d'audience avec 46,8 millions de téléspectateurs en trois jours",
+     "en_clair": "Les deux premiers épisodes, mis en ligne le 25 décembre, ont dépassé les audiences de House of the Dragon en 2022.",
      "liens": [
       {
        "source": "Radio-Canada",
@@ -13525,6 +13817,25 @@
       }
      ],
      "medias": 6,
+     "note": 2,
+     "edition": null
+    },
+    {
+     "id": "you-can-see-everything-l-ultime-coup-de-poker-d-elizabeth-ho",
+     "date": "2026-12-29",
+     "titre": "Un documentaire sur Elizabeth Holmes, ex-star de la Silicon Valley condamnée pour fraude",
+     "en_clair": "La fondatrice de Theranos clame son innocence depuis sa condamnation à onze ans de prison. Les réalisateurs tentent de percer sa vérité en filmant son quotidien.",
+     "liens": [
+      {
+       "source": "Libération",
+       "url": "https://www.liberation.fr/economie/economie-numerique/you-can-see-everything-lultime-coup-de-poker-delizabeth-holmes-star-dechue-de-la-silicon-valley-20261229_BRAPSYH22JETVOMQVFPNNKBDWE/"
+      },
+      {
+       "source": "France Info",
+       "url": "https://www.franceinfo.fr/culture/cinema/sorties-de-films/you-can-see-everything-le-documentaire-vertigineux-de-nathan-fielder-et-lance-oppenheim-sur-elizabeth-holmes-ex-icone-de-la-silicon-valley_8312970.html#xtor=RSS-3-%5Bculture%5D"
+      }
+     ],
+     "medias": 3,
      "note": 2,
      "edition": null
     },
@@ -14590,6 +14901,21 @@
       {
        "source": "Phys.org",
        "url": "https://phys.org/news/2026-12-plastic-wildlife-lake-reveals.html"
+      }
+     ],
+     "medias": 1,
+     "note": 1,
+     "edition": null
+    },
+    {
+     "id": "aircraft-emissions-leave-a-growing-sulfur-and-aerosol-footpr",
+     "date": "2026-12-29",
+     "titre": "L'aviation commerciale modifie la chimie de la stratosphère, selon une étude",
+     "en_clair": "Basée sur dix ans de mesures aériennes, l'étude montre que les avions laissent une empreinte croissante de soufre et d'aérosols dans la basse stratosphère.",
+     "liens": [
+      {
+       "source": "Phys.org",
+       "url": "https://phys.org/news/2026-12-aircraft-emissions-sulfur-aerosol-footprint.html"
       }
      ],
      "medias": 1,
