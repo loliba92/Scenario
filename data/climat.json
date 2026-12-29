@@ -759,8 +759,8 @@
      "part": 12
     },
     {
-     "id": "le-kenya-declare-la-fin-de-la-premiere-epidemie-d-ebola-sur-",
-     "titre": "Le Kenya déclare la fin de la première épidémie d'Ebola sur son sol, qui a fait deux morts",
+     "id": "loi-du-23-decembre-2026-relative-a-la-resilience-des-infrast",
+     "titre": "La France adopte une loi pour renforcer la sécurité des infrastructures critiques et la cybersécurité",
      "sens": "on",
      "facteur": "avis du modèle",
      "part": 1
@@ -773,8 +773,8 @@
      "Bébés défenestrés à Pantin : le suspect mis en examen pour meurtre et placé en détention"
     ],
     "on": [
-     "Le Kenya déclare la fin de la première épidémie d'Ebola sur son sol, qui a fait deux morts",
-     "La France adopte une loi pour renforcer la sécurité des infrastructures critiques et la cybersécurité"
+     "La France adopte une loi pour renforcer la sécurité des infrastructures critiques et la cybersécurité",
+     "Le Kenya déclare la fin de la première épidémie d'Ebola sur son sol, qui a fait deux morts"
     ]
    },
    "sur": 10,
@@ -803,15 +803,15 @@
      "part": 11
     },
     {
-     "id": "fire-at-brazil-retirement-home-kills-at-least-14-on-christma",
-     "titre": "Brésil : un incendie dans une maison de retraite tue au moins 14 personnes le jour de Noël",
+     "id": "l-epidemie-d-ebola-a-fait-plus-de-7000-morts-en-republique-d",
+     "titre": "Le virus Ebola fait plus de 7 000 morts en République démocratique du Congo",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 7
     },
     {
-     "id": "u-s-and-china-extend-trade-truce-to-july",
-     "titre": "Les États-Unis et la Chine prolongent leur trêve commerciale jusqu'en juillet 2027",
+     "id": "ignazio-cassis-annonce-un-accord-sur-la-presidence-de-l-osce",
+     "titre": "L'OSCE s'accorde sur ses présidences malgré les divisions sur l'Ukraine",
      "sens": "on",
      "facteur": "avis du modèle",
      "part": 1
@@ -820,12 +820,12 @@
    "cotes": {
     "off": [
      "Un drone probablement russe s'écrase dans le sud-est de la Pologne",
-     "Brésil : un incendie dans une maison de retraite tue au moins 14 personnes le jour de Noël",
-     "Arabie saoudite : des débris de missile tuent deux femmes et blessent 24 personnes à Riyad"
+     "Le virus Ebola fait plus de 7 000 morts en République démocratique du Congo",
+     "Brésil : un incendie dans une maison de retraite tue au moins 14 personnes le jour de Noël"
     ],
     "on": [
-     "Les États-Unis et la Chine prolongent leur trêve commerciale jusqu'en juillet 2027",
-     "L'OSCE s'accorde sur ses présidences malgré les divisions sur l'Ukraine"
+     "L'OSCE s'accorde sur ses présidences malgré les divisions sur l'Ukraine",
+     "Les États-Unis et la Chine prolongent leur trêve commerciale jusqu'en juillet 2027"
     ]
    },
    "sur": 10,
@@ -899,11 +899,11 @@
    "cote": "off",
    "facteurs": [
     {
-     "id": "l-epidemie-d-ebola-a-fait-plus-de-7000-morts-en-republique-d",
-     "titre": "Le virus Ebola fait plus de 7 000 morts en République démocratique du Congo",
+     "id": "ukraine-strikes-russia-with-domestic-ballistic-missiles-for-",
+     "titre": "L'Ukraine frappe la Russie avec ses propres missiles balistiques pour la première fois",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 3
+     "part": 2
     },
     {
      "id": "bombardement-de-cuba-discours-de-trump-reaction-de-macron-to",
@@ -922,9 +922,9 @@
    ],
    "cotes": {
     "off": [
-     "Le virus Ebola fait plus de 7 000 morts en République démocratique du Congo",
+     "L'Ukraine frappe la Russie avec ses propres missiles balistiques pour la première fois",
      "Donald Trump justifie les frappes américaines sur Cuba par la sécurité de son pays",
-     "L'Ukraine frappe la Russie avec ses propres missiles balistiques pour la première fois"
+     "Des frappes russes font quatre morts en Ukraine et coupent l'électricité"
     ],
     "on": [
      "Les premières boîtes de paracétamol produit en France arriveront en pharmacie en juillet 2027",

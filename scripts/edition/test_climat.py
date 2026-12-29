@@ -99,6 +99,17 @@ class ScoreTest(unittest.TestCase):
         ancien["climat"] = {"effet": -2}
         self.assertIsNone(c.calculer([ancien] + [fiche(i, sens="off") for i in range(2, 6)]))
 
+    def test_un_fait_deja_paru_n_est_pas_une_nouvelle_du_jour(self):
+        """29 décembre 2026 : le bilan d'Ebola du 26, repris le 28 par un autre média, était cité en premier le 29."""
+        f = lambda i, t: {"id": i, "titre": t}
+        ebola = f("a", "Le virus Ebola fait plus de 7 000 morts en République démocratique du Congo")
+        self.assertTrue(c.deja_paru(ebola, f("b", "Ebola : plus de 7.000 morts en République démocratique du Congo, un bilan sans précédent")))
+        self.assertFalse(c.deja_paru(f("d", "Le virus Ebola fait plus de 8 000 morts en République démocratique du Congo".replace("plus de", "désormais")),
+                                     f("e", "Épidémie d'Ebola en RDC : plus de 7 000 morts")))
+        self.assertFalse(c.deja_paru(f("g", "Une bousculade avant un concert fait au moins 21 morts au Cameroun"),
+                                     f("h", "Naufrage de migrants à Lampedusa : le bilan monte à 21 morts")))
+        self.assertEqual(c._chiffres("En 2027, 7\u202f000 morts et 14 cas"), {"7000", "14"})
+
     def test_les_moteurs_de_la_veille_laissent_leur_place(self):
         off = [dict(fiche(i, sens="off", medias=m), titre_fr=t) for i, (m, t) in enumerate((
             (25, "SpaceX bride Starlink"), (20, "Missile abattu Finlande"), (15, "Séisme meurtrier Pérou"), (12, "Grève ferroviaire Italie"), (10, "Inondations massives Kinshasa")))]
