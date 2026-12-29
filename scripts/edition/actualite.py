@@ -786,7 +786,7 @@ def prompt_titres(lot: list[dict], refus: dict | None = None) -> str:
         "- \"titre\" : une phrase de 110 caractères au plus, bâtie sur ce détail, avec un verbe d'action. Une seule idée : pas deux nouvelles collées par une virgule. "
         "Exemple : « Séisme au Chili : des dégâts et des victimes, le président s'exprime » devient « Un séisme prive d'eau un million de Chiliens ». "
         "Recopie l'ancien titre seulement s'il est déjà bâti ainsi ;\n"
-        "- \"titre_court\" : la même nouvelle en 70 caractères au plus, une phrase complète et juste, sans sigle, le lieu compris ;\n"
+        "- \"titre_court\" : la même nouvelle en 70 caractères au plus, une phrase complète et juste, sans sigle, le lieu compris. Il s'affiche sur l'image, au-dessus d'une légende qui reprend « titre » : les deux disent la même chose, avec le refus ou le « mais » (« Trump refuse de signer la loi mais la laisse passer », jamais « Trump laisse passer la loi ») ;\n"
         "- \"nouveau\" : le ou les faits des sources que TON titre ne dit pas et qui aident le plus à comprendre ;\n"
         "- \"sous_titre\" : une ou deux phrases courtes et complètes, avec leur point final, entre 50 et 240 caractères, écrites UNIQUEMENT avec ces faits nouveaux. Avant de répondre, relis-le juste après ton titre : "
         "si la première phrase raconte la même chose que le titre, même avec d'autres mots ou plus de détails, supprime-la et commence par la suite. Vide si la fiche n'en a pas.\n"
@@ -853,6 +853,16 @@ def _fonction_inventee(texte: str, matiere: str) -> str:
     return ""
 
 
+REFUS = re.compile(r"\b(mais|malgre|refus\w*|sans|rejett?e\w*)\b|\bne? [\w ]{1,30}?\b(?:pas|plus|jamais)\b")
+NUANCE = re.compile(REFUS.pattern + r"|\b(non|doute|conteste\w*|denonce\w*|bloque\w*|renonce\w*|s oppos\w*|seul\w*)\b")
+
+
+def court_trahit(it: dict) -> bool:
+    """Le titre court a perdu le « mais », le « sans » ou le refus du titre : « Trump refuse de signer la loi mais la laisse entrer en vigueur »
+    était devenu « Trump laisse entrer en vigueur la loi », et l'image contredisait sa légende (propriétaire, 29 décembre 2026)."""
+    return bool(it.get("titre_court") and REFUS.search(norm(it.get("titre_fr"))) and not NUANCE.search(norm(it["titre_court"])))
+
+
 def _defaut_fixe(it: dict) -> str:
     """Les fautes qu'un calcul suffit à voir, sur le texte neuf comme sur l'ancien : doute disparu, marge d'un chiffre disparue."""
     presse, sources = it.get("titre") or "", textes_sources({**it, "liens": it.get("liens") or []})
@@ -862,6 +872,8 @@ def _defaut_fixe(it: dict) -> str:
             pb.append(f"{nom} : la presse exprime un doute (« {presse[:90]} »), garde-le.")
         if it.get(cle) and _marge_perdue(it[cle], sources):
             pb.append(f"{nom} : les sources donnent ce nombre avec une marge (« plus de », « près de », « au moins »), garde-la.")
+    if court_trahit(it):
+        pb.append("Titre court : il perd le refus ou le « mais » du titre et dit autre chose que lui, garde les deux idées.")
     for nom, cle in (("Titre", "titre_fr"), ("Titre court", "titre_court"), ("Sous-titre", "en_clair")):
         f = _fonction_inventee(it.get(cle) or "", f"{presse} {sources}")
         if f:

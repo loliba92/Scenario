@@ -194,7 +194,7 @@ def donnees_image(it: dict) -> dict:
     """Données de l'image d'une actualité : titre court (ou titre de la page), phrase d'explication, et au-dessus du titre l'étiquette dorée
     `tag` : toujours la zone et le domaine, « Monde · Politique » (propriétaire, 26 décembre 2026 : elle manquait quand aucun lieu n'était
     reconnu). En blanc en haut à gauche, le type de publication, comme « Décryptage » ou « Scénario du jour »."""
-    return {"style": "actu", "title": it.get("titre_court") or it.get("titre_fr") or it["titre"], "resume": resume_de(it),
+    return {"style": "actu", "title": (None if a.court_trahit(it) else it.get("titre_court")) or it.get("titre_fr") or it["titre"], "resume": resume_de(it),
             "rubrique": RUBRIQUE_ACTU, "tag": a.nom_domaine(it), "credit": it.get("image_source") or "", "focus": point_focal_de(it),
             "deces": est_hommage(it)}
 
