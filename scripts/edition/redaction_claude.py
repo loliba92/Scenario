@@ -25,10 +25,11 @@ Le propriétaire du site refuse un texte qui « sonne IA ». Avant de répondre,
 Réponds avec l'objet JSON seul, sans phrase avant ni après."""
 LIMITE_EDITION = "rien qui ne soit dans le dossier, sauf un repère historique incontestable et connu de tous dans `enjeu_en_clair`."
 LIMITE_DECRYPTAGE = "rien qui ne soit dans les FAITS et les REPÈRES fournis, même si tu le sais par ailleurs : chaque phrase sera comparée à ces listes. Si des points à corriger te sont signalés, ne touche qu'à eux."
+MODELE_EDITION = "sonnet"     # rédaction de l'édition ; Opus la vérifie ensuite, fait par fait (relecture_claude.py) — choix du propriétaire, 29 décembre 2026
 _ferme = [False]                      # après un refus ou une panne, le reste du passage va directement au secours
 
 
-def ecrire(prompt: str, limite: str = LIMITE_EDITION, quoi: str = "Édition"):
+def ecrire(prompt: str, limite: str = LIMITE_EDITION, quoi: str = "Édition", modele: str = MODELE_EDITION):
     """(texte de la réponse, usage), ou None s'il faut passer par OpenRouter. Ne lève jamais, sauf en essai (SANS_SECOURS)."""
     if _ferme[0] or not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN", "").strip():
         return None
@@ -38,7 +39,7 @@ def ecrire(prompt: str, limite: str = LIMITE_EDITION, quoi: str = "Édition"):
         if not ok:      # la limite atteinte, jamais le chiffre : le journal est public
             raise RuntimeError("part du forfait illisible" if "illisible" in motif else
                                "forfait à préserver (limite des cinq heures)" if "cinq heures" in motif else "forfait à préserver (limite de la semaine)")
-        fin = next(e for e in reversed(rc.claude(prompt + FRANCAIS.replace("{limite}", limite), rc.MODELE, "--tools", "")) if e.get("type") == "result")
+        fin = next(e for e in reversed(rc.claude(prompt + FRANCAIS.replace("{limite}", limite), modele, "--tools", "")) if e.get("type") == "result")
         texte = str(fin.get("result") or "")
         if not texte.strip():
             raise RuntimeError("réponse vide")
@@ -51,16 +52,16 @@ def ecrire(prompt: str, limite: str = LIMITE_EDITION, quoi: str = "Édition"):
         return None
     u = fin.get("usage") or {}
     lus = sum(u.get(k) or 0 for k in ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"))
-    print(f"[{quoi.lower()}] écrit par Claude, sur le forfait ({lus} jetons lus, {u.get('output_tokens') or 0} écrits)", flush=True)
+    print(f"[{quoi.lower()}] écrit par Claude ({modele}), sur le forfait ({lus} jetons lus, {u.get('output_tokens') or 0} écrits)", flush=True)
     return texte, {"cost": 0, "model": "Claude (forfait)", "prompt_tokens": lus, "completion_tokens": u.get("output_tokens") or 0}
 
 
 # ---------------------------------------------------------------- titres de L'actualité
-MODELE_TITRES = "haiku"      # le modèle le plus léger, donc le moins gourmand pour le forfait (choix du propriétaire, 29 décembre 2026, dix titres comparés à ceux de Gemini)
+MODELE_TITRES = "sonnet"     # choix du propriétaire, 29 décembre 2026, dix titres comparés : plus naturels que ceux de Haiku
 
 
 def pour_titres(secours, journal=print):
-    """Une fonction consigne → réponse JSON : Haiku sur le forfait, ou `secours` (Gemini, OpenRouter) dès qu'un appel est refusé ou échoue.
+    """Une fonction consigne → réponse JSON : Sonnet sur le forfait, ou `secours` (Gemini, OpenRouter) dès qu'un appel est refusé ou échoue.
     La part du forfait est lue une fois au début, puis dans chaque réponse : la réserve du propriétaire vaut aussi en cours de passage."""
     from generate_daily_edition import InvalidModelJSON, lire_json_du_modele
     etat = {"ouvert": bool(os.environ.get("CLAUDE_CODE_OAUTH_TOKEN", "").strip()), "part": None}
@@ -82,10 +83,10 @@ def pour_titres(secours, journal=print):
                 fin = next(e for e in reversed(evenements) if e.get("type") == "result")
                 u = fin.get("usage") or {}
                 lus = sum(u.get(k) or 0 for k in ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"))
-                journal(f"[titres] écrits par Haiku, sur le forfait ({lus} jetons lus, {u.get('output_tokens') or 0} écrits)")
+                journal(f"[titres] écrits par Sonnet, sur le forfait ({lus} jetons lus, {u.get('output_tokens') or 0} écrits)")
                 return lire_json_du_modele(str(fin.get("result") or ""))
             except InvalidModelJSON:
-                journal("[titres] réponse de Haiku illisible : ce lot passe par OpenRouter")
+                journal("[titres] réponse de Sonnet illisible : ce lot passe par OpenRouter")
             except (RuntimeError, OSError, subprocess.TimeoutExpired) as err:
                 fermer(str(err)[:200] if isinstance(err, RuntimeError) else type(err).__name__)
         return secours(prompt)
