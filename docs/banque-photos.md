@@ -16,7 +16,7 @@
 `banque-photos.yml` passe chaque jour (10 h 41 l'hiver), gratuitement, avec `scripts/edition/enrichir_banque.py` :
 - les personnalités les plus citées de la semaine d'abord, 2 photos au moins, une de plus toutes les 5 citations, 8 au plus ;
 - 8 photos ajoutées par jour au plus, prises dans les articles de Wikipédia sur la personne, puis dans sa catégorie sur Wikimedia Commons ;
-- contrôle automatique : licence, nom de la personne seule dans le nom du fichier, un seul visage visible, moins de quatre ans, 700 px, pas de scène déjà présente ;
+- contrôle automatique : licence, nom de la personne seule dans le nom du fichier, un seul visage visible, moins de quatre ans, 700 px, pas de scène déjà présente, et aucun texte, slogan ou logo lisible (un regard de Gemini, moins de 2 centimes par jour) ;
 - une photo repérée à l'œil s'inscrit dans « a_prendre » (fiche du sujet) : la routine la prend en premier ;
 - une personne nouvelle, très citée, entre dans la banque si Wikipédia confirme qu'elle est vivante (trois citations dans la semaine) ;
 - rien de trouvé pour une personne : elle attend une semaine et les suivantes ont leur tour (`data/banque-recherches.json`) ; un site occupé n'arrête plus la journée ;

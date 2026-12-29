@@ -72,12 +72,13 @@ class Enrichir(unittest.TestCase):
         Image.new("RGB", (1000, 800)).save(tampon, "JPEG")
         banque = {"Jean Dupont": {"type": "personne", "mots": ["Dupont"], "photos": []}}
         refus, ajoutees = {}, []
-        with tempfile.TemporaryDirectory() as d, mock.patch.object(x, "candidates", return_value=["a.jpg", "b.jpg"]), \
-                mock.patch.object(x, "fiches", return_value=[fiche("a.jpg"), fiche("b.jpg")]), \
-                mock.patch.object(x.point_focal, "nombre_de_visages", side_effect=[2, 1]):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(x, "candidates", return_value=["a.jpg", "b.jpg", "c.jpg", "d.jpg"]), \
+                mock.patch.object(x, "fiches", return_value=[fiche(n + ".jpg") for n in "abcd"]), \
+                mock.patch.object(x, "sans_texte", side_effect=[None, False, True]), \
+                mock.patch.object(x.point_focal, "nombre_de_visages", side_effect=[2, 1, 1, 1]):
             x.enrichir(banque, refus, [], Path(d), ajoutees, None, lambda u: tampon.getvalue())
             self.assertEqual([p.name for p in Path(d).iterdir()], ["jean-dupont-1.jpg"])
-        self.assertEqual((ajoutees, list(refus)), (["b.jpg"], ["a.jpg"]))
+        self.assertEqual((ajoutees, list(refus)), (["d.jpg"], ["a.jpg", "c.jpg"]))          # b : sans avis, elle attendra
         json.dumps(banque)
 
         def sature(*_):
