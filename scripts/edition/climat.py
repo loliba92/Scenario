@@ -15,6 +15,7 @@ L'historique est dans data/climat.json.
 from __future__ import annotations
 
 import datetime as dt
+import difflib
 import hashlib
 import html
 import json
@@ -382,20 +383,43 @@ def par_niveau(donnees: dict, jour: str) -> list[list[list[str]]]:
     return out
 
 
-def calculer(fiches: list[dict], une: str | None = None, veille: list[dict] | None = None) -> dict | None:
+def _chiffres(titre: str) -> set[str]:
+    """Les nombres d'un titre, espaces et points des milliers retirés ; pas les années."""
+    return {n for x in re.findall(r"\d+(?:[ \u00a0\u202f.]\d{3})*", titre) if not re.fullmatch(r"(?:19|20)\d\d", n := re.sub(r"\D", "", x))}
+
+
+def deja_paru(it: dict, ancienne: dict) -> bool:
+    """Le même fait, déjà donné par une autre fiche plus ancienne : un titre presque mot pour mot, ou trois mots importants et les mêmes chiffres
+    (« plus de 7 000 morts »). Deux drames semblables (21 morts dans un naufrage, puis dans une bousculade) restent deux faits."""
+    from actualite import mots_cles
+    x, y = (f.get("titre_fr") or f["titre"] for f in (it, ancienne))
+    if it["id"] == ancienne["id"]:                    # la fiche suivie d'un jour à l'autre : c'est son contenu d'alors qu'il faudrait comparer
+        return False
+    if (n := _chiffres(x)) and n <= _chiffres(y) and len(mots_cles(x) & mots_cles(y)) >= 3:
+        return True
+    m = difflib.SequenceMatcher(None, _norm(x), _norm(y))
+    return m.real_quick_ratio() >= .85 and m.quick_ratio() >= .85 and m.ratio() >= .85
+
+
+def calculer(fiches: list[dict], une: str | None = None, veille: list[dict] | None = None,
+             anciennes: list[dict] | None = None) -> dict | None:
     """Score : la moyenne des notes (voir `moyenne`), hors culture et sport ; None s'il y a trop peu d'actualités.
     `une` : l'actualité de tête de l'accueil, toujours citée parmi les moteurs si elle compte dans le score.
     `veille` : les moteurs du jour précédent. Leur affaire compte encore dans la note, mais laisse sa place à la suivante parmi les
-    moteurs cités (demande du propriétaire, 25 décembre 2026 : Starlink était en tête deux jours de suite)."""
+    moteurs cités (demande du propriétaire, 25 décembre 2026 : Starlink était en tête deux jours de suite).
+    `anciennes` : les fiches parues avant la veille. Un fait qu'elles donnaient déjà n'est plus une nouvelle du jour, même repris hier par un
+    autre média : il passe aussi après les autres (29 décembre 2026 : un bilan d'Ebola du 26 cité en premier le 29)."""
     pesees = pesees_de(fiches)
     if len(pesees) < MIN_FICHES:
         return None
     total, score = sum(map(importance, pesees)), moyenne(pesees)
     # Moteurs cités : les nouvelles les plus tranchées d'abord, puis les plus reprises. Les nouvelles neutres ne font pas la météo.
     pesees.sort(key=lambda it: (-abs(note_de(it) - 5), -importance(it)))
-    if veille:
+    deja: set[str] = set()
+    if veille or anciennes:
         from reseaux import meme_affaire
-        deja = {it["id"] for it in pesees if any(it["id"] == v["id"] or meme_affaire(it.get("titre_fr") or it["titre"], v["titre"]) for v in veille)}
+        deja = {it["id"] for it in pesees if any(it["id"] == v["id"] or meme_affaire(it.get("titre_fr") or it["titre"], v["titre"]) for v in veille or [])
+                or any(deja_paru(it, x) for x in anciennes or [])}
         pesees.sort(key=lambda it: it["id"] in deja)      # tri stable : les affaires de la veille passent après les autres
         une = None if une in deja else une
     de = {k: [it for it in pesees if cote_de(it) == k] for k in ("off", "on")}
@@ -405,7 +429,7 @@ def calculer(fiches: list[dict], une: str | None = None, veille: list[dict] | No
     else:
         # Deux moteurs dans le sens du résultat et le plus repris en face : la météo dit aussi ce qui la retient (25 décembre 2026 : la prière du
         # pape, première à l'accueil, n'apparaissait nulle part). Rien en face : trois dans le même sens.
-        en_face = sorted(de["on" if cote == "off" else "off"], key=lambda it: (bool(veille) and it["id"] in deja, -importance(it)))[:1]
+        en_face = sorted(de["on" if cote == "off" else "off"], key=lambda it: (it["id"] in deja, -importance(it)))[:1]
         choisis = de[cote][:3 - len(en_face)] + en_face
     tete = next((it for it in pesees if it["id"] == une), None)
     if tete and tete not in choisis:                  # elle prend la place du dernier moteur de son sens
@@ -518,7 +542,8 @@ def mettre_a_jour(donnees: dict, journal=print, ecrire: bool = True, chemin: Pat
         du_jour = None
         for j in sorted(donnees["jours"]):
             veille = (dt.date.fromisoformat(j) - dt.timedelta(days=1)).isoformat()
-            res = calculer(_fenetre(donnees, j), _une(donnees) if j == jour else None, (histo["jours"].get(veille) or {}).get("facteurs"))
+            res = calculer(_fenetre(donnees, j), _une(donnees) if j == jour else None, (histo["jours"].get(veille) or {}).get("facteurs"),
+                           [it for k in donnees["jours"] if k < veille for it in donnees["jours"][k] if not it.get("incoherent")])
             if res is None:
                 if j == jour:
                     journal("Climat des nouvelles : trop peu d'actualités pour un score")
