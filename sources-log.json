@@ -2,6 +2,22 @@
   "_comment": "Revue de presse — un objet par jour, articles croisés pendant la recherche éditoriale (docs/routine-prompt.md, étape 3), jamais liés au sujet du jour lui-même. Champ 'image' = og:image du média d'origine (hotlink assumé, jamais téléchargée/hébergée chez nous — voir docs/routine-prompt.md pour le choix et ses limites) ; laisser vide si l'article n'a pas d'image exploitable. Régénère sources.html avec scripts/seo/generate_sources_page.py après chaque ajout. Domaines : voir la liste fermée de docs/tags.md. « verifie » (28 décembre 2026) : la page de l'article a été ouverte et porte ce titre, ou la recherche web a renvoyé son adresse. Un article sans cette marque n'est jamais affiché.",
   "days": [
     {
+      "date": "2026-12-29",
+      "articles": [
+        {
+          "title": "BFM TV — Frappes américaines sur Cuba: le Quai d'Orsay exprime la \"grave préoccupation\" de la France",
+          "source": "BFM TV",
+          "url": "https://www.bfmtv.com/international/amerique-nord/etats-unis/video-frappes-americaines-sur-cuba-le-quai-d-orsay-exprime-la-grave-preoccupation-de-la-france_VN-202612280276.html",
+          "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/Cbec98DfU-gOaysUb9Vx6a2K1-0=/0x0:1280x720/1280x0/images/Frappes-americaines-sur-Cuba-le-Quai-d-Orsay-exprime-la-grave-preoccupation-de-la-France-2407933.jpg",
+          "lang": "fr",
+          "domain": "geopolitique",
+          "summary": "Le Quai d'Orsay exprime la « grave préoccupation » de la France après les frappes américaines sur Cuba.",
+          "read_minutes": 2,
+          "verifie": true
+        }
+      ]
+    },
+    {
       "date": "2026-12-28",
       "articles": [
         {
