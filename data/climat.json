@@ -792,7 +792,7 @@
   "2026-12-27": {
    "score": 29,
    "etiquette": "Inquiétant",
-   "nb": 43,
+   "nb": 42,
    "cote": "off",
    "facteurs": [
     {
@@ -829,11 +829,11 @@
     ]
    },
    "sur": 10,
-   "inquietent": 29,
+   "inquietent": 28,
    "rassurent": 2,
    "temps": [
     7,
-    22,
+    21,
     12,
     2,
     0
@@ -841,56 +841,108 @@
    "variation": 2
   },
   "2026-12-28": {
-   "score": 28,
+   "score": 26,
    "etiquette": "Inquiétant",
-   "nb": 63,
+   "nb": 50,
    "cote": "off",
    "facteurs": [
+    {
+     "id": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba",
+     "titre": "Trump qualifie Cuba de « menace directe » après des frappes sur La Havane",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 8
+    },
     {
      "id": "hezbollah-senior-commander-killed-in-israeli-strike-armed-gr",
      "titre": "Une frappe israélienne tue le chef militaire du Hezbollah près de Beyrouth",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 6
+     "part": 8
     },
     {
-     "id": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba",
-     "titre": "Les États-Unis bombardent des installations militaires à Cuba et détruisent des drones",
-     "sens": "off",
-     "facteur": "bombard, frappe, offensive",
-     "part": 6
-    },
-    {
-     "id": "caricom-offers-to-mediate-between-cuba-and-the-us-amid-risin",
-     "titre": "Les pays des Caraïbes proposent leur médiation entre les États-Unis et Cuba",
+     "id": "cryptographie-google-interdit-a-gemini-de-s-attaquer-au-chif",
+     "titre": "Google empêche ses modèles Gemini de casser le chiffrement qui protège Internet",
      "sens": "on",
      "facteur": "avis du modèle",
-     "part": 2
+     "part": 1
     }
    ],
    "cotes": {
     "off": [
+     "Trump qualifie Cuba de « menace directe » après des frappes sur La Havane",
      "Une frappe israélienne tue le chef militaire du Hezbollah près de Beyrouth",
-     "Les États-Unis bombardent des installations militaires à Cuba et détruisent des drones",
-     "Au moins 21 morts dans une bousculade avant un concert du rappeur Tiakola au Cameroun"
+     "Cameroun : une bousculade avant un concert fait au moins 21 morts à Yaoundé"
     ],
     "on": [
-     "Les pays des Caraïbes proposent leur médiation entre les États-Unis et Cuba",
      "Google empêche ses modèles Gemini de casser le chiffrement qui protège Internet",
-     "Les premières boîtes de paracétamol fabriqué en France arriveront en pharmacie en juillet 2027"
+     "Une loi inscrit le plan d'adaptation au climat dans le code de l'environnement",
+     "Des scientifiques trouvent les nutriments qui manquent aux abeilles"
     ]
    },
    "sur": 10,
-   "inquietent": 41,
-   "rassurent": 9,
+   "inquietent": 30,
+   "rassurent": 8,
    "temps": [
-    14,
-    27,
-    13,
-    9,
+    10,
+    20,
+    12,
+    8,
     0
    ],
-   "variation": -1
+   "variation": -3
+  },
+  "2026-12-29": {
+   "score": 26,
+   "etiquette": "Inquiétant",
+   "nb": 66,
+   "cote": "off",
+   "facteurs": [
+    {
+     "id": "le-cameroun-sidere-apres-la-bousculade-meurtriere-lors-d-un-",
+     "titre": "Cameroun : une bousculade avant un concert fait au moins 21 morts à Yaoundé",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 5
+    },
+    {
+     "id": "l-epidemie-d-ebola-a-fait-plus-de-7000-morts-en-republique-d",
+     "titre": "Le virus Ebola fait plus de 7 000 morts en République démocratique du Congo",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 4
+    },
+    {
+     "id": "paracetamol-made-in-france-les-premieres-bo-tes-arriveront-d",
+     "titre": "Les premières boîtes de paracétamol fabriqué en France arrivent en juillet",
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "part": 1
+    }
+   ],
+   "cotes": {
+    "off": [
+     "Cameroun : une bousculade avant un concert fait au moins 21 morts à Yaoundé",
+     "Le virus Ebola fait plus de 7 000 morts en République démocratique du Congo",
+     "L'Ukraine frappe la Russie avec ses propres missiles balistiques pour la première fois"
+    ],
+    "on": [
+     "Les premières boîtes de paracétamol fabriqué en France arrivent en juillet",
+     "Une loi inscrit le plan d'adaptation au climat dans le code de l'environnement",
+     "Des scientifiques trouvent les nutriments qui manquent aux abeilles"
+    ]
+   },
+   "sur": 10,
+   "inquietent": 47,
+   "rassurent": 8,
+   "temps": [
+    16,
+    31,
+    11,
+    8,
+    0
+   ],
+   "variation": 0
   }
  }
 }
