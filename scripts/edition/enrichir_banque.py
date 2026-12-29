@@ -48,7 +48,7 @@ QUESTION_THEME = ("Un média veut une photo passe-partout pour illustrer n'impor
                   "reconnaît pas, un visage est reconnaissable, une personne est au premier plan, une arme, un accident, une guerre, une fête ou un "
                   "événement précis est visible, une marque sans rapport domine, "
                   "l'image est sombre, démodée, touristique au point d'être déplacée, ou retouchée à l'excès. Réponds en JSON : {{\"convient\": true ou false, \"raison\": \"…\"}}.")
-PAR_JOUR, SUJETS_PAR_JOUR, NOUVEAUX_PAR_JOUR = 8, 6, 6
+PAR_JOUR, SUJETS_PAR_JOUR, NOUVEAUX_PAR_JOUR = 8, 15, 6
 MAX_PAR_SUJET, CITATIONS_NOUVEAU, LARGEUR_MIN, AGE_MAX_ANS = 8, 3, 700, 4
 PAUSE_VAINE, PAUSE_PAS_UNE_PERSONNE = 7, 30        # jours avant de rechercher à nouveau un nom qui n'a rien donné : les suivants ont leur tour
 MODELE_THEME = os.environ.get("OPENROUTER_MODEL_THEME", "google/gemini-3.7-flash")
@@ -57,7 +57,8 @@ LICENCE = re.compile(r"^(public domain|pdm|cc0|cc by(-sa)? \d)", re.I)
 # Fichiers qui ne montrent pas la personne elle-même, la montrent avec quelqu'un d'autre, ou la dégradent.
 ECARTES = re.compile(r"\b(and|with|et|avec|y|con|und|mit|meets?|meeting|rencontre|visit|summit|sommet|family|famille|couple|signature|logo|"
                      r"poster|affiche|statue|caricature|cartoon|graffiti|mural|protest\w*|manifest\w*|rally|contre|against|mug ?shot|arrest\w*|"
-                     r"court|trial|proc[eè]s|child|young|jeune|enfant|funeral|obs[eè]ques|grave|tombe|house|book|livre|stamp|wax|banner|banni[eè]re|building|b[aâ]timent|billboard|panneau|screen|[eé]cran|painting|portrait of|peinture|ai.generated)\b|&", re.I)
+                     r"court|trial|proc[eè]s|child|young|jeune|enfant|funeral|obs[eè]ques|grave|tombe|house|book|livre|stamp|wax|banner|banni[eè]re|building|b[aâ]timent|billboard|panneau|screen|[eé]cran|painting|portrait of|peinture|ai.generated|"
+                     r"coins?|pi[eè]ce|medal|m[eé]daille|banknote|billet|drawing|dessin|sketch|engraving|gravure)\b|&", re.I)
 NOM = re.compile(r"\b[A-ZÉÈÎÔ][a-zà-ÿ]+(?:-[A-ZÉ][a-zà-ÿ]+)?(?: (?:de|du|von|van|der|bin|ben|al|el|Le|La))* [A-ZÉÈÎÔ][a-zà-ÿA-Z'’-]+\b")
 
 
