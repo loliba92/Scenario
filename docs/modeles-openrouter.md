@@ -37,7 +37,7 @@ Appelé par `hot-topics.yml` : un article par jour au plus, au premier passage a
 | Rédaction (premier jet et une correction) | Claude, sur le forfait du propriétaire (`redaction_claude.py`) | sa décision du 29 décembre 2026 ; après l'édition de demain, et s'il reste assez du forfait |
 | Confirmation et vérification des faits, seconde relecture, rédaction de secours | `google/gemini-3.7-flash` | rédaction choisie par le propriétaire le 24 décembre 2026, après comparaison |
 
-Budget du propriétaire : **moins de 1 € par jour, toutes tâches confondues**. `DEPENSE_MAX = 0.80` : au-delà de 0,80 $ déjà dépensés dans
+Budget du propriétaire : **moins de 50 centimes par jour, toutes tâches confondues** (29 décembre 2026 ; 1 € auparavant). `DEPENSE_MAX = 0.80` : au-delà de 0,80 $ déjà dépensés dans
 la journée (compteur d'OpenRouter), aucun article n'est écrit. Coût mesuré d'un article : environ 0,12 $ avant réduction des textes lus à
 8 000 signes ; un seul article par jour. Tâches automatiques hors décryptage, le 23 décembre 2026 : environ 0,47 $.
 
@@ -257,7 +257,7 @@ Mistral 5 Flash : sans réponse dans 5 essais sur 6.
 
 `google/gemini-3.7-flash` (`OPENROUTER_MODEL_CONTROLE`, `scripts/social/controle_publications.py`) regarde une fois chaque image finie du jour (une vingtaine) ;
 une seconde lecture seulement si un défaut est vu. C'est le second des deux contrôles indépendants, le premier n'appelle aucun modèle.
-Coût à relever sur OpenRouter après une journée complète ; il compte dans le plafond de 1 € par jour.
+Coût à relever sur OpenRouter après une journée complète ; il compte dans le plafond quotidien.
 
 ## Photos de thème de la banque (24 décembre 2026)
 
@@ -301,3 +301,9 @@ Tous les appels sauf la voix du podcast notent désormais leur coût ; comparer 
 Secours de la relecture (`relecture_claude.py`, `MODELE_SECOURS`) : `google/gemini-3.7-flash`, seulement si le jeton du forfait est refusé ou si le forfait est trop entamé.
 
 Même affaire (`alimenter_depuis_flux.juge_affaire`) : `deepseek/deepseek-v4-flash`, une question courte seulement quand deux sujets des trois derniers jours se ressemblent (21 fois pour 117 sujets du 17 au 28 décembre 2026).
+
+## Nouvelle limite : 50 centimes par jour (29 décembre 2026)
+
+Mesure dans les journaux, tâches automatiques et relances : 0,71 $ le 27 décembre, 0,79 $ le 28 (dont 0,09 $ d'essai), 0,59 $ le 29 à 15 h 15.
+Premier poste : la relecture de L'actualité par Gemini, 0,26 à 0,36 $ par jour ; DeepSeek sur les mêmes passages : 0,14 à 0,17 $.
+`DEPENSE_MAX` (décryptage) reste à 0,80 $ tant que les économies ne sont pas décidées : à 0,50 $, le décryptage ne serait presque jamais écrit.
