@@ -43,19 +43,28 @@ class Enrichir(unittest.TestCase):
         """24 au 29 décembre 2026 : les mêmes noms revenaient chaque jour et plus aucune photo n'entrait."""
         titres = ["La Havane sous les bombes"] * 9 + ["Clint Eastwood est mort"] * 8 + ["Teddy Riner en campagne"] * 3
         self.assertEqual(x.nouveaux_noms(titres, {}), ["Clint Eastwood", "Teddy Riner"])
-        banque = {f"Jean Dupont{i}": {"type": "personne", "mots": [f"Dupont{i}"], "photos": []} for i in range(3)}
+        banque = {f"Jean Dupont{i}": {"type": "personne", "mots": [f"Dupont{i}"], "photos": []} for i in (3, 0, 1, 2)}
         vus, recherches = [], {}
 
         def candidates(nom, _):
             vus.append(nom)
             if nom.endswith("0"):
                 raise x.Sature("maxlag")
+            if nom.endswith("3"):
+                raise IndexError("surprise")
             return []
         with mock.patch.object(x, "candidates", candidates), mock.patch.object(x, "personne_vivante", return_value=False):
             x.enrichir(banque, {}, titres, Path("/nonexistent"), [], None, None, recherches)
-            self.assertEqual((len(vus), sorted(recherches)), (3, ["Clint Eastwood", "Jean Dupont1", "Jean Dupont2", "Teddy Riner"]))
+            self.assertEqual((len(vus), sorted(recherches)), (4, ["Clint Eastwood", "Jean Dupont1", "Jean Dupont2", "Teddy Riner"]))
             self.assertEqual(x.nouveaux_noms(titres, {}, recherches), [])
-            self.assertEqual([n for n, _ in x.a_servir(titres, banque, recherches)], ["Jean Dupont0"])      # pas de réponse : réessayé dès demain
+            self.assertEqual([n for n, _ in x.a_servir(titres, banque, recherches)], ["Jean Dupont3", "Jean Dupont0"])      # pas de réponse : réessayé dès demain
+
+    def test_categorie_de_commons(self):
+        def wiki(hote, p):
+            if "commons" in hote:
+                return {"query": {"categorymembers": [{"title": "Jean Dupont"}, {"title": "File:Jean Dupont 2026.jpg"}, {"title": "File:Autre.jpg"}]}}
+            return {"query": {"pages": [{"title": "Jean Dupont", "images": [{"title": "Fichier:Jean Dupont 2025.jpg"}]}]}}
+        self.assertEqual(x.candidates("Jean Dupont", wiki), ["Jean Dupont 2025.jpg", "Jean Dupont 2026.jpg"])
 
     def test_un_visage_seul_sinon_refus_et_un_site_sature_n_efface_rien(self):
         from PIL import Image
