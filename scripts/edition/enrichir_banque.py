@@ -153,9 +153,11 @@ def candidates(nom: str, interroger=appel) -> list[str]:
             if wiki == "fr" and page.get("langlinks"):
                 titre_en = page["langlinks"][0]["title"]
             fichiers.update(dict.fromkeys(i["title"].split(":", 1)[1] for i in page.get("images", [])))
-    rep = interroger("commons.wikimedia.org", {"action": "query", "list": "categorymembers", "cmnamespace": 6, "cmlimit": 200, "cmsort": "timestamp", "cmdir": "desc",
-                                               "cmtitle": f"Category:{titre_en}"})
-    fichiers.update(dict.fromkeys(i["title"].split(":", 1)[1] for i in (rep.get("query") or {}).get("categorymembers") or [] if ":" in i["title"]))
+    annee = dt.date.today().year
+    for categorie in (titre_en, f"{titre_en} in {annee}", f"{titre_en} in {annee - 1}"):          # Commons range par année les photos des plus connus
+        rep = interroger("commons.wikimedia.org", {"action": "query", "list": "categorymembers", "cmnamespace": 6, "cmlimit": 200, "cmsort": "timestamp", "cmdir": "desc",
+                                                   "cmtitle": f"Category:{categorie}"})
+        fichiers.update(dict.fromkeys(i["title"].split(":", 1)[1] for i in (rep.get("query") or {}).get("categorymembers") or [] if ":" in i["title"]))
     return [f for f in fichiers if re.search(r"\.jpe?g$", f, re.I) and nom_seul(f, nom)]
 
 
