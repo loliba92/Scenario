@@ -87,6 +87,17 @@ class PhotosSiteTest(unittest.TestCase):
         p.phototheque_dabord(f, "2026-12-29", archives, choisir, lambda *_: None, lambda *_: None)
         self.assertEqual((f[0]["image"], archives), ("https://m.fr/1.jpg", {}))
 
+    def test_une_photo_laide_ou_mal_cadree_laisse_la_place_a_celle_du_journal(self):
+        """Demande du propriétaire, 30 décembre 2026 : jugée telle que le lecteur la verra ; un défaut, et la photo du journal reste."""
+        import banque_photos as b
+        self.assertEqual(b.defaut_de_qualite(b.DOSSIER / "elon-musk-2.jpg"), "")
+        self.assertEqual(b.defaut_de_qualite(b.DOSSIER / "donald-trump-3.jpg"), "tête coupée")
+        with mock.patch.object(p.point_focal, "archive_sure", side_effect=AssertionError):        # défaut mesurable : aucun regard payé
+            self.assertIs(p.juger_archive(b.DOSSIER / "donald-trump-3.jpg", "Donald Trump parle"), False)
+        for reponse, attendu in (({"sur": True, "beau": True}, True), ({"sur": True, "beau": False}, False), ({"sur": False, "beau": True}, False), ({}, None)):
+            with mock.patch.object(p.point_focal, "_interroger", return_value=reponse):
+                self.assertIs(p.juger_archive(b.DOSSIER / "elon-musk-2.jpg", "Elon Musk parle"), attendu)
+
     def test_un_ancien_choix_refuse_depuis_ne_revient_pas(self):
         """Le chancelier allemand restait au-dessus d'une manifestation à Cuba : refusé, puis repris dans les anciens choix (30 décembre 2026)."""
         url = "https://m.fr/ailleurs.jpg"

@@ -56,7 +56,29 @@ def regarder(url: str, titre: str = "", resume: str = "") -> dict | None:
         return None
 
 
-def phototheque_dabord(fiches: list[dict], jour: str, archives: dict, choisir=banque_photos.choisir, sure=point_focal.archive_sure, journal=print) -> int:
+def juger_archive(fichier: Path, titre: str, resume: str = "", legende: str = "") -> bool | None:
+    """Notre photo convient-elle, telle que le lecteur la verra ? Les défauts mesurables d'abord (gratuit), puis un regard sur les deux
+    recadrages du site, l'un au-dessus de l'autre (demande du propriétaire, 30 décembre 2026 : pas de photo laide ni mal cadrée)."""
+    from PIL import Image
+    try:
+        if banque_photos.defaut_de_qualite(fichier):
+            return False
+        with Image.open(fichier) as f:
+            im = f.convert("RGB")
+        point = point_focal.point_auto(im)
+        vues = [banque_photos.recadrer(im, rapport, point)[0] for rapport in banque_photos.CADRES]
+        vues = [v.resize((900, round(900 * v.height / v.width))) for v in vues]
+        planche = Image.new("RGB", (900, sum(v.height for v in vues) + 20), "white")
+        planche.paste(vues[0], (0, 0))
+        planche.paste(vues[1], (0, vues[0].height + 20))
+        with tempfile.NamedTemporaryFile(suffix=".jpg") as f:
+            planche.save(f.name, "JPEG", quality=88)
+            return point_focal.archive_sure(f.name, titre, resume, legende)
+    except Exception:  # noqa: BLE001 — photo illisible : celle du journal reste
+        return False
+
+
+def phototheque_dabord(fiches: list[dict], jour: str, archives: dict, choisir=banque_photos.choisir, sure=juger_archive, journal=print) -> int:
     """Nos photos avant celles des journaux, seulement quand elles conviennent sans aucun doute. `archives` garde chaque réponse : une nouvelle
     n'est essayée qu'une fois par titre. Renvoie le nombre de photos mises."""
     prises = {Path(it["image"]).name for it in fiches if (it.get("image") or "").startswith(SITE)}
@@ -82,7 +104,7 @@ def phototheque_dabord(fiches: list[dict], jour: str, archives: dict, choisir=ba
     return mises
 
 
-def controler(donnees: dict, voir=regarder, lire=None, chemin: Path = ETAT, choisir=banque_photos.choisir, journal=print, sure=point_focal.archive_sure) -> int:
+def controler(donnees: dict, voir=regarder, lire=None, chemin: Path = ETAT, choisir=banque_photos.choisir, journal=print, sure=juger_archive) -> int:
     """Remplace ou retire les photos refusées des nouvelles affichées. Renvoie le nombre de fiches changées."""
     if lire is None:
         from press_images import fetch_og_image

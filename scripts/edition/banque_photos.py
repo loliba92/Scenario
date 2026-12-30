@@ -48,21 +48,48 @@ def sujet_de(titre: str, banque: dict, decor: bool = False) -> str | None:
     return min(trouves)[2] if trouves else None
 
 
-CADRE_LARGE = 1.78           # le cadre le plus allongé du site (téléphone)
+CADRES = (1.78, 1.38)     # les cadres du site : le plus allongé (téléphone), le plus haut (« On rembobine » sur ordinateur)
+LARGEUR_NETTE = 900       # pixels visibles après recadrage : en dessous, la photo paraît floue en grand
 
 
-def tete_entiere(im) -> bool:
+def recadrer(im, rapport: float, point: tuple[int, int], cy: float = .42):
+    """Le recadrage du site (actualite.JS_CADRAGE) : (image recadrée, boîte), le point focal au milieu et un peu haut, sans sortir de l'image."""
+    l, h = (im.width, im.width / rapport) if im.width / im.height <= rapport else (im.height * rapport, im.height)
+    x = min(im.width - l, max(0, point[0] / 100 * im.width - l / 2))
+    y = min(im.height - h, max(0, point[1] / 100 * im.height - cy * h))
+    boite = tuple(round(v) for v in (x, y, x + l, y + h))
+    return im.crop(boite), boite
+
+
+def defaut_de_qualite(fichier: Path) -> str:
+    """Pourquoi cette photo serait laide sur le site (trop petite, floue, sombre, tête coupée ou collée au bord), ou « »."""
+    from PIL import Image
+
     import point_focal
-    tete = point_focal.tete_et_visage(im)
-    return not tete or (tete[3] - tete[2]) / 100 * im.height <= im.width / CADRE_LARGE
+    import reseaux
+    if reseaux.floue(fichier):
+        return "floue"
+    if reseaux.trop_sombre(fichier):
+        return "trop sombre"
+    with Image.open(fichier) as f:
+        im = f.convert("RGB")
+    tete, point = point_focal.tete_et_visage(im), point_focal.point_auto(im)
+    for rapport in CADRES:
+        _, (x1, y1, x2, y2) = recadrer(im, rapport, point)
+        if x2 - x1 < LARGEUR_NETTE:
+            return "trop petite"
+        if tete:
+            haut, bas, milieu, marge = tete[2] / 100 * im.height, tete[3] / 100 * im.height, tete[0] / 100 * im.width, .01 * im.height
+            demi = (bas - haut) * .4
+            if haut < y1 - marge or bas > y2 + marge or milieu - demi < x1 or milieu + demi > x2:
+                return "tête coupée"
+    return ""
 
 
 def tient_en_large(fichier: Path) -> bool:
-    """La tête entière tient-elle dans un cadre large ? Un portrait serré et haut y perd le front ou le menton (30 décembre 2026, Sheikh Hasina)."""
-    from PIL import Image
+    """La photo est-elle belle dans les cadres larges du site ? Un portrait serré y perd le front ou le menton (30 décembre 2026, Sheikh Hasina)."""
     try:
-        with Image.open(fichier) as im:
-            return tete_entiere(im.convert("RGB"))
+        return not defaut_de_qualite(fichier)
     except OSError:
         return False
 
