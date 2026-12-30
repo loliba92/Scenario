@@ -69,6 +69,13 @@ class NouvellesReunies(unittest.TestCase):
         self.assertEqual(d["jours"]["2026-12-30"][0]["en_clair"], "Ancien résumé.")
         self.assertIn("répète le titre", m.vus[1])
 
+    def test_gemini_ne_controle_que_si_sonnet_n_a_pas_ecrit(self):
+        for claude in (True, False):
+            d, m, strict = donnees(), modele(["Au moins 40 vols ont été annulés à Miami."]), modele(["Au moins 40 vols ont été annulés à Miami."])
+            m.etat = {"claude": claude}
+            nr.mettre_a_jour(d, m, m, strict, journal=lambda *_: None)
+            self.assertEqual((len(m.vus), len(strict.vus)), (2, 0) if claude else (1, 1))
+
     def test_une_nouvelle_dementie_n_apporte_rien(self):
         d = donnees()
         d["jours"]["2026-12-30"][1]["depassee"] = True
