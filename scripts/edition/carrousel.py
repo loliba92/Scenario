@@ -35,7 +35,6 @@ DOSSIER = ROOT / "assets" / "social" / "carrousel"
 SORTIE_JSON = ROOT / "carrousel.json"
 NB_MIN = 6                         # en dessous, pas de carrousel ; au plus huit nouvelles (g.MAX_NOUVELLES), quatre par zone
 CANDIDATES, MAX_PAR_THEME = 9, 1   # par zone : de quoi remplacer celles qui n'ont pas de bonne photo
-SUIVRE = "Suivez Scénario pour la prochaine rétrospective"
 JOUR_DE_PUBLICATION = 6            # dimanche (lundi = 0)
 HEURE_MIN = 17                     # passage du soir (18 h) : Make publie ensuite, à 19 h 37
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
@@ -100,8 +99,8 @@ def titre_rubrique(n: int) -> str:
 def pages(c: dict, aujourdhui: dt.date) -> list[str]:
     """La couverture (la grande nouvelle de la semaine), une photo en grand par nouvelle, avec son jour, puis le graphique des sept jours."""
     premiere, montrees = g.vedette(c), g.a_montrer(c)
-    return g.carrousel(periode(aujourdhui), titre_rubrique(len(montrees)), "", g.sources(premiere or {}), premiere,
-                       [(nom, t, date_courte(t["fiche"].get("date") or "")) for nom, t in montrees if t is not premiere], c.get("semaine"), SUIVRE)
+    return g.carrousel(periode(aujourdhui), titre_rubrique(len(montrees)), "", premiere,
+                       [(nom, t, date_courte(t["fiche"].get("date") or "")) for nom, t in montrees if t is not premiere], c.get("semaine"))
 
 
 def main(argv: list[str] | None = None) -> int:

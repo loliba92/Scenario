@@ -883,8 +883,8 @@ class CadrageImageTest(unittest.TestCase):
                     vue.set_content(g.composer({"title": texte, "resume": texte, "rubrique": "L'actualité", "tag": "Monde · Politique", "style": "actu"}, tmp / "p.png"))
                 vue.evaluate("document.fonts.ready.then(() => true)")
                 vue.evaluate(g.charte.AJUSTER)
-                sorties.append(vue.evaluate("""() => { const r = s => document.querySelector(s).getBoundingClientRect(), i = r('.photo img'), c = r('.photo'), o = r('.une'), p = r('.corps');
-                    return {haut: i.top - c.top, bas: i.bottom - c.bottom, gauche: i.left, droite: i.right, hauteur: i.height, cadre: c.height, bandeau: o.bottom - c.top, pied: p.bottom, large: document.documentElement.scrollWidth} }"""))
+                sorties.append(vue.evaluate("""() => { const r = s => document.querySelector(s).getBoundingClientRect(), i = r('.photo img'), c = r('.photo'), p = r('.pied');
+                    return {haut: i.top - c.top, bas: i.bottom - c.bottom, gauche: i.left, droite: i.right, hauteur: i.height, cadre: c.height, pied: p.bottom, large: document.documentElement.scrollWidth} }"""))
             nav.close()
         return sorties
 
@@ -895,7 +895,6 @@ class CadrageImageTest(unittest.TestCase):
             self.assertGreaterEqual(min(m["bas"], m["droite"] - 1080), -0.5)                    # jamais de vide autour de la photo
             self.assertLess(m["haut"] + visage[1] / 100 * m["hauteur"], 0.7 * m["cadre"])      # le visage n'est ni coupé en bas…
             self.assertGreater(m["haut"] + visage[1] / 100 * m["hauteur"], 0.1 * m["cadre"])    # …ni en haut
-            self.assertLessEqual(m["bandeau"], 0.5)                                             # rien ne couvre la photo
             self.assertGreaterEqual(m["cadre"], 490, texte)                                     # un long titre se resserre, la photo garde sa place
             self.assertLessEqual(m["pied"], 1351)
             self.assertEqual(m["large"], 1080)

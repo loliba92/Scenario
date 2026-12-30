@@ -254,7 +254,7 @@ def semaine(zones: list[dict]) -> str:
     aujourdhui = "".join(f'<div style="flex:1"><div style="font:800 112px/1 Archivo;font-stretch:78%">{climat.note(z["points"][-1][1])}<span style="font:600 36px Archivo;color:var(--gris)">/10</span></div>'
                          f'<div style="display:flex;align-items:center;gap:14px;font:600 32px Archivo;white-space:nowrap;margin-top:6px">'
                          f'<i style="flex:none;width:34px;height:10px;background:{teintes.get(c, c)}"></i>{nom}</div></div>' for z, (c, nom, _) in zip(zones, ondes.COURBES))
-    dessin = ondes.dessin(zones, hauteur=590, fond=charte.PAPIER)
+    dessin = ondes.dessin(zones, hauteur=680, fond=charte.PAPIER)
     for avant, apres in teintes.items():
         dessin = dessin.replace(avant, apres)
     return f'<div style="display:flex;margin-top:14px">{aujourdhui}</div><div style="margin:6px -64px 0">{dessin}</div>'
@@ -290,19 +290,6 @@ def _nette(t: dict) -> bool:
         return _agrandi(im) <= AGRANDI_COUVERTURE and (t.get("banque") or point_focal.visage(im) is None)
     except Exception:  # noqa: BLE001 — sans mesure, la photo reste
         return True
-
-
-def sources(t: dict) -> str:
-    """« Source : Le Monde et 7 autres médias », au bas de l'image : d'où vient l'information (ce n'est pas le crédit de la photo)."""
-    f = t.get("fiche") or {}
-    noms = [re.sub(r"\s*\(.*\)$", "", l.get("source") or "") for l in f.get("liens") or []]
-    noms = [n for n in noms if n and n not in AGREGATEURS]
-    nom = next((n for n in noms if n in reseaux.a.medias_francophones()), noms[0] if noms else "")          # un média francophone d'abord
-    autres = len(set(f.get("medias") or [])) - 1
-    return nom and f"Source\u00a0: {nom}" + (f" et {autres} autre{'s' if autres > 1 else ''} média{'s' if autres > 1 else ''}" if autres > 0 else "")
-
-
-AGREGATEURS = ("Google News", "Hacker News", "Investing.com")
 
 
 def etiquette(nom: str, t: dict) -> str:
@@ -345,33 +332,30 @@ def titre_court(t: dict) -> str:
     return court + (source.group(0) if source and "selon" not in court else "")
 
 
-SUIVRE = "Suivez Scénario pour la prochaine météo"
-
-
-def couverture(droite: str, nom: str, premiere: dict | None, bas: str, gauche: str, avancement: float) -> str:
+def couverture(droite: str, nom: str, premiere: dict | None, bas: str, avancement: float) -> str:
     """La couverture des carrousels du soir et du dimanche : le nom de la rubrique, puis une nouvelle en grand."""
-    return charte.image(photo=(premiere or {}).get("photo", ""), foyer=charte.foyer(premiere["photo"], premiere.get("focus")) if premiere else (50, 40), rubrique=droite, tag=nom,
-                        titre_html=charte.titre(titre_court(premiere)) if premiere else "", apres=bas, pied=gauche, suivant=True, avancement=avancement)
+    return charte.image(photo=(premiere or {}).get("photo", ""), foyer=charte.foyer(premiere["photo"], premiere.get("focus")) if premiere else (50, 40), jour=droite, tag=nom,
+                        titre_html=charte.titre(titre_court(premiere)) if premiere else "", apres=bas, suivant=True, avancement=avancement)
 
 
 def page_nouvelle(nom: str, t: dict, droite: str, avancement: float, suivant: bool = True) -> str:
-    """Une nouvelle : sa photo, sa zone, son temps en un mot, son titre, la première phrase de son résumé et sa source."""
+    """Une nouvelle : sa photo, sa zone, son temps en un mot, son titre et la première phrase de son résumé."""
     n = climat.note_montree(t.get("fiche") or {}, t.get("sens"))
-    return charte.image(photo=t["photo"], foyer=charte.foyer(t["photo"], t.get("focus")), rubrique=droite, tag=etiquette(nom, t),
+    return charte.image(photo=t["photo"], foyer=charte.foyer(t["photo"], t.get("focus")), jour=droite, tag=etiquette(nom, t),
                         suite_tag="" if n is None else charte.temps(rang_du_temps(n * 10)), titre_html=charte.titre(titre_court(t)),
-                        resume_html=charte.titre(charte.resume((t.get("fiche") or {}).get("en_clair") or "")), pied=sources(t), suivant=suivant, avancement=avancement)
+                        resume_html=charte.titre(charte.resume((t.get("fiche") or {}).get("en_clair") or "")), suivant=suivant, avancement=avancement)
 
 
-def page_semaine(zones: list[dict] | None, droite: str, suivre: str) -> list[str]:
-    """La dernière image : le graphique des sept jours, la légende et l'invitation à suivre. Rien si la semaine est incomplète."""
-    return [charte.image(rubrique=droite, titre_html="7 jours d’actu", apres=semaine(zones) + legende_meteo(), pied=suivre, avancement=1, classe="semaine")] if ondes.complete(zones) else []
+def page_semaine(zones: list[dict] | None, droite: str) -> list[str]:
+    """La dernière image : le graphique des sept jours et la légende. Rien si la semaine est incomplète."""
+    return [charte.image(jour=droite, titre_html="7 jours d’actu", apres=semaine(zones) + legende_meteo(), avancement=1, classe="semaine")] if ondes.complete(zones) else []
 
 
-def carrousel(droite: str, nom: str, bas: str, gauche: str, premiere: dict | None, suite: list[tuple[str, dict, str]], zones: list[dict] | None, suivre: str) -> list[str]:
+def carrousel(droite: str, nom: str, bas: str, premiere: dict | None, suite: list[tuple[str, dict, str]], zones: list[dict] | None) -> list[str]:
     """La couverture, une image par nouvelle (nom de zone, nouvelle, date), puis la semaine ; le filet avance d'une image à l'autre."""
-    fin = page_semaine(zones, droite, suivre)
+    fin = page_semaine(zones, droite)
     total = 1 + len(suite) + len(fin)
-    return [couverture(droite, nom, premiere, bas, gauche, 1 / total),
+    return [couverture(droite, nom, premiere, bas, 1 / total),
             *(page_nouvelle(zone, t, quand, k / total, k < total) for k, (zone, t, quand) in enumerate(suite, 2)), *fin]
 
 
@@ -381,8 +365,7 @@ def pages(c: dict) -> list[str]:
     note = lambda x: (f'<div><span>{charte.e(x["nom"])}</span><strong>{x["g"]}</strong><small>/10</small>'
                       f'{climat_page.dessin_temps(climat.METEO[rang_du_temps(x["s"])][1])}</div>')
     notes = f'<div class="notes">{"".join(note(x) for x in c["tuiles"][:2])}</div>'
-    compte = f"{c['raison']} notées sur 10" if c["raison"].endswith("nouvelles") else c["raison"]
-    return carrousel(c["jour"], "La météo de l’actu", notes, compte, premiere, [(nom, t, c["jour"]) for nom, t in a_montrer(c) if t is not premiere], c.get("semaine"), SUIVRE)
+    return carrousel(c["jour"], "La météo de l’actu", notes, premiere, [(nom, t, c["jour"]) for nom, t in a_montrer(c) if t is not premiere], c.get("semaine"))
 
 
 def fabriquer(contenus: list[str], jour: str, sorties: list[Path] | None = None) -> list[Path]:

@@ -60,9 +60,9 @@ def composer(data: dict, photo: Path | None) -> str:
     if data.get("reponse"):
         classes.append("court")          # la question en plus petit : c'est la réponse qu'on lit d'abord
     # jamais de crédit sur l'image : il est en fin de texte de la publication (envoi_buffer.py, demande du propriétaire)
-    return charte.image(photo=donnees, foyer=foyer, rubrique=data.get("rubrique", ""), tag=data.get("tag", ""), suite_tag=ICONES.get(data.get("icone", ""), ""),
+    return charte.image(photo=donnees, foyer=foyer, rubrique="" if data.get("rubrique") == "L'actualité" else data.get("rubrique", ""), tag=data.get("tag", ""), suite_tag=ICONES.get(data.get("icone", ""), ""),
                         titre_html=charte.titre(data["title"]) if data.get("title") else "", resume_html=texte_resume(data.get("resume") or ""), reponse=data.get("reponse", ""),
-                        pied=data.get("appel") or ("Les trois scénarios sont sur lesscenarios.fr" if data.get("reponse") else ""), suivant=bool(data.get("suivant") or data.get("appel")), avancement=data.get("avancement") or 0,
+                        suivant=bool(data.get("suivant") or data.get("appel")), avancement=data.get("avancement") or 0,
                         mini=380 if data.get("fiche") else 500, classe=" ".join(classes))
 
 

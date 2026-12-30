@@ -102,35 +102,33 @@ def photos(cartes: list, items: dict, prises: set) -> list:
 
 
 def carte(x: dict, t: dict, it: dict, jour: str = "") -> str:
-    """Une nouvelle, présentée comme sur le site : le bandeau, la photo, l'étiquette ocre, le temps qu'il fait et le titre."""
+    """Une nouvelle, présentée comme sur le site : la photo, l'étiquette ocre, le temps qu'il fait, le titre, puis la date et « Scénario » en bas."""
     rang = g.rang_du_temps(climat.note_montree(it, t["sens"]) * 10)          # le temps de CETTE nouvelle, avec le mot de la légende
     tt = titre(t, it)
-    return (f'<section class="n"><div class="w"><div class="photo cadre"><div class="ph"><img src="{t["photo"]}" data-foyer="{",".join(map(str, charte.foyer(t["photo"])))}"></div></div>{charte.bandeau(jour.split(" ", 1)[-1])}<div class="fil"><i></i></div>'
-            f'<p class="tag a"><b>{charte.e(reseaux.a.nom_domaine(it))}</b>{charte.temps(rang)}</p>'
-            f'<div class="txt"><h3 class="a2{" long" if len(tt) > 62 else ""}">{charte.titre(tt)}</h3><p class="res a3">{charte.titre(charte.resume(it.get("en_clair") or ""))}</p></div></div></section>')
+    return (f'<section><div class="w"><div class="photo" data-mini="800"><div class="ph"><img src="{t["photo"]}" data-foyer="{",".join(map(str, charte.foyer(t["photo"])))}"></div></div><div class="fil"><i></i></div>'
+            f'<div class="corps"><p class="tag a"><b>{charte.e(reseaux.a.nom_domaine(it))}</b>{charte.temps(rang)}</p>'
+            f'<h3 class="a2">{charte.titre(tt)}</h3><p class="res a3">{charte.titre(charte.resume(it.get("en_clair") or ""))}</p></div>{charte.signature(jour)}</div></section>')
 
 
 # Les couleurs, les polices et les éléments communs viennent de charte.py (le style de Scénario, docs/charte-visuelle.md) ; ici, seulement la place de chaque chose.
-STYLE = charte.BASE + """body{width:1080px;height:1920px}section{position:absolute;inset:0;overflow:hidden;background:var(--papier)}.w{position:absolute;inset:0}
-.une{position:absolute;left:0;right:0;top:0;height:276px;padding:128px 72px 0;font-size:28px}.une strong{font-size:80px}
-.cadre{position:absolute;left:0;top:276px;width:1080px;height:754px;overflow:hidden}.ph{position:absolute;inset:0}.fil{position:absolute;left:0;right:0;top:1030px;height:12px}
-.tag{position:absolute;left:72px;right:72px;top:1068px;height:70px;font-size:40px}.tps svg{width:62px;height:62px}
-.txt{position:absolute;left:72px;width:936px;top:1146px}h3{font:800 112px/1 Archivo;font-stretch:78%;letter-spacing:-1px;word-spacing:.05em;text-wrap:balance}h3.long{font-size:98px}.res{font-size:44px;margin-top:26px}
+STYLE = charte.BASE + """body{width:1080px;height:1920px}section{position:absolute;inset:0;overflow:hidden;background:var(--papier)}.w{position:absolute;left:0;right:0;top:0;height:1920px;display:flex;flex-direction:column}
+.ph{position:absolute;inset:0;transform-origin:50% 38%}.fil{height:12px}.corps{padding:36px 72px 0;gap:22px}.tag{font-size:40px}.tps svg{width:62px;height:62px}.res{font-size:44px}.pied{margin:34px 0 0;padding:0 72px 180px;height:340px;border:0;background:var(--encre);color:#fff;font-size:36px}.pied strong{font-size:104px;color:#fff}.pied b{color:#e0a040}
+h3{font:800 112px/1 Archivo;font-stretch:78%;letter-spacing:-1px;word-spacing:.05em;text-wrap:balance}
 #ouv{position:absolute;left:72px;top:222px}#ouv p{font:700 38px Archivo;color:var(--ocre)}h1{font-size:132px;line-height:1;font-stretch:76%;letter-spacing:-2px;margin-top:10px;white-space:nowrap}
 #doigt{position:absolute;left:560px;top:1500px;width:0;height:0}#doigt::after{content:"";position:absolute;inset:-46px;width:92px;height:92px;border-radius:50%;background:rgba(184,120,26,.34);border:5px solid var(--trait)}
-.c{position:absolute;left:72px;right:72px;top:400px}.c .l{font:700 40px Archivo;color:var(--ocre)}.c h2{font:800 124px/1 Archivo;font-stretch:78%;letter-spacing:-2px;margin-top:12px}
+.c~.pied{margin-top:0}.c{flex:1;padding:300px 72px 0}.c .l{font:700 40px Archivo;color:var(--ocre)}.c h2{font:800 124px/1 Archivo;font-stretch:78%;letter-spacing:-2px;margin-top:12px}
 .deg{display:flex;align-items:center;gap:44px;font:800 330px/1 Archivo;letter-spacing:-14px;margin:40px 0 30px}.deg small{font:700 .3em Archivo;letter-spacing:0;margin-left:14px;color:var(--gris)}.deg svg{width:270px;height:270px}
 .s{font:500 48px/1.35 Archivo}.pill{display:inline-block;background:var(--encre);color:#fff;font:700 52px Archivo;padding:22px 40px;margin-top:60px}"""
 
 # Le téléphone montre la première nouvelle, un doigt le touche, il s'agrandit jusqu'à remplir l'écran ; ensuite, une nouvelle par page.
 SCRIPT = """const S=[...document.querySelectorAll('section')],Q=x=>document.getElementById(x);
-const z=x=>Math.max(0,Math.min(1,x)),o=x=>1-Math.pow(1-z(x),3),d2=x=>{x=z(x);return x*x*(3-2*x)};
+const z=x=>Math.max(0,Math.min(1,x)),o=x=>1-Math.pow(1-z(x),3),boum=x=>{x=z(x)-1;return 1+5*x*x*x+4*x*x};      // dépasse la taille finale, puis revient : l'image saute vers nous
 function E(s,q,t,d){s.querySelectorAll(q).forEach(e=>{const p=o((t-d)/.35);e.style.opacity=p;e.style.transform=`translateY(${(1-p)*36}px)`})}
-function R(t){const f=Math.pow(1-(t%B)/B,3),n=T.length-1,u0=d2((t-B*2)/(B*1.5)),k=.74+.26*u0;
+function R(t){const n=T.length-1,u0=boum((t-B*2)/(B*1.2)),k=.74+.26*u0,t1=(t/B)%2,coup=Math.pow(1-(t/B)%1,2.5)*(t1<1?.1:.045);
 Q('ouv').style.opacity=1-z(u0*2.5);const d=(t-B*.8)/(B*1.5);Q('doigt').style.opacity=Math.max(0,Math.sin(Math.PI*z(d)));Q('doigt').style.transform=`scale(${.7+.7*o(d)})`;
 S.forEach((s,i)=>{const u=t-T[i];s.style.visibility=u<-1e-6||t>T[i+1]+.3?'hidden':'visible';if(u<-1e-6)return;
-if(i)s.style.transform=`translateX(${(1-o(u/.3))*1080}px)`;else{s.style.transformOrigin='0 0';s.style.transform=`translate(${(1-u0)*140.4}px,${(1-u0)*566}px) scale(${k})`;s.style.borderRadius=(1-u0)*70+'px';s.style.boxShadow=`0 0 0 ${15*(1-u0)}px #121212,0 40px 90px rgba(0,0,0,${.35*(1-u0)})`}
-s.querySelectorAll('.ph').forEach(e=>{e.style.transform=`scale(${1.03+u*.018+.008*f})`});s.querySelectorAll('.fil i').forEach(e=>{e.style.width=100*t/T[n]+'%'});const w=i?u:9;E(s,'.a',w,.05);E(s,'.a2',w,.16);E(s,'.a3',w,.3)})}"""
+if(i)s.style.transform=`translateX(${(1-o(u/.3))*1080}px)`;else{s.style.transformOrigin='0 0';s.style.transform=`translate(${(1-u0)*140.4}px,${(1-u0)*566}px) scale(${k})`;s.style.borderRadius=Math.max(0,1-u0)*70+'px';s.style.boxShadow=`0 0 0 ${15*Math.max(0,1-u0)}px #121212,0 40px 90px rgba(0,0,0,${.35*Math.max(0,1-u0)})`}
+s.querySelectorAll('.ph').forEach(e=>{e.style.transform=`scale(${1.02+u*.018+coup+(i?.22*(1-o(u/.45)):0)})`});s.querySelectorAll('.fil i').forEach(e=>{e.style.width=100*t/T[n]+'%'});const w=i?u:9;E(s,'.a',w,.05);E(s,'.a2',w,.16);E(s,'.a3',w,.3)})}"""
 
 
 def reperes(n_cartes: int) -> list[float]:
@@ -145,9 +143,9 @@ def page(c: dict, cartes: list, items: dict, temps: list[float]) -> str:
     monde = next(x for x in c["tuiles"] if x["nom"] == "Monde")
     _, dessin, mot, _ = climat.METEO[g.rang_du_temps(monde["s"])]
     ouverture = f'<div id="ouv"><p>{charte.e(c["jour"]).capitalize()}</p><h1>L’essentiel du jour<br>en {round(temps[-1] / 5) * 5} secondes</h1></div>'
-    fin = (f'<section>{charte.bandeau(c["jour"].split(" ", 1)[-1])}<div class="fil" style="top:276px"><i></i></div><div class="c"><p class="l a">La météo de l’actu</p><h2 class="a">Le monde aujourd’hui{chr(160)}: {mot.lower()}</h2>'
+    fin = (f'<section><div class="w"><div class="c"><p class="l a">La météo de l’actu</p><h2 class="a">Le monde aujourd’hui{chr(160)}: {mot.lower()}</h2>'
            f'<div class="deg a"><span>{monde["g"]}<small>/10</small></span>{climat_page.dessin_temps(dessin)}</div>'
-           '<p class="s a2">Sous 5, les nouvelles inquiètent.<br>Au-dessus, elles rassurent.</p><p class="pill a2">lesscenarios.fr</p></div></section>')
+           '<p class="s a2">Sous 5, les nouvelles inquiètent.<br>Au-dessus, elles rassurent.</p><p class="pill a2">lesscenarios.fr</p></div><div class="fil"><i></i></div>' + charte.signature(c["jour"]) + '</div></section>')
     return (f'<!doctype html><meta charset="utf-8"><style>{charte.polices()}{STYLE}</style>{ouverture}'
             f'{"".join(carte(x, t, items[t["id"]], c["jour"]) for x, t in cartes)}{fin}<div id="doigt"></div><script>const T={json.dumps(temps)},B={TEMPS};{SCRIPT}</script>')
 

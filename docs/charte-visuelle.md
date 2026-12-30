@@ -3,22 +3,21 @@
 Décision du propriétaire, 30 décembre 2026 : « C'est notre stratégie d'avoir un vrai style. » Toute image et toute vidéo qui part sur les
 réseaux se reconnaît au premier regard. C'est le style du site : celui d'un journal.
 
-Un seul fichier le contient : `scripts/social/charte.py`. On n'écrit jamais une couleur, une police ou un bandeau ailleurs. Pour changer le
+Un seul fichier le contient : `scripts/social/charte.py`. On n'écrit jamais une couleur, une police ou une signature ailleurs. Pour changer le
 style, on change ce fichier, et tout suit.
 
 ## Les huit règles
 
 1. **Fond blanc**, comme le site. Ni crème, ni fond noir, ni dégradé, ni voile sombre sur la photo.
-2. **Le bandeau en tête**, comme la une d'un journal : « Scénario » au centre, la rubrique ou la date à gauche, lesscenarios.fr à droite.
-   Il est au-dessus de la photo, jamais dessus : rien ne cache l'image.
-3. **Une grande photo, bord à bord.** Elle prend toute la place que le texte laisse, donc jamais de vide. Un visage reste entier.
-4. **Le filet noir** sous la photo. Dans un carrousel ou une vidéo, il se remplit d'ocre à mesure qu'on avance.
-5. **L'étiquette ocre** : « Monde · Politique », « Le contexte », « Notre réponse ». Pour une nouvelle, le temps suit, au trait : « Inquiétant ».
-6. **Le titre en Archivo, gras et resserré**, noir, très grand. C'est lui qu'on lit d'abord.
-7. **Une ou deux phrases entières** dessous, qui ajoutent un fait. Jamais coupées.
-8. **Le pied** : la source à gauche, et à droite la flèche ronde ocre s'il y a une carte après.
+2. **Une grande photo, bord à bord, tout en haut.** Rien n'est posé dessus. Elle prend toute la place que le texte laisse, donc jamais de vide. Un visage reste entier.
+3. **Le filet noir** sous la photo. Dans un carrousel ou une vidéo, il se remplit d'ocre à mesure qu'on avance.
+4. **L'étiquette ocre** : « Monde · Politique », « Le contexte », « Notre réponse ». Pour une nouvelle, le temps suit, au trait : « Inquiétant ».
+5. **Le titre en Archivo, gras et resserré**, noir, très grand. C'est lui qu'on lit d'abord.
+6. **Une ou deux phrases entières** dessous, qui ajoutent un fait. Jamais coupées.
+7. **La signature, en bas** : la date du jour à gauche, « Scénario » en grand à droite, puis la flèche ronde ocre s'il y a une carte après.
+8. **Ni source ni crédit sur l'image** (demande du propriétaire). Les auteurs des photos sont cités à la fin du texte de la publication.
 
-Jamais de texte écrit sur une photo, de cadre, d'émoji, ni de crédit photo sur l'image (il est à la fin du texte de la publication).
+Jamais de texte écrit sur une photo, de cadre ni d'émoji.
 
 ## Les couleurs
 
@@ -46,5 +45,5 @@ Décès : même image, photo en noir et blanc, les années à la place de l'éti
 
 ## Le Reel du soir
 
-Il s'ouvre sur un téléphone qui montre la nouvelle la plus forte du jour. Un doigt la touche, elle s'agrandit, puis les autres suivent.
+En bas de la vidéo, la signature est sur une bande noire qui va jusqu'au bord : Instagram et Facebook y écrivent le nom du compte et la légende, en blanc. Jamais de blanc vide à cet endroit. À chaque battement fort, la photo saute vers nous : le « boum » doit se voir (demande du propriétaire). Il s'ouvre sur un téléphone qui montre la nouvelle la plus forte du jour. Un doigt la touche, elle s'agrandit, puis les autres suivent.
 Plus de ciel d'orage en ouverture : le 25 décembre, 82 % des gens partaient dès les premières secondes.

@@ -41,20 +41,21 @@ const CARTES = () => [
   ['On rembobine et le quiz', 'Sept jours d’actualité à feuilleter', 'Puis dix questions pour voir ce que vous en avez retenu.', tel('rembobine', 'left:72px;width:452px') + tel('quiz', 'left:556px;width:452px;top:70px')],
 ];
 const PAGE = ([label, titre, texte, visuel], i) => `<!doctype html><html lang="fr"><head><base href="${SITE}/"><link rel="stylesheet" href="assets/journal.css"><style>
-html,body{width:1080px;height:1350px;overflow:hidden;background:#f4efe4;color:#121212;font-family:Archivo}
-.haut{position:absolute;z-index:1;left:72px;right:72px;top:56px;display:flex;align-items:center;gap:14px;padding-bottom:24px;border-bottom:5px solid #121212}
-.haut img{width:46px;height:46px}.haut b{font:700 44px/1 Fraunces}.haut b span{color:#99600b}.haut em{margin-left:auto;font:600 26px Archivo;font-style:normal;color:#595959}
-.texte{position:absolute;z-index:1;left:72px;right:72px;top:172px}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#fff;color:#121212;font-family:Archivo}
+.fil{position:absolute;z-index:2;left:0;right:0;top:0;height:10px;background:#121212}.fil i{position:absolute;left:0;top:0;height:10px;width:${(i + 1) * 20}%;background:#b8781a}
+.pied{position:absolute;z-index:2;left:0;right:0;bottom:0;height:140px;padding:0 64px;background:#fff;border-top:2px solid #d8d8d8;display:flex;align-items:center;gap:28px;font:600 32px Archivo;color:#595959}
+.pied strong{margin-left:auto;font:700 80px/1 Fraunces;color:#121212;padding-bottom:8px}.pied strong span{color:#99600b}
+.texte{position:absolute;z-index:1;left:72px;right:72px;top:62px}
 .label{font:700 30px/1.2 Archivo;color:#99600b}h1{font:800 82px/1.02 Archivo;font-stretch:80%;letter-spacing:-.01em;margin:10px 0 18px;text-wrap:balance}${i ? '' : 'h1{font-size:124px;line-height:.98}p{font-size:36px}'}
 p{font:450 34px/1.32 Archivo;color:#3a3a3a;text-wrap:balance}
-.visuel{position:absolute;left:0;right:0;top:${i ? 540 : 600}px;bottom:0;overflow:hidden}
-.tel{position:absolute;top:0;background:#fff;border:9px solid #121212;border-radius:52px;overflow:hidden;box-shadow:0 26px 60px rgba(60,40,10,.2)}.tel img,.ord img{display:block;width:100%}
-.visuel{padding-top:0}.ord{position:absolute;left:72px;width:936px;top:0;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 26px 60px rgba(60,40,10,.2);padding-top:38px}
-.ord i{position:absolute;top:13px;left:20px;width:12px;height:12px;border-radius:50%;background:#d9d2c3}.ord i+i{left:40px}.ord i+i+i{left:60px}
-.suite{position:absolute;right:16px;bottom:44px;width:76px;height:76px;border-radius:50%;background:#b8781a;display:grid;place-items:center;box-shadow:0 8px 22px rgba(60,40,10,.28)}
-</style></head><body><div class="haut"><img src="assets/logo.svg"><b>Scéna<span>rio</span></b><em>lesscenarios.fr</em></div>
+.visuel{position:absolute;left:0;right:0;top:${i ? 430 : 490}px;bottom:140px;overflow:hidden}
+.tel{position:absolute;top:0;background:#fff;border:9px solid #121212;border-radius:52px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.2)}.tel img,.ord img{display:block;width:100%}
+.visuel{padding-top:0}.ord{position:absolute;left:72px;width:936px;top:0;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.2);padding-top:38px}
+.ord i{position:absolute;top:13px;left:20px;width:12px;height:12px;border-radius:50%;background:#d0d0d0}.ord i+i{left:40px}.ord i+i+i{left:60px}
+.suite{width:72px;height:72px;border-radius:50%;background:#b8781a;display:grid;place-items:center}
+</style></head><body><div class="fil"><i></i></div>
 <div class="texte"><div class="label">${label}</div><h1>${titre}</h1><p>${texte}</p></div><div class="visuel">${visuel}</div>
-${'<div class="suite"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>'}</body></html>`;
+${'<div class="pied"><span>Mercredi 30 décembre</span><strong>Scéna<span>rio</span></strong><div class="suite"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div></div>'}</body></html>`;
 
 (async () => {
   const nav = await chromium.launch();
@@ -63,11 +64,11 @@ ${'<div class="suite"><svg width="36" height="36" viewBox="0 0 24 24" fill="none
     await p.goto(SITE + page, { waitUntil: 'load', timeout: 30000 }).catch(() => {});
     const remplacer = () => p.evaluate(photos => {
       let n = 0;
+      document.querySelectorAll('figcaption').forEach(c => c.remove());      // ni crédit ni source sur nos images (demande du propriétaire) : ils sont dans le texte de la publication
       for (const img of document.images) {
         if (!img.src.startsWith('http') || img.src.startsWith(location.origin)) continue;
-        const [fichier, credit] = photos[n++ % photos.length];
+        const [fichier] = photos[n++ % photos.length];
         img.removeAttribute('srcset'); img.src = '/' + fichier; img.loading = 'eager';
-        const c = img.closest('figure')?.querySelector('figcaption'); if (c) c.textContent = 'Photo\u00a0: ' + credit;
       }
     }, PHOTOS);
     await remplacer();
