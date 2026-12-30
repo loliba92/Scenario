@@ -61,6 +61,19 @@
      "edition": null
     },
     {
+     "id": "en-israel-netanyahou-refuse-de-quitter-la-residence-officielle-du-premier-minist",
+     "date": "2026-12-30",
+     "titre": "En Israël, Netanyahou refuse de quitter la résidence officielle, son successeur logé à l'hôtel",
+     "en_clair": "Le premier ministre israélien Benyamin Netanyahou refuse de quitter la résidence officielle, contraignant son successeur Eisenkot à loger à l'hôtel.",
+     "liens": [],
+     "medias": 0,
+     "note": 0,
+     "edition": {
+      "date": "2026-12-14",
+      "titre": "Israël : Netanyahu peut-il renverser Eisenkot ?"
+     }
+    },
+    {
      "id": "palestine-le-bilan-des-morts-a-gaza-atteint-les-75-000-perso",
      "date": "2026-12-29",
      "titre": "Le bilan des morts à Gaza atteint 75 000 personnes, selon les autorités locales",
@@ -2218,18 +2231,18 @@
   "Budget de la France": {
    "entrees": [
     {
-     "id": "france-travail-peut-desormais-suspendre-les-allocations-ch-m",
+     "id": "france-travail-va-desormais-suspendre-les-allocations-ch-mag",
      "date": "2026-12-30",
-     "titre": "France Travail peut désormais suspendre les allocations chômage dès la suspicion d’une fraude",
-     "en_clair": "Un décret d’application d’une loi votée cet été, paru ce mardi au JO, permet une suspension conservatoire des versements le temps que l’enquête soit menée.",
+     "titre": "France Travail peut désormais suspendre les allocations chômage sur des soupçons sérieux de fraude",
+     "en_clair": "Un décret paru mardi permet une suspension conservatoire des versements pendant trois mois maximum, le temps de l'enquête. Cette mesure s'applique à partir de ce mercredi 30 décembre.",
      "liens": [
-      {
-       "source": "Le Figaro",
-       "url": "https://www.lefigaro.fr/conjoncture/france-travail-peut-desormais-suspendre-les-allocations-chomage-des-la-suspicion-d-une-fraude-20261230"
-      },
       {
        "source": "Libération",
        "url": "https://www.liberation.fr/economie/france-travail-va-desormais-suspendre-les-allocations-chomage-en-cas-dindices-serieux-de-fraude-20261229_5MZV3ZH74RDTPMUWXSKXM3USMM/"
+      },
+      {
+       "source": "Le Figaro",
+       "url": "https://www.lefigaro.fr/conjoncture/france-travail-peut-desormais-suspendre-les-allocations-chomage-des-la-suspicion-d-une-fraude-20261230"
       }
      ],
      "medias": 2,
@@ -2711,8 +2724,8 @@
     {
      "id": "la-grece-interdira-les-reseaux-sociaux-aux-enfants-de-moins-",
      "date": "2026-12-30",
-     "titre": "Des pays d’Europe préparent pour 2027 des limites aux réseaux sociaux pour les mineurs",
-     "en_clair": "De la simple vérification de l’âge à l’interdiction totale, les gouvernements ne choisissent pas tous la même méthode pour encadrer l’accès des enfants.",
+     "titre": "La Grèce interdira les réseaux sociaux aux moins de 15 ans à partir du 1er janvier",
+     "en_clair": "Ce sera aux plateformes, et non aux parents, de repérer et désactiver les comptes appartenant clairement à ces enfants. La loi leur imposera notamment de vérifier l'âge.",
      "liens": [
       {
        "source": "BFM TV",
@@ -2725,6 +2738,44 @@
      ],
      "medias": 9,
      "note": 3,
+     "edition": null
+    },
+    {
+     "id": "les-reseaux-sociaux-bient-t-interdits-aux-adolescents-britan",
+     "date": "2026-12-30",
+     "titre": "Le Royaume-Uni veut interdire près de 200 sites et réseaux sociaux aux moins de 16 ans",
+     "en_clair": "Le Premier ministre, Andy Burnham, a déposé le 8 décembre un projet de loi en ce sens à la Chambre des communes.",
+     "liens": [
+      {
+       "source": "Usbek & Rica",
+       "url": "https://usbeketrica.com/fr/article/les-reseaux-sociaux-bientot-interdits-aux-adolescents-britanniques"
+      },
+      {
+       "source": "RTS (Suisse)",
+       "url": "https://www.rts.ch/info/monde/2026/article/grece-les-reseaux-sociaux-interdits-aux-moins-de-15-ans-29461884.html?rts_source=rss_t"
+      }
+     ],
+     "medias": 4,
+     "note": 3,
+     "edition": null
+    },
+    {
+     "id": "snap-to-pay-up-to-500-million-overhaul-platform-in-us-teen-s",
+     "date": "2026-12-30",
+     "titre": "Snap va payer jusqu'à 500 millions de dollars pour régler un litige sur la sécurité des adolescents",
+     "en_clair": "L'accord conclu avec les autorités américaines prévoit aussi une refonte de la plateforme pour mieux protéger les mineurs. Ce montant record vise à répondre aux accusations de mise en danger des jeunes utilisateurs.",
+     "liens": [
+      {
+       "source": "Investing.com",
+       "url": "https://www.investing.com/news/stock-market-news/snapchat-parent-settles-with-states-over-claims-of-harm-to-teen-mental-health-5107427"
+      },
+      {
+       "source": "Channel NewsAsia (Singapour)",
+       "url": "https://www.channelnewsasia.com/business/snap-pay-up-500-million-overhaul-platform-in-us-teen-safety-harm-settlement-6743306"
+      }
+     ],
+     "medias": 5,
+     "note": 2,
      "edition": null
     },
     {
@@ -2875,21 +2926,6 @@
       }
      ],
      "medias": 44,
-     "note": 4,
-     "edition": null
-    },
-    {
-     "id": "les-reseaux-sociaux-bient-t-interdits-aux-adolescents-britan",
-     "date": "2026-12-18",
-     "titre": "Le Royaume-Uni envisage d’interdire les réseaux sociaux aux moins de 16 ans",
-     "en_clair": "Le premier ministre britannique a déposé un projet de loi visant à interdire l’accès à près de 200 sites et réseaux sociaux aux adolescents de moins de 16 ans. Ce texte pourrait restreindre fortement l’usage des plateformes numériques par les jeunes.",
-     "liens": [
-      {
-       "source": "Usbek & Rica",
-       "url": "https://usbeketrica.com/fr/article/les-reseaux-sociaux-bientot-interdits-aux-adolescents-britanniques"
-      }
-     ],
-     "medias": 3,
      "note": 4,
      "edition": null
     },
@@ -3083,7 +3119,7 @@
      "id": "les-etats-unis-en-pourparlers-avec-cuba-apres-les-frappes-af",
      "date": "2026-12-30",
      "titre": "Après les frappes, Trump affirme mener des discussions « extrêmement bonnes » avec Cuba",
-     "en_clair": "Son secrétaire d'État, Marco Rubio, s'entretiendrait chaque jour avec des responsables cubains, dont les noms n'ont pas été divulgués.",
+     "en_clair": "Son secrétaire d'État, Marco Rubio, est en lien avec des responsables cubains, a précisé le président américain lors d'un dîner en Floride avec des dirigeants latino-américains alliés.",
      "liens": [
       {
        "source": "RTBF (Belgique)",
@@ -3094,7 +3130,64 @@
        "url": "https://www.ledevoir.com/monde/ameriques/1035455/etats-unis-pourparlers-cuba-apres-frappes-affirme-trump"
       }
      ],
-     "medias": 24,
+     "medias": 26,
+     "note": 5,
+     "edition": null
+    },
+    {
+     "id": "democrats-push-war-powers-measure-after-trump-s-strikes-on-c",
+     "date": "2026-12-30",
+     "titre": "Donald Trump a frappé Cuba sans l'autorisation du Congrès américain",
+     "en_clair": "Les démocrates, qui prennent le contrôle du Congrès dans quelques jours, promettent une motion pour limiter le recours à la force militaire. Un affrontement s'annonce sur les pouvoirs de guerre du président.",
+     "liens": [
+      {
+       "source": "BBC World",
+       "url": "https://www.bbc.co.uk/news/articles/cwe99ne5gngdo?at_medium=RSS&at_campaign=rss"
+      },
+      {
+       "source": "Euronews",
+       "url": "https://www.euronews.com/video/2026/12/29/protesters-in-us-cities-rally-against-trumps-military-strikes-on-cuba"
+      }
+     ],
+     "medias": 25,
+     "note": 5,
+     "edition": null
+    },
+    {
+     "id": "personne-ne-capitule-le-president-cubain-defie-donald-trump-",
+     "date": "2026-12-30",
+     "titre": "Le président cubain refuse de « s'agenouiller devant l'empire » après les frappes américaines",
+     "en_clair": "Miguel Diaz-Canel a répondu aux frappes américaines de lundi à La Havane en affirmant que son pays ne céderait pas. Il a aussi contesté que les drones montrés par Washington soient la preuve d'une menace cubaine.",
+     "liens": [
+      {
+       "source": "France Info",
+       "url": "https://www.franceinfo.fr/replay-jt/france-2/8-heures/personne-ne-capitule-le-president-cubain-defie-donald-trump-apres-les-frappes-americaines_8348300.html#xtor=RSS-3-%5Bmonde%5D"
+      },
+      {
+       "source": "La Libre (Belgique)",
+       "url": "https://www.lalibre.be/international/amerique/2026/12/28/les-etats-unis-passent-a-laction-contre-cuba-une-frappe-de-precision-a-ete-menee-declare-trump-CLTXSUZXZ5ESJKZBSZT7BVUEY4/"
+      }
+     ],
+     "medias": 21,
+     "note": 5,
+     "edition": null
+    },
+    {
+     "id": "trump-cites-cuba-s-weapons-development-in-defending-u-s-stri",
+     "date": "2026-12-30",
+     "titre": "Trump justifie ses frappes sur Cuba, La Havane nie posséder ces armes",
+     "en_clair": "Des milliers de personnes ont manifesté dans les rues de La Havane après les attaques américaines visant des installations de drones.",
+     "liens": [
+      {
+       "source": "Axios",
+       "url": "https://www.axios.com/2026/12/28/cuba-trump-attack-strike-weapons"
+      },
+      {
+       "source": "The Globe and Mail (Canada)",
+       "url": "https://www.theglobeandmail.com/world/article-us-military-strikes-cuba-trump/"
+      }
+     ],
+     "medias": 17,
      "note": 5,
      "edition": null
     },
@@ -3114,25 +3207,6 @@
       }
      ],
      "medias": 15,
-     "note": 5,
-     "edition": null
-    },
-    {
-     "id": "trump-set-for-showdown-with-congress-over-cuba-strikes",
-     "date": "2026-12-30",
-     "titre": "Donald Trump a frappé Cuba sans l'autorisation du Congrès américain",
-     "en_clair": "Les démocrates, qui prennent le contrôle du Congrès dans quelques jours, promettent une motion pour limiter le recours à la force militaire. Un affrontement s'annonce sur les pouvoirs de guerre du président.",
-     "liens": [
-      {
-       "source": "Financial Times",
-       "url": "https://www.ft.com/content/bc6be68d-48d0-4ad6-973d-47a06588ab17?syn-25a6b1a6=1"
-      },
-      {
-       "source": "New York Times",
-       "url": "https://www.nytimes.com/2026/12/28/world/americas/cuba-us-strike-trump-gang-of-eight.html"
-      }
-     ],
-     "medias": 14,
      "note": 5,
      "edition": null
     },
@@ -3304,25 +3378,6 @@
      "edition": null
     },
     {
-     "id": "democrats-push-war-powers-measure-after-trump-s-strikes-on-c",
-     "date": "2026-12-30",
-     "titre": "Frappes sur Cuba : des chefs démocrates américains menacent de limiter l’argent de l’armée",
-     "en_clair": "Jugeant insuffisantes les explications du gouvernement Trump, l’opposition pousse aussi un texte sur les pouvoirs de guerre. Des manifestants ont défilé à New York et Washington.",
-     "liens": [
-      {
-       "source": "BBC World",
-       "url": "https://www.bbc.co.uk/news/articles/cwe99ne5gngdo?at_medium=RSS&at_campaign=rss"
-      },
-      {
-       "source": "Euronews",
-       "url": "https://www.euronews.com/video/2026/12/29/protesters-in-us-cities-rally-against-trumps-military-strikes-on-cuba"
-      }
-     ],
-     "medias": 16,
-     "note": 3,
-     "edition": null
-    },
-    {
      "id": "attaque-de-cuba-par-les-etats-unis-des-soup-ons-de-paris-d-i",
      "date": "2026-12-30",
      "titre": "Des paris suspects sur Polymarket avant l'attaque américaine à Cuba",
@@ -3363,8 +3418,8 @@
     {
      "id": "judge-says-trump-likely-violates-constitution-with-truth-soc",
      "date": "2026-12-30",
-     "titre": "Un juge dit que Trump viole probablement la Constitution avec des posts sur Truth Social diffusés d’abord à Wall Street",
-     "en_clair": "Un juge fédéral estime que Donald Trump viole probablement la Constitution en donnant un accès payant à ses posts sur Truth Social avant le public. La décision s'appuie sur une jurisprudence de 40 ans interdisant un monopole sur l'information publique.",
+     "titre": "Un juge estime que l'accès payant aux posts de Trump sur Truth Social est probablement inconstitutionnel",
+     "en_clair": "Le juge J. Paul Oetken a cité une décision de justice vieille de 40 ans sur les risques de monopole de l'information publique. Deux médias avaient attaqué en justice ce système qui donne un accès prioritaire à Wall Street.",
      "liens": [
       {
        "source": "Stuff (Nouvelle-Zélande)",
@@ -3420,8 +3475,8 @@
     {
      "id": "la-pression-monte-pour-qu-ottawa-agisse-apres-l-attaque-amer",
      "date": "2026-12-30",
-     "titre": "Le Canada ne condamne pas les frappes américaines à Cuba, la pression monte sur Ottawa",
-     "en_clair": "Le Premier ministre Mark Carney ne s'est pas joint aux pays qui dénoncent une violation du droit international. Le président cubain Miguel Diaz-Canel a qualifié les attaques d'« injustifiées ».",
+     "titre": "Le Canada sous pression pour réagir après l'attaque américaine à Cuba",
+     "en_clair": "Mark Carney ne s'est pas rallié aux pays qui décrivent les frappes comme une violation du droit international. L'attaque de Trump intervient après des mois de blocus pétrolier américain contre l'île.",
      "liens": [
       {
        "source": "Le Devoir (Québec)",
@@ -3453,6 +3508,44 @@
      ],
      "medias": 5,
      "note": 2,
+     "edition": null
+    },
+    {
+     "id": "cuba-plusieurs-ong-dont-amnesty-international-reclament-la-l",
+     "date": "2026-12-30",
+     "titre": "Cuba : sept opposants arrêtés depuis les frappes américaines, des ONG réclament leur libération",
+     "en_clair": "Les associations Cubalex et Justicia 11J dénoncent les interpellations, dont une seule a abouti à une libération. Ces arrestations interviennent alors que les États-Unis viennent de frapper militairement l'île.",
+     "liens": [
+      {
+       "source": "Libération",
+       "url": "https://www.liberation.fr/international/amerique/a-cuba-des-ong-alertent-sur-plusieurs-arrestations-dopposants-politiques-apres-les-frappes-americaines-20261229_A7LB3I57TRAMFEOGAVUQGG3SCA/"
+      },
+      {
+       "source": "The Conversation France",
+       "url": "https://theconversation.com/pourquoi-les-etats-unis-ont-ils-attaque-cuba-et-que-pourrait-il-se-passer-ensuite-299645"
+      }
+     ],
+     "medias": 3,
+     "note": 2,
+     "edition": null
+    },
+    {
+     "id": "ce-n-est-pas-aux-americains-de-regler-les-problemes-des-cuba",
+     "date": "2026-12-30",
+     "titre": "Une violoniste cubaine réagit à l'attaque de Trump : « Ce n'est pas aux Américains de régler les problèmes des Cubains »",
+     "en_clair": "Yilian Cañizares exprime son attachement à son pays malgré les embargos et les frappes illégales. Un sondage montre que près de 60 % des Américains s'opposent à cette attaque.",
+     "liens": [
+      {
+       "source": "Télérama",
+       "url": "https://www.telerama.fr/debats-reportages/ce-n-est-pas-aux-americains-de-regler-les-problemes-des-cubains-la-violoniste-yilian-canizares-reagit-a-l-attaque-de-trump-7034554.php"
+      },
+      {
+       "source": "Asia Times",
+       "url": "https://asiatimes.com/2026/12/poll-finds-nearly-60-of-americans-oppose-trump-attack-on-cuba/"
+      }
+     ],
+     "medias": 2,
+     "note": 1,
      "edition": null
     },
     {
@@ -3562,25 +3655,6 @@
       }
      ],
      "medias": 15,
-     "note": 5,
-     "edition": null
-    },
-    {
-     "id": "personne-ne-capitule-le-president-cubain-defie-donald-trump-",
-     "date": "2026-12-29",
-     "titre": "« Personne ne capitule » : le président cubain défie Donald Trump après les frappes américaines",
-     "en_clair": "Le président cubain met en garde les Américains et leur tient tête.",
-     "liens": [
-      {
-       "source": "France Info",
-       "url": "https://www.franceinfo.fr/replay-jt/france-2/8-heures/personne-ne-capitule-le-president-cubain-defie-donald-trump-apres-les-frappes-americaines_8348300.html#xtor=RSS-3-%5Bmonde%5D"
-      },
-      {
-       "source": "La Libre (Belgique)",
-       "url": "https://www.lalibre.be/international/amerique/2026/12/28/les-etats-unis-passent-a-laction-contre-cuba-une-frappe-de-precision-a-ete-menee-declare-trump-CLTXSUZXZ5ESJKZBSZT7BVUEY4/"
-      }
-     ],
-     "medias": 12,
      "note": 5,
      "edition": null
     },
@@ -4050,7 +4124,7 @@
        "url": "https://lcp.fr/actualites/frappes-sur-cuba-donald-trump-repond-sechement-a-emmanuel-macron-447430"
       }
      ],
-     "medias": 3,
+     "medias": 4,
      "note": 2,
      "edition": null
     },
@@ -6581,43 +6655,45 @@
      "medias": 2,
      "note": 3,
      "edition": null
-    },
-    {
-     "id": "cyberattaques-et-ia-donald-trump-ordonne-un-audit-des-risques-sur-les-systemes-f",
-     "date": "2026-12-12",
-     "titre": "Donald Trump ordonne un audit des risques cyber et IA sur les systèmes fédéraux",
-     "en_clair": "Donald Trump a ordonné un audit des risques liés aux cyberattaques et à l'intelligence artificielle sur les systèmes fédéraux américains. Cette décision concerne la sécurité des infrastructures informatiques de l'État.",
-     "liens": [],
-     "medias": 0,
-     "note": 0,
-     "edition": {
-      "date": "2026-12-11",
-      "titre": "Cyberattaques contre les systèmes de chômage américains"
-     }
-    },
-    {
-     "id": "agencies-issue-final-rules-to-modernize-the-regulatory-capit",
-     "date": "2026-12-10",
-     "titre": "Les agences publient des règles définitives pour moderniser le cadre réglementaire des banques",
-     "en_clair": "La Réserve fédérale a finalisé des règles assouplissant les exigences de fonds propres pour les banques. Les banques estiment que cela stimulera les prêts, tandis que des critiques redoutent une hausse des risques systémiques.",
-     "liens": [
-      {
-       "source": "New York Times",
-       "url": "https://www.nytimes.com/2026/12/10/business/banking-capital-rules-federal-reserve.html"
-      },
-      {
-       "source": "Réserve fédérale",
-       "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm"
-      }
-     ],
-     "medias": 3,
-     "note": 4,
-     "edition": null
     }
    ]
   },
   "Asie": {
    "entrees": [
+    {
+     "id": "au-bangladesh-la-tentative-de-retour-avortee-de-sheikh-hasin",
+     "date": "2026-12-30",
+     "titre": "L'ex-Première ministre du Bangladesh Sheikh Hasina dit s'être vu refuser l'entrée dans le pays",
+     "en_clair": "Réfugiée en Inde et condamnée à mort dans son pays, la dirigeante de 79 ans a promis de renouveler sa tentative de retour d'exil.",
+     "liens": [
+      {
+       "source": "BBC News",
+       "url": "https://www.bbc.co.uk/news/articles/cm755z9y31plo?at_medium=RSS&at_campaign=rss"
+      },
+      {
+       "source": "France Info",
+       "url": "https://www.franceinfo.fr/monde/bangladesh/l-ex-premiere-ministre-bangladaise-dit-s-etre-vue-refuser-l-entree-dans-le-pays_8346821.html#xtor=RSS-3-%5Bmonde%5D"
+      }
+     ],
+     "medias": 22,
+     "note": 5,
+     "edition": null
+    },
+    {
+     "id": "china-making-strides-in-options-for-invading-taiwan-pentagon",
+     "date": "2026-12-30",
+     "titre": "La Chine progresse dans ses options pour envahir Taïwan, selon le Pentagone",
+     "en_clair": "Le ministère américain de la Défense laisse aussi entendre que son estimation de 1 000 ogives nucléaires chinoises d'ici 2030 est désormais remise en question.",
+     "liens": [
+      {
+       "source": "Japan Times",
+       "url": "https://www.japantimes.co.jp/news/2026/12/30/asia-pacific/pentagon-china-military-power-2026-taiwan/"
+      }
+     ],
+     "medias": 2,
+     "note": 5,
+     "edition": null
+    },
     {
      "id": "after-cuba-north-korea-s-nuclear-renewal-raises-us-deterrenc",
      "date": "2026-12-30",
@@ -6660,14 +6736,18 @@
      }
     },
     {
-     "id": "china-making-strides-in-options-for-invading-taiwan-pentagon",
+     "id": "china-may-take-gradual-steps-in-retaliate-to-new-us-chip-cur",
      "date": "2026-12-30",
-     "titre": "La Chine progresse dans ses options pour envahir Taïwan, selon le Pentagone",
-     "en_clair": "Le ministère américain de la Défense laisse aussi entendre que son estimation de 1 000 ogives nucléaires chinoises d'ici 2030 est désormais remise en question.",
+     "titre": "La Chine pourrait riposter par étapes aux nouvelles restrictions américaines sur les puces",
+     "en_clair": "Selon des chercheurs, Pékin commencerait par des avertissements et des contrôles sur certaines exportations. Le Congrès américain vient de voter une loi qui pourrait encore limiter son accès aux puces avancées.",
      "liens": [
       {
-       "source": "Japan Times",
-       "url": "https://www.japantimes.co.jp/news/2026/12/30/asia-pacific/pentagon-china-military-power-2026-taiwan/"
+       "source": "Hindustan Times",
+       "url": "https://www.hindustantimes.com/world-news/china-may-take-gradual-steps-to-retaliate-against-new-us-chip-curbs-researchers-say-101798636785042.html"
+      },
+      {
+       "source": "Asia Times",
+       "url": "https://asiatimes.com/2026/12/are-us-chip-curbs-helping-chinas-suppliers-get-better/"
       }
      ],
      "medias": 2,
@@ -6710,25 +6790,6 @@
      ],
      "medias": 2,
      "note": 1,
-     "edition": null
-    },
-    {
-     "id": "au-bangladesh-la-tentative-de-retour-avortee-de-sheikh-hasin",
-     "date": "2026-12-29",
-     "titre": "L'ex-Première ministre du Bangladesh Sheikh Hasina dit s'être vu refuser l'entrée dans le pays",
-     "en_clair": "Réfugiée en Inde et condamnée à mort dans son pays, la dirigeante de 79 ans a promis de renouveler sa tentative de retour d'exil.",
-     "liens": [
-      {
-       "source": "BBC News",
-       "url": "https://www.bbc.co.uk/news/articles/cm755z9y31plo?at_medium=RSS&at_campaign=rss"
-      },
-      {
-       "source": "France Info",
-       "url": "https://www.franceinfo.fr/monde/bangladesh/l-ex-premiere-ministre-bangladaise-dit-s-etre-vue-refuser-l-entree-dans-le-pays_8346821.html#xtor=RSS-3-%5Bmonde%5D"
-      }
-     ],
-     "medias": 22,
-     "note": 5,
      "edition": null
     },
     {
@@ -8875,6 +8936,25 @@
   "Énergie et nucléaire": {
    "entrees": [
     {
+     "id": "l-embargo-europeen-sur-le-gnl-russe-pourrait-co-ter-des-mill",
+     "date": "2026-12-30",
+     "titre": "L'embargo européen sur le gaz liquéfié russe pourrait coûter des milliards d'euros à Moscou",
+     "en_clair": "À partir du 1er janvier 2027, la Russie perdra son principal débouché pour ce gaz. Le Kremlin assure pouvoir trouver d'autres acheteurs, ce que conteste le média russe indépendant The Insider.",
+     "liens": [
+      {
+       "source": "Courrier international",
+       "url": "https://www.courrierinternational.com/article/energie-l-embargo-europeen-sur-le-gnl-russe-pourrait-couter-des-milliards-d-euros-a-moscou_298924"
+      },
+      {
+       "source": "Vie-publique",
+       "url": "https://www.vie-publique.fr/en-bref/305873-prejudices-la-consommation-un-cout-de-12-milliards-deuros-en-2025?egn-publisher=dila_vp&egn-name=informer_rss_actualites"
+      }
+     ],
+     "medias": 2,
+     "note": 4,
+     "edition": null
+    },
+    {
      "id": "nucleaire-pourquoi-edf-et-orano-signent-un-cheque-record-a-1",
      "date": "2026-12-25",
      "titre": "Nucléaire : pourquoi EDF et Orano signent un chèque record à 10 milliards d’euros",
@@ -9126,8 +9206,8 @@
     {
      "id": "google-pirate-a-noel-un-attaquant-a-vole-des-copies-du-code-",
      "date": "2026-12-30",
-     "titre": "Google annonce le vol d'un code d'intelligence artificielle de pointe lors d'un piratage à Noël",
-     "en_clair": "Cette intrusion s'ajoute à une vague de cyberattaques liées à l'essor de nouveaux systèmes très avancés.",
+     "titre": "Google reconnaît qu'un pirate a volé le code de deux de ses intelligences artificielles",
+     "en_clair": "Le hacker a exploité une faille dans les identifiants d'un employé pour accéder à un environnement de test. Google affirme que les données des utilisateurs et des clients n'ont pas été compromises et que les modèles n'ont pas été modifiés.",
      "liens": [
       {
        "source": "Frandroid",
@@ -9138,8 +9218,27 @@
        "url": "https://www.numerama.com/cyberguerre/2409759-piratage-chez-google-lentreprise-annonce-setre-fait-voler-du-code-de-gemini-4-carbon-son-modele-dia-le-plus-puissant.html"
       }
      ],
-     "medias": 30,
+     "medias": 35,
      "note": 4,
+     "edition": null
+    },
+    {
+     "id": "meta-s-chief-ai-officer-apologises-for-using-slur-and-callin",
+     "date": "2026-12-30",
+     "titre": "Le chef de l'IA de Meta s'excuse d'avoir traité les humains de « stupides »",
+     "en_clair": "Alexandr Wang a présenté ses excuses après la publication d'un article du New York Times. Il avait utilisé un mot insultant envers les personnes handicapées et qualifié les humains de « stupides ».",
+     "liens": [
+      {
+       "source": "BBC News",
+       "url": "https://www.bbc.co.uk/news/articles/c6877pgrel7jo?at_medium=RSS&at_campaign=rss"
+      },
+      {
+       "source": "ABC Australie",
+       "url": "https://www.abc.net.au/news/2026-12-31/meta-ai-chief-alexandr-wang-uses-ableist-slur-/107546568"
+      }
+     ],
+     "medias": 7,
+     "note": 1,
      "edition": null
     },
     {
@@ -10941,8 +11040,8 @@
     {
      "id": "mort-d-alain-jer-me-figure-emblematique-de-l-emission-les-do",
      "date": "2026-12-30",
-     "titre": "Alain Jérôme, présentateur des « Dossiers de l’écran », est mort à 90 ans",
-     "en_clair": "Le journaliste s’est éteint mardi 29 décembre à Paris. L’émission culte qu’il animait mêlait cinéma et débat.",
+     "titre": "Alain Jérôme, présentateur des « Dossiers de l'écran », est mort à 90 ans",
+     "en_clair": "Le journaliste est décédé le 29 décembre. Il avait animé pendant vingt ans cette émission de débats devenue culte, de 1967 à 1995.",
      "liens": [
       {
        "source": "BFM TV",
@@ -10953,7 +11052,7 @@
        "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQSm9WblIzSVpOVklHajVvWXRmZzROMkdSZlJTWXV5ZENCOW5SU1Mxa052czMxRnhWZURiVmJSY0NzZk5mN21oa0oweEdjcEFpeHVfRXVXdVUyNzZOWWd1cmFmTi1jWFB1LVR3ZVJWU0FZRC1PQUFWT0RvZGRERE1iNkJuQW51TVl2RmxnOWNwSjF2cHJYcGF4eVlhRHhjQXpKaVJTVVdDenpWdzIwb2tiN2EyVVZMOWhPZ0lDUnNfSlFLZjByeEMtNURWaWhnZW1WdHBJ?oc=5"
       }
      ],
-     "medias": 6,
+     "medias": 7,
      "note": 3,
      "edition": null
     },
@@ -11116,7 +11215,7 @@
      "id": "une-enquete-ouverte-apres-le-piratage-des-sites-de-l-assembl",
      "date": "2026-12-30",
      "titre": "Un pirate affiche son message sur les sites de l'Assemblée nationale et des législatives",
-     "en_clair": "Les deux sites sont inaccessibles depuis l'attaque, survenue dans la nuit de mardi à mercredi. Une enquête a été ouverte.",
+     "en_clair": "Les deux sites, où s'est affiché un message signé « 0xRuby », sont devenus inaccessibles. Une enquête est ouverte, et ce pirate serait aussi derrière l'attaque contre le site du cadastre.",
      "liens": [
       {
        "source": "France Info",
@@ -11127,7 +11226,7 @@
        "url": "https://www.ouest-france.fr/societe/cyberattaque/cyberattaque-le-site-de-lassemblee-nationale-et-des-elections-legislatives-pirates-par-des-hackeurs-9fd71974-041c-11f2-a857-f1736a6d7287?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu"
       }
      ],
-     "medias": 23,
+     "medias": 30,
      "note": 4,
      "edition": null
     },
@@ -12349,7 +12448,7 @@
      "id": "echange-de-1400-prisonniers-russes-et-ukrainiens-prevu-les-3",
      "date": "2026-12-30",
      "titre": "La Russie et l'Ukraine doivent échanger 1400 prisonniers de guerre les 30 et 31 décembre",
-     "en_clair": "Un premier groupe de 350 soldats de chaque camp a déjà été échangé, selon Moscou. Au total, chaque pays doit récupérer 700 des siens, lors d'une opération confirmée par Donald Trump.",
+     "en_clair": "Selon le président américain, 1 000 prisonniers des deux camps ont déjà été échangés et 1 404 doivent suivre. Il a aussi évoqué le rôle des dirigeants européens pour mettre fin à la guerre.",
      "liens": [
       {
        "source": "RTS (Suisse)",
@@ -12360,7 +12459,7 @@
        "url": "https://www.lemonde.fr/international/live/2026/12/30/en-direct-guerre-en-ukraine-un-premier-echange-de-350-prisonniers-de-guerre-russes-et-ukrainiens-a-eu-lieu-en-bielorrusie-selon-moscou_6825724_3210.html"
       }
      ],
-     "medias": 26,
+     "medias": 32,
      "note": 4,
      "edition": null
     },
@@ -12377,6 +12476,25 @@
       {
        "source": "Le Figaro",
        "url": "https://www.lefigaro.fr/international/la-france-prete-a-reflechir-a-l-interception-de-missiles-russes-dans-le-ciel-ukrainien-20261229"
+      }
+     ],
+     "medias": 2,
+     "note": 4,
+     "edition": null
+    },
+    {
+     "id": "guerre-en-ukraine-pres-de-cinq-ans-apres-le-debut-de-l-offen",
+     "date": "2026-12-30",
+     "titre": "La Russie enrôle de force des migrants, des étudiants et des détenus dans son armée",
+     "en_clair": "Près de cinq ans après le début de l'offensive en Ukraine, l'armée de Vladimir Poutine peine à recruter. L'enrôlement sous la menace et le chantage est devenu une activité lucrative.",
+     "liens": [
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/international/article/2026/12/29/guerre-en-ukraine-pres-de-cinq-ans-apres-le-debut-de-l-offensive-russe-l-armee-de-vladimir-poutine-peine-a-recruter_6826190_3210.html"
+      },
+      {
+       "source": "France Culture",
+       "url": "https://www.radiofrance.fr/franceculture/podcasts/l-invite-e-des-matins/russie-ukraine-en-temps-de-guerre-que-peut-encore-la-musique-5451095"
       }
      ],
      "medias": 2,
@@ -14638,6 +14756,25 @@
   "Cinéma et séries": {
    "entrees": [
     {
+     "id": "pres-de-190-millions-d-entrees-au-cinema-vendues-en-2026-en-",
+     "date": "2026-12-30",
+     "titre": "Près de 190 millions d'entrées au cinéma en France, la meilleure année depuis 2019",
+     "en_clair": "La fréquentation des salles bondit de près de 19 % en un an. Seize films français dépassent le million d'entrées, contre six en 2025.",
+     "liens": [
+      {
+       "source": "France Info",
+       "url": "https://www.franceinfo.fr/culture/cinema/cinema-pres-de-190-millions-d-entrees-vendues-en-2026-en-france-meilleure-annee-depuis-2019_8349533.html#xtor=RSS-3-[lestitres]"
+      },
+      {
+       "source": "CNC",
+       "url": "https://www.cnc.fr/professionnels/communiques-de-presse/avec-190-millions-dentrees-dans-les-salles-francaises-lannee-2026-marque-une-reprise-de-la-frequentation-qui-setablit-au-plus-haut-depuis-2019_2726629"
+      }
+     ],
+     "medias": 4,
+     "note": 3,
+     "edition": null
+    },
+    {
      "id": "apres-la-polemique-liee-a-un-costume-inspire-du-dala-lama-du",
      "date": "2026-12-30",
      "titre": "« Dune. Troisième partie » sortira bien en Chine malgré la polémique sur le dalaï-lama",
@@ -14652,26 +14789,7 @@
        "url": "https://www.lemonde.fr/culture/article/2026/12/30/dune-troisieme-partie-sortira-en-chine-malgre-la-polemique-autour-du-dalai-lama-et-l-annulation-de-son-avant-premiere_6826573_3246.html"
       }
      ],
-     "medias": 10,
-     "note": 2,
-     "edition": null
-    },
-    {
-     "id": "pres-de-190-millions-d-entrees-au-cinema-vendues-en-2026-en-",
-     "date": "2026-12-30",
-     "titre": "Près de 190 millions d'entrées au cinéma en France en 2026, meilleur résultat depuis 2019",
-     "en_clair": "Le box-office est dominé par des films américains, mais trois productions françaises figurent dans le top 10. Ce niveau n'avait pas été atteint depuis avant la pandémie de Covid-19.",
-     "liens": [
-      {
-       "source": "France Info",
-       "url": "https://www.franceinfo.fr/culture/cinema/cinema-pres-de-190-millions-d-entrees-vendues-en-2026-en-france-meilleure-annee-depuis-2019_8349533.html#xtor=RSS-3-[lestitres]"
-      },
-      {
-       "source": "Google News",
-       "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNTTdOMVBGU19FZzlJMXhFSVBUTVBrUUJ2MHVFOHViRGZ5NWFkYTFXbW16Y05pbmM1cHowa2lLRzZHMVhnSmthZXVzYkZoYzZHMGVDOFd0Ykw4RndfalU2cHVvSVpIQkhWeVg2eXNOYUhlbDlzQWEwVmlINjJHbl9mMV9YdGp6aDZIY3lzV1NBdWlYY2ZyQmJrR3hYN19YdjFzaF9UYzdRREpPTThPbWtyS2lqcEZSaEFaejY5ZDVVMTBJdV94cHpRSWlma3U1aUtocmN3Njl0bHJUbVcyMGc?oc=5"
-      }
-     ],
-     "medias": 6,
+     "medias": 12,
      "note": 2,
      "edition": null
     },
@@ -14686,7 +14804,7 @@
        "url": "https://www.lemonde.fr/pixels/article/2026/12/30/you-can-see-everything-pourquoi-elizabeth-holmes-a-ete-reconnue-coupable-de-fraudes-avec-theranos_6826568_4408996.html"
       }
      ],
-     "medias": 5,
+     "medias": 7,
      "note": 2,
      "edition": null
     },
@@ -15435,8 +15553,8 @@
     {
      "id": "di-genes-coequipier-de-neymar-a-santos-porte-disparu-apres-u",
      "date": "2026-12-30",
-     "titre": "Diógenes, gardien de Santos et coéquipier de Neymar, porté disparu après un accident de bateau",
-     "en_clair": "L'accident survenu mardi près de Rio a tué trois personnes, dont sa mère, la nounou de son enfant et son bébé. Neymar a publié un message angoissé pour retrouver son équipier.",
+     "titre": "Le gardien de but du club brésilien de Santos et son bébé meurent dans un accident de hors-bord",
+     "en_clair": "Diogenes Vinicius da Silva, 25 ans, et son fils de 11 mois font partie des quatre victimes de l'accident survenu à l'est de Rio de Janeiro. Le joueur était devenu titulaire régulier du club brésilien en 2026.",
      "liens": [
       {
        "source": "RMC Sport",
@@ -15817,6 +15935,21 @@
      ],
      "medias": 2,
      "note": 4,
+     "edition": null
+    },
+    {
+     "id": "la-tempete-eric-avec-des-vents-de-110-km-h-va-perturber-la-f",
+     "date": "2026-12-30",
+     "titre": "La tempête Eric apporte des vents jusqu'à 130 km/h sur la Bretagne et le Cotentin",
+     "en_clair": "De fortes précipitations sont attendues en Nouvelle-Aquitaine, et des chutes de neige pourraient se produire à basse altitude.",
+     "liens": [
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/planete/article/2026/12/30/tempete-eric-une-fin-d-annee-et-un-nouvel-an-perturbes-en-france-des-trains-risquent-d-etre-supprimes-dans-plusieurs-regions_6826617_3244.html"
+      }
+     ],
+     "medias": 4,
+     "note": 2,
      "edition": null
     },
     {
@@ -17126,6 +17259,19 @@
   },
   "Mouvement lycéen": {
    "entrees": [
+    {
+     "id": "mouvement-lyceen-apres-les-menaces-de-mort-adressees-a-nathanael-combary-visage-",
+     "date": "2026-12-30",
+     "titre": "Menaces de mort contre Nathanaël Combary, figure du mouvement lycéen : plusieurs enquêtes ouvertes",
+     "en_clair": "Nathanaël Combary est devenu le visage médiatique du mouvement lycéen. Les menaces de mort ont conduit à l'ouverture de plusieurs enquêtes.",
+     "liens": [],
+     "medias": 0,
+     "note": 0,
+     "edition": {
+      "date": "2026-10-20",
+      "titre": "Mobilisation lycéenne : le mouvement peut-il arracher une refonte de Parcoursup ?"
+     }
+    },
     {
      "id": "mouvement-lyceen-pourquoi-manel-ben-boubaker-prof-decolonial",
      "date": "2026-12-23",
