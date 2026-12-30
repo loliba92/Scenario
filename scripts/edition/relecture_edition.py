@@ -108,6 +108,9 @@ def main(argv=None) -> int:
     if actu.exists():
         print("\n=== NOUVELLES RÉCENTES PROCHES DU SUJET")
         print("\n".join(proches(contenu.get("h1", ""), json.loads(actu.read_text(encoding="utf-8")))) or "aucune")
+    maison = [f["affirmation"] for f in brief.get("faits_verifies") or [] if f.get("analyse")]
+    if maison:
+        print("\n=== ANALYSE DE LA RÉDACTION, déjà vérifiée : ces chiffres sont nos calculs, ne pas les retirer ; vérifier seulement que le texte les redit exactement\n- " + "\n- ".join(maison))
     sources = [s for s in brief.get("sources", []) if s.get("url")]
     with ThreadPoolExecutor(6) as ex:
         for s, t in zip(sources, ex.map(lambda s: lire(s["url"]), sources)):
