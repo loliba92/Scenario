@@ -27,7 +27,7 @@ Aucune erreur : ne rien modifier et l'écrire en deux lignes. Ne pas réécrire 
 ## 3. Corriger les nouvelles
 
 - Tout se corrige dans `data/actualite.json` (jour en cours), puis on refait `actualite.html`, `data/actualites.json`, le flux, l'accueil et la météo avec les fonctions de `actualite.main()`, sans appel à un modèle.
-- Titre corrigé à la main : poser `titre_relu = actualite.marque_titre(it)`, sinon le modèle réécrit par-dessus. Corriger aussi `titre_court` et `en_clair`.
+- Titre corrigé à la main : poser `titre_relu = actualite.marque_titre(it)`, sinon le modèle réécrit par-dessus. 70 caractères au plus, accrocheur ; corriger aussi `en_clair` si besoin.
 - Faits ajoutés sous le résumé (`points`, nouvelles réunies) : chacun doit venir d'un article et parler de l'affaire du titre ; surveiller les fonctions des personnes. Un fait faux se retire de la liste ; la fiche n'est relue par le modèle que si une nouvelle s'y ajoute.
 - Répétition : `actualite.absorber(gardee, doublon)`. Nouvelle dépassée : `doublon_de` = la nouvelle récente, et `depassee` = vrai. Puis `actualite.marquer_importance(...)`.
 - Carte encore programmée : refaire l'image et le texte (`data/reseaux.json`, `feed-reseaux.xml`), publier, vérifier que l'image en ligne est la nouvelle, puis lancer `hot-topics.yml` avec `mode=buffer` et `remplacer=<identifiants de data/buffer.json>`.

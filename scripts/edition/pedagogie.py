@@ -7,6 +7,9 @@
 REGLE_TITRES = """TITRE ET SOUS-TITRE (règle permanente de Scénario)
 - Le titre donne envie de lire. Il ouvre sur ce qui frappe le plus : le fait le plus fort, le chiffre qui étonne, la conséquence pour les gens. Un verbe d'action, des mots concrets, une phrase courte.
   Plat : « Une étude examine les fausses informations médicales ». Accrocheur : « Neuf Français sur dix ont déjà été exposés à une fausse information médicale ».
+- Court : 70 caractères au plus, espaces compris, une seule idée. Commence par le mot qui frappe, coupe ce qu'on devine (les prénoms, les fonctions longues, « en France » quand c'est évident), jamais un doute ni une source (« selon », « dit avoir »), et laisse le reste au sous-titre.
+  Trop long et plat : « Un juge estime que l'accès payant aux messages de Trump sur son réseau social est probablement inconstitutionnel ». Court et accrocheur : « Un juge : Trump n'a sans doute pas le droit de vendre ses messages ».
+  Trop long et plat : « La Russie enrôle de force des migrants, des étudiants et des détenus dans son armée ». Court et accrocheur : « Étudiants, migrants, détenus : la Russie les enrôle de force ».
 - Accrocheur ne veut pas dire exagéré : jamais « choc », « incroyable », « vous n'allez pas le croire », jamais une information cachée pour faire cliquer, jamais plus que ce que disent les sources.
 - Un enfant de douze ans comprend le titre seul, à la première lecture : pas de sigle, pas de jargon, pas de nom inconnu sans dire qui ou quoi (« Le virus Ebola », jamais « Ebola » seul ; « en République démocratique du Congo », jamais « en RDC »).
 - Un chiffre relatif (« de plus », « de moins », « en hausse », « deux fois plus », un pourcentage d'évolution) dit TOUJOURS par rapport à quoi, dans la même phrase : l'année, le pays, la valeur d'avant. Si possible, donne les deux chiffres. Vaut pour le titre, le texte et les cartes.
