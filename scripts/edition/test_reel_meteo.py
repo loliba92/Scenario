@@ -7,10 +7,16 @@ import generate_meteo_reel as r  # noqa: E402
 
 
 class ReelTest(unittest.TestCase):
-    def test_trente_secondes_et_le_temps_de_lire(self):
+    def test_vingt_secondes_et_le_temps_de_lire(self):
         t = r.reperes(6)
-        self.assertLess(t[-1], 30)
-        self.assertTrue(all(b - a > 3.5 for a, b in zip(t[:-2], t[1:-1])))
+        self.assertLess(t[-1], 22)
+        self.assertGreater(t[1], 3.5)          # la première reste plus longtemps : elle est d'abord dans le téléphone
+        self.assertTrue(all(b - a > 2.7 for a, b in zip(t[:-2], t[1:-1])))
+        self.assertLessEqual(t[-1], r.MORCEAU * r.TEMPS)          # la musique couvre toute la vidéo
+
+    def test_le_resume_n_est_jamais_coupe(self):
+        self.assertEqual(r.charte.resume("Une phrase courte. " + "Une autre bien trop longue " * 6 + "."), "Une phrase courte.")
+        self.assertEqual(r.charte.resume(""), "")
 
     def test_une_accusation_garde_sa_source(self):
         self.assertEqual(r.titre({"titre": "L'IA a menti"}, {"titre_fr": "L'IA a menti et triché, selon une étude"}), "L'IA a menti, selon une étude")

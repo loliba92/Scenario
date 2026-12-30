@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Image 1080x1350 d'une actualité de la page « L'actualité » (réseaux sociaux, flux feed-reseaux.xml).
 
-Photo de l'article en haut (fondue vers le noir), étiquette dorée, titre, résumé, devise. Sans photo exploitable :
-fond sombre uni, même mise en page. Même logique que generate_suivi_image.py (gabarit HTML + Chromium).
+Le style de Scénario (charte.py) : photo bord à bord, filet noir, étiquette ocre, titre et résumé sur fond blanc.
 
 Usage :
     python3 scripts/social/generate_actualite_image.py --data a.json --output assets/social/actualite/ID.png [--photo photo.jpg]
@@ -10,132 +9,21 @@ a.json : {"title": "...", "context": "...", "rubrique": "International", "tag": 
 """
 import argparse
 import base64
-import html
-from typo_fr import fr
 import json
 import re
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-GABARIT = HERE / "actualite-template.html"
-GABARIT_ACTU = HERE / "actualite-news-template.html"     # actualités : titre court + phrase d'explication ; l'édition et la pub gardent GABARIT
-HAUTEUR_PHOTO_ACTU = 1150                                  # la photo occupe presque tout le cadre, le texte repose sur un dégradé en bas
+sys.path[:0] = [str(HERE), str(HERE.parent / "edition")]
+import charte  # noqa: E402
 
-
-LARGEUR, HAUTEUR = 1080, 1350
-Y_VISAGE = 0.40          # le sujet est placé à ce niveau du cadre : au-dessus du titre, sous la rubrique
-ZOOM_MAX = 1.5           # au-delà, la photo devient floue
-
-
-def cadrage_css(photo: Path, focus) -> str:
-    """Position et taille de la photo dans le cadre portrait, pour garder le sujet (point focal en %) visible.
-
-    La photo remplit le cadre. Si le sujet est dans la moitié basse, on agrandit un peu (jamais plus que ZOOM_MAX) pour
-    le remonter au-dessus du titre ; il reste toujours dans le cadre et la photo ne laisse jamais de vide."""
-    try:
-        from PIL import Image
-        with Image.open(photo) as im:
-            w, h = im.size
-    except Exception:  # noqa: BLE001 — sans dimensions : cadrage CSS simple
-        fx, fy = (focus or (50, 30))[:2]
-        return f"left:0;top:0;width:{LARGEUR}px;height:{HAUTEUR}px;object-fit:cover;object-position:{fx}% {fy}%"
-    fx, fy = ((focus or (50, 30))[:2])
-    fx, fy = fx / 100, fy / 100
-    base = max(LARGEUR / w, HAUTEUR / h)
-    z = 1.0
-    ty = Y_VISAGE * HAUTEUR
-    while z < ZOOM_MAX:
-        Hz = h * base * z
-        if Hz * (1 - fy) >= HAUTEUR - ty:         # le bas de la photo atteint le bas du cadre avec le sujet à sa place
-            break
-        z += 0.05
-    Wz, Hz = w * base * z, h * base * z
-    left = min(0.0, max(LARGEUR - Wz, LARGEUR / 2 - fx * Wz))
-    top = min(0.0, max(HAUTEUR - Hz, ty - fy * Hz))
-    return f"left:{left:.0f}px;top:{top:.0f}px;width:{Wz:.0f}px;height:{Hz:.0f}px"
-
-
-# Icône de Spotify (cercle vert, trois arcs) : « icone: "spotify" » dans les données l'ajoute au-dessus de l'étiquette.
-ICONE_SPOTIFY = ('<svg class="ic-spotify" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#1DB954" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 '
+ICONE_SPOTIFY = ('<svg class="ic-spotify" width="56" height="56" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#1DB954" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 '
                  '12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 '
                  '4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 '
                  '9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 '
                  '15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>')
 ICONES = {"spotify": ICONE_SPOTIFY}
-
-
-def bloc_tag(data: dict) -> str:
-    """L'étiquette dorée ; avec une icône, elle est placée à sa gauche, sur la même ligne."""
-    tag = f'<div class="tag">{html.escape(data.get("tag", ""))}</div>'
-    icone = ICONES.get(data.get("icone", ""), "")
-    return f'<div class="ligne">{icone}{tag}</div>' if icone else tag
-
-
-VISAGE_CIBLE_Y = 390    # px depuis le haut : le centre du visage (ou du sujet) ne descend pas plus bas, le texte recouvre la suite
-
-
-def visage_de(photo: Path) -> tuple[int, int] | None:
-    """Visage détecté sur la photo réellement utilisée (x, y en %), ou None."""
-    try:
-        sys.path.insert(0, str(HERE.parent / "edition"))
-        import point_focal
-        from PIL import Image
-        with Image.open(photo) as im:
-            return point_focal.visage(im)
-    except Exception:  # noqa: BLE001 — jamais bloquant : point focal fourni
-        return None
-
-
-def zone_detaillee(photo: Path) -> tuple[int, int]:
-    try:
-        import point_focal
-        from PIL import Image
-        with Image.open(photo) as im:
-            return point_focal.point_auto(im.convert("RGB"))
-    except Exception:  # noqa: BLE001
-        return (50, 30)
-
-
-def cadrage_actu(photo: Path, focus) -> str:
-    """Photo d'une actualité dans son cadre : un visage détecté reste au-dessus du texte, en remontant la photo et en
-    l'agrandissant un peu si nécessaire (jamais plus que ZOOM_MAX). Sans visage, pas d'agrandissement : le point focal
-    approximatif ne fait que décaler la photo. Jamais de vide."""
-    trouve = visage_de(photo)
-    fx, fy = (trouve or (focus or zone_detaillee(photo))[:2])      # sans visage de face (profil) : la partie la plus détaillée
-    try:
-        from PIL import Image
-        with Image.open(photo) as im:
-            w, h = im.size
-    except Exception:  # noqa: BLE001 — sans dimensions : cadrage CSS simple
-        return f"left:0;top:0;width:{LARGEUR}px;height:{HAUTEUR_PHOTO_ACTU}px;object-fit:cover;object-position:{fx}% {fy}%"
-    fx, fy = fx / 100, min(fy / 100, 0.95)
-    base = max(LARGEUR / w, HAUTEUR_PHOTO_ACTU / h)
-    z = 1.0
-    if trouve and fy * h * base > VISAGE_CIBLE_Y:   # visage trop bas : agrandir juste assez pour pouvoir remonter la photo
-        z = min(ZOOM_MAX, max(1.0, (HAUTEUR_PHOTO_ACTU - VISAGE_CIBLE_Y) / ((1 - fy) * h * base)))
-    wz, hz = w * base * z, h * base * z
-    left = min(0.0, max(LARGEUR - wz, LARGEUR / 2 - fx * wz))
-    top = min(0.0, max(HAUTEUR_PHOTO_ACTU - hz, VISAGE_CIBLE_Y - fy * hz))
-    return f"left:{left:.0f}px;top:{top:.0f}px;width:{wz:.0f}px;height:{hz:.0f}px"
-
-
-BANDE_EXPLIQUE = 440     # px : hauteur de la photo en haut des cartes claires (actualite-news-template.html, .explique)
-
-
-def cadrage_bande(photo: Path, focus) -> str:
-    """Photo d'une carte claire : une bande large. Le visage, ou la partie la plus détaillée, y est au milieu, sans être coupé en haut."""
-    fx, fy = (visage_de(photo) or focus or zone_detaillee(photo))[:2]
-    try:
-        from PIL import Image
-        with Image.open(photo) as im:
-            haut = im.height * max(LARGEUR / im.width, BANDE_EXPLIQUE / im.height)
-    except Exception:  # noqa: BLE001
-        return f"object-position:{fx}% {fy}%"
-    reste = haut - BANDE_EXPLIQUE
-    point = fy / 100 * haut
-    y = 0 if point < BANDE_EXPLIQUE * .9 else min((point - BANDE_EXPLIQUE / 2) / reste, 1) * 100 if reste > 0 else 50      # déjà visible : on ne coupe rien en haut
-    return f"object-position:{fx}% {y:.0f}%"
 
 
 # Un décès : l'âge est dit dans le titre (« mort à 96 ans »), ou « Mort de Nom, qualité ». Un bilan (« 31 morts »), un procès
@@ -151,40 +39,31 @@ def est_deces(titre: str) -> bool:
     return bool(age and int(age.group(1)) >= 40) or bool(DECES_NOM.search(t))
 
 
-def mots_entiers(titre: str) -> str:
-    """Un mot composé (« États-Unis ») ne se coupe jamais au trait d'union en fin de ligne."""
-    return re.sub(r"[^\W\d_]{2,12}(?:-[^\W\d_]{1,12}){1,2}", lambda m: f'<span class="insecable">{m.group(0)}</span>', titre)
-
-
 def texte_resume(texte: str) -> str:
     """Le texte sous le titre ; plusieurs lignes : un fait par ligne."""
-    lignes = [mots_entiers(html.escape(fr(x))) for x in texte.split("\n") if x.strip()]
+    lignes = [charte.titre(x) for x in texte.split("\n") if x.strip()]
     return "".join(f'<span class="fait">{x}</span>' for x in lignes) if len(lignes) > 1 else "".join(lignes)
 
 
 def composer(data: dict, photo: Path | None) -> str:
-    actu = data.get("style") == "actu"
-    modele = (GABARIT_ACTU if actu else GABARIT).read_text(encoding="utf-8")
+    """L'image dans le style de Scénario (charte.py, docs/charte-visuelle.md)."""
+    donnees, foyer, classes = "", (50, 40), []
     if photo and photo.exists():
-        ext = {"jpg": "jpeg"}.get(photo.suffix.lstrip(".").lower(), photo.suffix.lstrip(".").lower() or "jpeg")
-        style = (cadrage_bande(photo, data.get("focus")) if data.get("explique") else cadrage_actu(photo, data.get("focus"))) if actu else cadrage_css(photo, data.get("focus"))
-        tag_photo = f'<img class="photo" style="{style}" src="data:image/{ext};base64,{base64.b64encode(photo.read_bytes()).decode()}">'
-        classe = ""
-    else:
-        tag_photo, classe = "", "sans-photo"
-    if data.get("fiche"):          # carrousel du scénario : texte seul, sur la photo assombrie
-        classe = f"{classe} fiche{'' if data.get('title') else ' contexte'}{' explique' if data.get('explique') else ''}{' suivant' if data.get('suivant') else ''}".strip()
-    if actu and tag_photo and (data.get("deces") or est_deces(data.get("title", ""))):    # hommage : noir et blanc, titre centré, sans résumé
-        classe = "deces"
+        ext = {"jpg": "jpeg", "photo": "jpeg"}.get(photo.suffix.lstrip(".").lower(), photo.suffix.lstrip(".").lower() or "jpeg")
+        donnees = f"data:image/{ext};base64,{base64.b64encode(photo.read_bytes()).decode()}"
+        foyer = charte.foyer(photo, data.get("focus"))
+    if data.get("style") == "actu" and donnees and (data.get("deces") or est_deces(data.get("title", ""))):    # hommage : noir et blanc, sans résumé
+        classes.append("deces")
         annees = ANNEES.search(f'{data.get("title", "")} {data.get("resume", "")}')       # jamais calculées : seulement si les textes les donnent
         dates = data.get("annees") or (f"{annees.group(1)} – {annees.group(2)}" if annees else "")
         data = {**data, "tag": dates or "Disparition", "resume": "", "icone": ""}
-    credit = ""        # jamais sur l'image : le crédit est en fin de texte de la publication (envoi_buffer.py, demande du propriétaire)
-    return (modele.replace("__PHOTO_TAG__", tag_photo).replace("__CLASSE__", classe).replace("__CREDIT__", credit).replace("__TAG_BLOC__", bloc_tag(data))
-            .replace("__RUBRIQUE__", html.escape(data.get("rubrique", ""))).replace("__TAG__", html.escape(data.get("tag", ""))).replace("__TITLE__", mots_entiers(html.escape(fr(data["title"]))))
-            .replace("__LONG__", "long" if len(data["title"]) > 70 else "").replace("__RESUME__", texte_resume(data.get("resume") or "")).replace("__REPONSE__", html.escape(data.get("reponse", "")))
-            .replace("__APPEL__", html.escape(data.get("appel", "")))
-            )
+    if data.get("reponse"):
+        classes.append("court")          # la question en plus petit : c'est la réponse qu'on lit d'abord
+    # jamais de crédit sur l'image : il est en fin de texte de la publication (envoi_buffer.py, demande du propriétaire)
+    return charte.image(photo=donnees, foyer=foyer, rubrique=data.get("rubrique", ""), tag=data.get("tag", ""), suite_tag=ICONES.get(data.get("icone", ""), ""),
+                        titre_html=charte.titre(data["title"]) if data.get("title") else "", resume_html=texte_resume(data.get("resume") or ""), reponse=data.get("reponse", ""),
+                        pied=data.get("appel") or ("Les trois scénarios sont sur lesscenarios.fr" if data.get("reponse") else ""), suivant=bool(data.get("suivant") or data.get("appel")), avancement=data.get("avancement") or 0,
+                        mini=380 if data.get("fiche") else 500, classe=" ".join(classes))
 
 
 def generer(data: dict, sortie: Path, photo: Path | None = None) -> Path:
@@ -200,7 +79,8 @@ def generer(data: dict, sortie: Path, photo: Path | None = None) -> Path:
             navigateur = p.chromium.launch(**chromium_launch_kwargs())
             page = navigateur.new_page(viewport={"width": 1080, "height": 1350})
             page.goto(f"file://{tmp.resolve()}")
-            page.wait_for_timeout(600)
+            page.evaluate("document.fonts.ready.then(() => true)")
+            page.evaluate(charte.AJUSTER)
             if sortie.suffix.lower() in (".jpg", ".jpeg"):
                 page.screenshot(path=str(sortie), type="jpeg", quality=88)   # ~250 Ko au lieu de ~1,2 Mo : le dépôt garde toutes les images
             else:

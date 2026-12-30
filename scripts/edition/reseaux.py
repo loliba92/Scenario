@@ -782,7 +782,7 @@ PUB_TEXTE = ("Chaque jour, une question d'actualité et trois évolutions possib
 
 def ajouter_pub_spotify(etat: dict, quand: dt.datetime, creneau: str | None, generer=None) -> Path | None:
     """Une publication par mois qui invite à écouter le podcast sur Spotify : au premier passage du soir du mois, une seule fois
-    (l'état se souvient du mois). Image au même format que les actualités, sur fond sombre ; elle ne compte dans aucun créneau.
+    (l'état se souvient du mois). Image au même format que les actualités ; elle ne compte dans aucun créneau.
     Renvoie le fichier image ajouté, ou None."""
     if creneau != "soir":
         return None
@@ -935,11 +935,11 @@ def ajouter_edition(etat: dict, jour: str, generer=None, feed: Path = FEED_EDITI
         textes = cartes_scenario.ecrire(contenu) if contenu.get("reponse") else {}
         cartes = images_suivantes_edition(contenu, textes)
         if cartes:
-            d["appel"] = APPEL_EDITION
+            d.update(appel=APPEL_EDITION, avancement=1 / (len(cartes) + 1))
         DOSSIER.mkdir(parents=True, exist_ok=True)
         try:
             for n, carte in enumerate(cartes, 2):      # envoi_buffer.py joint ces images dans l'ordre
-                generer(carte, fichier.with_name(f"{fichier.stem}-{n}.jpg"), photo)
+                generer({**carte, "avancement": n / (len(cartes) + 1)}, fichier.with_name(f"{fichier.stem}-{n}.jpg"), photo)
             generer(d, fichier, photo)
         except Exception as err:  # noqa: BLE001
             print(f"[reseaux] image de l'édition non produite ({type(err).__name__})")
@@ -1004,10 +1004,11 @@ def _ajouter_un_decryptage(etat: dict, quand: dt.datetime, jour: str, d: dict, g
         DOSSIER.mkdir(parents=True, exist_ok=True)
         try:
             for n, c in enumerate(d.get("cartes") or [], 2):          # le carrousel explicatif : envoi_buffer.py joint ces images dans l'ordre
-                generer({"style": "actu", "fiche": True, "explique": True, "suivant": n <= len(d["cartes"]), "rubrique": RUBRIQUE_DECRYPTAGE, "tag": f"{n - 1}/{len(d['cartes'])}", "title": c["titre"],
+                generer({"style": "actu", "fiche": True, "explique": True, "suivant": n <= len(d["cartes"]), "avancement": n / (len(d["cartes"]) + 1), "rubrique": RUBRIQUE_DECRYPTAGE, "tag": f"{n - 1}/{len(d['cartes'])}", "title": c["titre"],
                          "resume": c["texte"], "credit": ""}, fichier.with_name(f"{fichier.stem}-{n}.jpg"), photo if photo.exists() else None)
             generer({"style": "actu", "title": d["titre"], "rubrique": RUBRIQUE_DECRYPTAGE, "tag": d["domaine"], "resume": d["chapeau"],
-                     "credit": f"{d['credit']} / Pexels", "appel": f"Comprendre en {len(d['cartes'])} cartes" if d.get("cartes") else ""}, fichier, photo if photo.exists() else None)
+                     "credit": f"{d['credit']} / Pexels", "appel": f"Comprendre en {len(d['cartes'])} cartes" if d.get("cartes") else "",
+                     "avancement": 1 / (len(d["cartes"]) + 1) if d.get("cartes") else 0}, fichier, photo if photo.exists() else None)
         except Exception as err:  # noqa: BLE001
             print(f"[reseaux] image du décryptage non produite ({type(err).__name__})")
             return None
