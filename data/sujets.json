@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "3f8fca62f2e40f23c0371b09a694c2b4ffa40d4b29b6b357da1c7aee493660d9"
+    "md_sha256": "1fc82097e6f9a0ed6aa8123df017ed08f68bc00f1eda58c4f42b424c2c3f9373"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -4671,7 +4671,7 @@
           "question": "L'offensive des autorités haïtiennes contre les gangs à Carrefour peut-elle stabiliser le pays ou provoquer une escalade de violences d'ici fin 2027 ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Près de 300 personnes ont été tuées et 150 blessées en Haïti entre le 2 et le 10 décembre dans une vaste offensive des autorités contre les gangs qui contrôlaient une commune près de Port-au-Prince, selon l'ONU. La police locale et des soldats salvadoriens ont mené l'opération à Carrefour, commune côtière d'un demi-million d'habitants contrôlée depuis par les groupes armés. Le haut-commissaire des Nations unies aux droits de l'homme a demandé mardi 15 décembre l'ouverture d'une enquête sur les faits.",
           "rationnel": "La question : l'offensive des autorités haïtiennes contre les gangs à Carrefour peut-elle stabiliser le pays ou provoquer une escalade de violences d'ici fin 2027 ? L'issue est ouverte car la police locale et des soldats salvadoriens ont mené une offensive contre les gangs qui contrôlaient Carrefour, faisant près de 300 morts et 150 blessés entre le 2 et le 10 décembre selon l'ONU, et le haut-commissaire des Nations unies aux droits de l'homme demande une enquête. Une opération qui rétablit l'autorité de l'État ferait pencher vers le favorable, une escalade ou des exactions documentées vers le dégradé. L'enjeu pour un lecteur français est la stabilité d'un pays des Caraïbes et le précédent d'une intervention étrangère.",
           "angle": null,
@@ -4708,7 +4708,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-15 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 4 média(s) : Le Devoir, Le Monde, Libération, RFI. Pays : CA, FR. Registre de veille : geopolitique. Score de priorité 62/100 (rang 58). Titre d'origine : « En Haïti, près de 300 morts en neuf jours dans une opération contre les gangs, selon l’ONU ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/15/en-haiti-pres-de-300-morts-en-neuf-jours-dans-une-operation-contre-les-gangs-selon-les-nations-unies_6821835_3210.html | https://www.liberation.fr/international/amerique/haiti-pres-de-300-morts-en-neuf-jours-dans-une-operation-des-autorites-contre-les-gangs-rapporte-lonu-20261215_OWO7S5CJOZFSVJW7UI7YCCZW4I/ | https://www.rfi.fr/fr/am%C3%A9riques/20261215-ha%C3%AFti-l-onu-d%C3%A9nonce-pr%C3%A8s-de-300-morts-en-9-jours-dans-une-op%C3%A9ration-des-autorit%C3%A9s-contre-les-gangs | https://www.ledevoir.com/monde/ameriques/1032605/pres-300-morts-neuf-jours-operation-contre-gangs-haiti-selon-onu. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-15 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 4 média(s) : Le Devoir, Le Monde, Libération, RFI. Pays : CA, FR. Registre de veille : geopolitique. Score de priorité 62/100 (rang 58). Titre d'origine : « En Haïti, près de 300 morts en neuf jours dans une opération contre les gangs, selon l’ONU ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/15/en-haiti-pres-de-300-morts-en-neuf-jours-dans-une-operation-contre-les-gangs-selon-les-nations-unies_6821835_3210.html | https://www.liberation.fr/international/amerique/haiti-pres-de-300-morts-en-neuf-jours-dans-une-operation-des-autorites-contre-les-gangs-rapporte-lonu-20261215_OWO7S5CJOZFSVJW7UI7YCCZW4I/ | https://www.rfi.fr/fr/am%C3%A9riques/20261215-ha%C3%AFti-l-onu-d%C3%A9nonce-pr%C3%A8s-de-300-morts-en-9-jours-dans-une-op%C3%A9ration-des-autorit%C3%A9s-contre-les-gangs | https://www.ledevoir.com/monde/ameriques/1032605/pres-300-morts-neuf-jours-operation-contre-gangs-haiti-selon-onu. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-30 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-15",
           "publie_le": null,
@@ -4722,7 +4722,7 @@
           "question": "L'échange record de 3 404 prisonniers entre Kiev et Moscou, lancé le 15 décembre en Biélorussie, peut-il déboucher sur une désescalade durable d'ici 2027, ou restera-t-il un geste humanitaire isolé sans suite politique ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Moscou a annoncé mardi après-midi un premier échange de 500 prisonniers de guerre avec Kiev, dans le cadre d'une opération qui se déroule jusqu'à mercredi en Biélorussie. L'opération doit permettre la libération de 3 404 prisonniers au total, selon Le Monde. France Info précise que 1 700 hommes de chaque camp vont rentrer chez eux, certains étant en captivité depuis des mois ou des années. Il s'agit de l'échange le plus important depuis le début de l'invasion russe en 2022.",
           "rationnel": "La question : l'échange record de 3 404 prisonniers peut-il déboucher sur une désescalade durable d'ici 2027 ? L'issue est ouverte car il s'agit de l'opération la plus importante depuis le début de l'invasion russe de 2022, avec un premier échange de 500 prisonniers de guerre de chaque côté et 1 700 hommes de chaque camp devant rentrer chez eux selon France Info ; mais un échange humanitaire ne préjuge pas d'une avancée sur le terrain ni de négociations politiques. La poursuite des échanges, l'évolution des combats et les pressions diplomatiques détermineront si ce geste ouvre une dynamique ou reste isolé. L'enjeu pour un lecteur français : la guerre en Ukraine est le conflit majeur en Europe et toute désescalade ou escalade a des conséquences directes sur la sécurité du continent.",
           "angle": null,
@@ -4760,7 +4760,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-15 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 16 média(s) : 20 Minutes, ABC Australie, Al Jazeera, BBC, BFM TV, Deutsche Welle, El País, Euronews. Pays : AU, BE, CH, DE, ES, EU, FR, GB, QA, SG. Registre de veille : geopolitique. Score de priorité 73/100 (rang 28). Titre d'origine : « Guerre en Ukraine : Kiev et Moscou préparent un échange record de 3 404 prisonniers ». Articles de départ : https://www.lemonde.fr/international/live/2026/12/15/en-direct-guerre-en-ukraine-volodymyr-zelensky-a-paris-mercredi-pour-une-reunion-sur-la-defense-antiaerienne_6821338_3210.html | https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/le-plus-grand-echange-de-prisonnier-depuis-le-debut-de-la-guerre-en-ukraine-commence-a-partir-de-mardi_8330403.html#xtor=RSS-3-[lestitres] | https://www.france24.com/fr/europe/20261215-la-russie-et-l-ukraine-entament-un-%C3%A9change-de-centaines-de-prisonniers-de-guerre | https://www.bbc.co.uk/news/articles/cm4gn138dl9wo?at_medium=RSS&at_campaign=rss. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-15 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 16 média(s) : 20 Minutes, ABC Australie, Al Jazeera, BBC, BFM TV, Deutsche Welle, El País, Euronews. Pays : AU, BE, CH, DE, ES, EU, FR, GB, QA, SG. Registre de veille : geopolitique. Score de priorité 73/100 (rang 28). Titre d'origine : « Guerre en Ukraine : Kiev et Moscou préparent un échange record de 3 404 prisonniers ». Articles de départ : https://www.lemonde.fr/international/live/2026/12/15/en-direct-guerre-en-ukraine-volodymyr-zelensky-a-paris-mercredi-pour-une-reunion-sur-la-defense-antiaerienne_6821338_3210.html | https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/le-plus-grand-echange-de-prisonnier-depuis-le-debut-de-la-guerre-en-ukraine-commence-a-partir-de-mardi_8330403.html#xtor=RSS-3-[lestitres] | https://www.france24.com/fr/europe/20261215-la-russie-et-l-ukraine-entament-un-%C3%A9change-de-centaines-de-prisonniers-de-guerre | https://www.bbc.co.uk/news/articles/cm4gn138dl9wo?at_medium=RSS&at_campaign=rss. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-30 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-15",
           "publie_le": null,
@@ -4774,7 +4774,7 @@
           "question": "Le sommet du G20 à Miami (14-15 décembre 2026) peut-il aboutir à un cessez-le-feu durable en Ukraine, ou les positions de Poutine et Trump bloquent-elles toute avancée ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le sommet du G20 se tient les 14 et 15 décembre 2026 à Doral, près de Miami, en Floride. Vladimir Poutine y défend sa guerre en Ukraine, tandis que les Européens lui opposent un front uni. Donald Trump appelle Poutine et Zelensky à négocier, mais choisit de ne pas inviter Zelensky physiquement.",
           "rationnel": "La question : Le sommet du G20 à Miami (14-15 décembre 2026) peut-il aboutir à un cessez-le-feu durable en Ukraine, ou les positions de Poutine et Trump bloquent-elles toute avancée ? L'issue est ouverte car Poutine défend sa guerre en Ukraine tandis que les Européens lui opposent un front uni, et Trump appelle les deux parties à négocier sans inviter Zelensky. L'enjeu pour un lecteur français est de savoir si la pression diplomatique peut débloquer une paix ou si le conflit s'enlise.",
           "angle": null,
@@ -4811,7 +4811,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-15 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 15 média(s) : BBC, Euronews, Eurotopics, France Info, L'Express, LCP, Le Figaro, Le Monde. Pays : CH, EU, FR, GB, IE, IN, SG. Registre de veille : geopolitique. Score de priorité 93/100 (rang 4). Titre d'origine : « Au G20, Vladimir Poutine défend sa guerre en Ukraine, les Européens lui opposent un front uni ». Articles de départ : https://www.liberation.fr/international/europe/sommet-du-g20-donald-trump-choisit-de-ne-pas-inviter-zelensky-malgre-labsence-de-poutine-20261211_UNVHPBKQJFCZLNTI3EHA6NL7W4/ | https://www.franceinfo.fr/monde/g20/direct-sommet-du-g20-a-miami-l-intelligence-artificielle-au-menu-des-discussions-mardi_8330367.html#xtor=RSS-3-[lestitres] | https://www.rfi.fr/fr/%C3%A9conomie/20261215-sommet-du-g20-les-dirigeants-se-retrouvent-pour-une-deuxi%C3%A8me-journ%C3%A9e-des-accords-commerciaux-attendus | https://www.eurotopics.net/fr/368788/g20-poutine-present-par-video-au-sommet-de-trump?pk_campaign=rss-fr&pk_kwd=2026-12-15. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-15 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 15 média(s) : BBC, Euronews, Eurotopics, France Info, L'Express, LCP, Le Figaro, Le Monde. Pays : CH, EU, FR, GB, IE, IN, SG. Registre de veille : geopolitique. Score de priorité 93/100 (rang 4). Titre d'origine : « Au G20, Vladimir Poutine défend sa guerre en Ukraine, les Européens lui opposent un front uni ». Articles de départ : https://www.liberation.fr/international/europe/sommet-du-g20-donald-trump-choisit-de-ne-pas-inviter-zelensky-malgre-labsence-de-poutine-20261211_UNVHPBKQJFCZLNTI3EHA6NL7W4/ | https://www.franceinfo.fr/monde/g20/direct-sommet-du-g20-a-miami-l-intelligence-artificielle-au-menu-des-discussions-mardi_8330367.html#xtor=RSS-3-[lestitres] | https://www.rfi.fr/fr/%C3%A9conomie/20261215-sommet-du-g20-les-dirigeants-se-retrouvent-pour-une-deuxi%C3%A8me-journ%C3%A9e-des-accords-commerciaux-attendus | https://www.eurotopics.net/fr/368788/g20-poutine-present-par-video-au-sommet-de-trump?pk_campaign=rss-fr&pk_kwd=2026-12-15. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-30 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-15",
           "publie_le": null,
@@ -4825,7 +4825,7 @@
           "question": "L'escalade militaire au Nil Bleu va-t-elle déboucher sur un cessez-le-feu, un conflit régionalisé ou une aggravation humanitaire d'ici fin 2027 ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 14 décembre 2026, le Pakistan et sept autres pays expriment leur grave préoccupation face à l'escalade militaire au Soudan, en particulier dans la région du Nil Bleu, et signalent des renforcements militaires le long de la frontière. L'UNICEF indique que la violence a déplacé plus de 257 000 personnes cette année, dont environ la moitié sont des enfants. L'ONU et ses partenaires lancent un appel de 2 milliards de dollars pour l'aide au Myanmar en 2027.",
           "rationnel": "La question : L'escalade militaire au Nil Bleu va-t-elle déboucher sur un cessez-le-feu, un conflit régionalisé ou une aggravation humanitaire d'ici fin 2027 ? L'issue est ouverte car les forces en présence (armée soudanaise, RSF, acteurs régionaux) n'ont pas trouvé d'accord, et la communauté internationale (Pakistan, 7 autres pays, ONU) exprime des préoccupations sans imposer de solution. L'enjeu pour un lecteur français est la stabilité régionale et les flux migratoires potentiels.",
           "angle": null,
@@ -4856,7 +4856,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-15 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Dawn, Nations unies. Pays : INT, PK. Registre de veille : geopolitique. Score de priorité 68/100 (rang 23). Titre d'origine : « Pakistan, seven other countries express concern over military escalation in Sudan's Blue Nile region ». Articles de départ : https://news.un.org/feed/view/en/story/2026/12/1168997 | https://www.dawn.com/news/2051377/pakistan-seven-other-countries-express-concern-over-military-escalation-in-sudans-blue-nile-region. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-15 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Dawn, Nations unies. Pays : INT, PK. Registre de veille : geopolitique. Score de priorité 68/100 (rang 23). Titre d'origine : « Pakistan, seven other countries express concern over military escalation in Sudan's Blue Nile region ». Articles de départ : https://news.un.org/feed/view/en/story/2026/12/1168997 | https://www.dawn.com/news/2051377/pakistan-seven-other-countries-express-concern-over-military-escalation-in-sudans-blue-nile-region. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-30 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-15",
           "publie_le": null,
@@ -9059,6 +9059,49 @@
       "entrees": [
         {
           "type": "sujet",
+          "id": "actualite-francaise-le-programme-national-de-la-foret-2027-2037",
+          "titre": "Le Programme national de la forêt 2027-2037 peut-il sauver la forêt française du dépérissement ?",
+          "question": "Le Programme national de la forêt et du bois, attendu en janvier 2027, parviendra-t-il à inverser le déclin de la forêt française d'ici 2037 ?",
+          "tag": "Actu. française",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "En janvier 2027, les services de l'État publieront le prochain Programme national de la forêt et du bois (PNFB), qui définira les stratégies politiques de la prochaine décennie. La forêt française subit déjà les effets du changement climatique : sécheresses, incendies et prolifération de parasites. Le précédent PNFB (2018-2026) n'a pas atteint ses objectifs de plantation et de renouvellement. Le nouveau programme devra fixer des cibles de reboisement, de gestion durable et de production de bois.",
+          "rationnel": "La question : le Programme national de la forêt et du bois, attendu en janvier 2027, parviendra-t-il à inverser le déclin de la forêt française d'ici 2037 ? L'issue est ouverte car le programme doit arbitrer entre reboisement intensif, adaptation des essences et réduction de l'exploitation, avec des financements et des objectifs chiffrés encore inconnus. L'enjeu pour un lecteur français est direct : la forêt couvre 31 % du territoire, elle est menacée par le changement climatique (sécheresses, incendies, parasites), et le programme déterminera la politique forestière pour dix ans, impactant le bois, la biodiversité et le stockage de carbone.",
+          "angle": null,
+          "a_verifier": "Chiffres exacts du précédent PNFB (taux de réalisation), surface forestière totale en France, budget alloué au nouveau programme.",
+          "mots_cles": [
+            "Programme national de la forêt et du bois",
+            "PNFB 2027",
+            "forêt française changement climatique",
+            "reboisement France",
+            "adaptation forêt sécheresse"
+          ],
+          "scenarios": {
+            "favorable": "Le programme fixe un objectif de plantation de 50 000 hectares par an et alloue 2 milliards d'euros sur dix ans. La forêt française gagne en résilience, le taux de mortalité des arbres recule de 20 % d'ici 2037.",
+            "stable": "Les objectifs sont maintenus à 30 000 hectares par an, avec un budget stable. La forêt continue de dépérir lentement, mais sans effondrement brutal.",
+            "degrade": "Le programme est sous-financé (moins de 1 milliard d'euros) et les objectifs de plantation ne sont pas contraignants. La surface forestière en mauvais état sanitaire double d'ici 2037."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "The Conversation France — Quelles politiques pour adapter la forêt française au changement climatique ?",
+              "url": "https://theconversation.com/quelles-politiques-pour-adapter-la-foret-francaise-au-changement-climatique-299336"
+            },
+            {
+              "titre": "France 24 — Quel est le coût économique du changement climatique ?",
+              "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-quel-est-le-co%C3%BBt-%C3%A9conomique-du-changement-climatique"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-30 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : France 24, The Conversation. Pays : FR. Registre de veille : france. Score de priorité 66/100 (rang 50). Titre d'origine : « Quelles politiques pour adapter la forêt française au changement climatique ? ». Articles de départ : https://theconversation.com/quelles-politiques-pour-adapter-la-foret-francaise-au-changement-climatique-299336 | https://www.france24.com/fr/vid%C3%A9o/20261229-quel-est-le-co%C3%BBt-%C3%A9conomique-du-changement-climatique. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-30",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
           "id": "actualite-francaise-l-avancement-du-calendrier-presidentiel-va-t-il",
           "titre": "L'avancement du calendrier présidentiel va-t-il changer le résultat du scrutin ?",
           "question": "L'avancement d'une semaine du premier tour de la présidentielle 2027 modifiera-t-il la participation et le rapport de force entre les candidats ?",
@@ -9945,7 +9988,7 @@
           "question": "L'appel de Marine Tondelier à Jean-Luc Mélenchon sur l'antisémitisme peut-il renforcer ou fragiliser l'alliance des gauches pour la présidentielle 2027 ?",
           "tag": "Actu. française",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 14 décembre 2026, Marine Tondelier déclare que Jean-Luc Mélenchon n'a 'plus le droit à l'erreur' sur l'antisémitisme, au lendemain du vote des adhérents écologistes en faveur de l'accord de coalition avec LFI. Mélenchon répond que 'l'erreur est humaine'. La présidentielle de 2027 se profile, avec la gauche unie derrière Mélenchon.",
           "rationnel": "La question : L'appel de Marine Tondelier à Jean-Luc Mélenchon sur l'antisémitisme peut-il renforcer ou fragiliser l'alliance des gauches pour la présidentielle 2027 ? L'issue est ouverte car la cheffe des Écologistes exige des mots forts, tandis que Mélenchon répond que 'l'erreur est humaine', ce qui peut diviser l'électorat de gauche. L'enjeu pour un lecteur français est l'unité de la gauche et la crédibilité de son candidat.",
           "angle": null,
@@ -9983,7 +10026,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-15 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 9 média(s) : 20 Minutes, BFM TV, France Info, LCP, La Libre, Libération, Public Sénat, RFI. Pays : BE, CH, FR. Registre de veille : france. Score de priorité 64/100 (rang 36). Titre d'origine : « «Il n’y a plus le droit à l’erreur» sur l’antisémitisme, lance Marine Tondelier à Jean-Luc Mélenchon ». Articles de départ : https://www.liberation.fr/politique/il-ny-a-plus-le-droit-a-lerreur-sur-lantisemitisme-lance-marine-tondelier-a-jean-luc-melenchon-20261214_F4UIVHJ6WVAZLD2JC3Z33KLFDA/ | https://www.franceinfo.fr/elections/il-n-y-a-plus-le-droit-a-l-erreur-marine-tondelier-appelle-jean-luc-melenchon-a-avoir-des-mots-forts-contre-l-antisemitisme_8328945.html#xtor=RSS-3-%5Bpolitique%5D | https://www.rfi.fr/fr/france/20261214-pr%C3%A9sidentielle-en-france-tondelier-estime-que-m%C3%A9lenchon-n-a-plus-le-droit-%C3%A0-l-erreur-sur-l-antis%C3%A9mitisme | https://www.20minutes.fr/politique/4270106-20261215-direct-presidentielle-2027-antisemitisme-melenchon-repond-tondelier-erreur-humaine?at_medium=display&at_campaign=149. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-15 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 9 média(s) : 20 Minutes, BFM TV, France Info, LCP, La Libre, Libération, Public Sénat, RFI. Pays : BE, CH, FR. Registre de veille : france. Score de priorité 64/100 (rang 36). Titre d'origine : « «Il n’y a plus le droit à l’erreur» sur l’antisémitisme, lance Marine Tondelier à Jean-Luc Mélenchon ». Articles de départ : https://www.liberation.fr/politique/il-ny-a-plus-le-droit-a-lerreur-sur-lantisemitisme-lance-marine-tondelier-a-jean-luc-melenchon-20261214_F4UIVHJ6WVAZLD2JC3Z33KLFDA/ | https://www.franceinfo.fr/elections/il-n-y-a-plus-le-droit-a-l-erreur-marine-tondelier-appelle-jean-luc-melenchon-a-avoir-des-mots-forts-contre-l-antisemitisme_8328945.html#xtor=RSS-3-%5Bpolitique%5D | https://www.rfi.fr/fr/france/20261214-pr%C3%A9sidentielle-en-france-tondelier-estime-que-m%C3%A9lenchon-n-a-plus-le-droit-%C3%A0-l-erreur-sur-l-antis%C3%A9mitisme | https://www.20minutes.fr/politique/4270106-20261215-direct-presidentielle-2027-antisemitisme-melenchon-repond-tondelier-erreur-humaine?at_medium=display&at_campaign=149. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-30 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-15",
           "publie_le": null,
@@ -11933,6 +11976,59 @@
       "titre": "Sciences — vendredi (climat & écologie, espace, IA, médecine, énergie…)",
       "jour": "vendredi",
       "entrees": [
+        {
+          "type": "sujet",
+          "id": "sciences-google-pirate-a-noel-le-code-de-ses-ia-gemini-4",
+          "titre": "Google piraté à Noël : le code de ses IA Gemini 4 volé. La sécurité des modèles d'IA les plus avancés est-elle compromise ?",
+          "question": "Le vol du code des modèles d'IA Gemini 4 de Google va-t-il entraîner une fuite massive de technologies propriétaires, affaiblissant la position de Google dans la course à l'IA ?",
+          "tag": "Sciences",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Les 24 et 25 décembre 2026, un pirate a exploité une faille liée à l'identifiant d'un employé de Google pour copier le code de deux modèles d'IA : Gemini 4 Carbon et Gemini 4 Hydrogen. Google a annoncé l'incident le 29 décembre, précisant que les données clients n'étaient pas concernées. C'est la première fois qu'un développeur majeur d'IA confirme le vol de son code propriétaire par un tiers.",
+          "rationnel": "La question : le vol du code des modèles d'IA Gemini 4 de Google va-t-il entraîner une fuite massive de technologies propriétaires, affaiblissant la position de Google dans la course à l'IA ? L'issue est ouverte car l'ampleur de la fuite n'est pas encore connue : Google affirme que les données clients n'ont pas été touchées, mais le code volé peut être utilisé par des concurrents ou des États. Pour un lecteur français, l'enjeu est la sécurité des données et la souveraineté technologique, car les IA sont de plus en plus utilisées en France.",
+          "angle": null,
+          "a_verifier": "Confirmer l'ampleur exacte du vol (quels modèles, quelle partie du code). Vérifier si le pirate a été identifié ou revendiqué l'attaque.",
+          "mots_cles": [
+            "Google",
+            "piratage",
+            "Gemini 4",
+            "IA",
+            "vol de code",
+            "cybersécurité",
+            "Noël 2026"
+          ],
+          "scenarios": {
+            "favorable": "Le code volé est rapidement neutralisé (par des correctifs ou des poursuites). Google renforce sa sécurité, et l'incident n'a pas de conséquences durables sur sa position dominante.",
+            "stable": "Une partie du code fuit sur des forums, mais sans être utilisée massivement. Google perd un avantage concurrentiel mineur, mais reste leader. La confiance des clients est légèrement entamée.",
+            "degrade": "Le code est utilisé par des concurrents (chinois ou russes) pour accélérer leurs propres IA. Google perd des parts de marché, et la course à l'IA s'intensifie, avec des risques de prolifération non contrôlée."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Frandroid — Google piraté à Noël : un attaquant a volé « des copies du code » de Gemini 4",
+              "url": "https://www.frandroid.com/culture-tech/intelligence-artificielle/google-gemini/3380135_google-pirate-a-noel-un-attaquant-a-vole-des-copies-du-code-de-gemini-4"
+            },
+            {
+              "titre": "Numerama — Piratage chez Google : l’entreprise annonce s’être fait voler « du code » de Gemini 4 Carbon, son modèle d’IA le plus puissant",
+              "url": "https://www.numerama.com/cyberguerre/2409759-piratage-chez-google-lentreprise-annonce-setre-fait-voler-du-code-de-gemini-4-carbon-son-modele-dia-le-plus-puissant.html"
+            },
+            {
+              "titre": "New York Times — Google Says Attacker Stole Code From Two Gemini A.I. Models",
+              "url": "https://www.nytimes.com/2026/12/29/technology/google-attacker-stole-code-ai-models.html"
+            },
+            {
+              "titre": "Le Figaro — Deux IA de Google se font pirater, des «copies» de leur code dans la nature",
+              "url": "https://www.lefigaro.fr/secteur/high-tech/deux-ia-de-google-se-font-pirater-des-copies-de-leur-code-dans-la-nature-20261229"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-30 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 16 média(s) : ABC Australie, BBC, Business Insider, Dawn, Engadget, Frandroid, Japan Times, La Libre. Pays : AU, BE, FR, GB, HK, JP, NZ, PK, US. Registre de veille : sciences. Score de priorité 66/100 (rang 44). Titre d'origine : « Google piraté à Noël : un attaquant a volé « des copies du code » de Gemini 4 ». Articles de départ : https://www.frandroid.com/culture-tech/intelligence-artificielle/google-gemini/3380135_google-pirate-a-noel-un-attaquant-a-vole-des-copies-du-code-de-gemini-4 | https://www.numerama.com/cyberguerre/2409759-piratage-chez-google-lentreprise-annonce-setre-fait-voler-du-code-de-gemini-4-carbon-son-modele-dia-le-plus-puissant.html | https://www.nytimes.com/2026/12/29/technology/google-attacker-stole-code-ai-models.html | https://www.lefigaro.fr/secteur/high-tech/deux-ia-de-google-se-font-pirater-des-copies-de-leur-code-dans-la-nature-20261229. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-30",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
         {
           "type": "sujet",
           "id": "sciences-2-7-millions-d-amendes-francaises-fuient-la",
@@ -14377,7 +14473,7 @@
           "question": "Les sanctions record de l'Arcom contre CNews, 650 000 euros d'amendes cumulées, peuvent-elles modifier durablement les pratiques de la chaîne d'ici 2028, ou restent-elles sans effet ?",
           "tag": "Culture",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "L'Arcom a publié le 14 décembre trois décisions concernant CNews, imposant deux sanctions pécuniaires et la lecture d'un communiqué à l'antenne, pour un total de 650 000 euros d'amendes cumulées, selon Libération. France Info précise que les sanctions portent sur des séquences relatives à Gaza et à l'Ukraine. Télérama indique que la chaîne est sanctionnée pour avoir relayé la propagande du régime russe et pour incitation à la haine à l'encontre de la population de Gaza. Le Nouvel Obs évoque des manquements concernant Xenia Fedorova et des propos de Michel Onfray sur Bally Bagayoko.",
           "rationnel": "La question : les sanctions record de l'Arcom contre CNews peuvent-elles modifier durablement les pratiques de la chaîne d'ici 2028, ou restent-elles sans effet ? L'issue est ouverte car l'amende de 650 000 euros, la plus importante de l'histoire de la chaîne, s'accompagne d'une lecture à l'antenne, mais son effet dépend de la capacité du régulateur à récidiver et de la stratégie du groupe Canal+. Un durcissement des sanctions ou un changement de ligne ferait pencher vers le favorable ; une simple répétition des amendes sans effet sur les programmes vers le stable ; une escalade des manquements vers le dégradé. L'enjeu pour un lecteur français : la régulation des médias et la liberté d'expression dans le débat public.",
           "angle": null,
@@ -14414,7 +14510,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-15 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : France Info, Le Nouvel Obs, Libération, Liens en vrac de Sebsauvage, Télérama. Pays : FR. Registre de veille : culture. Score de priorité 86/100 (rang 9). Titre d'origine : « Bagayoko, Fedorova... : CNews sommée de payer la plus importante amende de son histoire ». Articles de départ : https://www.liberation.fr/economie/medias/bagayoko-fedorova-gaza-larcom-inflige-a-cnews-trois-sanctions-pour-650-000-euros-damendes-cumulees-20261214_KABDF44ZMFGGVJBUF47N373DW4/ | https://www.franceinfo.fr/monde/russie/cnews-650-000-euros-d-amende-pour-des-sequences-sur-gaza-et-l-ukraine_8329272.html#xtor=RSS-3-%5Bpolitique%5D | https://www.nouvelobs.com/medias/20261214.OBS229614/bally-bagayoko-xenia-fedorova-cnews-sommee-de-payer-la-plus-importante-amende-de-son-histoire.html | https://www.telerama.fr/television/l-arcom-inflige-650-000-euros-d-amende-a-cnews-7034344.php. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-15 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : France Info, Le Nouvel Obs, Libération, Liens en vrac de Sebsauvage, Télérama. Pays : FR. Registre de veille : culture. Score de priorité 86/100 (rang 9). Titre d'origine : « Bagayoko, Fedorova... : CNews sommée de payer la plus importante amende de son histoire ». Articles de départ : https://www.liberation.fr/economie/medias/bagayoko-fedorova-gaza-larcom-inflige-a-cnews-trois-sanctions-pour-650-000-euros-damendes-cumulees-20261214_KABDF44ZMFGGVJBUF47N373DW4/ | https://www.franceinfo.fr/monde/russie/cnews-650-000-euros-d-amende-pour-des-sequences-sur-gaza-et-l-ukraine_8329272.html#xtor=RSS-3-%5Bpolitique%5D | https://www.nouvelobs.com/medias/20261214.OBS229614/bally-bagayoko-xenia-fedorova-cnews-sommee-de-payer-la-plus-importante-amende-de-son-histoire.html | https://www.telerama.fr/television/l-arcom-inflige-650-000-euros-d-amende-a-cnews-7034344.php. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-30 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-15",
           "publie_le": null,
@@ -15673,6 +15769,49 @@
         },
         {
           "type": "sujet",
+          "id": "economie-les-profits-des-entreprises-sont-ils-trop",
+          "titre": "Les profits des entreprises sont-ils trop élevés : le krach boursier de 2027 est-il inévitable ?",
+          "question": "La croissance des profits des entreprises, jugée insoutenable par The Economist, va-t-elle provoquer un krach boursier en 2027, ou les marchés peuvent-ils absorber cette surchauffe ?",
+          "tag": "Économie & finance",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Selon The Economist du 29 décembre 2026, la croissance des profits des entreprises est « insoutenablement élevée ». L'article pose la question d'un possible krach boursier en 2027, sans conclure. Les marchés actions sont à des niveaux records, alimentés par l'IA et les méga-capitalisations.",
+          "rationnel": "La question : La croissance des profits des entreprises, jugée insoutenable par The Economist, va-t-elle provoquer un krach boursier en 2027, ou les marchés peuvent-ils absorber cette surchauffe ? L'issue est ouverte car les profits sont à des niveaux historiquement élevés, mais les banques centrales pourraient ajuster leurs politiques. L'enjeu pour un lecteur français est l'impact sur l'épargne et les retraites, ainsi que sur la stabilité économique mondiale.",
+          "angle": null,
+          "a_verifier": "Confirmer les données de The Economist sur la croissance des profits, les niveaux actuels des indices boursiers, et les prévisions des banques centrales.",
+          "mots_cles": [
+            "krach boursier 2027",
+            "profits insoutenables entreprises",
+            "marchés actions records",
+            "The Economist prévision krach",
+            "surchauffe boursière"
+          ],
+          "scenarios": {
+            "favorable": "Les profits ralentissent progressivement sans krach, les banques centrales gèrent la surchauffe par des hausses de taux modérées. Les marchés corrigent de 10-15% puis se stabilisent.",
+            "stable": "Les marchés restent volatils mais sans krach majeur, avec des corrections ponctuelles. Les investisseurs restent confiants.",
+            "degrade": "Un krach boursier survient en 2027, provoqué par une bulle de l'IA qui éclate, entraînant une récession mondiale et des pertes massives pour les épargnants."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "The Economist — Will the stock market crash at last in 2027?",
+              "url": "https://www.economist.com/finance-and-economics/2026/12/29/will-the-stock-market-crash-at-last-in-2027"
+            },
+            {
+              "titre": "Hindustan Times — Will the stock market crash at last in 2027?",
+              "url": "https://www.hindustantimes.com/world-news/us-news/will-the-stock-market-crash-at-last-in-2027-101798600744011.html"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-30 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Hindustan Times, The Economist. Pays : GB, IN. Registre de veille : economie. Score de priorité 68/100 (rang 30). Titre d'origine : « Will the stock market crash at last in 2027? ». Articles de départ : https://www.economist.com/finance-and-economics/2026/12/29/will-the-stock-market-crash-at-last-in-2027 | https://www.hindustantimes.com/world-news/us-news/will-the-stock-market-crash-at-last-in-2027-101798600744011.html. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-30",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
           "id": "economie-le-paracetamol-made-in-france-arrivera-t-il-a",
           "titre": "Le paracétamol made in France arrivera-t-il à temps pour sécuriser l'approvisionnement ?",
           "question": "La relocalisation de la production de paracétamol en France, avec les premières boîtes attendues en juillet 2027, permettra-t-elle d'atteindre une souveraineté pharmaceutique durable d'ici 2030, ou restera-t-elle un symbole sans effet sur les pénuries ?",
@@ -16398,7 +16537,7 @@
           "question": "L'Union européenne peut-elle atteindre ses objectifs climatiques pour le transport routier d'ici 2035 après avoir renoncé à l'interdiction des ventes de voitures thermiques neuves ?",
           "tag": "Économie & finance",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 15 décembre 2026, le Parlement européen a adopté trois textes du 'paquet automobile' présenté par la Commission européenne en décembre 2025. Ces textes renoncent à l'interdiction de la vente de voitures neuves à moteur thermique à partir de 2035, prévue initialement, et lui substituent une trajectoire moins ambitieuse de réduction des émissions de CO2. Les eurodéputés ont approuvé cette révision après des mois de négociations entre les institutions européennes et les lobbyings des constructeurs.",
           "rationnel": "La question : l'Union européenne peut-elle atteindre ses objectifs climatiques pour le transport routier d'ici 2035 après avoir renoncé à l'interdiction des ventes de voitures thermiques neuves ? L'issue est ouverte car le Parlement européen a adopté ce 15 décembre 2026 un paquet législatif moins ambitieux que prévu, remplaçant l'interdiction par une trajectoire de réduction des émissions de CO2. Les constructeurs automobiles, les États membres et les ONG environnementales divergent sur la faisabilité technique et économique de cette nouvelle feuille de route. L'enjeu pour un lecteur français est direct : le marché automobile, l'emploi industriel et le respect des engagements climatiques de la France sont en jeu.",
           "angle": null,
@@ -16429,7 +16568,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-15 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : 20 Minutes, Toute l'Europe. Pays : EU, FR. Registre de veille : economie. Score de priorité 61/100 (rang 59). Titre d'origine : « Automobile : Les eurodéputés renoncent à interdire la vente de voitures neuves thermiques à partir de 2035 ». Articles de départ : https://www.20minutes.fr/economie/4270252-20261215-automobile-eurodeputes-renoncent-interdire-vente-voitures-neuves-thermiques-partir-2035?at_medium=display&at_campaign=149 | https://www.touteleurope.eu/economie-et-social/automobile-le-parlement-europeen-revoit-les-regles-du-jeu-pour-2035/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-15 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : 20 Minutes, Toute l'Europe. Pays : EU, FR. Registre de veille : economie. Score de priorité 61/100 (rang 59). Titre d'origine : « Automobile : Les eurodéputés renoncent à interdire la vente de voitures neuves thermiques à partir de 2035 ». Articles de départ : https://www.20minutes.fr/economie/4270252-20261215-automobile-eurodeputes-renoncent-interdire-vente-voitures-neuves-thermiques-partir-2035?at_medium=display&at_campaign=149 | https://www.touteleurope.eu/economie-et-social/automobile-le-parlement-europeen-revoit-les-regles-du-jeu-pour-2035/. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-30 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-15",
           "publie_le": null,
@@ -16443,7 +16582,7 @@
           "question": "Avec les accords commerciaux signés en décembre 2026 avec les États-Unis, l'Union européenne et le Canada, l'Inde peut-elle s'imposer d'ici 2030 comme un pôle commercial et industriel majeur, alternatif à la Chine, malgré les tensions commerciales mondiales ?",
           "tag": "Économie & finance",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "En décembre 2026, l'Inde a signé trois grands accords commerciaux. Avec les États-Unis, au sommet du G20 à Miami : baisse des tarifs douaniers et objectif de 500 milliards de dollars d'échanges bilatéraux d'ici 2030. Avec l'Union européenne : un accord de libre-échange « historique », décrit comme une zone reliant deux milliards d'habitants, après près de vingt ans de négociations. Avec le Canada : un accord visant à éliminer les droits de douane sur 95 % des échanges.",
           "rationnel": "L'issue est ouverte : trois accords en quelques jours placent l'Inde au centre du commerce mondial, mais leur mise en œuvre (ratification, calendrier de baisse des droits de douane, normes) et la guerre commerciale lancée par les États-Unis peuvent en retarder ou en réduire les effets. Pour un lecteur français, l'enjeu est direct : l'accord avec l'Union européenne ouvre un très grand marché aux entreprises européennes et redessine les chaînes d'approvisionnement face à la Chine. La question remplace celle, plus étroite, sur le seul accord États-Unis–Inde, que la presse présente désormais avec les deux autres.",
           "angle": null,
@@ -16489,7 +16628,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-15 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 14 média(s) : Al Jazeera, BBC, Daily Maverick, Dawn, Deutsche Welle, NDTV, New York Times, South China Morning Post. Pays : CA, DE, GB, HK, IN, PK, QA, SG, US, ZA. Registre de veille : economie. Score de priorité 80/100 (rang 13). Titre d'origine : « India-US agree to trade deal, targeting US$500 billion trade by 2030 ». Articles de départ : https://www.bbc.co.uk/news/articles/cm62pex2d7q0o?at_medium=RSS&at_campaign=rss | https://www.bbc.co.uk/news/articles/cm62pex2d7q0o?at_medium=RSS&at_campaign=rss | https://www.nytimes.com/2026/12/12/world/canada/canada-india-trade-deal.html | https://www.washingtonpost.com/world/2026/12/13/canada-carney-hails-historic-trade-deal-with-india/. Les faits restent à recouper avant rédaction (champ « à vérifier »). Élargi le 2026-12-17 à la demande du propriétaire : de l'accord États-Unis–Inde seul aux trois accords de l'Inde (États-Unis, Union européenne, Canada).",
+          "note": "Origine : flux RSS du 2026-12-15 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 14 média(s) : Al Jazeera, BBC, Daily Maverick, Dawn, Deutsche Welle, NDTV, New York Times, South China Morning Post. Pays : CA, DE, GB, HK, IN, PK, QA, SG, US, ZA. Registre de veille : economie. Score de priorité 80/100 (rang 13). Titre d'origine : « India-US agree to trade deal, targeting US$500 billion trade by 2030 ». Articles de départ : https://www.bbc.co.uk/news/articles/cm62pex2d7q0o?at_medium=RSS&at_campaign=rss | https://www.bbc.co.uk/news/articles/cm62pex2d7q0o?at_medium=RSS&at_campaign=rss | https://www.nytimes.com/2026/12/12/world/canada/canada-india-trade-deal.html | https://www.washingtonpost.com/world/2026/12/13/canada-carney-hails-historic-trade-deal-with-india/. Les faits restent à recouper avant rédaction (champ « à vérifier »). Élargi le 2026-12-17 à la demande du propriétaire : de l'accord États-Unis–Inde seul aux trois accords de l'Inde (États-Unis, Union européenne, Canada). Repassé « à valider » le 2026-12-30 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-15",
           "publie_le": null,

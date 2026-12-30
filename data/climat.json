@@ -841,21 +841,21 @@
    "variation": 2
   },
   "2026-12-28": {
-   "score": 27,
+   "score": 25,
    "etiquette": "Inquiétant",
-   "nb": 48,
+   "nb": 47,
    "cote": "off",
    "facteurs": [
     {
      "id": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba",
-     "titre": "Les États-Unis ont bombardé des sites militaires à Cuba, annonce Donald Trump",
+     "titre": "Trump menace Cuba d'une attaque « bien plus puissante » si l'île riposte aux frappes américaines",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 9
     },
     {
-     "id": "hezbollah-senior-commander-killed-in-israeli-strike-armed-gr",
-     "titre": "Une frappe israélienne tue le chef militaire du Hezbollah près de Beyrouth",
+     "id": "frappes-americaines-a-cuba-emmanuel-macron-deplore-une-actio",
+     "titre": "Les États-Unis défendent leurs frappes sur Cuba devant le Conseil de sécurité de l'ONU",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 9
@@ -870,9 +870,9 @@
    ],
    "cotes": {
     "off": [
-     "Les États-Unis ont bombardé des sites militaires à Cuba, annonce Donald Trump",
-     "Une frappe israélienne tue le chef militaire du Hezbollah près de Beyrouth",
-     "Une bousculade avant un concert de rap fait au moins 21 morts au Cameroun"
+     "Trump menace Cuba d'une attaque « bien plus puissante » si l'île riposte aux frappes américaines",
+     "Les États-Unis défendent leurs frappes sur Cuba devant le Conseil de sécurité de l'ONU",
+     "Une frappe israélienne tue le chef militaire du Hezbollah près de Beyrouth"
     ],
     "on": [
      "Google empêche ses modèles Gemini de casser le chiffrement qui protège Internet",
@@ -881,40 +881,92 @@
     ]
    },
    "sur": 10,
-   "inquietent": 28,
+   "inquietent": 27,
    "rassurent": 8,
    "temps": [
-    9,
-    19,
+    10,
+    17,
     12,
     8,
     0
    ],
-   "variation": -2
+   "variation": -4
   },
   "2026-12-29": {
-   "score": 31,
+   "score": 33,
    "etiquette": "Inquiétant",
-   "nb": 101,
+   "nb": 84,
    "cote": "off",
    "facteurs": [
     {
-     "id": "le-cameroun-sidere-apres-la-bousculade-meurtriere-lors-d-un-",
-     "titre": "Une bousculade avant un concert de rap fait au moins 21 morts au Cameroun",
+     "id": "frappes-americaines-sur-cuba-donald-trump-veut-imposer-son-t",
+     "titre": "Par crainte de tirs de missiles, les avions de ligne n'ont plus le droit de survoler Cuba",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 5
+    },
+    {
+     "id": "palestine-le-bilan-des-morts-a-gaza-atteint-les-75-000-perso",
+     "titre": "Le bilan des morts à Gaza atteint 75 000 personnes, selon les autorités locales",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 4
     },
     {
-     "id": "frappes-americaines-sur-cuba-donald-trump-veut-imposer-son-t",
-     "titre": "Les avions de ligne sont interdits de survol de Cuba par crainte de tirs de missiles",
+     "id": "missile-abattu-en-finlande-vladimir-poutine-reconna-t-la-res",
+     "titre": "Le président finlandais raconte comment Poutine s'est excusé après un missile russe abattu",
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "part": 4
+    }
+   ],
+   "cotes": {
+    "off": [
+     "Par crainte de tirs de missiles, les avions de ligne n'ont plus le droit de survoler Cuba",
+     "Le bilan des morts à Gaza atteint 75 000 personnes, selon les autorités locales",
+     "Des frappes russes font au moins trois morts à Zaporijjia, en Ukraine"
+    ],
+    "on": [
+     "Le président finlandais raconte comment Poutine s'est excusé après un missile russe abattu",
+     "Le paracétamol fabriqué en France arrivera en pharmacie en juillet, sans coûter plus cher aux patients",
+     "La Grèce interdira certains réseaux sociaux aux moins de 15 ans dès le 1er janvier 2027"
+    ]
+   },
+   "sur": 10,
+   "inquietent": 58,
+   "rassurent": 7,
+   "temps": [
+    11,
+    47,
+    19,
+    7,
+    0
+   ],
+   "variation": 8
+  },
+  "2026-12-30": {
+   "score": 30,
+   "etiquette": "Inquiétant",
+   "nb": 91,
+   "cote": "off",
+   "facteurs": [
+    {
+     "id": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba",
+     "titre": "Trump menace Cuba d'une attaque « bien plus puissante » si l'île riposte aux frappes américaines",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 3
+     "part": 4
+    },
+    {
+     "id": "attaque-contre-cuba-la-havane-denonce-un-acte-criminel-trump",
+     "titre": "Après l'attaque contre Cuba, Trump juge « extrêmement bonnes » les discussions avec La Havane",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 1
     },
     {
      "id": "paracetamol-made-in-france-les-premieres-bo-tes-arriveront-d",
-     "titre": "Pour produire du paracétamol en France, le gouvernement accepte six centimes de plus par boîte",
+     "titre": "Le paracétamol fabriqué en France arrivera en pharmacie en juillet, sans coûter plus cher aux patients",
      "sens": "on",
      "facteur": "avis du modèle",
      "part": 1
@@ -922,27 +974,27 @@
    ],
    "cotes": {
     "off": [
-     "Une bousculade avant un concert de rap fait au moins 21 morts au Cameroun",
-     "Les avions de ligne sont interdits de survol de Cuba par crainte de tirs de missiles",
-     "Le bilan des morts à Gaza atteint 75 000 personnes, selon les autorités locales"
+     "Trump menace Cuba d'une attaque « bien plus puissante » si l'île riposte aux frappes américaines",
+     "Après l'attaque contre Cuba, Trump juge « extrêmement bonnes » les discussions avec La Havane",
+     "Les États-Unis défendent leurs frappes sur Cuba devant le Conseil de sécurité de l'ONU"
     ],
     "on": [
-     "Pour produire du paracétamol en France, le gouvernement accepte six centimes de plus par boîte",
-     "Donald Trump annonce un échange de 1 400 prisonniers russes et ukrainiens fin décembre",
-     "La Grèce interdira les réseaux sociaux aux moins de 15 ans dès janvier 2027"
+     "Le paracétamol fabriqué en France arrivera en pharmacie en juillet, sans coûter plus cher aux patients",
+     "La Grèce interdira certains réseaux sociaux aux moins de 15 ans dès le 1er janvier 2027",
+     "Donald Trump annonce un échange de 1 400 prisonniers russes et ukrainiens fin décembre"
     ]
    },
    "sur": 10,
-   "inquietent": 74,
+   "inquietent": 64,
    "rassurent": 7,
    "temps": [
-    13,
-    61,
+    15,
+    49,
     20,
     7,
     0
    ],
-   "variation": 4
+   "variation": -3
   }
  }
 }
