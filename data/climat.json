@@ -893,9 +893,9 @@
    "variation": -3
   },
   "2026-12-29": {
-   "score": 37,
+   "score": 34,
    "etiquette": "Inquiétant",
-   "nb": 82,
+   "nb": 78,
    "cote": "off",
    "facteurs": [
     {
@@ -913,11 +913,11 @@
      "part": 4
     },
     {
-     "id": "missile-abattu-en-finlande-vladimir-poutine-reconna-t-la-res",
-     "titre": "La Russie s'excuse après l'entrée d'un missile chargé d'explosifs dans le ciel de la Finlande",
+     "id": "cuba-ne-represente-aucune-menace-pour-aucun-pays-de-monde",
+     "titre": "L'ambassadrice de Cuba affirme que son pays n'a aucun armement offensif après les frappes de Donald Trump",
      "sens": "on",
      "facteur": "avis du modèle",
-     "part": 4
+     "part": 5
     }
    ],
    "cotes": {
@@ -927,27 +927,27 @@
      "Au moins 34 personnes ont été tuées dans l'attaque d'une église au Mozambique"
     ],
     "on": [
-     "La Russie s'excuse après l'entrée d'un missile chargé d'explosifs dans le ciel de la Finlande",
      "L'ambassadrice de Cuba affirme que son pays n'a aucun armement offensif après les frappes de Donald Trump",
-     "Donald Trump annonce un échange de 1 400 prisonniers russes et ukrainiens fin décembre"
+     "Le paracétamol fabriqué en France arrivera en pharmacie en juillet, sans coûter plus cher aux patients",
+     "Le Royaume-Uni refuse de soutenir les frappes américaines contre Cuba"
     ]
    },
    "sur": 10,
-   "inquietent": 54,
-   "rassurent": 8,
+   "inquietent": 52,
+   "rassurent": 5,
    "temps": [
-    9,
-    45,
-    20,
     8,
+    44,
+    21,
+    5,
     0
    ],
-   "variation": 11
+   "variation": 8
   },
   "2026-12-30": {
    "score": 32,
    "etiquette": "Inquiétant",
-   "nb": 94,
+   "nb": 89,
    "cote": "off",
    "facteurs": [
     {
@@ -958,43 +958,43 @@
      "part": 4
     },
     {
-     "id": "une-enquete-ouverte-apres-le-piratage-des-sites-de-l-assembl",
-     "titre": "Un pirate affiche son message sur les sites de l'Assemblée nationale et des législatives",
+     "id": "guerre-en-ukraine-au-moins-quatre-morts-dans-une-frappe-russ",
+     "titre": "Une frappe russe à Barvinkove fait au moins quatre morts",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 3
     },
     {
-     "id": "cuba-ne-represente-aucune-menace-pour-aucun-pays-de-monde",
-     "titre": "L'ambassadrice de Cuba affirme que son pays n'a aucun armement offensif après les frappes de Donald Trump",
+     "id": "echange-de-1400-prisonniers-russes-et-ukrainiens-prevu-les-3",
+     "titre": "La Russie et l'Ukraine doivent échanger 1400 prisonniers de guerre les 30 et 31 décembre",
      "sens": "on",
      "facteur": "avis du modèle",
-     "part": 3
+     "part": 4
     }
    ],
    "cotes": {
     "off": [
      "La communauté internationale presse les États-Unis de ne plus attaquer Cuba",
-     "Un pirate affiche son message sur les sites de l'Assemblée nationale et des législatives",
-     "Des frappes russes en Ukraine bloquent des centaines de mineurs sous terre"
+     "Une frappe russe à Barvinkove fait au moins quatre morts",
+     "En Allemagne, un habitant est soupçonné de l'explosion qui a tué au moins huit personnes"
     ],
     "on": [
-     "L'ambassadrice de Cuba affirme que son pays n'a aucun armement offensif après les frappes de Donald Trump",
-     "Donald Trump annonce un échange de 1 400 prisonniers russes et ukrainiens fin décembre",
-     "Le paracétamol fabriqué en France arrivera en pharmacie en juillet, sans coûter plus cher aux patients"
+     "La Russie et l'Ukraine doivent échanger 1400 prisonniers de guerre les 30 et 31 décembre",
+     "Le paracétamol fabriqué en France arrivera en pharmacie en juillet, sans coûter plus cher aux patients",
+     "Après deux reports, l'Europe interdit le café et le cacao issus de la déforestation"
     ]
    },
    "sur": 10,
-   "inquietent": 59,
-   "rassurent": 9,
+   "inquietent": 60,
+   "rassurent": 6,
    "temps": [
-    16,
-    43,
-    26,
-    9,
+    19,
+    41,
+    23,
+    6,
     0
    ],
-   "variation": -5
+   "variation": -2
   }
  }
 }
