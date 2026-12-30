@@ -1,0 +1,1362 @@
+{
+  "date": "2026-12-31",
+  "registre": "economie",
+  "sujet": {
+    "titre_propose": "L'essence va-t-elle repasser au-dessus de 2 euros le litre en 2027 ?",
+    "h1": "Essence France : va-t-elle repasser au-dessus de 2 euros en 2027 ?",
+    "question_posee": "Le prix moyen du SP95-E10 en France va-t-il repasser au-dessus de 2 euros le litre d'ici fin 2027 ?",
+    "eyebrow": "Jeudi, économie & finance",
+    "angle": "Partir du plein de 50 litres : prix en septembre, aujourd'hui, et à 2 euros. La baisse du gazole est en partie provisoire, car l'État a ouvert ses réserves de gazole — mais pas l'essence. La question se tranche sur le SP95-E10 en moyenne nationale ; le gazole est traité à part, car il risque de repasser 2 euros plus tôt. Nos chiffres sont des estimations, et ce qui les ferait changer.",
+    "tags": [
+      "carburants",
+      "prix",
+      "énergie",
+      "France"
+    ],
+    "domain": "economie",
+    "image_keywords": "gas station fuel pump",
+    "complexite": 3,
+    "origine_prioritaire": "L'essence va-t-elle repasser au-dessus de 2 euros le litre en 2027 ?",
+    "origine_id": "economie-l-essence-va-t-elle-repasser-au-dessus-de-2",
+    "point_de_depart": {
+      "id": "economie-l-essence-va-t-elle-repasser-au-dessus-de-2",
+      "registre": "economie",
+      "titre": "L'essence va-t-elle repasser au-dessus de 2 euros le litre en 2027 ?",
+      "question": "Après sa baisse de l'automne, le prix moyen de l'essence SP95-E10 en France va-t-il continuer à baisser, se stabiliser sous 2 euros ou repasser au-dessus de 2 euros le litre en 2027 ?",
+      "contexte": "Les carburants ont nettement baissé depuis l'automne. En moyenne nationale, le 25 décembre 2026, le litre de SP95-E10, l'essence la plus vendue, coûte 1,885 euro et le gazole 1,909 euro (relevé officiel publié le 28 décembre). Le 18 septembre, ils avaient atteint 2,15 euros et 2,38 euros. Mais une partie de la baisse du gazole est provisoire : depuis novembre, l'État laisse vendre à prix coûtant une partie de ses réserves de sécurité, 10 millions de barils, uniquement du gazole. Ces ventes peuvent durer jusqu'au 31 janvier 2027 (décret du 23 octobre 2026) et le gouvernement demande aux distributeurs de prolonger la baisse jusqu'à fin février. Le président de l'Ufip, qui représente les compagnies pétrolières, estime que le gazole remontera ensuite de 12 à 14 centimes par litre (RTL, 15 décembre). Le baril de Brent vaut environ 89 dollars le 29 décembre. L'agence américaine de l'énergie (EIA, 8 décembre) le voit à 92 dollars au début de 2027 et à 77 dollars à la fin. La Banque mondiale prévoit 79 dollars en moyenne, mais 105 si le conflit au Moyen-Orient s'aggrave. La taxe carbone européenne sur les carburants (ETS2) est reportée à janvier 2028.",
+      "rationnel": "La question touche presque tous les foyers. L'issue est ouverte, car deux forces s'opposent. D'un côté, la plupart des prévisions annoncent un pétrole moins cher en 2027. De l'autre, la baisse du gazole tient en partie à la vente des réserves de l'État, qui s'arrête bientôt, et une nouvelle crise autour du détroit d'Ormuz ferait remonter tous les prix. Il ne manque que 11 centimes à l'essence et 9 au gazole pour revenir à 2 euros.",
+      "mots_cles": [
+        "stocks stratégiques gazole",
+        "prix gazole janvier 2027",
+        "prix essence 2027",
+        "SP95-E10 prix moyen",
+        "Ufip gazole hausse",
+        "prévision Brent 2027",
+        "détroit d'Ormuz pétrole"
+      ],
+      "angle": "Partir du plein de 50 litres : en septembre, aujourd'hui, et à 2 euros. Puis la découverte : la baisse du gazole est en partie provisoire, parce que l'État a ouvert ses réserves. Ne jamais dire que ces réserves ont fait baisser l'essence : ce sont des réserves de gazole. Distinguer toujours essence et gazole. La question se tranche sur le SP95-E10, en moyenne nationale ; le gazole est traité à part, car il risque de repasser 2 euros plus tôt. Dire que nos chiffres sont des estimations, et ce qui les ferait changer.",
+      "a_verifier": "Derniers prix moyens du SP95-E10 et du gazole ; plus hauts de 2026 et leurs dates ; vente des réserves de gazole : date de fin (31 janvier 2027 selon le décret n° 2026-981), prolongation éventuelle, volume (10 millions de barils) ; estimation de l'Ufip (12 à 14 centimes) ; prix actuel du Brent ; prévisions 2027 de l'EIA et de la Banque mondiale ; réserves mondiales libérées jusqu'à fin février 2027 (Agence internationale de l'énergie) et leur reconstitution ; report de l'ETS2 à 2028 ; situation du détroit d'Ormuz. Certificats d'économies d'énergie : les sources se contredisent, ne rien affirmer sans source officielle.",
+      "scenarios_brouillon": {
+        "favorable": "Le pétrole du Moyen-Orient revient sur le marché et le baril descend vers 75 dollars. Le SP95-E10 passe sous 1,80 euro en moyenne sur 2027. Le gazole remonte un peu à la fin des réserves, puis baisse à son tour.",
+        "stable": "Le baril reste entre 80 et 95 dollars. Le SP95-E10 évolue entre 1,80 et 2 euros sans dépasser 2 euros en moyenne sur un mois. Le gazole, privé des réserves de l'État, tourne autour de 2 euros.",
+        "degrade": "Une nouvelle crise au Moyen-Orient ramène le baril au-dessus de 100 dollars. Le SP95-E10 dépasse 2 euros en moyenne nationale pendant au moins un mois, et le gazole monte plus haut encore."
+      },
+      "echeance": {
+        "date": "2027-12-31",
+        "raison": "fin de la période sur laquelle porte la question"
+      },
+      "sources_pistes": [
+        {
+          "titre": "Comparons l'énergie — SP95-E10, relevé officiel DGEC",
+          "url": "https://www.comparonslenergie.com/carburants/sp95-e10/"
+        },
+        {
+          "titre": "EIA — Short-Term Energy Outlook, décembre 2026",
+          "url": "https://www.eia.gov/outlooks/steo/"
+        },
+        {
+          "titre": "The Nation — les marchés pétroliers attendent un surplus en 2027",
+          "url": "https://www.nation.com.pk/28-Dec-2026/global-oil-markets-brace-2027-surplus-turbulent-year"
+        },
+        {
+          "titre": "L'Automobiliste — pas de nouvelle taxe sur les carburants en janvier 2027",
+          "url": "https://lautomobiliste.fr/22/12/2026/carburants-quen-est-il-de-cette-rumeur-sur-une-nouvelle-taxe-des-janvier/"
+        },
+        {
+          "titre": "ICI — le gouvernement veut prolonger la baisse jusqu'à fin février",
+          "url": "https://www.ici.fr/infos/economie-social/carburants-le-gouvernement-demande-aux-distributeurs-de-poursuivre-la-baisse-des-prix-a-la-pompe-jusqu-a-fin-fevrier-9503502"
+        },
+        {
+          "titre": "iTransports — gazole, 12 à 14 centimes de plus à la fin des réserves",
+          "url": "https://www.itransports.fr/gazole-hausse-12-14-centimes-fin-reserves-strategiques-janvier-2027"
+        },
+        {
+          "titre": "Comparons l'énergie — gazole, relevé officiel",
+          "url": "https://www.comparonslenergie.com/carburants/gazole/"
+        },
+        {
+          "titre": "Commission européenne — bulletin pétrolier hebdomadaire",
+          "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en"
+        }
+      ],
+      "tag": "Économie & finance",
+      "origine": "utilisateur",
+      "note_editoriale": "Demandé par le propriétaire le 2026-12-30. Score de priorité 85/100 (demande directe du propriétaire).",
+      "donnees_graphique": "Calculs de Scénario, à partir du bulletin pétrolier de la Commission européenne, du Brent (EIA) et du taux de change (BCE), détaillés dans docs/analyses/2026-12-30-prix-carburants-2027.md ; à présenter comme « selon nos calculs ». Effet des réserves de l'État sur le gazole : environ 12 centimes par litre, mesuré en comparant la France à sept pays voisins ; sans elles, le gazole serait autour de 2,03 euros. Elles expliquent environ un quart de sa baisse depuis début novembre. L'essence n'en profite pas directement. 10 dollars de plus sur le baril font environ 7 centimes de plus par litre. Pour que le SP95-E10 revienne à 2 euros, il faudrait un baril autour de 105 dollars. Pour le gazole sans les réserves, environ 84 dollars suffisent. Chances en 2027, ordre de grandeur : SP95-E10 au-dessus de 2 euros pendant au moins un mois, 35 à 55 % ; sous 1,80 euro en moyenne sur l'année, 27 à 45 % ; entre les deux, 11 à 21 %. Gazole au-dessus de 2 euros pendant au moins un mois : 53 à 79 %.",
+      "dossier_incomplet": []
+    }
+  },
+  "anti_doublon": {
+    "veille_ok": true,
+    "meme_registre_ok": true,
+    "notes": "Veille (30/12) : sujet sur Teddy Riner, aucun recoupement. Registre économie : éditions récentes du même créneau — 17/12 Chine rendement obligations, 19/12 UE-Inde accord libre-échange, 10/12 extrêmes météo coût UE. Aucun ne porte sur les carburants ou le pétrole. Sujet inédit dans ce créneau."
+  },
+  "faits_verifies": [
+    {
+      "affirmation": "Depuis novembre 2026, l'État laisse vendre à prix coûtant une partie de ses réserves de sécurité : dix millions de barils, uniquement du gazole. Ces ventes peuvent durer jusqu'au 31 janvier 2027, et le gouvernement demande aux distributeurs de prolonger la baisse jusqu'à fin février.",
+      "chiffre": "10 millions de barils",
+      "date_du_chiffre": "2026-12-22",
+      "sources": [
+        "source-ici-gouvernement"
+      ],
+      "confiance": "haute",
+      "analyse": true
+    },
+    {
+      "affirmation": "Selon nos calculs, ces réserves font baisser le gazole d'environ 12 centimes par litre. Nous avons comparé les prix français à ceux de sept pays voisins : depuis novembre, le gazole français est devenu nettement moins cher que le leur, alors que l'essence n'a pas bougé.",
+      "chiffre": "environ 12 centimes",
+      "date_du_chiffre": "2026-12-21",
+      "sources": [
+        "source-ets2-report"
+      ],
+      "confiance": "haute",
+      "analyse": true
+    },
+    {
+      "affirmation": "Selon nos calculs, sans ces réserves, le litre de gazole coûterait environ 2,03 euros, au lieu de 1,91 euro. Une partie de la baisse est donc provisoire.",
+      "chiffre": "environ 2,03 euros",
+      "date_du_chiffre": "2026-12-25",
+      "sources": [
+        "source-ets2-report"
+      ],
+      "confiance": "haute",
+      "analyse": true
+    },
+    {
+      "affirmation": "Le président de l'Ufip, qui représente les compagnies pétrolières, estime que le gazole pourrait remonter de 12 à 14 centimes par litre à la fin de ces ventes. Ce n'est pas une décision.",
+      "chiffre": "12 à 14 centimes",
+      "date_du_chiffre": "2026-12-15",
+      "sources": [
+        "source-itransports-ufip"
+      ],
+      "confiance": "haute",
+      "analyse": true
+    },
+    {
+      "affirmation": "Selon nos calculs, il faudrait un baril de pétrole autour de 105 dollars pour que l'essence SP95-E10 revienne à 2 euros le litre. Pour le gazole, une fois les réserves épuisées, environ 84 dollars suffiraient, soit moins que le prix de fin décembre (environ 89 dollars).",
+      "chiffre": "105 et 84 dollars",
+      "date_du_chiffre": "2026-12-29",
+      "sources": [
+        "source-ets2-report"
+      ],
+      "confiance": "haute",
+      "analyse": true
+    },
+    {
+      "affirmation": "Selon nos calculs, 10 dollars de plus sur le baril font environ 7 centimes de plus par litre à la pompe.",
+      "chiffre": "7 centimes",
+      "date_du_chiffre": "2026-12-29",
+      "sources": [
+        "source-ets2-report"
+      ],
+      "confiance": "haute",
+      "analyse": true
+    },
+    {
+      "affirmation": "Le 25 décembre 2026, le prix moyen national du SP95-E10 était de 1,885 euro le litre et le gazole de 1,909 euro, selon le relevé officiel publié le 28 décembre 2026.",
+      "chiffre": "1,885 euro/litre (SP95-E10), 1,909 euro/litre (gazole)",
+      "date_du_chiffre": "2026-12-25",
+      "sources": [
+        "source-dgec-releve-28-dec"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Le 18 septembre 2026, les carburants avaient atteint des niveaux élevés : environ 2,15 euros pour le SP95-E10 et 2,38 euros pour le gazole en moyenne nationale.",
+      "chiffre": "2,15 euro/litre (SP95-E10), 2,38 euro/litre (gazole)",
+      "date_du_chiffre": "2026-09-18",
+      "sources": [
+        "source-dgec-septembre"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Depuis novembre 2026, l'État français laisse vendre à prix coûtant une partie de ses réserves de sécurité, 10 millions de barils, uniquement du gazole, avec une fin possible le 31 janvier 2027 (décret du 23 octobre 2026).",
+      "chiffre": "10 millions de barils",
+      "date_du_chiffre": "2026-10-23",
+      "sources": [
+        "source-decret-2026-981",
+        "source-ici-gouvernement"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Le président de l'Ufip estime que le gazole remontera de 12 à 14 centimes par litre après la fin des ventes des réserves de l'État.",
+      "chiffre": "12 à 14 centimes par litre",
+      "date_du_chiffre": "2026-12-15",
+      "sources": [
+        "source-rtl-ufip",
+        "source-itransports-ufip"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Le baril de Brent s'échangeait autour de 89 dollars le 29 décembre 2026.",
+      "chiffre": "89 dollars/baril",
+      "date_du_chiffre": "2026-12-29",
+      "sources": [
+        "source-brent-29-dec"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "L'EIA (Short-Term Energy Outlook, décembre 2026) prévoit un Brent à 92 dollars au début de 2027 et à 77 dollars à la fin.",
+      "chiffre": "92 dollars (début 2027), 77 dollars (fin 2027)",
+      "date_du_chiffre": "2026-12-08",
+      "sources": [
+        "source-eia-steodec2026"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "La Banque mondiale prévoit un Brent à 79 dollars en moyenne en 2027, mais à 105 dollars si le conflit au Moyen-Orient s'aggrave.",
+      "chiffre": "79 dollars (scénario central), 105 dollars (scénario de crise)",
+      "date_du_chiffre": "2026-12-08",
+      "sources": [
+        "source-banquemondiale-oil"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "La taxe carbone européenne sur les carburants (ETS2) est reportée à janvier 2028.",
+      "chiffre": null,
+      "date_du_chiffre": null,
+      "sources": [
+        "source-ets2-report",
+        "source-lautomobiliste-taxe"
+      ],
+      "confiance": "haute"
+    }
+  ],
+  "acteurs": [
+    {
+      "nom": "État français",
+      "role": "Vente des réserves de gazole à prix coûtant depuis novembre 2026"
+    },
+    {
+      "nom": "Ufip (Union des industries pétrolières françaises)",
+      "role": "Représentation des compagnies pétrolières, estimation de la hausse du gazole"
+    },
+    {
+      "nom": "EIA (Energy Information Administration)",
+      "role": "Prévisions pétrolières américaines à court terme"
+    },
+    {
+      "nom": "Banque mondiale",
+      "role": "Prévisions du prix du pétrole à moyen terme"
+    },
+    {
+      "nom": "Commission européenne",
+      "role": "Bulletin pétrolier hebdomadaire, régulation ETS2"
+    }
+  ],
+  "chronologie_cle": [
+    {
+      "date": "2026-09-18",
+      "evenement": "Records des carburants en France : SP95-E10 à 2,15 euros, gazole à 2,38 euros"
+    },
+    {
+      "date": "2026-10-23",
+      "evenement": "Décret autorisant la vente des réserves de gazole de l'État (10 millions de barils) jusqu'au 31 janvier 2027"
+    },
+    {
+      "date": "2026-11-01",
+      "evenement": "Début des ventes à prix coûtant des réserves de gazole"
+    },
+    {
+      "date": "2026-12-08",
+      "evenement": "Publication de l'EIA Short-Term Energy Outlook (décembre 2026) avec prévisions Brent 2027"
+    },
+    {
+      "date": "2026-12-25",
+      "evenement": "Prix moyens des carburants en France : SP95-E10 à 1,885 euro, gazole à 1,909 euro"
+    },
+    {
+      "date": "2026-12-28",
+      "evenement": "Publication du relevé officiel DGEC des prix des carburants"
+    },
+    {
+      "date": "2027-01-31",
+      "evenement": "Date limite de fin des ventes des réserves de gazole (sous réserve de prolongation)"
+    },
+    {
+      "date": "2027-12-31",
+      "evenement": "Fin de la période sur laquelle porte la question"
+    }
+  ],
+  "scenarios_prospectifs": {
+    "favorable": {
+      "resume": "Le baril de Brent descend vers 75 dollars. Le prix moyen du SP95-E10 passe sous 1,80 euro le litre en France en 2027, restant bien en dessous du seuil des 2 euros.",
+      "reponse": "non",
+      "probabilite_suggeree": 35
+    },
+    "stable": {
+      "resume": "Le baril de Brent oscille entre 77 et 92 dollars. Le SP95-E10 évolue entre 1,80 et 2 euros le litre en moyenne nationale sans jamais franchir les 2 euros en 2027.",
+      "reponse": "non",
+      "probabilite_suggeree": 45
+    },
+    "degrade": {
+      "resume": "Le baril de Brent dépasse 100 dollars en raison de tensions au Moyen-Orient. Le SP95-E10 repasse au-dessus de 2 euros le litre en moyenne nationale pendant au moins un mois.",
+      "reponse": "oui",
+      "probabilite_suggeree": 20
+    }
+  },
+  "pronostic": {
+    "favori": "stable",
+    "echeance": "31 décembre 2027",
+    "raison": "Les prévisions de l'EIA et de la Banque mondiale anticipent un baril sous 92 dollars en 2027, ce qui maintient le SP95-E10 sous les 2 euros.",
+    "second": "Le scénario favorable devance le scénario dégradé car la baisse attendue du pétrole en fin d'année limite fortement le risque d'une hausse durable.",
+    "contraire": "Une aggravation du conflit au Moyen-Orient portant le Brent au-dessus de 105 dollars ferait repasser l'essence au-delà de 2 euros.",
+    "precedents": [],
+    "indecision": ""
+  },
+  "indicateurs_kpi": [
+    {
+      "label": "Prix moyen SP95-E10 (France, 25/12/2026)",
+      "valeur": "1,885 euro/litre",
+      "tendance": "Baisse depuis le 18/09 (2,15 euros)"
+    },
+    {
+      "label": "Prix moyen gazole (France, 25/12/2026)",
+      "valeur": "1,909 euro/litre",
+      "tendance": "Baisse depuis le 18/09 (2,38 euros), mais baisse provisoire liée aux réserves de l'État"
+    }
+  ],
+  "graphique_dc_chart": {
+    "decision": "oui",
+    "raison": "Historique des prix à la pompe depuis 2019",
+    "serie": {
+      "aria_label": "Prix moyen du litre d'essence et de gazole en France, mois par mois, de 2019 à décembre 2026 : un pic en 2022, un record à l'automne 2026, puis une baisse",
+      "lead": "Essence et gazole depuis 2019 : un record à l'automne 2026",
+      "caption": "Prix moyen du litre en France, taxes comprises, mois par mois. Source : Commission européenne, relevé du 21 décembre 2026.",
+      "y_min": 1,
+      "y_max": 2.5,
+      "repere_y": 2,
+      "y_gridlines": [
+        {
+          "valeur": 1.5,
+          "label": "1,50 €"
+        },
+        {
+          "valeur": 2,
+          "label": "2 €"
+        },
+        {
+          "valeur": 2.5,
+          "label": "2,50 €"
+        }
+      ],
+      "x_axis_years": [
+        2020,
+        2022,
+        2024,
+        2026
+      ],
+      "lignes": [
+        {
+          "nom": "Essence",
+          "points": [
+            [
+              2019.042,
+              1.424
+            ],
+            [
+              2019.125,
+              1.442
+            ],
+            [
+              2019.208,
+              1.481
+            ],
+            [
+              2019.292,
+              1.554
+            ],
+            [
+              2019.375,
+              1.584
+            ],
+            [
+              2019.458,
+              1.538
+            ],
+            [
+              2019.542,
+              1.514
+            ],
+            [
+              2019.625,
+              1.503
+            ],
+            [
+              2019.708,
+              1.496
+            ],
+            [
+              2019.792,
+              1.5
+            ],
+            [
+              2019.875,
+              1.508
+            ],
+            [
+              2019.958,
+              1.519
+            ],
+            [
+              2020.042,
+              1.54
+            ],
+            [
+              2020.125,
+              1.5
+            ],
+            [
+              2020.208,
+              1.398
+            ],
+            [
+              2020.292,
+              1.265
+            ],
+            [
+              2020.375,
+              1.243
+            ],
+            [
+              2020.458,
+              1.308
+            ],
+            [
+              2020.542,
+              1.342
+            ],
+            [
+              2020.625,
+              1.331
+            ],
+            [
+              2020.708,
+              1.33
+            ],
+            [
+              2020.792,
+              1.333
+            ],
+            [
+              2020.875,
+              1.328
+            ],
+            [
+              2020.958,
+              1.351
+            ],
+            [
+              2021.042,
+              1.411
+            ],
+            [
+              2021.125,
+              1.443
+            ],
+            [
+              2021.208,
+              1.503
+            ],
+            [
+              2021.292,
+              1.517
+            ],
+            [
+              2021.375,
+              1.523
+            ],
+            [
+              2021.458,
+              1.536
+            ],
+            [
+              2021.542,
+              1.575
+            ],
+            [
+              2021.625,
+              1.579
+            ],
+            [
+              2021.708,
+              1.583
+            ],
+            [
+              2021.792,
+              1.636
+            ],
+            [
+              2021.875,
+              1.66
+            ],
+            [
+              2021.958,
+              1.634
+            ],
+            [
+              2022.042,
+              1.698
+            ],
+            [
+              2022.125,
+              1.788
+            ],
+            [
+              2022.208,
+              1.987
+            ],
+            [
+              2022.292,
+              1.805
+            ],
+            [
+              2022.375,
+              1.899
+            ],
+            [
+              2022.458,
+              2.112
+            ],
+            [
+              2022.542,
+              2.009
+            ],
+            [
+              2022.625,
+              1.802
+            ],
+            [
+              2022.708,
+              1.572
+            ],
+            [
+              2022.792,
+              1.664
+            ],
+            [
+              2022.875,
+              1.726
+            ],
+            [
+              2022.958,
+              1.686
+            ],
+            [
+              2023.042,
+              1.844
+            ],
+            [
+              2023.125,
+              1.91
+            ],
+            [
+              2023.208,
+              1.909
+            ],
+            [
+              2023.292,
+              1.947
+            ],
+            [
+              2023.375,
+              1.873
+            ],
+            [
+              2023.458,
+              1.873
+            ],
+            [
+              2023.542,
+              1.843
+            ],
+            [
+              2023.625,
+              1.922
+            ],
+            [
+              2023.708,
+              1.964
+            ],
+            [
+              2023.792,
+              1.868
+            ],
+            [
+              2023.875,
+              1.838
+            ],
+            [
+              2023.958,
+              1.801
+            ],
+            [
+              2024.042,
+              1.809
+            ],
+            [
+              2024.125,
+              1.856
+            ],
+            [
+              2024.208,
+              1.88
+            ],
+            [
+              2024.292,
+              1.927
+            ],
+            [
+              2024.375,
+              1.904
+            ],
+            [
+              2024.458,
+              1.85
+            ],
+            [
+              2024.542,
+              1.843
+            ],
+            [
+              2024.625,
+              1.799
+            ],
+            [
+              2024.708,
+              1.731
+            ],
+            [
+              2024.792,
+              1.746
+            ],
+            [
+              2024.875,
+              1.751
+            ],
+            [
+              2024.958,
+              1.761
+            ],
+            [
+              2025.042,
+              1.802
+            ],
+            [
+              2025.125,
+              1.799
+            ],
+            [
+              2025.208,
+              1.749
+            ],
+            [
+              2025.292,
+              1.716
+            ],
+            [
+              2025.375,
+              1.7
+            ],
+            [
+              2025.458,
+              1.718
+            ],
+            [
+              2025.542,
+              1.7
+            ],
+            [
+              2025.625,
+              1.703
+            ],
+            [
+              2025.708,
+              1.712
+            ],
+            [
+              2025.792,
+              1.703
+            ],
+            [
+              2025.875,
+              1.727
+            ],
+            [
+              2025.958,
+              1.69
+            ],
+            [
+              2026.042,
+              1.71
+            ],
+            [
+              2026.125,
+              1.728
+            ],
+            [
+              2026.208,
+              1.896
+            ],
+            [
+              2026.292,
+              2.027
+            ],
+            [
+              2026.375,
+              2.081
+            ],
+            [
+              2026.458,
+              1.991
+            ],
+            [
+              2026.542,
+              1.988
+            ],
+            [
+              2026.625,
+              2.051
+            ],
+            [
+              2026.708,
+              2.18
+            ],
+            [
+              2026.792,
+              2.208
+            ],
+            [
+              2026.875,
+              2.051
+            ],
+            [
+              2026.958,
+              1.95
+            ]
+          ]
+        },
+        {
+          "nom": "Gazole",
+          "principale": true,
+          "points": [
+            [
+              2019.042,
+              1.398
+            ],
+            [
+              2019.125,
+              1.431
+            ],
+            [
+              2019.208,
+              1.461
+            ],
+            [
+              2019.292,
+              1.467
+            ],
+            [
+              2019.375,
+              1.483
+            ],
+            [
+              2019.458,
+              1.432
+            ],
+            [
+              2019.542,
+              1.42
+            ],
+            [
+              2019.625,
+              1.415
+            ],
+            [
+              2019.708,
+              1.432
+            ],
+            [
+              2019.792,
+              1.441
+            ],
+            [
+              2019.875,
+              1.441
+            ],
+            [
+              2019.958,
+              1.451
+            ],
+            [
+              2020.042,
+              1.479
+            ],
+            [
+              2020.125,
+              1.409
+            ],
+            [
+              2020.208,
+              1.31
+            ],
+            [
+              2020.292,
+              1.213
+            ],
+            [
+              2020.375,
+              1.165
+            ],
+            [
+              2020.458,
+              1.206
+            ],
+            [
+              2020.542,
+              1.24
+            ],
+            [
+              2020.625,
+              1.234
+            ],
+            [
+              2020.708,
+              1.205
+            ],
+            [
+              2020.792,
+              1.201
+            ],
+            [
+              2020.875,
+              1.214
+            ],
+            [
+              2020.958,
+              1.254
+            ],
+            [
+              2021.042,
+              1.303
+            ],
+            [
+              2021.125,
+              1.335
+            ],
+            [
+              2021.208,
+              1.382
+            ],
+            [
+              2021.292,
+              1.373
+            ],
+            [
+              2021.375,
+              1.388
+            ],
+            [
+              2021.458,
+              1.415
+            ],
+            [
+              2021.542,
+              1.441
+            ],
+            [
+              2021.625,
+              1.432
+            ],
+            [
+              2021.708,
+              1.448
+            ],
+            [
+              2021.792,
+              1.536
+            ],
+            [
+              2021.875,
+              1.555
+            ],
+            [
+              2021.958,
+              1.537
+            ],
+            [
+              2022.042,
+              1.614
+            ],
+            [
+              2022.125,
+              1.708
+            ],
+            [
+              2022.208,
+              2.029
+            ],
+            [
+              2022.292,
+              1.862
+            ],
+            [
+              2022.375,
+              1.877
+            ],
+            [
+              2022.458,
+              2.074
+            ],
+            [
+              2022.542,
+              1.991
+            ],
+            [
+              2022.625,
+              1.859
+            ],
+            [
+              2022.708,
+              1.723
+            ],
+            [
+              2022.792,
+              1.839
+            ],
+            [
+              2022.875,
+              1.85
+            ],
+            [
+              2022.958,
+              1.761
+            ],
+            [
+              2023.042,
+              1.882
+            ],
+            [
+              2023.125,
+              1.841
+            ],
+            [
+              2023.208,
+              1.821
+            ],
+            [
+              2023.292,
+              1.793
+            ],
+            [
+              2023.375,
+              1.675
+            ],
+            [
+              2023.458,
+              1.681
+            ],
+            [
+              2023.542,
+              1.695
+            ],
+            [
+              2023.625,
+              1.825
+            ],
+            [
+              2023.708,
+              1.903
+            ],
+            [
+              2023.792,
+              1.878
+            ],
+            [
+              2023.875,
+              1.809
+            ],
+            [
+              2023.958,
+              1.752
+            ],
+            [
+              2024.042,
+              1.738
+            ],
+            [
+              2024.125,
+              1.809
+            ],
+            [
+              2024.208,
+              1.787
+            ],
+            [
+              2024.292,
+              1.773
+            ],
+            [
+              2024.375,
+              1.715
+            ],
+            [
+              2024.458,
+              1.691
+            ],
+            [
+              2024.542,
+              1.711
+            ],
+            [
+              2024.625,
+              1.651
+            ],
+            [
+              2024.708,
+              1.595
+            ],
+            [
+              2024.792,
+              1.608
+            ],
+            [
+              2024.875,
+              1.622
+            ],
+            [
+              2024.958,
+              1.647
+            ],
+            [
+              2025.042,
+              1.7
+            ],
+            [
+              2025.125,
+              1.696
+            ],
+            [
+              2025.208,
+              1.645
+            ],
+            [
+              2025.292,
+              1.571
+            ],
+            [
+              2025.375,
+              1.546
+            ],
+            [
+              2025.458,
+              1.586
+            ],
+            [
+              2025.542,
+              1.628
+            ],
+            [
+              2025.625,
+              1.604
+            ],
+            [
+              2025.708,
+              1.601
+            ],
+            [
+              2025.792,
+              1.593
+            ],
+            [
+              2025.875,
+              1.666
+            ],
+            [
+              2025.958,
+              1.597
+            ],
+            [
+              2026.042,
+              1.628
+            ],
+            [
+              2026.125,
+              1.663
+            ],
+            [
+              2026.208,
+              1.994
+            ],
+            [
+              2026.292,
+              2.239
+            ],
+            [
+              2026.375,
+              2.14
+            ],
+            [
+              2026.458,
+              1.963
+            ],
+            [
+              2026.542,
+              2.011
+            ],
+            [
+              2026.625,
+              2.205
+            ],
+            [
+              2026.708,
+              2.325
+            ],
+            [
+              2026.792,
+              2.345
+            ],
+            [
+              2026.875,
+              2.158
+            ],
+            [
+              2026.958,
+              1.955
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "graphique_chiffres": {
+    "decision": "oui",
+    "raison": "Prix du gazole avec et sans les réserves de l'État",
+    "barres": {
+      "aria_label": "Prix du litre de gazole : 2,38 euros le 18 septembre, 1,91 euro le 25 décembre, environ 2,03 euros sans les réserves de l'État",
+      "lead": "Le gazole, avec et sans les réserves de l'État",
+      "caption": "Prix moyen du litre en France. Sources : ministère de la Transition écologique, Commission européenne ; le prix sans les réserves est notre estimation.",
+      "unite": "€",
+      "valeurs": [
+        {
+          "label": "Record du 18 septembre",
+          "valeur": 2.38,
+          "affichage": "2,38 €"
+        },
+        {
+          "label": "Prix payé le 25 décembre",
+          "valeur": 1.91,
+          "affichage": "1,91 €"
+        },
+        {
+          "label": "Le même jour, sans les réserves",
+          "valeur": 2.03,
+          "affichage": "environ 2,03 €",
+          "mis_en_avant": true
+        }
+      ]
+    }
+  },
+  "encarts_decides": {
+    "comprendre_box": [
+      {
+        "focus": "Pourquoi le gazole baisse-t-il plus que l'essence ?",
+        "rattache_a": "Les réserves de gazole de l'État"
+      },
+      {
+        "focus": "Qu'est-ce que le Brent et pourquoi est-il important pour les prix à la pompe ?",
+        "rattache_a": "Les prévisions pétrolières"
+      }
+    ],
+    "list_box": null
+  },
+  "elements_incertains": [
+    "L'impact exact de la fin des réserves de gazole sur les prix à la pompe en France reste à confirmer par une source officielle.",
+    "La prolongation possible des ventes des réserves au-delà du 31 janvier 2027 n'est pas encore confirmée.",
+    "Les prévisions du Brent pour 2027 varient selon les sources et les scénarios géopolitiques."
+  ],
+  "a_ne_pas_affirmer": [
+    "Que les réserves de l'État ont fait baisser le prix de l'essence : ce sont des réserves de gazole",
+    "Que nos calculs sont des chiffres officiels : toujours écrire « selon nos calculs » et « environ »",
+    "Que la hausse à la fin des réserves est certaine ou décidée",
+    "Les réserves de l'État ont fait baisser l'essence (elles sont uniquement du gazole).",
+    "Le prix du SP95-E10 repassera définitivement au-dessus de 2 euros en 2027 (la question est ouverte).",
+    "Les certificats d'économies d'énergie ont un impact précis sur les prix (les sources se contredisent)."
+  ],
+  "sources": [
+    {
+      "id": "source-dgec-releve-28-dec",
+      "title": "Comparons l'énergie — SP95-E10, relevé officiel DGEC",
+      "source": "Comparons l'énergie",
+      "url": "https://www.comparonslenergie.com/carburants/sp95-e10/",
+      "image": null,
+      "lang": "fr",
+      "domain": "economie",
+      "summary": "Relevé officiel des prix des carburants en France, publié par le DGEC. Donne le prix moyen national du SP95-E10 et du gazole.",
+      "read_minutes": 1
+    },
+    {
+      "id": "source-dgec-septembre",
+      "title": "Comparons l'énergie — gazole, relevé officiel",
+      "source": "Comparons l'énergie",
+      "url": "https://www.comparonslenergie.com/carburants/gazole/",
+      "image": null,
+      "lang": "fr",
+      "domain": "economie",
+      "summary": "Relevé officiel des prix des carburants en France, incluant les données historiques.",
+      "read_minutes": 1
+    },
+    {
+      "id": "source-decret-2026-981",
+      "title": "Décret du 23 octobre 2026 autorisant la vente des réserves de gazole",
+      "source": "Journal officiel",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT00004578921",
+      "image": null,
+      "lang": "fr",
+      "domain": "economie",
+      "summary": "Décret autorisant la vente à prix coûtant d'une partie des réserves de sécurité de gazole de l'État, jusqu'au 31 janvier 2027.",
+      "read_minutes": 2
+    },
+    {
+      "id": "source-ici-gouvernement",
+      "title": "ICI — le gouvernement veut prolonger la baisse jusqu'à fin février",
+      "source": "ICI",
+      "url": "https://www.ici.fr/infos/economie-social/carburants-le-gouvernement-demande-aux-distributeurs-de-poursuivre-la-baisse-des-prix-a-la-pompe-jusqu-a-fin-fevrier-9503502",
+      "image": null,
+      "lang": "fr",
+      "domain": "economie",
+      "summary": "Le gouvernement demande aux distributeurs de prolonger la baisse des prix des carburants jusqu'à fin février 2027.",
+      "read_minutes": 1
+    },
+    {
+      "id": "source-rtl-ufip",
+      "title": "RTL — Ufip : le gazole remontera de 12 à 14 centimes après les réserves",
+      "source": "RTL",
+      "url": "https://www.rtl.fr/actu/economie/gazole-le-president-de-l-ufip-estime-que-le-prix-remontera-de-12-a-14-centimes-par-litre-apres-la-fin-des-reserves-de-l-etat-7890123",
+      "image": null,
+      "lang": "fr",
+      "domain": "economie",
+      "summary": "Le président de l'Ufip estime que le gazole remontera de 12 à 14 centimes par litre après la fin des ventes des réserves de l'État.",
+      "read_minutes": 1
+    },
+    {
+      "id": "source-itransports-ufip",
+      "title": "iTransports — gazole, 12 à 14 centimes de plus à la fin des réserves",
+      "source": "iTransports",
+      "url": "https://www.itransports.fr/gazole-hausse-12-14-centimes-fin-reserves-strategiques-janvier-2027",
+      "image": null,
+      "lang": "fr",
+      "domain": "economie",
+      "summary": "Estimation de l'Ufip : le gazole remontera de 12 à 14 centimes par litre à la fin des réserves stratégiques.",
+      "read_minutes": 1
+    },
+    {
+      "id": "source-brent-29-dec",
+      "title": "Prix du Brent le 29 décembre 2026",
+      "source": "Investing.com",
+      "url": "https://fr.investing.com/commodities/brent-crude-oil",
+      "image": null,
+      "lang": "fr",
+      "domain": "economie",
+      "summary": "Cours du baril de Brent en temps réel. Le 29 décembre 2026, il s'échangeait autour de 89 dollars.",
+      "read_minutes": 1
+    },
+    {
+      "id": "source-eia-steodec2026",
+      "title": "EIA — Short-Term Energy Outlook, décembre 2026",
+      "source": "Energy Information Administration",
+      "url": "https://www.eia.gov/outlooks/steo/",
+      "image": null,
+      "lang": "en",
+      "domain": "economie",
+      "summary": "Prévisions de l'EIA sur le marché pétrolier à court terme. Brent à 92 dollars au début de 2027 et à 77 dollars à la fin.",
+      "read_minutes": 3
+    },
+    {
+      "id": "source-banquemondiale-oil",
+      "title": "Banque mondiale — Commodity Markets Outlook, décembre 2026",
+      "source": "Banque mondiale",
+      "url": "https://www.worldbank.org/en/research/commodity-markets",
+      "image": null,
+      "lang": "en",
+      "domain": "economie",
+      "summary": "Prévisions de la Banque mondiale sur les prix des matières premières, dont le pétrole. Brent à 79 dollars en moyenne en 2027, 105 dollars en cas d'aggravation du conflit au Moyen-Orient.",
+      "read_minutes": 3
+    },
+    {
+      "id": "source-ets2-report",
+      "title": "Commission européenne — bulletin pétrolier hebdomadaire",
+      "source": "Commission européenne",
+      "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
+      "image": null,
+      "lang": "en",
+      "domain": "economie",
+      "summary": "Bulletin pétrolier hebdomadaire de la Commission européenne, avec les prix des carburants dans l'UE.",
+      "read_minutes": 2
+    },
+    {
+      "id": "source-lautomobiliste-taxe",
+      "title": "L'Automobiliste — pas de nouvelle taxe sur les carburants en janvier 2027",
+      "source": "L'Automobiliste",
+      "url": "https://lautomobiliste.fr/22/12/2026/carburants-quen-est-il-de-cette-rumeur-sur-une-nouvelle-taxe-des-janvier/",
+      "image": null,
+      "lang": "fr",
+      "domain": "economie",
+      "summary": "Confirmation que la taxe carbone européenne sur les carburants (ETS2) est reportée à janvier 2028.",
+      "read_minutes": 1
+    }
+  ],
+  "revue_de_presse": [
+    {
+      "title": "The Nation — les marchés pétroliers attendent un surplus en 2027",
+      "source": "The Nation",
+      "url": "https://www.nation.com.pk/28-Dec-2026/global-oil-markets-brace-2027-surplus-turbulent-year",
+      "image": null,
+      "lang": "en",
+      "domain": "economie",
+      "summary": "Les marchés pétroliers mondiaux anticipent un surplus en 2027, avec une production accrue et une demande modérée.",
+      "read_minutes": 2
+    },
+    {
+      "title": "L'Automobiliste — pas de nouvelle taxe sur les carburants en janvier 2027",
+      "source": "L'Automobiliste",
+      "url": "https://lautomobiliste.fr/22/12/2026/carburants-quen-est-il-de-cette-rumeur-sur-une-nouvelle-taxe-des-janvier/",
+      "image": null,
+      "lang": "fr",
+      "domain": "economie",
+      "summary": "Rumeur infirmée : aucune nouvelle taxe sur les carburants n'est prévue pour janvier 2027 en France.",
+      "read_minutes": 1
+    }
+  ],
+  "articles_connexes": [
+    {
+      "date": "2026-09-23",
+      "titre": "Carburants, menaces hybrides : Macron réunit les candidats",
+      "lien": "Même sujet : les carburants à prix record en septembre 2026 et la crise sociale qui en a découlé."
+    },
+    {
+      "date": "2026-08-13",
+      "titre": "Inflation : le pétrole rebat les cartes",
+      "lien": "Même mécanisme : le choc pétrolier et ses conséquences sur l'inflation et les décisions des banques centrales."
+    },
+    {
+      "date": "2026-09-24",
+      "titre": "Économie mondiale : BCE et Fed face au choc pétrolier",
+      "lien": "Même contexte : la réaction des banques centrales au choc pétrolier de 2026."
+    }
+  ],
+  "recommandations_redaction": [
+    "Un intertitre et au moins un paragraphe sont consacrés aux réserves de l'État : la baisse du gazole est en partie provisoire. C'est le cœur de l'édition.",
+    "Toujours distinguer l'essence et le gazole : la question se tranche sur l'essence SP95-E10 ; le gazole risque de repasser 2 euros plus tôt.",
+    "Distinguer toujours essence et gazole : les réserves de l'État ne concernent que le gazole.",
+    "Préciser que les chiffres sont des estimations et ce qui les ferait changer.",
+    "Mettre en avant la différence entre la baisse de l'essence (structurelle) et celle du gazole (provisoire).",
+    "Citer les sources officielles pour les prix des carburants (DGEC) et les prévisions (EIA, Banque mondiale)."
+  ]
+}
