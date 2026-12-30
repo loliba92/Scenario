@@ -1469,6 +1469,33 @@ def eventail(reponse):
             f'<text x="243" y="{ya:.0f}">{autre} {100 - pct}\u00a0%</text><text class="ev-r" x="243" y="{yr:.0f}">{mot} {pct}\u00a0%</text></svg>')
 
 
+def cadrage(image_url, repo_root=None):
+    """Où est le sujet dans la photo d'une édition ({"carre": "46% 13%", "large": "57% 18%"}), noté à la parution par use_topic_image.py.
+    Sans note : le haut de la photo, où sont les visages, plutôt que le milieu."""
+    fiche = Path(repo_root or Path(__file__).resolve().parents[2]) / re.sub(r"\.jpg$", ".json", image_url)
+    try:
+        points = json.loads(fiche.read_text(encoding="utf-8")).get("cadrage") or {}
+    except (OSError, ValueError, AttributeError):
+        points = {}
+    return {k: "{}% {}%".format(*points.get(k) or (50, 25)) for k in ("carre", "large")}
+
+
+def photo_du_jour(image_url, repo_root=None):
+    """La photo en tête de l'accueil : la large sur téléphone (cadre allongé), la carrée sur ordinateur (cadre haut), toujours cadrée sur le sujet."""
+    c, large = cadrage(image_url, repo_root), re.sub(r"\.jpg$", "-wide.jpg", image_url)
+    source, telephone = "", c["carre"]
+    if large != image_url and (Path(repo_root or Path(__file__).resolve().parents[2]) / large).exists():
+        source, telephone = f'<source media="(max-width:799px)" srcset="{large}">', c["large"]
+    return f'<picture>{source}<img src="{image_url}" alt="" fetchpriority="high" style="--tel:{telephone};--ordi:{c["carre"]}"></picture>'
+
+
+def vignette(image_url, repo_root=None):
+    """La petite photo d'un scénario précédent (cadre 3/2) : la large, déjà cadrée sur le sujet ; à défaut, la carrée."""
+    c, large = cadrage(image_url, repo_root), re.sub(r"\.jpg$", "-wide.jpg", image_url)
+    ici = large != image_url and (Path(repo_root or Path(__file__).resolve().parents[2]) / large).exists()
+    return f'<img src="{large if ici else image_url}" alt="" loading="lazy" decoding="async" style="object-position:{c["large" if ici else "carre"]}">'
+
+
 def build_dernier_scenario(article, theme_link_base=None):
     """Accueil FR : le scénario du jour. L'image, le titre, la question à laquelle l'édition répond et notre réponse dessinée
     (28 décembre 2026). Garde la balise <section class="featured-article"> : les encadrés de l'accueil s'y repèrent."""
@@ -1484,7 +1511,7 @@ def build_dernier_scenario(article, theme_link_base=None):
         question += "\n      " + eventail(r)
     return f'''<section class="featured-article" id="dernier-scenario">
   <div class="wrap hs-une">
-    <a class="hs-img" href="{lien}" tabindex="-1" aria-hidden="true"><img src="{article["image_url"]}" alt="" fetchpriority="high"></a>
+    <a class="hs-img" href="{lien}" tabindex="-1" aria-hidden="true">{photo_du_jour(article["image_url"])}</a>
     <div class="hs-corps">
       <h2 class="hs-titre"><a href="{lien}">{mots_entiers(fr_typo(titre))}</a></h2>{question}
       <div class="hs-actions"><a class="suite" href="{lien}">Lire le scénario</a><a class="suite" href="https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ" target="_blank" rel="noopener noreferrer">Écouter sur Spotify</a></div>
@@ -1530,7 +1557,7 @@ def build_precedents(articles):
     if not articles:
         return ""
     cartes = "".join(
-        f'''<li><a href="archives/{a.get("edition_id", a["date_str"])}.html"><img src="{a["image_url"]}" alt="" loading="lazy" decoding="async">
+        f'''<li><a href="archives/{a.get("edition_id", a["date_str"])}.html">{vignette(a["image_url"])}
       <span class="hp-m">{(MATIERE_SHORT.get(theme_slug_du_domaine(a["domain"])) or display_domain(a["domain"])) + " · " if a.get("domain") else ""}{_format_date_short(a["date_str"], "fr")}</span>
       <span class="hp-t">{mots_entiers(fr_typo(a["title"]))}</span></a></li>''' for a in articles)
     return f'''<section class="home-prec" id="dernieres-editions" aria-labelledby="t-prec">

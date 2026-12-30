@@ -107,6 +107,28 @@ def large_centre_sujet(original_url: str, dest: str) -> None:
             os.remove(dest + ".entiere")
 
 
+def noter_cadrage(out_dir, date):
+    """Où est le sujet (le visage, s'il y en a un) dans la photo carrée et dans la large, en % : l'accueil les recoupe sans le perdre.
+    30 décembre 2026 : l'accueil coupait au milieu, et la tête de Teddy Riner avait disparu. Jamais bloquant."""
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "edition"))
+        import point_focal
+        from PIL import Image
+        points = {}
+        for nom, suffixe in (("carre", ""), ("large", "-wide")):
+            image = os.path.join(out_dir, f"{date}{suffixe}.jpg")
+            if os.path.isfile(image):
+                points[nom] = list(point_focal.point_auto(Image.open(image).convert("RGB")))
+        fiche = os.path.join(out_dir, f"{date}.json")
+        with open(fiche, encoding="utf-8") as f:
+            contenu = json.load(f)
+        with open(fiche, "w", encoding="utf-8") as f:
+            json.dump({**contenu, "cadrage": points}, f, ensure_ascii=False, indent=2)
+        print(f"Cadrage noté : {points}")
+    except Exception as e:  # noqa: BLE001
+        print(f"  (cadrage non noté, {type(e).__name__} : l'accueil gardera le haut de la photo)", file=sys.stderr)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("candidate", help="Chemin du fichier candidat choisi (ex. candidate-2.jpg)")
@@ -181,6 +203,8 @@ def main():
         else:
             print("  (pas de recadrage large -wide.jpg : original_url absent de la fiche de "
                   "provenance — normal pour un candidat trouvé avant le 10 août)", file=sys.stderr)
+
+    noter_cadrage(out_dir, args.date)
 
     print(
         "\nÀ faire ensuite à la main :\n"

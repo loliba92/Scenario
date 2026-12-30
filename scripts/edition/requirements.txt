@@ -8,3 +8,5 @@ beautifulsoup4
 # à s'invalider dès qu'on relève sciemment cette version.
 playwright==1.62.0
 Pillow
+numpy
+opencv-python-headless<4.12
