@@ -44,49 +44,18 @@ def titre(t: dict, it: dict) -> str:
 CARTES = 5
 
 
-def choisir(c: dict, items: dict) -> list[tuple[dict, dict]]:
-    """Les cartes : monde (une inquiète, une rassurante), France, puis une par domaine. À chaque fois la mieux notée avec photo.
-    La France puise au besoin dans sa réserve : elle est toujours là (demande du propriétaire, 25 décembre 2026)."""
-    def classees(x, sens=None):
-        return sorted([t for t in x["titres"] + x.get("reserve", []) if t.get("image") and sens in (None, t["sens"])],
-                      key=lambda t: -(items[t["id"]].get("note") or 0))
-    zones = {x["nom"]: x for x in c["tuiles"]}
-    voulues = [(zones["Monde"], "off"), (zones["Monde"], "on"), (zones["France"], None)]
-    voulues += [(x, None) for x in c["tuiles"] if x["nom"] not in ("Monde", "France")][:3]
-    cartes = [(x, classees(x, s)[0]) for x, s in voulues if classees(x, s)]
-    prises = {t["id"] for _, t in cartes}
-    france, monde = ([(zones[z], t) for t in classees(zones[z]) if t["id"] not in prises] for z in ("France", "Monde"))
-    reste = [xt for paire in zip_longest(france, monde) for xt in paire if xt]       # un jour calme : d'autres nouvelles du monde et de France
-    ordre = ["Monde", "France"] + [x["nom"] for x in c["tuiles"]]
-    return sorted(cartes + reste[:max(CARTES - len(cartes), 0)], key=lambda xt: ordre.index(xt[0]["nom"]))
-
-
-def illustrees(c: dict, items: dict, trouver=None) -> list:
-    """Les cartes avec leur photo. Une nouvelle dont aucune photo ne convient est remplacée par une autre de la même zone, sinon par la mieux
-    notée des autres (25 décembre 2026 : le Reel n'avait que quatre nouvelles, aucune de France)."""
-    prises: set = set()
-    trouver = trouver or (lambda cartes: photos(cartes, items, prises))
-    voulues = choisir(c, items)
-    vues = {t["id"] for _, t in voulues}
-    fond = [(x, t) for x in c["tuiles"] for t in x["titres"] + x.get("reserve", [])] + [({"nom": t["domaine"]}, t) for t in c.get("autres", [])]
-    fond = sorted((xt for xt in fond if xt[1].get("image") and xt[1]["id"] not in vues), key=lambda xt: -(items[xt[1]["id"]].get("note") or 0))
-    gardees, essai = [], voulues
-    while essai:
-        bonnes = trouver(essai)
-        gardees += bonnes
-        essai = []
-        for nom in [x["nom"] for x, _ in voulues if sum(y["nom"] == x["nom"] for y, _ in gardees) < sum(y["nom"] == x["nom"] for y, _ in voulues)] + [None] * CARTES:
-            suivant = next((xt for xt in fond if nom in (None, xt[0]["nom"])), None)
-            place = len(gardees) + len(essai)
-            if nom is None and suivant and place >= CARTES - 1 and (items[suivant[1]["id"]].get("note") or 0) < g.NOTE_MIN:
-                continue                         # cinq bonnes nouvelles valent mieux qu'une sixième sans importance
-            if suivant and place < CARTES:
-                essai.append(suivant)
-                fond.remove(suivant)
-    ordre = ["Monde", "France"] + [x["nom"] for x in c["tuiles"]]
-    gardees.sort(key=lambda xt: ordre.index(xt[0]["nom"]) if xt[0]["nom"] in ordre else len(ordre))
-    forte = max(gardees, key=lambda xt: (items[xt[1]["id"]].get("note") or 0, float(items[xt[1]["id"]].get("score") or 0)), default=None)
-    return sorted(gardees, key=lambda xt: xt is not forte)          # la nouvelle la plus forte ouvre la vidéo : 82 % des gens partaient sur l'écran d'orage (30 décembre 2026)
+def nouvelles(items: dict, jour: str, chemin: Path | None = None) -> list[tuple[dict, dict]]:
+    """Les nouvelles du carrousel de ce soir, et elles seules : Instagram, Facebook et Threads racontent la même soirée (propriétaire,
+    30 décembre 2026). France et monde en alternance, la plus importante de chaque côté d'abord ; la plus forte des deux ouvre la vidéo."""
+    fiche = json.loads((chemin or reseaux.CARROUSEL_JSON).read_text(encoding="utf-8"))
+    if fiche["date"] != jour:
+        return []
+    par_titre = {climat.titre_lisible(it): it for it in items.values()}
+    note = lambda it: -(it.get("note") or 0)
+    liste = sorted((par_titre[t] for t in fiche["titres"] if t in par_titre), key=note)
+    zones = sorted(([it for it in liste if (it.get("zone") == "france") == france] for france in (True, False)), key=lambda z: note(z[0]) if z else 0)
+    return [({"nom": it.get("zone")}, {"id": it["id"], "titre": climat.titre_lisible(it), "sens": it["climat"]["sens"], "source": it.get("image_source") or ""})
+            for paire in zip_longest(*zones) for it in paire if it]
 
 
 def photos(cartes: list, items: dict, prises: set) -> list:
@@ -209,7 +178,7 @@ def main(sortie: Path) -> int:
         print("Reel : pas assez de matière aujourd'hui.")
         return 1
     items = {it["id"]: it for liste in donnees["jours"].values() for it in liste}
-    cartes = illustrees(c, items)
+    cartes = photos(nouvelles(items, dt.date.fromisoformat(donnees["genere_le"]).isoformat()), items, set())[:CARTES]
     if len(cartes) < 4:
         print("Reel : pas assez d'actualités avec une photo.")
         return 1

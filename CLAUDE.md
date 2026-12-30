@@ -14,6 +14,7 @@ S'applique à tout ce que j'écris moi-même et à tout ce que les programmes é
 - **Le sous-titre n'est jamais une redite ni une paraphrase du titre** : il apporte un fait de plus (pourquoi, combien, ce que cela change, la suite). Une formule creuse compte comme une redite. Rien à ajouter : pas de sous-titre. Ce fait porte sur **la même histoire que le titre** (mêmes personnes, même événement) : « 33 Français à Cuba » suivi de « Trump se félicite » est une faute (30 décembre 2026).
 - **Extrêmement simple** : tout le monde comprend à la première lecture ; ni sigle, ni jargon, ni nom inconnu sans explication (« le virus Ebola », « République démocratique du Congo »).
 - **Un chiffre relatif dit toujours sa référence** (30 décembre 2026) : « la meilleure année depuis 2019 », jamais « 30 millions de plus » seul ; et la référence la plus parlante (un record), pas l'année d'avant par réflexe. Titres, textes, cartes, et mes réponses au propriétaire.
+- **Ce qui est prévu se dit au futur, avec son jour** (30 décembre 2026, tempête Eric écrite comme déjà là). Un danger annoncé sur une grande partie de la France (tempête, canicule, transports) est noté 4 par la veille.
 - Toute nouvelle consigne donnée à un modèle qui écrit un titre reprend `REGLE_TITRES`.
 
 ## Éditions
@@ -72,7 +73,7 @@ Toute modification visuelle se vérifie à l'écran avant de la livrer, pas seul
 - Textes : `scripts/edition/cartes_scenario.py` (Gemini écrit, DeepSeek vérifie chaque phrase ; ce qui est refusé reprend la phrase de l'édition).
 
 ## Météo du soir sur les réseaux (30 décembre 2026)
-- Du lundi au samedi, Instagram et Facebook reçoivent le Reel, à la place du carrousel (demande du propriétaire : les Reels accrochent mieux) ; Threads garde le carrousel. Le dimanche : le carrousel « On rembobine ».
+- Du lundi au samedi, Instagram et Facebook reçoivent le Reel, à la place du carrousel (demande du propriétaire : les Reels accrochent mieux) ; Threads garde le carrousel. Le Reel prend ses cinq nouvelles dans ce même carrousel (`nouvelles`, 30 décembre 2026), jamais un second choix à part. Le dimanche : le carrousel « On rembobine ».
 
 ## Nouvelles sur les réseaux : une seule règle (29 décembre 2026)
 - « La nouvelle apprend-elle un fait nouveau par rapport à ce que nous avons déjà publié ? » DeepSeek lit les textes et répond (`reseaux.candidates`, `CONSIGNE_NOUVEAU`). Ne plus empiler d'exceptions ni de comparaisons de mots : si le choix est mauvais, corriger cette consigne. Les mots ne servent que de secours, quand le modèle ne répond pas.

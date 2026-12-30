@@ -557,7 +557,9 @@ def prompt_problematique(candidats, aujourdhui, existants=(), forcer=False):
         "(artiste, écrivain, sportif, responsable politique) vaut au moins 3 : ce n'est pas du « people », même si elle relève "
         "de la culture ou du sport ; la vie privée ou les rumeurs sur une célébrité restent à 1 ou 2. "
         "L'adoption définitive d'une loi par le Parlement (vote final de l'Assemblée nationale ou du Sénat, ou promulgation) vaut "
-        "au moins 3 : c'est une décision qui s'applique à tous, même si peu de médias la reprennent. Le fond l'emporte sur le décor : une condamnation pour racisme, une violence ou "
+        "au moins 3 : c'est une décision qui s'applique à tous, même si peu de médias la reprennent. Un danger annoncé ou en cours "
+        "qui touche une grande partie de la France (tempête, inondation, canicule, neige, panne ou grève générale des transports) vaut 4 : "
+        "les gens doivent s'y préparer, même s'il n'a encore fait aucun dégât ; 3 s'il se limite à une région, 1 ou 2 pour la météo ordinaire. Le fond l'emporte sur le décor : une condamnation pour racisme, une violence ou "
         "une affaire de justice vaut plus qu'un résultat sportif ou une sortie culturelle, même si elle a lieu dans un stade ou sur une scène. Juge le poids de l'information si elle se confirme, pas seulement "
         "le bruit qu'elle fait aujourd'hui.",
         "- Si 'importance' vaut 4 ou 5 : 'retenu' DOIT être true. Cherche la problématique à issue ouverte la plus solide "

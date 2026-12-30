@@ -1,4 +1,6 @@
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -22,26 +24,15 @@ class ReelTest(unittest.TestCase):
         self.assertEqual(r.titre({"titre": "L'IA a menti"}, {"titre_fr": "L'IA a menti et triché, selon une étude"}), "L'IA a menti, selon une étude")
         self.assertEqual(r.titre({"titre": "Trêve"}, {"titre_fr": "Une trêve"}), "Trêve")
 
-    def test_les_mieux_notees_avec_photo(self):
-        n = lambda i, sens, **k: {"id": i, "sens": sens, "titre": i, **k}
-        photo = {"image": "x"}
-        c = {"tuiles": [{"nom": "France", "titres": [n("f", "on", **photo)]},
-                        {"nom": "Monde", "titres": [n("a", "off", **photo), n("b", "off", **photo), n("c", "on", **photo)]},
-                        {"nom": "Sciences", "titres": [n("s", "off")]}]}
-        items = {k: {"note": v} for k, v in {"a": 3, "b": 5, "c": 4, "f": 2, "s": 5}.items()}
-        self.assertEqual([t["id"] for _, t in r.choisir(c, items)], ["b", "c", "a", "f"])      # peu de domaines : une autre nouvelle du monde complète
+    def test_les_nouvelles_du_carrousel_et_elles_seules(self):
+        items = {k: {"id": k, "titre_fr": f"Nouvelle {k}", "titre": k, "zone": z, "note": n, "climat": {"sens": "off"}} for k, z, n in
+                 [("f1", "france", 2), ("f2", "france", 3), ("m1", "international", 4), ("m2", "international", 2), ("m3", "international", 3), ("x", "france", 5)]}
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "carrousel.json"
+            f.write_text(json.dumps({"date": "2026-12-30", "titres": [f"Nouvelle {k}" for k in ("f1", "f2", "m1", "m2", "m3")]}), encoding="utf-8")
+            self.assertEqual([t["id"] for _, t in r.nouvelles(items, "2026-12-30", f)], ["m1", "f2", "m3", "f1", "m2"])
+            self.assertEqual(r.nouvelles(items, "2026-12-31", f), [])          # carrousel de la veille : pas de Reel
 
-
-    def test_la_france_est_toujours_la(self):
-        n = lambda i, sens: {"id": i, "sens": sens, "titre": i, "image": "x"}
-        c = {"tuiles": [{"nom": "France", "titres": [], "reserve": [n("f", "off"), n("g", "off"), n("h", "on")]},
-                        {"nom": "Monde", "titres": [n("a", "off"), n("c", "on"), n("d", "on")]}, {"nom": "Sciences", "titres": [n("s", "off")]}]}
-        items = {k: {"note": 4 if k in "acds" else 2} for k in "fghacds"}
-        noms = [x["nom"] for x, _ in r.choisir(c, items)]
-        self.assertEqual((noms.count("France"), noms.count("Monde"), len(noms)), (2, 2, 5))
-        sans_photo = {"f", "a"}
-        trouver = lambda cartes: [xt for xt in cartes if xt[1]["id"] not in sans_photo]
-        self.assertEqual([t["id"] for _, t in r.illustrees(c, items, trouver)], ["c", "d", "g", "h", "s"])      # la photo de f refusée : g et h
 
 if __name__ == "__main__":
     unittest.main()
