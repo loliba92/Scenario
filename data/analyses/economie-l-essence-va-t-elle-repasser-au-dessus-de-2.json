@@ -946,5 +946,31 @@
     }
    ]
   }
+ },
+ "scenarios_prospectifs": {
+  "favorable": {
+   "resume": "Le baril de Brent descend vers 75 dollars. Le prix moyen du SP95-E10 passe sous 1,80 euro le litre en France en 2027, restant bien en dessous du seuil des 2 euros.",
+   "reponse": "non",
+   "probabilite_suggeree": 40
+  },
+  "stable": {
+   "resume": "Le baril de Brent oscille entre 77 et 92 dollars. Le SP95-E10 évolue entre 1,80 et 2 euros le litre en moyenne nationale sans jamais franchir les 2 euros en 2027.",
+   "reponse": "non",
+   "probabilite_suggeree": 20
+  },
+  "degrade": {
+   "resume": "Une crise au Moyen-Orient ou un raffinage plus cher fait remonter les prix. Le SP95-E10 repasse au-dessus de 2 euros le litre en moyenne nationale pendant au moins un mois.",
+   "reponse": "oui",
+   "probabilite_suggeree": 40
+  }
+ },
+ "pronostic": {
+  "favori": "favorable",
+  "echeance": "31 décembre 2027",
+  "raison": "Les prévisions annoncent un pétrole moins cher à la fin de 2027. Mais fin août, l'essence dépassait 2 euros avec un baril proche de son prix actuel.",
+  "second": "Un retour à 2 euros est aussi probable qu'une baisse sous 1,80 euro : fin août, l'essence dépassait 2 euros avec un baril à 90 dollars.",
+  "contraire": "Une nouvelle crise au Moyen-Orient ou un raffinage plus cher, comme à la fin de l'été 2026.",
+  "precedents": [],
+  "indecision": "Notre simulation donne 35 à 55 % de chances de repasser 2 euros ; il manque le cours du pétrole et la marge des raffineries en 2027."
  }
 }

@@ -4,7 +4,7 @@
   "sujet": {
     "titre_propose": "L'essence va-t-elle repasser au-dessus de 2 euros le litre en 2027 ?",
     "h1": "Essence France : va-t-elle repasser au-dessus de 2 euros en 2027 ?",
-    "question_posee": "Le prix moyen du SP95-E10 en France va-t-il repasser au-dessus de 2 euros le litre d'ici fin 2027 ?",
+    "question_posee": "L'essence SP95-E10 va-t-elle repasser au-dessus de 2 euros le litre d'ici fin 2027 ?",
     "eyebrow": "Jeudi, économie & finance",
     "angle": "Partir du plein de 50 litres : prix en septembre, aujourd'hui, et à 2 euros. La baisse du gazole est en partie provisoire, car l'État a ouvert ses réserves de gazole — mais pas l'essence. La question se tranche sur le SP95-E10 en moyenne nationale ; le gazole est traité à part, car il risque de repasser 2 euros plus tôt. Nos chiffres sont des estimations, et ce qui les ferait changer.",
     "tags": [
@@ -288,27 +288,27 @@
     "favorable": {
       "resume": "Le baril de Brent descend vers 75 dollars. Le prix moyen du SP95-E10 passe sous 1,80 euro le litre en France en 2027, restant bien en dessous du seuil des 2 euros.",
       "reponse": "non",
-      "probabilite_suggeree": 35
+      "probabilite_suggeree": 40
     },
     "stable": {
       "resume": "Le baril de Brent oscille entre 77 et 92 dollars. Le SP95-E10 évolue entre 1,80 et 2 euros le litre en moyenne nationale sans jamais franchir les 2 euros en 2027.",
       "reponse": "non",
-      "probabilite_suggeree": 45
+      "probabilite_suggeree": 20
     },
     "degrade": {
-      "resume": "Le baril de Brent dépasse 100 dollars en raison de tensions au Moyen-Orient. Le SP95-E10 repasse au-dessus de 2 euros le litre en moyenne nationale pendant au moins un mois.",
+      "resume": "Une crise au Moyen-Orient ou un raffinage plus cher fait remonter les prix. Le SP95-E10 repasse au-dessus de 2 euros le litre en moyenne nationale pendant au moins un mois.",
       "reponse": "oui",
-      "probabilite_suggeree": 20
+      "probabilite_suggeree": 40
     }
   },
   "pronostic": {
-    "favori": "stable",
+    "favori": "favorable",
     "echeance": "31 décembre 2027",
-    "raison": "Les prévisions de l'EIA et de la Banque mondiale anticipent un baril sous 92 dollars en 2027, ce qui maintient le SP95-E10 sous les 2 euros.",
-    "second": "Le scénario favorable devance le scénario dégradé car la baisse attendue du pétrole en fin d'année limite fortement le risque d'une hausse durable.",
-    "contraire": "Une aggravation du conflit au Moyen-Orient portant le Brent au-dessus de 105 dollars ferait repasser l'essence au-delà de 2 euros.",
+    "raison": "Les prévisions annoncent un pétrole moins cher à la fin de 2027. Mais fin août, l'essence dépassait 2 euros avec un baril proche de son prix actuel.",
+    "second": "Un retour à 2 euros est aussi probable qu'une baisse sous 1,80 euro : fin août, l'essence dépassait 2 euros avec un baril à 90 dollars.",
+    "contraire": "Une nouvelle crise au Moyen-Orient ou un raffinage plus cher, comme à la fin de l'été 2026.",
     "precedents": [],
-    "indecision": ""
+    "indecision": "Notre simulation donne 35 à 55 % de chances de repasser 2 euros ; il manque le cours du pétrole et la marge des raffineries en 2027."
   },
   "indicateurs_kpi": [
     {
@@ -1214,9 +1214,9 @@
     },
     {
       "id": "source-decret-2026-981",
-      "title": "Décret du 23 octobre 2026 autorisant la vente des réserves de gazole",
-      "source": "Journal officiel",
-      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT00004578921",
+      "title": "Réserves de gazole : ce que les distributeurs doivent faire",
+      "source": "Connaissance des énergies, avec l'AFP",
+      "url": "https://www.connaissancedesenergies.org/afp/destockage-de-gazole-les-distributeurs-devront-afficher-de-maniere-claire-la-baisse-de-prix-261029",
       "image": null,
       "lang": "fr",
       "domain": "economie",
@@ -1236,9 +1236,9 @@
     },
     {
       "id": "source-rtl-ufip",
-      "title": "RTL — Ufip : le gazole remontera de 12 à 14 centimes après les réserves",
-      "source": "RTL",
-      "url": "https://www.rtl.fr/actu/economie/gazole-le-president-de-l-ufip-estime-que-le-prix-remontera-de-12-a-14-centimes-par-litre-apres-la-fin-des-reserves-de-l-etat-7890123",
+      "title": "Gazole : 7 euros de plus par plein début 2027 ?",
+      "source": "L'Automobiliste",
+      "url": "https://lautomobiliste.fr/15/12/2026/prix-gazole-hausse-plein-janvier-2027/",
       "image": null,
       "lang": "fr",
       "domain": "economie",
@@ -1280,7 +1280,7 @@
     },
     {
       "id": "source-banquemondiale-oil",
-      "title": "Banque mondiale — Commodity Markets Outlook, décembre 2026",
+      "title": "Banque mondiale — Commodity Markets Outlook, octobre 2026",
       "source": "Banque mondiale",
       "url": "https://www.worldbank.org/en/research/commodity-markets",
       "image": null,

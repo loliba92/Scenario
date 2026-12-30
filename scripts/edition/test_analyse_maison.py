@@ -8,6 +8,7 @@ from pathlib import Path
 import build_html as bh
 import edition_journal as ej
 import generate_fallback_brief as g
+import pronostic
 
 A = {"sources": [{"id": "ue", "url": "https://a.eu/x"}, {"id": "ici", "url": "https://ici.fr/y"}],
      "faits": [{"affirmation": "Selon nos calculs, 12 centimes.", "sources": ["ue", "ici"], "analyse": True}],
@@ -34,6 +35,8 @@ class TestAnalyse(unittest.TestCase):
             ids = {s["id"] for s in a["sources"]}
             for x in a["faits"]:
                 self.assertTrue(set(x["sources"]) <= ids and x["sources"], f.name)
+            if a.get("scenarios_prospectifs"):                                         # nos probabilités : complètes, et le pronostic les suit
+                self.assertEqual(pronostic.controle(a), [], f.name)
             if a.get("graphique_chiffres"):
                 self.assertTrue(bh._barres_valides(a["graphique_chiffres"]["barres"]))
 

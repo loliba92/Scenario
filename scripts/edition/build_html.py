@@ -1344,8 +1344,8 @@ def editions_du_mois_restantes(repo_root, date_str, deja_affichees, lang="fr", a
 
 
 def mots_entiers(t):
-    """« validera-t-elle », « s'embrase-t-il », « États-Unis » ne se coupent jamais en fin de ligne."""
-    return re.sub(r"(?:\w+['’])?\w+-(?:t-)?(?:ils?|elles?|on)\b|\b[A-ZÉ]\w+-[A-ZÉ]\w+\b", r'<span style="white-space:nowrap">\g<0></span>', t)
+    """« validera-t-elle », « s'embrase-t-il », « au-dessus », « États-Unis » ne se coupent jamais en fin de ligne."""
+    return re.sub(r"(?:\w+['’])?\w+-(?:t-)?(?:ils?|elles?|on)\b|\b[Aa]u-de\w+|\b[A-ZÉ]\w+-[A-ZÉ]\w+\b", r'<span style="white-space:nowrap">\g<0></span>', t)
 
 
 def fr_typo(text, lang="fr"):

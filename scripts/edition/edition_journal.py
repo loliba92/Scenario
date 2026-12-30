@@ -305,6 +305,8 @@ def ouverture_de_contexte(bloc: str) -> str:
     debut, _, suite = (m[1] if m else "").partition(". ")
     if not suite or debut.count("<") != debut.count(">") or debut.count("<a") != debut.count("</a") or len(debut.split()) > 30:
         debut, suite = "", m[1] if m else ""
+    if "<" not in debut:
+        debut = build_html.mots_entiers(debut)
     neuf = (f'<p class="enjeu-lead">{debut}.</p>\n  ' if debut else "") + f'<p class="enjeu-text">{suite}</p>'
     bloc = re.sub(r'<p class="enjeu-lead">.*?</p>\s*', "", bloc, count=1, flags=re.S)
     return bloc.replace(m[0], neuf, 1) if m else bloc
