@@ -15,6 +15,19 @@ def fiche(nom, **k):
 
 
 class Enrichir(unittest.TestCase):
+    def test_les_plus_cites_sont_cherches_mois_par_mois(self):
+        """Commons range Donald Trump par mois : le dossier de l'année est vide (30 décembre 2026)."""
+        vues = []
+        def interroger(hote, q, *_):
+            vues.append(q.get("cmtitle", ""))
+            return {"query": {"categorymembers": [{"title": "File:President Donald Trump speaks in the Oval Office.jpg"}] if "Speeches" in vues[-1] else []}}
+        self.assertEqual(x.candidates("Donald Trump", interroger, 85), ["President Donald Trump speaks in the Oval Office.jpg"])
+        self.assertEqual(len([v for v in vues if v]), 3 + 1 + x.MOIS_FOUILLES)
+        vues.clear()
+        x.candidates("Donald Trump", interroger, 3)
+        self.assertEqual(len([v for v in vues if v]), 3)
+        self.assertFalse(x.nom_seul("Donald Trump and Elon Musk in the Oval Office.jpg", "Donald Trump"))
+
     def test_photos_en_largeur_pour_les_plus_cites(self):
         """Un portrait serré perd la tête dans un cadre large (30 décembre 2026) : trois photos larges pour une personne souvent citée."""
         from unittest import mock
@@ -54,7 +67,7 @@ class Enrichir(unittest.TestCase):
         banque = {f"Jean Dupont{i}": {"type": "personne", "mots": [f"Dupont{i}"], "photos": []} for i in (3, 0, 1, 2)}
         vus, recherches = [], {}
 
-        def candidates(nom, _):
+        def candidates(nom, *_):
             vus.append(nom)
             if nom.endswith("0"):
                 raise x.Sature("maxlag")
