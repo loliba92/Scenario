@@ -1,7 +1,7 @@
 // Captures du site et cartes (1080 x 1350) pour l'annonce du nouveau design (30 décembre 2026) : de vraies pages, avec les photos de notre photothèque à la place de celles des médias.
-// Usage : node scripts/social/generate_annonce_design.js <adresse du site local> <dossier de sortie>
+// Usage : node scripts/social/generate_annonce_design.js <adresse du site local> <dossier de sortie> [video]
 const { chromium } = require('playwright');
-const [, , SITE, SORTIE] = process.argv;
+const [, , SITE, SORTIE, VIDEO] = process.argv;
 const PHOTOS = [['assets/banque/cuba-4.jpg', 'Marina Endzhirgli / Pexels'], ['assets/banque/ukraine-7.jpg', 'Max Kladitin / Pexels']];
 
 // [nom, page, téléphone ou ordinateur, ce qu'il faut faire avant la photo] : version claire seulement, aucun écran montré deux fois (demande du propriétaire)
@@ -12,6 +12,24 @@ const VUES = [
   ['suites', '/archives/2026-12-30.html', true, async p => { await p.evaluate(() => scrollTo({ top: document.querySelector('#scenarios').getBoundingClientRect().top + scrollY - 18, behavior: 'instant' })); }],
   ['rembobine', '/actualite.html?rembobine=1', true],
   ['quiz', '/quiz.html', true, async p => { await p.locator('[data-n]').first().click(); }],
+];
+// Pour la vidéo (generate_video_fetes.py) : des écrans plus longs, qu'elle fait défiler, et l'état d'avant (« photo ») puis d'après le geste.
+const ouvrir = p => p.locator('main article, main li, main details').filter({ hasText: 'Après avoir frappé Cuba' }).first().click({ position: { x: 150, y: 330 } });
+const GESTES = {}, noter = async (n, l) => { const b = await l.boundingBox(); GESTES[n] = { x: b.x + b.width / 2, y: b.y + b.height / 2 }; };
+const VUES_VIDEO = [
+  ['accueil', '/', false],
+  ['v-accueil', '/', true, null, 1900],
+  ['v-actu-2', '/actualite.html', true, async (p, photo) => { await photo('v-actu-1'); const a = p.locator('main article, main li, main details').filter({ hasText: 'Après avoir frappé Cuba' }).first(), avant = await a.boundingBox(); await ouvrir(p); await p.waitForTimeout(700); const apres = await a.boundingBox(); GESTES.actu = { bas: avant.y + avant.height, plus: apres.height - avant.height, x: 150, y: avant.y + 330 }; }, 1500],
+  ['v-scenario', '/archives/2026-12-30.html', true, null, 1700],
+  ['v-suites', '/archives/2026-12-30.html', true, async p => { await p.evaluate(() => scrollTo({ top: document.querySelector('#scenarios').getBoundingClientRect().top + scrollY - 18, behavior: 'instant' })); }, 1500],
+  ['v-rembobine-2', '/actualite.html?rembobine=1', true, async (p, photo) => { await photo('v-rembobine-1'); await p.getByText('Suivante', { exact: true }).click(); await p.waitForTimeout(500); }],
+  ['v-quiz-2', '/quiz.html', true, async (p, photo) => {          // la bonne réponse : on essaie les choix l'un après l'autre
+    for (let i = 0; i < 4; i++) {
+      await p.locator('[data-n]').first().click(); await p.waitForTimeout(200); await photo('v-quiz-1');
+      await p.locator('.qz-c').nth(i).click(); await p.waitForTimeout(300);
+      if (await p.locator('.qz-c').nth(i).evaluate(b => /bon|juste|ok/.test(b.className))) return noter('quiz', p.locator('.qz-c').nth(i));
+      await p.reload(); await p.waitForTimeout(500);
+    } }],
 ];
 
 const IMG = n => 'data:image/png;base64,' + require('fs').readFileSync(`${SORTIE}/${n}.png`).toString('base64');
@@ -40,10 +58,10 @@ ${'<div class="suite"><svg width="36" height="36" viewBox="0 0 24 24" fill="none
 
 (async () => {
   const nav = await chromium.launch();
-  await Promise.all(VUES.map(async ([nom, page, tel, avant]) => {
-    const p = await nav.newPage({ viewport: tel ? { width: 390, height: 844 } : { width: 1180, height: 800 }, deviceScaleFactor: tel ? 3 : 2, colorScheme: 'light', isMobile: tel, hasTouch: tel });
+  await Promise.all((VIDEO ? VUES_VIDEO : VUES).map(async ([nom, page, tel, avant, haut]) => {
+    const p = await nav.newPage({ viewport: tel ? { width: 390, height: haut || 844 } : { width: 1180, height: 800 }, deviceScaleFactor: tel ? 3 : 2, colorScheme: 'light', isMobile: tel, hasTouch: tel });
     await p.goto(SITE + page, { waitUntil: 'load', timeout: 30000 }).catch(() => {});
-    await p.evaluate(photos => {
+    const remplacer = () => p.evaluate(photos => {
       let n = 0;
       for (const img of document.images) {
         if (!img.src.startsWith('http') || img.src.startsWith(location.origin)) continue;
@@ -52,12 +70,18 @@ ${'<div class="suite"><svg width="36" height="36" viewBox="0 0 24 24" fill="none
         const c = img.closest('figure')?.querySelector('figcaption'); if (c) c.textContent = 'Photo\u00a0: ' + credit;
       }
     }, PHOTOS);
+    await remplacer();
     await p.waitForTimeout(800);
-    if (avant) await avant(p).catch(e => console.log(nom, String(e).slice(0, 200)));
+    const photo = n => p.screenshot({ path: `${SORTIE}/${n}.png` });
+    await p.addInitScript(() => { let g = 11; Math.random = () => (g = g * 16807 % 2147483647) / 2147483647; });
+    if (nom === 'v-quiz-2') await p.reload();
+    if (avant) await avant(p, photo).catch(e => console.log(nom, String(e).slice(0, 200)));
+    if (VIDEO) await remplacer();
     await p.waitForTimeout(900);
     await p.screenshot({ path: `${SORTIE}/${nom}.png` });
     await p.close();
   }));
+  if (VIDEO) { require('fs').writeFileSync(`${SORTIE}/gestes.json`, JSON.stringify(GESTES)); return nav.close(); }
   const p = await nav.newPage({ viewport: { width: 1080, height: 1350 }, colorScheme: 'light' });
   await p.goto(SITE + '/robots.txt');
   for (const [i, carte] of CARTES().entries()) {
