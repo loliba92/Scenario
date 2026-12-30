@@ -1453,6 +1453,16 @@ class DoublonsTest(unittest.TestCase):
             self.assertEqual(ids(cuba + autres[:1]), ["1", "2", "3", "4"])                              # rien pour la remplacer : elle reste à sa place
             self.assertEqual(ids(cuba + [f("7", "Vieille nouvelle", 5, "2026-12-27")]), ["1", "2", "3", "7"])
 
+    def test_pas_plus_de_deux_cartes_sur_la_meme_affaire_dans_le_fil(self):
+        """30 décembre 2026 : six des dix nouvelles visibles parlaient de Cuba."""
+        f = lambda i, titre, note=4: {"id": i, "titre": titre, "titre_fr": titre, "note": note}
+        cuba = [f(f"c{n}", t, 5) for n, t in enumerate(["Après les frappes, Trump négocie avec Cuba", "Cuba rompt avec Washington", "Le président cubain réagit", "L'ONU se réunit sur Cuba"])]
+        autres = [f(f"a{n}", f"Un fait à {v}") for n, v in enumerate("Lisbonne Oslo Dakar Lima Tokyo Rabat Quito Berne".split())]
+        ids = [x["id"] for x in a.varier_fil(cuba + autres + [f("z", "Un fait à Milan")])]
+        self.assertEqual(ids, ["c0", "c1"] + [f"a{n}" for n in range(8)] + ["c2", "c3", "z"])
+        self.assertEqual([x["id"] for x in a.varier_fil(cuba + autres[:1])], ["c0", "c1", "a0", "c2", "c3"])       # rien ne disparaît
+        self.assertFalse(a._affaire_complete(f("r", "Frappes à Beyrouth"), [f("x", "Une frappe russe à Kiev"), f("y", "Des frappes à Gaza")]))
+
     def test_une_place_pour_la_france_sur_l_accueil(self):
         f = lambda i, titre, zone, note=4: {"id": i, "titre": titre, "titre_fr": titre, "en_clair": "", "note": note, "date": "2026-12-28", "zone": zone,
                                             "classe": 1, "domaine": "societe"}
