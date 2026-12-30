@@ -19,6 +19,22 @@ ARTICLE = {"edition_id": "2026-12-06", "date_str": "2026-12-06", "title": "Une q
 
 
 class TestExtraction(unittest.TestCase):
+    def test_la_photo_reste_cadree_sur_le_visage(self):
+        """30 décembre 2026 : recoupée au milieu, la photo de Teddy Riner avait perdu la tête sur l'accueil."""
+        import json, tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as d:
+            url = "assets/x/2026-12-30.jpg"
+            (Path(d) / "assets/x").mkdir(parents=True)
+            self.assertIn("--tel:50% 25%;--ordi:50% 25%", b.photo_du_jour(url, d))           # rien de noté : le haut, jamais le milieu
+            self.assertNotIn("<source", b.photo_du_jour(url, d))
+            (Path(d) / "assets/x/2026-12-30.json").write_text(json.dumps({"cadrage": {"carre": [46, 13], "large": [57, 18]}}))
+            (Path(d) / "assets/x/2026-12-30-wide.jpg").write_bytes(b"x")
+            h = b.photo_du_jour(url, d)
+            self.assertIn('src="assets/x/2026-12-30-wide.jpg"', b.vignette(url, d))
+        self.assertIn('srcset="assets/x/2026-12-30-wide.jpg"', h)
+        self.assertIn("--tel:57% 18%;--ordi:46% 13%", h)
+
     def test_trois_scenarios(self):
         page = carte("favorable", 25, "Un <em>accord</em> &amp; une suite") + carte("stable", 45, "Statu quo") + carte("degrade", 30, "Crise")
         sc = b.extract_scenarios(page)
