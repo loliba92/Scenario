@@ -124,7 +124,8 @@ h3{font:800 112px/1 Archivo;font-stretch:78%;letter-spacing:-1px;word-spacing:.0
 SCRIPT = """const S=[...document.querySelectorAll('section')],Q=x=>document.getElementById(x);
 const z=x=>Math.max(0,Math.min(1,x)),o=x=>1-Math.pow(1-z(x),3),boum=x=>{x=z(x)-1;return 1+5*x*x*x+4*x*x};      // dépasse la taille finale, puis revient : l'image saute vers nous
 function E(s,q,t,d){s.querySelectorAll(q).forEach(e=>{const p=o((t-d)/.18);e.style.opacity=p;e.style.transform=`translateY(${(1-p)*60}px)`})}
-function R(t){const n=T.length-1,u0=boum((t-B*4)/(B*1.1)),k=.74+.26*u0,b=t/B+1e-6,coup=b>T[n]/B-6?0:Math.pow(Math.max(0,1-(b%4)/1.3),2.5)*(b%8<4||b<8?.16:.08);
+function R(t){const n=T.length-1,u0=boum((t-B*4)/(B*1.1)),k=.74+.26*u0,b=t/B+1e-6,coup=Math.pow(1-b%1,2)*(b%8<1||b>=4&&b<5?.2:.12);      // la photo saute à chaque kick, plus fort quand l'image change
+
 Q('ouv').style.opacity=1-z(u0*2.5);const d=(t-B*2.6)/(B*1.5);Q('doigt').style.opacity=Math.max(0,Math.sin(Math.PI*z(d)));Q('doigt').style.transform=`scale(${.7+.7*o(d)})`;
 S.forEach((s,i)=>{const u=t-T[i];s.style.visibility=u<-1e-6||t>T[i+1]+.3?'hidden':'visible';if(u<-1e-6)return;
 if(i)s.style.transform=`translateX(${(1-o(u/.16))*1080}px)`;else{s.style.transformOrigin='0 0';s.style.transform=`translate(${u0>1?(1-k)*540:(1-u0)*140.4}px,${u0>1?(1-k)*960:(1-u0)*566}px) scale(${k})`;s.style.borderRadius=Math.max(0,1-u0)*70+'px';s.style.boxShadow=`0 0 0 ${15*Math.max(0,1-u0)}px #121212,0 40px 90px rgba(0,0,0,${.35*Math.max(0,1-u0)})`}
@@ -162,7 +163,7 @@ def texte(c: dict, cartes: list, items: dict) -> str:
 
 def bande_son(n_cartes: int, sortie: Path) -> None:
     """Le morceau depuis son début, puis son accord final sur le dernier écran ; et son propre « boum » (celui du huitième temps, isolé)
-    à chaque changement d'image, plus léger au milieu d'une nouvelle (propriétaire, 30 décembre 2026 : « les boums synchro avec les images »)."""
+    à chaque changement d'image, plus court et plus léger sur les autres temps : chaque zoom de la photo s'entend (propriétaire, 30 décembre 2026)."""
     import numpy as np
     lire = ["ffmpeg", "-loglevel", "error", "-i", str(MUSIQUE)]
     brut = lambda *filtre: np.frombuffer(subprocess.run(lire + [*filtre, "-ac", "2", "-ar", "48000", "-f", "f32le", "-"], capture_output=True, check=True).stdout, "f4").reshape(-1, 2)
@@ -177,11 +178,12 @@ def bande_son(n_cartes: int, sortie: Path) -> None:
     morceau *= calme
     coup = grave[ici(PHRASE) - 480:ici(PHRASE + 1.7)].copy()              # 10 ms avant le temps : l'attaque entière
     coup *= (np.linspace(1, 0, len(coup)) ** 1.5)[:, None] * .75 / np.abs(coup).max()
-    for temps in range(0, corps + 1, PHRASE // 2):
-        a = max(0, ici(temps) - 480)
-        morceau[a:a + len(coup)] += coup[:len(morceau) - a] * (1 if temps % PHRASE == 0 or temps == PHRASE // 2 else .5)
+    bref = coup[:ici(.9)] * (np.linspace(1, 0, ici(.9)) ** 1.5)[:, None] * .6
+    for temps in range(corps + 1):
+        a, c = max(0, ici(temps) - 480), coup if temps % PHRASE == 0 or temps == PHRASE // 2 else bref
+        morceau[a:a + len(c)] += c[:len(morceau) - a]
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", "48000", "-ac", "2", "-i", "-", "-af", "alimiter=limit=0.89:level=false", str(sortie)],
-                   input=(morceau * 1.25).astype("f4").tobytes(), check=True)
+                   input=(morceau * 1.15).astype("f4").tobytes(), check=True)
 
 
 def _images(lot: tuple) -> None:
