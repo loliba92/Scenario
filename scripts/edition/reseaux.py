@@ -925,41 +925,19 @@ RUBRIQUE_ACTU = "L'actualité"
 RUBRIQUE_DECRYPTAGE = "Décryptage"
 
 
-def reseaux_servis(nom: str, e: dict) -> set[str]:
-    """Les réseaux qui ont reçu (ou vont recevoir) une entrée : ceux de Buffer, sinon ceux prévus pour elle."""
-    sys.path.insert(0, str(ROOT / "scripts" / "social"))
-    import envoi_buffer
-    try:
-        envois = json.loads(envoi_buffer.ETAT.read_text(encoding="utf-8")).get("envois", {})
-    except (OSError, ValueError):
-        envois = {}
-    partis = {r for g, f in envois.items() if g.split("#")[0] == f"reseaux-{nom}" for r, i in f["reseaux"].items() if i != "retirée"}
-    return partis | set(envoi_buffer.reseaux_de(e, date_iso_de(e)))
-
-
-def date_iso_de(e: dict) -> dt.date:
-    return dt.date.fromisoformat(str(e.get("jour") or date_paris(e))[:10])
-
-
 def ajouter_decryptage(etat: dict, quand: dt.datetime, generer=None, articles: list[dict] | None = None) -> list[Path]:
     """Les articles « Décryptage » du jour, une fois chacun, même gabarit d'image que les actualités ; en plus de celles du créneau.
     L'article automatique est limité à un par jour ; les autres sont demandés par le propriétaire (24 décembre 2026)."""
     jour = quand.astimezone(PARIS).date().isoformat()
     deja = {e.get("lien") for e in etat.values()}
-    debut = (quand.astimezone(PARIS).date() - dt.timedelta(days=JOURS_MEMOIRE - 1)).isoformat()
-    recents = [e for e in etat.values() if e.get("vu") and date_paris(e) >= debut]
     faits = []
     for d in (decryptage_publication.index() if articles is None else articles):
         if d["jour"] != jour or diff.SITE + d["chemin"] in deja:
             continue
-        # Pas de doublon, réseau par réseau : l'article va seulement là où l'information n'est pas encore partie (propriétaire, 26 décembre 2026 :
-        # un sujet passé sur Threads seul manquait aussi à Instagram et à Facebook).
-        memes = [e for e in recents if e.get("id") == d.get("sujet") or set(e.get("urls") or ()) & set(d.get("liens") or ())
-                 or any(meme_sujet(t, e.get("titre") or "") for t in (d["titre"], d.get("sujet_titre") or "") if t)]
-        pris = set().union(*(reseaux_servis(nom, e) for nom, e in etat.items() if e in memes)) if memes else set()
-        libres = [r for r in ("facebook", "threads", "instagram") if r not in pris or d.get("demande")]
-        if libres and (fichier := _ajouter_un_decryptage(etat, quand, jour, d, generer)):
-            etat[fichier.name]["reseaux"] = libres
+        # Chaque décryptage part sur les trois réseaux avec ses cartes (propriétaire, 30 décembre 2026) : il explique, il ne répète pas la nouvelle.
+        # Deux décryptages sur la même affaire restent impossibles (decryptage.deja_traite).
+        if (fichier := _ajouter_un_decryptage(etat, quand, jour, d, generer)):
+            etat[fichier.name]["reseaux"] = ["facebook", "threads", "instagram"]
             faits.append(fichier)
     return faits
 

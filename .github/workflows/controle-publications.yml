@@ -35,7 +35,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install pillow
+      - run: pip install pillow beautifulsoup4
       - name: Contrôler
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}

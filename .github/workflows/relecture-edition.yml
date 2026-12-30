@@ -20,6 +20,7 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: write      # lancer le décryptage du jour
 
 concurrency:
   group: relecture-edition
@@ -81,3 +82,10 @@ jobs:
           if [ "$PREVENIR" = "true" ]; then
             gh issue create --title "Relecture de l'édition du $DATE" --body-file "$RUNNER_TEMP/relecture.md"
           fi
+      # L'édition de demain est prête : le décryptage du jour peut être écrit (demande du propriétaire, 30 décembre 2026).
+      # Un par jour au plus ; les passages de 15 h et 18 h réessaient s'il est refusé.
+      - name: Lancer le décryptage du jour
+        if: always() && github.event_name == 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run hot-topics.yml --repo "$GITHUB_REPOSITORY" --ref main -f mode=decryptage

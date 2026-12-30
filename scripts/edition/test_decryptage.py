@@ -1,4 +1,5 @@
 import unittest
+import unittest.mock
 
 import decryptage as d
 
@@ -121,6 +122,8 @@ class ArticleComplet(unittest.TestCase):
         self.assertEqual([c["titre"] for c in d.cartes_valables([{"titre": "Un blocage", "texte": deux}, {"titre": "Une nuit", "texte": une}], art)], ["Une nuit", "Un blocage"])
         self.assertEqual(d.cartes_valables([{"titre": "Une nuit", "texte": deux}, {"titre": "Inventé", "texte": une},
                                             {"titre": "Un blocage", "texte": deux.replace("soixante", "cent")}, None], art), [])
+        with unittest.mock.patch.object(d, "demander", side_effect=OSError):          # modèle en panne : les cartes existent quand même
+            self.assertEqual(d.cartes(art, "k", []), [{"titre": "Une nuit", "texte": une}, {"titre": "Un blocage", "texte": deux}])
 
 
 if __name__ == "__main__":
