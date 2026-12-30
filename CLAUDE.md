@@ -13,6 +13,7 @@ S'applique à tout ce que j'écris moi-même et à tout ce que les programmes é
 - **Titre très accrocheur** : le fait le plus fort d'abord (chiffre, conséquence pour les gens), verbe d'action, phrase courte. Accrocheur, jamais exagéré ni racoleur.
 - **Le sous-titre n'est jamais une redite ni une paraphrase du titre** : il apporte un fait de plus (pourquoi, combien, ce que cela change, la suite). Une formule creuse compte comme une redite. Rien à ajouter : pas de sous-titre. Ce fait porte sur **la même histoire que le titre** (mêmes personnes, même événement) : « 33 Français à Cuba » suivi de « Trump se félicite » est une faute (30 décembre 2026).
 - **Extrêmement simple** : tout le monde comprend à la première lecture ; ni sigle, ni jargon, ni nom inconnu sans explication (« le virus Ebola », « République démocratique du Congo »).
+- **Un chiffre relatif dit toujours sa référence** (30 décembre 2026) : « la meilleure année depuis 2019 », jamais « 30 millions de plus » seul ; et la référence la plus parlante (un record), pas l'année d'avant par réflexe. Titres, textes, cartes, et mes réponses au propriétaire.
 - Toute nouvelle consigne donnée à un modèle qui écrit un titre reprend `REGLE_TITRES`.
 
 ## Éditions
