@@ -3235,7 +3235,8 @@ def rendre_fil(donnees: dict, histo_climat: dict | None = None) -> str:
         cartes = [c for c in (carte_fil(it, aujourdhui, grande=(k == 0)) for k, it in enumerate(par_jour[jour])) if c]
         if cartes:
             for d in (d for d in decryptage_publication.index() if d["jour"] == jour):      # à sa place, selon son importance
-                cartes.insert(decryptage_publication.place(d, par_jour[jour], toutes), carte_maison(d))
+                rang = decryptage_publication.place(d, par_jour[jour], toutes)                # au plus tard après les cinq premières : jamais replié
+                cartes.insert(min(rang, PLACE_FRANCE), carte_maison(d))
             if not h:                                       # téléphone : sous la nouvelle principale, comme sur l'accueil ; ordinateur : colonne de droite
                 cartes.insert(1, build_html.JEUX)
             h.append(f'<section class="fl-j" data-jour="{e(jour)}">' + entete_jour(jour, histo) + "".join(cartes) + "</section>")
