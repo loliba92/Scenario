@@ -1,15 +1,15 @@
 # Rapport Search Console
 
-Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-29 au 2026-12-26 · synchronisé le 2026-12-29 (les chiffres de Google ont ~3 jours de retard).
+Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-30 au 2026-12-27 · synchronisé le 2026-12-30 (les chiffres de Google ont ~3 jours de retard).
 
 **Verdict : CRITIQUE** — 2 éditions de plus de 7 jours sont inconnues de Google (sur 50 pages inspectées). Demander l'indexation dans Search Console, vérifier un lien interne depuis une page déjà indexée, patienter si la page a moins de 7 jours.
 
 ## Chiffres (28 jours)
 
-- 2 clics, 303 impressions, taux de clic 0,7 %, position moyenne 15,4.
+- 2 clics, 300 impressions, taux de clic 0,7 %, position moyenne 16,2.
 - Pages indexées : 44 sur 50 inspectées ; éditions inconnues de Google : 6 (dont 2 de plus de 7 jours).
-- Requêtes : 22 (dont 7 avec le nom du site).
-- Tendance (14 jours, jusqu'au 2026-12-26) : impressions 182 contre 121, clics 2 contre 0.
+- Requêtes : 23 (dont 7 avec le nom du site).
+- Tendance (14 jours, jusqu'au 2026-12-27) : impressions 184 contre 116, clics 2 contre 0.
 
 ## À résoudre — critique
 
@@ -25,11 +25,11 @@ Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-29 au 2026-12-26 
 
 ## Ce qui fonctionne
 
-- Visibilité en hausse : 182 impressions sur les 14 derniers jours contre 121 avant.
+- Visibilité en hausse : 184 impressions sur les 14 derniers jours contre 116 avant.
 - 30 pages principales indexées : `/`, `/archives.html`, `/actualite.html`, `/climat.html`, `/guide-pedagogique.html`, `/le-projet.html`.
 - 14 éditions indexées par Google.
-- Plan du site `/sitemap.xml` lu par Google sans erreur (237 adresses envoyées).
-- Plan du site `/sitemap-news.xml` lu par Google sans erreur (5 adresses envoyées).
+- Plan du site `/sitemap.xml` lu par Google sans erreur (236 adresses envoyées).
+- Plan du site `/sitemap-news.xml` lu par Google sans erreur (4 adresses envoyées).
 
 ## Ce qui ne fonctionne pas
 
@@ -124,10 +124,10 @@ Prochain contrôle : 2026-12-28.
 - `/en/archives/2026-08-08.html` : 17 impressions, 0 clic(s), position 6,6
 - `/en/archives/2026-08-30.html` : 16 impressions, 0 clic(s), position 8,8
 - `/` : 14 impressions, 0 clic(s), position 63,8
-- `/archives/2026-09-10.html` : 11 impressions, 0 clic(s), position 6,4
+- `/archives/2026-09-10.html` : 13 impressions, 0 clic(s), position 6,8
 - `/en/archives/2026-09-15.html` : 9 impressions, 0 clic(s), position 9,8
 - `/en/archives/2026-09-24.html` : 8 impressions, 0 clic(s), position 3,6
-- `/dossiers/intelligence-artificielle.html` : 6 impressions, 0 clic(s), position 11
+- `/contact.html` : 6 impressions, 0 clic(s), position 41,2
 
 ## Indexation page par page
 
@@ -139,26 +139,26 @@ Prochain contrôle : 2026-12-28.
 - `/le-projet.html` : ok
 - `/sources.html` : ok
 - `/glossaire.html` : ok
-- `/archives/2026-12-29.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 0 j
-- `/archives/2026-12-28.html` : ok, publiée il y a 1 j
-- `/archives/2026-12-27.html` : ok, publiée il y a 2 j
-- `/archives/2026-12-26.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 3 j
-- `/archives/2026-12-25.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 4 j
-- `/archives/2026-12-24.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 5 j
-- `/archives/2026-12-23.html` : ok, publiée il y a 6 j
-- `/archives/2026-12-22.html` : ok, publiée il y a 7 j
-- `/archives/2026-12-21.html` : ok, publiée il y a 8 j
-- `/archives/2026-12-20.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 9 j
-- `/archives/2026-12-19.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 10 j
-- `/archives/2026-12-18.html` : ok, publiée il y a 11 j
-- `/archives/2026-12-17.html` : ok, publiée il y a 12 j
-- `/archives/2026-12-16.html` : ok, publiée il y a 13 j
-- `/archives/2026-12-15.html` : ok, publiée il y a 14 j
-- `/archives/2026-12-14.html` : ok, publiée il y a 15 j
-- `/archives/2026-12-13.html` : ok, publiée il y a 16 j
-- `/archives/2026-12-12.html` : ok, publiée il y a 17 j
-- `/archives/2026-12-11.html` : ok, publiée il y a 18 j
-- `/archives/2026-12-10.html` : ok, publiée il y a 19 j
+- `/archives/2026-12-29.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 1 j
+- `/archives/2026-12-28.html` : ok, publiée il y a 2 j
+- `/archives/2026-12-27.html` : ok, publiée il y a 3 j
+- `/archives/2026-12-26.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 4 j
+- `/archives/2026-12-25.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 5 j
+- `/archives/2026-12-24.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 6 j
+- `/archives/2026-12-23.html` : ok, publiée il y a 7 j
+- `/archives/2026-12-22.html` : ok, publiée il y a 8 j
+- `/archives/2026-12-21.html` : ok, publiée il y a 9 j
+- `/archives/2026-12-20.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 10 j
+- `/archives/2026-12-19.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 11 j
+- `/archives/2026-12-18.html` : ok, publiée il y a 12 j
+- `/archives/2026-12-17.html` : ok, publiée il y a 13 j
+- `/archives/2026-12-16.html` : ok, publiée il y a 14 j
+- `/archives/2026-12-15.html` : ok, publiée il y a 15 j
+- `/archives/2026-12-14.html` : ok, publiée il y a 16 j
+- `/archives/2026-12-13.html` : ok, publiée il y a 17 j
+- `/archives/2026-12-12.html` : ok, publiée il y a 18 j
+- `/archives/2026-12-11.html` : ok, publiée il y a 19 j
+- `/archives/2026-12-10.html` : ok, publiée il y a 20 j
 - `/dossiers/asie.html` : ok
 - `/dossiers/autres-sports.html` : ok
 - `/dossiers/budget-de-la-france.html` : ok
