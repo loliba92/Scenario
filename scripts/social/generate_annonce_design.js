@@ -36,7 +36,7 @@ const fetes = () => {
     const t = (k / (n - 1)) * 2 - 1, or = k % 11 === 5;
     return `<path d="M700 640C${700 + t * 30} 850 ${700 + t * 170} 1060 ${700 + t * 300} ${1262 + 26 * (1 - t * t)}" stroke="${or ? OR : '#2f6b4b'}" stroke-width="${or ? 3.2 : 2}"/>`;
   });
-  const ciel = [[640, 560, 13], [985, 610, 20], [905, 720, 11], [80, 900, 12], [250, 985, 18], [470, 880, 12], [130, 1120, 10], [1010, 860, 13], [400, 1120, 11], [905, 250, 30], [990, 345, 14], [800, 350, 12]].map(([x, y, r]) => etoile(x, y, r, .9));
+  const ciel = [[640, 560, 13], [985, 610, 20], [905, 720, 11], [80, 900, 12], [250, 985, 18], [470, 880, 12], [130, 1120, 10], [1010, 860, 13], [400, 1120, 11], [330, 610, 12], [860, 545, 11]].map(([x, y, r]) => etoile(x, y, r, .9));
   return `<svg width="1080" height="1350" viewBox="0 0 1080 1350" fill="none">${ciel.join('')}${traits.join('')}
 <path d="M700 1290V1312" stroke="${ENCRE}" stroke-width="22"/><path d="M72 1312H1008" stroke="#121212" stroke-width="3"/>${etoile(700, 622, 62)}
 <path d="M72 860C150 830 190 806 226 776" stroke="${OR}" stroke-width="2.4" stroke-dasharray="1 11" stroke-linecap="round"/>
@@ -47,14 +47,14 @@ const CARTES = () => [
   ['L’actualité', 'Les nouvelles importantes passent en premier', 'Touchez un titre\u00a0: un résumé simple s’ouvre, avec le lien vers l’article.', tel('actualite', 'left:250px;width:580px')],
   ['Le scénario du jour', 'Chaque jour, une question et notre réponse', 'Le contexte, les chiffres, puis trois suites possibles et leurs chances.', tel('scenario', 'left:72px;width:452px') + tel('suites', 'left:556px;width:452px;top:70px')],
   ['On rembobine et le quiz', 'Sept jours d’actualité à feuilleter', 'Puis dix questions pour voir ce que vous en avez retenu.', tel('rembobine', 'left:72px;width:452px') + tel('quiz', 'left:556px;width:452px;top:70px')],
-  ['', 'Bonnes fêtes<br>à tous\u00a0!', 'Rien n’est écrit à l’avance… La suite, c’est à vous de l’écrire.', fetes()],
+  ['', 'Bonnes fêtes à tous\u00a0!', '<strong>Rien n’est écrit à\u00a0l’avance…</strong>La suite, c’est à vous de l’écrire.', fetes()],
 ];
 const PAGE = ([label, titre, texte, visuel], i, toutes) => `<!doctype html><html lang="fr"><head><base href="${SITE}/"><link rel="stylesheet" href="assets/journal.css"><style>
 html,body{width:1080px;height:1350px;overflow:hidden;background:#f4efe4;color:#121212;font-family:Archivo}
 .haut{position:absolute;z-index:1;left:72px;right:72px;top:56px;display:flex;align-items:center;gap:14px;padding-bottom:24px;border-bottom:5px solid #121212}
 .haut img{width:46px;height:46px}.haut b{font:700 44px/1 Fraunces}.haut b span{color:#99600b}.haut em{margin-left:auto;font:600 26px Archivo;font-style:normal;color:#595959}
 .texte{position:absolute;z-index:1;left:72px;right:72px;top:172px}
-.label{font:700 30px/1.2 Archivo;color:#99600b}h1{font:800 82px/1.02 Archivo;font-stretch:80%;letter-spacing:-.01em;margin:10px 0 18px;text-wrap:balance}${i && label ? '' : 'h1{font-size:124px;line-height:.98}p{font-size:36px}'}
+.label{font:700 30px/1.2 Archivo;color:#99600b}h1{font:800 82px/1.02 Archivo;font-stretch:80%;letter-spacing:-.01em;margin:10px 0 18px;text-wrap:balance}${label ? '' : 'h1{font-size:72px;white-space:nowrap;margin:0 0 20px}.texte p{font-size:46px;font-weight:600;color:#121212}strong{display:block;font:800 83px/1.02 Archivo;font-stretch:80%;color:#99600b;margin-bottom:22px;white-space:nowrap}'}${i ? '' : 'h1{font-size:124px;line-height:.98}p{font-size:36px}'}
 p{font:450 34px/1.32 Archivo;color:#3a3a3a;text-wrap:balance}
 .visuel{position:absolute;left:0;right:0;top:${!i ? 600 : label ? 540 : 0}px;bottom:0;overflow:hidden}
 .tel{position:absolute;top:0;background:#fff;border:9px solid #121212;border-radius:52px;overflow:hidden;box-shadow:0 26px 60px rgba(60,40,10,.2)}.tel img,.ord img{display:block;width:100%}
