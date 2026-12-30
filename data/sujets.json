@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "0deee605f88dcec90534bd45492f4c79e5891f647e919b714022034f729cefe8"
+    "md_sha256": "16d881a144ade9b5c9d687f55187fd52bca4fcf2ac2cab99334fe1c3aa4132f3"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,105 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-le-pentagone-dit-que-la-chine-progresse-dans",
+          "titre": "Le Pentagone dit que la Chine progresse dans ses options d'invasion de Taïwan : une attaque est-elle imminente ?",
+          "question": "Selon un rapport du Pentagone, la Chine améliore ses capacités d'invasion de Taïwan : une invasion chinoise de Taïwan est-elle probable d'ici 2030, ou les options restent-elles limitées ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le Pentagone publie un rapport fin décembre 2026 indiquant que la Chine 'fait des progrès dans les options pour envahir Taïwan'. Le rapport remet en question l'estimation antérieure de 1 000 ogives nucléaires chinoises d'ici 2030. La frappe américaine sur Cuba (28 décembre) est utilisée par la Chine pour critiquer les États-Unis.",
+          "rationnel": "La question : selon un rapport du Pentagone, la Chine améliore ses capacités d'invasion de Taïwan : une invasion chinoise de Taïwan est-elle probable d'ici 2030, ou les options restent-elles limitées ? L'issue est ouverte car le rapport indique des progrès dans les options d'invasion, mais remet en question l'estimation antérieure de 1 000 ogives nucléaires d'ici 2030. L'enjeu pour un lecteur français est la stabilité en Asie-Pacifique et les conséquences économiques d'un conflit.",
+          "angle": null,
+          "a_verifier": "Vérifier le contenu exact du rapport du Pentagone, les réactions de Taïwan et de la Chine, et les estimations nucléaires.",
+          "mots_cles": [
+            "Chine",
+            "Taïwan",
+            "invasion",
+            "Pentagone",
+            "rapport",
+            "ogives nucléaires",
+            "défense",
+            "Asie-Pacifique"
+          ],
+          "scenarios": {
+            "favorable": "La Chine continue ses préparatifs mais ne lance pas d'invasion d'ici 2030, les tensions restant sous contrôle diplomatique. Les capacités nucléaires chinoises restent en deçà des estimations.",
+            "stable": "La Chine maintient une pression militaire sans invasion, avec des exercices et des menaces. Le statu quo se prolonge, sans conflit ouvert mais avec une détérioration des relations.",
+            "degrade": "La Chine lance une invasion de Taïwan avant 2030, déclenchant une guerre régionale majeure impliquant les États-Unis et leurs alliés."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Japan Times — China making strides in options for invading Taiwan, Pentagon report says",
+              "url": "https://www.japantimes.co.jp/news/2026/12/30/asia-pacific/pentagon-china-military-power-2026-taiwan/"
+            },
+            {
+              "titre": "Asia Times — Cuba strikes hand China a new spin on Taiwan",
+              "url": "https://asiatimes.com/2026/12/cuba-strikes-hand-china-a-new-spin-on-taiwan/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-30 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Asia Times, Japan Times. Pays : HK, JP. Registre de veille : geopolitique. Score de priorité 61/100 (rang 49). Titre d'origine : « China making strides in options for invading Taiwan, Pentagon report says ». Articles de départ : https://www.japantimes.co.jp/news/2026/12/30/asia-pacific/pentagon-china-military-power-2026-taiwan/ | https://asiatimes.com/2026/12/cuba-strikes-hand-china-a-new-spin-on-taiwan/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-30",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-la-turquie-va-t-elle-reintegrer-le-programme-f",
+          "titre": "La Turquie va-t-elle réintégrer le programme F-35 après le départ des S-400 russes ?",
+          "question": "La Turquie va-t-elle réintégrer le programme F-35 d'ici fin 2027, après avoir annoncé le 30 décembre 2026 que tous ses systèmes S-400 russes ont quitté le pays ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 30 décembre 2026, le ministère turc de la Défense a annoncé que tous les systèmes S-400 russes avaient quitté la Turquie, sans préciser leur destination. Le ministre turc de la Défense, Yasar Guler, a envoyé une lettre à ce sujet. Les États-Unis avaient exclu la Turquie du programme F-35 en 2019 après l'achat des S-400. Trump a signalé à plusieurs reprises sa volonté de réintégrer la Turquie si elle se débarrassait des S-400.",
+          "rationnel": "La question : La Turquie va-t-elle réintégrer le programme F-35 d'ici fin 2027, après avoir annoncé le 30 décembre 2026 que tous ses systèmes S-400 russes ont quitté le pays ? L'issue est ouverte car la Turquie a été exclue du programme F-35 en 2019 après l'achat des S-400, et le départ de ces systèmes lève un obstacle majeur. Les forces en présence sont la volonté de Trump de réintégrer la Turquie, les préoccupations du Congrès américain sur la fiabilité d'Ankara, et la position de la Turquie qui cherche à moderniser sa flotte aérienne. L'enjeu pour un lecteur français est l'équilibre au sein de l'OTAN et les relations avec la Turquie, allié clé mais souvent contesté.",
+          "angle": null,
+          "a_verifier": "Destination exacte des S-400 ; position officielle du Congrès américain ; éventuelles commandes alternatives de la Turquie (Su-57, etc.).",
+          "mots_cles": [
+            "Turquie",
+            "S-400",
+            "F-35",
+            "OTAN",
+            "Trump",
+            "défense aérienne",
+            "programme chasseur"
+          ],
+          "scenarios": {
+            "favorable": "La Turquie réintègre le programme F-35 d'ici fin 2027, avec une commande de plusieurs dizaines d'appareils, renforçant la cohésion de l'OTAN.",
+            "stable": "Les négociations avancent lentement : la Turquie obtient un accord de principe mais la réintégration effective est repoussée après 2027, en raison de réserves du Congrès américain.",
+            "degrade": "La Turquie ne réintègre pas le programme F-35 d'ici fin 2027, soit parce que le Congrès bloque, soit parce qu'Ankara se tourne vers d'autres fournisseurs (Russie, Chine), creusant les tensions avec l'OTAN."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Euronews — Turkey says all Russian S-400s have left the country, clearing key hurdle for F-35 jets",
+              "url": "https://www.euronews.com/2026/12/30/turkey-says-all-russian-s-400s-have-left-the-country-clearing-key-hurdle-for-f-35-jets"
+            },
+            {
+              "titre": "Hindustan Times — Turkey says its Russian S-400s have left the country, clearing a key hurdle for F-35 jets",
+              "url": "https://www.hindustantimes.com/world-news/russian-s-400-systems-no-longer-in-turkey-defence-ministry-101798621562429.html"
+            },
+            {
+              "titre": "Al Jazeera — Turkiye says Russian-made S-400 missile systems have left the country",
+              "url": "https://www.aljazeera.com/news/2026/12/30/turkiye-says-russian-made-s-400-missile-systems-leave-the-country?traffic_source=rss"
+            },
+            {
+              "titre": "Deutsche Welle — Turkey's Russian S-400s out of country, clearing way for US F-35 deal",
+              "url": "https://www.dw.com/en/turkey-s-russian-s-400s-out-of-country-clearing-way-for-us-f-35-deal/a-80318841?maca=en-rss-en-all-1573-rdf"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-30 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 6 média(s) : Al Jazeera, Deutsche Welle, Euronews, Hindustan Times, South China Morning Post, Straits Times. Pays : DE, EU, HK, IN, QA, SG. Registre de veille : geopolitique. Score de priorité 80/100 (rang 15). Titre d'origine : « Turkey says all Russian S-400s have left the country, clearing key hurdle for F-35 jets ». Articles de départ : https://www.euronews.com/2026/12/30/turkey-says-all-russian-s-400s-have-left-the-country-clearing-key-hurdle-for-f-35-jets | https://www.hindustantimes.com/world-news/russian-s-400-systems-no-longer-in-turkey-defence-ministry-101798621562429.html | https://www.aljazeera.com/news/2026/12/30/turkiye-says-russian-made-s-400-missile-systems-leave-the-country?traffic_source=rss | https://www.dw.com/en/turkey-s-russian-s-400s-out-of-country-clearing-way-for-us-f-35-deal/a-80318841?maca=en-rss-en-all-1573-rdf. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-30",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
@@ -9102,6 +9201,59 @@
       "titre": "Actualité & politique française — mercredi",
       "jour": "mercredi",
       "entrees": [
+        {
+          "type": "sujet",
+          "id": "actualite-francaise-les-sites-de-l-assemblee-nationale-et-des",
+          "titre": "Les sites de l'Assemblée nationale et des législatives piratés : la cybersécurité française peut-elle être renforcée ?",
+          "question": "Le piratage des sites de l'Assemblée nationale et des élections législatives peut-il conduire à un renforcement significatif de la cybersécurité des institutions françaises d'ici fin 2027 ?",
+          "tag": "Actu. française",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Dans la nuit du 29 au 30 décembre 2026, les sites internet de l'Assemblée nationale et des élections législatives ont été piratés par des hackers, qui ont modifié leur page d'accueil. Les sites sont devenus inaccessibles. Une enquête a été ouverte. Cet incident fait suite au piratage du site du cadastre français quelques jours plus tôt.",
+          "rationnel": "La question : Le piratage des sites de l'Assemblée nationale et des élections législatives peut-il conduire à un renforcement significatif de la cybersécurité des institutions françaises d'ici fin 2027 ? L'issue est ouverte car cet incident, survenu dans la nuit du 29 au 30 décembre 2026, a déjà déclenché une enquête. Il pourrait accélérer les investissements et les réformes, mais les ressources et la volonté politique sont incertaines. L'enjeu pour un lecteur français est la protection des infrastructures démocratiques et des données publiques.",
+          "angle": null,
+          "a_verifier": "Confirmer les détails de l'enquête et les mesures de cybersécurité déjà en place. Vérifier les déclarations des responsables politiques.",
+          "mots_cles": [
+            "piratage",
+            "Assemblée nationale",
+            "élections législatives",
+            "cybersécurité",
+            "France",
+            "enquête",
+            "défaçage"
+          ],
+          "scenarios": {
+            "favorable": "Le gouvernement annonce un plan de cybersécurité de 500 millions d'euros d'ici mi-2027, avec des audits réguliers.",
+            "stable": "Des mesures modestes sont prises, mais la cybersécurité reste insuffisante, avec des risques persistants.",
+            "degrade": "Aucune mesure significative n'est prise, et de nouveaux piratages touchent d'autres institutions d'ici fin 2027."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "France Info — Une enquête ouverte après le piratage des sites de l'Assemblée nationale et des élections législatives",
+              "url": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/une-enquete-ouverte-apres-le-piratage-des-sites-de-l-assemblee-nationale-et-des-elections-legislatives_8349896.html#xtor=RSS-3-%5Bpolitique%5D"
+            },
+            {
+              "titre": "Ouest-France — Cyberattaque : les sites internet de l’Assemblée nationale et des élections législatives piratés par des hackeurs, une enquête ouverte",
+              "url": "https://www.ouest-france.fr/societe/cyberattaque/cyberattaque-le-site-de-lassemblee-nationale-et-des-elections-legislatives-pirates-par-des-hackeurs-9fd71974-041c-11f2-a857-f1736a6d7287?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu"
+            },
+            {
+              "titre": "PhonAndroid — Les sites de l’Assemblée nationale et des élections législatives piratés, ce que l’on sait",
+              "url": "https://www.phonandroid.com/les-sites-de-lassemblee-nationale-et-des-elections-legislatives-pirates-ce-que-lon-sait.html"
+            },
+            {
+              "titre": "Le Monde — Cyberattaque : les sites de l’Assemblée nationale et des élections législatives inaccessibles mercredi matin",
+              "url": "https://www.lemonde.fr/pixels/article/2026/12/30/cyberattaque-les-sites-de-l-assemblee-nationale-et-des-elections-legislatives-inaccessibles-mercredi-matin_6826564_4408996.html"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-30 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 22 média(s) : 20 Minutes, Al Jazeera, BBC, BFM TV, Deutsche Welle, Engadget, Euractiv, France 24. Pays : DE, EU, FR, GB, IE, NZ, QA, US. Registre de veille : france. Score de priorité 66/100 (rang 35). Titre d'origine : « Une enquête ouverte après le piratage des sites de l'Assemblée nationale et des élections législatives ». Articles de départ : https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/une-enquete-ouverte-apres-le-piratage-des-sites-de-l-assemblee-nationale-et-des-elections-legislatives_8349896.html#xtor=RSS-3-%5Bpolitique%5D | https://www.ouest-france.fr/societe/cyberattaque/cyberattaque-le-site-de-lassemblee-nationale-et-des-elections-legislatives-pirates-par-des-hackeurs-9fd71974-041c-11f2-a857-f1736a6d7287?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu | https://www.phonandroid.com/les-sites-de-lassemblee-nationale-et-des-elections-legislatives-pirates-ce-que-lon-sait.html | https://www.lemonde.fr/pixels/article/2026/12/30/cyberattaque-les-sites-de-l-assemblee-nationale-et-des-elections-legislatives-inaccessibles-mercredi-matin_6826564_4408996.html. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-30",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
         {
           "type": "sujet",
           "id": "actualite-francaise-le-programme-national-de-la-foret-2027-2037",
