@@ -743,6 +743,7 @@
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "titre_relu": "749efc8714",
+    "reunis": "81a598398b29",
     "zone": "international",
     "classe": 1,
     "classe_titre": "d5684f01f3",
@@ -1015,20 +1016,22 @@
     ],
     "titre_fr": "La Chine et la Russie se rangent derrière Cuba après les frappes américaines",
     "titre_court": "La Chine et la Russie soutiennent Cuba après les frappes américaines",
-    "en_clair": "Les deux gouvernements jugent l'attaque contraire au droit international. Plusieurs pays européens et asiatiques ont aussi condamné l'action militaire américaine.",
+    "en_clair": "Les deux gouvernements jugent l'attaque contraire au droit international. Plusieurs pays européens et asiatiques ont aussi condamné l'action militaire américaine, mais l'Ukraine a évité de critiquer Washington et a souligné le soutien de Cuba à la Russie.",
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "titre_relu": "00af9a8388",
+    "points": [
+     "Plusieurs pays d'Asie du Sud-Est ont aussi condamné l'attaque et exigé le respect de la souveraineté."
+    ],
+    "reunis": "9fe6fb1a0338",
     "zone": "international",
     "classe": 1,
     "classe_titre": "65e3058e09",
     "importance": "haute",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
+     "facteur": "attaque, frappe",
      "importance": 16
     }
    },
@@ -1253,20 +1256,19 @@
     "image_source": "BFM TV",
     "titre_fr": "Après avoir frappé Cuba, Trump affirme mener des discussions « extrêmement bonnes » avec l'île",
     "titre_court": "Trump affirme mener des discussions « extrêmement bonnes » avec Cuba",
-    "en_clair": "Selon lui, son secrétaire d'État, Marco Rubio, parle chaque jour à des responsables cubains et leur a exposé les conditions de Washington. Une partie des vols a repris avec l'île.",
+    "en_clair": "Selon lui, son secrétaire d'État, Marco Rubio, parle chaque jour à des responsables cubains et leur a exposé les conditions de Washington. Une partie des vols a repris avec l'île. La Havane dénonce un « acte criminel ».",
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "titre_relu": "9445806baa",
+    "reunis": "4762594b4258",
     "zone": "international",
     "classe": 1,
     "classe_titre": "1f5b92b7c0",
     "importance": "haute",
     "une": false,
-    "climat_ia": true,
     "climat": {
      "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
+     "facteur": "frappe",
      "importance": 28
     }
    },
@@ -1329,22 +1331,19 @@
     "image": "https://th-i.thgim.com/public/incoming/3nn0qx/article71871112.ece/alternates/LANDSCAPE_1200/Trump_76313.jpg",
     "image_source": "The Hindu",
     "titre_fr": "Un juge dit que Trump viole probablement la Constitution avec des posts sur Truth Social diffusés d’abord à Wall Street",
+    "en_clair": "Un juge fédéral estime que Donald Trump viole probablement la Constitution en donnant un accès payant à ses posts sur Truth Social avant le public. La décision s'appuie sur une jurisprudence de 40 ans interdisant un monopole sur l'information publique.",
+    "theme": "Trump et États-Unis",
+    "theme_origine": "modele",
     "titre_relu": "dccb5ea942",
+    "points": [
+     "L'accès payant coûte 100 000 dollars par mois aux firmes de Wall Street."
+    ],
+    "reunis": "6d310bd723f5",
     "zone": "international",
     "classe": 1,
     "classe_titre": "51a6a049c8",
-    "theme": "Trump et États-Unis",
-    "theme_origine": "modele",
-    "theme_v": 3,
     "importance": "normale",
-    "une": false,
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 28
-    }
+    "une": false
    },
    {
     "id": "quelles-politiques-pour-adapter-la-foret-fran-aise-au-change",
@@ -1532,6 +1531,11 @@
     "en_clair": "Il est désormais chargé de former un gouvernement. Le débat d'investiture à la chambre basse du Parlement aura lieu les 12 et 13 janvier.",
     "theme_origine": "modele",
     "titre_relu": "edf46592a6",
+    "points": [
+     "Le soutien du parti d'extrême droite Vox garantit l'investiture de Feijoo, selon le parti.",
+     "Le roi Felipe VI a officiellement chargé Feijoo de former un gouvernement un mois après les législatives."
+    ],
+    "reunis": "e6a9758b10a5",
     "zone": "international",
     "classe": 1,
     "classe_titre": "6afea956dc",
@@ -2755,23 +2759,21 @@
     "coherence": "528e4ce9a9c0",
     "titre_fr": "Plus de 5 700 personnes sont mortes cette année en voulant gagner l'Espagne, selon une association",
     "titre_court": "Vers l'Espagne, plus de 5 700 morts cette année, selon une association",
-    "en_clair": "La traversée de l'océan Atlantique est depuis longtemps l'une des routes migratoires les plus meurtrières au monde.",
+    "en_clair": "La traversée de l'océan Atlantique est depuis longtemps l'une des routes migratoires les plus meurtrières au monde. Selon l'ONG Caminando Fronteras, 5 700 migrants sont morts en 2026, soit près du double de 2025.",
     "theme_origine": "modele",
     "titre_relu": "a633bf2d5c",
+    "points": [
+     "La hausse des décès concerne surtout les traversées entre la Gambie et les îles Canaries, selon l'association.",
+     "29 000 migrants sont arrivés aux Canaries en 2026, d'après la même source."
+    ],
+    "reunis": "bd3353e62c19",
     "zone": "international",
     "classe": 1,
     "classe_titre": "54764811fd",
     "theme": "",
     "theme_v": 3,
     "importance": "haute",
-    "une": false,
-    "climat_ia": true,
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
-     "importance": 24
-    }
+    "une": false
    },
    {
     "id": "cuba-l-enjeu-qui-compte-pour-trump-est-d-obtenir-un-changeme",
@@ -2829,11 +2831,11 @@
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "theme_v": 3,
+    "image": "https://static.mediapart.fr/etmagine/twitter/journal/files/2026/12/29/261228-img-les-etats-unis-operent-un-changement-de-politique-clair-avec-cuba.jpg",
+    "image_source": "Mediapart",
     "incoherent": "ne rapporte aucun fait",
     "importance": "normale",
-    "une": false,
-    "image": "https://static.mediapart.fr/etmagine/twitter/journal/files/2026/12/29/261228-img-les-etats-unis-operent-un-changement-de-politique-clair-avec-cuba.jpg",
-    "image_source": "Mediapart"
+    "une": false
    },
    {
     "id": "l-edito-international-cuba-les-actions-de-donald-trump-un-ca",
@@ -3581,6 +3583,10 @@
     "theme_origine": "modele",
     "en_clair": "L'alerte israélienne date d'il y a un an, avant des frappes récentes à Cuba. Les renseignements américains n'ont pas confirmé la livraison de drones.",
     "titre_court": "Israël avait prévenu Trump de drones iraniens",
+    "points": [
+     "Les renseignements américains indiquent que Cuba a tenté d'acquérir de la technologie iranienne, sans confirmer la livraison de drones."
+    ],
+    "reunis": "eeb9b61be7ed",
     "climat_ia": true
    },
    {
@@ -4033,6 +4039,10 @@
     "theme_v": 3,
     "theme": "",
     "theme_origine": "modele",
+    "points": [
+     "Il représentait dans les années 1990 la nouvelle génération de ce groupe criminel avant son éclatement."
+    ],
+    "reunis": "b007d0428b8b",
     "climat_ia": true
    },
    {
@@ -4116,6 +4126,11 @@
     "theme_v": 3,
     "theme": "",
     "theme_origine": "modele",
+    "points": [
+     "Il est aussi soupçonné d'avoir refusé de communiquer des documents aux enquêteurs, selon le parquet.",
+     "Le BHV a fermé définitivement ses portes le 27 décembre 2026."
+    ],
+    "reunis": "cd06f368040b",
     "climat_ia": true
    },
    {
@@ -4505,23 +4520,20 @@
     "importance": "haute",
     "une": true,
     "titre_fr": "Google s'est fait voler du code de deux de ses intelligences artificielles, dont la plus puissante",
-    "en_clair": "L'intrus a exploité, les 24 et 25 décembre, une faille liée à l'identifiant d'un employé. Google assure que les données de ses clients n'ont pas été touchées.",
+    "en_clair": "L'intrus a exploité, les 24 et 25 décembre, une faille liée à l'identifiant d'un employé. Google assure que les données de ses clients n'ont pas été touchées, mais ignore encore l'étendue exacte du vol.",
     "titre_court": "Google s'est fait voler du code de deux intelligences artificielles",
     "titre_relu": "a221230550",
     "zone": "international",
     "classe": 1,
     "classe_titre": "19a808c151",
-    "coherence": "c498909288f8",
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 100
-    },
+    "coherence": "b7fa85c1df4d",
     "theme_v": 3,
     "theme": "Intelligence artificielle",
     "theme_origine": "modele",
-    "climat_ia": true
+    "points": [
+     "Les modèles concernés sont Gemini 4 Carbon et Gemini 4 Hydrogen, en environnement de test."
+    ],
+    "reunis": "aff2fd3669e0"
    },
    {
     "id": "mark-zuckerberg-sam-altman-elon-musk-les-grands-patrons-de-l",
@@ -4605,6 +4617,8 @@
     "theme_v": 3,
     "theme": "Intelligence artificielle",
     "theme_origine": "modele",
+    "points": [],
+    "reunis": "f6e68c29d686",
     "climat_ia": true
    },
    {
@@ -5016,16 +5030,15 @@
     "importance": "haute",
     "une": false,
     "titre_fr": "La Grèce interdira les réseaux sociaux aux moins de 15 ans à partir du 1er janvier 2027",
-    "en_clair": "Ce sont les plateformes, et non les parents, qui devront repérer et désactiver les comptes des enfants concernés. La loi leur imposera notamment de vérifier l'âge.",
+    "en_clair": "Ce sont les plateformes, et non les parents, qui devront repérer et désactiver les comptes des enfants concernés. La loi leur imposera notamment de vérifier l'âge, sous peine de sanctions.",
     "titre_relu": "6cada1db24",
     "ancien_relu": "La Grèce interdira les réseaux sociaux aux moins de 15 ans d",
     "zone": "international",
     "classe": 1,
     "classe_titre": "bf9e4c9b4d",
     "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 1,
+     "sens": "off",
+     "facteur": "sanction, sanctions!",
      "importance": 32
     },
     "theme_v": 3,
@@ -5036,7 +5049,8 @@
     ],
     "coherence": "bd3bd6dc245a",
     "titre_court": "La Grèce interdira les réseaux sociaux aux moins de 15 ans dès 2027",
-    "climat_ia": true
+    "points": [],
+    "reunis": "908ad51d69dd"
    },
    {
     "id": "au-bangladesh-le-retour-de-l-ancienne-premiere-ministre-shei",
@@ -5398,6 +5412,10 @@
      "force": 1,
      "importance": 52
     },
+    "points": [
+     "L'élection est un premier test pour la Liste étudiante, majoritaire au Parlement depuis novembre."
+    ],
+    "reunis": "8ad98f59d471",
     "climat_ia": true
    },
    {
@@ -5688,6 +5706,12 @@
     "titre_court": "Poutine s'excuse après l'intrusion d'un missile russe en Finlande",
     "image": "https://lesscenarios.fr/assets/banque/vladimir-poutine-2.jpg",
     "image_source": "Пресс-служба Президента РФ / CC BY 4.0",
+    "points": [
+     "Poutine a invoqué une erreur technique pour expliquer l'intrusion du missile, selon le président finlandais.",
+     "Le missile russe était chargé d'explosifs lorsqu'il a survolé la Finlande.",
+     "L'appel de Poutine à Stubb a eu lieu cinq jours après l'incident."
+    ],
+    "reunis": "0e92e012a473",
     "climat_ia": true
    },
    {
@@ -6002,6 +6026,8 @@
     "theme": "Ukraine et Russie",
     "theme_origine": "modele",
     "coherence": "a930a3164d0d",
+    "points": [],
+    "reunis": "f6a6cff8c843",
     "climat_ia": true
    },
    {
@@ -6157,6 +6183,12 @@
     "theme_origine": "modele",
     "coherence": "d0b2a55c23f3",
     "titre_court": "Des ONG dénoncent l'arrestation d'opposants à Cuba",
+    "points": [
+     "La Russie a accusé les États-Unis d'imposer leurs « diktats néocoloniaux » à Cuba.",
+     "La Chine a demandé aux États-Unis de « cesser immédiatement » leurs opérations militaires.",
+     "Le président français Emmanuel Macron a appelé à la retenue, une réaction jugée insuffisante par des députés de gauche."
+    ],
+    "reunis": "d865f8b93f23",
     "climat_ia": true
    },
    {
@@ -6366,6 +6398,11 @@
      "force": 1,
      "importance": 24
     },
+    "points": [
+     "Le gel des tarifs est la deuxième année consécutive sans hausse liée à l'inflation, selon le ministère des Transports.",
+     "La SNCF ne répercutera pas la hausse de l'inflation estimée à 1,9 % sur ces lignes."
+    ],
+    "reunis": "6c3ff99b1670",
     "climat_ia": true
    },
    {
@@ -6569,23 +6606,20 @@
     "importance": "normale",
     "une": false,
     "titre_fr": "Un documentaire filme Elizabeth Holmes chez elle avant son incarcération",
-    "en_clair": "Les réalisateurs Nathan Fielder et Lance Oppenheim ont filmé le quotidien de l'ex-patronne de Theranos chez elle, avant son départ pour la prison.",
+    "en_clair": "Les réalisateurs Nathan Fielder et Lance Oppenheim ont filmé le quotidien de l'ex-patronne de Theranos chez elle, avant son départ pour la prison. Depuis sa condamnation, elle clame son innocence et multiplie les recours.",
     "titre_relu": "b7627aecc6",
     "zone": "international",
     "classe": 1,
     "classe_titre": "b35f28fcd1",
-    "climat": {
-     "sens": "on",
-     "facteur": "avis du modèle",
-     "force": 1,
-     "importance": 20
-    },
     "theme_v": 3,
     "theme": "Cinéma et séries",
     "theme_origine": "modele",
     "coherence": "ca7acef534a9",
     "titre_court": "Un documentaire filme Elizabeth Holmes avant la prison",
-    "climat_ia": true
+    "points": [
+     "Elle a été condamnée à onze ans de prison pour avoir escroqué ses investisseurs."
+    ],
+    "reunis": "04873794f352"
    },
    {
     "id": "finlande-la-russie-soup-onnee-d-une-nouvelle-violation-de-l-",
@@ -6658,6 +6692,8 @@
     "theme": "Ukraine et Russie",
     "theme_origine": "modele",
     "coherence": "26a81ca48a5e",
+    "points": [],
+    "reunis": "0b5e6e4241b5",
     "climat_ia": true
    },
    {
@@ -7505,6 +7541,10 @@
      "importance": 20
     },
     "coherence": "d882a8813085",
+    "points": [
+     "Le Premier ministre britannique affirme que le Royaume-Uni mise sur la désescalade et la diplomatie et reste en contact avec les États-Unis et ses partenaires."
+    ],
+    "reunis": "fe2cda8bf711",
     "climat_ia": true
    },
    {
@@ -8475,6 +8515,8 @@
     ],
     "coherence": "fd1ed9533a78",
     "titre_court": "La Russie installe un radar qui surveille l'Europe",
+    "points": [],
+    "reunis": "9b6de63c1ccb",
     "climat_ia": true
    },
    {
@@ -8606,23 +8648,20 @@
     "importance": "normale",
     "une": false,
     "titre_fr": "Les douanes françaises alertent sur l'expansion des trafics d'animaux sauvages",
-    "en_clair": "Cent trente-neuf pays, dont la France, ont participé à la dixième édition de l'opération Thunder. Les douanes françaises disent avoir intensifié les contrôles.",
+    "en_clair": "Cent trente-neuf pays, dont la France, ont participé à la dixième édition de l'opération Thunder. Les douanes françaises disent avoir intensifié les contrôles et constatent une augmentation de ces trafics.",
     "titre_court": "Les douanes alertent sur l'expansion des trafics d'animaux sauvages",
     "titre_relu": "eb913c451f",
     "zone": "france",
     "classe": 1,
     "classe_titre": "6315cd78a7",
-    "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
-     "importance": 16
-    },
     "theme_v": 3,
     "theme": "",
     "theme_origine": "modele",
-    "coherence": "0015d9c6b6bc",
-    "climat_ia": true
+    "coherence": "4faf512eb7e8",
+    "points": [
+     "L'opération Thunder 2026 s'est déroulée du 14 septembre au 14 octobre, selon l'Organisation mondiale des douanes et Interpol."
+    ],
+    "reunis": "ea7666d99d4a"
    },
    {
     "id": "frappes-americaines-a-cuba-presidentielle-2027-le-8h30-franc",
@@ -9129,6 +9168,8 @@
     "theme": "Présidentielle 2027",
     "theme_origine": "modele",
     "coherence": "4dabe525a608",
+    "points": [],
+    "reunis": "ea3270e4601f",
     "climat_ia": true
    },
    {
@@ -9545,6 +9586,8 @@
     "liens_ecartes": [
      "https://www.liberation.fr/international/europe/guerre-en-ukraine-kyiv-frappee-par-des-missiles-russes-des-la-fin-de-la-treve-de-noel-20261226_DGOZ7T66SZFJHI77U4QTVSCRI4/"
     ],
+    "points": [],
+    "reunis": "e8014a3c04b1",
     "climat_ia": true
    },
    {
@@ -9633,6 +9676,10 @@
      "importance": 48
     },
     "titre_court": "Panne d'Amendes.gouv.fr : délai pour payer, pas pour contester",
+    "points": [
+     "La Direction générale des finances publiques accorde un délai de tolérance pour le paiement, mais sa durée n'est pas encore connue."
+    ],
+    "reunis": "5ec5f16bc1ae",
     "climat_ia": true
    },
    {
@@ -10191,10 +10238,10 @@
     "texte_du": "2026-12-29T08:07:09+00:00",
     "image": "https://s.rfi.fr/media/display/1ad3d2ae-02ea-11f2-9bf5-216aed18483f/w:1024/p:16x9/AP26360551906710.jpg",
     "image_source": "RFI",
-    "coherence": "3b9b5c37d222",
+    "coherence": "52bed2e8d211",
     "titre_fr": "Le bilan des morts à Gaza atteint 75 000 personnes, selon les autorités locales",
     "titre_court": "Gaza : le bilan atteint 75 000 morts selon les autorités",
-    "en_clair": "Plus de 1 800 Palestiniens ont été tués depuis le cessez-le-feu négocié en 2025. Des milliers d'autres corps restent ensevelis sous les décombres alors que les secours manquent de moyens.",
+    "en_clair": "Plus de 1 800 Palestiniens ont été tués depuis le cessez-le-feu de 2025, selon le ministère de la Santé contrôlé par le Hamas. Des milliers de corps restent ensevelis sous les décombres, et les opérations militaires israéliennes se poursuivent.",
     "theme": "Proche-Orient",
     "theme_origine": "modele",
     "titre_relu": "46e4fd6429",
@@ -10204,13 +10251,13 @@
     "importance": "haute",
     "une": false,
     "climat": {
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
+     "sens": "on",
+     "facteur": "cessez-le-feu",
      "importance": 68
     },
     "ancien_relu": "Le bilan des morts à Gaza atteint 75 000 personnes, selon le",
-    "climat_ia": true
+    "points": [],
+    "reunis": "133508229ae1"
    },
    {
     "id": "de-l-iran-a-cuba-les-interventions-militaires-de-donald-trum",
@@ -10370,10 +10417,10 @@
     "texte_du": "2026-12-29T12:31:56+01:00",
     "image": "https://www.franceinfo.fr/pictures/JBXyzY48kOab2fIvgRM9tWelqPQ/0x0:900x1600/fit-in/432x243/filters:upscale():fill(blur):format(jpg)/2026/12/29/6b3399acb62a5232133985.jpg",
     "image_source": "France Info",
-    "coherence": "0a431dccd10c",
+    "coherence": "c9af5bcc5277",
     "titre_fr": "L'ambassadrice de Cuba affirme que son pays n'a aucun armement offensif après les frappes de Donald Trump",
     "titre_court": "Cuba affirme n'avoir aucun armement offensif après les frappes",
-    "en_clair": "Pour justifier les frappes contre le port de La Havane, le président américain a publié des photos d'engins cubains. Plusieurs spécialistes doutent du danger réel représenté par cet arsenal.",
+    "en_clair": "Pour justifier les frappes contre le port de La Havane, le président américain a publié des photos d'engins cubains. Des experts doutent du danger réel de cet arsenal, et l'ambassadrice de Cuba nie tout armement offensif.",
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "titre_relu": "f90b7a631b",
@@ -10384,12 +10431,15 @@
     "une": false,
     "climat": {
      "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
+     "facteur": "frappe",
      "importance": 76
     },
     "ancien_relu": "L'ambassadrice de Cuba affirme que son pays n'a aucun armeme",
-    "climat_ia": true
+    "points": [
+     "Selon des experts, les drones cubains étaient petits, peu évolués et ne pouvaient pas atteindre le sol américain.",
+     "Certains cartels de drogue possèdent des drones plus sophistiqués que ceux de Cuba, selon des analystes."
+    ],
+    "reunis": "6279974c2b05"
    },
    {
     "id": "you-can-see-everything-qui-est-nathan-fielder-le-vrai-person",
@@ -10589,6 +10639,8 @@
      "force": 2,
      "importance": 20
     },
+    "points": [],
+    "reunis": "bd389f861e01",
     "climat_ia": true
    },
    {
@@ -12629,6 +12681,11 @@
     "titre_court": "Cadastre français : un vol de données fait craindre des arnaques",
     "image": "https://i.f1g.fr/media/cms/1200x630_crop/2026/12/28/5315285db1e537b36d608133a1a56367c9cc211ead0c42e2ae4cc6df70bae646.JPG",
     "image_source": "Le Figaro",
+    "points": [
+     "Le vol de données au registre foncier a eu lieu dans la nuit du 23 décembre, selon le ministère.",
+     "Des millions de propriétaires pourraient être concernés, d'après la presse, mais aucun chiffre officiel n'a été donné."
+    ],
+    "reunis": "dcaa71d85f73",
     "climat_ia": true
    },
    {
@@ -13058,6 +13115,12 @@
     "theme_origine": "modele",
     "titre_court": "Libéré sur erreur de procédure, un trafiquant présumé est recherché",
     "titre_a_revoir": "Le titre qualifie l'homme de \"baron présumé de la drogue\" et le titre court de \"trafiquant présumé\", mais les sources ne le présentent pas comme présumé : il est condamné à 12 ans de prison pour trafi",
+    "points": [
+     "Il est soupçonné d'être l'un des plus gros trafiquants de drogue de France.",
+     "Sa libération sous bracelet électronique a eu lieu neuf jours avant sa disparition.",
+     "Il a été condamné pour trafic de stupéfiants en récidive."
+    ],
+    "reunis": "240f425649c0",
     "climat_ia": true
    },
    {
@@ -13467,18 +13530,20 @@
     "theme_origine": "modele",
     "importance": "haute",
     "une": false,
-    "en_clair": "Miguel Díaz-Canel affirme que son pays ne représente aucune menace pour les États-Unis et qualifie les justifications américaines de « calomnieuses et fausses ». Des dirigeants internationaux condamnent les frappes.",
+    "en_clair": "Miguel Díaz-Canel affirme que son pays ne représente aucune menace pour les États-Unis et qualifie les justifications américaines de « calomnieuses et fausses ». Il assure vouloir éviter une escalade militaire tout en réservant le droit de se défendre.",
     "titre_court": "Cuba qualifie l'attaque américaine de totalement injustifiée",
-    "coherence": "11aded918fc3",
+    "coherence": "459c6095e402",
     "climat": {
      "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
+     "facteur": "attaque, escalade",
      "importance": 20
     },
     "image": "https://fotos.perfil.com/2026/12/28/trim/1140/641/president-miguel-diaz-canel-and-us-president-donald-trump-2381122.jpg",
     "image_source": "Buenos Aires Times",
-    "climat_ia": true
+    "points": [
+     "Selon le président cubain, l'île ne possède aucune arme offensive contre les États-Unis."
+    ],
+    "reunis": "4ced3a6eee90"
    },
    {
     "id": "la-nouvelle-serie-harry-potter-de-hbo-bat-un-record-d-audien",
@@ -13559,6 +13624,8 @@
     "theme": "Cinéma et séries",
     "theme_origine": "modele",
     "titre_court": "La série « Harry Potter » bat un record d'audience en trois jours",
+    "points": [],
+    "reunis": "98a513bc034c",
     "climat_ia": true
    },
    {
@@ -14527,6 +14594,10 @@
     "theme": "Présidentielle 2027",
     "theme_origine": "modele",
     "titre_court": "De Mélenchon à Le Pen, l'attaque américaine contre Cuba est condamnée",
+    "points": [
+     "Jean-Luc Mélenchon, candidat de La France insoumise, propose de déployer la marine française dans les Caraïbes."
+    ],
+    "reunis": "c9d02b2d15c7",
     "climat_ia": true
    },
    {
@@ -14838,6 +14909,10 @@
     ],
     "image": "https://lesscenarios.fr/assets/banque/donald-trump-3.jpg",
     "image_source": "The White House",
+    "points": [
+     "De nombreux représentants internationaux ont condamné l'offensive menée contre le port de La Havane."
+    ],
+    "reunis": "1e87b1aa26a9",
     "climat_ia": true
    },
    {
@@ -15784,6 +15859,11 @@
     "image": "https://asiatimes.com/wp-content/uploads/2026/12/Cuba-December-28-2026.jpg",
     "image_source": "Asia Times",
     "coherence": "32f3a9a06b2d",
+    "points": [
+     "Le rassemblement a eu lieu devant le restaurant Versailles, symbole de la communauté cubaine en exil.",
+     "Donald Trump s'est félicité d'avoir mené des attaques de précision ayant atteint leurs objectifs."
+    ],
+    "reunis": "98787abc3255",
     "climat_ia": true
    },
    {
@@ -15929,7 +16009,7 @@
     "image": "https://img.lemde.fr/2026/12/17/355/0/6500/3250/644/322/60/0/a0ef63d_ftp-1-jifnd6sdaniu-2026-12-17t173258z-1082358642-rc2t9pa4m613-rtrmadp-3-usa-trump-epstein.JPG",
     "image_source": "Le Monde",
     "titre_fr": "Après les frappes à Cuba, les démocrates comptent mettre la pression sur Trump au Congrès",
-    "en_clair": "Leur nouvelle majorité à la Chambre des représentants et au Sénat doit s'installer le 3 janvier. Elle semble décidée à brider les ambitions de la Maison Blanche.",
+    "en_clair": "Leur nouvelle majorité à la Chambre des représentants et au Sénat doit s'installer le 3 janvier. Elle semble décidée à brider les ambitions de la Maison Blanche, mais la menace cubaine est contestée faute de preuves.",
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "titre_relu": "eed058b641",
@@ -15940,13 +16020,16 @@
     "une": false,
     "climat": {
      "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
+     "facteur": "frappe",
      "importance": 56
     },
     "coherence": "91167a1781b3",
     "titre_court": "Frappes à Cuba : les démocrates comptent faire pression sur Trump",
-    "climat_ia": true
+    "points": [
+     "Le sénateur démocrate Cory Booker a qualifié l'offensive d'anticonstitutionnelle et irréfléchie.",
+     "Des experts indépendants doutent que Cuba représente un réel danger pour la sécurité américaine."
+    ],
+    "reunis": "fa9dab4e0cb5"
    },
    {
     "id": "paracetamol-made-in-france-les-premieres-bo-tes-arriveront-d",
@@ -16031,6 +16114,11 @@
     "titre_court": "Le paracétamol français arrivera en juillet sans coûter plus cher",
     "image": "https://i.f1g.fr/media/cms/1200x630_crop/2026/12/28/c1552f7f8d3508a4a021b1922189f84d0d7af83dec7a826faae759c7eb2b2c5d.JPG",
     "image_source": "Le Figaro",
+    "points": [
+     "L'accord va créer une trentaine d'emplois directs, selon le PDG de Seqens.",
+     "D'ici deux ans, la quasi-totalité du paracétamol vendu en France sera produite sur le territoire."
+    ],
+    "reunis": "3037e294f3ff",
     "climat_ia": true
    },
    {
@@ -16238,7 +16326,7 @@
     "note": 4,
     "texte_du": "2026-12-29T17:41:37+01:00",
     "titre_fr": "Des centaines de personnes manifestent à Paris contre les frappes américaines sur Cuba",
-    "en_clair": "Drapeaux cubains et partis de gauche ont rempli la place de la République lundi. La diaspora cubaine en France est, elle, partagée entre « soulagement » et rejet de l'« ingérence » de Donald Trump.",
+    "en_clair": "Drapeaux cubains et partis de gauche ont rempli la place de la République lundi. La diaspora cubaine en France est partagée entre peur pour ses proches et espoir de changement.",
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "titre_relu": "2febc5aee8",
@@ -16249,19 +16337,22 @@
     "une": false,
     "climat": {
      "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 2,
+     "facteur": "frappe",
      "importance": 56
     },
     "liens_ecartes": [
      "https://www.france24.com/fr/am%C3%A9riques/20261228-pas-vraiment-surprise-t%C3%A9moignage-images-cuba-apr%C3%A8s-frappes-am%C3%A9ricaines"
     ],
-    "coherence": "2651a2faeae7",
+    "coherence": "e16fa3ea30c0",
     "ancien_relu": "À Paris, des centaines de personnes manifestent pour Cuba ap",
     "image": "https://i.f1g.fr/media/cms/3000x1687_crop/2026/12/29/f9de5ae49292f0867a4761d08cc7d94a5af52a3a76d311234cd032fb2101aacc.jpg",
     "image_source": "Le Figaro",
     "titre_court": "Des centaines de personnes manifestent à Paris pour soutenir Cuba",
-    "climat_ia": true
+    "points": [
+     "Le rassemblement a été appelé par La France insoumise et le Parti communiste français.",
+     "Élus et militants ont aussi critiqué la retenue d'Emmanuel Macron."
+    ],
+    "reunis": "312f97cfe421"
    },
    {
     "id": "did-china-s-mineral-dominance-play-a-role-in-trump-s-cuba-st",
@@ -17411,24 +17502,26 @@
     "importance": "haute",
     "une": false,
     "titre_fr": "Par crainte de tirs de missiles, les avions de ligne n'ont plus le droit de survoler Cuba",
-    "en_clair": "Les principales autorités aéronautiques mondiales ont pris cette décision lundi matin, après l'attaque américaine. Les perturbations de vols se propagent à travers les Amériques.",
+    "en_clair": "Les principales autorités aéronautiques mondiales ont pris cette décision lundi matin, après l'attaque américaine. Les perturbations de vols se propagent à travers les Amériques, s'ajoutant à de fortes intempéries qui bloquent déjà de nombreux voyageurs.",
     "titre_relu": "a8eef43ed5",
     "ancien_relu": "Les avions de ligne interdits de survoler Cuba après les fra",
     "zone": "international",
     "classe": 1,
     "classe_titre": "808919d92d",
-    "coherence": "75fa05b9d67f",
+    "coherence": "646fc48e485b",
     "climat": {
      "sens": "off",
-     "facteur": "avis du modèle",
-     "force": 3,
+     "facteur": "attaque, missile, bloque",
      "importance": 84
     },
     "theme_v": 3,
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
     "titre_court": "Les avions de ligne ne peuvent plus survoler Cuba, par peur des tirs",
-    "climat_ia": true
+    "points": [
+     "De nombreux voyageurs sont bloqués, notamment à Miami et à Cuba."
+    ],
+    "reunis": "7ea86dd71e9e"
    },
    {
     "id": "argentina-says-it-supports-cubans-freedom-and-trump-strikes",
@@ -17689,6 +17782,11 @@
     "theme_v": 3,
     "theme": "Trump et États-Unis",
     "theme_origine": "modele",
+    "points": [
+     "La communauté internationale réclame une explication de Washington.",
+     "Le ministre cubain des Affaires étrangères affirme que les dirigeants ne quitteront pas l'île."
+    ],
+    "reunis": "aa27cb964da8",
     "climat_ia": true
    },
    {
