@@ -17,6 +17,10 @@ on:
         description: "Fabriquer et envoyer dans la foulée"
         type: boolean
         default: false
+      dossier:
+        description: "Vidéo déjà faite, rangée dans le dépôt (dossier contenant reel.mp4 et reel.json) : elle est envoyée telle quelle"
+        type: string
+        default: ''
       heure:
         description: "Heure de publication, heure de Paris (HH:MM)"
         type: string
@@ -42,7 +46,7 @@ jobs:
           python-version: '3.12'
 
       - name: Fabriquer la vidéo
-        if: inputs.fabrique == ''
+        if: inputs.fabrique == '' && inputs.dossier == ''
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}      # contrôle des photos (titre ou logo d'un média posé dessus)
         run: |
@@ -51,7 +55,7 @@ jobs:
           command -v ffmpeg || sudo apt-get install -y ffmpeg
           python3 scripts/social/generate_meteo_reel.py reel
       - uses: actions/upload-artifact@v4
-        if: inputs.fabrique == ''
+        if: inputs.fabrique == '' && inputs.dossier == ''
         with:
           name: reel
           path: reel
@@ -65,15 +69,16 @@ jobs:
           run-id: ${{ inputs.fabrique }}
           github-token: ${{ github.token }}
       - name: Envoyer à Buffer
-        if: inputs.fabrique != '' || inputs.envoi_direct
+        if: inputs.fabrique != '' || inputs.dossier != '' || inputs.envoi_direct
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           HEURE: ${{ inputs.heure }}
+          DOSSIER: ${{ inputs.dossier || 'reel' }}
         run: |
           git config user.name "scenario-topics-bot"
           git config user.email "actions@users.noreply.github.com"
           code=0
-          python3 scripts/social/envoi_buffer.py --reel reel --heure "$HEURE" || code=$?
+          python3 scripts/social/envoi_buffer.py --reel "$DOSSIER" --heure "$HEURE" || code=$?
           cp data/buffer.json /tmp/buffer.json
           for attempt in 1 2 3; do
             git fetch origin main && git reset --hard origin/main

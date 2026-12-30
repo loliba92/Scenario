@@ -421,7 +421,8 @@ def envoyer_reel(etat: dict, dossier: Path, heure: str, buffer, maintenant: dt.d
         raise RuntimeError("trop tard pour aujourd'hui")
     quand = prevu.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     org, canaux = buffer.canaux()
-    note = etat.setdefault("envois", {}).get(f"reel-{fiche['jour']}") or {"quand": quand, "reseaux": {}}
+    cle = f"reel-{fiche.get('id') or fiche['jour']}"          # « id » : une vidéo à part, en plus du Reel météo du soir
+    note = etat.setdefault("envois", {}).get(cle) or {"quand": quand, "reseaux": {}}
     manquants = [r for r in RESEAUX_REEL if note["reseaux"].get(r) in (None, "retirée")]          # retiré puis redemandé : il repart
     if not manquants:
         return 0
@@ -432,7 +433,7 @@ def envoyer_reel(etat: dict, dossier: Path, heure: str, buffer, maintenant: dt.d
         for essai in range(4):
             try:
                 note["reseaux"][r] = buffer.programmer(canaux[r], r, f"{couper(fiche['texte'], LIMITES[r] - len(fin) - 2)}\n\n{fin}", [video], quand, reel=True)
-                etat["envois"][f"reel-{fiche['jour']}"] = note
+                etat["envois"][cle] = note
                 break
             except RuntimeError as err:          # refus explicite de Buffer (vidéo encore en préparation…) : rien n'est créé, on retente
                 if essai == 3:
