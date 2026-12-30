@@ -106,11 +106,10 @@ class Automatique(unittest.TestCase):
             "id": "abc", "titre": "SpaceX bride Starlink", "date": "2026-12-24", "importance_note": 5, "domaine_slug": "tech",
             "source": "A, B, C", "liens": ["https://a.fr/1", "https://b.fr/1", "https://c.fr/1"]}]), encoding="utf-8")
 
-    def lancer(self, actif=True, quand=QUAND, **remplacements):
-        self.reglage.write_text(json.dumps({"actif": actif}), encoding="utf-8")
+    def lancer(self, actif=True, quand=QUAND, reglage=None, **remplacements):
+        self.reglage.write_text(json.dumps({"actif": actif, **(reglage or {})}), encoding="utf-8")
         defauts = {"REGLAGE": self.reglage, "ACTUALITES": self.racine / "actualites.json", "choisir": lambda liste, *_: liste[0],
-                   "lire_sources": lambda liens: [{"url": u, "texte": "t"} for u in liens], "produire": lambda *_: {"statut": "refusé", "motif": "essai"},
-                   "depense_du_jour": lambda *_: 0.3}
+                   "lire_sources": lambda liens: [{"url": u, "texte": "t"} for u in liens], "produire": lambda *_: {"statut": "refusé", "motif": "essai"}}
         with mock.patch.multiple(d, **{**defauts, **remplacements}), mock.patch.object(p, "index", lambda *_: []):
             texte = d.automatique("k", quand)
         return texte, json.loads(self.reglage.read_text(encoding="utf-8"))
@@ -135,7 +134,7 @@ class Automatique(unittest.TestCase):
         self.reglage.write_text('{"actif": true}', encoding="utf-8")
         with mock.patch.multiple(d, REGLAGE=self.reglage, ACTUALITES=self.racine / "actualites.json", choisir=lambda liste, *_: liste[0],
                                  classer=lambda liste, *_: liste[::-1], lire_sources=lambda liens: [{"url": u, "texte": "t"} for u in liens],
-                                 depense_du_jour=lambda *_: 0.3, produire=lambda s, *_: essais.append(s["id"]) or {"statut": "refusé", "motif": "x"}), \
+                                 produire=lambda s, *_: essais.append(s["id"]) or {"statut": "refusé", "motif": "x"}), \
                 mock.patch.object(p, "index", lambda *_: []):
             for _ in range(3):
                 dernier = d.automatique("k", QUAND)
@@ -159,10 +158,12 @@ class Automatique(unittest.TestCase):
             self.assertEqual(d.classer(liste, "k", []), liste)
 
     def test_budget_du_jour(self):
-        for depense, attendu in ((1.2, "1.20 $ déjà dépensés"), (None, "dépense du jour inconnue")):
-            texte, reglage = self.lancer(depense_du_jour=lambda *_, x=depense: x)
-            self.assertIn(attendu, texte)
-            self.assertNotIn("dernier_essai", reglage)
+        texte, reglage = self.lancer(reglage={"dernier_essai": "2026-12-24", "cout": 0.2})
+        self.assertIn("0.20 $ déjà dépensés", texte)
+        payer = lambda s, cle, sources, couts: couts.append({"cout": 0.08}) or {"statut": "refusé", "motif": "x"}
+        texte, reglage = self.lancer(reglage={"dernier_essai": "2026-12-23", "cout": 0.2}, produire=payer)      # la veille ne compte pas
+        self.assertEqual((texte.count("refusé"), reglage["cout"]), (1, 0.08))
+        self.assertEqual(self.lancer(reglage={"dernier_essai": "2026-12-24", "cout": 0.05}, produire=payer)[1]["cout"], 0.13)      # la journée s'additionne
 
     def test_une_panne_est_notee(self):
         def panne(*_):

@@ -45,7 +45,8 @@ ACTUALITES = ROOT / "data" / "actualites.json"
 REGLAGE = ROOT / "data" / "decryptage.json"      # {"actif": true} : l'interrupteur de la publication automatique
 APERCUS = ROOT / "editorial-previews"
 HEURE_MIN = 11                                 # pas avant 11 h (Paris) : le passage de 13 h a plus de sources du jour
-DEPENSE_MAX = 0.80                               # $ déjà dépensés dans la journée, toutes tâches confondues : au-delà, pas d'article (budget : 1 € par jour)
+DEPENSE_MAX = 0.15                               # $ par jour pour le décryptage seul (faits et vérification, environ 0,08 $ ; Claude écrit sur le forfait).
+                                               # Les autres tâches ne comptent plus : elles l'avaient bloqué le 30 décembre 2026 (remarque du propriétaire)
 SUJETS_PAR_PASSAGE = 2                         # essais au plus à chaque passage (un seul article publié par jour), pour borner le coût
 SUJETS_PAR_JOUR = 4                            # après un refus, les passages suivants de la journée essaient d'autres sujets
 SPECULATION = re.compile(r"\b(?:pourrai(?:t|ent)|devrai(?:t|ent)|risque(?:nt)? de|laisse présager|interroge(?:nt)? sur|reste à savoir)\b", re.I)
@@ -638,16 +639,6 @@ def assez_de_medias(sources: list[dict]) -> bool:
     return len({media(s["url"]) for s in sources}) >= MEDIAS_MIN
 
 
-def depense_du_jour(cle: str) -> float | None:
-    """Ce que la clé OpenRouter a déjà dépensé aujourd'hui (jour UTC), toutes tâches confondues. None si le service ne répond pas."""
-    try:
-        req = Request("https://openrouter.ai/api/v1/key", headers={"Authorization": f"Bearer {cle}"})
-        with urlopen(req, timeout=15) as rep:
-            return float(json.load(rep)["data"]["usage_daily"])
-    except (OSError, ValueError, KeyError, TypeError):
-        return None
-
-
 def automatique(cle: str, maintenant: dt.datetime | None = None) -> str:
     """Un article par jour au plus, publié seulement s'il passe tous les contrôles. Renvoie ce qui s'est passé et le note dans REGLAGE."""
     maintenant = maintenant or dt.datetime.now(publication.PARIS)
@@ -667,11 +658,12 @@ def automatique(cle: str, maintenant: dt.datetime | None = None) -> str:
     demain = maintenant.date() + dt.timedelta(days=1)
     if os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") and maintenant.hour < HEURE_LIMITE and not (APERCUS / f"{demain.isoformat()}.content.json").exists():
         return "l'édition de demain passe d'abord : décryptage au prochain passage"
-    depense = depense_du_jour(cle)
-    if depense is None or depense > DEPENSE_MAX:      # dépense inconnue : on s'abstient aussi ; le passage suivant réessaiera
-        return "pas d'article : " + ("dépense du jour inconnue" if depense is None else f"{depense:.2f} $ déjà dépensés aujourd'hui (limite {DEPENSE_MAX:.2f} $)")
+    avant = float(reglage.get("cout") or 0) if reglage.get("dernier_essai") == jour else 0.0
+    if avant >= DEPENSE_MAX:
+        return f"pas d'article : {avant:.2f} $ déjà dépensés aujourd'hui pour le décryptage (limite {DEPENSE_MAX:.2f} $)"
     items = json.loads(ACTUALITES.read_text(encoding="utf-8"))
     bilan, erreurs, couts = [], [], []
+    depense = lambda: avant + sum(float(c.get("cout") or 0) for c in couts)
     ecartes = publies + [{"sujet": x["id"], "sujet_titre": x["titre"]} for x in tentes]
     liste = classer([x for x in candidats(items, set(), jour) if not deja_traite(x, ecartes)], cle, couts,
                     [p["titre"] for p in publies if p.get("titre") and p.get("jour", "") >= (dt.date.fromisoformat(jour) - dt.timedelta(days=7)).isoformat()])
@@ -698,13 +690,13 @@ def automatique(cle: str, maintenant: dt.datetime | None = None) -> str:
             if fiche["statut"] == "brouillon":
                 bilan.append(f"publié : {publication.publier(fiche, sujet)['chemin']}")
                 break
-            if (depense_du_jour(cle) or 0) > DEPENSE_MAX:
+            if depense() >= DEPENSE_MAX:
                 lisibles = []
             bilan.append(f"refusé ({fiche.get('motif')}) : {sujet['titre']}")
         except Exception as err:  # noqa: BLE001 — une panne sur un sujet n'empêche pas d'essayer l'autre
             erreurs.append(f"{type(err).__name__} : {err}"[:160])
     reglage.update(dernier_essai=jour, tentes=tentes, bilan=bilan or ([] if erreurs else ["aucun sujet recoupable"]), erreurs=erreurs,
-                   cout=round(sum(float(c.get("cout") or 0) for c in couts), 4))
+                   cout=round(depense(), 4))
     REGLAGE.write_text(json.dumps(reglage, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return " | ".join(reglage["bilan"] + erreurs)
 

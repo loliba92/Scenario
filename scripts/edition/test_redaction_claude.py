@@ -76,14 +76,13 @@ class T(unittest.TestCase):
         import tempfile
         import decryptage as d
         with tempfile.TemporaryDirectory() as t, mock.patch.dict("os.environ", {"CLAUDE_CODE_OAUTH_TOKEN": "x"}), mock.patch.object(d, "APERCUS", Path(t)), \
-                mock.patch.object(d, "REGLAGE", Path(t) / "r.json"), mock.patch.object(d.publication, "index", return_value=[]), \
-                mock.patch.object(d, "depense_du_jour", return_value=None):
-            (Path(t) / "r.json").write_text('{"actif": true}')
+                mock.patch.object(d, "REGLAGE", Path(t) / "r.json"), mock.patch.object(d.publication, "index", return_value=[]):
+            (Path(t) / "r.json").write_text('{"actif": true, "dernier_essai": "2026-12-29", "cout": 9}')
             quand = dt.datetime(2026, 12, 29, 13, 5, tzinfo=d.publication.PARIS)
             self.assertIn("passe d'abord", d.automatique("k", quand))
-            self.assertIn("dépense", d.automatique("k", quand.replace(hour=18)))
+            self.assertIn("dépensés", d.automatique("k", quand.replace(hour=18)))
             (Path(t) / "2026-12-30.content.json").write_text("{}")
-            self.assertIn("dépense", d.automatique("k", quand))
+            self.assertIn("dépensés", d.automatique("k", quand))
 
 
 if __name__ == "__main__":

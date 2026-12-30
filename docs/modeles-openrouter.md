@@ -37,8 +37,8 @@ Appelé par `hot-topics.yml` : un article par jour au plus, au premier passage a
 | Rédaction (premier jet et une correction) | Claude, sur le forfait du propriétaire (`redaction_claude.py`) | sa décision du 29 décembre 2026 ; après l'édition de demain, et s'il reste assez du forfait |
 | Confirmation et vérification des faits, seconde relecture, rédaction de secours | `google/gemini-3.7-flash` | rédaction choisie par le propriétaire le 24 décembre 2026, après comparaison |
 
-Budget du propriétaire : **moins de 50 centimes par jour, toutes tâches confondues** (29 décembre 2026 ; 1 € auparavant). `DEPENSE_MAX = 0.80` : au-delà de 0,80 $ déjà dépensés dans
-la journée (compteur d'OpenRouter), aucun article n'est écrit. Coût mesuré d'un article : environ 0,12 $ avant réduction des textes lus à
+Budget du propriétaire : **moins de 50 centimes par jour, toutes tâches confondues** (29 décembre 2026 ; 1 € auparavant). `DEPENSE_MAX = 0.15` : le décryptage
+a sa propre limite, 0,15 $ par jour ; les dépenses des autres tâches ne le bloquent plus (30 décembre 2026). Coût mesuré d'un article : environ 0,12 $ avant réduction des textes lus à
 8 000 signes ; un seul article par jour. Tâches automatiques hors décryptage, le 23 décembre 2026 : environ 0,47 $.
 
 ## Les workflows et leur modèle par défaut
@@ -311,7 +311,7 @@ Même affaire (`alimenter_depuis_flux.juge_affaire`) : `deepseek/deepseek-v4-fla
 
 Mesure dans les journaux, tâches automatiques et relances : 0,71 $ le 27 décembre, 0,79 $ le 28 (dont 0,09 $ d'essai), 0,59 $ le 29 à 15 h 15.
 Premier poste : la relecture de L'actualité par Gemini, 0,26 à 0,36 $ par jour ; DeepSeek sur les mêmes passages : 0,14 à 0,17 $.
-`DEPENSE_MAX` (décryptage) reste à 0,80 $ tant que les économies ne sont pas décidées : à 0,50 $, le décryptage ne serait presque jamais écrit.
+`DEPENSE_MAX` : depuis le 30 décembre 2026, 0,15 $ par jour pour le décryptage seul ; les dépenses des autres tâches ne le bloquent plus.
 
 Première économie décidée le même jour : les titres de note 3 et plus sont écrits par Claude sur le forfait, Gemini en secours quand la réserve du
 propriétaire est atteinte (`relecture_edition.peut_relire`). Essai de Haiku sur dix nouvelles des 28 et 29 décembre : aucun fait inventé, meilleur que Gemini 5 fois,
