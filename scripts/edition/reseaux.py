@@ -854,7 +854,7 @@ def ajouter_meteo(etat: dict, quand: dt.datetime, creneau: str | None) -> Path |
         return None
     urls = [f"{diff.SITE}assets/social/meteo/{f.name}" for f in images]
     CARROUSEL_JSON.write_text(json.dumps({
-        "date": jour, "legende": f"{meteo['titre']}\n\n{meteo['texte']}\n\nLien en bio\u00a0: lesscenarios.fr", "titres": meteo["titres"],
+        "date": jour, "legende": f"{meteo['titre']}\n\n{meteo['texte']}\n\nLien en bio\u00a0: lesscenarios.fr", "titres": meteo["titres"], "ids": meteo.get("ids", []),
         "files": [{"media_type": "IMAGE", "image_url": u} for u in urls], "photos": [{"url": u, "type": "url"} for u in urls],
     }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     fichier = DOSSIER / f"{jour}-meteo.jpg"

@@ -39,13 +39,13 @@ CARTES = 5
 
 def nouvelles(items: dict, jour: str, chemin: Path | None = None) -> list[tuple[dict, dict]]:
     """Les nouvelles du carrousel de ce soir, et elles seules : Instagram, Facebook et Threads racontent la même soirée (propriétaire,
-    30 décembre 2026). France et monde en alternance, la plus importante de chaque côté d'abord ; la plus forte des deux ouvre la vidéo."""
+    30 décembre 2026). France et monde en alternance, la plus importante de chaque côté d'abord ; la plus forte des deux ouvre la vidéo.
+    Retrouvées par leur identifiant : un titre peut être réécrit entre les deux."""
     fiche = json.loads((chemin or reseaux.CARROUSEL_JSON).read_text(encoding="utf-8"))
     if fiche["date"] != jour:
         return []
-    par_titre = {climat.titre_lisible(it): it for it in items.values()}
     note = lambda it: -(it.get("note") or 0)
-    liste = sorted((par_titre[t] for t in fiche["titres"] if t in par_titre), key=note)
+    liste = sorted((items[i] for i in fiche.get("ids", []) if i in items), key=note)
     zones = sorted(([it for it in liste if (it.get("zone") == "france") == france] for france in (True, False)), key=lambda z: note(z[0]) if z else 0)
     return [({"nom": it.get("zone")}, {"id": it["id"], "titre": climat.titre_lisible(it), "sens": it["climat"]["sens"], "source": it.get("image_source") or ""})
             for paire in zip_longest(*zones) for it in paire if it]
@@ -86,7 +86,7 @@ h3{font:800 112px/1 Archivo;font-stretch:78%;letter-spacing:-1px;word-spacing:.0
 SCRIPT = """const S=[...document.querySelectorAll('section')],Q=x=>document.getElementById(x);
 const z=x=>Math.max(0,Math.min(1,x)),o=x=>1-Math.pow(1-z(x),3),boum=x=>{x=z(x)-1;return 1+5*x*x*x+4*x*x};      // dépasse la taille finale, puis revient : l'image saute vers nous
 function E(s,q,t,d){s.querySelectorAll(q).forEach(e=>{const p=o((t-d)/.18);e.style.opacity=p;e.style.transform=`translateY(${(1-p)*60}px)`})}
-function R(t){const n=T.length-1,u0=boum((t-B*O)/(B*1.1)),k=.74+.26*u0,b=t/B+1e-6,coup=Math.pow(1-b%1,2)*(b%P<1||b>=O&&b<O+1?.2:.12);      // la photo saute à chaque kick, plus fort quand l'image change
+function R(t){const n=T.length-1,u0=boum((t-B*O)/(B*1.1)),k=.74+.26*u0,b=t/B+1e-6,f=b%1,kick=Math.floor(b)+(f>.8),vague=(1+Math.cos(Math.PI*(f>.8?(1-f)/.2:f/.8)))/2,coup=vague*(kick%P==0||kick==O?.08:.04);      // la photo respire à chaque kick, un peu plus quand l'image change ; montée douce, jamais un saut : elle scintillait (propriétaire, 30 décembre 2026)
 
 Q('ouv').style.opacity=1-z(u0*2.5);const d=(t-B*2.6)/(B*1.5);Q('doigt').style.opacity=Math.max(0,Math.sin(Math.PI*z(d)));Q('doigt').style.transform=`scale(${.7+.7*o(d)})`;
 S.forEach((s,i)=>{const u=t-T[i];s.style.visibility=u<-1e-6||t>T[i+1]+.3?'hidden':'visible';if(u<-1e-6)return;
