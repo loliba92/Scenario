@@ -61,6 +61,12 @@ def recadrer(im, rapport: float, point: tuple[int, int], cy: float = .42):
     return im.crop(boite), boite
 
 
+def noir_et_blanc(im) -> bool:
+    """Presque aucune couleur : au milieu des autres photos du site, elle ferait vieille archive."""
+    couleurs = sorted(im.convert("HSV").resize((80, 60)).getchannel("S").tobytes())
+    return couleurs[len(couleurs) * 9 // 10] < 20
+
+
 def defaut_de_qualite(fichier: Path) -> str:
     """Pourquoi cette photo serait laide sur le site (trop petite, floue, sombre, tête coupée ou collée au bord), ou « »."""
     from PIL import Image
@@ -72,6 +78,8 @@ def defaut_de_qualite(fichier: Path) -> str:
         return "trop sombre"
     with Image.open(fichier) as f:
         im = f.convert("RGB")
+    if noir_et_blanc(im):
+        return "noir et blanc"
     tete, point = point_focal.tete_et_visage(im), point_focal.point_auto(im)
     for rapport in CADRES:
         _, (x1, y1, x2, y2) = recadrer(im, rapport, point)
