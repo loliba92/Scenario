@@ -2754,7 +2754,8 @@ def place_france(ordre: list[dict], jour: str | None) -> list[dict]:
 
 MEME_AFFAIRE_MAX = 2             # sur les cinq cartes de l'accueil
 # Présents dans des nouvelles sans rapport entre elles : ils ne désignent pas une affaire.
-NOMS_COURANTS = {"etat", "unis", "trum", "dona", "amer", "wash", "fran", "pari", "euro", "macr", "emma", "mais", "blan", "prem", "mini", "pres", "gouv", "asse", "nati", "sena"}
+NOMS_COURANTS = {"etat", "unis", "trum", "dona", "amer", "wash", "fran", "pari", "euro", "macr", "emma", "mais", "blan", "prem", "mini", "pres", "gouv", "asse", "nati", "sena",
+                 "frap", "atta", "bomb", "guer", "mort", "apre", "avan", "plus", "moin", "deux", "troi", "quat", "cinq", "face", "selo", "acco"}      # souvent en début de titre
 
 
 def _noms(it: dict) -> tuple[set[str], set[str]]:
@@ -2764,16 +2765,35 @@ def _noms(it: dict) -> tuple[set[str], set[str]]:
     return {debut(m) for m in mots if m[0].isupper()} - NOMS_COURANTS, {debut(m) for m in mots}
 
 
+def _affaire_complete(it: dict, tete: list[dict]) -> bool:
+    """La tête compte déjà deux cartes sur la même affaire que celle-ci."""
+    noms, mots = _noms(it)
+    return any(sum(n in _noms(x)[1] for x in tete) >= MEME_AFFAIRE_MAX for n in noms | mots & set().union(*(_noms(x)[0] for x in tete)))
+
+
+def varier_fil(liste: list[dict]) -> list[dict]:
+    """La même règle pour les nouvelles visibles d'une journée de L'actualité (30 décembre 2026 : six sur dix parlaient de Cuba). Celles en trop
+    ne disparaissent pas : elles suivent, sous « Voir les autres nouvelles », si une nouvelle assez importante peut prendre leur place."""
+    tete, en_trop = [], []
+    for k, it in enumerate(liste):
+        if len(tete) == FIL_PAS:
+            break
+        if _affaire_complete(it, tete):
+            en_trop.append(it)
+        elif k < FIL_PAS or (it.get("note") or 0) >= NOTE_FRANCE:
+            tete.append(it)
+    tete += en_trop[:FIL_PAS - len(tete)]
+    ids = {it["id"] for it in tete}
+    return tete + [it for it in liste if it["id"] not in ids]
+
+
 def varier(ordre: list[dict], jour: str | None) -> list[dict]:
     """Pas plus de deux cartes sur la même affaire parmi les cinq de l'accueil (29 décembre 2026 : quatre cartes sur Cuba, sous un scénario sur Cuba).
     La troisième passe derrière, seulement si une autre nouvelle du jour assez importante (NOTE_FRANCE) peut prendre sa place."""
     tete, reportees, reste = [], [], list(ordre)
     while reste and len(tete) < PLACE_FRANCE:
         it = reste.pop(0)
-        noms, mots = _noms(it)
-        trop = any(sum(n in _noms(x)[1] for x in tete) >= MEME_AFFAIRE_MAX for n in noms) or any(
-            sum(n in _noms(x)[1] for x in tete) >= MEME_AFFAIRE_MAX for n in mots & set().union(*(_noms(x)[0] for x in tete)))
-        if trop:
+        if _affaire_complete(it, tete):
             reportees.append(it)
         elif reportees and not (date_de(it) == jour and (it.get("note") or 0) >= NOTE_FRANCE):
             reste.insert(0, it)
@@ -2814,7 +2834,9 @@ def semaine_affichee(donnees: dict) -> tuple[list[dict], set[str], set[str]]:
         par_jour.setdefault(date_de(it) or donnees["genere_le"], []).append(it)
     uniques = {it["id"] for items in par_jour.values() for it in sans_repetition(items)}
     redites = {it["id"] for it in ordre} - uniques
-    return sorted(ordre, key=lambda it: it["id"] in redites), {it["id"] for it in tete}, redites
+    ordre = sorted(ordre, key=lambda it: it["id"] in redites)
+    files = {j: iter(varier_fil([it for it in ordre if (date_de(it) or donnees["genere_le"]) == j])) for j in par_jour}
+    return [next(files[date_de(it) or donnees["genere_le"]]) for it in ordre], {it["id"] for it in tete}, redites
 
 
 def de_la_semaine(donnees: dict, nb: int = NB_TOP, exclure: set | None = None) -> list[dict]:
