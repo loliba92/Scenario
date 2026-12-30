@@ -93,12 +93,12 @@ def etiquette(texte: str, suite: str = "") -> str:
 BASE = f""":root{{--papier:{PAPIER};--encre:{ENCRE};--gris:{GRIS};--fin:{FILET};--ocre:{OCRE};--trait:{TRAIT}}}
 *{{box-sizing:border-box;margin:0;padding:0}}body{{overflow:hidden;position:relative;background:var(--papier);color:var(--encre);font-family:Archivo,sans-serif}}
 .nb{{white-space:nowrap}}.photo img{{position:absolute;max-width:none}}.photo{{position:relative;flex:1 1 0;min-height:0;overflow:hidden}}.corps{{flex:none;padding:32px 64px 0;display:flex;flex-direction:column;gap:18px}}
-.pied{{flex:none;margin:26px 64px 0;height:126px;border-top:2px solid var(--fin);display:flex;align-items:center;gap:28px;font:600 32px Archivo;color:var(--gris);white-space:nowrap}}
-.pied strong{{margin-left:auto;font:700 80px/1 Fraunces;color:var(--encre);padding-bottom:8px}}.pied b{{color:var(--ocre)}}.fl{{width:72px;height:72px;border-radius:50%;background:var(--trait);display:grid;place-items:center}}
+.pied{{flex:none;margin:24px 64px 0;height:88px;border-top:2px solid var(--fin);display:flex;align-items:center;gap:22px;font:600 28px Archivo;color:var(--gris);white-space:nowrap}}
+.pied strong{{margin-left:auto;font:700 52px/1 Fraunces;color:var(--encre);padding-bottom:5px}}.pied b{{color:var(--ocre)}}.fl{{width:58px;height:58px;border-radius:50%;background:var(--trait);display:grid;place-items:center}}
 .fil{{position:relative;flex:none;height:10px;background:var(--encre)}}.fil i{{position:absolute;left:0;top:0;bottom:0;background:var(--trait)}}
 .tag{{display:flex;align-items:center;gap:32px;font:700 38px/1.2 Archivo;color:var(--ocre)}}.tps{{display:flex;align-items:center;gap:12px;font-weight:600;color:var(--gris)}}
 svg{{flex:none}}.tps svg{{width:58px;height:58px;color:var(--encre)}}
-h1{{font:800 98px/1.01 Archivo;font-stretch:78%;letter-spacing:-1px;word-spacing:.05em;text-wrap:balance}}.res{{font:450 42px/1.34 Archivo;color:#2f2f2f;text-wrap:pretty}}"""
+h1{{font:800 94px/1.01 Archivo;font-stretch:78%;letter-spacing:-1px;word-spacing:.05em;text-wrap:balance}}.res{{font:450 52px/1.28 Archivo;color:#2f2f2f;text-wrap:pretty}}"""
 
 IMAGE = """body{width:1080px;height:1350px;display:flex;flex-direction:column}
 .rep{font:800 176px/1 Archivo;font-stretch:78%;letter-spacing:-5px;color:var(--ocre)}.court h1{font-size:72px}
@@ -108,11 +108,11 @@ IMAGE = """body{width:1080px;height:1350px;display:flex;flex-direction:column}
 .notes{display:flex;border-top:2px solid var(--fin);margin-top:6px}.notes div{flex:1;display:flex;align-items:center;gap:16px;padding-top:20px;font:600 38px Archivo}.notes div+div{border-left:2px solid var(--fin);padding-left:32px}
 .notes strong{font:800 88px/1 Archivo;font-stretch:78%}.notes small{font:600 34px Archivo;color:var(--gris)}.notes svg{width:74px;height:74px}"""
 
-FLECHE = '<span class="fl"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>'
+FLECHE = '<span class="fl"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>'
 
 # Le texte se resserre tant que la photo n'a pas sa hauteur minimale ; puis la photo se cale sur le visage ou le sujet, jamais au hasard.
 AJUSTER = """() => { const taille = x => parseFloat(getComputedStyle(x).fontSize);
-  document.querySelectorAll('.photo').forEach(p => { const q = s => p.parentElement.querySelector(s), t = [['h1', 60], ['h3', 70], ['.res', 39]].map(([s, m]) => [q(s), m]).filter(x => x[0]);
+  document.querySelectorAll('.photo').forEach(p => { const q = s => p.parentElement.querySelector(s), t = [['h1', 60], ['h3', 70], ['.res', +p.dataset.res || 46]].map(([s, m]) => [q(s), m]).filter(x => x[0]);
     const i = q('.photo img'), [, , tete, menton] = i.dataset.foyer.split(',').map(v => v / 100);
     const portrait = tete === undefined ? 0 : (menton - tete) * i.naturalHeight * p.offsetWidth / i.naturalWidth + 16;      // un gros plan demande plus de hauteur, pour garder la tête entière
     const mini = Math.max(+p.dataset.mini, Math.min(portrait, 720)); for (let k = 0; k < 60 && p.offsetHeight < mini; k++) t.forEach(([x, m]) => { if (taille(x) > m) x.style.fontSize = taille(x) - 1 + 'px'; }); });

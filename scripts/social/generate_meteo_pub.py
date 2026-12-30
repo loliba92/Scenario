@@ -254,7 +254,7 @@ def semaine(zones: list[dict]) -> str:
     aujourdhui = "".join(f'<div style="flex:1"><div style="font:800 112px/1 Archivo;font-stretch:78%">{climat.note(z["points"][-1][1])}<span style="font:600 36px Archivo;color:var(--gris)">/10</span></div>'
                          f'<div style="display:flex;align-items:center;gap:14px;font:600 32px Archivo;white-space:nowrap;margin-top:6px">'
                          f'<i style="flex:none;width:34px;height:10px;background:{teintes.get(c, c)}"></i>{nom}</div></div>' for z, (c, nom, _) in zip(zones, ondes.COURBES))
-    dessin = ondes.dessin(zones, hauteur=680, fond=charte.PAPIER)
+    dessin = ondes.dessin(zones, hauteur=725, fond=charte.PAPIER)
     for avant, apres in teintes.items():
         dessin = dessin.replace(avant, apres)
     return f'<div style="display:flex;margin-top:14px">{aujourdhui}</div><div style="margin:6px -64px 0">{dessin}</div>'
