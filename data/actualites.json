@@ -1,13 +1,13 @@
 [
  {
   "id": "israel-warned-trump-of-iran-drones-targeting-his-florida-hom",
-  "titre": "Israël a averti Trump que des drones iraniens ciblaient sa maison en Floride un an avant les frappes sur Cuba",
+  "titre": "Israël avait prévenu Trump d'une menace de drones iraniens visant sa maison en Floride",
   "titre_presse": "Israel warned Trump of Iran drones targeting his Florida home a year before Cuba strikes",
   "domaine": "Politique",
   "domaine_slug": "politique-institutions",
   "zone": "international",
   "date": "2026-12-30",
-  "resume": "",
+  "resume": "L'alerte israélienne date d'il y a un an, avant des frappes récentes à Cuba. Les renseignements américains n'ont pas confirmé la livraison de drones.",
   "source": "Channel NewsAsia, Foreign Policy, Hindustan Times",
   "liens": [
    "https://timesofindia.indiatimes.com/world/us/israeli-intel-behind-us-strikes-on-cuba-iran-drone-claims-put-mar-a-lago-on-radar/articleshow/137152426.cms",
@@ -44,17 +44,46 @@
   "date": "2026-12-30",
   "resume": "",
   "source": "Hindustan Times, The Economist",
-  "liens": [],
+  "liens": [
+   "https://www.economist.com/finance-and-economics/2026/12/29/will-the-stock-market-crash-at-last-in-2027",
+   "https://www.hindustantimes.com/world-news/us-news/will-the-stock-market-crash-at-last-in-2027-101798600744011.html"
+  ],
   "une": false,
-  "importance": "normale",
+  "importance": "haute",
   "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
-  "scenario_statut": "prevu",
-  "scenario_date": "2026-12-30",
+  "scenario_statut": "veille",
+  "scenario_date": null,
   "a_lire": [
    "https://www.economist.com/finance-and-economics/2026/12/29/will-the-stock-market-crash-at-last-in-2027",
    "https://www.hindustantimes.com/world-news/us-news/will-the-stock-market-crash-at-last-in-2027-101798600744011.html"
+  ]
+ },
+ {
+  "id": "israeli-intel-warned-trump-about-iran-cuba-drone-threat-last",
+  "titre": "Israël a averti Trump d'une menace de drones iraniens à Cuba",
+  "titre_presse": "Israeli Intel Warned Trump About Iran, Cuba Drone Threat Last Year: Report",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "zone": "international",
+  "date": "2026-12-30",
+  "resume": "Les renseignements américains indiquent que Cuba a tenté d'acquérir de la technologie iranienne, sans confirmer la livraison de drones.",
+  "source": "NDTV, Nations unies, Wall Street Journal",
+  "liens": [
+   "https://www.ndtv.com/world-news/israeli-intel-warned-trump-about-iran-cuba-drone-threat-last-year-report-12528250#publisher=newsstand"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "a_lire": [
+   "https://news.un.org/feed/view/en/story/2026/12/1169062",
+   "https://www.wsj.com/business/biggest-news-stories-2026-artificial-intelligence-iran-war-ee625352?mod=rss_worldnews",
+   "https://www.ndtv.com/world-news/israeli-intel-warned-trump-about-iran-cuba-drone-threat-last-year-report-12528250#publisher=newsstand"
   ]
  },
  {
@@ -81,6 +110,36 @@
   "a_lire": [
    "https://www.straitstimes.com/world/europe/data-of-millions-of-france-property-owners-stolen-in-cyberattack-monitor",
    "https://www.ndtv.com/world-news/data-of-millions-of-france-property-owners-stolen-in-cyberattack-report-12528444#publisher=newsstand"
+  ]
+ },
+ {
+  "id": "attaque-americaine-contre-cuba-l-afrique-du-sud-denonce-un-a",
+  "titre": "Frappes américaines à Cuba : l'Afrique du Sud réclame une session extraordinaire des Nations unies",
+  "titre_presse": "Attaque américaine contre Cuba : l’Afrique du Sud dénonce « un acte d’agression »",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "zone": "international",
+  "date": "2026-12-30",
+  "resume": "Pretoria a demandé une session extraordinaire de l'ONU après les frappes aériennes américaines à La Havane. Cette première intervention militaire américaine à Cuba depuis 1961 a été largement condamnée dans le monde.",
+  "source": "Euronews, France Info, Jeune Afrique",
+  "liens": [
+   "https://www.jeuneafrique.com/1874231/politique/attaque-americaine-contre-cuba-lafrique-du-sud-denonce-un-acte-dagression/",
+   "https://www.franceinfo.fr/monde/cuba/frappes-americaines-sur-cuba/avant-apres-attaque-americaine-contre-cuba-des-images-satellites-montrent-les-degats-de-la-frappe-limitee_8348480.html#xtor=RSS-3-[lestitres]",
+   "https://www.ledevoir.com/politique/canada/1035446/pression-monte-ottawa-agisse-apres-attaque-americaine-cuba"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 5,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "a_lire": [
+   "https://www.franceinfo.fr/monde/cuba/frappes-americaines-sur-cuba/avant-apres-attaque-americaine-contre-cuba-des-images-satellites-montrent-les-degats-de-la-frappe-limitee_8348480.html#xtor=RSS-3-[lestitres]",
+   "https://www.euronews.com/2026/12/28/why-the-united-states-attacked-cuba-after-months-of-pressure",
+   "https://www.jeuneafrique.com/1874231/politique/attaque-americaine-contre-cuba-lafrique-du-sud-denonce-un-acte-dagression/",
+   "https://www.ledevoir.com/politique/canada/1035446/pression-monte-ottawa-agisse-apres-attaque-americaine-cuba",
+   "https://ici.radio-canada.ca/article/info/2310384/pression-ottawa-agir-apres-attaque-americaine-cuba"
   ]
  },
  {
@@ -115,6 +174,627 @@
   ]
  },
  {
+  "id": "attaque-de-cuba-par-les-etats-unis-des-soup-ons-de-paris-d-i",
+  "titre": "Des paris suspects sur Polymarket avant l'attaque américaine à Cuba",
+  "titre_presse": "Attaque de Cuba par les États-Unis : des soupçons de paris d’initiés sur Polymarket",
+  "domaine": "Tech",
+  "domaine_slug": "tech-numerique",
+  "zone": "international",
+  "date": "2026-12-30",
+  "resume": "Des utilisateurs ont parié sur « une frappe américaine contre Cuba d'ici le 31 décembre » et gagné des dizaines de milliers de dollars, ce qui soulève des soupçons de délits d'initiés.",
+  "source": "20 Minutes, Courrier international, Foreign Policy",
+  "liens": [
+   "https://next.ink/275938/attaque-de-cuba-par-les-etats-unis-des-soupcons-de-paris-dinities-sur-polymarket/",
+   "https://www.20minutes.fr/monde/etats-unis/4272645-20261229-attaque-contre-cuba-oscar-perez-oliva-fraga-dirigeant-cubain-pourrait-avoir-faveurs-etats-unis?at_medium=display&at_campaign=149",
+   "https://www.courrierinternational.com/article/geopolitique-les-etats-unis-isoles-a-l-onu-apres-leur-attaque-contre-cuba_298818"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "a_lire": [
+   "https://www.20minutes.fr/monde/etats-unis/4272645-20261229-attaque-contre-cuba-oscar-perez-oliva-fraga-dirigeant-cubain-pourrait-avoir-faveurs-etats-unis?at_medium=display&at_campaign=149",
+   "https://www.nouvelobs.comhttps://www.nouvelobs.com/videos/x9zmk2q.DMT/pourquoi-cuba-est-il-l-ennemi-historique-des-etats-unis.html",
+   "https://www.courrierinternational.com/article/geopolitique-les-etats-unis-isoles-a-l-onu-apres-leur-attaque-contre-cuba_298818",
+   "https://theconversation.com/pourquoi-les-etats-unis-ont-ils-attaque-cuba-et-que-pourrait-il-se-passer-ensuite-299645",
+   "https://next.ink/275938/attaque-de-cuba-par-les-etats-unis-des-soupcons-de-paris-dinities-sur-polymarket/",
+   "https://www.npr.org/2026/12/29/nx-s1-6094138/why-well-timed-polymarket-trades-on-cuban-strikes-raise-suspicion-of-insider-trading",
+   "https://foreignpolicy.com/2026/12/29/trump-cuba-strike-taiwan-china/"
+  ]
+ },
+ {
+  "id": "cuba-les-etats-unis-se-retrouvent-isoles-devant-le-conseil-d",
+  "titre": "À l'ONU, les États-Unis se retrouvent isolés après leurs frappes sur Cuba",
+  "titre_presse": "Cuba : les États-Unis se retrouvent isolés devant le Conseil de sécurité de l'ONU",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "zone": "international",
+  "date": "2026-12-30",
+  "resume": "Au Conseil de sécurité, réuni en urgence mardi par la Chine et la Russie à la demande de La Havane, Washington a tenté de justifier son attaque.",
+  "source": "Arrêt sur images, France 24, France Info",
+  "liens": [
+   "https://www.france24.com/fr/am%C3%A9riques/20261229-cuba-les-%C3%A9tats-unis-se-retrouvent-isol%C3%A9s-devant-le-conseil-de-s%C3%A9curit%C3%A9-de-l-onu",
+   "https://www.lemonde.fr/international/article/2026/12/30/bombardements-americains-a-cuba-au-conseil-de-securite-de-l-onu-les-etats-unis-rejouent-de-maniere-peu-credible-la-crise-des-missiles-de-1962_6826556_3210.html"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "a_lire": [
+   "https://www.lemonde.fr/international/article/2026/12/30/bombardements-americains-a-cuba-au-conseil-de-securite-de-l-onu-les-etats-unis-rejouent-de-maniere-peu-credible-la-crise-des-missiles-de-1962_6826556_3210.html",
+   "https://www.lefigaro.fr/international/pourquoi-les-etats-unis-ont-toujours-ete-obsedes-par-cuba-20261228",
+   "https://www.franceinfo.fr/monde/cuba/frappes-americaines-sur-cuba/reunion-de-crise-a-l-onu-le-face-a-face-tendu-entre-les-etats-unis-et-cuba_8348981.html#xtor=RSS-3-%5Bmonde%5D",
+   "https://www.france24.com/fr/vid%C3%A9o/20261230-des-canaux-de-discussions-entre-les-%C3%A9tats-unis-et-cuba",
+   "https://www.arretsurimages.net/articles/bombardements-americains-sur-cuba-sur-bfm-qui-sont-les-voix-cubaines"
+  ]
+ },
+ {
+  "id": "bombardements-americains-a-cuba-les-democrates-comptent-mett",
+  "titre": "Après les frappes à Cuba, les démocrates comptent mettre la pression sur Trump au Congrès",
+  "titre_presse": "Bombardements américains à Cuba : les démocrates comptent mettre la pression sur Donald Trump au Congrès",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "zone": "international",
+  "date": "2026-12-30",
+  "resume": "Leur nouvelle majorité à la Chambre des représentants et au Sénat doit s'installer le 3 janvier. Elle semble décidée à brider les ambitions de la Maison Blanche.",
+  "source": "Axios, BFM TV, Le Monde",
+  "liens": [
+   "https://www.lemonde.fr/international/article/2026/12/30/bombardements-americains-a-cuba-les-democrates-comptent-mettre-la-pression-sur-donald-trump-au-congres_6826552_3210.html"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "a_lire": [
+   "https://www.lemonde.fr/economie/article/2026/12/28/avec-les-frappes-americaines-sur-cuba-donald-trump-complique-encore-un-peu-plus-le-trafic-aerien-mondial_6826093_3234.html",
+   "https://www.liberation.fr/international/amerique/frappes-americaines-sur-cuba-donald-trump-veut-imposer-son-tempo-aux-democrates-et-reconquerir-sa-base-20261228_WG7MZHO6GFBGZAOJG5FOHSEKDM/",
+   "https://www.ouest-france.fr/medias/ouest-france/chaunu/le-dessin-de-chaunu-les-frappes-americaines-a-cuba-2d7a9d88-03b8-11f2-814b-3b6819f6df30?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu",
+   "https://www.bfmtv.com/international/amerique-latine/direct-frappes-americaines-sur-cuba-le-conseil-de-securite-de-l-onu-tient-une-reunion-d-urgence-ce-mardi_LN-202612290024.html",
+   "https://www.axios.com/local/miami/2026/12/28/why-cuban-americans-in-miami-are-celebrating-trump-strike-cuba"
+  ]
+ },
+ {
+  "id": "north-korea-s-kim-jong-un-condemns-us-strikes-on-cuba-vows-b",
+  "titre": "Kim Jong-un condamne les frappes américaines à Cuba et promet plus d'armes nucléaires",
+  "titre_presse": "North Korea's Kim Jong Un condemns US strikes on Cuba, vows bigger nuclear arsenal",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "zone": "international",
+  "date": "2026-12-30",
+  "resume": "Lors d'un discours devant le Parlement, il a qualifié les États-Unis d'« État voyou » et estimé que l'attaque justifie de renforcer son arsenal nucléaire.",
+  "source": "DutchNews, Euronews, New York Times",
+  "liens": [
+   "https://www.euronews.com/2026/12/30/north-korean-leader-condemns-us-attack-on-cuba-pledging-bigger-nuclear-arsenal-to-protect-",
+   "https://www.thehindu.com/news/international/north-korean-leader-vows-to-expand-nuclear-arsenal-and-condemns-us-over-cuba-strike/article71871108.ece",
+   "https://www.nytimes.com/2026/12/29/world/asia/north-korea-missiles-trump-cuba.html"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "a_lire": [
+   "https://www.euronews.com/2026/12/30/north-korean-leader-condemns-us-attack-on-cuba-pledging-bigger-nuclear-arsenal-to-protect-",
+   "https://www.nytimes.com/2026/12/29/world/asia/north-korea-missiles-trump-cuba.html",
+   "https://www.thehindu.com/news/international/north-korean-leader-vows-to-expand-nuclear-arsenal-and-condemns-us-over-cuba-strike/article71871108.ece",
+   "https://www.wsj.com/world/live-q-and-a-cuba-us-strikes-4561d4b2?mod=rss_worldnews",
+   "https://www.dutchnews.nl/2026/12/dutch-mps-condemn-reckless-us-strikes-on-cuba/",
+   "https://thediplomat.com/2026/12/kim-says-north-korea-has-strengthened-its-nuclear-posture/"
+  ]
+ },
+ {
+  "id": "us-will-never-seek-permission-to-defend-itself-trump-on-cuba",
+  "titre": "Trump justifie les frappes à Cuba par une menace directe contre les États-Unis",
+  "titre_presse": "‘US will never seek permission to defend itself’: Trump on Cuba strikes",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "zone": "international",
+  "date": "2026-12-30",
+  "resume": "Le président américain affirme que Cuba développait des drones et des missiles à portée du sol américain. Il prévient que Washington ne demandera jamais la permission de se défendre.",
+  "source": "Al Jazeera, Axios, BBC",
+  "liens": [
+   "https://timesofindia.indiatimes.com/world/us/us-will-never-seek-permission-to-defend-itself-never-apologise-for-using-force-trump-on-cuba-strikes/articleshow/137155558.cms",
+   "https://www.axios.com/2026/12/28/cuba-trump-attack-strike-weapons",
+   "https://www.theglobeandmail.com/world/article-us-military-strikes-cuba-trump/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 5,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "a_lire": [
+   "https://www.euronews.com/2026/12/29/cuba-defiant-as-trump-threatens-to-go-all-the-way-with-more-us-air-strikes",
+   "https://www.bbc.co.uk/news/articles/cwe99ne5gngdo?at_medium=RSS&at_campaign=rss",
+   "https://www.theguardian.com/politics/2026/dec/29/uk-us-cuba-strike-ed-miliband",
+   "https://www.nytimes.com/2026/12/29/world/americas/us-trump-cuba-strikes-un-security-council.html",
+   "https://www.aljazeera.com/news/liveblog/2026/12/30/us-strikes-cuba-live-trump-says-rubio-in-talks-with-cuban-leaders?traffic_source=rss",
+   "https://www.japantimes.co.jp/news/2026/12/30/world/politics/trump-cuba-talks-strikes/",
+   "https://www.straitstimes.com/world/united-states/trump-hails-extremely-good-cuba-talks-as-world-warns-against-more-strikes",
+   "https://www.thehindu.com/news/international/trump-was-briefed-on-israeli-intelligence-asserting-a-cuba-drone-threatsources-say/article71870412.ece",
+   "https://www.ft.com/content/7b119ea3-322b-4245-82ff-5978c5077f46?syn-25a6b1a6=1",
+   "https://foreignpolicy.com/2026/12/29/trump-cuba-strike-taiwan-china/",
+   "https://www.theverge.com/news/1063453/cuba-us-strikes-energy-gas-shipping-costs",
+   "https://www.wsj.com/world/trumps-strike-on-cuba-has-made-it-harder-to-negotiate-the-deal-he-wants-95f5d015?mod=rss_worldnews"
+  ]
+ },
+ {
+  "id": "trump-says-he-wants-a-free-cuba-not-clear-if-the-country-has",
+  "titre": "Trump dit vouloir « une Cuba libre » ; on ne sait pas si le pays a un leader qui est d’accord avec lui",
+  "titre_presse": "Trump says he wants ‘a free Cuba’; not clear if the country has a leader who agrees with him",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "zone": "international",
+  "date": "2026-12-30",
+  "resume": "",
+  "source": "Buenos Aires Times, Daily Maverick, Euractiv",
+  "liens": [
+   "https://www.thehindu.com/news/international/trump-says-he-wants-a-free-cuba-not-clear-if-the-country-has-a-leader-who-agrees-with-him/article71871104.ece",
+   "https://www.koreatimes.co.kr/world/20261230/trump-says-he-wants-a-free-cuba-its-not-clear-if-the-country-has-a-leader-who-agrees-with-him?utm_source=rss",
+   "https://www.dailymaverick.co.za/article/2026-12-28-cuba-rejects-us-claims-of-weapons-threat-after-strikes/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "a_lire": [
+   "https://www.thehindu.com/news/international/trump-says-he-wants-a-free-cuba-not-clear-if-the-country-has-a-leader-who-agrees-with-him/article71871104.ece",
+   "https://foreignpolicy.com/2026/12/28/united-states-trump-cuba-military-strike-protectorate-drones-havana/",
+   "https://www.rapporteur.com/news/trump-says-us-may-go-all-the-way-on-cuba/",
+   "https://www.koreatimes.co.kr/world/20261230/trump-says-he-wants-a-free-cuba-its-not-clear-if-the-country-has-a-leader-who-agrees-with-him?utm_source=rss",
+   "https://www.dailymaverick.co.za/article/2026-12-28-cuba-rejects-us-claims-of-weapons-threat-after-strikes/",
+   "https://www.batimes.com.ar/news/argentina/argentina-says-it-supports-cubans-freedom-and-trump-strikes.phtml"
+  ]
+ },
+ {
+  "id": "two-f-16-fighter-jets-collide-on-arizona-runway-pilots-safe-",
+  "titre": "Deux F-16 entrent en collision sur une piste en Arizona, les pilotes indemnes",
+  "titre_presse": "Two F-16 fighter jets collide on Arizona runway, pilots safe, KVOA reports",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "zone": "international",
+  "date": "2026-12-30",
+  "resume": "L'un des avions a percuté l'autre par l'arrière au sol, provoquant un incendie maîtrisé par les secours. L'armée de l'air américaine enquête.",
+  "source": "Al Jazeera, Channel NewsAsia, Deutsche Welle",
+  "liens": [
+   "https://www.koreatimes.co.kr/world/20261230/two-f-16-fighter-jets-collide-on-arizona-runway-pilots-safe-kvoa-reports?utm_source=rss",
+   "https://www.hindustantimes.com/world-news/us-news/two-f-16-fighter-jets-collide-and-catch-fire-on-runway-at-arizona-airport-pilots-eject-safely-101798580105322.html",
+   "https://www.aljazeera.com/news/2026/12/30/two-f-16-fighter-jets-collide-on-tarmac-at-us-airport-in-arizona?traffic_source=rss"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "a_lire": [
+   "https://www.aljazeera.com/news/2026/12/30/two-f-16-fighter-jets-collide-on-tarmac-at-us-airport-in-arizona?traffic_source=rss",
+   "https://www.dw.com/en/us-f-16-fighter-jets-collide-on-tarmac-of-arizona-airport/a-80317757?maca=en-rss-en-all-1573-rdf",
+   "https://www.scmp.com/news/world/united-states-canada/article/3379742/f-16-fighter-jets-catch-fire-after-colliding-ground-us-airport",
+   "https://www.straitstimes.com/world/united-states/2-taiwanese-military-jets-catch-fire-after-colliding-on-the-ground-at-tucson-international-airport",
+   "https://www.thehindu.com/news/international/two-military-jets-catch-fire-after-colliding-on-ground-at-tucson-international-airport/article71871099.ece",
+   "https://www.koreatimes.co.kr/world/20261230/two-f-16-fighter-jets-collide-on-arizona-runway-pilots-safe-kvoa-reports?utm_source=rss",
+   "https://www.channelnewsasia.com/world/two-arizona-air-national-guard-fighter-jets-collide-tucson-tarmac-6742146",
+   "https://www.hindustantimes.com/world-news/us-news/two-f-16-fighter-jets-collide-and-catch-fire-on-runway-at-arizona-airport-pilots-eject-safely-101798580105322.html",
+   "https://timesofindia.indiatimes.com/world/us/video-two-f-16-fighter-jets-collide-catch-fire-on-runway-at-us-airport/articleshow/137152161.cms",
+   "https://www.ndtv.com/world-news/two-us-f-16-fighter-jets-collide-on-runway-at-tucson-international-airport-12528355#publisher=newsstand"
+  ]
+ },
+ {
+  "id": "cuba-updates-nations-spar-at-u-n-meeting-over-u-s-attack-on-",
+  "titre": "Les États-Unis défendent à l'ONU leurs frappes à La Havane, condamnées à l'international",
+  "titre_presse": "Cuba Updates: Nations Spar at U.N. Meeting Over U.S. Attack on Havana",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "zone": "international",
+  "date": "2026-12-30",
+  "resume": "Le représentant cubain a qualifié son pays de pacifique. Des manifestations ont éclaté en Europe et en Inde.",
+  "source": "El País, Korea Times, New York Times",
+  "liens": [
+   "https://www.nytimes.com/live/2026/12/29/world/cuba-us-strikes-trump",
+   "https://www.thehindu.com/news/international/us-attacks-cuba-strikes-protest-donald-trump-news-december-29-2026-live-updates/article71867271.ece"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 5,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "a_lire": [
+   "https://www.nytimes.com/live/2026/12/29/world/cuba-us-strikes-trump",
+   "https://www.thehindu.com/news/international/us-attacks-cuba-strikes-protest-donald-trump-news-december-29-2026-live-updates/article71867271.ece",
+   "https://www.rte.ie/news/world/2026/1229/1604194-us-cuba-strike/",
+   "https://english.elpais.com/international/2026-12-29/thousands-march-in-havana-against-us-attack-this-confirms-they-do-not-wish-the-cuban-nation-well.html",
+   "https://www.koreatimes.co.kr/world/20261230/us-and-cuban-diplomats-spar-at-united-nations-over-airstrikes?utm_source=rss"
+  ]
+ },
+ {
+  "id": "quelles-politiques-pour-adapter-la-foret-fran-aise-au-change",
+  "titre": "Face au changement climatique, l'État prépare un nouveau plan pour la forêt française",
+  "titre_presse": "Quelles politiques pour adapter la forêt française au changement climatique ?",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "zone": "france",
+  "date": "2026-12-30",
+  "resume": "En janvier 2027, les services de l'État publieront le prochain Programme national de la forêt et du bois. Un document censé définir les stratégies politiques de la prochaine décennie.",
+  "source": "France 24, France Culture, The Conversation",
+  "liens": [
+   "https://theconversation.com/quelles-politiques-pour-adapter-la-foret-francaise-au-changement-climatique-299336",
+   "https://www.radiofrance.fr/franceculture/podcasts/les-chantiers-de-la-recherche/dans-quelle-mesure-la-fumee-des-feux-de-vegetation-en-afrique-centrale-contribuent-au-changement-climatique-2375732"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "prevu",
+  "scenario_date": "2027-01-01",
+  "a_lire": [
+   "https://www.france24.com/fr/vid%C3%A9o/20261229-quel-est-le-co%C3%BBt-%C3%A9conomique-du-changement-climatique",
+   "https://www.radiofrance.fr/franceculture/podcasts/les-chantiers-de-la-recherche/dans-quelle-mesure-la-fumee-des-feux-de-vegetation-en-afrique-centrale-contribuent-au-changement-climatique-2375732",
+   "https://theconversation.com/quelles-politiques-pour-adapter-la-foret-francaise-au-changement-climatique-299336"
+  ]
+ },
+ {
+  "id": "pose-star-angelica-ross-slams-gay-harry-potter-fans-supporti",
+  "titre": "Angelica Ross dénonce les fans gays d'Harry Potter qui soutiennent J.K. Rowling",
+  "titre_presse": "‘Pose’ Star Angelica Ross Slams Gay ‘Harry Potter’ Fans Supporting J.K. Rowling: They ‘Proudly Stand on Necks and Shoulders of Trans People’",
+  "domaine": "Société",
+  "domaine_slug": "societe",
+  "zone": "international",
+  "date": "2026-12-30",
+  "resume": "Sur les réseaux sociaux, la star de « Pose » a critiqué ceux qui regardent la nouvelle série du sorcier tout en ignorant les droits des personnes trans.",
+  "source": "Project Syndicate, Variety",
+  "liens": [
+   "https://variety.com/2026/tv/news/angelica-ross-slams-gay-harry-potter-fans-supporting-series-1236985911/",
+   "https://www.project-syndicate.org/commentary/rush-for-critical-minerals-must-not-come-at-expense-of-indigenous-communities-by-galina-angarova-2026-12?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "a_lire": [
+   "https://www.project-syndicate.org/commentary/rush-for-critical-minerals-must-not-come-at-expense-of-indigenous-communities-by-galina-angarova-2026-12?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en",
+   "https://variety.com/2026/tv/news/angelica-ross-slams-gay-harry-potter-fans-supporting-series-1236985911/"
+  ]
+ },
+ {
+  "id": "frappes-americaines-a-cuba-donald-trump-affirme-que-washingt",
+  "titre": "Après avoir frappé Cuba, Trump affirme mener des discussions « extrêmement bonnes » avec l'île",
+  "titre_presse": "Frappes américaines à Cuba: Donald Trump affirme que Washington mène des \"discussions extrêmement bonnes\" avec La Havane",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "zone": "international",
+  "date": "2026-12-30",
+  "resume": "Selon lui, son secrétaire d'État, Marco Rubio, parle chaque jour à des responsables cubains et leur a exposé les conditions de Washington. Une partie des vols a repris avec l'île.",
+  "source": "20 Minutes, BFM TV, Courrier international",
+  "liens": [
+   "https://www.bfmtv.com/international/amerique-nord/etats-unis/frappes-americaines-a-cuba-donald-trump-affirme-que-washington-mene-des-discussions-extremement-bonnes-avec-la-havane_AD-202612300053.html",
+   "https://www.bfmtv.com/international/amerique-latine/direct-frappes-americaines-sur-cuba-donald-trump-assure-que-les-etats-unis-menent-des-discussions-extremement-bonnes-avec-le-regime_LN-202612300043.html",
+   "https://www.lemonde.fr/international/live/2026/12/30/en-direct-cuba-donald-trump-qualifie-d-extremement-bonnes-les-discussions-que-mene-marco-rubio-avec-la-havane_6826037_3210.html"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 5,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "a_lire": [
+   "https://www.lemonde.fr/international/live/2026/12/30/en-direct-cuba-donald-trump-qualifie-d-extremement-bonnes-les-discussions-que-mene-marco-rubio-avec-la-havane_6826037_3210.html",
+   "https://www.20minutes.fr/monde/etats-unis/4272491-20261229-direct-attaque-contre-cuba-reunion-conseil-securite-mardi-agression-injustifiee-inacceptable-havane?at_medium=display&at_campaign=149",
+   "https://www.bfmtv.com/international/amerique-nord/etats-unis/frappes-americaines-a-cuba-donald-trump-affirme-que-washington-mene-des-discussions-extremement-bonnes-avec-la-havane_AD-202612300053.html",
+   "https://www.thehindu.com/news/international/us-strikes-on-cuba-donald-trump-marco-rubio/article71871118.ece",
+   "https://www.ft.com/content/028b0142-28f4-4926-862e-090b3958622e?syn-25a6b1a6=1",
+   "https://www.rte.ie/news/us/2026/1230/1604291-trump-cuba-world/",
+   "https://news.google.com/rss/articles/CBMijAJBVV95cUxOcElGUXozRDRqaW9ueVlMS2VnM0M2b25MbFEzNjZObmpNa2xpNzZtbjlVZnhuNjFKcnBVajZFcXdoXzM0VnVmYXJaTzQ5Z05sQWxqR0RXM3NlSDNmQmt1LWk4T2tOUDg1Sko1OU1UcVpienNKMEJrQ0g4VDJyckk1OEF0amY4ZHJfQy0zbGZvRXVzWjVNVUpsT3M5THI2WFFOUVoyN1Y0YndkbFhHUkkweFM0a1k0b1ljZ3RHckRLSjVVLXFFczlDbndZb0w2RTQ1UDBHRHgwSy1iakdjUC1uaUo3Q2F4TUNXY1ZuZ20xcHJNRjMySWhoU2VLX3o4OERKR01jRTEtUkkzOGFU?oc=5",
+   "https://www.courrierinternational.com/article/analyse-entre-cuba-et-trump-le-jeu-delicat-du-secretaire-d-etat-marco-rubio_298788"
+  ]
+ },
+ {
+  "id": "judge-says-trump-likely-violates-constitution-with-truth-soc",
+  "titre": "Un juge dit que Trump viole probablement la Constitution avec des posts sur Truth Social diffusés d’abord à Wall Street",
+  "titre_presse": "Judge says Trump likely violates Constitution with Truth Social posts fed first to Wall Street",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "zone": "international",
+  "date": "2026-12-30",
+  "resume": "",
+  "source": "Hindustan Times, South China Morning Post, Straits Times",
+  "liens": [
+   "https://www.stuff.co.nz/world-news/361075708/judge-says-trump-likely-violates-constitution-truth-soc",
+   "https://www.thehindu.com/news/international/trump-likely-violates-constitution-with-truth-social-posts-fed-first-to-wall-street-says-judge/article71870410.ece",
+   "https://www.hindustantimes.com/world-news/us-news/judge-president-trump-likely-violates-constitution-with-truth-social-posts-fed-first-to-wall-street-101798578230146.html"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "a_lire": [
+   "https://www.scmp.com/news/world/united-states-canada/article/3379732/trump-probably-violates-constitution-early-truth-social-feed-wall-street-judge",
+   "https://www.straitstimes.com/world/united-states/judge-says-paid-access-to-trumps-social-media-posts-likely-unconstitutional",
+   "https://www.thehindu.com/news/international/trump-likely-violates-constitution-with-truth-social-posts-fed-first-to-wall-street-says-judge/article71870410.ece",
+   "https://variety.com/2026/digital/news/judge-rules-trump-media-preferential-truth-social-posts-unconstitutional-1236985660/",
+   "https://theintercept.com/2026/12/29/trump-truth-social-lawsuit-intercept/",
+   "https://www.hindustantimes.com/world-news/us-news/judge-president-trump-likely-violates-constitution-with-truth-social-posts-fed-first-to-wall-street-101798578230146.html",
+   "https://www.stuff.co.nz/world-news/361075708/judge-says-trump-likely-violates-constitution-truth-soc"
+  ]
+ },
+ {
+  "id": "cuba-l-enjeu-qui-compte-pour-trump-est-d-obtenir-un-changeme",
+  "titre": "À Cuba, Donald Trump veut avant tout un changement de régime, selon une universitaire",
+  "titre_presse": "Cuba: «l’enjeu qui compte pour Trump est d’obtenir un changement de régime»",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "zone": "international",
+  "date": "2026-12-30",
+  "resume": "",
+  "source": "Asia Times, Mediapart",
+  "liens": [],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "a_lire": [
+   "https://www.mediapart.fr/journal/international/291226/cuba-l-enjeu-qui-compte-pour-trump-est-d-obtenir-un-changement-de-regime",
+   "https://asiatimes.com/2026/12/who-would-pay-the-bill-for-regime-change-in-cuba/"
+  ]
+ },
+ {
+  "id": "l-edito-international-cuba-les-actions-de-donald-trump-un-ca",
+  "titre": "La communauté internationale presse les États-Unis de ne plus attaquer Cuba",
+  "titre_presse": "L'ÉDITO INTERNATIONAL - Cuba: les actions de Donald Trump, un cadeau pour Vladimir Poutine et Xi Jinping?",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "zone": "international",
+  "date": "2026-12-30",
+  "resume": "Washington, isolé, a insisté sur la menace militaire que représenterait Cuba. La communauté internationale a appelé à la retenue lors d'une réunion à l'ONU.",
+  "source": "BFM TV, The Economist",
+  "liens": [
+   "https://www.bfmtv.com/international/amerique-nord/etats-unis/video-l-edito-international-cuba-les-actions-de-donald-trump-un-cadeau-pour-vladimir-poutine-et-xi-jinping_VN-202612300042.html",
+   "https://www.economist.com/international/2026/12/15/the-big-mouths-of-donald-trump-and-vladimir-putin"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "a_lire": [
+   "https://www.bfmtv.com/international/amerique-nord/etats-unis/video-l-edito-international-cuba-les-actions-de-donald-trump-un-cadeau-pour-vladimir-poutine-et-xi-jinping_VN-202612300042.html",
+   "https://www.economist.com/international/2026/12/15/the-big-mouths-of-donald-trump-and-vladimir-putin"
+  ]
+ },
+ {
+  "id": "google-annonce-le-vol-de-code-de-gemini-4-hydrogen-et-gemini",
+  "titre": "Google annonce le vol du code de deux de ses modèles d'IA Gemini",
+  "titre_presse": "Google annonce le vol de code de Gemini 4 Hydrogen et Gemini 4 Carbon après une cyberattaque",
+  "domaine": "Tech",
+  "domaine_slug": "tech-numerique",
+  "zone": "international",
+  "date": "2026-12-30",
+  "resume": "Les modèles Gemini 4 Hydrogen et Carbon étaient dans un environnement de test. Google dit n'avoir relevé aucun signe d'accès non autorisé aux données de ses utilisateurs.",
+  "source": "9to5Google, BBC, Business Insider",
+  "liens": [
+   "https://www.clubic.com/actualite-646108-google-vol-code-gemini-4-hydrogen-carbon-cyberattaque-noel.html",
+   "https://9to5google.com/2026/12/29/google-intrusion-gemini-copied/",
+   "https://next.ink/brief-article/google-pirate-le-code-de-gemini-4-hydrogen-et-de-gemini-4-carbon-a-ete-recupere/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "a_lire": [
+   "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
+   "https://www.nytimes.com/2026/12/29/technology/google-attacker-stole-code-ai-models.html",
+   "https://www.scmp.com/news/world/united-states-canada/article/3379731/google-says-hacker-stole-code-two-gemini-ai-models-data-breach",
+   "https://www.japantimes.co.jp/business/2026/12/30/tech/google-hacker-gemini-ai-data-breach/",
+   "https://www.engadget.com/2358887/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models/",
+   "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
+   "https://www.businessinsider.com/google-hack-christmas-gemini-4-ai-models-code-copies-2026-12",
+   "https://www.rte.ie/news/business/2026/1230/1604293-google-says-hacker-accessed-code-from-two-ai-models/",
+   "https://www.dawn.com/news/2054590/google-says-hacker-stole-code-of-two-gemini-ai-models-in-data-breach",
+   "https://www.stuff.co.nz/business/361075466/google-ai-code-stolen-christmas-day-hack",
+   "https://www.clubic.com/actualite-646108-google-vol-code-gemini-4-hydrogen-carbon-cyberattaque-noel.html",
+   "https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas"
+  ]
+ },
+ {
+  "id": "google-pirate-a-noel-un-attaquant-a-vole-des-copies-du-code-",
+  "titre": "Google s'est fait voler du code de deux de ses intelligences artificielles, dont la plus puissante",
+  "titre_presse": "Google piraté à Noël : un attaquant a volé « des copies du code » de Gemini 4",
+  "domaine": "Tech",
+  "domaine_slug": "tech-numerique",
+  "zone": "international",
+  "date": "2026-12-30",
+  "resume": "L'intrus a exploité, les 24 et 25 décembre, une faille liée à l'identifiant d'un employé. Google assure que les données de ses clients n'ont pas été touchées.",
+  "source": "9to5Google, ABC Australie, BBC",
+  "liens": [
+   "https://www.frandroid.com/culture-tech/intelligence-artificielle/google-gemini/3380135_google-pirate-a-noel-un-attaquant-a-vole-des-copies-du-code-de-gemini-4",
+   "https://www.numerama.com/cyberguerre/2409759-piratage-chez-google-lentreprise-annonce-setre-fait-voler-du-code-de-gemini-4-carbon-son-modele-dia-le-plus-puissant.html",
+   "https://www.nytimes.com/2026/12/29/technology/google-attacker-stole-code-ai-models.html"
+  ],
+  "une": true,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "a_lire": [
+   "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
+   "https://www.nytimes.com/2026/12/29/technology/google-attacker-stole-code-ai-models.html",
+   "https://www.scmp.com/news/world/united-states-canada/article/3379731/google-says-hacker-stole-code-two-gemini-ai-models-data-breach",
+   "https://www.japantimes.co.jp/business/2026/12/30/tech/google-hacker-gemini-ai-data-breach/",
+   "https://www.engadget.com/2358887/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models/",
+   "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
+   "https://www.businessinsider.com/google-hack-christmas-gemini-4-ai-models-code-copies-2026-12",
+   "https://www.dawn.com/news/2054590/google-says-hacker-stole-code-of-two-gemini-ai-models-in-data-breach",
+   "https://www.abc.net.au/news/2026-12-30/google-gemini-hack-stolen-code/107544416",
+   "https://www.stuff.co.nz/business/361075466/google-ai-code-stolen-christmas-day-hack",
+   "https://www.lefigaro.fr/secteur/high-tech/deux-ia-de-google-se-font-pirater-des-copies-de-leur-code-dans-la-nature-20261229",
+   "https://www.numerama.com/cyberguerre/2409759-piratage-chez-google-lentreprise-annonce-setre-fait-voler-du-code-de-gemini-4-carbon-son-modele-dia-le-plus-puissant.html",
+   "https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas",
+   "https://www.straitstimes.com/world/united-states/google-says-attacker-stole-code-of-two-gemini-ai-models-in-data-breach",
+   "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+   "https://9to5google.com/2026/12/29/google-intrusion-gemini-copied/",
+   "https://www.channelnewsasia.com/business/google-says-hacker-stole-code-two-gemini-ai-models-in-data-breach-6741601",
+   "https://timesofindia.indiatimes.com/technology/tech-news/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models-over-christmas-says-on-december-24-and-25-the-attacker-exploited-a-vulnerability-involving-an-employee-credential-to-/articleshow/137145484.cms",
+   "https://www.hindustantimes.com/world-news/google-faces-data-breach-says-code-of-two-gemini-ai-models-stolen-101798557244335.html",
+   "https://www.ndtv.com/world-news/google-says-hacker-stole-code-of-its-ai-models-gemini-4-hydrogen-and-gemini-4-carbon-12527115#publisher=newsstand"
+  ]
+ },
+ {
+  "id": "apres-des-annees-de-labeur-le-reglement-europeen-anti-defore",
+  "titre": "Après deux reports, l'Europe interdit le café et le cacao issus de la déforestation",
+  "titre_presse": "Après des années de labeur, le règlement européen anti-déforestation entre en vigueur : «Une formidable avancée pour les forêts et les populations autochtones»",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "zone": "international",
+  "date": "2026-12-30",
+  "resume": "L'huile de palme, le soja ou le bois sont aussi concernés. Ce texte pionnier pourrait permettre de protéger les forêts et les populations autochtones.",
+  "source": "Libération, Toute l'Europe",
+  "liens": [
+   "https://www.liberation.fr/environnement/biodiversite/apres-des-annees-de-labeur-le-reglement-europeen-anti-deforestation-entre-en-vigueur-une-formidable-avancee-pour-les-forets-et-les-populations-autochtones-20261230_XVMVBJLS5FB5LOAHWVYRKCFTZM/",
+   "https://www.touteleurope.eu/environnement/deforestation-apres-deux-reports-le-reglement-europeen-entrera-en-application-le-30-decembre/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "a_lire": [
+   "https://www.liberation.fr/environnement/biodiversite/apres-des-annees-de-labeur-le-reglement-europeen-anti-deforestation-entre-en-vigueur-une-formidable-avancee-pour-les-forets-et-les-populations-autochtones-20261230_XVMVBJLS5FB5LOAHWVYRKCFTZM/",
+   "https://www.touteleurope.eu/environnement/deforestation-apres-deux-reports-le-reglement-europeen-entrera-en-application-le-30-decembre/"
+  ]
+ },
+ {
+  "id": "guerre-en-ukraine-au-moins-quatre-morts-dans-une-frappe-russ",
+  "titre": "Une frappe russe à Barvinkove fait au moins quatre morts",
+  "titre_presse": "Guerre en Ukraine : au moins quatre morts dans une frappe russe dans la région de Kharkiv",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "zone": "international",
+  "date": "2026-12-30",
+  "resume": "Le parquet régional ukrainien a annoncé le bilan. D'autres frappes russes ont tué au moins cinq personnes à Zaporijjia et une à Kiev.",
+  "source": "20 Minutes, BFM TV, Euronews",
+  "liens": [
+   "https://www.france24.com/fr/europe/20261228-guerre-ukraine-moins-quatre-morts-frappe-russe-r%C3%A9gion-kharkiv",
+   "https://www.france24.com/fr/europe/20261229-guerre-ukraine-frappes-russes-drones-lance-roquettes-ville-zaporijjia-font-trois-morts",
+   "https://www.france24.com/fr/europe/20261227-guerre-ukraine-russie-frappe-kiev-en-plein-jour-mort-arm%C3%A9e-missiles-balistiques-escalade"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "a_lire": [
+   "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/guerre-en-ukraine-volodymyr-zelensky-alerte-sur-une-attaque-massive-russe-avant-la-treve-du-nouvel-an_8349107.html#xtor=RSS-3-[lestitres]",
+   "https://www.france24.com/fr/vid%C3%A9o/20261230-nuit-%C3%A0-haut-risque-en-ukraine-avant-la-tr%C3%AAve-du-nouvel-an",
+   "https://www.euronews.com/2026/12/29/russia-planning-massive-attack-before-new-year-truce-zelenskyy-warns",
+   "https://www.rte.ie/news/world/2026/1229/1604195-prisoner-swap-ukraine/",
+   "https://www.lalibre.be/international/europe/guerre-ukraine-russie/2026/12/29/environ-70-missiles-zelensky-alerte-sur-une-attaque-russe-massive-a-la-veille-de-la-treve-du-nouvel-an-5TXNYR2TFBC77HDSEMVTPJKBIY/",
+   "https://ici.radio-canada.ca/article/info/2310360/attaques-kiev-ukraine-veille-treve-nouvel-an",
+   "https://www.straitstimes.com/world/europe/at-least-five-people-killed-in-russian-strikes-on-ukraines-zaporizhzhia-governor-says",
+   "https://kyivindependent.com/russian-attacks-kill-at-least-8-injure-25-across-ukraine-over-past-day-as-strikes-hit-sumy-oblasts-energy-infrastructure/",
+   "https://www.stuff.co.nz/business/361075222/russian-strikes-ukraine-kill-4-and-bring-new-blackouts-ah",
+   "https://www.theglobeandmail.com/world/article-russia-strikes-ukraine-power-kyiv/",
+   "https://www.bfmtv.com/international/europe/ukraine/guerre-en-ukraine-une-panne-totale-d-electricite-frappe-le-centre-du-pays-223-mineurs-bloques-sous-terre_AD-202612300035.html",
+   "https://news.un.org/feed/view/fr/story/2026/12/1160052"
+  ]
+ },
+ {
+  "id": "you-can-see-everything-le-documentaire-sur-elizabeth-holmes-",
+  "titre": "Un documentaire filme Elizabeth Holmes chez elle avant son incarcération",
+  "titre_presse": "“You Can See Everything”, le documentaire sur Elizabeth Holmes qui vous rendra parano",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "zone": "international",
+  "date": "2026-12-30",
+  "resume": "Les réalisateurs Nathan Fielder et Lance Oppenheim ont filmé le quotidien de l'ex-patronne de Theranos chez elle, avant son départ pour la prison.",
+  "source": "Courrier international, France Info, Usbek & Rica",
+  "liens": [
+   "https://www.courrierinternational.com/article/cinema-you-can-see-everything-le-documentaire-sur-elizabeth-holmes-qui-vous-rendra-parano_293887",
+   "https://www.franceinfo.fr/culture/cinema/sorties-de-films/you-can-see-everything-le-documentaire-vertigineux-de-nathan-fielder-et-lance-oppenheim-sur-elizabeth-holmes-ex-icone-de-la-silicon-valley_8312970.html#xtor=RSS-3-%5Bculture%5D",
+   "https://usbeketrica.com/fr/article/you-can-see-everything-on-a-vu-le-docu-phenomene-sur-elizabeth-holmes"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "a_lire": [
+   "https://www.franceinfo.fr/culture/cinema/sorties-de-films/you-can-see-everything-le-documentaire-vertigineux-de-nathan-fielder-et-lance-oppenheim-sur-elizabeth-holmes-ex-icone-de-la-silicon-valley_8312970.html#xtor=RSS-3-%5Bculture%5D",
+   "https://www.courrierinternational.com/article/cinema-you-can-see-everything-le-documentaire-sur-elizabeth-holmes-qui-vous-rendra-parano_293887",
+   "https://usbeketrica.com/fr/article/you-can-see-everything-on-a-vu-le-docu-phenomene-sur-elizabeth-holmes"
+  ]
+ },
+ {
+  "id": "replay-reunion-du-conseil-de-securite-de-l-onu-apres-les-fra",
+  "titre": "Le chef de l'ONU condamne à nouveau les frappes américaines sur Cuba",
+  "titre_presse": "REPLAY : réunion du Conseil de sécurité de l'ONU après les frappes sur Cuba",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "zone": "international",
+  "date": "2026-12-30",
+  "resume": "Antonio Guterres appelle les deux pays à renoncer à toute action militaire. Cuba, la Russie et la Chine avaient demandé une réunion d'urgence du Conseil de sécurité.",
+  "source": "France 24, Libération, Nations unies",
+  "liens": [
+   "https://www.france24.com/fr/vid%C3%A9o/20261229-replay-r%C3%A9union-du-conseil-de-s%C3%A9curit%C3%A9-de-l-onu-apr%C3%A8s-les-frappes-sur-cuba",
+   "https://www.liberation.fr/international/amerique/en-direct-les-etats-unis-ont-mene-une-frappe-de-precision-contre-cuba-annonce-donald-trump-20261228_66G4PTGA3JHCJCWPYF5QLQ7ZRE/",
+   "https://www.france24.com/fr/vid%C3%A9o/20261230-r%C3%A9union-d-urgence-au-conseil-de-s%C3%A9curit%C3%A9-de-l-onu-sur-cuba"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 5,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "a_lire": [
+   "https://www.liberation.fr/international/amerique/en-direct-les-etats-unis-ont-mene-une-frappe-de-precision-contre-cuba-annonce-donald-trump-20261228_66G4PTGA3JHCJCWPYF5QLQ7ZRE/",
+   "https://www.france24.com/fr/vid%C3%A9o/20261230-r%C3%A9union-d-urgence-au-conseil-de-s%C3%A9curit%C3%A9-de-l-onu-sur-cuba",
+   "https://news.un.org/feed/view/fr/story/2026/12/1160078",
+   "https://www.rtbf.be/article/reunion-d-urgence-du-conseil-de-l-onu-cuba-accuse-les-etats-unis-de-compromettre-gravement-la-securite-regionale-et-internationale-11835713"
+  ]
+ },
+ {
   "id": "corse-figure-du-grand-banditisme-joseph-menconi-a-ete-assass",
   "titre": "Joseph Menconi, figure du grand banditisme corse, assassiné à Cannes",
   "titre_presse": "Corse : Figure du grand banditisme, Joseph Menconi a été assassiné à Cannes",
@@ -138,6 +818,39 @@
   "scenario_date": null,
   "a_lire": [
    "https://www.lemonde.fr/societe/article/2026/12/29/joseph-menconi-figure-du-grand-banditisme-en-corse-a-ete-abattu-a-cannes_6826289_3224.html",
+   "https://www.lefigaro.fr/actualite-france/evasions-meurtre-d-un-legionnaire-braquages-joseph-menconi-la-fin-d-une-insondable-figure-du-grand-banditisme-corse-20261229",
+   "https://www.liberation.fr/societe/police-justice/joseph-menconi-figure-du-grand-banditisme-corse-abattu-a-cannes-20261229_L2FAJTYHWBDXFIHMQFHACWBIUM/",
+   "https://www.franceinfo.fr/faits-divers/meurtres/joseph-menconi-figure-du-grand-banditisme-corse-a-ete-abattu-en-pleine-rue-a-cannes_8348930.html#xtor=RSS-3-[lestitres]",
+   "https://www.france24.com/fr/france/20261229-joseph-menconi-figure-du-grand-banditisme-corse-assassin%C3%A9-%C3%A0-cannes",
+   "https://www.20minutes.fr/faits_divers/4272648-20261229-corse-figure-grand-banditisme-joseph-menconi-assassine-cannes?at_medium=display&at_campaign=149",
+   "https://www.lalibre.be/international/europe/2026/12/29/joseph-menconi-figure-du-grand-banditisme-corse-a-ete-assassine-dans-le-centre-de-cannes-au-volant-de-sa-voiture-CB6QQLP4SZDNVILEELQ5KDJG5E/",
+   "https://www.lemonde.fr/disparitions/article/2026/12/30/jose-menconi-figure-du-banditisme-et-roi-de-l-evasion-abattu-dans-le-centre-de-cannes-un-suspect-interpelle_6826483_3382.html"
+  ]
+ },
+ {
+  "id": "joseph-menconi-figure-du-grand-banditisme-corse-a-ete-abattu",
+  "titre": "Joseph Menconi, figure du banditisme corse, abattu en pleine rue à Cannes",
+  "titre_presse": "Joseph Menconi, figure du grand banditisme corse, a été abattu en pleine rue à Cannes",
+  "domaine": "Société",
+  "domaine_slug": "societe",
+  "zone": "france",
+  "date": "2026-12-30",
+  "resume": "L'homme de 61 ans, ancien membre du gang de la Brise de mer, a été tué au volant de sa voiture. L'auteur présumé des coups de feu a été interpellé.",
+  "source": "20 Minutes, France 24, France Info",
+  "liens": [
+   "https://www.franceinfo.fr/faits-divers/meurtres/joseph-menconi-figure-du-grand-banditisme-corse-a-ete-abattu-en-pleine-rue-a-cannes_8348930.html#xtor=RSS-3-[lestitres]",
+   "https://www.lemonde.fr/societe/article/2026/12/29/joseph-menconi-figure-du-grand-banditisme-en-corse-a-ete-abattu-a-cannes_6826289_3224.html",
+   "https://www.liberation.fr/societe/police-justice/joseph-menconi-figure-du-grand-banditisme-corse-abattu-a-cannes-20261229_L2FAJTYHWBDXFIHMQFHACWBIUM/"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "a_lire": [
+   "https://www.lemonde.fr/disparitions/article/2026/12/30/jose-menconi-figure-du-banditisme-et-roi-de-l-evasion-abattu-dans-le-centre-de-cannes-un-suspect-interpelle_6826483_3382.html",
    "https://www.lefigaro.fr/actualite-france/evasions-meurtre-d-un-legionnaire-braquages-joseph-menconi-la-fin-d-une-insondable-figure-du-grand-banditisme-corse-20261229",
    "https://www.liberation.fr/societe/police-justice/joseph-menconi-figure-du-grand-banditisme-corse-abattu-a-cannes-20261229_L2FAJTYHWBDXFIHMQFHACWBIUM/",
    "https://www.franceinfo.fr/faits-divers/meurtres/joseph-menconi-figure-du-grand-banditisme-corse-a-ete-abattu-en-pleine-rue-a-cannes_8348930.html#xtor=RSS-3-[lestitres]",
@@ -237,122 +950,6 @@
   ]
  },
  {
-  "id": "us-will-never-seek-permission-to-defend-itself-trump-on-cuba",
-  "titre": "Trump menace Cuba d'une attaque « bien plus puissante » si l'île riposte aux frappes américaines",
-  "titre_presse": "‘US will never seek permission to defend itself’: Trump on Cuba strikes",
-  "domaine": "Politique",
-  "domaine_slug": "politique-institutions",
-  "zone": "international",
-  "date": "2026-12-30",
-  "resume": "La Havane affirme son droit à se défendre. Le président américain l'accuse d'avoir amassé des drones, des missiles et des engins sous-marins explosifs à proximité immédiate des États-Unis.",
-  "source": "Al Jazeera, Axios, BBC",
-  "liens": [
-   "https://timesofindia.indiatimes.com/world/us/us-will-never-seek-permission-to-defend-itself-never-apologise-for-using-force-trump-on-cuba-strikes/articleshow/137155558.cms",
-   "https://kyivindependent.com/trump-says-us-has-attacked-cuba-threatens-further-strikes/",
-   "https://www.axios.com/2026/12/28/cuba-trump-attack-strike-weapons"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 5,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "publie",
-  "scenario_date": null,
-  "a_lire": [
-   "https://www.euronews.com/2026/12/29/cuba-defiant-as-trump-threatens-to-go-all-the-way-with-more-us-air-strikes",
-   "https://www.bbc.co.uk/news/articles/c6d99q3lgje4o?at_medium=RSS&at_campaign=rss",
-   "https://www.theguardian.com/politics/2026/dec/29/uk-us-cuba-strike-ed-miliband",
-   "https://www.nytimes.com/2026/12/29/world/asia/north-korea-missiles-trump-cuba.html",
-   "https://www.aljazeera.com/video/newsfeed/2026/12/30/aje-onl-nf_rubio-holding-talks-with-cuba-after-us-strikes-291226?traffic_source=rss",
-   "https://www.japantimes.co.jp/news/2026/12/30/world/politics/trump-cuba-talks-strikes/",
-   "https://www.straitstimes.com/world/united-states/trump-was-briefed-on-israeli-intelligence-asserting-a-cuba-drone-threat-sources-say",
-   "https://www.thehindu.com/news/international/trump-was-briefed-on-israeli-intelligence-asserting-a-cuba-drone-threatsources-say/article71870412.ece",
-   "https://foreignpolicy.com/2026/12/28/cuba-strikes-trump-military-united-states-regime-change-serbia-president-sudan-ethiopia/",
-   "https://www.theverge.com/news/1063453/cuba-us-strikes-energy-gas-shipping-costs",
-   "https://www.wsj.com/world/trumps-strike-on-cuba-has-made-it-harder-to-negotiate-the-deal-he-wants-95f5d015?mod=rss_worldnews",
-   "https://www.axios.com/2026/12/29/trump-cuba-strikes-un-security-council-mike-waltz"
-  ]
- },
- {
-  "id": "google-pirate-a-noel-un-attaquant-a-vole-des-copies-du-code-",
-  "titre": "Google s'est fait voler du code de deux de ses intelligences artificielles, dont la plus puissante",
-  "titre_presse": "Google piraté à Noël : un attaquant a volé « des copies du code » de Gemini 4",
-  "domaine": "Tech",
-  "domaine_slug": "tech-numerique",
-  "zone": "international",
-  "date": "2026-12-30",
-  "resume": "L'intrus a exploité, les 24 et 25 décembre, une faille liée à l'identifiant d'un employé. Google assure que les données de ses clients n'ont pas été touchées.",
-  "source": "9to5Google, ABC Australie, BBC",
-  "liens": [
-   "https://www.frandroid.com/culture-tech/intelligence-artificielle/google-gemini/3380135_google-pirate-a-noel-un-attaquant-a-vole-des-copies-du-code-de-gemini-4",
-   "https://www.numerama.com/cyberguerre/2409759-piratage-chez-google-lentreprise-annonce-setre-fait-voler-du-code-de-gemini-4-carbon-son-modele-dia-le-plus-puissant.html",
-   "https://www.nytimes.com/2026/12/29/technology/google-attacker-stole-code-ai-models.html"
-  ],
-  "une": true,
-  "importance": "haute",
-  "importance_note": 4,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null,
-  "a_lire": [
-   "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
-   "https://www.nytimes.com/2026/12/29/technology/google-attacker-stole-code-ai-models.html",
-   "https://www.scmp.com/news/world/united-states-canada/article/3379731/google-says-hacker-stole-code-two-gemini-ai-models-data-breach",
-   "https://www.japantimes.co.jp/business/2026/12/30/tech/google-hacker-gemini-ai-data-breach/",
-   "https://www.engadget.com/2358887/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models/",
-   "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
-   "https://www.businessinsider.com/google-hack-christmas-gemini-4-ai-models-code-copies-2026-12",
-   "https://www.dawn.com/news/2054590/google-says-hacker-stole-code-of-two-gemini-ai-models-in-data-breach",
-   "https://www.abc.net.au/news/2026-12-30/google-gemini-hack-stolen-code/107544416",
-   "https://www.stuff.co.nz/business/361075466/google-ai-code-stolen-christmas-day-hack",
-   "https://www.lefigaro.fr/secteur/high-tech/deux-ia-de-google-se-font-pirater-des-copies-de-leur-code-dans-la-nature-20261229",
-   "https://www.numerama.com/cyberguerre/2409759-piratage-chez-google-lentreprise-annonce-setre-fait-voler-du-code-de-gemini-4-carbon-son-modele-dia-le-plus-puissant.html",
-   "https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas",
-   "https://www.straitstimes.com/world/united-states/google-says-attacker-stole-code-of-two-gemini-ai-models-in-data-breach",
-   "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
-   "https://9to5google.com/2026/12/29/google-intrusion-gemini-copied/",
-   "https://www.channelnewsasia.com/business/google-says-hacker-stole-code-two-gemini-ai-models-in-data-breach-6741601",
-   "https://timesofindia.indiatimes.com/technology/tech-news/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models-over-christmas-says-on-december-24-and-25-the-attacker-exploited-a-vulnerability-involving-an-employee-credential-to-/articleshow/137145484.cms",
-   "https://www.hindustantimes.com/world-news/google-faces-data-breach-says-code-of-two-gemini-ai-models-stolen-101798557244335.html",
-   "https://www.ndtv.com/world-news/google-says-hacker-stole-code-of-its-ai-models-gemini-4-hydrogen-and-gemini-4-carbon-12527115#publisher=newsstand"
-  ]
- },
- {
-  "id": "cuba-derriere-miguel-diaz-canel-les-veritables-detenteurs-du",
-  "titre": "Miguel Diaz-Canel, le dirigeant cubain propulsé au premier plan après les frappes américaines",
-  "titre_presse": "Cuba : derrière Miguel Diaz-Canel, les véritables détenteurs du pouvoir",
-  "domaine": "Politique",
-  "domaine_slug": "politique-institutions",
-  "zone": "international",
-  "date": "2026-12-30",
-  "resume": "Au pouvoir depuis 2018, il est le premier dirigeant cubain depuis 1959 à ne pas être issu de la famille Castro. Il est directement visé par des sanctions américaines depuis 2025.",
-  "source": "BFM TV, Courrier international, France 24",
-  "liens": [
-   "https://www.lefigaro.fr/international/qui-est-miguel-diaz-canel-le-president-cubain-propulse-au-premier-plan-apres-les-frappes-americaines-20261229",
-   "https://www.france24.com/fr/vid%C3%A9o/20261229-frappes-%C3%A0-cuba-qui-est-le-dirigeant-de-l-%C3%AEle-miguel-diaz-canel"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 2,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null,
-  "a_lire": [
-   "https://www.lefigaro.fr/international/qui-est-miguel-diaz-canel-le-president-cubain-propulse-au-premier-plan-apres-les-frappes-americaines-20261229",
-   "https://www.liberation.fr/checknews/frappes-americaines-a-cuba-ce-que-revelent-les-images-prises-apres-la-frappe-20261229_WZRZFWZOJVCCTJWYOKSFRKGLMI/",
-   "https://www.franceinfo.fr/monde/cuba/frappes-americaines-sur-cuba/apres-les-frappes-americaines-cuba-tourne-au-ralenti_8349014.html#xtor=RSS-3-[lestitres]",
-   "https://www.france24.com/fr/vid%C3%A9o/20261229-cuba-venezuela-peut-on-comparer-d%C3%ADaz-canel-et-maduro",
-   "https://www.lexpress.fr/monde/amerique/cuba-derriere-miguel-diaz-canel-les-veritables-detenteurs-du-pouvoir-AKWZ3IUXEBGEHGH4KCPW2KST7E/",
-   "https://www.bfmtv.com/international/amerique-nord/etats-unis/video-frappes-americaines-a-cuba-le-jour-d-apres_VN-202612290538.html",
-   "https://www.courrierinternational.com/diaporama/diaporama-l-attaque-americaine-sur-cuba-a-la-une-de-la-presse-internationale_298719",
-   "https://www.lalibre.be/international/2026/12/29/frappes-americaines-poutine-a-exprime-sa-solidarite-aupres-du-president-cubain-4NIUSWLRKRDO3ORSFOF5RC3WYM/",
-   "https://www.ledevoir.com/politique/canada/1035446/pression-monte-ottawa-agisse-apres-attaque-americaine-cuba",
-   "https://ici.radio-canada.ca/article/info/2310384/pression-ottawa-agir-apres-attaque-americaine-cuba"
-  ]
- },
- {
   "id": "u-s-defends-cuba-strikes-during-u-n-security-council-emergen",
   "titre": "Les États-Unis défendent leurs frappes sur Cuba devant le Conseil de sécurité de l'ONU",
   "titre_presse": "U.S. defends Cuba strikes during U.N. Security Council emergency meeting",
@@ -384,6 +981,35 @@
   ]
  },
  {
+  "id": "cuba-iran-and-venezuela-3-us-attacks-and-what-they-mean-for-",
+  "titre": "Les frappes américaines à Cuba ont des implications pour la Chine, selon des observateurs",
+  "titre_presse": "Cuba, Iran and Venezuela: 3 US attacks and what they mean for China",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "zone": "international",
+  "date": "2026-12-30",
+  "resume": "Pékin pourrait ne pas être touché directement, mais sa défense, sa sécurité économique et sa diplomatie sont concernées. L'attaque a visé une installation militaire et un chantier naval.",
+  "source": "Al Jazeera, Axios, BBC",
+  "liens": [
+   "https://www.scmp.com/news/china/diplomacy/article/3379699/cuba-iran-and-venezuela-3-us-attacks-and-what-it-means-china",
+   "https://www.bbc.co.uk/news/articles/c6p99y8k31xgo?at_medium=RSS&at_campaign=rss"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "a_lire": [
+   "https://www.bbc.co.uk/news/articles/c6p99y8k31xgo?at_medium=RSS&at_campaign=rss",
+   "https://www.aljazeera.com/news/2026/12/29/what-roles-did-marco-rubio-and-pete-hegseth-play-in-us-strikes-on-cuba?traffic_source=rss",
+   "https://www.scmp.com/news/china/diplomacy/article/3379699/cuba-iran-and-venezuela-3-us-attacks-and-what-it-means-china",
+   "https://www.thehindu.com/news/international/us-strikes-cuba-from-france-to-india-how-the-world-has-reacted-to-american-attack/article71867456.ece",
+   "https://www.axios.com/2026/12/28/trump-cuba-attack-strikes-drones"
+  ]
+ },
+ {
   "id": "deces-de-paul-jorion-anthropologue-et-economiste-belge-qui-a",
   "titre": "L'économiste belge Paul Jorion, qui avait anticipé la crise financière de 2008, est mort",
   "titre_presse": "Décès de Paul Jorion, anthropologue et économiste belge qui avait anticipé la crise des subprimes",
@@ -410,6 +1036,29 @@
    "https://www.bfmtv.com/economie/il-avait-ete-l-un-des-tres-rares-a-anticiper-la-crise-financiere-de-2008-l-anthropologue-et-economiste-paul-jorion-est-mort-a-l-age-de-80-ans_AD-202612290458.html",
    "https://www.rtbf.be/article/l-economiste-et-anthropologue-belge-paul-jorion-qui-avait-anticipe-la-crise-financiere-de-2008-est-decede-a-l-age-de-80-ans-11835750",
    "https://www.lalibre.be/economie/conjoncture/2026/12/29/paul-jorion-avait-anticipe-la-crise-de-2008-leconomiste-belge-est-decede-des-suites-dun-cancer-XTKTKQCKUBHDVO3SPFNKFJ2OWY/"
+  ]
+ },
+ {
+  "id": "bangladesh-returns-to-the-brink",
+  "titre": "Le Bangladesh revient au bord du gouffre",
+  "titre_presse": "Bangladesh Returns to the Brink",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "zone": "international",
+  "date": "2026-12-29",
+  "resume": "",
+  "source": "Project Syndicate, The Diplomat",
+  "liens": [],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 3,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "a_lire": [
+   "https://www.project-syndicate.org/commentary/possible-sheikh-hasina-reurn-bangladesh-political-turmoil-by-brahma-chellaney-2026-12?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en",
+   "https://thediplomat.com/2026/12/bangladesh-returns-to-the-brink/"
   ]
  },
  {
@@ -465,6 +1114,36 @@
   ]
  },
  {
+  "id": "astronauts-complete-cooling-pump-installation-in-third-iss-s",
+  "titre": "Deux astronautes réparent la Station spatiale internationale en six heures",
+  "titre_presse": "Astronauts complete cooling pump installation in third ISS spacewalk: NASA",
+  "domaine": "Sciences",
+  "domaine_slug": "sciences-environnement",
+  "zone": "international",
+  "date": "2026-12-30",
+  "resume": "Anil Menon et Joshua Kutryk ont remplacé une pompe de refroidissement défaillante depuis le 21 décembre, selon la NASA.",
+  "source": "Al Jazeera, BBC, Euronews",
+  "liens": [
+   "https://www.straitstimes.com/world/united-states/astronauts-complete-cooling-pump-installation-in-third-iss-spacewalk-nasa",
+   "https://www.euronews.com/2026/12/29/astronauts-conduct-third-spacewalk-to-fix-international-space-station-pump",
+   "https://www.bbc.co.uk/news/videos/cmx22pryr93yo?at_medium=RSS&at_campaign=rss"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "a_lire": [
+   "https://www.euronews.com/2026/12/29/astronauts-conduct-third-spacewalk-to-fix-international-space-station-pump",
+   "https://www.bbc.co.uk/news/videos/cmx22pryr93yo?at_medium=RSS&at_campaign=rss",
+   "https://www.theguardian.com/science/2026/dec/29/international-space-station-repairs-spacewalk",
+   "https://www.aljazeera.com/video/newsfeed/2026/12/29/astronauts-complete-spacewalk-to-repair-iss-cooling-system?traffic_source=rss",
+   "https://www.straitstimes.com/world/united-states/astronauts-complete-cooling-pump-installation-in-third-iss-spacewalk-nasa"
+  ]
+ },
+ {
   "id": "frappe-americaine-sur-cuba-l-onu-parle-de-violation-du-droit",
   "titre": "L'ONU estime que la frappe américaine sur Cuba viole le droit international",
   "titre_presse": "Frappe américaine sur Cuba : l'ONU parle de violation du droit international, le Conseil de sécurité se réunira en urgence ce mardi",
@@ -495,6 +1174,36 @@
    "https://www.euronews.com/2026/12/29/un-chief-guterres-says-us-strikes-on-cuba-violated-international-law",
    "https://www.bbc.co.uk/news/articles/cjp33ynd3zd0o?at_medium=RSS&at_campaign=rss",
    "https://news.un.org/feed/view/en/story/2026/12/1169081"
+  ]
+ },
+ {
+  "id": "cuba-derriere-miguel-diaz-canel-les-veritables-detenteurs-du",
+  "titre": "Miguel Diaz-Canel, le dirigeant cubain propulsé au premier plan après les frappes américaines",
+  "titre_presse": "Cuba : derrière Miguel Diaz-Canel, les véritables détenteurs du pouvoir",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "zone": "international",
+  "date": "2026-12-30",
+  "resume": "Au pouvoir depuis 2018, il est le premier dirigeant cubain depuis 1959 à ne pas être issu de la famille Castro. Il est directement visé par des sanctions américaines depuis 2025.",
+  "source": "BFM TV, France 24, France Info",
+  "liens": [
+   "https://www.lefigaro.fr/international/qui-est-miguel-diaz-canel-le-president-cubain-propulse-au-premier-plan-apres-les-frappes-americaines-20261229",
+   "https://www.france24.com/fr/vid%C3%A9o/20261229-frappes-%C3%A0-cuba-qui-est-le-dirigeant-de-l-%C3%AEle-miguel-diaz-canel"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "a_lire": [
+   "https://www.lefigaro.fr/international/qui-est-miguel-diaz-canel-le-president-cubain-propulse-au-premier-plan-apres-les-frappes-americaines-20261229",
+   "https://www.franceinfo.fr/monde/cuba/frappes-americaines-sur-cuba/apres-les-frappes-americaines-cuba-tourne-au-ralenti_8349014.html#xtor=RSS-3-%5Bmonde%5D",
+   "https://www.france24.com/fr/vid%C3%A9o/20261229-cuba-venezuela-peut-on-comparer-d%C3%ADaz-canel-et-maduro",
+   "https://www.lexpress.fr/monde/amerique/cuba-derriere-miguel-diaz-canel-les-veritables-detenteurs-du-pouvoir-AKWZ3IUXEBGEHGH4KCPW2KST7E/",
+   "https://www.bfmtv.com/international/amerique-nord/etats-unis/video-frappes-americaines-a-cuba-le-jour-d-apres_VN-202612290538.html",
+   "https://www.lalibre.be/international/2026/12/29/frappes-americaines-poutine-a-exprime-sa-solidarite-aupres-du-president-cubain-4NIUSWLRKRDO3ORSFOF5RC3WYM/"
   ]
  },
  {
@@ -530,6 +1239,39 @@
   ]
  },
  {
+  "id": "les-grands-patrons-de-l-ia-auditionnes-par-le-congres-americ",
+  "titre": "Le Congrès américain convoque Musk, Zuckerberg et Altman sur l'intelligence artificielle",
+  "titre_presse": "Les grands patrons de l'IA auditionnés par le Congrès américain le 9 février",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "zone": "international",
+  "date": "2026-12-29",
+  "resume": "L'audition du 9 février portera sur la régulation du secteur. Dario Amodei, patron d'Anthropic, et Sundar Pichai, à la tête d'Alphabet, la maison mère de Google, seront aussi entendus.",
+  "source": "Axios, Engadget, La Libre",
+  "liens": [
+   "https://www.rfi.fr/fr/am%C3%A9riques/20261229-les-grands-patrons-de-l-ia-auditionn%C3%A9s-par-le-congr%C3%A8s-am%C3%A9ricain-le-9-f%C3%A9vrier",
+   "https://www.lalibre.be/economie/entreprises-startup/2026/12/29/les-grands-patrons-de-lia-auditionnes-par-le-congres-americain-le-9-fevrier-YI7FZTN6XZD5FG63JX5ZSPUUN4/",
+   "https://www.lefigaro.fr/secteur/high-tech/mark-zuckerberg-sam-altman-elon-musk-les-patrons-de-la-tech-convoques-au-congres-americain-sur-la-regulation-de-l-ia-20261229"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "a_lire": [
+   "https://www.lefigaro.fr/secteur/high-tech/mark-zuckerberg-sam-altman-elon-musk-les-patrons-de-la-tech-convoques-au-congres-americain-sur-la-regulation-de-l-ia-20261229",
+   "https://www.rfi.fr/fr/am%C3%A9riques/20261229-les-grands-patrons-de-l-ia-auditionn%C3%A9s-par-le-congr%C3%A8s-am%C3%A9ricain-le-9-f%C3%A9vrier",
+   "https://www.nytimes.com/2026/12/29/technology/musk-altman-zuckerberg-congress-ai-safety.html",
+   "https://www.scmp.com/news/us/economy-trade-business/article/3379733/musk-zuckerberg-altman-and-others-face-us-congress-ai-hearing",
+   "https://www.straitstimes.com/world/united-states/elon-musk-mark-zuckerberg-sam-altman-to-face-us-congress-ai-hearing",
+   "https://www.engadget.com/2359174/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety/",
+   "https://www.axios.com/2026/12/29/ai-anthropic-amodei-altman-musk-meta-hearing",
+   "https://www.lalibre.be/economie/entreprises-startup/2026/12/29/les-grands-patrons-de-lia-auditionnes-par-le-congres-americain-le-9-fevrier-YI7FZTN6XZD5FG63JX5ZSPUUN4/"
+  ]
+ },
+ {
   "id": "mark-zuckerberg-sam-altman-elon-musk-les-grands-patrons-de-l",
   "titre": "Le Congrès américain entendra Elon Musk et d'autres dirigeants de la tech le 9 février",
   "titre_presse": "Mark Zuckerberg, Sam Altman, Elon Musk… Les grands patrons de l'IA auditionnés par le Congrès américain le 9 février",
@@ -561,6 +1303,32 @@
    "https://www.engadget.com/2359174/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety/",
    "https://www.axios.com/2026/12/29/ai-anthropic-amodei-altman-musk-meta-hearing",
    "https://www.lalibre.be/economie/entreprises-startup/2026/12/29/les-grands-patrons-de-lia-auditionnes-par-le-congres-americain-le-9-fevrier-YI7FZTN6XZD5FG63JX5ZSPUUN4/"
+  ]
+ },
+ {
+  "id": "us-isolated-as-un-security-council-members-condemn-attack-on",
+  "titre": "À l'ONU, même des alliés des États-Unis condamnent leur attaque contre Cuba",
+  "titre_presse": "US isolated as UN security council members condemn attack on Cuba",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "zone": "international",
+  "date": "2026-12-29",
+  "resume": "Lors d'une réunion d'urgence, alliés et grandes puissances ont condamné les frappes américaines comme une violation du droit international. Le secrétaire général de l'ONU a déclaré que « la force du droit doit l'emporter sur le droit de la force ».",
+  "source": "Nations unies, The Guardian",
+  "liens": [
+   "https://www.theguardian.com/world/2026/dec/29/us-isolated-un-security-council-condemn-attack-cuba-trump",
+   "https://news.un.org/feed/view/en/story/2026/12/1169085"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 5,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "a_lire": [
+   "https://www.theguardian.com/world/2026/dec/29/us-isolated-un-security-council-condemn-attack-cuba-trump",
+   "https://news.un.org/feed/view/en/story/2026/12/1169085"
   ]
  },
  {
@@ -612,34 +1380,59 @@
   ]
  },
  {
-  "id": "plus-de-5-700-migrants-morts-en-tentant-de-rejoindre-l-espag",
-  "titre": "Plus de 5.700 migrants sont morts en 2026 en tentant de rejoindre l'Espagne, selon une ONG",
-  "titre_presse": "Plus de 5.700 migrants morts en tentant de rejoindre l’Espagne, deux fois plus qu’en 2025",
+  "id": "over-5-700-people-died-trying-to-reach-spain-this-year-aid-g",
+  "titre": "Plus de 5 700 personnes sont mortes cette année en voulant gagner l'Espagne, selon une association",
+  "titre_presse": "Over 5,700 people died trying to reach Spain this year, aid group says",
   "domaine": "Société",
   "domaine_slug": "societe",
   "zone": "international",
   "date": "2026-12-29",
-  "resume": "C'est presque le double de 2025, d'après l'association Caminando Fronteras. La traversée entre la Gambie et les îles Canaries est particulièrement meurtrière.",
-  "source": "20 Minutes, Al Jazeera, Euronews",
+  "resume": "La traversée de l'océan Atlantique est depuis longtemps l'une des routes migratoires les plus meurtrières au monde.",
+  "source": "Al Jazeera, Foreign Policy",
   "liens": [
-   "https://www.20minutes.fr/monde/espagne/4272609-20261229-plus-5-700-migrants-morts-tentant-rejoindre-espagne-deux-fois-plus-2025?at_medium=display&at_campaign=149",
-   "https://www.liberation.fr/international/europe/le-nombre-de-migrants-morts-en-tentant-de-rejoindre-lespagne-depuis-lafrique-a-presque-double-en-un-an-20261229_6LUKVOTMJVF3HBMVXPQULGLLT4/"
+   "https://www.aljazeera.com/news/2026/12/29/over-5700-people-died-trying-to-reach-spain-this-year-aid-group-says?traffic_source=rss"
   ],
   "une": false,
   "importance": "haute",
-  "importance_note": 3,
+  "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
   "scenario_date": null,
   "a_lire": [
    "https://www.aljazeera.com/news/2026/12/29/over-5700-people-died-trying-to-reach-spain-this-year-aid-group-says?traffic_source=rss",
-   "https://foreignpolicy.com/2026/12/24/protest-cost-living-economic-frustration-youth-europe-france-india/",
+   "https://foreignpolicy.com/2026/12/24/protest-cost-living-economic-frustration-youth-europe-france-india/"
+  ]
+ },
+ {
+  "id": "plus-de-5-700-migrants-morts-en-tentant-de-rejoindre-l-espag",
+  "titre": "Plus de 5 700 personnes sont mortes cette année en voulant gagner l'Espagne, selon une association",
+  "titre_presse": "Over 5,700 people died trying to reach Spain this year, aid group says",
+  "domaine": "Société",
+  "domaine_slug": "societe",
+  "zone": "international",
+  "date": "2026-12-29",
+  "resume": "La traversée de l'océan Atlantique est depuis longtemps l'une des routes migratoires les plus meurtrières au monde.",
+  "source": "20 Minutes, Al Jazeera, Euronews",
+  "liens": [
+   "https://www.20minutes.fr/monde/espagne/4272609-20261229-plus-5-700-migrants-morts-tentant-rejoindre-espagne-deux-fois-plus-2025?at_medium=display&at_campaign=149",
+   "https://www.liberation.fr/international/europe/le-nombre-de-migrants-morts-en-tentant-de-rejoindre-lespagne-depuis-lafrique-a-presque-double-en-un-an-20261229_6LUKVOTMJVF3HBMVXPQULGLLT4/",
+   "https://www.aljazeera.com/news/2026/12/29/over-5700-people-died-trying-to-reach-spain-this-year-aid-group-says?traffic_source=rss"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "a_lire": [
    "https://www.liberation.fr/international/europe/le-nombre-de-migrants-morts-en-tentant-de-rejoindre-lespagne-depuis-lafrique-a-presque-double-en-un-an-20261229_6LUKVOTMJVF3HBMVXPQULGLLT4/",
    "https://www.franceinfo.fr/monde/europe/migrants/plus-de-5-700-migrants-sont-morts-en-2026-en-tentant-de-rejoindre-l-espagne_8348633.html#xtor=RSS-3-%5Bmonde%5D",
    "https://www.20minutes.fr/monde/espagne/4272609-20261229-plus-5-700-migrants-morts-tentant-rejoindre-espagne-deux-fois-plus-2025?at_medium=display&at_campaign=149",
    "https://fr.euronews.com/2026/12/29/plus-de-5-700-migrants-morts-en-tentant-de-rejoindre-lespagne-en-2026-selon-une-ong",
-   "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOUl9udTRwQ3UtczlZeUxLY1E1TjFHUlBrcnZHTWJlUHl2c3B0TnhNUllCUjU4NmpBSFk3X3hZYXhOZ1k4SHBXTzQ2U0tmXzhCcFRzRm0tbVZiVkhfaDU3MTJCMGwwcS1aZnhrbTJqeU9uclplTEs4ekNtZk91SmFMYUJZUUFfYVV1OWptb25ScWxJWGIzODRpYkdIZ2l2VTBweWwtMkNlRUdVT2pjMWZfcVhxZlE5aW5HTlVic2lmeGtJNW90a1RsQ241X1FZZFpja3c?oc=5"
+   "https://www.aljazeera.com/news/2026/12/29/over-5700-people-died-trying-to-reach-spain-this-year-aid-group-says?traffic_source=rss",
+   "https://foreignpolicy.com/2026/12/24/protest-cost-living-economic-frustration-youth-europe-france-india/"
   ]
  },
  {
@@ -750,18 +1543,17 @@
  },
  {
   "id": "legislatives-en-espagne-charge-de-former-un-gouvernement-alb",
-  "titre": "En Espagne, le roi charge le chef de la droite de former un gouvernement",
+  "titre": "En Espagne, l'extrême droite va soutenir Alberto Nuñez Feijoo, dirigeant de droite, pour gouverner",
   "titre_presse": "Législatives en Espagne : chargé de former un gouvernement, Alberto Nuñez Feijoo devrait être investi mi-janvier",
   "domaine": "Politique",
   "domaine_slug": "politique-institutions",
   "zone": "international",
   "date": "2026-12-29",
-  "resume": "La chambre basse du Parlement annonce que l'investiture d'Alberto Núñez Feijóo aura lieu les 12 et 13 janvier.",
-  "source": "BFM TV, Euronews, France Info",
+  "resume": "Il est désormais chargé de former un gouvernement. Le débat d'investiture à la chambre basse du Parlement aura lieu les 12 et 13 janvier.",
+  "source": "Euronews, France Info, Le Monde",
   "liens": [
    "https://www.liberation.fr/international/europe/legislatives-en-espagne-charge-de-former-un-gouvernement-alberto-nunez-feijoo-devrait-etre-investi-mi-janvier-20261229_PI453KRB5JFJREHWK3GBBTHHL4/",
-   "https://news.google.com/rss/articles/CBMilgJBVV95cUxNdTl2UkpEaEFpNk5TeXF5S0Jhb3RUOTFRRlBKM1RSV2tHdndRaXJ1cUd0S2FwV1pzZ3VhRWxxS09aSFNsOW4xd0hkcVBtWXA1eFhESl90VnprZlNRLUNMQmo0MXZ6Y01lX2tzcjlaYnNHQzU4MHF0VGhYcVA4cVFwa0ZNbXYtazd1U2FZWjcyQjlSdHFleGc0N0JuT3hnRVQ3STN3bGE5eVUwSUctUGtObDAxUmV3TjRHalY1Tl9RR01NYlNvWjVCZjBVUWZsVGRnaFVIM1ZuN3BBcFZWUVBnQXJHNjl6ZmYtNEprckRzc2pEYmFGVnlBcktHY3ozUTAxVGdzSGQtR1o0bld3VXF3eEFFbWd5dw?oc=5",
-   "https://www.bfmtv.com/international/europe/espagne/legislatives-en-espagne-le-roi-felipe-vi-charge-le-chef-de-la-droite-alberto-nunez-feijoo-de-former-un-gouvernement_AD-202612290308.html"
+   "https://www.lemonde.fr/international/article/2026/12/29/espagne-le-chef-de-la-droite-alberto-nunez-feijoo-charge-de-former-un-gouvernement_6826265_3210.html"
   ],
   "une": false,
   "importance": "haute",
@@ -775,11 +1567,39 @@
    "https://www.liberation.fr/international/europe/legislatives-en-espagne-charge-de-former-un-gouvernement-alberto-nunez-feijoo-devrait-etre-investi-mi-janvier-20261229_PI453KRB5JFJREHWK3GBBTHHL4/",
    "https://www.franceinfo.fr/monde/espagne/en-espagne-le-chef-de-la-droite-alberto-nunez-feijoo-charge-de-former-un-gouvernement_8348765.html#xtor=RSS-3-%5Bmonde%5D",
    "https://fr.euronews.com/2026/12/29/espagne-le-roi-felipe-vi-charge-le-conservateur-alberto-nunez-feijoo-de-former-un-gouverne",
-   "https://www.rts.ch/info/monde/2026/article/espagne-alberto-nunez-feijoo-charge-de-former-le-gouvernement-29461774.html?rts_source=rss_t",
-   "https://news.google.com/rss/articles/CBMilgJBVV95cUxNdTl2UkpEaEFpNk5TeXF5S0Jhb3RUOTFRRlBKM1RSV2tHdndRaXJ1cUd0S2FwV1pzZ3VhRWxxS09aSFNsOW4xd0hkcVBtWXA1eFhESl90VnprZlNRLUNMQmo0MXZ6Y01lX2tzcjlaYnNHQzU4MHF0VGhYcVA4cVFwa0ZNbXYtazd1U2FZWjcyQjlSdHFleGc0N0JuT3hnRVQ3STN3bGE5eVUwSUctUGtObDAxUmV3TjRHalY1Tl9RR01NYlNvWjVCZjBVUWZsVGRnaFVIM1ZuN3BBcFZWUVBnQXJHNjl6ZmYtNEprckRzc2pEYmFGVnlBcktHY3ozUTAxVGdzSGQtR1o0bld3VXF3eEFFbWd5dw?oc=5",
-   "https://www.franceinfo.fr/monde/espagne/en-espagne-le-chef-de-la-droite-alberto-nunez-feijoo-charge-de-former-un-gouvernement_8348765.html#xtor=RSS-3-[lestitres]",
-   "https://www.bfmtv.com/international/europe/espagne/legislatives-en-espagne-le-roi-felipe-vi-charge-le-chef-de-la-droite-alberto-nunez-feijoo-de-former-un-gouvernement_AD-202612290308.html",
-   "https://www.rtbf.be/article/elections-en-espagne-le-soutien-des-deputes-du-parti-d-extreme-droite-vox-ouvre-le-poste-de-premier-ministre-a-alberto-nunez-feijoo-11835673"
+   "https://www.rts.ch/info/monde/2026/article/espagne-alberto-nunez-feijoo-charge-de-former-le-gouvernement-29461774.html?rts_source=rss_t"
+  ]
+ },
+ {
+  "id": "raphael-glucksmann-met-en-garde-contre-les-candidats-qui-veu",
+  "titre": "Raphaël Glucksmann dénonce les candidats qui veulent « soumettre » la France à Poutine",
+  "titre_presse": "Raphaël Glucksmann met en garde contre les candidats qui veulent \"soumettre\" la France à Poutine après les violations de l'espace aérien finlandais",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "zone": "france",
+  "date": "2026-12-29",
+  "resume": "Le candidat de Place publique réagit après la violation de l'espace aérien finlandais par un missile russe le 23 décembre. Il estime que ceux qui ignorent les attaques russes ne sont pas aptes à diriger le pays.",
+  "source": "BBC, Deutsche Welle, France Info",
+  "liens": [
+   "https://www.franceinfo.fr/elections/raphael-glucksmann-met-en-garde-contre-les-candidats-qui-veulent-soumettre-la-france-a-poutine-apres-les-violations-presumees-de-l-espace-aerien-finlandais_8346086.html#xtor=RSS-3-%5Bpolitique%5D",
+   "https://www.vie-publique.fr/en-bref/305879-finlande-un-missile-russe-abattu-dans-son-espace-aerien?egn-publisher=dila_vp&egn-name=informer_rss_actualites"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "a_lire": [
+   "https://www.bbc.co.uk/news/videos/c64gg0w0x2j3o?at_medium=RSS&at_campaign=rss",
+   "https://www.nytimes.com/2026/12/29/world/europe/finland-russia-missile-putin-apology.html",
+   "https://www.washingtonpost.com/world/2026/12/28/putin-tells-finlands-president-malfunction-sent-missile-into-finnish-territory/",
+   "https://www.dw.com/en/putin-apologizes-to-finland-for-russian-missile-incursion/a-80309654?maca=en-rss-en-all-1573-rdf",
+   "https://news.sky.com/story/putin-admits-russian-missile-crossed-into-finland-following-technical-malfunction-13628188",
+   "https://kyivindependent.com/putin-tells-finnish-president-russian-missile-entered-its-airspace-by-mistake/",
+   "https://www.franceinfo.fr/elections/raphael-glucksmann-met-en-garde-contre-les-candidats-qui-veulent-soumettre-la-france-a-poutine-apres-les-violations-presumees-de-l-espace-aerien-finlandais_8346086.html#xtor=RSS-3-%5Bpolitique%5D",
+   "https://www.vie-publique.fr/en-bref/305879-finlande-un-missile-russe-abattu-dans-son-espace-aerien?egn-publisher=dila_vp&egn-name=informer_rss_actualites"
   ]
  },
  {
@@ -813,33 +1633,6 @@
   ]
  },
  {
-  "id": "china-russia-condemn-u-s-strikes-on-cuba-pledge-support-for-",
-  "titre": "La Chine et la Russie condamnent les frappes américaines sur Cuba et promettent leur soutien à La Havane",
-  "titre_presse": "China, Russia condemn U.S. strikes on Cuba, pledge support for Havana",
-  "domaine": "Politique",
-  "domaine_slug": "politique-institutions",
-  "zone": "international",
-  "date": "2026-12-29",
-  "resume": "Air China a annulé son prochain vol vers La Havane en raison des risques dans l'espace aérien. Les frappes ont visé une installation militaire et un chantier naval à La Havane.",
-  "source": "Asia Times, Axios, South China Morning Post",
-  "liens": [
-   "https://www.axios.com/2026/12/28/china-russia-cuba-us-strikes",
-   "https://www.scmp.com/news/china/diplomacy/article/3379728/air-chinas-cuba-flight-will-not-take-after-all-following-us-strikes-havana"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 5,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null,
-  "a_lire": [
-   "https://www.scmp.com/news/china/diplomacy/article/3379728/air-chinas-cuba-flight-will-not-take-after-all-following-us-strikes-havana",
-   "https://www.axios.com/2026/12/28/china-russia-cuba-us-strikes",
-   "https://asiatimes.com/2026/12/cuba-strikes-hand-china-a-new-spin-on-taiwan/"
-  ]
- },
- {
   "id": "apres-la-fermeture-definitive-du-bhv-son-president-sera-juge",
   "titre": "Le président du BHV sera jugé en 2027 pour travail dissimulé",
   "titre_presse": "Après la fermeture définitive du BHV, son président sera jugé en 2027 pour travail dissimulé",
@@ -869,7 +1662,40 @@
    "https://www.challenges.fr/entreprise/commerce-et-distribution/travail-dissimule-et-obstacle-a-linspection-du-travail-dans-la-tourmente-le-president-du-bhv-sera-juge-le-20-septembre_647832",
    "https://www.lemonde.fr/economie/article/2026/12/27/le-bhv-emblematique-grand-magasin-parisien-a-ferme-ses-portes-apres-170-ans-d-histoire_6825863_3235.html",
    "https://www.rts.ch/info/monde/2026/article/bhv-le-grand-magasin-parisien-ferme-apres-170-ans-29459774.html?rts_source=rss_t",
-   "https://news.google.com/rss/articles/CBMizAFBVV95cUxNMkpnMi1CREd2emFWT1RfdnZqMDlPUWpCbXA1ME5QOHl0c1J2YnpkSVVjNV9PX3FiSy0yU2NlZnpUTkhaYXRRc3pHaVhPRGxvWFVXUExrdGhkNk5tMnpfZ25VVmtwM3RBbjRCa0gzczZrLUhVdlF3cXhQQnlZQzlZM0l0aklvYzYwTDNBT1JzVFJxN3ZLaGhUZGlCMDR0LVZYTG9nRVp6RnFFTlBoMnJnUUNaZmo2bHFNMHZvM1pJOVoxMkhpQnkzeWRDSlI?oc=5"
+   "https://news.google.com/rss/articles/CBMizAFBVV95cUxNMkpnMi1CREd2emFWT1RfdnZqMDlPUWpCbXA1ME5QOHl0c1J2YnpkSVVjNV9PX3FiSy0yU2NlZnpUTkhaYXRRc3pHaVhPRGxvWFVXUExrdGhkNk5tMnpfZ25VVmtwM3RBbjRCa0gzczZrLUhVdlF3cXhQQnlZQzlZM0l0aklvYzYwTDNBT1JzVFJxN3ZLaGhUZGlCMDR0LVZYTG9nRVp6RnFFTlBoMnJnUUNaZmo2bHFNMHZvM1pJOVoxMkhpQnkzeWRDSlI?oc=5",
+   "https://www.franceinfo.fr/economie/entreprises/apres-la-fermeture-definitive-du-bhv-son-president-sera-juge-en-2027-pour-travail-dissimule_8348888.html#xtor=RSS-3-%5Beconomie%5D",
+   "https://news.google.com/rss/articles/CBMihgJBVV95cUxQdy1uUW9sYlRVcVJJMW1abTRuc1E5YVlQU29TX2ZRZlBVMWd3eDZPVU5qMV9peTdYdEcyMUMxWkM0V1pDckNWMmFGbmYxUDlwWkc5OUpZRU93Si1oX0wtd0dwdUFHQzAxR0lvSGFjTW9lcGtzVWRGbjRIeWtNdWNoZ3hnd0d6WTV0SkdCR0E2bEVRUkVRSnVaRmJ3ZUJ6dUp1LVBwY2RnU00wbXVNZG96dll3RVR4cHJYQWgtMm9DTTA4Tko0Vi01TmpTOWZjMm1kVkQ2N0RON3p3SkJQQ0ZoNTA5dE9WYVh3TEtBOEJCYnJxZUgwTXZ6RG5Pck96MURBX2lRZEh3?oc=5"
+  ]
+ },
+ {
+  "id": "paris-le-president-du-bhv-karl-stephane-cottendin-sera-juge-",
+  "titre": "Le président du BHV sera jugé en septembre pour travail dissimulé",
+  "titre_presse": "Paris : le président du BHV Karl-Stéphane Cottendin sera jugé le 20 septembre pour « travail dissimulé",
+  "domaine": "Société",
+  "domaine_slug": "societe",
+  "zone": "france",
+  "date": "2026-12-29",
+  "resume": "Il est soupçonné d'avoir employé plusieurs salariés sans déclaration préalable à l'embauche. Le BHV a fermé définitivement ses portes dimanche dernier.",
+  "source": "BFM, Challenges, France 24",
+  "liens": [
+   "https://news.google.com/rss/articles/CBMihgJBVV95cUxQdy1uUW9sYlRVcVJJMW1abTRuc1E5YVlQU29TX2ZRZlBVMWd3eDZPVU5qMV9peTdYdEcyMUMxWkM0V1pDckNWMmFGbmYxUDlwWkc5OUpZRU93Si1oX0wtd0dwdUFHQzAxR0lvSGFjTW9lcGtzVWRGbjRIeWtNdWNoZ3hnd0d6WTV0SkdCR0E2bEVRUkVRSnVaRmJ3ZUJ6dUp1LVBwY2RnU00wbXVNZG96dll3RVR4cHJYQWgtMm9DTTA4Tko0Vi01TmpTOWZjMm1kVkQ2N0RON3p3SkJQQ0ZoNTA5dE9WYVh3TEtBOEJCYnJxZUgwTXZ6RG5Pck96MURBX2lRZEh3?oc=5",
+   "https://www.lefigaro.fr/societes/le-president-du-bhv-karl-stephane-cottendin-sera-juge-le-20-septembre-pour-travail-dissimule-20261229",
+   "https://www.france24.com/fr/france/20261229-pr%C3%A9sident-bhv-grand-magasin-jug%C3%A9-travail-dissimul%C3%A9-septembre-2027-proc%C3%A8s-justice"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "a_lire": [
+   "https://www.lefigaro.fr/societes/le-president-du-bhv-karl-stephane-cottendin-sera-juge-le-20-septembre-pour-travail-dissimule-20261229",
+   "https://www.franceinfo.fr/economie/entreprises/apres-la-fermeture-definitive-du-bhv-son-president-sera-juge-en-2027-pour-travail-dissimule_8348888.html#xtor=RSS-3-%5Beconomie%5D",
+   "https://www.france24.com/fr/france/20261229-pr%C3%A9sident-bhv-grand-magasin-jug%C3%A9-travail-dissimul%C3%A9-septembre-2027-proc%C3%A8s-justice",
+   "https://www.bfmtv.com/economie/entreprises/le-president-du-bhv-sera-juge-pour-travail-dissimule-le-20-septembre_AD-202612290346.html",
+   "https://www.challenges.fr/entreprise/commerce-et-distribution/travail-dissimule-et-obstacle-a-linspection-du-travail-dans-la-tourmente-le-president-du-bhv-sera-juge-le-20-septembre_647832",
+   "https://news.google.com/rss/articles/CBMihgJBVV95cUxQdy1uUW9sYlRVcVJJMW1abTRuc1E5YVlQU29TX2ZRZlBVMWd3eDZPVU5qMV9peTdYdEcyMUMxWkM0V1pDckNWMmFGbmYxUDlwWkc5OUpZRU93Si1oX0wtd0dwdUFHQzAxR0lvSGFjTW9lcGtzVWRGbjRIeWtNdWNoZ3hnd0d6WTV0SkdCR0E2bEVRUkVRSnVaRmJ3ZUJ6dUp1LVBwY2RnU00wbXVNZG96dll3RVR4cHJYQWgtMm9DTTA4Tko0Vi01TmpTOWZjMm1kVkQ2N0RON3p3SkJQQ0ZoNTA5dE9WYVh3TEtBOEJCYnJxZUgwTXZ6RG5Pck96MURBX2lRZEh3?oc=5"
   ]
  },
  {
@@ -1034,28 +1860,34 @@
   ]
  },
  {
-  "id": "quelles-politiques-pour-adapter-la-foret-fran-aise-au-change",
-  "titre": "Face au changement climatique, l'État prépare un nouveau plan pour la forêt française",
-  "titre_presse": "Quelles politiques pour adapter la forêt française au changement climatique ?",
+  "id": "l-ukraine-et-la-russie-annoncent-un-nouvel-echange-de-700-pr",
+  "titre": "La Russie et l'Ukraine vont échanger 1 400 prisonniers avant une trêve du Nouvel An",
+  "titre_presse": "L'Ukraine et la Russie annoncent un nouvel échange de 700 prisonniers cette semaine",
   "domaine": "Politique",
   "domaine_slug": "politique-institutions",
-  "zone": "france",
+  "zone": "international",
   "date": "2026-12-29",
-  "resume": "Attendu en janvier 2027, le Programme national de la forêt et du bois doit définir les stratégies politiques de la prochaine décennie.",
-  "source": "France 24, The Conversation",
+  "resume": "Selon Donald Trump, chaque camp libérera 700 détenus les 30 et 31 décembre. Le Kremlin ne montre toutefois aucun signe de vouloir mettre fin à la guerre.",
+  "source": "Courrier international, Euronews, France 24",
   "liens": [
-   "https://theconversation.com/quelles-politiques-pour-adapter-la-foret-francaise-au-changement-climatique-299336"
+   "https://fr.euronews.com/2026/12/29/lukraine-et-la-russie-annoncent-un-nouvel-echange-de-700-prisonniers-cette-semaine",
+   "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/l-ukraine-et-la-russie-annoncent-un-echange-de-700-prisonniers-fin-decembre_8348213.html#xtor=RSS-3-[lestitres]",
+   "https://www.france24.com/fr/europe/20261229-kiev-et-moscou-annoncent-un-%C3%A9change-de-700-prisonniers-cette-semaine"
   ],
   "une": false,
   "importance": "haute",
   "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
-  "scenario_statut": "prevu",
-  "scenario_date": "2027-01-01",
+  "scenario_statut": "veille",
+  "scenario_date": null,
   "a_lire": [
-   "https://www.france24.com/fr/vid%C3%A9o/20261229-quel-est-le-co%C3%BBt-%C3%A9conomique-du-changement-climatique",
-   "https://theconversation.com/quelles-politiques-pour-adapter-la-foret-francaise-au-changement-climatique-299336"
+   "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/l-ukraine-et-la-russie-annoncent-un-echange-de-700-prisonniers-fin-decembre_8348213.html#xtor=RSS-3-[lestitres]",
+   "https://www.france24.com/fr/europe/20261229-kiev-et-moscou-annoncent-un-%C3%A9change-de-700-prisonniers-cette-semaine",
+   "https://www.courrierinternational.com/article/guerre-entre-deux-treves-l-ukraine-s-attend-au-pire_298799",
+   "https://www.straitstimes.com/world/europe/russia-ukraine-to-exchange-1400-prisoners-of-war-on-december-30-to-31",
+   "https://fr.euronews.com/2026/12/29/lukraine-et-la-russie-annoncent-un-nouvel-echange-de-700-prisonniers-cette-semaine",
+   "https://www.rts.ch/info/monde/2026/article/guerre-en-ukraine-echange-de-1400-prisonniers-prevu-29461887.html?rts_source=rss_t"
   ]
  },
  {
@@ -1113,6 +1945,32 @@
   ]
  },
  {
+  "id": "presidentielle-2027-face-au-harcelement-des-candidats-ce-mai",
+  "titre": "Un maire de Dordogne annonce qu'il ne parrainera aucun candidat à la présidentielle",
+  "titre_presse": "Présidentielle 2027 : Face au « harcèlement » des candidats, ce maire de Dordogne annonce qu’il ne parrainera personne",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "zone": "france",
+  "date": "2026-12-29",
+  "resume": "Alain Castang, maire de Rouffignac-de-Sigoulès, dit être sollicité de toutes parts. Les 500 signatures sont nécessaires pour qu'un candidat se présente à l'élection.",
+  "source": "20 Minutes, Vie-publique",
+  "liens": [
+   "https://www.20minutes.fr/politique/4272591-20261229-presidentielle-2027-face-harcelement-candidats-maire-dordogne-annonce-parrainera-personne?at_medium=display&at_campaign=149",
+   "https://www.vie-publique.fr/eclairage/23872-parrainage-des-candidats-la-presidentielle-les-500-signatures?egn-publisher=dila_vp&egn-name=informer_rss_actualites"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 1,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "a_lire": [
+   "https://www.20minutes.fr/politique/4272591-20261229-presidentielle-2027-face-harcelement-candidats-maire-dordogne-annonce-parrainera-personne?at_medium=display&at_campaign=149",
+   "https://www.vie-publique.fr/eclairage/23872-parrainage-des-candidats-la-presidentielle-les-500-signatures?egn-publisher=dila_vp&egn-name=informer_rss_actualites"
+  ]
+ },
+ {
   "id": "un-delai-de-tolerance-est-prevu-pour-payer-les-amendes-en-li",
   "titre": "Amendes.gouv.fr en panne : un délai de tolérance accordé pour payer",
   "titre_presse": "Un délai de tolérance est prévu pour payer les amendes en ligne sur Amendes.gouv.fr, suspendu depuis le 24 décembre",
@@ -1142,18 +2000,19 @@
   ]
  },
  {
-  "id": "raphael-glucksmann-met-en-garde-contre-les-candidats-qui-veu",
-  "titre": "Raphaël Glucksmann dénonce les candidats qui veulent « soumettre » la France à Poutine",
-  "titre_presse": "Raphaël Glucksmann met en garde contre les candidats qui veulent \"soumettre\" la France à Poutine après les violations de l'espace aérien finlandais",
+  "id": "la-preuve-que-notre-reaction-n-est-pas-si-anodine-apres-les-",
+  "titre": "Macron défend sa position « très claire » sur Cuba après les critiques de Trump",
+  "titre_presse": "\"La preuve que notre réaction n'est pas si anodine\" : après les critiques de Donald Trump, l'entourage d'Emmanuel Macron défend une position \"très claire\" sur Cuba",
   "domaine": "Politique",
   "domaine_slug": "politique-institutions",
   "zone": "france",
   "date": "2026-12-29",
-  "resume": "Le candidat de Place publique réagit après la violation de l'espace aérien finlandais par un missile russe le 23 décembre. Il estime que ceux qui ignorent les attaques russes ne sont pas aptes à diriger le pays.",
-  "source": "France Info, Vie-publique",
+  "resume": "Donald Trump a enjoint Emmanuel Macron de « se concentrer sur la France » plutôt que sur Cuba. L'entourage du président français assure que sa réaction n'est « pas si anodine ».",
+  "source": "Foreign Policy, France Info, LCP",
   "liens": [
-   "https://www.franceinfo.fr/elections/raphael-glucksmann-met-en-garde-contre-les-candidats-qui-veulent-soumettre-la-france-a-poutine-apres-les-violations-presumees-de-l-espace-aerien-finlandais_8346086.html#xtor=RSS-3-%5Bpolitique%5D",
-   "https://www.vie-publique.fr/en-bref/305879-finlande-un-missile-russe-abattu-dans-son-espace-aerien?egn-publisher=dila_vp&egn-name=informer_rss_actualites"
+   "https://www.franceinfo.fr/monde/cuba/frappes-americaines-sur-cuba/la-preuve-que-notre-reaction-n-est-pas-si-anodine-apres-les-critiques-de-donald-trump-l-entourage-d-emmanuel-macron-defend-une-position-tres-claire-sur-cuba_8348234.html#xtor=RSS-3-%5Bpolitique%5D",
+   "https://lcp.fr/actualites/frappes-sur-cuba-donald-trump-repond-sechement-a-emmanuel-macron-447430",
+   "https://foreignpolicy.com/2026/12/28/cuba-strikes-trump-military-united-states-regime-change-serbia-president-sudan-ethiopia/"
   ],
   "une": false,
   "importance": "normale",
@@ -1163,9 +2022,60 @@
   "scenario_statut": "veille",
   "scenario_date": null,
   "a_lire": [
-   "https://www.franceinfo.fr/elections/raphael-glucksmann-met-en-garde-contre-les-candidats-qui-veulent-soumettre-la-france-a-poutine-apres-les-violations-presumees-de-l-espace-aerien-finlandais_8346086.html#xtor=RSS-3-%5Bpolitique%5D",
-   "https://www.vie-publique.fr/en-bref/305879-finlande-un-missile-russe-abattu-dans-son-espace-aerien?egn-publisher=dila_vp&egn-name=informer_rss_actualites"
+   "https://www.franceinfo.fr/monde/cuba/frappes-americaines-sur-cuba/la-preuve-que-notre-reaction-n-est-pas-si-anodine-apres-les-critiques-de-donald-trump-l-entourage-d-emmanuel-macron-defend-une-position-tres-claire-sur-cuba_8348234.html#xtor=RSS-3-%5Bpolitique%5D",
+   "https://foreignpolicy.com/2026/12/28/cuba-strikes-trump-military-united-states-regime-change-serbia-president-sudan-ethiopia/",
+   "https://lcp.fr/actualites/frappes-sur-cuba-donald-trump-repond-sechement-a-emmanuel-macron-447430",
+   "https://www.theglobeandmail.com/world/video-experts-question-trumps-claims-about-cubas-weapons/"
   ]
+ },
+ {
+  "id": "china-russia-condemn-u-s-strikes-on-cuba-pledge-support-for-",
+  "titre": "La Chine et la Russie se rangent derrière Cuba après les frappes américaines",
+  "titre_presse": "China, Russia condemn U.S. strikes on Cuba, pledge support for Havana",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "zone": "international",
+  "date": "2026-12-29",
+  "resume": "Les deux gouvernements jugent l'attaque contraire au droit international. Plusieurs pays européens et asiatiques ont aussi condamné l'action militaire américaine.",
+  "source": "Asia Times, Axios, Kyiv Independent",
+  "liens": [
+   "https://www.axios.com/2026/12/28/china-russia-cuba-us-strikes",
+   "https://kyivindependent.com/european-leaders-condemn-us-attack-on-cuba-ukraine-highlights-havanas-support-for-russia/",
+   "https://thediplomat.com/2026/12/vietnam-reaffirms-support-for-cuba-condemns-us-air-assaults/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 5,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "a_lire": [
+   "https://www.axios.com/2026/12/28/china-russia-cuba-us-strikes",
+   "https://kyivindependent.com/european-leaders-condemn-us-attack-on-cuba-ukraine-highlights-havanas-support-for-russia/",
+   "https://thediplomat.com/2026/12/vietnam-reaffirms-support-for-cuba-condemns-us-air-assaults/",
+   "https://asiatimes.com/2026/12/cuba-strikes-hand-china-a-new-spin-on-taiwan/"
+  ]
+ },
+ {
+  "id": "la-coree-du-sud-accuse-la-coree-du-nord-d-avoir-vole-7-milliards-de-dollars-en-c",
+  "titre": "La Corée du Sud accuse la Corée du Nord d'avoir volé 7 milliards de dollars en cryptomonnaies en 2026",
+  "titre_presse": "La Corée du Sud accuse la Corée du Nord d’avoir volé 7 milliards de dollars en cryptomonnaies en 2026, un record",
+  "domaine": "Économie",
+  "domaine_slug": "economie-entreprises",
+  "zone": "international",
+  "date": "2026-12-30",
+  "resume": "Ce montant constituerait un record pour une année. Les autorités sud-coréennes pointent du doigt les hackers nord-coréens.",
+  "source": "",
+  "liens": [],
+  "une": false,
+  "importance": "normale",
+  "importance_note": null,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null,
+  "scenario_precedent_url": "archives/2026-11-14.html"
  },
  {
   "id": "la-coree-du-nord-a-accumule-un-butin-record-de-6-52-milliards-d-euros-de-cryptom",
@@ -1189,13 +2099,13 @@
  },
  {
   "id": "bercy-annonce-un-vol-de-donnees-apres-une-intrusion-sur-le-s",
-  "titre": "Des données sur les propriétaires français ont été volées, révèle le ministère de l'Économie",
+  "titre": "Cadastre français : le ministère de l'Économie alerte sur des arnaques après un vol de données",
   "titre_presse": "Data of millions of France property-owners stolen in cyberattack: Monitor",
   "domaine": "Tech",
   "domaine_slug": "tech-numerique",
   "zone": "france",
   "date": "2026-12-30",
-  "resume": "Des millions de personnes seraient touchées selon la presse, mais le ministère n'a pas donné de chiffre. Le vol au registre foncier remonte à la nuit du 23 décembre.",
+  "resume": "Le nombre de personnes touchées reste inconnu. Des messages d'hameçonnage ou des appels frauduleux sont possibles. Le site cadastre.gouv.fr est fermé depuis le 24 décembre.",
   "source": "Gizmodo, Le Figaro, Le Monde",
   "liens": [
    "https://www.lefigaro.fr/secteur/high-tech/bercy-annonce-un-vol-de-donnees-apres-une-intrusion-sur-le-site-de-consultation-du-cadastre-20261228",
@@ -1205,6 +2115,52 @@
   "une": false,
   "importance": "haute",
   "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "trump-set-for-showdown-with-congress-over-cuba-strikes",
+  "titre": "Après les frappes à Cuba, les démocrates comptent mettre la pression sur Trump au Congrès",
+  "titre_presse": "Bombardements américains à Cuba : les démocrates comptent mettre la pression sur Donald Trump au Congrès",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "zone": "international",
+  "date": "2026-12-30",
+  "resume": "Leur nouvelle majorité à la Chambre des représentants et au Sénat doit s'installer le 3 janvier. Elle semble décidée à brider les ambitions de la Maison Blanche.",
+  "source": "Axios, BFM TV, Courrier international",
+  "liens": [
+   "https://www.ft.com/content/bc6be68d-48d0-4ad6-973d-47a06588ab17?syn-25a6b1a6=1",
+   "https://www.nytimes.com/2026/12/28/world/americas/cuba-us-strike-trump-gang-of-eight.html",
+   "https://www.japantimes.co.jp/news/2026/12/29/world/politics/trump-cuba-voter-midterm/"
+  ],
+  "une": false,
+  "importance": "haute",
+  "importance_note": 5,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "you-can-see-everything-l-ultime-coup-de-poker-d-elizabeth-ho",
+  "titre": "Un documentaire filme Elizabeth Holmes chez elle avant son incarcération",
+  "titre_presse": "“You Can See Everything”, le documentaire sur Elizabeth Holmes qui vous rendra parano",
+  "domaine": "Culture",
+  "domaine_slug": "culture-divertissement",
+  "zone": "international",
+  "date": "2026-12-30",
+  "resume": "Les réalisateurs Nathan Fielder et Lance Oppenheim ont filmé le quotidien de l'ex-patronne de Theranos chez elle, avant son départ pour la prison.",
+  "source": "Courrier international, France Info, Le Monde",
+  "liens": [
+   "https://www.liberation.fr/economie/economie-numerique/you-can-see-everything-lultime-coup-de-poker-delizabeth-holmes-star-dechue-de-la-silicon-valley-20261229_BRAPSYH22JETVOMQVFPNNKBDWE/",
+   "https://www.franceinfo.fr/culture/cinema/sorties-de-films/you-can-see-everything-le-documentaire-vertigineux-de-nathan-fielder-et-lance-oppenheim-sur-elizabeth-holmes-ex-icone-de-la-silicon-valley_8312970.html#xtor=RSS-3-%5Bculture%5D",
+   "https://www.lemonde.fr/culture/article/2026/12/29/you-can-see-everything-une-immersion-dans-l-univers-d-elizabeth-holmes-l-info-spectacle-en-pleine-action_6826286_3246.html"
+  ],
+  "une": false,
+  "importance": "normale",
+  "importance_note": 2,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -1281,13 +2237,13 @@
  },
  {
   "id": "direct-bombardements-americains-a-cuba-le-chef-de-l-onu-appe",
-  "titre": "Cuba : des ONG dénoncent l'arrestation de plusieurs opposants après les frappes américaines",
+  "titre": "Au moins sept opposants arrêtés à Cuba après les frappes américaines, selon des ONG",
   "titre_presse": "DIRECT - Frappes américaines à Cuba: des ONG dénoncent l'arrestation de plusieurs opposants après l'attaque",
   "domaine": "Politique",
   "domaine_slug": "politique-institutions",
   "zone": "international",
   "date": "2026-12-29",
-  "resume": "Au moins sept opposants ont été arrêtés depuis l'attaque américaine, dont Manuel Cuesta, interpellé à son domicile. Le Conseil de sécurité de l'ONU s'est réuni en urgence, Cuba accusant Washington de compromettre la sécurité régionale.",
+  "resume": "Parmi eux, Manuel Cuesta a été interpellé à son domicile. À l'ONU, le secrétaire général a demandé aux deux pays de renoncer à toute action militaire.",
   "source": "Arrêt sur images, BFM TV, Euronews",
   "liens": [
    "https://www.rfi.fr/fr/am%C3%A9riques/20261229-frappes-am%C3%A9ricaines-sur-cuba-le-conseil-de-s%C3%A9curit%C3%A9-de-l-onu-tiendra-une-r%C3%A9union-d-urgence",
@@ -1367,7 +2323,7 @@
  },
  {
   "id": "missile-abattu-en-finlande-vladimir-poutine-reconna-t-la-res",
-  "titre": "Le président finlandais raconte comment Poutine s'est excusé après un missile russe abattu",
+  "titre": "Poutine présente ses excuses à la Finlande après l'intrusion d'un missile russe",
   "titre_presse": "Finland's president tells BBC how Putin apologised for downed Russian missile",
   "domaine": "Politique",
   "domaine_slug": "politique-institutions",
@@ -1389,23 +2345,23 @@
   "scenario_date": null
  },
  {
-  "id": "you-can-see-everything-l-ultime-coup-de-poker-d-elizabeth-ho",
-  "titre": "Elizabeth Holmes, condamnée pour escroquerie, se confie trente-quatre jours avant la prison",
-  "titre_presse": "« You Can See Everything », une immersion dans l’univers d’Elizabeth Holmes : l’info-spectacle en pleine action",
-  "domaine": "Culture",
-  "domaine_slug": "culture-divertissement",
+  "id": "finlande-la-russie-soup-onnee-d-une-nouvelle-violation-de-l-",
+  "titre": "La Finlande dénonce une nouvelle intrusion dans son ciel, par un avion probablement russe",
+  "titre_presse": "Finlande : la Russie soupçonnée d’une nouvelle violation de l’espace aérien",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
   "zone": "international",
   "date": "2026-12-29",
-  "resume": "Condamnée à plus de onze ans de prison pour escroquerie, elle a invité deux réalisateurs à la filmer trente-quatre jours avant son entrée en prison.",
-  "source": "France Info, Le Monde, Libération",
+  "resume": "Le 23 décembre, un missile de croisière chargé d'explosifs et venu de Russie avait déjà été abattu au-dessus du pays.",
+  "source": "France Info, La Tribune, Vie-publique",
   "liens": [
-   "https://www.liberation.fr/economie/economie-numerique/you-can-see-everything-lultime-coup-de-poker-delizabeth-holmes-star-dechue-de-la-silicon-valley-20261229_BRAPSYH22JETVOMQVFPNNKBDWE/",
-   "https://www.franceinfo.fr/culture/cinema/sorties-de-films/you-can-see-everything-le-documentaire-vertigineux-de-nathan-fielder-et-lance-oppenheim-sur-elizabeth-holmes-ex-icone-de-la-silicon-valley_8312970.html#xtor=RSS-3-%5Bculture%5D",
-   "https://www.lemonde.fr/culture/article/2026/12/29/you-can-see-everything-une-immersion-dans-l-univers-d-elizabeth-holmes-l-info-spectacle-en-pleine-action_6826286_3246.html"
+   "https://www.latribune.fr/article/la-tribune-dimanche/dans-le-monde/198958102225514/finlande-la-russie-soupconnee-d-une-nouvelle-violation-de-l-espace-aerien",
+   "https://www.vie-publique.fr/en-bref/305879-finlande-un-missile-russe-abattu-dans-son-espace-aerien?egn-publisher=dila_vp&egn-name=informer_rss_actualites",
+   "https://www.franceinfo.fr/elections/raphael-glucksmann-met-en-garde-contre-les-candidats-qui-veulent-soumettre-la-france-a-poutine-apres-les-violations-presumees-de-l-espace-aerien-finlandais_8346086.html#xtor=RSS-3-%5Bpolitique%5D"
   ],
   "une": false,
   "importance": "normale",
-  "importance_note": 2,
+  "importance_note": 3,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -1526,13 +2482,13 @@
  },
  {
   "id": "la-grece-interdira-les-reseaux-sociaux-aux-enfants-de-moins-",
-  "titre": "La Grèce interdira certains réseaux sociaux aux moins de 15 ans dès le 1er janvier 2027",
+  "titre": "La Grèce interdira les réseaux sociaux aux moins de 15 ans à partir du 1er janvier 2027",
   "titre_presse": "Grèce : les réseaux sociaux interdits aux moins de 15 ans à partir du 1er janvier",
   "domaine": "Tech",
   "domaine_slug": "tech-numerique",
   "zone": "international",
   "date": "2026-12-29",
-  "resume": "Ce sont les plateformes, et non les parents, qui devront repérer et désactiver les comptes des enfants concernés, sous peine de sanctions.",
+  "resume": "Ce sont les plateformes, et non les parents, qui devront repérer et désactiver les comptes des enfants concernés. La loi leur imposera notamment de vérifier l'âge.",
   "source": "BFM TV, Euractiv, Euronews",
   "liens": [
    "https://www.bfmtv.com/tech/actualites/reseaux-sociaux/la-grece-interdira-les-reseaux-sociaux-aux-enfants-de-moins-de-15-ans-des-le-1er-janvier-2027_AD-202612290367.html",
@@ -1563,6 +2519,29 @@
   ],
   "une": false,
   "importance": "haute",
+  "importance_note": 4,
+  "scenario_existe": false,
+  "scenario_url": null,
+  "scenario_statut": "veille",
+  "scenario_date": null
+ },
+ {
+  "id": "donald-trump-annonce-un-echange-de-prisonniers-russes-et-ukr",
+  "titre": "Donald Trump annonce un échange de 1 400 prisonniers russes et ukrainiens fin décembre",
+  "titre_presse": "Donald Trump annonce un échange de prisonniers russes et ukrainiens les 30 et 31 décembre",
+  "domaine": "Politique",
+  "domaine_slug": "politique-institutions",
+  "zone": "international",
+  "date": "2026-12-29",
+  "resume": "Les libérations sont prévues mercredi et jeudi, avec 700 prisonniers pour chaque camp, avant un cessez-le-feu entre les deux pays pour le Nouvel An.",
+  "source": "BFM TV, Courrier international, Euronews",
+  "liens": [
+   "https://www.france24.com/fr/europe/20261229-kiev-et-moscou-annoncent-un-%C3%A9change-de-700-prisonniers-cette-semaine",
+   "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/l-ukraine-et-la-russie-annoncent-un-echange-de-700-prisonniers-fin-decembre_8348213.html#xtor=RSS-3-[lestitres]",
+   "https://www.bfmtv.com/international/europe/ukraine/donald-trump-confirme-que-pres-de-1-400-prisonniers-russes-et-ukrainiens-seront-echanges-les-30-et-31-decembre_AD-202612290335.html"
+  ],
+  "une": false,
+  "importance": "normale",
   "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
@@ -1957,29 +2936,6 @@
   "une": false,
   "importance": "normale",
   "importance_note": 2,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
-  "id": "donald-trump-annonce-un-echange-de-prisonniers-russes-et-ukr",
-  "titre": "Donald Trump annonce un échange de 1 400 prisonniers russes et ukrainiens fin décembre",
-  "titre_presse": "Donald Trump annonce un échange de prisonniers russes et ukrainiens les 30 et 31 décembre",
-  "domaine": "Politique",
-  "domaine_slug": "politique-institutions",
-  "zone": "international",
-  "date": "2026-12-29",
-  "resume": "Les libérations sont prévues mercredi et jeudi, avec 700 prisonniers pour chaque camp, avant un cessez-le-feu entre les deux pays pour le Nouvel An.",
-  "source": "BFM TV, Courrier international, Euronews",
-  "liens": [
-   "https://www.france24.com/fr/europe/20261229-kiev-et-moscou-annoncent-un-%C3%A9change-de-700-prisonniers-cette-semaine",
-   "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/l-ukraine-et-la-russie-annoncent-un-echange-de-700-prisonniers-fin-decembre_8348213.html#xtor=RSS-3-[lestitres]",
-   "https://www.bfmtv.com/international/europe/ukraine/donald-trump-confirme-que-pres-de-1-400-prisonniers-russes-et-ukrainiens-seront-echanges-les-30-et-31-decembre_AD-202612290335.html"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 3,
   "scenario_existe": false,
   "scenario_url": null,
   "scenario_statut": "veille",
@@ -3624,29 +4580,6 @@
   "scenario_date": null
  },
  {
-  "id": "trump-set-for-showdown-with-congress-over-cuba-strikes",
-  "titre": "Cuba : les démocrates veulent limiter les pouvoirs de guerre de Trump",
-  "titre_presse": "Trump set for showdown with Congress over Cuba strikes",
-  "domaine": "Politique",
-  "domaine_slug": "politique-institutions",
-  "zone": "international",
-  "date": "2026-12-29",
-  "resume": "L'opération militaire a été menée sans l'autorisation des parlementaires, quelques jours avant que l'opposition ne prenne le contrôle du Congrès américain.",
-  "source": "Axios, Courrier international, El País",
-  "liens": [
-   "https://www.ft.com/content/bc6be68d-48d0-4ad6-973d-47a06588ab17?syn-25a6b1a6=1",
-   "https://www.nytimes.com/2026/12/28/world/americas/cuba-us-strike-trump-gang-of-eight.html",
-   "https://www.japantimes.co.jp/news/2026/12/29/world/politics/trump-cuba-voter-midterm/"
-  ],
-  "une": false,
-  "importance": "haute",
-  "importance_note": 5,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
   "id": "trump-a-bombarde-cuba-sans-l-aval-du-congres-les-democrates-",
   "titre": "Cuba : les démocrates veulent limiter les pouvoirs de guerre de Trump",
   "titre_presse": "Trump a bombardé Cuba sans l’aval du Congrès, les démocrates veulent le brider",
@@ -4983,29 +5916,6 @@
   "scenario_date": null
  },
  {
-  "id": "finlande-la-russie-soup-onnee-d-une-nouvelle-violation-de-l-",
-  "titre": "La Finlande dénonce une nouvelle intrusion dans son ciel, par un avion probablement russe",
-  "titre_presse": "Finlande : la Russie soupçonnée d’une nouvelle violation de l’espace aérien",
-  "domaine": "Politique",
-  "domaine_slug": "politique-institutions",
-  "zone": "international",
-  "date": "2026-12-29",
-  "resume": "Le 23 décembre, un missile de croisière chargé d'explosifs et venu de Russie avait déjà été abattu au-dessus du pays.",
-  "source": "France Info, La Tribune, Vie-publique",
-  "liens": [
-   "https://www.latribune.fr/article/la-tribune-dimanche/dans-le-monde/198958102225514/finlande-la-russie-soupconnee-d-une-nouvelle-violation-de-l-espace-aerien",
-   "https://www.vie-publique.fr/en-bref/305879-finlande-un-missile-russe-abattu-dans-son-espace-aerien?egn-publisher=dila_vp&egn-name=informer_rss_actualites",
-   "https://www.franceinfo.fr/elections/raphael-glucksmann-met-en-garde-contre-les-candidats-qui-veulent-soumettre-la-france-a-poutine-apres-les-violations-presumees-de-l-espace-aerien-finlandais_8346086.html#xtor=RSS-3-%5Bpolitique%5D"
-  ],
-  "une": false,
-  "importance": "normale",
-  "importance_note": 3,
-  "scenario_existe": false,
-  "scenario_url": null,
-  "scenario_statut": "veille",
-  "scenario_date": null
- },
- {
   "id": "frappes-americaines-a-cuba-il-faut-refonder-le-systeme-inter",
   "titre": "Un candidat à la présidentielle française appelle à refonder le système international après les frappes sur Cuba",
   "titre_presse": "Frappes américaines à Cuba: \"Il faut refonder le système international\", estimé Olivier Becht, député apparenté \"Renaissance\" et candidat à l'élection présidentielle",
@@ -5736,14 +6646,14 @@
  },
  {
   "id": "frappes-americaines-a-cuba-emmanuel-macron-deplore-une-actio",
-  "titre": "Les États-Unis défendent leurs frappes sur Cuba devant le Conseil de sécurité de l'ONU",
-  "titre_presse": "U.S. defends Cuba strikes during U.N. Security Council emergency meeting",
+  "titre": "La communauté internationale presse les États-Unis de ne plus attaquer Cuba",
+  "titre_presse": "L'ÉDITO INTERNATIONAL - Cuba: les actions de Donald Trump, un cadeau pour Vladimir Poutine et Xi Jinping?",
   "domaine": "Politique",
   "domaine_slug": "politique-institutions",
   "zone": "international",
   "date": "2026-12-30",
-  "resume": "L'ambassadeur américain a justifié l'attaque par la protection du territoire américain, mais même les alliés de Washington ont montré leur scepticisme. Le secrétaire général de l'ONU a accusé les États-Unis de violer le droit international.",
-  "source": "20 Minutes, Al Jazeera, BBC",
+  "resume": "Washington, isolé, a insisté sur la menace militaire que représenterait Cuba. La communauté internationale a appelé à la retenue lors d'une réunion à l'ONU.",
+  "source": "20 Minutes, Al Jazeera, Arrêt sur images",
   "liens": [
    "https://www.bfmtv.com/international/amerique-nord/etats-unis/video-frappes-americaines-a-cuba-emmanuel-macron-deplore-une-action-militaire-menee-en-violation-du-droit-international_VN-202612280280.html",
    "https://www.franceinfo.fr/monde/cuba/jamais-l-ingerence-militaire-ne-produit-le-changement-emmanuel-macron-deplore-une-violation-du-droit-international-apres-les-frappes-americaines-a-cuba_8347058.html#xtor=RSS-3-[lestitres]",
@@ -11882,8 +12792,8 @@
   "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
-  "scenario_statut": "prevu",
-  "scenario_date": "2026-12-30"
+  "scenario_statut": "veille",
+  "scenario_date": null
  },
  {
   "id": "vous-avez-re-u-de-l-argent-ou-une-carte-cadeau-a-noel-ne-fai",
@@ -12034,8 +12944,8 @@
   "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
-  "scenario_statut": "prevu",
-  "scenario_date": "2026-12-30"
+  "scenario_statut": "veille",
+  "scenario_date": null
  },
  {
   "id": "fighting-words-why-pakistan-banned-al-jazeera-over-terror-la",
@@ -13961,8 +14871,8 @@
   "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
-  "scenario_statut": "prevu",
-  "scenario_date": "2026-12-30"
+  "scenario_statut": "veille",
+  "scenario_date": null
  },
  {
   "id": "dans-sa-benediction-de-noel-le-pape-prie-pour-la-fin-des-ten",
@@ -14286,8 +15196,8 @@
   "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
-  "scenario_statut": "prevu",
-  "scenario_date": "2026-12-30"
+  "scenario_statut": "veille",
+  "scenario_date": null
  },
  {
   "id": "benediction-urbi-et-orbi-a-noel-leon-xiv-alerte-sur-le-sort-",
@@ -16256,8 +17166,8 @@
   "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
-  "scenario_statut": "prevu",
-  "scenario_date": "2026-12-30"
+  "scenario_statut": "veille",
+  "scenario_date": null
  },
  {
   "id": "neige-vent-et-pluies-torrentielles-la-fete-de-noel-perturbee",
@@ -17334,8 +18244,8 @@
   "importance_note": 4,
   "scenario_existe": false,
   "scenario_url": null,
-  "scenario_statut": "prevu",
-  "scenario_date": "2026-12-30"
+  "scenario_statut": "veille",
+  "scenario_date": null
  },
  {
   "id": "our-best-profiles-of-2026",

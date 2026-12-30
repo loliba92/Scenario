@@ -855,7 +855,7 @@
     },
     {
      "id": "frappes-americaines-a-cuba-emmanuel-macron-deplore-une-actio",
-     "titre": "Les États-Unis défendent leurs frappes sur Cuba devant le Conseil de sécurité de l'ONU",
+     "titre": "La communauté internationale presse les États-Unis de ne plus attaquer Cuba",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 9
@@ -871,7 +871,7 @@
    "cotes": {
     "off": [
      "Trump menace Cuba d'une attaque « bien plus puissante » si l'île riposte aux frappes américaines",
-     "Les États-Unis défendent leurs frappes sur Cuba devant le Conseil de sécurité de l'ONU",
+     "La communauté internationale presse les États-Unis de ne plus attaquer Cuba",
      "Une frappe israélienne tue le chef militaire du Hezbollah près de Beyrouth"
     ],
     "on": [
@@ -895,7 +895,7 @@
   "2026-12-29": {
    "score": 33,
    "etiquette": "Inquiétant",
-   "nb": 84,
+   "nb": 83,
    "cote": "off",
    "facteurs": [
     {
@@ -914,7 +914,7 @@
     },
     {
      "id": "missile-abattu-en-finlande-vladimir-poutine-reconna-t-la-res",
-     "titre": "Le président finlandais raconte comment Poutine s'est excusé après un missile russe abattu",
+     "titre": "Poutine présente ses excuses à la Finlande après l'intrusion d'un missile russe",
      "sens": "on",
      "facteur": "avis du modèle",
      "part": 4
@@ -927,19 +927,19 @@
      "Des frappes russes font au moins trois morts à Zaporijjia, en Ukraine"
     ],
     "on": [
-     "Le président finlandais raconte comment Poutine s'est excusé après un missile russe abattu",
-     "Le paracétamol fabriqué en France arrivera en pharmacie en juillet, sans coûter plus cher aux patients",
-     "La Grèce interdira certains réseaux sociaux aux moins de 15 ans dès le 1er janvier 2027"
+     "Poutine présente ses excuses à la Finlande après l'intrusion d'un missile russe",
+     "Donald Trump annonce un échange de 1 400 prisonniers russes et ukrainiens fin décembre",
+     "Le paracétamol fabriqué en France arrivera en pharmacie en juillet, sans coûter plus cher aux patients"
     ]
    },
    "sur": 10,
-   "inquietent": 58,
-   "rassurent": 7,
+   "inquietent": 57,
+   "rassurent": 6,
    "temps": [
     11,
-    47,
-    19,
-    7,
+    46,
+    20,
+    6,
     0
    ],
    "variation": 8
@@ -947,7 +947,7 @@
   "2026-12-30": {
    "score": 30,
    "etiquette": "Inquiétant",
-   "nb": 91,
+   "nb": 96,
    "cote": "off",
    "facteurs": [
     {
@@ -958,15 +958,15 @@
      "part": 4
     },
     {
-     "id": "attaque-contre-cuba-la-havane-denonce-un-acte-criminel-trump",
-     "titre": "Après l'attaque contre Cuba, Trump juge « extrêmement bonnes » les discussions avec La Havane",
+     "id": "frappes-americaines-a-cuba-donald-trump-affirme-que-washingt",
+     "titre": "Après avoir frappé Cuba, Trump affirme mener des discussions « extrêmement bonnes » avec l'île",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 1
     },
     {
-     "id": "paracetamol-made-in-france-les-premieres-bo-tes-arriveront-d",
-     "titre": "Le paracétamol fabriqué en France arrivera en pharmacie en juillet, sans coûter plus cher aux patients",
+     "id": "donald-trump-annonce-un-echange-de-prisonniers-russes-et-ukr",
+     "titre": "Donald Trump annonce un échange de 1 400 prisonniers russes et ukrainiens fin décembre",
      "sens": "on",
      "facteur": "avis du modèle",
      "part": 1
@@ -975,22 +975,22 @@
    "cotes": {
     "off": [
      "Trump menace Cuba d'une attaque « bien plus puissante » si l'île riposte aux frappes américaines",
-     "Après l'attaque contre Cuba, Trump juge « extrêmement bonnes » les discussions avec La Havane",
-     "Les États-Unis défendent leurs frappes sur Cuba devant le Conseil de sécurité de l'ONU"
+     "Après avoir frappé Cuba, Trump affirme mener des discussions « extrêmement bonnes » avec l'île",
+     "La communauté internationale presse les États-Unis de ne plus attaquer Cuba"
     ],
     "on": [
+     "Donald Trump annonce un échange de 1 400 prisonniers russes et ukrainiens fin décembre",
      "Le paracétamol fabriqué en France arrivera en pharmacie en juillet, sans coûter plus cher aux patients",
-     "La Grèce interdira certains réseaux sociaux aux moins de 15 ans dès le 1er janvier 2027",
-     "Donald Trump annonce un échange de 1 400 prisonniers russes et ukrainiens fin décembre"
+     "Le Royaume-Uni refuse de soutenir les frappes américaines contre Cuba"
     ]
    },
    "sur": 10,
    "inquietent": 64,
    "rassurent": 7,
    "temps": [
-    15,
-    49,
-    20,
+    16,
+    48,
+    25,
     7,
     0
    ],
