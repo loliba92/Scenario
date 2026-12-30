@@ -1462,6 +1462,8 @@ class DoublonsTest(unittest.TestCase):
         self.assertEqual(ids, ["c0", "c1"] + [f"a{n}" for n in range(8)] + ["c2", "c3", "z"])
         self.assertEqual([x["id"] for x in a.varier_fil(cuba + autres[:1])], ["c0", "c1", "a0", "c2", "c3"])       # rien ne disparaît
         self.assertEqual([x["id"] for x in a.varier_fil(cuba + autres, {"c0", "c1", "c2"})][:4], ["c0", "c1", "c2", "a0"])       # celles de l'accueil restent en tête
+        voulue = {**f("v", "Le cinéma va bien"), "choisie": True, "note": 1}
+        self.assertIn("v", [x["id"] for x in a.varier_fil(cuba + autres + [voulue])][:6])       # demandée par le propriétaire : visible
         self.assertFalse(a._affaire_complete(f("r", "Frappes à Beyrouth"), [f("x", "Une frappe russe à Kiev"), f("y", "Des frappes à Gaza")]))
 
     def test_une_place_pour_la_france_sur_l_accueil(self):

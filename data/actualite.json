@@ -4349,10 +4349,9 @@
       "extrait": "Dans le top 10 du box-office français figurent une majorité "
      },
      {
-      "source": "Google News",
-      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNTTdOMVBGU19FZzlJMXhFSVBUTVBrUUJ2MHVFOHViRGZ5NWFkYTFXbW16Y05pbmM1cHowa2lLRzZHMVhnSmthZXVzYkZoYzZHMGVDOFd0Ykw4RndfalU2cHVvSVpIQkhWeVg2eXNOYUhlbDlzQWEwVmlINjJHbl9mMV9YdGp6aDZIY3lzV1NBdWlYY2ZyQmJrR3hYN19YdjFzaF9UYzdRREpPTThPbWtyS2lqcEZSaEFaejY5ZDVVMTBJdV94cHpRSWlma3U1aUtocmN3Njl0bHJUbVcyMGc?oc=5",
-      "titre": "Près de 190 millions d’entrées au cinéma vendues en 2026 en France, meilleure année depuis 2019",
-      "extrait": "Près de 190 millions d’entrées au cinéma vendues en 2026 en "
+      "source": "CNC",
+      "url": "https://www.cnc.fr/professionnels/communiques-de-presse/avec-190-millions-dentrees-dans-les-salles-francaises-lannee-2026-marque-une-reprise-de-la-frequentation-qui-setablit-au-plus-haut-depuis-2019_2726629",
+      "titre": "Avec 190 millions d’entrées dans les salles françaises, l’année 2026 marque une reprise de la fréquentation qui s’établit au plus haut depuis 2019"
      }
     ],
     "a_lire": [
@@ -4376,19 +4375,19 @@
     },
     "note": 2,
     "texte_du": "2026-12-30T08:02:08+01:00",
-    "image": "https://www.franceinfo.fr/pictures/z2iTjhjFI3tLjMlGYXnQZdS4XNE/0x425:5445x3488/432x243/filters:format(jpg)/2026/12/30/6b34ac5406fc9898724140.jpg",
-    "image_source": "France Info",
+    "image": "https://lesscenarios.fr/assets/banque/cinema-10.jpg",
+    "image_source": "Tima Miroshnichenko / Pexels",
     "importance": "haute",
     "une": false,
-    "titre_fr": "Près de 190 millions d'entrées au cinéma en France en 2026, meilleur résultat depuis 2019",
-    "en_clair": "Le box-office est dominé par des films américains, mais trois productions françaises figurent dans le top 10. Ce niveau n'avait pas été atteint depuis avant la pandémie de Covid-19.",
-    "titre_court": "Près de 190 millions d'entrées au cinéma en France en 2026",
-    "titre_relu": "7c93f12e3f",
-    "ancien_relu": "Près de 190 millions d'entrées au cinéma en France en 2026, ",
+    "titre_fr": "Près de 190 millions d'entrées au cinéma en France, la meilleure année depuis 2019",
+    "en_clair": "La fréquentation des salles bondit de près de 19 % en un an. Seize films français dépassent le million d'entrées, contre six en 2025.",
+    "titre_court": "Cinéma : la meilleure année en France depuis 2019",
+    "titre_relu": "f5b8de7033",
+    "ancien_relu": "Près de 190 millions d'entrées au cinéma en France, la meill",
     "zone": "france",
     "classe": 1,
-    "classe_titre": "5980798915",
-    "coherence": "f3ce23c9d80e",
+    "classe_titre": "cd987308bf",
+    "coherence": "3529fd4fac83",
     "climat": {
      "sens": "on",
      "facteur": "avis du modèle",
@@ -4398,7 +4397,13 @@
     "theme_v": 3,
     "theme": "Cinéma et séries",
     "theme_origine": "modele",
-    "climat_ia": true
+    "climat_ia": true,
+    "points": [
+     "Les films français ont attiré plus de 76 millions de spectateurs, soit 40,5 % des entrées.",
+     "« Marsupilami » atteint 6 millions d'entrées, autant que les deux films sur de Gaulle réunis. L'américain « Spider-Man » reste en tête, avec 8,5 millions.",
+     "Le niveau d'avant le Covid n'est pas encore retrouvé : la France comptait plus de 213 millions d'entrées en 2019."
+    ],
+    "choisie": true
    },
    {
     "id": "latin-america-alternately-decries-and-celebrates-u-s-attack-",

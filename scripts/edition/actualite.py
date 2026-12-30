@@ -518,7 +518,7 @@ def fusionner(histo: dict, veille: dict, archives: list[dict] | None = None) -> 
                 it["extraits"] = [x for x in it["extraits"] if x[:60] not in perdus]
             # Rien de neuf dans la presse : les textes restent, avec les articles sur lesquels ils s'appuient. L'article reçu d'un doublon ne compte
             # pas comme un changement : titre et sous-titre étaient jetés puis réécrits, corrections à la main comprises (27 décembre 2026).
-            memes_liens = {l["url"] for l in it["liens"]} <= {l["url"] for l in ancien.get("liens") or []}
+            memes_liens = bool(ancien.get("choisie")) or {l["url"] for l in it["liens"]} <= {l["url"] for l in ancien.get("liens") or []}
             if memes_liens:
                 it["liens"], it["extraits"] = list(ancien.get("liens") or []), list(ancien.get("extraits") or it.get("extraits") or [])
                 if ancien.get("coherence"):
@@ -535,6 +535,8 @@ def fusionner(histo: dict, veille: dict, archives: list[dict] | None = None) -> 
             for cle in ("titre_relu", "sans_fait"):            # relecture du titre déjà faite, même pour une fiche sans résumé
                 if ancien.get(cle):
                     it[cle] = ancien[cle]
+            if ancien.get("choisie"):                          # demandée par le propriétaire : reste visible au passage suivant
+                it["choisie"] = True
             if ancien.get("classe"):                           # zone et domaine déjà lus : on les garde
                 it["domaine"], it["zone"], it["classe"] = ancien["domaine"], ancien["zone"], ancien["classe"]
                 for cle in ("classe_titre", "etiquette_relue"):
@@ -1810,6 +1812,8 @@ def absorber(gardee: dict, it: dict) -> None:
     if gardee.get("a_lire") or it.get("a_lire"):
         gardee["a_lire"] = list(dict.fromkeys((gardee.get("a_lire") or []) + (it.get("a_lire") or [])))[:20]
     gardee["note"] = max(gardee.get("note") or 0, it.get("note") or 0) or gardee.get("note")
+    if it.get("choisie"):
+        gardee["choisie"] = True
     _rafraichir_date(gardee, it)
     it["doublon_de"] = gardee["id"]
 
@@ -2782,6 +2786,11 @@ def varier_fil(liste: list[dict], accueil: frozenset | set = frozenset()) -> lis
     """La même règle pour les nouvelles visibles d'une journée de L'actualité (30 décembre 2026 : six sur dix parlaient de Cuba). Celles en trop
     ne disparaissent pas : elles suivent, sous « Voir les autres nouvelles », si une nouvelle assez importante peut prendre leur place.
     `accueil` : les cartes de l'accueil restent toujours en tête, dans le même ordre (30 décembre 2026 : la cinquième était onzième ici)."""
+    choisies = [it for it in liste if it.get("choisie")]       # demandées par le propriétaire (30 décembre 2026) : visibles, après les cinq premières
+    if choisies:
+        accueil = set(accueil) | {it["id"] for it in choisies}
+        suite = [it for it in liste if not it.get("choisie")]
+        liste = suite[:PLACE_FRANCE] + choisies + suite[PLACE_FRANCE:]
     tete, en_trop = [], []
     for k, it in enumerate(liste):
         if len(tete) == FIL_PAS:
