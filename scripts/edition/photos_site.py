@@ -2,9 +2,11 @@
 """Photos du site : jamais de texte ni de logo de média dessus (règle du propriétaire, rappelée le 29 décembre 2026 : une vignette de BFM TV
 affichait un gros mot en grandes lettres). La règle existait pour les réseaux (reseaux.photo_refusee) ; ici, elle vaut pour les pages.
 
-Chaque photo affichée est regardée une seule fois (Gemini, environ 0,0016 $ ; réponses gardées dans data/photos-controle.json). Une photo
+Le même regard vérifie que la photo va avec le titre (30 décembre 2026 : Donald Trump au-dessus d'une nouvelle du Bangladesh).
+
+Chaque photo affichée est regardée une seule fois par nouvelle (Gemini, environ 0,0016 $ ; réponses gardées dans data/photos-controle.json). Une photo
 refusée, ou absente, est remplacée : d'abord par notre photothèque (banque_photos), si le titre nomme un de ses sujets, sans montrer deux fois
-la même ; sinon par la photo d'un autre article du sujet, regardée elle aussi ; sinon une vue
+la même ni couper une tête ; sinon par la photo d'un autre article du sujet, regardée elle aussi ; sinon une vue
 du pays dans la photothèque, sauf pour des morts ; sinon rien. Jamais bloquant."""
 from __future__ import annotations
 
@@ -23,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[2]
 ETAT = ROOT / "data" / "photos-controle.json"
 SITE = "https://lesscenarios.fr/"
 MAX_REGARDS = 60          # garde-fou de coût : au plus 60 photos regardées par passage (environ 0,10 $)
+DEJA_VUES = 15            # dont au plus 15 photos déjà regardées pour le texte, à comparer à leur titre
 AUTRES_ARTICLES = 3
 
 
@@ -31,19 +34,19 @@ def charger(chemin: Path = ETAT) -> dict:
         d = json.loads(chemin.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         d = {}
-    return {"texte": d.get("texte") or {}, "choix": d.get("choix") or {}}
+    return {"texte": d.get("texte") or {}, "choix": d.get("choix") or {}, "accord": d.get("accord") or {}}
 
 
-def regarder(url: str) -> bool | None:
-    """Du texte ou un logo ajouté sur cette photo ? None si elle n'a pas pu être regardée (elle le sera au passage suivant)."""
+def regarder(url: str, titre: str = "", resume: str = "") -> dict | None:
+    """{"texte": du texte ou un logo ajouté, "accord": la photo va avec la nouvelle}. None si elle n'a pas pu être regardée (elle le sera au passage suivant)."""
     if not os.environ.get("OPENROUTER_API_KEY"):
         return None
     try:
         with tempfile.NamedTemporaryFile(suffix=".jpg") as f:
             f.write(point_focal.telecharger(url))
             f.flush()
-            rep = point_focal._regard(f.name).get("texte")
-        return rep if isinstance(rep, bool) else None
+            rep = point_focal.accord_photo(f.name, titre, resume) or point_focal.accord_photo(f.name, titre, resume)      # une réponse illisible arrive : second essai
+        return {"texte": rep["texte"], "accord": rep.get("accord") is not False, "vu": str(rep.get("vu") or "")[:90]} if isinstance(rep.get("texte"), bool) else None
     except Exception:  # noqa: BLE001 — photo illisible ou refusée par le média
         return None
 
@@ -54,41 +57,54 @@ def controler(donnees: dict, voir=regarder, lire=None, chemin: Path = ETAT, choi
         from press_images import fetch_og_image
         lire = lambda u: fetch_og_image(u, timeout=6)    # noqa: E731
     etat = charger(chemin)
-    texte, choix, reste = etat["texte"], etat["choix"], MAX_REGARDS
+    texte, choix, accord, reste = etat["texte"], etat["choix"], etat["accord"], MAX_REGARDS
+    titre = lambda it: it.get("titre_fr") or it["titre"]
+    marque = lambda it, url: f'{it["id"]} {url}'
 
-    def lue(url: str) -> bool | None:
+    def retenir(it: dict, url: str, r: dict | None) -> None:
+        if r is not None:
+            texte[url] = r["texte"]
+            accord[marque(it, url)] = r["accord"]
+            if not r["accord"]:
+                journal(f"Photo sans rapport avec le titre : {titre(it)[:70]} | on y voit : {r.get('vu', '')}")
+
+    def refusee(it: dict, url: str) -> bool:
+        return bool(texte.get(url)) or accord.get(marque(it, url)) is False
+
+    def bonne(it: dict, url: str) -> bool:
         nonlocal reste
-        if url not in texte and reste > 0:
+        if marque(it, url) not in accord and not texte.get(url) and reste > 0:
             reste -= 1
-            if (r := voir(url)) is not None:
-                texte[url] = r
-        return texte.get(url)
+            retenir(it, url, voir(url, titre(it), it.get("en_clair") or ""))
+        return accord.get(marque(it, url)) is True and texte.get(url) is False
 
     fiches = sorted(a.fiches_affichees(donnees), key=a.date_de, reverse=True)      # les plus récentes d'abord, si le plafond est atteint
-    nouvelles = [u for u in dict.fromkeys((it.get("image") or "").strip() for it in fiches)
-                 if u and not u.startswith(SITE) and u not in texte][:MAX_REGARDS]
+    a_voir = [(it, u) for it in fiches if (u := (it.get("image") or "").strip()) and not u.startswith(SITE) and not texte.get(u) and marque(it, u) not in accord]
+    neuves = [x for x in a_voir if x[1] not in texte]
+    a_voir = (neuves + [x for x in a_voir if x[1] in texte][:DEJA_VUES])[:MAX_REGARDS]
     with ThreadPoolExecutor(8) as ex:
-        texte.update({u: r for u, r in zip(nouvelles, ex.map(voir, nouvelles)) if r is not None})
-    reste -= len(nouvelles)
+        for (it, u), rep in zip(a_voir, ex.map(lambda x: voir(x[1], titre(x[0]), x[0].get("en_clair") or ""), a_voir)):
+            retenir(it, u, rep)
+    reste -= len(a_voir)
     prises = {Path(it["image"]).name for it in fiches if (it.get("image") or "").startswith(SITE)} | {Path(c["image"]).name for c in choix.values() if c["image"]}
     changees = 0
     for it in fiches:
         url = (it.get("image") or "").strip()
-        if url.startswith(SITE) or url and not texte.get(url):
+        if url.startswith(SITE) or url and not refusee(it, url):
             continue
         c = choix.get(it["id"])
         if not c or not c["image"] and c.get("titre") != (it.get("titre_fr") or it["titre"]):
             c = {"image": "", "image_source": "", "titre": it.get("titre_fr") or it["titre"]}
-            if libre := choisir(c["titre"], exclues=prises):
+            if libre := choisir(c["titre"], exclues=prises, large=True):
                 prises.add(libre[0].name)
                 c.update(image=SITE + "assets/banque/" + libre[0].name, image_source=libre[1])
             else:
                 for lien in (it.get("liens") or [])[:AUTRES_ARTICLES]:
                     autre = "" if a.est_direct(lien.get("titre") or "") else (lire(lien["url"]) or "").strip()
-                    if autre and autre != url and a.image_valable(autre) and lue(autre) is False:
+                    if autre and autre != url and a.image_valable(autre) and bonne(it, autre):
                         c.update(image=autre, image_source=lien.get("source") or "")
                         break
-            if not c["image"] and not climat.bilan_morts(c["titre"]) and (libre := choisir(c["titre"], exclues=prises, decor=True)):
+            if not c["image"] and not climat.bilan_morts(c["titre"]) and (libre := choisir(c["titre"], exclues=prises, decor=True, large=True)):
                 prises.add(libre[0].name)                # mieux vaut une vue du pays qu'un trou ; jamais pour des morts
                 c.update(image=SITE + "assets/banque/" + libre[0].name, image_source=libre[1])
             choix[it["id"]] = c
@@ -102,6 +118,7 @@ def controler(donnees: dict, voir=regarder, lire=None, chemin: Path = ETAT, choi
         journal(f"Photo {'remplacée' if c['image'] else 'retirée'} : {c['titre'][:70]} | {c['image_source']}")
     ids = {it["id"] for l in donnees["jours"].values() for it in l}
     vues = {(it.get("image") or "").strip() for l in donnees["jours"].values() for it in l}
-    etat = {"texte": {u: r for u, r in texte.items() if r or u in vues}, "choix": {i: c for i, c in choix.items() if i in ids}}
+    etat = {"texte": {u: r for u, r in texte.items() if r or u in vues}, "choix": {i: c for i, c in choix.items() if i in ids},
+            "accord": {k: r for k, r in accord.items() if k.split(" ")[0] in ids}}
     chemin.write_text(json.dumps(etat, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     return changees

@@ -15,17 +15,20 @@ def fiche(i, image="", **k):
 
 
 class PhotosSiteTest(unittest.TestCase):
-    def passer(self, fiches, voir, choisir=lambda t, exclues=(), decor=False: None, lire=lambda u: "", etat=None):
+    def passer(self, fiches, voir, choisir=lambda t, exclues=(), decor=False, large=False: None, lire=lambda u: "", etat=None):
         with tempfile.TemporaryDirectory() as d, mock.patch.object(a, "fiches_affichees", lambda _: fiches):
             f = Path(d) / "e.json"
             if etat:
                 f.write_text(json.dumps(etat), encoding="utf-8")
-            p.controler({"jours": {"2026-12-29": fiches}}, voir, lire, f, choisir, lambda *_: None)
+            def regard(url, titre="", resume=""):
+                r = voir(url)
+                return {"texte": r, "accord": "ailleurs" not in url} if isinstance(r, bool) else r
+            p.controler({"jours": {"2026-12-29": fiches}}, regard, lire, f, choisir, lambda *_: None)
             return json.loads(f.read_text(encoding="utf-8"))
 
     def test_photo_avec_du_texte_remplacee_par_la_phototheque(self):
         f = [fiche("a", "https://m.fr/bandeau.jpg"), fiche("b", "https://m.fr/nette.jpg")]
-        etat = self.passer(f, lambda u: "bandeau" in u, lambda t, exclues=(), decor=False: (Path("cuba-1.jpg"), "Ana / Pexels"))
+        etat = self.passer(f, lambda u: "bandeau" in u, lambda t, exclues=(), decor=False, large=False: (Path("cuba-1.jpg"), "Ana / Pexels"))
         self.assertEqual((f[0]["image"], f[0]["image_source"]), (a.PHOTOTHEQUE + "cuba-1.jpg", "Ana / Pexels"))
         self.assertEqual(f[1]["image"], "https://m.fr/nette.jpg")
         # passage suivant : la veille redonne la photo refusée ; même choix, sans regarder ni tirer une autre photo
@@ -45,7 +48,7 @@ class PhotosSiteTest(unittest.TestCase):
         titre = "Cuba : une manifestation après les frappes"
         self.assertIsNone(banque_photos.sujet_de(titre, banque))
         self.assertEqual(banque_photos.sujet_de(titre, banque, decor=True), "Cuba")
-        choisir = lambda t, exclues=(), decor=False: (Path("cuba-1.jpg"), "x") if decor else None    # noqa: E731
+        choisir = lambda t, exclues=(), decor=False, large=False: (Path("cuba-1.jpg"), "x") if decor else None    # noqa: E731
         f = [fiche("a", titre_fr=titre), fiche("b", titre_fr="Une bousculade fait 21 morts à Cuba")]
         self.passer(f, lambda u: False, choisir)
         self.assertEqual(f[0]["image"], a.PHOTOTHEQUE + "cuba-1.jpg")
@@ -56,9 +59,27 @@ class PhotosSiteTest(unittest.TestCase):
         self.assertEqual(self.passer(f, lambda u: None)["texte"], {})
         self.assertEqual(f[0]["image"], "https://m.fr/x.jpg")
 
+    def test_une_photo_sans_rapport_avec_le_titre_est_remplacee(self):
+        """Donald Trump au-dessus d'une nouvelle du Bangladesh (30 décembre 2026) ; la même photo convient à une autre nouvelle."""
+        f = [fiche("a", "https://m.fr/ailleurs.jpg"), fiche("b", "https://m.fr/nette.jpg")]
+        etat = self.passer(f, lambda u: False, lire=lambda u: "https://autre.fr/bonne.jpg")
+        self.assertEqual([x["image"] for x in f], ["https://autre.fr/bonne.jpg", "https://m.fr/nette.jpg"])
+        self.assertIs(etat["accord"]["a https://m.fr/ailleurs.jpg"], False)
+        f[0]["image"] = "https://m.fr/ailleurs.jpg"                       # la veille la redonne : écartée sans être regardée de nouveau
+        self.passer(f, mock.Mock(side_effect=AssertionError), etat=etat)
+        self.assertEqual(f[0]["image"], "https://autre.fr/bonne.jpg")
+
+    def test_un_portrait_trop_serre_ne_va_pas_dans_un_cadre_large(self):
+        import banque_photos
+        self.assertFalse(banque_photos.tient_en_large(banque_photos.DOSSIER / "sheikh-hasina-1.jpg"))
+        with tempfile.TemporaryDirectory() as d:
+            u = Path(d) / "u.json"
+            self.assertIsNone(banque_photos.choisir("Sheikh Hasina revient", usage=u, large=True))
+            self.assertTrue(banque_photos.choisir("Sheikh Hasina revient", usage=u))           # réseaux : image en hauteur, la tête tient
+
     def test_deux_fiches_jamais_la_meme_photo(self):
         f = [fiche("a", "https://m.fr/1.jpg"), fiche("b", "https://m.fr/2.jpg")]
-        self.passer(f, lambda u: True, lambda t, exclues=(), decor=False: next(((Path(n), "x") for n in ("1.jpg", "2.jpg") if n not in exclues), None))
+        self.passer(f, lambda u: True, lambda t, exclues=(), decor=False, large=False: next(((Path(n), "x") for n in ("1.jpg", "2.jpg") if n not in exclues), None))
         self.assertNotEqual(f[0]["image"], f[1]["image"])
 
     def test_le_controle_fixe_garde_la_phototheque(self):
