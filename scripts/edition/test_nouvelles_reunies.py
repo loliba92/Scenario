@@ -25,8 +25,8 @@ def modele(faits, justes=None, resume=RESUME):
 
     def appel(prompt):
         vus.append(prompt)
-        if prompt.startswith("Plusieurs"):
-            return {"resume": resume, "faits": faits}
+        if prompt.startswith("Tu tiens"):
+            return {"items": [{"id": "a", "resume": resume, "faits": faits}]}
         n = len(faits) + 1
         return {"controle": [{"numero": k, "juste": justes is None or k in justes} for k in range(1, n + 1)]}
     appel.vus = vus

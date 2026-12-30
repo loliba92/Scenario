@@ -60,17 +60,19 @@ def ecrire(prompt: str, limite: str = LIMITE_EDITION, quoi: str = "Édition", mo
 MODELE_TITRES = "sonnet"     # choix du propriétaire, 29 décembre 2026, dix titres comparés : plus naturels que ceux de Haiku
 
 
-def pour_titres(secours, journal=print):
+def pour_titres(secours, journal=print, quoi: str = "titres"):
     """Une fonction consigne → réponse JSON : Sonnet sur le forfait, ou `secours` (Gemini, OpenRouter) dès qu'un appel est refusé ou échoue.
-    La part du forfait est lue une fois au début, puis dans chaque réponse : la réserve du propriétaire vaut aussi en cours de passage."""
+    La part du forfait est lue une fois au début, puis dans chaque réponse : la réserve du propriétaire vaut aussi en cours de passage.
+    `appel.etat["claude"]` dit qui a écrit la dernière réponse. Sert aussi aux nouvelles réunies (nouvelles_reunies.py, 30 décembre 2026)."""
     from generate_daily_edition import InvalidModelJSON, lire_json_du_modele
-    etat = {"ouvert": bool(os.environ.get("CLAUDE_CODE_OAUTH_TOKEN", "").strip()), "part": None}
+    etat = {"ouvert": bool(os.environ.get("CLAUDE_CODE_OAUTH_TOKEN", "").strip()), "part": None, "claude": False}
 
     def fermer(motif: str) -> None:
         etat["ouvert"] = False
-        journal(f"[titres] la suite par OpenRouter : {motif}")
+        journal(f"[{quoi}] la suite par OpenRouter : {motif}")
 
     def appel(prompt: str):
+        etat["claude"] = False
         if etat["ouvert"]:
             try:
                 if etat["part"] is None:
@@ -83,11 +85,14 @@ def pour_titres(secours, journal=print):
                 fin = next(e for e in reversed(evenements) if e.get("type") == "result")
                 u = fin.get("usage") or {}
                 lus = sum(u.get(k) or 0 for k in ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"))
-                journal(f"[titres] écrits par Sonnet, sur le forfait ({lus} jetons lus, {u.get('output_tokens') or 0} écrits)")
-                return lire_json_du_modele(str(fin.get("result") or ""))
+                journal(f"[{quoi}] écrits par Sonnet, sur le forfait ({lus} jetons lus, {u.get('output_tokens') or 0} écrits)")
+                rep = lire_json_du_modele(str(fin.get("result") or ""))
+                etat["claude"] = True
+                return rep
             except InvalidModelJSON:
-                journal("[titres] réponse de Sonnet illisible : ce lot passe par OpenRouter")
+                journal(f"[{quoi}] réponse de Sonnet illisible : ce lot passe par OpenRouter")
             except (RuntimeError, OSError, subprocess.TimeoutExpired) as err:
                 fermer(str(err)[:200] if isinstance(err, RuntimeError) else type(err).__name__)
         return secours(prompt)
+    appel.etat = etat
     return appel
