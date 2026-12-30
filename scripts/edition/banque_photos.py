@@ -66,10 +66,9 @@ def defaut_de_qualite(fichier: Path) -> str:
     from PIL import Image
 
     import point_focal
-    import reseaux
-    if reseaux.floue(fichier):
+    if point_focal.floue(fichier):
         return "floue"
-    if reseaux.trop_sombre(fichier):
+    if point_focal.trop_sombre(fichier):
         return "trop sombre"
     with Image.open(fichier) as f:
         im = f.convert("RGB")
