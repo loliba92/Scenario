@@ -210,6 +210,11 @@ class EnvoiTest(unittest.TestCase):
             (Path(d) / "reel.json").write_text(json.dumps({"id": "fetes", "jour": "2026-12-24", "texte": "Texte"}), encoding="utf-8")
             b.envoyer_reel(etat, Path(d), "19:30", faux, soir, attente=0)          # une vidéo à part s'ajoute au Reel météo
             self.assertEqual((len(faux.partis), sorted(etat["envois"])), (4, ["reel-2026-12-24", "reel-fetes"]))
+            etat["envois"]["reel-fetes"]["reseaux"] = dict.fromkeys(("facebook", "instagram"), "retirée")
+            (Path(d) / "reel.json").write_text(json.dumps({"id": "fetes", "jour": "2026-12-24", "texte": "Texte", "reseaux": ["threads", "facebook", "instagram"]}), encoding="utf-8")
+            b.envoyer_reel(etat, Path(d), "00:00", faux, soir, attente=0)          # heure passée : tout repart au plus tôt, Threads compris
+            self.assertEqual([r for r, _ in faux.partis[4:]], ["threads", "facebook", "instagram"])
+            self.assertEqual(etat["envois"]["reel-fetes"]["quand"], "2026-12-24T17:30:00Z")
 
     def test_suivi_des_publications(self):
         maintenant = b.dt.datetime(2026, 12, 24, 16, 0, tzinfo=b.dt.timezone.utc)
