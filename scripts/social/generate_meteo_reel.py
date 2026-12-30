@@ -10,7 +10,6 @@ Usage : python3 scripts/social/generate_meteo_reel.py <dossier de sortie>    →
 import copy
 import datetime as dt
 import json
-import re
 import subprocess
 import sys
 import tempfile
@@ -33,12 +32,6 @@ TEMPS = 60 / 128                  # un battement de la musique, en secondes
 MUSIQUE = ROOT / "assets" / "social" / "musique-reel.mp3"      # morceau choisi par le propriétaire (29 décembre 2026)
 PHRASE, FIN, MORCEAU = 12, 6, 62    # en battements : trois mesures par nouvelle (5,6 s, pour lire sans effort : propriétaire, 30 décembre 2026), puis l'accord final
 OUVRE, BOUM, REPRISE = 4, 8, 48    # le téléphone s'agrandit ; le « boum » le mieux isolé du morceau ; la mesure d'où l'on reprend le rythme quand la vidéo est plus longue
-
-
-def titre(t: dict, it: dict) -> str:
-    """Titre court ; une accusation garde sa source (« selon … » du titre complet)."""
-    m = re.search(r", selon .+$", it.get("titre_fr") or "")
-    return t["titre"] + (m.group(0) if m and "selon" not in t["titre"] else "")
 
 
 CARTES = 5
@@ -74,10 +67,9 @@ def photos(cartes: list, items: dict, prises: set) -> list:
 def carte(x: dict, t: dict, it: dict, jour: str = "") -> str:
     """Une nouvelle, présentée comme sur le site : la photo, l'étiquette ocre, le temps qu'il fait, le titre, puis la date et « Scénario » en bas."""
     rang = g.rang_du_temps(climat.note_montree(it, t["sens"]) * 10)          # le temps de CETTE nouvelle, avec le mot de la légende
-    tt = titre(t, it)
     return (f'<section><div class="w"><div class="photo" data-mini="740" data-res="54"><div class="ph"><img src="{t["photo"]}" data-foyer="{",".join(map(str, charte.foyer(t["photo"])))}"></div></div><div class="fil"><i></i></div>'
             f'<div class="corps"><p class="tag a"><b>{charte.e(reseaux.a.nom_domaine(it))}</b>{charte.temps(rang)}</p>'
-            f'<h3 class="a2">{charte.titre(tt)}</h3><p class="res a3">{charte.titre(charte.resume(it.get("en_clair") or ""))}</p></div>{charte.signature(jour)}</div></section>')
+            f'<h3 class="a2">{charte.titre(t["titre"])}</h3><p class="res a3">{charte.titre(charte.resume(it.get("en_clair") or ""))}</p></div>{charte.signature(jour)}</div></section>')
 
 
 # Les couleurs, les polices et les éléments communs viennent de charte.py (le style de Scénario, docs/charte-visuelle.md) ; ici, seulement la place de chaque chose.
@@ -125,7 +117,7 @@ def page(c: dict, cartes: list, items: dict, temps: list[float]) -> str:
 def texte(c: dict, cartes: list, items: dict) -> str:
     """Le texte sous la vidéo : la règle en une phrase, les actualités montrées et l'origine des photos."""
     zones = {x["nom"]: x for x in c["tuiles"]}
-    lignes = "\n".join(f"• {titre(t, items[t['id']])}" for _, t in cartes)
+    lignes = "\n".join(f"• {t['titre']}" for _, t in cartes)
     sources = ", ".join(dict.fromkeys(t["source"] for _, t in cartes))
     return fr(f"La météo de l'actu, {c['jour']} : {zones['Monde']['g']}/10 dans le monde, {zones['France']['g']}/10 en France\n\n"
                 f"{c['raison']}\n\n{g.REGLE}\n\n{lignes}\n\nPhotos : {sources}").replace("'", "’")

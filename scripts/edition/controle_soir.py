@@ -31,8 +31,6 @@ def a_relire(donnees: dict) -> list[dict]:
 def fiche(it: dict, tete: bool) -> str:
     lignes = [f'[{it["id"]}]{" ACCUEIL" if tete else ""} {a.nom_domaine(it)}, note {it.get("note")}',
               f'  titre : {it.get("titre_fr") or it["titre"]}']
-    if it.get("titre_court"):
-        lignes.append(f'  court : {it["titre_court"]}')
     lignes.append(f'  texte : {it.get("en_clair") or "(aucun)"}')
     lignes += [f"  fait ajouté : {p}" for p in it.get("points") or []]
     if (it.get("titre_fr") or it["titre"]) != it["titre"]:

@@ -402,10 +402,6 @@ class AffichageTest(unittest.TestCase):
         self.assertIn('class="brume"', c.icone(c.meteo(60)[0]))
         self.assertEqual([c.icone(m[1]) for m in c.METEO if m[1] != "🌤️"], ["⛈️", "🌧️", "⛅", "☀️"])
 
-    def test_titre_entier_s_il_tient(self):
-        self.assertEqual(c.titre_lisible({"titre": "x", "titre_fr": "Le pape prie pour la paix", "titre_court": "Pape prie pour paix"}), "Le pape prie pour la paix")
-        self.assertEqual(c.titre_lisible({"titre": "x", "titre_fr": "Mot " * 30, "titre_court": "Court"}), "Court")
-
     def test_sans_score_rien_n_est_affiche(self):
         self.assertEqual(c.bloc_html({"version": 1, "jours": {}}), "")
 

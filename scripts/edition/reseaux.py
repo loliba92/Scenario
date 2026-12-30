@@ -191,10 +191,10 @@ def resume_de(it: dict) -> str:
 
 
 def donnees_image(it: dict) -> dict:
-    """Données de l'image d'une actualité : titre court (ou titre de la page), phrase d'explication, et au-dessus du titre l'étiquette dorée
+    """Données de l'image d'une actualité : son titre, une phrase d'explication, et au-dessus du titre l'étiquette dorée
     `tag` : toujours la zone et le domaine, « Monde · Politique » (propriétaire, 26 décembre 2026 : elle manquait quand aucun lieu n'était
     reconnu). En blanc en haut à gauche, le type de publication, comme « Décryptage » ou « Scénario du jour »."""
-    return {"style": "actu", "title": (None if a.court_trahit(it) else it.get("titre_court")) or it.get("titre_fr") or it["titre"], "resume": resume_de(it),
+    return {"style": "actu", "title": it.get("titre_fr") or it["titre"], "resume": resume_de(it),
             "rubrique": RUBRIQUE_ACTU, "tag": a.nom_domaine(it), "credit": it.get("image_source") or "", "focus": point_focal_de(it),
             "deces": est_hommage(it)}
 
@@ -485,7 +485,7 @@ def note_photo(photo: Path) -> float:
 def est_hommage(it: dict) -> bool:
     sys.path.insert(0, str(ROOT / "scripts" / "social"))
     import generate_actualite_image as g
-    return any(g.est_deces(it.get(c) or "") for c in ("titre_court", "titre_fr", "titre"))
+    return any(g.est_deces(it.get(c) or "") for c in ("titre_fr", "titre"))
 
 
 def annees_de(it: dict, jour: str, appel=None) -> str:
@@ -493,7 +493,7 @@ def annees_de(it: dict, jour: str, appel=None) -> str:
     l'âge annoncé par les articles le jour de la fiche ; sinon rien (la carte écrit « Disparition »)."""
     sys.path.insert(0, str(ROOT / "scripts" / "social"))
     import generate_actualite_image as g
-    textes = [(it.get(c) or "").replace("\n", " ") for c in ("titre_fr", "titre_court", "titre", "en_clair")]
+    textes = [(it.get(c) or "").replace("\n", " ") for c in ("titre_fr", "titre", "en_clair")]
     age = next((int(m.group(1)) for m in map(g.DECES_AGE.search, textes) if m), None)
     if age is None:
         return ""

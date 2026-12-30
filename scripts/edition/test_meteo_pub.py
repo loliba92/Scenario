@@ -162,13 +162,6 @@ class ContenuTest(unittest.TestCase):
         self.assertEqual(m.etiquette("Monde", {"titre": "L'ONU appelle à un cessez-le-feu", "fiche": f}), "Monde · Ukraine et Russie")
         self.assertEqual(m.etiquette("Monde", {"titre": "Trêve en Ukraine", "fiche": f}), "Monde")
 
-    def test_le_titre_court_ne_perd_pas_la_prudence(self):
-        maes = {"titre": "Le rappeur Maes interpellé, suspecté d'avoir commandité des assassinats", "fiche": {"titre_court": "Le rappeur Maes arrêté pour commandite d'assassinats"}}
-        self.assertEqual(m.titre_court(maes), maes["titre"])
-        self.assertEqual(m.titre_court({"titre": "Inde : une explosion dans une mine tue huit personnes", "fiche": {"titre_court": "Une mine explose en Inde"}}), "Une mine explose en Inde")
-        ecroue = {"titre": "La Réunion : l'ex-compagnon d'une enseignante est écroué", "fiche": {"titre_court": "Un homme écroué pour le meurtre de son ex-compagne"}}
-        self.assertEqual(m.titre_court(ecroue), ecroue["titre"])
-
     def test_la_semaine_a_la_meme_echelle_pour_les_trois_zones(self):
         histo = {"jours": {f"2026-12-{n}": {"score": 40, "sur": 10} for n in range(18, 25)}}
         par_jour = {f"2026-12-{n}": {"france": {"s": n}, "international": {"s": 31}} for n in range(18, 25)}

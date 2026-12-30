@@ -29,7 +29,6 @@ MIN_FICHES = 5            # moins de fiches concernées : pas de score (trop fra
 # rassurent. Le `score` interne est la note × 10 ; la note montrée est toujours un nombre entier, sans virgule (voir `note`).
 NOTES = {"off": {3: 1, 2: 3, 1: 5}, "on": {1: 5, 2: 7, 3: 9}}       # la note d'une nouvelle, d'après le sens et la force lus par le modèle
 SEUIL_INQUIET, SEUIL_RASSURE = 45, 55         # note affichée de 4 ou moins : inquiétant ; 5 : mitigé ; 6 ou plus : rassurant
-TITRE_LISIBLE = 105        # au-delà, le titre ne tient plus sur une carte ou une image
 ECART_NET = 10            # un point : un écart plus petit ne prouve rien (mesuré le 25 décembre 2026) : aucune flèche
 PLAFOND_MEDIAS = 25
 
@@ -451,9 +450,8 @@ def raison(jour: dict) -> str:
 
 
 def titre_lisible(it: dict) -> str:
-    """Le titre entier s'il tient (une vraie phrase, avec ses articles), sinon le titre court, plus télégraphique."""
-    entier = it.get("titre_fr") or it["titre"]
-    return entier if len(entier) <= TITRE_LISIBLE else it.get("titre_court") or entier
+    """Le titre français, sinon celui de la presse."""
+    return it.get("titre_fr") or it["titre"]
 
 
 def charger(chemin: Path | None = None) -> dict:

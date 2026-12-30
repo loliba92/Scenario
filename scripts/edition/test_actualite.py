@@ -428,14 +428,6 @@ class RenduTest(unittest.TestCase):
             self.assertEqual(a.derniere_edition("2026-12-05", racine), "2026-12-05")
             self.assertEqual(a.boite_scenario("2026-12-09", racine=racine), "")
 
-    def test_le_titre_court_suit_le_titre_long(self):
-        vieux = {"id": "zita-test", "recent": "2026-12-23T08:00:00+00:00", "titre_fr": "Alerte rouge en Polynésie", "titre_court": "Polynésie en alerte rouge"}
-        neuf = {"id": "z2", "recent": "2026-12-24T08:00:00+00:00", "titre_fr": "Alerte levée en Polynésie", "en_clair": "L'alerte est levée."}
-        a._rafraichir_date(vieux, dict(neuf, titre_court="Alerte levée"))
-        self.assertEqual((vieux["titre_fr"], vieux["titre_court"]), ("Alerte levée en Polynésie", "Alerte levée"))
-        a._rafraichir_date(vieux, dict(neuf, recent="2026-12-25T08:00:00+00:00"))
-        self.assertNotIn("titre_court", vieux)
-
     def test_les_cartes_portent_les_noms_de_la_meteo(self):
         nom = lambda titre, dom="international": a.nom_domaine({"id": "x", "titre": titre, "titre_fr": titre, "domaine": dom})
         self.assertEqual(nom("Le Pérou en deuil après une coulée de boue"), "Monde")
@@ -1329,14 +1321,14 @@ class DoublonsTest(unittest.TestCase):
 
     def test_un_titre_rapporte_un_fait(self):
         it = {"id": "x", "titre": "T", "titre_fr": "T", "en_clair": "E", "medias": [], "liens": []}
-        self.assertIn("rapportent un FAIT précis", a.prompt_explications([it]))
+        self.assertIn("rapporte un FAIT précis", a.prompt_explications([it]))
         self.assertIn("généralité au lieu d'un fait précis", a.prompt_verification([it]))
 
     def test_la_relecture_des_titres(self):
-        fiche = lambda i, titre, court: {"id": i, "titre": titre, "titre_fr": titre, "titre_court": court, "medias": [], "liens": [],
+        fiche = lambda i, titre: {"id": i, "titre": titre, "titre_fr": titre, "medias": [], "liens": [],
                                          "en_clair": "Le Hezbollah a suspendu ses manifestations au Liban pendant les fêtes de Noël."}
-        x = fiche("x", "Le Hezbollah suspend ses manifestations au Liban", "Hezbollah suspend manifestations")
-        y = fiche("y", "Les manifestations au Liban existent depuis longtemps", "Les manifestations au Liban")
+        x = fiche("x", "Le Hezbollah suspend ses manifestations au Liban")
+        y = fiche("y", "Les manifestations au Liban existent depuis longtemps")
         d = {"genere_le": "2026-12-25", "jours": {"2026-12-25": [x, y]}}
         appels = []
         def appel(p):
@@ -1344,12 +1336,12 @@ class DoublonsTest(unittest.TestCase):
                 faute = "" if accord else "nombre absent des sources"
                 return {"items": [{"id": i, "titre": faute, "sous_titre": faute} for i in "xy"]}
             appels.append(p)
-            return {"items": [{"id": "x", "fait": True, "titre": "Le Hezbollah suspend 12 manifestations à Damas", "titre_court": "Le Hezbollah suspend ses manifestations",
+            return {"items": [{"id": "x", "fait": True, "titre": "Le Hezbollah suspend 12 manifestations à Damas",
                                "sous_titre": "Elles reprendront après les fêtes de Noël. Le pays espère quelques jours de calme."},
-                              {"id": "y", "fait": False, "titre": y["titre_fr"], "titre_court": y["titre_court"]}]}
+                              {"id": "y", "fait": False, "titre": y["titre_fr"]}]}
         accord, copie = False, json.loads(json.dumps(d))
         self.assertEqual(a.relire_titres(copie, appel, lambda *_: None), 0)      # le relecteur refuse : rien ne change
-        self.assertEqual(copie["jours"]["2026-12-25"][0]["titre_court"], "Hezbollah suspend manifestations")
+        self.assertEqual(copie["jours"]["2026-12-25"][0]["en_clair"], x["en_clair"])
         self.assertEqual(len(appels), a.TOURS_TITRES)                            # il a recommencé, avec le motif du refus
         self.assertIn("nombre absent des sources", appels[1])
         self.assertTrue(copie["jours"]["2026-12-25"][0]["titre_a_revoir"])       # toujours douteux : pas de réseaux
@@ -1359,23 +1351,34 @@ class DoublonsTest(unittest.TestCase):
         self.assertEqual(x["en_clair"], "Elles reprendront après les fêtes de Noël. Le pays espère quelques jours de calme.")
         self.assertIn("n'est JAMAIS une redite", appels[0])
         self.assertEqual(x["titre_fr"], "Le Hezbollah suspend ses manifestations au Liban")      # chiffre et lieu inventés : correction ignorée
-        self.assertEqual(x["titre_court"], "Le Hezbollah suspend ses manifestations")
         self.assertEqual((bool(x.get("sans_fait")), y.get("sans_fait")), (False, True))
         a.relire_titres(d, appel, lambda *_: None)
         self.assertEqual(len(appels), 1)                                     # un titre n'est relu qu'une fois
-        self.assertFalse(a._titre_fidele("Spacex a limité Starlink", fiche("z", "SpaceX reconnaît avoir limité Starlink", "SpaceX limite Starlink")))
-        self.assertTrue(a._titre_fidele("SpaceX a limité Starlink", fiche("z", "SpaceX reconnaît avoir limité Starlink", "SpaceX limite Starlink")))
+        self.assertFalse(a._titre_fidele("Spacex a limité Starlink", fiche("z", "SpaceX reconnaît avoir limité Starlink")))
+        self.assertTrue(a._titre_fidele("SpaceX a limité Starlink", fiche("z", "SpaceX reconnaît avoir limité Starlink")))
         self.assertTrue(a._doute_perdu("Un rappeur interpellé pour des assassinats", "Un rappeur interpellé, suspecté d'avoir commandité des assassinats"))
         self.assertFalse(a._doute_perdu("Un rappeur soupçonné d'assassinats", "Un rappeur interpellé, suspecté d'avoir commandité des assassinats"))
         self.assertTrue(a._doute_perdu("Un drone militaire russe s'écrase en Pologne", "Un drone russe s'écrase Suspected Russian drone crashes in Poland"))
         self.assertFalse(a._doute_perdu("Le BHV ferme", "Le BHV ferme ses portes"))
         self.assertTrue(a._marge_perdue("3 000 immeubles sans chauffage à Kiev", "Kiev : plus de 3 000 immeubles sans chauffage"))
         self.assertFalse(a._marge_perdue("Plus de 3 000 immeubles sans chauffage", "Kiev : plus de 3 000 immeubles sans chauffage"))
+        self.assertTrue(a._marge_perdue("Une explosion tue huit personnes", "Allemagne : au moins huit morts"))
+        self.assertFalse(a._marge_perdue("Une explosion tue au moins huit personnes", "Allemagne : au moins huit morts"))
         self.assertFalse(a._marge_perdue("17 morts en Équateur", "Équateur : 17 morts. Au moins 17 morts"))
         self.assertEqual(a._vraie_faute("Le titre ne précise pas le lieu de la réunion."), "")
         self.assertTrue(a._vraie_faute("Le titre omet « au moins » devant 17 morts."))
-        annee = fiche("w", "Plus de 20 modèles électriques abandonnés cette année", "Plus de 20 modèles électriques abandonnés en 2024")
-        self.assertFalse(a._titre_fidele("Voitures : plus de 20 modèles abandonnés en 2024", annee))      # l'année n'est que dans le titre court : inventée
+        annee = fiche("w", "Plus de 20 modèles électriques abandonnés cette année")
+        self.assertFalse(a._titre_fidele("Voitures : plus de 20 modèles abandonnés en 2024", annee))      # l'année n'est nulle part : inventée
+        long = {**fiche("l", "Le Hezbollah suspend ses manifestations au Liban pendant toute la durée des fêtes de Noël"), "titre_relu": ""}
+        vus = []
+        def court(p):                                                        # un titre trop long est redemandé, avec la raison
+            if "dernier contrôle avant publication" in p:
+                return {"items": [{"id": "l", "titre": "", "sous_titre": ""}]}
+            vus.append(p)
+            return {"items": [{"id": "l", "fait": True, "titre": long["titre"] if len(vus) == 1 else "Noël : le Hezbollah suspend ses manifestations", "sous_titre": "Elles reprendront après les fêtes. Le pays espère quelques jours de calme."}]}
+        a.relire_titres({"genere_le": "2026-12-25", "jours": {"2026-12-25": [long]}}, court, lambda *_: None)
+        self.assertIn("trop long", vus[1])
+        self.assertEqual(long["titre_fr"], "Noël : le Hezbollah suspend ses manifestations")
         a.controle_fixe(d, lambda *_: None)
         self.assertEqual((x.get("incoherent"), y["incoherent"]), (None, "ne rapporte aucun fait"))      # y quitte le site
 
@@ -1585,11 +1588,11 @@ class EconomiesTest(unittest.TestCase):
         d = a.fusionner({}, veille, archives=[])
         it = d["jours"]["2026-12-27"][0]
         base = [dict(l) for l in it["liens"]]
-        it.update(titre_fr="Un séisme secoue le Chili", titre_court="Un séisme au Chili", en_clair="Un hôpital a été évacué.",
+        it.update(titre_fr="Un séisme secoue le Chili", en_clair="Un hôpital a été évacué.",
                   liens=base + [{"titre": "Chili", "url": "https://deux.fr/b", "source": "Deux"}])
         it["titre_relu"], it["coherence"] = a.marque_titre(it), a.empreinte_coherence(it)
         apres = a.fusionner(d, veille, archives=[])["jours"]["2026-12-27"][0]
-        self.assertEqual((apres["en_clair"], apres["titre_court"], len(apres["liens"])), ("Un hôpital a été évacué.", "Un séisme au Chili", len(base) + 1))
+        self.assertEqual((apres["en_clair"], len(apres["liens"])), ("Un hôpital a été évacué.", len(base) + 1))
         self.assertEqual(apres["titre_relu"], a.marque_titre(apres))
         self.assertEqual(apres["coherence"], a.empreinte_coherence(apres))
         it["liens"] = [{"titre": "Chili", "url": "https://deux.fr/b", "source": "Deux"}]          # un article vraiment nouveau : à réécrire
@@ -1740,10 +1743,6 @@ class SujetAbsentDuTitre(unittest.TestCase):
         vague, claire = d["jours"]["2026-12-24"]
         self.assertTrue(vague.get("incoherent"))
         self.assertIsNone(claire.get("incoherent"))
-
-    def test_le_titre_court_est_relu_lui_aussi(self):
-        p = a.prompt_verification([{"id": "a", "titre": "T", "liens": [], "titre_fr": "Titre", "titre_court": "Version courte", "en_clair": "E"}])
-        self.assertIn("Titre court proposé : Version courte", p)
 
 
 class FaitsAnciensTest(unittest.TestCase):

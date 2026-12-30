@@ -20,10 +20,6 @@ class ReelTest(unittest.TestCase):
         self.assertEqual(r.charte.resume("Une phrase courte. " + "Une autre bien trop longue " * 6 + "."), "Une phrase courte.")
         self.assertEqual(r.charte.resume(""), "")
 
-    def test_une_accusation_garde_sa_source(self):
-        self.assertEqual(r.titre({"titre": "L'IA a menti"}, {"titre_fr": "L'IA a menti et triché, selon une étude"}), "L'IA a menti, selon une étude")
-        self.assertEqual(r.titre({"titre": "Trêve"}, {"titre_fr": "Une trêve"}), "Trêve")
-
     def test_les_nouvelles_du_carrousel_et_elles_seules(self):
         items = {k: {"id": k, "titre_fr": f"Nouvelle {k}", "titre": k, "zone": z, "note": n, "climat": {"sens": "off"}} for k, z, n in
                  [("f1", "france", 2), ("f2", "france", 3), ("m1", "international", 4), ("m2", "international", 2), ("m3", "international", 3), ("x", "france", 5)]}

@@ -468,15 +468,14 @@ class ImageActualiteTest(unittest.TestCase):
         self.assertEqual(r.lieu_de({"titre_fr": "Tchad : 56 soldats tués"}), "Tchad")
         self.assertEqual(r.lieu_de({"titre_fr": "Le Nigeria vote"}), "Nigeria")
 
-    def test_titre_court_et_phrase_d_explication(self):
+    def test_titre_et_phrase_d_explication(self):
         it = item("x", "Le gouvernement israélien est marqué par l'attaque du 7 octobre, selon plusieurs médias")
-        it["titre_court"] = "La coalition d'Eisenkot marquée par le 7 octobre"
         it["en_clair"] = "Le nouveau gouvernement est façonné par l'attaque. L'Union européenne veut relancer ses relations."
         d = r.donnees_image(it)
-        self.assertEqual((d["style"], d["title"]), ("actu", "La coalition d'Eisenkot marquée par le 7 octobre"))
+        self.assertEqual((d["style"], d["title"]), ("actu", it["titre_fr"]))
         self.assertEqual(d["resume"], it["en_clair"])
 
-    def test_sans_titre_court_on_garde_le_titre_de_la_page(self):
+    def test_le_titre_de_l_image_est_celui_de_la_page(self):
         self.assertEqual(r.donnees_image(item("a"))["title"], TITRES["a"])
 
     def test_resume_long_reduit_a_la_premiere_phrase(self):
@@ -569,9 +568,9 @@ class ForceClimatTest(unittest.TestCase):
         self.assertEqual(climat._force("2"), 2)
 
 
-class DecesTitreCourtTest(unittest.TestCase):
-    def test_format_deces_meme_si_le_titre_court_ne_donne_pas_l_age(self):
-        it = {"id": "x", "domaine": "international", "titre": "Jean Dupont est mort", "titre_court": "Jean Dupont, géant, est mort",
+class DecesTest(unittest.TestCase):
+    def test_format_deces(self):
+        it = {"id": "x", "domaine": "international", "titre": "Jean Dupont est mort",
               "titre_fr": "Le cinéaste Jean Dupont est mort à 96 ans"}
         self.assertTrue(r.donnees_image(it)["deces"])
 
@@ -937,12 +936,3 @@ class TexteUtileTest(unittest.TestCase):
             self.assertEqual(r.etiquette_edition({"jour": "x", "titre": "Atomes froids"}, {}), "Sciences")
 
 
-class ImageCommeLegendeTest(unittest.TestCase):
-    def test_le_titre_de_l_image_garde_le_refus(self):
-        fiche = {"id": "x", "titre": "T", "domaine": "economie-entreprises", "en_clair": "",
-                 "titre_fr": "Trump refuse de signer la loi sur les puces électroniques mais la laisse entrer en vigueur"}
-        titre = lambda court, **k: r.donnees_image({**fiche, "titre_court": court, **k})["title"]
-        self.assertEqual(titre("Trump laisse entrer en vigueur la loi sur les puces"), fiche["titre_fr"])
-        self.assertEqual(titre("Trump laisse passer la loi sans la signer"), "Trump laisse passer la loi sans la signer")
-        self.assertEqual(titre("Trump attaque", titre_fr="Trump n'attaquera pas Cuba"), "Trump n'attaquera pas Cuba")
-        self.assertEqual(titre("Le pape prie", titre_fr="Le pape prie pour la paix"), "Le pape prie")

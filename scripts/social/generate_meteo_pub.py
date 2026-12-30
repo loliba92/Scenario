@@ -276,7 +276,7 @@ def a_montrer(c: dict) -> list[tuple[str, dict]]:
     return (zones + [(t["domaine"], t) for t in c.get("autres", []) if t.get("photo")])[:MAX_NOUVELLES]
 
 
-# Les mots de prudence : un titre court qui les perd affirme ce qui n'est que supposé (« arrêté pour commandite d'assassinats », 26 décembre 2026).
+# Les mots de prudence : un fait seulement supposé n'ouvre pas le carrousel.
 PRUDENCE = re.compile(r"suspect|soupçon|présum|accus|mis en cause|mis en examen|probabl|potentiel|\bpourrai|\baurai|risque|menace|envisag|\bvise|selon ", re.I)
 
 
@@ -297,7 +297,7 @@ def etiquette(nom: str, t: dict) -> str:
     fiche = t.get("fiche") or {}
     theme = fiche.get("theme") or ""
     mots = [m for m in re.findall(r"\w+", theme.lower()) if len(m) > 3]
-    dit = any(m[:5] in titre_court(t).lower() for m in mots)
+    dit = any(m[:5] in t["titre"].lower() for m in mots)
     return f"{nom} · {theme}" if nom == NOMS["international"] and theme and len(theme) <= 20 and not dit else reseaux.a.nom_domaine(fiche) if fiche.get("domaine") in reseaux.a.DOMAINES else nom
 
 
@@ -316,33 +316,17 @@ def vedette(c: dict) -> dict | None:
     return min(premiere, key=lambda t: (climat.bilan_morts(t["titre"]) > 0, bool(PRUDENCE.search(t["titre"])), t["sens"] == "on"), default=None)
 
 
-# Un crime que seul le titre court nomme : il transforme un soupçon en fait (« écroué pour le meurtre de son ex-compagne »).
-CRIME = re.compile(r"meurtre|assassin|\bviols?\b|homicide|terroris|fraude|corruption", re.I)
-
-
-def titre_court(t: dict) -> str:
-    """Le titre écrit en très grand (demande du propriétaire, 26 décembre 2026) : le court s'il existe et s'il garde la prudence du long ; une
-    accusation garde sa source."""
-    from actualite import court_trahit          # à l'appel : actualite est lourd
-    f = t.get("fiche") or {}
-    court = f.get("titre_court") or t["titre"]
-    if PRUDENCE.search(t["titre"]) and not PRUDENCE.search(court) or CRIME.search(court) and not CRIME.search(t["titre"]) or court_trahit({**f, "titre_court": court}):
-        return t["titre"]
-    source = re.search(r", selon .+$", f.get("titre_fr") or "")
-    return court + (source.group(0) if source and "selon" not in court else "")
-
-
 def couverture(droite: str, nom: str, premiere: dict | None, bas: str, avancement: float) -> str:
     """La couverture des carrousels du soir et du dimanche : le nom de la rubrique, puis une nouvelle en grand."""
     return charte.image(photo=(premiere or {}).get("photo", ""), foyer=charte.foyer(premiere["photo"], premiere.get("focus")) if premiere else (50, 40), jour=droite, tag=nom,
-                        titre_html=charte.titre(titre_court(premiere)) if premiere else "", apres=bas, suivant=True, avancement=avancement)
+                        titre_html=charte.titre(premiere["titre"]) if premiere else "", apres=bas, suivant=True, avancement=avancement)
 
 
 def page_nouvelle(nom: str, t: dict, droite: str, avancement: float, suivant: bool = True) -> str:
     """Une nouvelle : sa photo, sa zone, son temps en un mot, son titre et la première phrase de son résumé."""
     n = climat.note_montree(t.get("fiche") or {}, t.get("sens"))
     return charte.image(photo=t["photo"], foyer=charte.foyer(t["photo"], t.get("focus")), jour=droite, tag=etiquette(nom, t),
-                        suite_tag="" if n is None else charte.temps(rang_du_temps(n * 10)), titre_html=charte.titre(titre_court(t)),
+                        suite_tag="" if n is None else charte.temps(rang_du_temps(n * 10)), titre_html=charte.titre(t["titre"]),
                         resume_html=charte.titre(charte.resume((t.get("fiche") or {}).get("en_clair") or "")), suivant=suivant, avancement=avancement)
 
 
