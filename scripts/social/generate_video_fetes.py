@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""La carte de fêtes en vidéo verticale, avec « Vive le vent » (James Pierpont, 1857, domaine public) joué par ce programme façon boîte à musique :
+"""Le nouveau site puis la carte de fêtes en vidéo verticale, avec « Vive le vent » (James Pierpont, 1857, domaine public) joué par ce programme façon boîte à musique :
 aucun enregistrement, donc aucun droit à payer. Usage : python3 scripts/social/generate_video_fetes.py <adresse du site local> <dossier de sortie>"""
 import subprocess
 import sys
@@ -8,11 +8,13 @@ from pathlib import Path
 
 import numpy as np
 
-FREQ, TEMPS, DEBUT, DUREE = 44100, .5, .5, 18.5          # 120 à la noire ; l'air commence avec la première boule
-# (note, durée en temps) : le refrain, première moitié puis conclusion de la seconde
-AIR = [("E5", 1), ("E5", 1), ("E5", 2), ("E5", 1), ("E5", 1), ("E5", 2), ("E5", 1), ("G5", 1), ("C5", 1.5), ("D5", .5), ("E5", 4),
-       ("F5", 1), ("F5", 1), ("F5", 1.5), ("F5", .5), ("F5", 1), ("E5", 1), ("E5", 1), ("E5", .5), ("E5", .5), ("G5", 1), ("G5", 1), ("F5", 1), ("D5", 1), ("C5", 4)]
-ACCORDS = [("C3", "E4", "G4")] * 4 + [("F3", "A4", "C5"), ("C3", "G4", "C5"), ("G3", "D4", "B4"), ("C3", "E4", "G4")]
+FREQ, TEMPS, DEBUT, DUREE = 44100, .5, .5, 35.5          # 120 à la noire
+# (note, durée en temps) : le refrain en entier
+DEBUT_AIR = [("E5", 1), ("E5", 1), ("E5", 2), ("E5", 1), ("E5", 1), ("E5", 2), ("E5", 1), ("G5", 1), ("C5", 1.5), ("D5", .5), ("E5", 4),
+             ("F5", 1), ("F5", 1), ("F5", 1.5), ("F5", .5), ("F5", 1), ("E5", 1), ("E5", 1), ("E5", .5), ("E5", .5)]
+AIR = DEBUT_AIR + [("E5", 1), ("D5", 1), ("D5", 1), ("E5", 1), ("D5", 2), ("G5", 2)] + DEBUT_AIR + [("G5", 1), ("G5", 1), ("F5", 1), ("D5", 1), ("C5", 4)]
+DO, FA, SOL, RE = ("C3", "E4", "G4"), ("F3", "A4", "C5"), ("G3", "D4", "B4"), ("D3", "F4", "A4")
+ACCORDS = [DO, DO, DO, DO, FA, DO, RE, SOL, DO, DO, DO, DO, FA, DO, SOL, DO]
 DEMI_TONS = {"C": -9, "D": -7, "E": -5, "F": -4, "G": -2, "A": 0, "B": 2}
 hauteur = lambda n: 440 * 2 ** ((DEMI_TONS[n[0]] + 12 * (int(n[1]) - 4)) / 12)
 
@@ -51,7 +53,7 @@ def musique(sortie: Path) -> None:
         for k in range(8 if m < len(ACCORDS) - 1 else 1):
             poser(grelots(rng, .3 if k % 2 == 0 else .16), DEBUT + (4 * m + k / 2) * TEMPS, .62)
     for k, note in enumerate(("C6", "E6", "G6", "C7")):          # un dernier scintillement
-        poser(lame(hauteur(note), .2), DEBUT + 30.2 * TEMPS + k * .12, .3 + .13 * k)
+        poser(lame(hauteur(note), .2), DEBUT + 62.2 * TEMPS + k * .12, .3 + .13 * k)
     # une petite salle autour : écho diffus, différent à gauche et à droite
     r = np.arange(int(1.5 * FREQ)) / FREQ
     for c in range(2):
@@ -69,14 +71,16 @@ def musique(sortie: Path) -> None:
 
 PHOTOS = r"""
 const {chromium}=require('playwright'),fs=require('fs');const [,,site,dossier,total]=process.argv;(async()=>{const b=await chromium.launch();
-await Promise.all([0,1,2].map(async k=>{const p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto(site+'/assets/social/annonce/video-de-fetes.html');await p.waitForFunction('window.PRET',null,{timeout:60000});
-for(let i=k;i<+total;i+=3){const u=await p.evaluate(t=>{dessiner(t);return cv.toDataURL('image/jpeg',.94)},i/30);fs.writeFileSync(`${dossier}/${String(i).padStart(4,'0')}.jpg`,Buffer.from(u.split(',')[1],'base64'))}}));await b.close()})();
+await Promise.all([0,1,2,3].map(async k=>{const p=await b.newPage({viewport:{width:1080,height:1920}});await p.route('**/ecrans/*',r=>r.fulfill({path:dossier+'/../ecrans/'+r.request().url().split('/').pop()}));await p.goto(site+'/assets/social/annonce/video-de-fetes.html');await p.waitForFunction('window.PRET',null,{timeout:60000});
+for(let i=k;i<+total;i+=4){const u=await p.evaluate(t=>{dessiner(t);return cv.toDataURL('image/jpeg',.94)},i/30);fs.writeFileSync(`${dossier}/${String(i).padStart(4,'0')}.jpg`,Buffer.from(u.split(',')[1],'base64'))}}));await b.close()})();
 """
 
 if __name__ == "__main__":
     site, sortie = sys.argv[1], Path(sys.argv[2])
     images = sortie / "images"
     images.mkdir(parents=True, exist_ok=True)
+    (sortie / "ecrans").mkdir(exist_ok=True)
+    subprocess.run(["node", Path(__file__).with_name("generate_annonce_design.js"), site, sortie / "ecrans", "video"], check=True)
     musique(sortie / "musique.wav")
     (sortie / "photos.js").write_text(PHOTOS, encoding="utf-8")
     subprocess.run(["node", sortie / "photos.js", site, images, str(int(DUREE * 30))], check=True)

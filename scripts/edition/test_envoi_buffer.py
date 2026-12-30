@@ -207,6 +207,9 @@ class EnvoiTest(unittest.TestCase):
             self.assertEqual(len(faux.partis), 2)
             with self.assertRaises(RuntimeError):
                 b.envoyer_reel({}, Path(d), "19:30", faux, soir + dt.timedelta(days=1), attente=0)
+            (Path(d) / "reel.json").write_text(json.dumps({"id": "fetes", "jour": "2026-12-24", "texte": "Texte"}), encoding="utf-8")
+            b.envoyer_reel(etat, Path(d), "19:30", faux, soir, attente=0)          # une vidéo à part s'ajoute au Reel météo
+            self.assertEqual((len(faux.partis), sorted(etat["envois"])), (4, ["reel-2026-12-24", "reel-fetes"]))
 
     def test_suivi_des_publications(self):
         maintenant = b.dt.datetime(2026, 12, 24, 16, 0, tzinfo=b.dt.timezone.utc)
