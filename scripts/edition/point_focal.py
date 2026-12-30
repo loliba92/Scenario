@@ -161,13 +161,15 @@ PROMPT_ACCORD = ("Cette photo est affichée au-dessus de cette nouvelle :\n« {t
                  "Un lieu, une scène ou un objet : false seulement s'il s'agit clairement d'un autre pays ou d'un autre événement. "
                  "Une personne que tu ne reconnais pas, une simple illustration du thème, ou un doute : true. "
                  "« texte » : ")
-PROMPT_PHOTOTHEQUE = ("Un site d'actualité hésite entre deux photos pour cette nouvelle : celle du journal, et cette photo d'archive.\n« {titre} »\n{resume}\n"
+PROMPT_PHOTOTHEQUE = ("Un site d'actualité hésite entre deux photos pour cette nouvelle : celle du journal, et cette photo d'archive, montrée dans ses deux recadrages.\n« {titre} »\n{resume}\n"
                       "La photo d'archive ne sert que si elle convient sans aucun doute. Réponds dans l'ordre. "
                       "« sujet » : de qui ou de quoi parle d'abord la nouvelle, huit mots au plus. « vu » : ce que montre la photo, huit mots au plus{legende}. "
+                      "« beau » : les deux recadrages montrés l'un sous l'autre sont-ils tous deux dignes d'un grand journal ? "
+                      "false si l'un coupe une tête, un visage ou le sujet, laisse le sujet collé au bord ou minuscule, ou si la photo est floue, terne, ridicule ou démodée. "
                       "« sur » : true seulement si la photo montre ce sujet principal : la personne qui agit ou parle, le lieu ou l'institution où tout se passe, ou l'objet même de la nouvelle. "
                       "false si la personne photographiée n'est que citée, si la photo ne montre que le décor ou un thème voisin, "
                       "si la nouvelle raconte un événement précis dont les lecteurs attendent l'image (accident, incendie, attaque, manifestation, match, cérémonie, découverte), ou au moindre doute. "
-                      'Réponds uniquement en JSON : {{"sujet": "…", "vu": "…", "sur": true ou false}}.')
+                      'Réponds uniquement en JSON : {{"sujet": "…", "vu": "…", "beau": true ou false, "sur": true ou false}}.')
 _TEXTES: dict[str, dict] = {}       # une même photo n'est regardée qu'une fois par passage
 
 
@@ -181,7 +183,7 @@ def _interroger(chemin, consigne: str, cle: str | None) -> dict | None:
             im = _ouvrir(f.read())
         buf = io.BytesIO()
         im.save(buf, "JPEG", quality=80)
-        corps = {"model": MODELE, "temperature": 0, "max_tokens": 600, "response_format": {"type": "json_object"},
+        corps = {"model": MODELE, "temperature": 0, "max_tokens": 1200, "response_format": {"type": "json_object"},
                  "messages": [{"role": "user", "content": [
                      {"type": "text", "text": consigne},
                      {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()}}]}]}
@@ -228,7 +230,7 @@ def texte_incruste(chemin, cle: str | None = None) -> bool:
 def demander_au_modele(im, cle: str) -> tuple[int, int] | None:
     buf = io.BytesIO()
     im.save(buf, "JPEG", quality=80)
-    corps = {"model": MODELE, "temperature": 0, "max_tokens": 600, "response_format": {"type": "json_object"},
+    corps = {"model": MODELE, "temperature": 0, "max_tokens": 1200, "response_format": {"type": "json_object"},
              "messages": [{"role": "user", "content": [
                  {"type": "text", "text": PROMPT},
                  {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()}}]}]}
@@ -295,8 +297,8 @@ def completer(sources: list[str], limite: int = 60, cle: str | None = None, **kw
 def archive_sure(chemin, titre: str, resume: str = "", legende: str = "", cle: str | None = None) -> bool | None:
     """Notre photo d'archive convient-elle sans aucun doute à cette nouvelle ? None sans réponse : on redemandera."""
     legende = f" (légende : {legende})" if legende else ""
-    sur = (_interroger(chemin, PROMPT_PHOTOTHEQUE.format(titre=titre, resume=resume, legende=legende), cle) or {}).get("sur")
-    return sur if isinstance(sur, bool) else None
+    rep = _interroger(chemin, PROMPT_PHOTOTHEQUE.format(titre=titre, resume=resume, legende=legende), cle) or {}
+    return rep["sur"] and rep.get("beau") is True if isinstance(rep.get("sur"), bool) else None
 
 
 def accord_photo(chemin, titre: str, resume: str = "", cle: str | None = None) -> dict:

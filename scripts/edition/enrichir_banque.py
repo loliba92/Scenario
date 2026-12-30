@@ -24,6 +24,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import time
 import unicodedata
 import urllib.error
@@ -343,10 +344,16 @@ def enregistrer(im, banque: dict, nom: str, f: dict, dossier: Path) -> None:
                                   "auteur": f["auteur"][:120], "date": f["date"], "origine": f["origine"], "ajoutee": dt.date.today().isoformat()})
 
 
+def belle_en_large(im) -> bool:
+    with tempfile.NamedTemporaryFile(suffix=".jpg") as f:
+        im.save(f.name, "JPEG", quality=90)
+        return b.tient_en_large(Path(f.name))
+
+
 def ajouter(banque: dict, nom: str, f: dict, octets: bytes, dossier: Path, large: bool = False) -> bool:
     from PIL import Image, ImageOps
     im = ImageOps.exif_transpose(Image.open(io.BytesIO(octets))).convert("RGB")
-    if im.width < LARGEUR_MIN or large and not b.tete_entiere(im) or point_focal.nombre_de_visages(im) != 1 \
+    if im.width < LARGEUR_MIN or large and not belle_en_large(im) or point_focal.nombre_de_visages(im) != 1 \
             or deja_vue(im, [rep / p["fichier"] for p in banque[nom]["photos"] for rep in {b.DOSSIER, dossier}]):
         return False
     avis = sans_texte(im)
