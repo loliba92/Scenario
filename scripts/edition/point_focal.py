@@ -152,6 +152,15 @@ PROMPT_TEXTE = ("Un média a-t-il AJOUTÉ du texte ou un logo sur cette photo : 
                 "ni une petite signature d'agence dans un coin. Exception : un gros mot ou une insulte lisible, dans n'importe quelle langue, compte toujours comme du texte. "
                 "Seconde question : la scène est-elle dure (incendie, explosion, ruines, affrontement, arme pointée, blessé, corps) ? "
                 "Réponds uniquement en JSON : {\"texte\": true ou false, \"dure\": true ou false}.")
+PROMPT_ACCORD = ("Cette photo est affichée au-dessus de cette nouvelle :\n« {titre} »\n{resume}\nRéponds dans l'ordre. "
+                 "« vu » : qui ou quoi la photo montre, dix mots au plus, avec le nom d'une personnalité très connue si tu la reconnais. "
+                 "« lien » : dix mots au plus, le rapport entre ce qu'on voit et la nouvelle, ou « aucun ». "
+                 "« accord » : la photo va-t-elle avec la nouvelle ? "
+                 "Une personnalité que tu reconnais : true si la nouvelle la nomme, ou nomme le pays ou l'organisation qu'elle dirige ; sinon false, même si elle s'est exprimée sur le même sujet "
+                 "(Donald Trump au-dessus d'une nouvelle sur le Bangladesh, un dirigeant allemand au-dessus d'une manifestation à Cuba : false). "
+                 "Un lieu, une scène ou un objet : false seulement s'il s'agit clairement d'un autre pays ou d'un autre événement. "
+                 "Une personne que tu ne reconnais pas, une simple illustration du thème, ou un doute : true. "
+                 "« texte » : ")
 _TEXTES: dict[str, dict] = {}       # une même photo n'est regardée qu'une fois par passage
 
 
@@ -274,3 +283,10 @@ def completer(sources: list[str], limite: int = 60, cle: str | None = None, **kw
     if faits:
         CACHE.write_text(json.dumps(memoire, ensure_ascii=False, indent=0, sort_keys=True) + "\n", encoding="utf-8")
     return faits
+
+
+def accord_photo(chemin, titre: str, resume: str = "", cle: str | None = None) -> dict:
+    """La photo va-t-elle avec la nouvelle, et porte-t-elle du texte ajouté ? Un seul regard pour les deux (30 décembre 2026 : Donald Trump
+    illustrait une nouvelle du Bangladesh, prise à une émission de radio qui parlait des deux). Vide sans réponse."""
+    question = PROMPT_ACCORD.format(titre=titre, resume=resume) + PROMPT_TEXTE.split(" Seconde question")[0] + ' Réponds uniquement en JSON : {"vu": "…", "lien": "…", "accord": true ou false, "texte": true ou false}.'
+    return _interroger(chemin, question, cle) or {}

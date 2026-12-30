@@ -48,11 +48,29 @@ def sujet_de(titre: str, banque: dict, decor: bool = False) -> str | None:
     return min(trouves)[2] if trouves else None
 
 
-def choisir(titre: str, banque: dict | None = None, usage: Path = USAGE, dossier: Path = DOSSIER, exclues=(), decor: bool = False) -> tuple[Path, str] | None:
-    """(fichier, crédit) de la photo à montrer pour ce titre, ou None si la banque n'a rien de juste."""
+CADRE_LARGE = 1.78           # le cadre le plus allongé du site (téléphone)
+
+
+def tient_en_large(fichier: Path) -> bool:
+    """La tête entière tient-elle dans un cadre large ? Un portrait serré et haut y perd le front ou le menton (30 décembre 2026, Sheikh Hasina)."""
+    import point_focal
+    from PIL import Image
+    try:
+        with Image.open(fichier) as im:
+            tete = point_focal.tete_et_visage(im.convert("RGB"))
+            return not tete or (tete[3] - tete[2]) / 100 * im.height <= im.width / CADRE_LARGE
+    except OSError:
+        return False
+
+
+def choisir(titre: str, banque: dict | None = None, usage: Path = USAGE, dossier: Path = DOSSIER, exclues=(), decor: bool = False, large: bool = False) -> tuple[Path, str] | None:
+    """(fichier, crédit) de la photo à montrer pour ce titre, ou None si la banque n'a rien de juste. `large` : pour les cadres larges
+    du site, seulement les photos où la tête tient entière ; les images des réseaux, en hauteur, les prennent toutes."""
     banque = _lire(BANQUE) if banque is None else banque
     nom = sujet_de(titre, banque, decor)
     photos = [p for p in banque[nom]["photos"] if p["fichier"] not in exclues and (dossier / p["fichier"]).is_file()] if nom else []
+    if large:
+        photos = [p for p in photos if tient_en_large(dossier / p["fichier"])]
     if not photos:
         return None
     vues = _lire(usage)

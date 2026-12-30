@@ -13191,10 +13191,10 @@
      "force": 2,
      "importance": 28
     },
-    "image": "https://www.franceinfo.fr/pictures/Qv_GSLh7vYegzA-fhX8QGSVJ03A/0x260:4998x3071/1500x843/2026/12/29/6b3384156bb8d793305428.jpg",
-    "image_source": "France Info",
     "ancien_relu": "Des milliers de Cubains manifestent à La Havane contre les b",
-    "climat_ia": true
+    "climat_ia": true,
+    "image": "https://www.franceinfo.fr/pictures/Qv_GSLh7vYegzA-fhX8QGSVJ03A/0x260:4998x3071/1500x843/2026/12/29/6b3384156bb8d793305428.jpg",
+    "image_source": "France Info"
    },
    {
     "id": "palestine-le-bilan-des-morts-a-gaza-atteint-les-75-000-perso",
@@ -22038,8 +22038,6 @@
     },
     "note": 5,
     "texte_du": "2026-12-29T12:39:31+05:30",
-    "image": "https://www.radiofrance.fr/pikapi/images/14553c30-3197-4890-9541-cd11d1b4eea1/720x405?webp=false",
-    "image_source": "France Culture",
     "importance": "haute",
     "une": false,
     "titre_fr": "L'ex-Première ministre du Bangladesh Sheikh Hasina dit s'être vu refuser l'entrée dans le pays",
@@ -22060,7 +22058,9 @@
     "coherence": "7fe4b060fdc9",
     "classe_titre": "3929b1455e",
     "titre_court": "Bangladesh : l'ex-Première ministre dit s'être vu refuser l'entrée",
-    "climat_ia": true
+    "climat_ia": true,
+    "image": "https://www.franceinfo.fr/pictures/Rf4zWlYFpKcIJkIm800yjnEZp6I/0x183:2800x1758/1500x843/2026/12/28/6b3227662376c500391533.jpg",
+    "image_source": "France Info"
    },
    {
     "id": "did-cuba-s-missiles-drones-really-pose-a-threat-to-the-us",
@@ -31507,8 +31507,6 @@
      "raison": "stock"
     },
     "note": 3,
-    "image": "https://www.franceinfo.fr/pictures/MdaCgflKcHkqjbyXUfu_8xLYYCU/0x0:4491x2526/432x243/filters:format(jpg)/2026/12/27/6b30e26d7e116096192289.jpg",
-    "image_source": "France Info",
     "liens_ecartes": [
      "https://www.franceinfo.fr/sante/hopital/ca-reste-tres-tendu-dans-les-hopitaux-constate-samu-urgences-de-france-qui-attend-toujours-des-mesures-de-la-part-du-gouvernement_8345873.html#xtor=RSS-3-[lestitres]"
     ],
@@ -31530,7 +31528,9 @@
      "force": 2,
      "importance": 12
     },
-    "climat_ia": true
+    "climat_ia": true,
+    "image": "https://lesscenarios.fr/assets/banque/agriculture-6.jpg",
+    "image_source": "Serkan  Gönültaş / Pexels"
    },
    {
     "id": "sudan-says-paramilitaries-launched-cross-border-attack-from-",
@@ -42015,8 +42015,6 @@
      "raison": "stock"
     },
     "note": 2,
-    "image": "https://img.lemde.fr/2026/12/23/832/0/2000/1000/644/322/60/0/974f559_upload-1-zpz1yvi1gmzp-marcheantiraciste-asurp-207929.jpg",
-    "image_source": "Le Monde",
     "importance": "normale",
     "une": false,
     "titre_fr": "Attaque raciste contre trois enfants noirs à Lisieux : les médias pointent un silence",
@@ -42037,7 +42035,9 @@
      "importance": 20
     },
     "etiquette_relue": "16ae2f0c3a-france",
-    "climat_ia": true
+    "climat_ia": true,
+    "image": "https://www.liberation.fr/resizer/v2/F6XYLLS5GBEAFM2LXVZELFBZXQ.jpg?smart=true&auth=f457582b80df2e901993574bf6232b843f0c5386f413f00c72ee0b679e0db005&quality=70&width=1200&height=630",
+    "image_source": "Libération"
    },
    {
     "id": "unrest-grows-in-bangladesh-border-town-ahead-of-sheikh-hasin",
@@ -61354,8 +61354,6 @@
     "titre_relu": "17b8f890aa",
     "zone": "international",
     "classe": 1,
-    "image": "https://lesscenarios.fr/assets/banque/donald-trump-1.jpg",
-    "image_source": "Daniel Torok",
     "climat_ia": true
    },
    {
@@ -71083,9 +71081,9 @@
     "titre_relu": "b116bedda5",
     "zone": "international",
     "classe": 1,
-    "image": "https://lesscenarios.fr/assets/banque/donald-trump-2.jpg",
-    "image_source": "The White House",
-    "climat_ia": true
+    "climat_ia": true,
+    "image": "https://dam.mediacorp.sg/image/upload/s--EhEn1vEV--/c_fill,g_auto,h_676,w_1200/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/v1/one-cms/core/2026-12-24T112611Z_1_LYNXMPEMBN0ND_RTROPTP_3_IRAQ-OIL-EXPORTS.JPG?itok=qTNh69J8",
+    "image_source": "Channel NewsAsia (Singapour)"
    },
    {
     "id": "garry-kasparov-marine-le-pen-et-jean-luc-melenchon-sont-les-",
