@@ -661,8 +661,9 @@
   "reseaux-2026-12-30-nouveau-design.jpg": {
    "quand": "2026-12-30T13:00:00Z",
    "reseaux": {
-    "facebook": "6b34c2e0ee76f8b08e61df04",
-    "threads": "6b34c2e0f825697b22ac0fbc"
+    "facebook": "6b34c4ff816c717eb78d4a71",
+    "threads": "6b34c4ffee76f8b08e6296c6",
+    "instagram": "6b34c4ff131484acae68f02f"
    }
   }
  },
@@ -739,12 +740,18 @@
   },
   {
    "quand": "2026-12-30T13:00:00.000Z",
+   "reseau": "instagram",
+   "titre": "Scénario fait peau neuve",
+   "statut": "scheduled"
+  },
+  {
+   "quand": "2026-12-30T13:00:00.000Z",
    "reseau": "threads",
    "titre": "Scénario fait peau neuve",
    "statut": "scheduled"
   }
  ],
- "quota": 2285,
+ "quota": 2275,
  "republiees": [
   "reseaux-2026-12-29-etats-unis-trump-refuse-de-signer-les-contr-les-a-l-export-s.jpg",
   "reseaux-2026-12-29-etats-unis-trump-refuse-de-signer-les-contr-les-a-l-export-s.jpg#2026-12-29-11h15"
