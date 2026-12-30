@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "2f8ef516be9056f680cb40f81a26ebd4c0aacd32d5506da6960df32b0c91bb06"
+    "md_sha256": "1186b76d3491ef76dfdd1cd7ea114b01535e0a5928350dda7edc7bffd5756c43"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -15811,6 +15811,61 @@
         {
           "type": "commentaire",
           "texte": "Faire tourner les sous-thèmes : marchés financiers, monnaies (dollar, or, bitcoin), dette et taux d'intérêt, matières premières (pétrole, énergie), entreprises et secteurs à l'échelle mondiale, inégalités, démographie économique, luxe et consommation… Nouveau registre créé le 12 août (retour utilisateur), scindé de l'ancien slot \"Géopolitique / international — lundi\" qui mélangeait géopolitique dure et économie mondiale — voir la note dans la section Géopolitique — lundi pour la règle de classement des sujets à cheval sur les deux."
+        },
+        {
+          "type": "sujet",
+          "id": "economie-l-essence-va-t-elle-repasser-au-dessus-de-2",
+          "titre": "L'essence va-t-elle repasser au-dessus de 2 euros le litre en 2027 ?",
+          "question": "Après sa baisse de l'automne, le prix moyen de l'essence SP95-E10 en France va-t-il continuer à baisser, se stabiliser sous 2 euros ou repasser au-dessus de 2 euros le litre en 2027 ?",
+          "tag": "Économie & finance",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le litre de SP95-E10, l'essence la plus vendue en France, coûte 1,885 euro en moyenne nationale le 25 décembre 2026 (relevé officiel de la DGEC, publié le 28 décembre). Il avait atteint 2,15 euros le 18 septembre 2026, le plus haut de la série, après être parti de 1,65 euro le 2 janvier 2026. Le baril de Brent, le pétrole de référence, vaut environ 89 dollars le 29 décembre. L'agence américaine de l'énergie (EIA, 8 décembre) prévoit 85 dollars en moyenne en 2027 et environ 77 dollars à la fin de l'année, contre 96 dollars en moyenne en 2026. L'Agence internationale de l'énergie attend plus de pétrole que nécessaire en 2027, environ 2,5 millions de barils par jour. La Banque mondiale prévoit 79 dollars, mais 105 dollars si le conflit au Moyen-Orient s'aggrave. La taxe carbone européenne sur les carburants (ETS2), annoncée pour janvier 2027, est reportée à janvier 2028.",
+          "rationnel": "La question touche presque tous les foyers : est-ce que l'essence va repasser au-dessus de 2 euros, et de quoi cela dépend-il ? L'issue est ouverte. La plupart des prévisions annoncent un pétrole moins cher en 2027, mais elles supposent que la production du Moyen-Orient revient. Une nouvelle crise autour du détroit d'Ormuz ferait remonter les prix. Il ne manque qu'environ 11 centimes pour revenir à 2 euros.",
+          "angle": "Partir du plein : ce que coûtent 50 litres aujourd'hui, au plus haut de septembre et à 2 euros. Expliquer simplement ce qui fait le prix à la pompe (pétrole, taxes, euro face au dollar, raffinage et distribution), puis répondre à la question. Un seul carburant de référence du début à la fin : le SP95-E10, en moyenne nationale, relevé officiel. Dire au lecteur que l'affichage varie selon la station et le carburant (le SP98 est déjà autour de 2 euros).",
+          "a_verifier": "Dernier prix moyen du SP95-E10 (relevé DGEC le plus récent) ; plus haut de 2026 et sa date ; prix actuel du Brent ; prévisions 2027 de l'EIA, de l'Agence internationale de l'énergie et de la Banque mondiale ; report de l'ETS2 à 2028 et absence de hausse des taxes au 1er janvier 2027 ; situation du détroit d'Ormuz ; prix du baril qui ramènerait l'essence à 2 euros (ordre de grandeur : un peu plus de 100 dollars, à euro et marges constants, à recalculer ou à ne pas écrire) ; coût des certificats d'économies d'énergie en 2027 : les sources se contredisent, ne rien affirmer sans source officielle.",
+          "mots_cles": [
+            "prix essence 2027",
+            "SP95-E10 prix moyen",
+            "prix des carburants France",
+            "prévision Brent 2027",
+            "détroit d'Ormuz pétrole",
+            "ETS2 report 2028"
+          ],
+          "scenarios": {
+            "favorable": "Le pétrole du Moyen-Orient revient sur le marché et le baril descend sous 80 dollars. Le SP95-E10 baisse encore et passe durablement sous 1,80 euro en 2027.",
+            "stable": "Le baril reste entre 80 et 95 dollars. Le SP95-E10 évolue entre 1,80 et 2 euros, avec des hausses et des baisses, sans repasser au-dessus de 2 euros en moyenne nationale sur un mois.",
+            "degrade": "Une nouvelle crise au Moyen-Orient bloque une partie du pétrole et le baril repasse au-dessus de 100 dollars. Le SP95-E10 dépasse de nouveau 2 euros en moyenne nationale sur au moins un mois en 2027."
+          },
+          "echeance": {
+            "date": "2027-12-31",
+            "raison": "fin de la période sur laquelle porte la question"
+          },
+          "sources": [
+            {
+              "titre": "Comparons l'énergie — SP95-E10, relevé officiel DGEC",
+              "url": "https://www.comparonslenergie.com/carburants/sp95-e10/"
+            },
+            {
+              "titre": "EIA — Short-Term Energy Outlook, décembre 2026",
+              "url": "https://www.eia.gov/outlooks/steo/"
+            },
+            {
+              "titre": "The Nation — les marchés pétroliers attendent un surplus en 2027",
+              "url": "https://www.nation.com.pk/28-Dec-2026/global-oil-markets-brace-2027-surplus-turbulent-year"
+            },
+            {
+              "titre": "L'Automobiliste — pas de nouvelle taxe sur les carburants en janvier 2027",
+              "url": "https://lautomobiliste.fr/22/12/2026/carburants-quen-est-il-de-cette-rumeur-sur-une-nouvelle-taxe-des-janvier/"
+            }
+          ],
+          "origine": "utilisateur",
+          "note": "Demandé par le propriétaire le 2026-12-30. Score de priorité 85/100 (demande directe du propriétaire).",
+          "donnees": null,
+          "ajoute_le": "2026-12-30",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
