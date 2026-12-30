@@ -64,6 +64,9 @@ Toute modification visuelle se vérifie à l'écran avant de la livrer, pas seul
 - Quatre cartes : couverture, « Le contexte », « À savoir » (trois faits), « Notre réponse » (la question, oui ou non avec son pourcentage, une phrase d'explication). Fond clair et petite flèche comme les décryptages. Les trois scénarios se lisent sur le site.
 - Textes : `scripts/edition/cartes_scenario.py` (Gemini écrit, DeepSeek vérifie chaque phrase ; ce qui est refusé reprend la phrase de l'édition).
 
+## Météo du soir sur les réseaux (30 décembre 2026)
+- Du lundi au samedi, Instagram et Facebook reçoivent le Reel, à la place du carrousel (demande du propriétaire : les Reels accrochent mieux) ; Threads garde le carrousel. Le dimanche : le carrousel « On rembobine ».
+
 ## Nouvelles sur les réseaux : une seule règle (29 décembre 2026)
 - « La nouvelle apprend-elle un fait nouveau par rapport à ce que nous avons déjà publié ? » DeepSeek lit les textes et répond (`reseaux.candidates`, `CONSIGNE_NOUVEAU`). Ne plus empiler d'exceptions ni de comparaisons de mots : si le choix est mauvais, corriger cette consigne. Les mots ne servent que de secours, quand le modèle ne répond pas.
 - Une matinée sans aucune nouvelle sur Threads est signalée (`controle_publications.regles`).

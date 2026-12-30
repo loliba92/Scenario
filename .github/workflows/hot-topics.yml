@@ -224,7 +224,7 @@ jobs:
           GSC_SITE: ${{ vars.GSC_SITE }}
         run: python3 scripts/seo/gsc_sync.py --annoncer
 
-      # Lundi, mercredi et vendredi soir : la météo en vidéo sur Instagram et Facebook (accord du propriétaire, 24 décembre 2026).
+      # Du lundi au samedi soir : la météo en vidéo sur Instagram et Facebook (demande du propriétaire, 30 décembre 2026).
       - name: Lancer le Reel météo
         if: inputs.mode != 'buffer'
         continue-on-error: true
