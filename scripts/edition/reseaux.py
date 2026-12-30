@@ -460,35 +460,7 @@ def agrandissement(photo: Path) -> float:
         return 1.0
 
 
-CLARTE_MIN = 80              # sur 255 : sous ce niveau, même les zones les plus claires sont sombres et on ne distingue plus rien
-
-
-def trop_sombre(photo: Path) -> bool:
-    """Photo où l'on ne distingue presque rien. On regarde les zones claires (le dixième le plus lumineux), pas la moyenne : une scène
-    de nuit avec un visage, un écran ou un feu bien visible reste acceptée (mesuré sur 30 photos publiées en décembre 2026)."""
-    try:
-        from PIL import Image
-        with Image.open(photo) as im:
-            points = sorted(im.convert("L").resize((160, 120)).tobytes())
-        return points[len(points) * 9 // 10] < CLARTE_MIN
-    except Exception:  # noqa: BLE001 — sans mesure, la photo reste
-        return False
-
-
-NETTETE_MIN = 5              # mesuré sur les photos du 26 décembre 2026 : un incendie filmé de loin donne 1, les photos nettes 10 à 400
-
-
-def floue(photo: Path) -> bool:
-    """Photo sans aucun contour franc (image tirée d'une vidéo, trop agrandie) : en grand, elle ferait négligé."""
-    try:
-        import cv2
-        import numpy as np
-        from PIL import Image
-        with Image.open(photo) as im:
-            g = np.asarray(im.convert("L").resize((max(1, round(im.width * 1350 / im.height)), 1350)))
-        return cv2.Laplacian(g, cv2.CV_64F).var() < NETTETE_MIN
-    except Exception:  # noqa: BLE001 — sans mesure, la photo reste
-        return False
+from point_focal import CLARTE_MIN, NETTETE_MIN, floue, trop_sombre  # noqa: E402,F401 — mesures communes avec la photothèque
 
 
 def note_photo(photo: Path) -> float:

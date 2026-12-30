@@ -55,6 +55,11 @@ PAUSE_VAINE, PAUSE_PAS_UNE_PERSONNE = 7, 30        # jours avant de rechercher �
 MODELE_THEME = os.environ.get("OPENROUTER_MODEL_THEME", "google/gemini-3.7-flash")
 WIKIS = ("fr", "en")
 LARGES_VOULUES = 3         # photos où la tête tient entière dans un cadre large : le site n'emploie que celles-là (30 décembre 2026)
+MOIS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
+CITATIONS_MOIS, MOIS_FOUILLES = 15, 5
+# Des lieux à majuscules, pas une seconde personne : « President Donald Trump delivers remarks in the Oval Office ».
+LIEUX = re.compile(r"\b(White House|Oval Office|East Room|Rose Garden|South Lawn|North Lawn|West Wing|Air Force One|Joint Base Andrews|Mar-a-Lago|World Economic Forum|"
+                   r"United Nations|United States|New York|State Dining Room|Roosevelt Room|Capitol Hill|Press Briefing Room|European Parliament|European Council)\b", re.I)
 LICENCE = re.compile(r"^(public domain|pdm|cc0|cc by(-sa)? \d)", re.I)
 # Fichiers qui ne montrent pas la personne elle-même, la montrent avec quelqu'un d'autre, ou la dégradent.
 ECARTES = re.compile(r"\b(and|with|et|avec|y|con|und|mit|meets?|meeting|rencontre|visit|summit|sommet|family|famille|couple|signature|logo|"
@@ -144,7 +149,7 @@ def personne_vivante(nom: str, interroger=appel) -> bool:
 
 def nom_seul(fichier: str, nom: str) -> bool:
     """Le nom du fichier cite la personne, et personne d'autre (deux mots à majuscule qui ne sont pas les siens)."""
-    propre = re.sub(r"\.\w+$", "", fichier.replace("_", " "))
+    propre = re.sub(r"\.\w+$", "", LIEUX.sub(" ", fichier.replace("_", " ")))
     famille = sans_accents(nom).split()[-1]
     if famille not in sans_accents(propre) or ECARTES.search(propre):
         return False
@@ -153,7 +158,7 @@ def nom_seul(fichier: str, nom: str) -> bool:
     return all(siens & set(sans_accents(x).replace("-", " ").split()) for x in autres)
 
 
-def candidates(nom: str, interroger=appel) -> list[str]:
+def candidates(nom: str, interroger=appel, citations: int = 0) -> list[str]:
     """Les photos des articles de Wikipédia sur la personne, puis de sa catégorie sur Commons, qui portent son seul nom."""
     fichiers: dict[str, None] = {}
     titre_en = nom
@@ -165,7 +170,15 @@ def candidates(nom: str, interroger=appel) -> list[str]:
                 titre_en = page["langlinks"][0]["title"]
             fichiers.update(dict.fromkeys(i["title"].split(":", 1)[1] for i in page.get("images", [])))
     annee = dt.date.today().year
-    for categorie in (titre_en, f"{titre_en} in {annee}", f"{titre_en} in {annee - 1}"):          # Commons range par année les photos des plus connus
+    # Commons range par année les photos des plus connus, et par mois celles des plus photographiés : le dossier de l'année est alors
+    # vide (Donald Trump, 30 décembre 2026) et l'on ouvre ses derniers mois.
+    categories = [titre_en, f"{titre_en} in {annee}", f"{titre_en} in {annee - 1}"]
+    mois = [dt.date.today().replace(day=1)]
+    while len(mois) < MOIS_FOUILLES:
+        mois.append((mois[-1] - dt.timedelta(days=1)).replace(day=1))
+    if citations >= CITATIONS_MOIS:
+        categories += [f"Speeches by {titre_en} in {annee}"] + [f"{titre_en} in {MOIS[m.month - 1]} {m.year}" for m in mois]
+    for categorie in categories:
         rep = interroger("commons.wikimedia.org", {"action": "query", "list": "categorymembers", "cmnamespace": 6, "cmlimit": 200, "cmsort": "timestamp", "cmdir": "desc",
                                                    "cmtitle": f"Category:{categorie}"})
         fichiers.update(dict.fromkeys(i["title"].split(":", 1)[1] for i in (rep.get("query") or {}).get("categorymembers") or [] if ":" in i["title"]))
@@ -350,10 +363,13 @@ def belle_en_large(im) -> bool:
         return b.tient_en_large(Path(f.name))
 
 
-def ajouter(banque: dict, nom: str, f: dict, octets: bytes, dossier: Path, large: bool = False) -> bool:
+def ajouter(banque: dict, nom: str, f: dict, octets: bytes, dossier: Path, large: bool = False) -> bool | None:
+    """True : ajoutée ; False : refusée pour de bon ; None : bonne, mais trop serrée pour un cadre large (`large`)."""
     from PIL import Image, ImageOps
     im = ImageOps.exif_transpose(Image.open(io.BytesIO(octets))).convert("RGB")
-    if im.width < LARGEUR_MIN or large and not belle_en_large(im) or point_focal.nombre_de_visages(im) != 1 \
+    if large and not belle_en_large(im):
+        return None
+    if im.width < LARGEUR_MIN or point_focal.nombre_de_visages(im) != 1 \
             or deja_vue(im, [rep / p["fichier"] for p in banque[nom]["photos"] for rep in {b.DOSSIER, dossier}]):
         return False
     avis = sans_texte(im)
@@ -390,7 +406,7 @@ def enrichir(banque: dict, refus: dict, titres: list[str], dossier: Path, ajoute
         place = max(libres, larges)
         retenues = banque[nom].get("a_prendre", [])           # photos déjà choisies à l'œil : elles passent en premier
         try:
-            trouvees, echecs = fiches([x for x in dict.fromkeys(retenues + candidates(nom, interroger)) if x not in refus], interroger), 0
+            trouvees, echecs = fiches([x for x in dict.fromkeys(retenues + candidates(nom, interroger, citations)) if x not in refus], interroger), 0
         except Sature as err:
             print(f"{nom} : pas de réponse ({err})")
             echecs += 1
@@ -409,7 +425,7 @@ def enrichir(banque: dict, refus: dict, titres: list[str], dossier: Path, ajoute
             if urllib.parse.unquote(f["origine"]) in connues or not acceptable(f, dt.date.today()):
                 continue
             try:
-                bonne = ajouter(banque, nom, f, lire_image(f["image"]), dossier, large=libres <= 0)
+                bonne = ajouter(banque, nom, f, lire_image(f["image"]), dossier, large=larges > 0 or libres <= 0)
             except Exception as err:  # noqa: BLE001 — image non servie : on réessaiera demain
                 print(f"  photo non lue ({type(err).__name__}) : {f['nom'][:70]}")
                 non_lues += 1
@@ -420,7 +436,7 @@ def enrichir(banque: dict, refus: dict, titres: list[str], dossier: Path, ajoute
                     retenues.remove(f["nom"])
                 place -= 1
                 print(f"  + {f['nom'][:80]} · {credit(f)}")
-            else:
+            elif bonne is False:
                 refus[f["nom"]] = f"{nom} : pas un visage seul, déjà vue, ou un texte sur la photo"
         if len(ajoutees) == avant and not non_lues and len(ajoutees) < PAR_JOUR:
             mettre_en_pause(nom, recherches, PAUSE_VAINE)
