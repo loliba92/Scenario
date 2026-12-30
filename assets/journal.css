@@ -483,7 +483,7 @@ footer .caveat{color:var(--gris);font-size:14px;margin-bottom:8px}
 .dc-bar-row{padding:5px 0}.dc-bar-label{display:block;font-size:15px}.dc-bar-line{display:flex;align-items:center;gap:9px}.dc-bar{display:block;height:11px;background:var(--autre);flex:0 1 auto}.dc-bar.is-highlight{background:var(--trait)}
 /* Éditions plus anciennes : une courbe sur toute la largeur, un calendrier, la phrase « Ce qu'on évalue » */
 .courbe{margin:22px 0 0}.courbe svg{display:block;width:100%;height:auto;overflow:visible}.courbe text{fill:var(--gris);font:600 20px Archivo,sans-serif}.courbe .dc-gridline,.courbe .dc-axis{stroke:var(--fin);stroke-width:1}
-.courbe .dc-line{fill:none;stroke:var(--trait);stroke-width:4;stroke-linejoin:round}.courbe .dc-dot{fill:var(--fond);stroke:var(--trait);stroke-width:3}.courbe .dc-dot.is-highlight{fill:var(--trait)}
+.courbe .dc-line{fill:none;stroke:var(--trait);stroke-width:4;stroke-linejoin:round}.courbe .dc-line.is-autre{stroke:var(--autre)}.courbe .dc-gridline.is-repere{stroke:var(--gris)}.courbe .dc-dot{fill:var(--fond);stroke:var(--trait);stroke-width:3}.courbe .dc-dot.is-highlight{fill:var(--trait)}
 .rendez-vous{border-top:1px solid var(--encre);margin-top:22px;padding-top:13px}.rendez-vous h2{font-size:23px!important;padding-bottom:4px}.rendez-vous ul{list-style:none;margin:0;padding:0}.rendez-vous li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--fin)}.rendez-vous b{color:var(--ocre);font-weight:700}
 .ed .stakes-text{padding-top:8px;max-width:70ch}
 .dc-bar-value{font-weight:700;font-size:15px;white-space:nowrap;flex:none}.dc-chart-caption{color:var(--gris);font-size:13px;padding-top:8px}

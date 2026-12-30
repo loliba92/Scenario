@@ -244,6 +244,31 @@ def dossier_du_jour(date_str):
     )
 
 
+def ajouter_analyse(brief, ident, dossier=REPO_ROOT / "data" / "analyses"):
+    """Notre propre analyse d'un sujet (`data/analyses/<identifiant>.json`), faite et vérifiée avant l'écriture : ses faits, ses sources et ses
+    graphiques entrent dans le brief par le code (30 décembre 2026, prix des carburants). Le modèle n'a pas à les retrouver dans la presse, qui ne
+    les donne pas. Sans fichier, rien ne change."""
+    fichier = Path(dossier) / f"{ident}.json"
+    if not ident or not fichier.exists():
+        return False
+    a = json.loads(fichier.read_text(encoding="utf-8"))
+    sources = brief.setdefault("sources", [])
+    par_url, nom = {s.get("url"): s.get("id") for s in sources}, {}
+    for s in a.get("sources") or []:
+        nom[s["id"]] = par_url.get(s["url"]) or s["id"]
+        if s["url"] not in par_url:
+            sources.append(s)
+    faits = [dict(f, sources=[nom.get(i, i) for i in f["sources"]]) for f in a.get("faits") or []]
+    dits = {f["affirmation"] for f in faits}
+    brief["faits_verifies"] = faits + [f for f in brief.get("faits_verifies") or [] if f.get("affirmation") not in dits]
+    for cle in ("a_ne_pas_affirmer", "recommandations_redaction"):
+        brief[cle] = list(dict.fromkeys((a.get(cle) or []) + (brief.get(cle) or [])))
+    for cle in ("graphique_dc_chart", "graphique_chiffres"):
+        if a.get(cle):
+            brief[cle] = a[cle]
+    return True
+
+
 def ancrer_sur_le_sujet(brief, date_str):
     """Après génération : le CODE fixe `sujet.origine_id` (le modèle l'oublie ou le déforme
     parfois) puis inscrit le dossier de départ dans le brief (`sujet.point_de_depart`).
@@ -261,7 +286,9 @@ def ancrer_sur_le_sujet(brief, date_str):
             titres = [t for t in (sujet.get("h1"), sujet.get("titre_propose")) if t]
             if any(SequenceMatcher(None, _normalize_title(t), _normalize_title(e["titre"])).ratio() >= 0.6 for t in titres):
                 sujet["origine_id"] = e["id"]
-        return sj.timbrer_brief(brief, data)
+        ident = sj.timbrer_brief(brief, data)
+        ajouter_analyse(brief, ident)
+        return ident
     except Exception as e:  # noqa: BLE001
         print(f"[fallback-brief] point de départ non inscrit ({e}) — non bloquant", file=_sys.stderr)
         return None

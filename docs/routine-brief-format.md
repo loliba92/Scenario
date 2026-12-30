@@ -431,6 +431,15 @@ squatter ce chemin daté, au risque d'être publié pour de vrai à la place
 d'une vraie recherche du jour — incident réel ce jour-là, voir
 `docs/ARCHITECTURE.md`.
 
+## Notre propre analyse d'un sujet (`data/analyses/<identifiant du sujet>.json`)
+
+Ajouté le 30 décembre 2026 (prix des carburants). Quand nous avons fait et vérifié nos propres calculs, la presse ne les donne pas : le
+modèle les écarterait. Le code les ajoute donc au brief (`generate_fallback_brief.ajouter_analyse`) : `faits` (marqués `analyse`, écrits
+« selon nos calculs »), `sources`, `a_ne_pas_affirmer`, `recommandations_redaction`, et au besoin `graphique_chiffres` et
+`graphique_dc_chart`. La relecture les reçoit comme déjà vérifiés. La méthode et ses limites sont écrites dans `docs/analyses/`.
+`graphique_dc_chart.serie.lignes` trace plusieurs courbes sur le même dessin (`nom`, `principale`, `points` : [année décimale, valeur]),
+avec `y_min`, `y_max`, `y_gridlines`, `repere_y` et `x_axis_years`. Barres et courbe peuvent paraître ensemble.
+
 ## Champ `graphique_chiffres.barres` (utilisé par `scripts/edition/build_html.py`)
 
 Graphique de repli en barres horizontales, rendu au même endroit que le graphique en escalier (juste après

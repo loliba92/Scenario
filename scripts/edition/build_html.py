@@ -422,8 +422,31 @@ def _dc_chart_svg_inner(serie):
     return "\n      ".join(parts)
 
 
+def _courbes_svg_inner(serie):
+    """Plusieurs courbes sur le même dessin (30 décembre 2026, essence et gazole depuis 2019) : `serie["lignes"]`, points [année décimale, valeur]."""
+    g, d, h, b = 74, 8, 40, 32
+    xs = [p[0] for li in serie["lignes"] for p in li["points"]]
+    x0, x1, y0, y1 = min(xs), max(xs), serie.get("y_min", 0), serie["y_max"]
+    x = lambda v: round(g + (v - x0) / (x1 - x0) * (_DC_CHART_W - g - d), 1)
+    y = lambda v: round(h + (1 - (v - y0) / (y1 - y0)) * (_DC_CHART_H - h - b), 1)
+    bas, sortie = _DC_CHART_H - b, []
+    for gl in serie.get("y_gridlines") or []:
+        fort = " is-repere" if gl["valeur"] == serie.get("repere_y") else ""
+        sortie.append(f'<line x1="{g}" x2="{_DC_CHART_W - d}" y1="{y(gl["valeur"])}" y2="{y(gl["valeur"])}" class="dc-gridline{fort}"/>')
+        sortie.append(f'<text x="{g - 8}" y="{y(gl["valeur"]) + 6}" class="dc-axis-label" text-anchor="end">{gl["label"]}</text>')
+    sortie.append(f'<line x1="{g}" x2="{_DC_CHART_W - d}" y1="{bas}" y2="{bas}" class="dc-axis"/>')
+    for an in serie.get("x_axis_years") or []:
+        sortie.append(f'<text x="{x(an + .5)}" y="{bas + 24}" class="dc-axis-label" text-anchor="middle">{an}</text>')
+    for k, li in enumerate(serie["lignes"]):
+        cl = "dc-line" if li.get("principale") else "dc-line is-autre"
+        sortie.append(f'<path d="M {" L ".join(f"{x(a)} {y(v)}" for a, v in li["points"])}" class="{cl}"/>')
+        gx = g + k * 150
+        sortie.append(f'<line x1="{gx}" x2="{gx + 26}" y1="14" y2="14" class="{cl}"/><text x="{gx + 34}" y="20" class="dc-axis-label">{li["nom"]}</text>')
+    return "\n      ".join(sortie)
+
+
 def _dc_chart_box_html(serie):
-    svg_inner = _dc_chart_svg_inner(serie)
+    svg_inner = _courbes_svg_inner(serie) if serie.get("lignes") else _dc_chart_svg_inner(serie)
     return f"""<div class="dc-chart-box">
       <span class="dc-chart-label">Repère historique</span>
       <p class="dc-chart-lead">{serie["lead"]}</p>
@@ -602,9 +625,9 @@ def build_hero(content, date_str, photo=None, graphique_dc_chart=None, theme_lin
     dc_chart_html = ""
     if graphique_dc_chart and graphique_dc_chart.get("decision") == "oui" and graphique_dc_chart.get("serie"):
         dc_chart_html = "\n\n    " + _dc_chart_box_html(graphique_dc_chart["serie"])
-    elif graphique_chiffres and graphique_chiffres.get("decision") == "oui" and _barres_valides(graphique_chiffres.get("barres") or {}):
-        # repli : à défaut de longue série historique, les chiffres réels du sujet (voir _barres_box_html)
-        dc_chart_html = "\n\n    " + _barres_box_html(graphique_chiffres["barres"])
+    if graphique_chiffres and graphique_chiffres.get("decision") == "oui" and _barres_valides(graphique_chiffres.get("barres") or {}):
+        # les chiffres réels du sujet (voir _barres_box_html) ; avec une courbe, les deux sont montrés (30 décembre 2026)
+        dc_chart_html += "\n\n    " + _barres_box_html(graphique_chiffres["barres"])
 
     # photo (voir generate_post_edition.py) : dict {"hero_image_url", "alt"}
     # si une photo de sujet a été retenue — sinon repli générique inchangé

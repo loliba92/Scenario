@@ -358,11 +358,13 @@ def contenu(s, date: str) -> str:
                      + (f' <span class="delta">{note}</span>' if note else "") + "</div>")
     if chiffres:
         chiffres = f'<div class="indicator-strip"><h2>Les chiffres</h2>{chiffres}\n  </div>'
-    graphe, dessous = un(".dc-chart-box"), ""
-    if graphe:
-        graphe = graphique(graphe)
-        if 'courbe"' in graphe:                   # trop large pour la marge
-            graphe, dessous = "", graphe
+    graphe, dessous = "", ""
+    for boite in s.select(".dc-chart-box"):
+        g = graphique(boite)
+        if graphe or 'courbe"' in g:              # une courbe est trop large pour la marge
+            dessous += g
+        else:
+            graphe = g
     dessous += "".join(rendez_vous(b) for b in s.select(".list-box"))
     lexique = "".join(f'<dt id="{dt.get("id", "")}">{dedans(dt)}</dt><dd>{dedans(dt.find_next_sibling("dd"))}</dd>' for dt in s.select("#lexique dl dt"))
 
