@@ -7,13 +7,12 @@ import generate_meteo_reel as r  # noqa: E402
 
 
 class ReelTest(unittest.TestCase):
-    def test_vingt_secondes_et_le_temps_de_lire(self):
+    def test_trente_secondes_et_le_temps_de_lire(self):
         t = r.reperes(r.CARTES)
-        self.assertLess(t[-1], 22)
-        self.assertGreater(t[1], 3.5)          # le temps de lire, dès la première
-        self.assertTrue(all(abs(x / r.TEMPS / 8 - round(x / r.TEMPS / 8)) < .01 for x in t[:-1]))      # chaque image change sur un « boum » du morceau
-        self.assertTrue(all(b - a > 2.7 for a, b in zip(t[:-2], t[1:-1])))
-        self.assertLessEqual(t[-1], r.MORCEAU * r.TEMPS)          # la musique couvre toute la vidéo
+        self.assertLess(t[-1], 32)
+        self.assertGreater(t[1], 5.5)          # le temps de lire, dès la première
+        self.assertTrue(all(abs(x / r.TEMPS / 4 - round(x / r.TEMPS / 4)) < .01 for x in t[:-1]))      # chaque image change au début d'une mesure
+        self.assertTrue(all(b - a > 5.5 for a, b in zip(t[:-2], t[1:-1])))
 
     def test_le_resume_n_est_jamais_coupe(self):
         self.assertEqual(r.charte.resume("Une phrase courte. " + "Une autre bien trop longue " * 6 + "."), "Une phrase courte.")

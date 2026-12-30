@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""« La météo de l'actu » en vidéo verticale de 20 secondes (Reel Instagram et Facebook) : une actualité par carte pleine.
+"""« La météo de l'actu » en vidéo verticale de 30 secondes (Reel Instagram et Facebook) : une actualité par carte pleine.
 
 Mêmes chiffres et mêmes titres que les images météo (generate_meteo_pub.contenu). Aucun modèle, aucun coût : une page HTML est
 photographiée image par image par Chromium, puis assemblée par ffmpeg avec la musique de Scénario. Les changements d'image et
@@ -31,7 +31,8 @@ from typo_fr import fr  # noqa: E402
 FPS = 30
 TEMPS = 60 / 128                  # un battement de la musique, en secondes
 MUSIQUE = ROOT / "assets" / "social" / "musique-reel.mp3"      # morceau choisi par le propriétaire (29 décembre 2026)
-PHRASE, FIN, MORCEAU = 8, 6, 62    # en battements : une nouvelle par phrase musicale (3,75 s), car les « boums » du morceau tombent tous les huit temps ; puis l'accord final
+PHRASE, FIN, MORCEAU = 12, 6, 62    # en battements : trois mesures par nouvelle (5,6 s, pour lire sans effort : propriétaire, 30 décembre 2026), puis l'accord final
+OUVRE, BOUM, REPRISE = 4, 8, 48    # le téléphone s'agrandit ; le « boum » le mieux isolé du morceau ; la mesure d'où l'on reprend le rythme quand la vidéo est plus longue
 
 
 def titre(t: dict, it: dict) -> str:
@@ -124,7 +125,7 @@ h3{font:800 112px/1 Archivo;font-stretch:78%;letter-spacing:-1px;word-spacing:.0
 SCRIPT = """const S=[...document.querySelectorAll('section')],Q=x=>document.getElementById(x);
 const z=x=>Math.max(0,Math.min(1,x)),o=x=>1-Math.pow(1-z(x),3),boum=x=>{x=z(x)-1;return 1+5*x*x*x+4*x*x};      // dépasse la taille finale, puis revient : l'image saute vers nous
 function E(s,q,t,d){s.querySelectorAll(q).forEach(e=>{const p=o((t-d)/.18);e.style.opacity=p;e.style.transform=`translateY(${(1-p)*60}px)`})}
-function R(t){const n=T.length-1,u0=boum((t-B*4)/(B*1.1)),k=.74+.26*u0,b=t/B+1e-6,coup=Math.pow(1-b%1,2)*(b%8<1||b>=4&&b<5?.2:.12);      // la photo saute à chaque kick, plus fort quand l'image change
+function R(t){const n=T.length-1,u0=boum((t-B*O)/(B*1.1)),k=.74+.26*u0,b=t/B+1e-6,coup=Math.pow(1-b%1,2)*(b%P<1||b>=O&&b<O+1?.2:.12);      // la photo saute à chaque kick, plus fort quand l'image change
 
 Q('ouv').style.opacity=1-z(u0*2.5);const d=(t-B*2.6)/(B*1.5);Q('doigt').style.opacity=Math.max(0,Math.sin(Math.PI*z(d)));Q('doigt').style.transform=`scale(${.7+.7*o(d)})`;
 S.forEach((s,i)=>{const u=t-T[i];s.style.visibility=u<-1e-6||t>T[i+1]+.3?'hidden':'visible';if(u<-1e-6)return;
@@ -149,7 +150,7 @@ def page(c: dict, cartes: list, items: dict, temps: list[float]) -> str:
            f'<div class="deg a"><span>{monde["g"]}<small>/10</small></span>{climat_page.dessin_temps(dessin)}</div>'
            '<p class="s a2">Sous 5, les nouvelles inquiètent.<br>Au-dessus, elles rassurent.</p><p class="pill a2">lesscenarios.fr</p></div><div class="fil"><i></i></div>' + charte.signature(c["jour"]) + '</div></section>')
     return (f'<!doctype html><meta charset="utf-8"><style>{charte.polices()}{STYLE}</style>{ouverture}'
-            f'{"".join(carte(x, t, items[t["id"]], c["jour"]) for x, t in cartes)}{fin}<div id="doigt"></div><script>const T={json.dumps(temps)},B={TEMPS};{SCRIPT}</script>')
+            f'{"".join(carte(x, t, items[t["id"]], c["jour"]) for x, t in cartes)}{fin}<div id="doigt"></div><script>const T={json.dumps(temps)},B={TEMPS},P={PHRASE},O={OUVRE};{SCRIPT}</script>')
 
 
 def texte(c: dict, cartes: list, items: dict) -> str:
@@ -162,25 +163,25 @@ def texte(c: dict, cartes: list, items: dict) -> str:
 
 
 def bande_son(n_cartes: int, sortie: Path) -> None:
-    """Le morceau depuis son début, puis son accord final sur le dernier écran ; et son propre « boum » (celui du huitième temps, isolé)
+    """Le morceau depuis son début, puis son accord final sur le dernier écran ; et son propre « boum » (BOUM, isolé)
     à chaque changement d'image, plus court et plus léger sur les autres temps : chaque zoom de la photo s'entend (propriétaire, 30 décembre 2026)."""
     import numpy as np
     lire = ["ffmpeg", "-loglevel", "error", "-i", str(MUSIQUE)]
     brut = lambda *filtre: np.frombuffer(subprocess.run(lire + [*filtre, "-ac", "2", "-ar", "48000", "-f", "f32le", "-"], capture_output=True, check=True).stdout, "f4").reshape(-1, 2)
     piste, grave = brut(), brut("-af", "lowpass=f=220")
     ici = lambda temps: round(temps * TEMPS * 48000)
-    corps, fin, lien = n_cartes * PHRASE, MORCEAU - FIN, 960              # on saute un nombre entier de mesures ; 20 ms de fondu à la jonction
-    morceau = np.concatenate([piste[:ici(corps)], piste[ici(fin):ici(MORCEAU)]]).copy()
-    if corps < fin:
-        pente = np.linspace(0, 1, lien)[:, None]
-        morceau[ici(corps) - lien:ici(corps)] = piste[ici(corps) - lien:ici(corps)] * (1 - pente) + piste[ici(fin) - lien:ici(fin)] * pente
+    corps, lien = n_cartes * PHRASE, 960              # toujours un nombre entier de mesures ; 20 ms de fondu à chaque jonction
+    morceau, pente = piste[:ici(min(corps, REPRISE))].copy(), np.linspace(0, 1, lien)[:, None]
+    for debut, bout in [(2 * REPRISE - corps, REPRISE)] * (corps > REPRISE) + [(MORCEAU - FIN, MORCEAU)]:
+        morceau[-lien:] = morceau[-lien:] * (1 - pente) + piste[ici(debut) - lien:ici(debut)] * pente
+        morceau = np.concatenate([morceau, piste[ici(debut):ici(bout)]])
     calme = np.interp(np.arange(len(morceau)), [ici(1), ici(2), ici(7.8), ici(8)], [1, 2.2, 2.2, 1])[:, None]      # l'introduction est très douce : on la monte
     morceau *= calme
-    coup = grave[ici(PHRASE) - 480:ici(PHRASE + 1.7)].copy()              # 10 ms avant le temps : l'attaque entière
+    coup = grave[ici(BOUM) - 480:ici(BOUM + 1.7)].copy()              # 10 ms avant le temps : l'attaque entière
     coup *= (np.linspace(1, 0, len(coup)) ** 1.5)[:, None] * .75 / np.abs(coup).max()
     bref = coup[:ici(.9)] * (np.linspace(1, 0, ici(.9)) ** 1.5)[:, None] * .6
     for temps in range(corps + 1):
-        a, c = max(0, ici(temps) - 480), coup if temps % PHRASE == 0 or temps == PHRASE // 2 else bref
+        a, c = max(0, ici(temps) - 480), coup if temps % PHRASE == 0 or temps == OUVRE else bref
         morceau[a:a + len(c)] += c[:len(morceau) - a]
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", "48000", "-ac", "2", "-i", "-", "-af", "alimiter=limit=0.89:level=false", str(sortie)],
                    input=(morceau * 1.15).astype("f4").tobytes(), check=True)
