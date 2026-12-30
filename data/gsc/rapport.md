@@ -2,22 +2,22 @@
 
 Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-30 au 2026-12-27 · synchronisé le 2026-12-30 (les chiffres de Google ont ~3 jours de retard).
 
-**Verdict : CRITIQUE** — 2 éditions de plus de 7 jours sont inconnues de Google (sur 50 pages inspectées). Demander l'indexation dans Search Console, vérifier un lien interne depuis une page déjà indexée, patienter si la page a moins de 7 jours.
+**Verdict : CRITIQUE** — 1 édition de plus de 7 jours est inconnue de Google (sur 50 pages inspectées). Demander l'indexation dans Search Console, vérifier un lien interne depuis une page déjà indexée, patienter si la page a moins de 7 jours.
 
 ## Chiffres (28 jours)
 
 - 2 clics, 300 impressions, taux de clic 0,7 %, position moyenne 16,2.
-- Pages indexées : 44 sur 50 inspectées ; éditions inconnues de Google : 6 (dont 2 de plus de 7 jours).
+- Pages indexées : 46 sur 50 inspectées ; éditions inconnues de Google : 4 (dont 1 de plus de 7 jours).
 - Requêtes : 23 (dont 7 avec le nom du site).
 - Tendance (14 jours, jusqu'au 2026-12-27) : impressions 184 contre 116, clics 2 contre 0.
 
 ## À résoudre — critique
 
-- 2 éditions de plus de 7 jours sont inconnues de Google (sur 50 pages inspectées). **Action** : Demander l'indexation dans Search Console, vérifier un lien interne depuis une page déjà indexée, patienter si la page a moins de 7 jours. **Agent à envoyer** : seo-technical + seo-sitemap. **Mission** : Diagnostiquer pourquoi ces éditions restent inconnues de Google : profondeur de clics depuis l'accueil, liens internes vers les éditions récentes, structure et dates du plan du site, robots.txt, vitesse. Rendre un plan correctif chiffré, classé par impact.
+- 1 édition de plus de 7 jours est inconnue de Google (sur 50 pages inspectées). **Action** : Demander l'indexation dans Search Console, vérifier un lien interne depuis une page déjà indexée, patienter si la page a moins de 7 jours. **Agent à envoyer** : seo-technical + seo-sitemap. **Mission** : Diagnostiquer pourquoi ces éditions restent inconnues de Google : profondeur de clics depuis l'accueil, liens internes vers les éditions récentes, structure et dates du plan du site, robots.txt, vitesse. Rendre un plan correctif chiffré, classé par impact.
 
 ## À résoudre — important
 
-- Éditions en français : 3 titres trop longs. **Action** : Corriger via les générateurs (voir .claude/seo-routage.md). **Mission** : Correction directe dans les générateurs (generate_seo_head.py), puis régénération et tests.
+- Éditions en français : 4 titres trop longs. **Action** : Corriger via les générateurs (voir .claude/seo-routage.md). **Mission** : Correction directe dans les générateurs (generate_seo_head.py), puis régénération et tests.
 
 ## À surveiller
 
@@ -27,14 +27,14 @@ Site `sc-domain:lesscenarios.fr` · données Google du 2026-11-30 au 2026-12-27 
 
 - Visibilité en hausse : 184 impressions sur les 14 derniers jours contre 116 avant.
 - 30 pages principales indexées : `/`, `/archives.html`, `/actualite.html`, `/climat.html`, `/guide-pedagogique.html`, `/le-projet.html`.
-- 14 éditions indexées par Google.
-- Plan du site `/sitemap.xml` lu par Google sans erreur (236 adresses envoyées).
-- Plan du site `/sitemap-news.xml` lu par Google sans erreur (4 adresses envoyées).
+- 16 éditions indexées par Google.
+- Plan du site `/sitemap.xml` lu par Google sans erreur (237 adresses envoyées).
+- Plan du site `/sitemap-news.xml` lu par Google sans erreur (3 adresses envoyées).
 
 ## Ce qui ne fonctionne pas
 
 - Presque aucune visite venue de Google : 2 clics en 28 jours.
-- Découverte trop lente : 2 éditions publiées depuis plus d’une semaine ne sont pas connues de Google.
+- Découverte trop lente : 1 édition publiée depuis plus d’une semaine n’est pas connue de Google.
 
 ## Ce que seul le propriétaire peut faire
 
@@ -139,16 +139,17 @@ Prochain contrôle : 2026-12-28.
 - `/le-projet.html` : ok
 - `/sources.html` : ok
 - `/glossaire.html` : ok
+- `/archives/2026-12-30.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 0 j
 - `/archives/2026-12-29.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 1 j
 - `/archives/2026-12-28.html` : ok, publiée il y a 2 j
 - `/archives/2026-12-27.html` : ok, publiée il y a 3 j
-- `/archives/2026-12-26.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 4 j
+- `/archives/2026-12-26.html` : ok, publiée il y a 4 j
 - `/archives/2026-12-25.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 5 j
-- `/archives/2026-12-24.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 6 j
+- `/archives/2026-12-24.html` : ok, publiée il y a 6 j
 - `/archives/2026-12-23.html` : ok, publiée il y a 7 j
 - `/archives/2026-12-22.html` : ok, publiée il y a 8 j
 - `/archives/2026-12-21.html` : ok, publiée il y a 9 j
-- `/archives/2026-12-20.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 10 j
+- `/archives/2026-12-20.html` : ok, publiée il y a 10 j
 - `/archives/2026-12-19.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 11 j
 - `/archives/2026-12-18.html` : ok, publiée il y a 12 j
 - `/archives/2026-12-17.html` : ok, publiée il y a 13 j
@@ -158,7 +159,6 @@ Prochain contrôle : 2026-12-28.
 - `/archives/2026-12-13.html` : ok, publiée il y a 17 j
 - `/archives/2026-12-12.html` : ok, publiée il y a 18 j
 - `/archives/2026-12-11.html` : ok, publiée il y a 19 j
-- `/archives/2026-12-10.html` : ok, publiée il y a 20 j
 - `/dossiers/asie.html` : ok
 - `/dossiers/autres-sports.html` : ok
 - `/dossiers/budget-de-la-france.html` : ok
