@@ -37,6 +37,7 @@ ETAT = ROOT / "data" / "buffer.json"
 FICHES = ROOT / "data" / "reseaux.json"
 EDITION = "Scénario du jour"
 DECRYPTAGE = "Décryptage"
+ANNONCE = "Nouveauté"
 CARROUSEL = ROOT / "carrousel.json"
 SITE = "https://lesscenarios.fr/"
 PARIS = ZoneInfo("Europe/Paris")
@@ -134,7 +135,7 @@ def images(e: dict) -> list[Path]:
             return []
         urls = [f["image_url"] for f in car["files"]][:10]
     fichiers = [ROOT / u.removeprefix(SITE) for u in urls if u.startswith(SITE)]
-    if e["categorie"] in (EDITION, DECRYPTAGE) and fichiers:          # la suite du carrousel : même nom, « -2 » à « -5 »
+    if e["categorie"] in (EDITION, DECRYPTAGE, ANNONCE) and fichiers:          # la suite du carrousel : même nom, « -2 » à « -5 »
         fichiers += [f for f in (fichiers[0].with_name(f"{fichiers[0].stem}-{n}.jpg") for n in range(2, 6)) if f.is_file()]
         return fichiers if fichiers[0].is_file() else []
     return fichiers if fichiers and len(fichiers) == len(urls) and all(f.is_file() for f in fichiers) else []
@@ -164,13 +165,14 @@ def heure_threads(maintenant: dt.datetime, envois: dict) -> str | None:
 
 
 def heure_decryptage(maintenant: dt.datetime, envois: dict) -> str | None:
-    """Pour l'article Décryptage : la première heure à une heure au moins des autres publications d'Instagram et Facebook, prévues comprises."""
+    """Pour l'article Décryptage et les annonces : la première heure à une heure au moins des autres publications d'Instagram et Facebook, prévues
+    comprises, et jamais à la même minute qu'une nouvelle de Threads."""
     local = maintenant.astimezone(PARIS)
     a = lambda h, m: local.replace(hour=h, minute=m, second=0, microsecond=0)
     instants = [dt.datetime.fromisoformat(f["quand"].replace("Z", "+00:00")) for g, f in envois.items()
                 if "#story-" not in g and ("instagram" in f["reseaux"] or "facebook" in f["reseaux"])]
     instants += [a(h, m) for h, m in HEURE_EDITION + VITRINE + [(19, 30)]]          # 19 h 30 : la météo du soir
-    return prochaine_heure(maintenant, set(), [(h, m) for h, m in HEURES if all(abs(a(h, m) - i) >= dt.timedelta(hours=1) for i in instants)])
+    return prochaine_heure(maintenant, {f["quand"] for f in envois.values()}, [(h, m) for h, m in HEURES if all(abs(a(h, m) - i) >= dt.timedelta(hours=1) for i in instants)])
 
 
 def prochaine_heure(maintenant: dt.datetime, prises: set[str], heures: list = HEURES) -> str | None:
@@ -382,7 +384,7 @@ def envoyer(etat: dict, liste: list[dict], buffer, maintenant: dt.datetime, fich
             if len(permis[e["guid"]]) == 1:
                 quand = heure_threads(maintenant, envois)
             else:
-                quand = (heure_decryptage(maintenant, envois) if e["categorie"] == DECRYPTAGE else None) or (prochaine_heure(maintenant, prises, HEURE_EDITION) if e["categorie"] == EDITION else None) or prochaine_heure(maintenant, prises)
+                quand = (heure_decryptage(maintenant, envois) if e["categorie"] in (DECRYPTAGE, ANNONCE) else None) or (prochaine_heure(maintenant, prises, HEURE_EDITION) if e["categorie"] == EDITION else None) or prochaine_heure(maintenant, prises)
         fichiers = images(e)
         if not quand or not fichiers:
             erreurs.append(f"non envoyée ({'plus d’heure libre' if not quand else 'image absente'}) : {e['titre']}"[:200])

@@ -1,0 +1,70 @@
+// Captures du site et cartes (1080 x 1350) pour l'annonce du nouveau design (30 décembre 2026) : de vraies pages, avec les photos de notre photothèque à la place de celles des médias.
+// Usage : node scripts/social/generate_annonce_design.js <adresse du site local> <dossier de sortie>
+const { chromium } = require('playwright');
+const [, , SITE, SORTIE] = process.argv;
+const PHOTOS = [['assets/banque/cuba-4.jpg', 'Marina Endzhirgli / Pexels'], ['assets/banque/ukraine-7.jpg', 'Max Kladitin / Pexels']];
+
+// [nom, page, téléphone ou ordinateur, ce qu'il faut faire avant la photo] : version claire seulement, aucun écran montré deux fois (demande du propriétaire)
+const VUES = [
+  ['accueil', '/', false],
+  ['actualite', '/actualite.html', true, async p => { await p.locator('main article, main li, main details').filter({ hasText: 'Après avoir frappé Cuba' }).first().click({ position: { x: 150, y: 330 } }); await p.waitForTimeout(400); await p.evaluate(() => scrollTo({ top: 124, behavior: 'instant' })); }],
+  ['scenario', '/archives/2026-12-30.html', true],
+  ['suites', '/archives/2026-12-30.html', true, async p => { await p.evaluate(() => scrollTo({ top: document.querySelector('#scenarios').getBoundingClientRect().top + scrollY - 18, behavior: 'instant' })); }],
+  ['rembobine', '/actualite.html?rembobine=1', true],
+  ['quiz', '/quiz.html', true, async p => { await p.locator('[data-n]').first().click(); }],
+];
+
+const IMG = n => 'data:image/png;base64,' + require('fs').readFileSync(`${SORTIE}/${n}.png`).toString('base64');
+const tel = (n, css) => `<div class="tel" style="${css}"><img src="${IMG(n)}"></div>`;
+const CARTES = () => [
+  ['Nouveau', 'Scénario fait peau neuve', 'Un site qui se lit comme un journal, sur téléphone comme sur ordinateur.', `<div class="ord"><i></i><i></i><i></i><img src="${IMG('accueil')}"></div>`],
+  ['L’actualité', 'Les nouvelles importantes passent en premier', 'Touchez un titre\u00a0: un résumé simple s’ouvre, avec le lien vers l’article.', tel('actualite', 'left:250px;width:580px')],
+  ['Le scénario du jour', 'Chaque jour, une question et notre réponse', 'Le contexte, les chiffres, puis trois suites possibles et leurs chances.', tel('scenario', 'left:72px;width:452px') + tel('suites', 'left:556px;width:452px;top:70px')],
+  ['On rembobine et le quiz', 'Sept jours d’actualité à feuilleter', 'Puis dix questions pour voir ce que vous en avez retenu.', tel('rembobine', 'left:72px;width:452px') + tel('quiz', 'left:556px;width:452px;top:70px')],
+];
+const PAGE = ([label, titre, texte, visuel], i, toutes) => `<!doctype html><html lang="fr"><head><base href="${SITE}/"><link rel="stylesheet" href="assets/journal.css"><style>
+html,body{width:1080px;height:1350px;overflow:hidden;background:#f4efe4;color:#121212;font-family:Archivo}
+.haut{position:absolute;left:72px;right:72px;top:56px;display:flex;align-items:center;gap:14px;padding-bottom:24px;border-bottom:5px solid #121212}
+.haut img{width:46px;height:46px}.haut b{font:700 44px/1 Fraunces}.haut b span{color:#99600b}.haut em{margin-left:auto;font:600 26px Archivo;font-style:normal;color:#595959}
+.texte{position:absolute;left:72px;right:72px;top:172px}
+.label{font:700 30px/1.2 Archivo;color:#99600b}h1{font:800 82px/1.02 Archivo;font-stretch:80%;letter-spacing:-.01em;margin:10px 0 18px;text-wrap:balance}${i ? '' : 'h1{font-size:124px;line-height:.98}p{font-size:36px}'}
+p{font:450 34px/1.32 Archivo;color:#3a3a3a;text-wrap:balance}
+.visuel{position:absolute;left:0;right:0;top:${i ? 540 : 600}px;bottom:0;overflow:hidden}
+.tel{position:absolute;top:0;background:#fff;border:9px solid #121212;border-radius:52px;overflow:hidden;box-shadow:0 26px 60px rgba(60,40,10,.2)}.tel img,.ord img{display:block;width:100%}
+.visuel{padding-top:0}.ord{position:absolute;left:72px;width:936px;top:0;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 26px 60px rgba(60,40,10,.2);padding-top:38px}
+.ord i{position:absolute;top:13px;left:20px;width:12px;height:12px;border-radius:50%;background:#d9d2c3}.ord i+i{left:40px}.ord i+i+i{left:60px}
+.suite{position:absolute;right:16px;bottom:44px;width:76px;height:76px;border-radius:50%;background:#b8781a;display:grid;place-items:center;box-shadow:0 8px 22px rgba(60,40,10,.28)}
+</style></head><body><div class="haut"><img src="assets/logo.svg"><b>Scéna<span>rio</span></b><em>lesscenarios.fr</em></div>
+<div class="texte"><div class="label">${label}</div><h1>${titre}</h1><p>${texte}</p></div><div class="visuel">${visuel}</div>
+${i < toutes.length - 1 ? '<div class="suite"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>' : ''}</body></html>`;
+
+(async () => {
+  const nav = await chromium.launch();
+  await Promise.all(VUES.map(async ([nom, page, tel, avant]) => {
+    const p = await nav.newPage({ viewport: tel ? { width: 390, height: 844 } : { width: 1180, height: 800 }, deviceScaleFactor: tel ? 3 : 2, colorScheme: 'light', isMobile: tel, hasTouch: tel });
+    await p.goto(SITE + page, { waitUntil: 'load', timeout: 30000 }).catch(() => {});
+    await p.evaluate(photos => {
+      let n = 0;
+      for (const img of document.images) {
+        if (!img.src.startsWith('http') || img.src.startsWith(location.origin)) continue;
+        const [fichier, credit] = photos[n++ % photos.length];
+        img.removeAttribute('srcset'); img.src = '/' + fichier; img.loading = 'eager';
+        const c = img.closest('figure')?.querySelector('figcaption'); if (c) c.textContent = 'Photo\u00a0: ' + credit;
+      }
+    }, PHOTOS);
+    await p.waitForTimeout(800);
+    if (avant) await avant(p).catch(e => console.log(nom, String(e).slice(0, 200)));
+    await p.waitForTimeout(900);
+    await p.screenshot({ path: `${SORTIE}/${nom}.png` });
+    await p.close();
+  }));
+  const p = await nav.newPage({ viewport: { width: 1080, height: 1350 }, colorScheme: 'light' });
+  await p.goto(SITE + '/robots.txt');
+  for (const [i, carte] of CARTES().entries()) {
+    await p.setContent(PAGE(carte, i, CARTES()), { waitUntil: 'load' });
+    await p.evaluate(() => document.fonts.ready);
+    console.log(i + 1, await p.evaluate(() => Math.round(document.querySelector('.texte').getBoundingClientRect().bottom)));
+    await p.screenshot({ path: `${SORTIE}/carte${i ? '-' + (i + 1) : ''}.jpg`, type: 'jpeg', quality: 92 });
+  }
+  await nav.close();
+})();

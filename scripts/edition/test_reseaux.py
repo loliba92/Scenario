@@ -357,21 +357,19 @@ class FluxTest(unittest.TestCase):
         self.assertNotIn("Toute l’actualité", xml)
         self.assertNotIn("<item>", r.rendre_flux(etat, {}, "2026-12-16"))          # le flux ne garde que les entrées du jour
 
-    def test_annonce_rembobine_une_fois_le_jour_prevu_sans_prendre_de_place(self):
-        jour = dt.datetime(2026, 12, 19, 6, 4, tzinfo=dt.timezone.utc)
+    def test_annonce_une_fois_le_jour_prevu_sans_prendre_de_place(self):
+        an = r.ANNONCES[0]
+        jour = dt.datetime.fromisoformat(an["jour"] + "T06:04:00+00:00")
         etat = {}
-        self.assertIsNone(r.ajouter_annonce_rembobine(etat, jour))                                  # sans image faite, rien n'est ajouté
+        self.assertEqual(r.ajouter_annonces(etat, jour), [])                                  # sans image faite, rien n'est ajouté
         r.DOSSIER.mkdir(parents=True, exist_ok=True)
-        (r.DOSSIER / "2026-12-19-on-rembobine.jpg").write_bytes(b"JPG")
-        self.assertIsNone(r.ajouter_annonce_rembobine(etat, jour - dt.timedelta(days=1)))          # pas avant le jour prévu
-        f = r.ajouter_annonce_rembobine(etat, jour)
-        self.assertEqual(f.name, "2026-12-19-on-rembobine.jpg")
-        self.assertIsNone(r.ajouter_annonce_rembobine(etat, jour))                                  # une seule fois
-        xml = r.rendre_flux(etat, {}, "2026-12-19")
-        self.assertIn("<link>https://lesscenarios.fr/actualite.html?rembobine=1</link>", xml)
+        (r.DOSSIER / an["fichier"]).write_bytes(b"JPG")
+        self.assertEqual(r.ajouter_annonces(etat, jour - dt.timedelta(days=1)), [])          # pas avant le jour prévu
+        self.assertEqual([f.name for f in r.ajouter_annonces(etat, jour)], [an["fichier"]])
+        self.assertEqual(r.ajouter_annonces(etat, jour), [])                                  # une seule fois
+        xml = r.rendre_flux(etat, {}, an["jour"])
         self.assertIn("<category>Nouveauté</category>", xml)
-        self.assertNotIn("Toute l’actualité", xml)
-        self.assertEqual(r.places(etat, "2026-12-19", "matin"), r.NB_PAR_CRENEAU["matin"])
+        self.assertEqual(r.places(etat, an["jour"], "matin"), r.NB_PAR_CRENEAU["matin"])
 
     def test_meteo_du_soir_en_carrousel_sauf_le_dimanche(self):
         soir = dt.datetime(2026, 12, 24, 17, 5, tzinfo=dt.timezone.utc)          # jeudi, 18 h 05 à Paris
