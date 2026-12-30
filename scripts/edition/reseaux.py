@@ -815,8 +815,8 @@ ANNONCES = [
                "L'actualité : les nouvelles importantes en premier, résumées simplement.\n"
                "Le scénario : chaque jour, une question et notre réponse.\n"
                "On rembobine : sept jours à feuilleter, puis un quiz.\n\n"
-               "Dites-nous ce que vous en pensez."),
-     "lien": "https://lesscenarios.fr/", "reseaux": ["threads", "facebook"],
+               "Bonnes fêtes à tous ! Rien n'est écrit à l'avance… La suite, c'est à vous de l'écrire."),
+     "lien": "https://lesscenarios.fr/", "reseaux": ["threads", "facebook", "instagram"],
      "credit": "Fernando Frazão / Agência Brasil (CC BY 2.0), Marina Endzhirgli / Pexels"},
 ]
 
