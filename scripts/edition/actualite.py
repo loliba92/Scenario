@@ -2778,14 +2778,15 @@ def _affaire_complete(it: dict, tete: list[dict]) -> bool:
     return any(sum(n in _noms(x)[1] for x in tete) >= MEME_AFFAIRE_MAX for n in noms | mots & set().union(*(_noms(x)[0] for x in tete)))
 
 
-def varier_fil(liste: list[dict]) -> list[dict]:
+def varier_fil(liste: list[dict], accueil: frozenset | set = frozenset()) -> list[dict]:
     """La même règle pour les nouvelles visibles d'une journée de L'actualité (30 décembre 2026 : six sur dix parlaient de Cuba). Celles en trop
-    ne disparaissent pas : elles suivent, sous « Voir les autres nouvelles », si une nouvelle assez importante peut prendre leur place."""
+    ne disparaissent pas : elles suivent, sous « Voir les autres nouvelles », si une nouvelle assez importante peut prendre leur place.
+    `accueil` : les cartes de l'accueil restent toujours en tête, dans le même ordre (30 décembre 2026 : la cinquième était onzième ici)."""
     tete, en_trop = [], []
     for k, it in enumerate(liste):
         if len(tete) == FIL_PAS:
             break
-        if _affaire_complete(it, tete):
+        if it["id"] not in accueil and _affaire_complete(it, tete):
             en_trop.append(it)
         elif k < FIL_PAS or (it.get("note") or 0) >= NOTE_FRANCE:
             tete.append(it)
@@ -2842,7 +2843,7 @@ def semaine_affichee(donnees: dict) -> tuple[list[dict], set[str], set[str]]:
     uniques = {it["id"] for items in par_jour.values() for it in sans_repetition(items)}
     redites = {it["id"] for it in ordre} - uniques
     ordre = sorted(ordre, key=lambda it: it["id"] in redites)
-    files = {j: iter(varier_fil([it for it in ordre if (date_de(it) or donnees["genere_le"]) == j])) for j in par_jour}
+    files = {j: iter(varier_fil([it for it in ordre if (date_de(it) or donnees["genere_le"]) == j], {it["id"] for it in tete})) for j in par_jour}
     return [next(files[date_de(it) or donnees["genere_le"]]) for it in ordre], {it["id"] for it in tete}, redites
 
 

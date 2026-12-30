@@ -638,6 +638,8 @@ def ajouter(data: dict, cle: str, titre: str, tag: str | None = None, validation
     while ident in pris:
         ident, n = f"{base}-{n}", n + 1
     champs.setdefault("ajoute_le", date.today().isoformat())
+    if isinstance(champs.get("sources"), list):          # un titre de presse finissant par une espace ne se relisait pas à l'identique
+        champs["sources"] = [{**x, "titre": x["titre"].strip()} if isinstance(x, dict) and isinstance(x.get("titre"), str) else x for x in champs["sources"]]
     e = sujet_vide(id=ident, titre=bare(titre), tag=tag or None, validation=validation, **champs)
     pos = next((k for k, x in enumerate(sec["entrees"]) if x["type"] == "sujet"), len(sec["entrees"]))
     sec["entrees"].insert(pos, e)
