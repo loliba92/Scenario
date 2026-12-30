@@ -1485,6 +1485,21 @@ class DoublonsTest(unittest.TestCase):
         self.assertEqual(len([i for i in items if not i.get("doublon_de")]), 2)
         self.assertNotIn("doublon_de", items[-1])
 
+    def test_le_sous_titre_raconte_la_meme_histoire_que_le_titre(self):
+        """« 33 Français de passage se sont signalés », puis « Donald Trump s'est félicité » : parti sur les réseaux le 30 décembre 2026."""
+        x = {"id": "x", "titre": "Frappes sur Cuba : 33 Français se sont signalés", "titre_fr": "Frappes sur Cuba : 33 Français se sont signalés",
+             "en_clair": "Donald Trump s'est félicité de ces attaques précises.", "medias": [], "liens": []}
+        d, demandes = {"genere_le": "2026-12-30", "jours": {"2026-12-30": [x]}}, []
+
+        def appel(p):
+            if "dernier contrôle avant publication" in p:
+                return {"items": [{"id": "x", "titre": "", "sous_titre": "", "meme_histoire": False, "sous_titre_parle_de": "Donald Trump"}]}
+            demandes.append(p)
+            return {"items": [{"id": "x", "fait": True, "titre": x["titre_fr"], "sous_titre": ""}]}
+        a.relire_titres(d, appel, lambda *_: None)
+        self.assertIn("il parle d'autre chose (Donald Trump)", demandes[1])      # réécrit avec le motif
+        self.assertTrue(x["titre_a_revoir"])                                      # toujours faux : ne part pas sur les réseaux
+
     def test_une_fiche_sans_resume_est_relue_aussi(self):
         j = {"id": "j", "titre": "JOURNAL DE 7H, du samedi 26 décembre", "medias": ["France Culture"], "liens": []}
         h = {"id": "h", "titre": "Nos meilleurs profils de 2026", "titre_fr": "Nos meilleurs profils de 2026", "medias": [], "liens": []}

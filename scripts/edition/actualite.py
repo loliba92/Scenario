@@ -911,7 +911,10 @@ def prompt_controle_titres(lot: list[dict]) -> str:
         "5. le sous-titre apprend un fait que le titre ne dit pas, et sa première phrase ne raconte pas la même chose que le titre ;\n"
         "6. le titre se comprend seul, sans sigle ni nom inconnu non expliqué, et c'est une phrase correcte.\n"
         "Ne signale que de vraies fautes : un détail omis, un synonyme exact ou une traduction fidèle n'en sont pas.\n\n"
-        "Réponds par un JSON : {\"items\": [{\"id\": \"...\", \"titre\": \"\", \"sous_titre\": \"\"}]}, l'id recopié à l'identique ; « titre » (qui couvre aussi le titre court) et « sous_titre » restent vides si tout est bon, "
+        "À part, pour chaque nouvelle : « titre_parle_de » (qui et quel fait, dix mots au plus), « sous_titre_parle_de » (pareil, pour sa PREMIÈRE phrase seulement), puis « meme_histoire » : true si cette première phrase "
+        "donne la cause, un détail, la suite ou la conséquence du fait du titre, ou présente la personne du titre ; false si elle passe à d'autres personnes et à un autre épisode de la même affaire "
+        "(titre : « 33 Français de passage se signalent », sous-titre : « Donald Trump s'est félicité des frappes » : false).\n\n"
+        "Réponds par un JSON : {\"items\": [{\"id\": \"...\", \"titre_parle_de\": \"\", \"sous_titre_parle_de\": \"\", \"meme_histoire\": true, \"titre\": \"\", \"sous_titre\": \"\"}]}, l'id recopié à l'identique ; « titre » (qui couvre aussi le titre court) et « sous_titre » restent vides si tout est bon, "
         "sinon la faute et comment la corriger, en une phrase. N'écris jamais « le titre est correct » : laisse vide.\n\nNOUVELLES :\n" + blocs)
 
 
@@ -988,6 +991,9 @@ def relire_titres(donnees: dict, appel=None, journal=print, controle=None, appel
                 if not it or not v:
                     continue
                 v = {**v, "titre": _vraie_faute(v.get("titre")), "sous_titre": _vraie_faute(v.get("sous_titre"))}
+                if v.get("meme_histoire") is False and it["en_clair"]:      # 30 décembre 2026 : « 33 Français à Cuba », puis « Donald Trump s'est félicité »
+                    v["sous_titre"] = (f"Sous-titre : il parle d'autre chose ({str(v.get('sous_titre_parle_de') or '')[:80]}) que le titre ({str(v.get('titre_parle_de') or '')[:80]}). "
+                                       f"Sa première phrase raconte la suite du titre ; si les sources n'en disent rien, change de titre. {v['sous_titre']}").strip()
                 fixe = _defaut_fixe(it)
                 if fixe:
                     v["titre"] = f"{fixe} {v.get('titre') or ''}".strip()

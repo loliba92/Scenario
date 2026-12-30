@@ -11,6 +11,8 @@ REGLE_TITRES = """TITRE ET SOUS-TITRE (règle permanente de Scénario)
 - Un enfant de douze ans comprend le titre seul, à la première lecture : pas de sigle, pas de jargon, pas de nom inconnu sans dire qui ou quoi (« Le virus Ebola », jamais « Ebola » seul ; « en République démocratique du Congo », jamais « en RDC »).
 - Le sous-titre (résumé, chapeau ou première phrase sous le titre) n'est JAMAIS une redite ni une paraphrase du titre. Le lecteur vient de lire le titre : dis-lui ce qu'il ne sait pas encore. Le plus utile d'abord : pourquoi c'est arrivé, combien, ce que cela change, ce qui va suivre.
   Titre : « Un drone probablement russe s'écrase en Pologne ». Mauvais sous-titre : « Un drone est tombé en Pologne, selon les autorités. » Bon : « L'appareil n'était pas armé. La Pologne craint que la guerre en Ukraine ne déborde chez elle. »
+- Le sous-titre raconte la suite du titre, sur les mêmes personnes et le même fait : il répond à la question que le titre fait naître. Un autre épisode de la même affaire est hors sujet, même s'il est vrai.
+  Titre : « Frappes sur Cuba : 33 Français de passage se sont signalés ». Mauvais sous-titre : « Donald Trump s'est félicité de ces attaques. » (rien sur les 33 Français). Bon : ce que ces Français doivent faire, où ils sont, qui les aide. Si les sources n'en disent rien, choisis pour titre le fait qu'elles expliquent.
 - Un sous-titre creux est aussi mauvais qu'une redite : jamais « cela soulève des questions », « l'enjeu est de taille », « cela montre l'importance de ». Un fait ou une conséquence précise, sinon rien."""
 
 # Titre d'un sujet de la file (29 décembre 2026 : « 2,7 millions d'amendes fuient : la cybersécurité publique peut-elle tenir ? », incompréhensible).
