@@ -841,38 +841,38 @@
    "variation": 2
   },
   "2026-12-28": {
-   "score": 25,
+   "score": 26,
    "etiquette": "Inquiétant",
-   "nb": 47,
+   "nb": 45,
    "cote": "off",
    "facteurs": [
-    {
-     "id": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba",
-     "titre": "Trump menace Cuba d'une attaque « bien plus puissante » si l'île riposte aux frappes américaines",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 9
-    },
     {
      "id": "frappes-americaines-a-cuba-emmanuel-macron-deplore-une-actio",
      "titre": "La communauté internationale presse les États-Unis de ne plus attaquer Cuba",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 9
+     "part": 10
+    },
+    {
+     "id": "hezbollah-senior-commander-killed-in-israeli-strike-armed-gr",
+     "titre": "Une frappe israélienne tue le chef militaire du Hezbollah près de Beyrouth",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 10
     },
     {
      "id": "cryptographie-google-interdit-a-gemini-de-s-attaquer-au-chif",
      "titre": "Google empêche ses modèles Gemini de casser le chiffrement qui protège Internet",
      "sens": "on",
      "facteur": "avis du modèle",
-     "part": 1
+     "part": 2
     }
    ],
    "cotes": {
     "off": [
-     "Trump menace Cuba d'une attaque « bien plus puissante » si l'île riposte aux frappes américaines",
      "La communauté internationale presse les États-Unis de ne plus attaquer Cuba",
-     "Une frappe israélienne tue le chef militaire du Hezbollah près de Beyrouth"
+     "Une frappe israélienne tue le chef militaire du Hezbollah près de Beyrouth",
+     "Une bousculade avant un concert de rap fait au moins 21 morts au Cameroun"
     ],
     "on": [
      "Google empêche ses modèles Gemini de casser le chiffrement qui protège Internet",
@@ -881,65 +881,65 @@
     ]
    },
    "sur": 10,
-   "inquietent": 27,
+   "inquietent": 25,
    "rassurent": 8,
    "temps": [
-    10,
-    17,
+    9,
+    16,
     12,
     8,
     0
    ],
-   "variation": -4
+   "variation": -3
   },
   "2026-12-29": {
-   "score": 36,
+   "score": 37,
    "etiquette": "Inquiétant",
    "nb": 82,
    "cote": "off",
    "facteurs": [
     {
-     "id": "une-nouvelle-attaque-russe-fait-trois-morts-a-zaporijjia-dan",
-     "titre": "Des frappes russes font au moins trois morts à Zaporijjia, en Ukraine",
+     "id": "frappes-americaines-sur-cuba-donald-trump-veut-imposer-son-t",
+     "titre": "Par crainte de tirs de missiles, les avions de ligne n'ont plus le droit de survoler Cuba",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 3
-    },
-    {
-     "id": "gunmen-kill-at-least-34-people-in-mozambique-church-attack-c",
-     "titre": "Au moins 34 personnes ont été tuées dans l'attaque d'une église au Mozambique",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 1
+     "part": 5
     },
     {
      "id": "palestine-le-bilan-des-morts-a-gaza-atteint-les-75-000-perso",
      "titre": "Le bilan des morts à Gaza atteint 75 000 personnes, selon les autorités locales",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 4
+    },
+    {
+     "id": "missile-abattu-en-finlande-vladimir-poutine-reconna-t-la-res",
+     "titre": "La Russie s'excuse après l'entrée d'un missile chargé d'explosifs dans le ciel de la Finlande",
      "sens": "on",
-     "facteur": "cessez-le-feu",
+     "facteur": "avis du modèle",
      "part": 4
     }
    ],
    "cotes": {
     "off": [
-     "Des frappes russes font au moins trois morts à Zaporijjia, en Ukraine",
-     "Au moins 34 personnes ont été tuées dans l'attaque d'une église au Mozambique",
-     "Des milliers de personnes fuient les combats à la frontière entre le Soudan et l'Éthiopie"
+     "Par crainte de tirs de missiles, les avions de ligne n'ont plus le droit de survoler Cuba",
+     "Le bilan des morts à Gaza atteint 75 000 personnes, selon les autorités locales",
+     "Au moins 34 personnes ont été tuées dans l'attaque d'une église au Mozambique"
     ],
     "on": [
-     "Le bilan des morts à Gaza atteint 75 000 personnes, selon les autorités locales",
-     "Poutine présente ses excuses à la Finlande après l'intrusion d'un missile russe",
+     "La Russie s'excuse après l'entrée d'un missile chargé d'explosifs dans le ciel de la Finlande",
+     "L'ambassadrice de Cuba affirme que son pays n'a aucun armement offensif après les frappes de Donald Trump",
      "Donald Trump annonce un échange de 1 400 prisonniers russes et ukrainiens fin décembre"
     ]
    },
    "sur": 10,
-   "inquietent": 56,
-   "rassurent": 7,
+   "inquietent": 54,
+   "rassurent": 8,
    "temps": [
     9,
-    47,
-    19,
-    7,
+    45,
+    20,
+    8,
     0
    ],
    "variation": 11
@@ -947,54 +947,54 @@
   "2026-12-30": {
    "score": 32,
    "etiquette": "Inquiétant",
-   "nb": 92,
+   "nb": 94,
    "cote": "off",
    "facteurs": [
     {
-     "id": "trump-says-u-s-launched-airstrike-on-military-sites-in-cuba",
-     "titre": "Trump menace Cuba d'une attaque « bien plus puissante » si l'île riposte aux frappes américaines",
+     "id": "frappes-americaines-a-cuba-emmanuel-macron-deplore-une-actio",
+     "titre": "La communauté internationale presse les États-Unis de ne plus attaquer Cuba",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 4
     },
     {
-     "id": "frappes-americaines-a-cuba-donald-trump-affirme-que-washingt",
-     "titre": "Après avoir frappé Cuba, Trump affirme mener des discussions « extrêmement bonnes » avec l'île",
+     "id": "une-enquete-ouverte-apres-le-piratage-des-sites-de-l-assembl",
+     "titre": "Un pirate affiche son message sur les sites de l'Assemblée nationale et des législatives",
      "sens": "off",
-     "facteur": "frappe",
-     "part": 1
+     "facteur": "avis du modèle",
+     "part": 3
     },
     {
-     "id": "missile-abattu-en-finlande-vladimir-poutine-reconna-t-la-res",
-     "titre": "Poutine présente ses excuses à la Finlande après l'intrusion d'un missile russe",
+     "id": "cuba-ne-represente-aucune-menace-pour-aucun-pays-de-monde",
+     "titre": "L'ambassadrice de Cuba affirme que son pays n'a aucun armement offensif après les frappes de Donald Trump",
      "sens": "on",
      "facteur": "avis du modèle",
-     "part": 2
+     "part": 3
     }
    ],
    "cotes": {
     "off": [
-     "Trump menace Cuba d'une attaque « bien plus puissante » si l'île riposte aux frappes américaines",
-     "Après avoir frappé Cuba, Trump affirme mener des discussions « extrêmement bonnes » avec l'île",
-     "La communauté internationale presse les États-Unis de ne plus attaquer Cuba"
+     "La communauté internationale presse les États-Unis de ne plus attaquer Cuba",
+     "Un pirate affiche son message sur les sites de l'Assemblée nationale et des législatives",
+     "Des frappes russes en Ukraine bloquent des centaines de mineurs sous terre"
     ],
     "on": [
-     "Poutine présente ses excuses à la Finlande après l'intrusion d'un missile russe",
-     "Le paracétamol fabriqué en France arrivera en pharmacie en juillet, sans coûter plus cher aux patients",
-     "Le Royaume-Uni refuse de soutenir les frappes américaines contre Cuba"
+     "L'ambassadrice de Cuba affirme que son pays n'a aucun armement offensif après les frappes de Donald Trump",
+     "Donald Trump annonce un échange de 1 400 prisonniers russes et ukrainiens fin décembre",
+     "Le paracétamol fabriqué en France arrivera en pharmacie en juillet, sans coûter plus cher aux patients"
     ]
    },
    "sur": 10,
-   "inquietent": 60,
-   "rassurent": 8,
+   "inquietent": 59,
+   "rassurent": 9,
    "temps": [
-    13,
-    47,
-    24,
-    8,
+    16,
+    43,
+    26,
+    9,
     0
    ],
-   "variation": -4
+   "variation": -5
   }
  }
 }
