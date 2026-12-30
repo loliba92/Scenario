@@ -61,6 +61,7 @@ class TestBlocs(unittest.TestCase):
 
     def test_un_mot_a_traits_d_union_ne_se_coupe_pas(self):
         self.assertEqual(b.mots_entiers("le Sahel s'embrase-t-il ?"), 'le Sahel <span style="white-space:nowrap">s\'embrase-t-il</span> ?')
+        self.assertIn('nowrap">au-dessus</span> de', b.mots_entiers("repasser au-dessus de 2 euros"))
         self.assertEqual(b.mots_entiers("Bab el-Mandeb"), "Bab el-Mandeb")
 
     def test_dernier_scenario_avec_reponse(self):

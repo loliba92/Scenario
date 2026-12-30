@@ -435,8 +435,8 @@ d'une vraie recherche du jour — incident réel ce jour-là, voir
 
 Ajouté le 30 décembre 2026 (prix des carburants). Quand nous avons fait et vérifié nos propres calculs, la presse ne les donne pas : le
 modèle les écarterait. Le code les ajoute donc au brief (`generate_fallback_brief.ajouter_analyse`) : `faits` (marqués `analyse`, écrits
-« selon nos calculs »), `sources`, `a_ne_pas_affirmer`, `recommandations_redaction`, et au besoin `graphique_chiffres` et
-`graphique_dc_chart`. La relecture les reçoit comme déjà vérifiés. La méthode et ses limites sont écrites dans `docs/analyses/`.
+« selon nos calculs »), `sources`, `a_ne_pas_affirmer`, `recommandations_redaction`, et au besoin `graphique_chiffres`,
+`graphique_dc_chart`, `scenarios_prospectifs` et `pronostic` (toujours, quand l'analyse a calculé des probabilités). La relecture les reçoit comme déjà vérifiés. La méthode et ses limites sont écrites dans `docs/analyses/`.
 `graphique_dc_chart.serie.lignes` trace plusieurs courbes sur le même dessin (`nom`, `principale`, `points` : [année décimale, valeur]),
 avec `y_min`, `y_max`, `y_gridlines`, `repere_y` et `x_axis_years`. Barres et courbe peuvent paraître ensemble.
 

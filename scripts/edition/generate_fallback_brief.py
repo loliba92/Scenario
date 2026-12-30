@@ -263,8 +263,8 @@ def ajouter_analyse(brief, ident, dossier=REPO_ROOT / "data" / "analyses"):
     brief["faits_verifies"] = faits + [f for f in brief.get("faits_verifies") or [] if f.get("affirmation") not in dits]
     for cle in ("a_ne_pas_affirmer", "recommandations_redaction"):
         brief[cle] = list(dict.fromkeys((a.get(cle) or []) + (brief.get(cle) or [])))
-    for cle in ("graphique_dc_chart", "graphique_chiffres"):
-        if a.get(cle):
+    for cle in ("graphique_dc_chart", "graphique_chiffres", "scenarios_prospectifs", "pronostic"):      # nos probabilités aussi : sans elles,
+        if a.get(cle):                                                                                  # l'édition du 31 décembre 2026 disait 20 %, notre calcul 35 à 55 %
             brief[cle] = a[cle]
     return True
 
