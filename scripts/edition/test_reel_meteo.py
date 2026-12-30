@@ -25,7 +25,7 @@ class ReelTest(unittest.TestCase):
                  [("f1", "france", 2), ("f2", "france", 3), ("m1", "international", 4), ("m2", "international", 2), ("m3", "international", 3), ("x", "france", 5)]}
         with tempfile.TemporaryDirectory() as d:
             f = Path(d) / "carrousel.json"
-            f.write_text(json.dumps({"date": "2026-12-30", "titres": [f"Nouvelle {k}" for k in ("f1", "f2", "m1", "m2", "m3")]}), encoding="utf-8")
+            f.write_text(json.dumps({"date": "2026-12-30", "titres": ["titre réécrit depuis"] * 5, "ids": ["f1", "f2", "m1", "m2", "m3"]}), encoding="utf-8")
             self.assertEqual([t["id"] for _, t in r.nouvelles(items, "2026-12-30", f)], ["m1", "f2", "m3", "f1", "m2"])
             self.assertEqual(r.nouvelles(items, "2026-12-31", f), [])          # carrousel de la veille : pas de Reel
 

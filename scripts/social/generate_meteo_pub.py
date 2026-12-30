@@ -404,7 +404,7 @@ def fiche(c: dict, jour: str, images: int) -> dict:
     return {"date": jour, "images": images, "titre": nom,
             "texte": f"{en_tete(c)}\n\n{nom}\u00a0: {chiffres}.\n\n{REGLE}".strip(),
             "suite": liste_des_nouvelles(c, en_tete(c)),
-            "credit": credits(c), "titres": [t["titre"] for _, t in a_montrer(c)],
+            "credit": credits(c), "titres": [t["titre"] for _, t in a_montrer(c)], "ids": [t["id"] for _, t in a_montrer(c)],
             "precedentes": reseaux.nouvelles_meteo((dt.date.fromisoformat(jour) - dt.timedelta(days=reseaux.JOURS_MEMOIRE)).isoformat(), sauf=jour)}
 
 
