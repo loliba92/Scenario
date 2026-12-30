@@ -29,11 +29,11 @@ class Enrichir(unittest.TestCase):
         self.assertFalse(x.nom_seul("Donald Trump and Elon Musk in the Oval Office.jpg", "Donald Trump"))
 
     def test_photos_en_largeur_pour_les_plus_cites(self):
-        """Un portrait serré perd la tête dans un cadre large (30 décembre 2026) : trois photos larges pour une personne souvent citée."""
+        """Un portrait serré perd la tête dans un cadre large (30 décembre 2026) : plusieurs photos larges pour une personne souvent citée."""
         from unittest import mock
         sujet = {"photos": [{"fichier": "serre-1.jpg"}, {"fichier": "large-1.jpg"}]}
         with mock.patch.object(x.b, "tient_en_large", lambda f: "large" in f.name):
-            self.assertEqual(x.manque_de_larges(sujet, 3), 2)
+            self.assertEqual(x.manque_de_larges(sujet, 3), x.LARGES_VOULUES - 1)
             self.assertEqual(x.manque_de_larges(sujet, 1), 0)
 
     def test_le_fichier_ne_nomme_que_la_personne(self):

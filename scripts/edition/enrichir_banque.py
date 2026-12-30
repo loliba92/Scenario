@@ -54,10 +54,10 @@ MAX_PAR_SUJET, CITATIONS_NOUVEAU, LARGEUR_MIN, AGE_MAX_ANS = 8, 3, 700, 4
 PAUSE_VAINE, PAUSE_PAS_UNE_PERSONNE = 7, 30        # jours avant de rechercher à nouveau un nom qui n'a rien donné : les suivants ont leur tour
 MODELE_THEME = os.environ.get("OPENROUTER_MODEL_THEME", "google/gemini-3.7-flash")
 WIKIS = ("fr", "en")
-EXAMINEES_MAX = 120
-LARGES_VOULUES = 3         # photos où la tête tient entière dans un cadre large : le site n'emploie que celles-là (30 décembre 2026)
+EXAMINEES_MAX = 240
+LARGES_VOULUES = 4         # photos où la tête tient entière dans un cadre large : le site n'emploie que celles-là (30 décembre 2026)
 MOIS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
-CITATIONS_MOIS, MOIS_FOUILLES = 15, 5
+CITATIONS_MOIS, MOIS_FOUILLES = 15, 11
 # Des lieux à majuscules, pas une seconde personne : « President Donald Trump delivers remarks in the Oval Office ».
 LIEUX = re.compile(r"\b(White House|Oval Office|East Room|Rose Garden|South Lawn|North Lawn|West Wing|Air Force One|Joint Base Andrews|Mar-a-Lago|World Economic Forum|"
                    r"United Nations|United States|New York|State Dining Room|Roosevelt Room|Capitol Hill|Press Briefing Room|European Parliament|European Council)\b", re.I)
