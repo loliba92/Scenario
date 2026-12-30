@@ -895,22 +895,22 @@
   "2026-12-29": {
    "score": 34,
    "etiquette": "Inquiétant",
-   "nb": 78,
+   "nb": 76,
    "cote": "off",
    "facteurs": [
+    {
+     "id": "personne-ne-capitule-le-president-cubain-defie-donald-trump-",
+     "titre": "Le président cubain refuse de « s'agenouiller devant l'empire » après les frappes américaines",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 5
+    },
     {
      "id": "frappes-americaines-sur-cuba-donald-trump-veut-imposer-son-t",
      "titre": "Par crainte de tirs de missiles, les avions de ligne n'ont plus le droit de survoler Cuba",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 5
-    },
-    {
-     "id": "palestine-le-bilan-des-morts-a-gaza-atteint-les-75-000-perso",
-     "titre": "Le bilan des morts à Gaza atteint 75 000 personnes, selon les autorités locales",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 4
     },
     {
      "id": "cuba-ne-represente-aucune-menace-pour-aucun-pays-de-monde",
@@ -922,24 +922,24 @@
    ],
    "cotes": {
     "off": [
+     "Le président cubain refuse de « s'agenouiller devant l'empire » après les frappes américaines",
      "Par crainte de tirs de missiles, les avions de ligne n'ont plus le droit de survoler Cuba",
-     "Le bilan des morts à Gaza atteint 75 000 personnes, selon les autorités locales",
-     "Au moins 34 personnes ont été tuées dans l'attaque d'une église au Mozambique"
+     "Le bilan des morts à Gaza atteint 75 000 personnes, selon les autorités locales"
     ],
     "on": [
      "L'ambassadrice de Cuba affirme que son pays n'a aucun armement offensif après les frappes de Donald Trump",
-     "Le paracétamol fabriqué en France arrivera en pharmacie en juillet, sans coûter plus cher aux patients",
-     "Le Royaume-Uni refuse de soutenir les frappes américaines contre Cuba"
+     "La Grèce interdira les réseaux sociaux aux moins de 15 ans à partir du 1er janvier",
+     "Le paracétamol fabriqué en France arrivera en pharmacie en juillet, sans coûter plus cher aux patients"
     ]
    },
    "sur": 10,
-   "inquietent": 52,
-   "rassurent": 5,
+   "inquietent": 50,
+   "rassurent": 6,
    "temps": [
     8,
-    44,
-    21,
-    5,
+    42,
+    20,
+    6,
     0
    ],
    "variation": 8
@@ -947,7 +947,7 @@
   "2026-12-30": {
    "score": 32,
    "etiquette": "Inquiétant",
-   "nb": 89,
+   "nb": 87,
    "cote": "off",
    "facteurs": [
     {
@@ -976,23 +976,23 @@
     "off": [
      "La communauté internationale presse les États-Unis de ne plus attaquer Cuba",
      "Une frappe russe à Barvinkove fait au moins quatre morts",
-     "En Allemagne, un habitant est soupçonné de l'explosion qui a tué au moins huit personnes"
+     "Plus de 5 700 migrants sont morts en voulant gagner l'Espagne cette année, selon une association"
     ],
     "on": [
      "La Russie et l'Ukraine doivent échanger 1400 prisonniers de guerre les 30 et 31 décembre",
-     "Le paracétamol fabriqué en France arrivera en pharmacie en juillet, sans coûter plus cher aux patients",
-     "Après deux reports, l'Europe interdit le café et le cacao issus de la déforestation"
+     "La Grèce interdira les réseaux sociaux aux moins de 15 ans à partir du 1er janvier",
+     "Cancer du pancréas : un nouveau médicament pourrait être remboursé à 100 %"
     ]
    },
    "sur": 10,
-   "inquietent": 60,
-   "rassurent": 6,
+   "inquietent": 59,
+   "rassurent": 10,
    "temps": [
-    19,
-    41,
-    23,
-    6,
-    0
+    24,
+    35,
+    18,
+    9,
+    1
    ],
    "variation": -2
   }
