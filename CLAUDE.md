@@ -58,7 +58,7 @@ Toute modification visuelle se vérifie à l'écran avant de la livrer, pas seul
 - Nos décryptages : sur l'accueil, une carte comme les autres ; dans L'actualité, fond doré très clair, grande photo, chapeau, « Lire le décryptage ». Sur les deux pages, l'actualité la plus importante vient d'abord, puis le décryptage prend sa place selon son importance (`decryptage_publication.place`).
 
 ## Le style de Scénario sur les réseaux (30 décembre 2026)
-- « C'est notre stratégie d'avoir un vrai style » : toutes les images et les vidéos suivent `docs/charte-visuelle.md`, et prennent couleurs, polices et éléments dans `scripts/social/charte.py`, seul endroit où le style est écrit. Fond **blanc** (jamais crème ni sombre), grande photo bord à bord sans voile, bandeau « Scénario » au-dessus de la photo, comme la une d'un journal (rien ne couvre l'image), filet noir qui se remplit d'ocre, étiquette ocre, grand titre resserré.
+- « C'est notre stratégie d'avoir un vrai style » : toutes les images et les vidéos suivent `docs/charte-visuelle.md`, et prennent couleurs, polices et éléments dans `scripts/social/charte.py`, seul endroit où le style est écrit. Fond **blanc** (jamais crème ni sombre), grande photo bord à bord sans voile, filet noir qui se remplit d'ocre, étiquette ocre, grand titre resserré ; en bas, la date du jour à gauche et « Scénario » en grand à droite ; ni source ni crédit sur l'image (demande du propriétaire).
 - Le Reel du soir s'ouvre sur la nouvelle la plus forte, dans un téléphone qui s'agrandit ; jamais sur un ciel d'orage.
 
 ## Décryptages sur les réseaux (28 décembre 2026)

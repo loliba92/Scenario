@@ -157,10 +157,8 @@ class ContenuTest(unittest.TestCase):
         self.assertEqual(len(m.completer(divers + autres[:1])), 4)                  # la France garde ses quatre nouvelles
         self.assertNotIn("on", [x["sens"] for x in m.completer(divers + autres + [t("L'ONU appelle à la paix", sens="on")])])
 
-    def test_source_et_dossier_sur_l_image(self):
-        f = {"liens": [{"source": "Google News"}, {"source": "Channel NewsAsia (Singapour)"}], "medias": ["a", "b", "c"], "theme": "Ukraine et Russie"}
-        self.assertEqual(m.sources({"fiche": f}), "Source\u00a0: Channel NewsAsia et 2 autres médias")
-        self.assertEqual(m.sources({}), "")
+    def test_dossier_sur_l_image(self):
+        f = {"medias": ["a", "b", "c"], "theme": "Ukraine et Russie"}
         self.assertEqual(m.etiquette("Monde", {"titre": "L'ONU appelle à un cessez-le-feu", "fiche": f}), "Monde · Ukraine et Russie")
         self.assertEqual(m.etiquette("Monde", {"titre": "Trêve en Ukraine", "fiche": f}), "Monde")
 

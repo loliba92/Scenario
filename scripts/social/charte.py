@@ -5,11 +5,13 @@ Les règles sont expliquées dans docs/charte-visuelle.md. Images (generate_actu
 from __future__ import annotations
 
 import base64
+import datetime as dt
 import html
 import io
 import re
 from functools import lru_cache
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from typo_fr import fr
 
@@ -65,9 +67,16 @@ def foyer(image: Path | str, repere=None) -> tuple:
         return tuple((repere or (50, 40))[:2])
 
 
-def bandeau(gauche: str = "", droite: str = "lesscenarios.fr") -> str:
-    """Le nom du journal en tête, au-dessus de la photo : jamais dessus (propriétaire, 30 décembre 2026 : « ça cache les images »)."""
-    return f'<div class="une"><span>{e(gauche[:1].upper() + gauche[1:])}</span><strong>Scéna<b>rio</b></strong><span>{e(droite)}</span></div>'
+def date_du_jour() -> str:
+    quand = dt.datetime.now(ZoneInfo("Europe/Paris"))
+    mois = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
+    return f'{"lundi mardi mercredi jeudi vendredi samedi dimanche".split()[quand.weekday()]} {"1er" if quand.day == 1 else quand.day} {mois[quand.month - 1]}'
+
+
+def signature(jour: str = "", suivant: bool = False) -> str:
+    """Le bas de l'image : la date du jour, et « Scénario » en grand à droite. Ni source ni crédit (propriétaire, 30 décembre 2026)."""
+    jour = jour or date_du_jour()
+    return f'<div class="pied"><span>{e(jour[:1].upper() + jour[1:])}</span><strong>Scéna<b>rio</b></strong>{FLECHE if suivant else ""}</div>'
 
 
 def temps(rang: int) -> str:
@@ -83,31 +92,30 @@ def etiquette(texte: str, suite: str = "") -> str:
 
 BASE = f""":root{{--papier:{PAPIER};--encre:{ENCRE};--gris:{GRIS};--fin:{FILET};--ocre:{OCRE};--trait:{TRAIT}}}
 *{{box-sizing:border-box;margin:0;padding:0}}body{{overflow:hidden;position:relative;background:var(--papier);color:var(--encre);font-family:Archivo,sans-serif}}
-.nb{{white-space:nowrap}}.photo img{{position:absolute;max-width:none}}.une{{flex:none;height:128px;padding:0 64px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font:600 27px Archivo;color:var(--gris);white-space:nowrap}}
-.une strong{{font:700 68px/1 Fraunces;color:var(--encre)}}.une b{{color:var(--ocre)}}.une span:last-child{{text-align:right}}
+.nb{{white-space:nowrap}}.photo img{{position:absolute;max-width:none}}.photo{{position:relative;flex:1 1 0;min-height:0;overflow:hidden}}.corps{{flex:none;padding:32px 64px 0;display:flex;flex-direction:column;gap:18px}}
+.pied{{flex:none;margin:26px 64px 0;height:126px;border-top:2px solid var(--fin);display:flex;align-items:center;gap:28px;font:600 32px Archivo;color:var(--gris);white-space:nowrap}}
+.pied strong{{margin-left:auto;font:700 80px/1 Fraunces;color:var(--encre);padding-bottom:8px}}.pied b{{color:var(--ocre)}}.fl{{width:72px;height:72px;border-radius:50%;background:var(--trait);display:grid;place-items:center}}
 .fil{{position:relative;flex:none;height:10px;background:var(--encre)}}.fil i{{position:absolute;left:0;top:0;bottom:0;background:var(--trait)}}
 .tag{{display:flex;align-items:center;gap:32px;font:700 38px/1.2 Archivo;color:var(--ocre)}}.tps{{display:flex;align-items:center;gap:12px;font-weight:600;color:var(--gris)}}
 svg{{flex:none}}.tps svg{{width:58px;height:58px;color:var(--encre)}}
 h1{{font:800 98px/1.01 Archivo;font-stretch:78%;letter-spacing:-1px;word-spacing:.05em;text-wrap:balance}}.res{{font:450 42px/1.34 Archivo;color:#2f2f2f;text-wrap:pretty}}"""
 
-IMAGE = """body{width:1080px;height:1350px;display:flex;flex-direction:column}.photo{position:relative;flex:1 1 0;min-height:0;overflow:hidden}
-.corps{flex:none;padding:32px 64px 0;display:flex;flex-direction:column;gap:18px}.pied{flex:none;margin:28px 64px 0;height:92px;border-top:2px solid var(--fin);display:flex;align-items:center;justify-content:space-between;font:500 28px Archivo;color:var(--gris)}
-.pied .fl{width:68px;height:68px;border-radius:50%;background:var(--trait);display:grid;place-items:center}.marge{flex:none;height:64px}
+IMAGE = """body{width:1080px;height:1350px;display:flex;flex-direction:column}
 .rep{font:800 176px/1 Archivo;font-stretch:78%;letter-spacing:-5px;color:var(--ocre)}.court h1{font-size:72px}
 .fait{display:block;padding:18px 0;border-top:2px solid var(--fin)}.fait:first-child{border-top:0;padding-top:4px}.fait:last-child{padding-bottom:0}
 .deces .photo img{filter:grayscale(1) contrast(1.06)}
-.sans .corps{flex:1}
+.sans .corps{flex:1;padding-top:44px}.sans>.fil{margin-top:0}
 .notes{display:flex;border-top:2px solid var(--fin);margin-top:6px}.notes div{flex:1;display:flex;align-items:center;gap:16px;padding-top:20px;font:600 38px Archivo}.notes div+div{border-left:2px solid var(--fin);padding-left:32px}
 .notes strong{font:800 88px/1 Archivo;font-stretch:78%}.notes small{font:600 34px Archivo;color:var(--gris)}.notes svg{width:74px;height:74px}"""
 
 FLECHE = '<span class="fl"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>'
 
 # Le texte se resserre tant que la photo n'a pas sa hauteur minimale ; puis la photo se cale sur le visage ou le sujet, jamais au hasard.
-AJUSTER = """() => { const q = s => document.querySelector(s), p = q('.photo'), t = [['h1', 60], ['.res', 39]].map(([s, m]) => [q(s), m]).filter(x => x[0]);
-  const taille = x => parseFloat(getComputedStyle(x).fontSize);
-  if (p) { const i = q('.photo img'), [, , tete, menton] = i.dataset.foyer.split(',').map(v => v / 100);
+AJUSTER = """() => { const taille = x => parseFloat(getComputedStyle(x).fontSize);
+  document.querySelectorAll('.photo').forEach(p => { const q = s => p.parentElement.querySelector(s), t = [['h1', 60], ['h3', 70], ['.res', 39]].map(([s, m]) => [q(s), m]).filter(x => x[0]);
+    const i = q('.photo img'), [, , tete, menton] = i.dataset.foyer.split(',').map(v => v / 100);
     const portrait = tete === undefined ? 0 : (menton - tete) * i.naturalHeight * p.offsetWidth / i.naturalWidth + 16;      // un gros plan demande plus de hauteur, pour garder la tête entière
-    const mini = Math.max(+p.dataset.mini, Math.min(portrait, 720)); for (let k = 0; k < 60 && p.offsetHeight < mini; k++) t.forEach(([x, m]) => { if (taille(x) > m) x.style.fontSize = taille(x) - 1 + 'px'; }); }
+    const mini = Math.max(+p.dataset.mini, Math.min(portrait, 720)); for (let k = 0; k < 60 && p.offsetHeight < mini; k++) t.forEach(([x, m]) => { if (taille(x) > m) x.style.fontSize = taille(x) - 1 + 'px'; }); });
   document.querySelectorAll('.photo img').forEach(i => { if (!i.naturalWidth) return; const p = i.closest('.photo');
     const [x, y, tete, menton] = i.dataset.foyer.split(',').map(v => v / 100), L = p.offsetWidth, H = p.offsetHeight, w = i.naturalWidth, h = i.naturalHeight, k0 = Math.max(L / w, H / h);
     const k = Math.max(k0, Math.min(k0 * 1.3, .4 * H / (Math.max(1 - y, .01) * h))), cale = (v, n, cadre) => Math.min(0, Math.max(cadre - n * k, v));      // un sujet tout en bas : on agrandit un peu pour le remonter
@@ -117,12 +125,12 @@ AJUSTER = """() => { const q = s => document.querySelector(s), p = q('.photo'), 
 
 
 def image(*, photo: str = "", foyer: tuple = (50, 40), rubrique: str = "", tag: str = "", suite_tag: str = "", titre_html: str = "", resume_html: str = "", reponse: str = "", apres: str = "",
-          pied: str = "", suivant: bool = False, avancement: float = 0, mini: int = 520, classe: str = "") -> str:
-    """Une image 1080 x 1350 : le bandeau « Scénario », la photo bord à bord, le filet noir, puis l'étiquette, le titre, le texte et le pied.
+          jour: str = "", suivant: bool = False, avancement: float = 0, mini: int = 520, classe: str = "") -> str:
+    """Une image 1080 x 1350 : la photo bord à bord, le filet noir, l'étiquette, le titre, le texte, puis la date et « Scénario » en bas.
     La photo prend toute la place que le texte laisse : jamais de vide. `avancement` : la part du carrousel déjà vue, en ocre sur le filet."""
     haut = f'<div class="photo" data-mini="{mini}"><img src="{photo}" data-foyer="{",".join(map(str, foyer))}"></div>' if photo else ""
-    corps = (etiquette(tag, suite_tag) + (f"<h1>{titre_html}</h1>" if titre_html else "") + (f'<p class="rep">{e(reponse)}</p>' if reponse else "")
+    corps = (etiquette(tag, (f'<span class="tps">{e(rubrique)}</span>' if rubrique else "") + suite_tag) + (f"<h1>{titre_html}</h1>" if titre_html else "") + (f'<p class="rep">{e(reponse)}</p>' if reponse else "")
              + (f'<div class="res">{resume_html}</div>' if resume_html else "") + apres)
-    return (f'<!doctype html><meta charset="utf-8"><style>{polices()}{BASE}{IMAGE}</style><body class="{classe}{"" if photo else " sans"}">{bandeau(rubrique)}{haut}'
+    return (f'<!doctype html><meta charset="utf-8"><style>{polices()}{BASE}{IMAGE}</style><body class="{classe}{"" if photo else " sans"}">{haut}'
             f'<div class="fil"><i style="width:{avancement * 100:.1f}%"></i></div><div class="corps">{corps}</div>'
-            + (f'<div class="pied"><span>{e(pied)}</span>{FLECHE if suivant else ""}</div>' if pied or suivant else '<div class="marge"></div>') + "</body>")
+            f'{signature(jour, suivant)}</body>')
