@@ -28,11 +28,11 @@ SIGLES_CONNUS = {"ONU", "IA", "OTAN", "SNCF", "RATP", "CNIL", "INSEE", "SMIC", "
 REDIGER = """Tu tiens une page d'actualité lue par un public français non spécialiste. Sous chaque fiche ci-dessous, plusieurs articles ont été réunis. Lis-les TOUS : aucun n'est supposé identique aux autres.
 
 Renvoie un JSON, un élément par fiche, l'id recopié à l'identique : {{"items": [{{"id": "...", "resume": "...", "faits": ["...", "..."]}}]}}
-- resume : le résumé actuel, recopié MOT POUR MOT, sauf si un article le contredit, le nuance (accusation contestée, doute, démenti) ou le dépasse (bilan, décision plus récents). Seulement dans ce cas, réécris-le : deux phrases courtes, 240 caractères au plus EN TOUT, qui gardent ses faits utiles et ajoutent la nuance, sans répéter le titre.
-- faits : de 0 à 3 faits importants que ni le titre ni le resume ne disent, une phrase simple de 130 caractères au plus chacun. Par ordre de priorité : 1. un désaccord ou un doute sur ce que dit le titre ; 2. une conséquence concrète pour les gens ; 3. un chiffre ; 4. une réaction importante. Chaque fait porte sur l'événement du titre et apprend quelque chose de précis au lecteur. Pas de remplissage : liste vide si les articles n'ajoutent rien.
+- resume : le résumé actuel, recopié MOT POUR MOT, sauf si un article le contredit, le nuance (accusation contestée, doute, démenti) ou le dépasse (bilan, décision plus récents), ou s'il se trompe de date ou d'ordre des événements. Seulement dans ce cas, réécris-le : deux phrases courtes, 240 caractères au plus EN TOUT, qui gardent ses faits utiles et ajoutent la nuance, sans répéter le titre.
+- faits : de 0 à 3 faits importants que ni le titre ni le resume ne disent, une phrase simple de 130 caractères au plus chacun. Par ordre de priorité : 1. un désaccord ou un doute sur ce que dit le titre ; 2. une conséquence concrète pour les gens ; 3. un chiffre ; 4. une réaction importante. Chaque fait porte sur l'événement précis du titre (titre sur des arrestations : pas les réactions d'autres pays à la guerre) et apprend quelque chose de précis au lecteur. Pas de remplissage : liste vide si les articles n'ajoutent rien.
 Règles :
 - Uniquement ce que disent les articles. Une affirmation garde son auteur (« selon des experts », « selon l'ONU »). N'écris jamais « selon un article », « selon plusieurs médias » ni un numéro d'article, et ne parle jamais des articles eux-mêmes.
-- Deux chiffres différents pour la même chose : garde celui de l'article le plus récent.
+- Deux chiffres ou deux dates différents pour la même chose : s'il s'agit d'un bilan qui évolue, garde le plus récent ; sinon les articles se contredisent, laisse ce fait de côté.
 - Ignore un article qui raconte un autre événement que celui du titre.
 - Chaque fait se comprend seul. La fonction d'une personne (ministre, président…) n'est écrite que si un article la donne noir sur blanc, jamais de mémoire : dans le doute, le nom seul ; un nom peu connu sans fonction donnée : laisse le fait de côté. Ni sigle ni jargon. Écris « américain », jamais « états-unien ».
 
@@ -42,8 +42,8 @@ FICHES :
 
 {fiches}"""
 
-VERIFIER = """Contrôle ces phrases numérotées avec les articles. Elles sont affichées sous le titre « {titre} ». Une phrase est FAUSSE si un nom, un chiffre, un lieu, une date, un auteur, la fonction d'une personne (ministre de quoi, président de quoi) ou une affirmation n'est dans aucun article, ou est démenti par un article plus récent.  N'utilise pas ce que tu sais par ailleurs : seuls les articles comptent. Un résumé fidèle ou une traduction n'est pas faux.
-Renvoie un JSON : {{"controle": [{{"numero": 1, "juste": true, "utile": true}}]}}, une ligne par phrase. utile vaut false si la phrase raconte une autre affaire que celle du titre (même pays ou mêmes personnes ne suffit pas), répète le titre ou une autre phrase, ou n'apprend rien de précis au lecteur (« l'affaire intrigue », « des divergences sont apparues »).
+VERIFIER = """Contrôle ces phrases numérotées avec les articles. Elles sont affichées sous le titre « {titre} ». Une phrase est FAUSSE si un nom, un chiffre, un lieu, une date, un auteur, la fonction d'une personne (ministre de quoi, président de quoi) ou une affirmation n'est dans aucun article, ou est démenti par un article plus récent, ou si les articles donnent des dates ou des chiffres différents pour ce même fait (hors bilan qui évolue). N'utilise pas ce que tu sais par ailleurs : seuls les articles comptent. Un résumé fidèle ou une traduction n'est pas faux.
+Renvoie un JSON : {{"controle": [{{"numero": 1, "juste": true, "utile": true}}]}}, une ligne par phrase. utile vaut false si la phrase raconte une autre affaire que celle du titre (même pays ou mêmes personnes ne suffit pas ; titre sur des arrestations : les réactions d'autres pays à la guerre sont une autre affaire), répète le titre ou une autre phrase, ou n'apprend rien de précis au lecteur (« l'affaire intrigue », « des divergences sont apparues »).
 
 PHRASES :
 {phrases}

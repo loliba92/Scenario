@@ -69,6 +69,14 @@ class PhotosSiteTest(unittest.TestCase):
         self.passer(f, mock.Mock(side_effect=AssertionError), etat=etat)
         self.assertEqual(f[0]["image"], "https://autre.fr/bonne.jpg")
 
+    def test_un_ancien_choix_refuse_depuis_ne_revient_pas(self):
+        """Le chancelier allemand restait au-dessus d'une manifestation à Cuba : refusé, puis repris dans les anciens choix (30 décembre 2026)."""
+        url = "https://m.fr/ailleurs.jpg"
+        f = [fiche("a", url)]
+        etat = {"texte": {url: False}, "accord": {"a " + url: False}, "choix": {"a": {"image": url, "image_source": "M", "titre": f[0]["titre"]}}}
+        self.passer(f, lambda u: False, etat=etat, lire=lambda u: "")
+        self.assertNotEqual(f[0].get("image"), url)
+
     def test_un_portrait_trop_serre_ne_va_pas_dans_un_cadre_large(self):
         import banque_photos
         self.assertFalse(banque_photos.tient_en_large(banque_photos.DOSSIER / "sheikh-hasina-1.jpg"))

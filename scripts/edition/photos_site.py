@@ -93,6 +93,8 @@ def controler(donnees: dict, voir=regarder, lire=None, chemin: Path = ETAT, choi
         if url.startswith(SITE) or url and not refusee(it, url):
             continue
         c = choix.get(it["id"])
+        if c and c["image"] and not c["image"].startswith(SITE) and refusee(it, c["image"]):
+            c = None                                     # refusée depuis (le titre a changé, ou le contrôle est plus exigeant) : un autre choix
         if not c or not c["image"] and c.get("titre") != (it.get("titre_fr") or it["titre"]):
             c = {"image": "", "image_source": "", "titre": it.get("titre_fr") or it["titre"]}
             if libre := choisir(c["titre"], exclues=prises, large=True):

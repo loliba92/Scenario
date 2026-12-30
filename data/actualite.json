@@ -7099,8 +7099,7 @@
     "theme_origine": "modele",
     "points": [
      "Ce règlement de comptes a aussi fait un blessé, selon le procureur de Grasse.",
-     "Dans les années 1990, Joseph Menconi représentait la nouvelle génération de la Brise de mer, un groupe criminel corse.",
-     "Il était notamment connu pour des attaques de fourgons blindés aux côtés du braqueur Antonio Ferrara."
+     "Dans les années 1990, Joseph Menconi représentait la nouvelle génération de la Brise de mer, un groupe criminel corse."
     ],
     "reunis": "ed5896207119",
     "titre_court": "Joseph Menconi, figure du banditisme corse, abattu à Cannes",
@@ -7171,13 +7170,13 @@
     "importance": "normale",
     "une": false,
     "titre_fr": "Le président du BHV sera jugé en 2027 pour travail dissimulé",
-    "en_clair": "Karl-Stéphane Cottendin est soupçonné d'avoir employé plusieurs salariés sans déclaration préalable à l'embauche. Le parquet de Paris annonce son procès le 20 septembre 2027, deux jours après la fermeture définitive du BHV.",
+    "en_clair": "Karl-Stéphane Cottendin est soupçonné d'avoir employé plusieurs salariés sans déclaration préalable à l'embauche. Son procès est fixé au 20 septembre 2027, selon le parquet de Paris.",
     "titre_court": "Le président du BHV sera jugé pour travail dissimulé",
     "titre_relu": "e026a9018c",
     "zone": "france",
     "classe": 1,
     "classe_titre": "36cc9cf447",
-    "coherence": "e5c1d3184232",
+    "coherence": "083d6dc1077b",
     "climat": {
      "sens": "off",
      "facteur": "avis du modèle",
@@ -9182,7 +9181,7 @@
     "importance": "normale",
     "une": false,
     "titre_fr": "Au moins sept opposants arrêtés à Cuba après les frappes américaines, selon des ONG",
-    "en_clair": null,
+    "en_clair": "L'historien Manuel Cuesta Morua, figure de l'opposition, a été arrêté chez lui par la sécurité d'État, près de La Havane.",
     "titre_relu": "922e8e70d3",
     "ancien_relu": "Après les bombardements américains à Cuba, le chef de l'ONU ",
     "zone": "international",
@@ -9199,11 +9198,7 @@
     "theme_origine": "modele",
     "coherence": "d0b2a55c23f3",
     "titre_court": "Des ONG dénoncent l'arrestation d'opposants à Cuba",
-    "points": [
-     "La Russie a accusé les États-Unis d'imposer leurs « diktats néocoloniaux » à Cuba.",
-     "La Chine a demandé aux États-Unis de « cesser immédiatement » leurs opérations militaires.",
-     "Le président français Emmanuel Macron a appelé à la retenue, une réaction jugée insuffisante par des députés de gauche."
-    ],
+    "points": [],
     "reunis": "d865f8b93f23",
     "climat_ia": true,
     "incoherent": "Le titre parle de l'arrestation d'opposants à Cuba après les frappes américaines, mais le résumé mentionne l'arrestation de Manuel Cuesta et l'appel de l'ONU, tandis que les articles proposés traitent"
@@ -11688,9 +11683,7 @@
     "theme": "",
     "theme_origine": "modele",
     "coherence": "4faf512eb7e8",
-    "points": [
-     "L'opération Thunder 2026 s'est déroulée du 14 septembre au 14 octobre, selon l'Organisation mondiale des douanes et Interpol."
-    ],
+    "points": [],
     "reunis": "ea7666d99d4a",
     "climat_ia": true,
     "climat": {
@@ -13192,9 +13185,7 @@
      "importance": 28
     },
     "ancien_relu": "Des milliers de Cubains manifestent à La Havane contre les b",
-    "climat_ia": true,
-    "image": "https://www.franceinfo.fr/pictures/Qv_GSLh7vYegzA-fhX8QGSVJ03A/0x260:4998x3071/1500x843/2026/12/29/6b3384156bb8d793305428.jpg",
-    "image_source": "France Info"
+    "climat_ia": true
    },
    {
     "id": "palestine-le-bilan-des-morts-a-gaza-atteint-les-75-000-perso",
@@ -16162,7 +16153,6 @@
     "titre_a_revoir": "Le titre qualifie l'homme de \"baron présumé de la drogue\" et le titre court de \"trafiquant présumé\", mais les sources ne le présentent pas comme présumé : il est condamné à 12 ans de prison pour trafi",
     "points": [
      "Il est soupçonné d'être l'un des plus gros trafiquants de drogue de France.",
-     "Sa libération sous bracelet électronique a eu lieu neuf jours avant sa disparition.",
      "Il a été condamné pour trafic de stupéfiants en récidive."
     ],
     "reunis": "240f425649c0",
@@ -57107,8 +57097,6 @@
      "raison": "fait"
     },
     "note": 1,
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/2318/live/1409ac80-0062-11f2-857b-116d6e26972c.jpg",
-    "image_source": "BBC News",
     "importance": "normale",
     "une": false,
     "domaine_revu": true,
@@ -57135,7 +57123,9 @@
      "https://www.stuff.co.nz/world-news/361074806/uk-royals-will-attend-christmas-service-king-charles"
     ],
     "titre_court": "Le roi Charles III assiste à l'office de Noël à Sandringham",
-    "climat_ia": true
+    "climat_ia": true,
+    "image": "https://cassette.sphdigital.com.sg/image/straitstimes/a498e3c0bfe1655a0287ecbf4f236c9fcef124b9ef9604db6c70b23eb0b13408?t=og",
+    "image_source": "Straits Times"
    },
    {
     "id": "un-chief-choose-peace-as-millions-face-war-this-holiday-seas",
