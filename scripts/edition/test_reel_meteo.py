@@ -8,9 +8,10 @@ import generate_meteo_reel as r  # noqa: E402
 
 class ReelTest(unittest.TestCase):
     def test_vingt_secondes_et_le_temps_de_lire(self):
-        t = r.reperes(6)
+        t = r.reperes(r.CARTES)
         self.assertLess(t[-1], 22)
-        self.assertGreater(t[1], 3.5)          # la première reste plus longtemps : elle est d'abord dans le téléphone
+        self.assertGreater(t[1], 3.5)          # le temps de lire, dès la première
+        self.assertTrue(all(abs(x / r.TEMPS / 8 - round(x / r.TEMPS / 8)) < .01 for x in t[:-1]))      # chaque image change sur un « boum » du morceau
         self.assertTrue(all(b - a > 2.7 for a, b in zip(t[:-2], t[1:-1])))
         self.assertLessEqual(t[-1], r.MORCEAU * r.TEMPS)          # la musique couvre toute la vidéo
 
@@ -38,7 +39,7 @@ class ReelTest(unittest.TestCase):
                         {"nom": "Monde", "titres": [n("a", "off"), n("c", "on"), n("d", "on")]}, {"nom": "Sciences", "titres": [n("s", "off")]}]}
         items = {k: {"note": 4 if k in "acds" else 2} for k in "fghacds"}
         noms = [x["nom"] for x, _ in r.choisir(c, items)]
-        self.assertEqual((noms.count("France"), noms.count("Monde"), len(noms)), (2, 3, 6))
+        self.assertEqual((noms.count("France"), noms.count("Monde"), len(noms)), (2, 2, 5))
         sans_photo = {"f", "a"}
         trouver = lambda cartes: [xt for xt in cartes if xt[1]["id"] not in sans_photo]
         self.assertEqual([t["id"] for _, t in r.illustrees(c, items, trouver)], ["c", "d", "g", "h", "s"])      # la photo de f refusée : g et h

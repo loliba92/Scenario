@@ -59,7 +59,8 @@ Toute modification visuelle se vérifie à l'écran avant de la livrer, pas seul
 
 ## Le style de Scénario sur les réseaux (30 décembre 2026)
 - « C'est notre stratégie d'avoir un vrai style » : toutes les images et les vidéos suivent `docs/charte-visuelle.md`, et prennent couleurs, polices et éléments dans `scripts/social/charte.py`, seul endroit où le style est écrit. Fond **blanc** (jamais crème ni sombre), grande photo bord à bord sans voile, filet noir qui se remplit d'ocre, étiquette ocre, grand titre resserré ; en bas, la date du jour à gauche et « Scénario » en grand à droite ; ni source ni crédit sur l'image (demande du propriétaire).
-- Le Reel du soir s'ouvre sur la nouvelle la plus forte, dans un téléphone qui s'agrandit ; jamais sur un ciel d'orage.
+- Le Reel du soir s'ouvre sur la nouvelle la plus forte, dans un téléphone qui s'agrandit ; jamais sur un ciel d'orage. Cinq nouvelles, une par phrase musicale : la musique part de son vrai début et chaque « boum » tombe sur un changement d'image (`bande_son`, demande du propriétaire, 30 décembre 2026).
+- Pied discret (date et « Scénario » en taille moyenne), sous-titre bien lisible : 46 px au moins sur les images, 54 dans la vidéo.
 
 ## Décryptages sur les réseaux (28 décembre 2026)
 - Chaque décryptage part sur Instagram, Facebook et Threads (Buffer) en carrousel : une couverture, puis 3 ou 4 cartes explicatives sur fond clair (photo nette en haut, texte noir), une petite flèche en bas à droite sauf sur la dernière. Les phrases sont recopiées mot pour mot de l'article (`decryptage.cartes`), jamais réécrites. Moins de trois cartes valables : la couverture seule.

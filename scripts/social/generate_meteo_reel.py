@@ -30,8 +30,8 @@ from typo_fr import fr  # noqa: E402
 
 FPS = 30
 TEMPS = 60 / 128                  # un battement de la musique, en secondes
-MUSIQUE = ROOT / "assets" / "social" / "musique-reel.mp3"      # 62 battements : six cartes. Morceau choisi par le propriétaire (29 décembre 2026)
-OUVERTURE, CARTE, FIN, MORCEAU = 8, 6, 8, 62    # en battements : la première nouvelle (3,8 s, dans le téléphone puis en grand), les suivantes (2,8 s), la fin et le morceau entier
+MUSIQUE = ROOT / "assets" / "social" / "musique-reel.mp3"      # morceau choisi par le propriétaire (29 décembre 2026)
+PHRASE, FIN, MORCEAU = 8, 6, 62    # en battements : une nouvelle par phrase musicale (3,75 s), car les « boums » du morceau tombent tous les huit temps ; puis l'accord final
 
 
 def titre(t: dict, it: dict) -> str:
@@ -40,7 +40,7 @@ def titre(t: dict, it: dict) -> str:
     return t["titre"] + (m.group(0) if m and "selon" not in t["titre"] else "")
 
 
-CARTES = 6
+CARTES = 5
 
 
 def choisir(c: dict, items: dict) -> list[tuple[dict, dict]]:
@@ -105,14 +105,14 @@ def carte(x: dict, t: dict, it: dict, jour: str = "") -> str:
     """Une nouvelle, présentée comme sur le site : la photo, l'étiquette ocre, le temps qu'il fait, le titre, puis la date et « Scénario » en bas."""
     rang = g.rang_du_temps(climat.note_montree(it, t["sens"]) * 10)          # le temps de CETTE nouvelle, avec le mot de la légende
     tt = titre(t, it)
-    return (f'<section><div class="w"><div class="photo" data-mini="800"><div class="ph"><img src="{t["photo"]}" data-foyer="{",".join(map(str, charte.foyer(t["photo"])))}"></div></div><div class="fil"><i></i></div>'
+    return (f'<section><div class="w"><div class="photo" data-mini="740" data-res="54"><div class="ph"><img src="{t["photo"]}" data-foyer="{",".join(map(str, charte.foyer(t["photo"])))}"></div></div><div class="fil"><i></i></div>'
             f'<div class="corps"><p class="tag a"><b>{charte.e(reseaux.a.nom_domaine(it))}</b>{charte.temps(rang)}</p>'
             f'<h3 class="a2">{charte.titre(tt)}</h3><p class="res a3">{charte.titre(charte.resume(it.get("en_clair") or ""))}</p></div>{charte.signature(jour)}</div></section>')
 
 
 # Les couleurs, les polices et les éléments communs viennent de charte.py (le style de Scénario, docs/charte-visuelle.md) ; ici, seulement la place de chaque chose.
 STYLE = charte.BASE + """body{width:1080px;height:1920px}section{position:absolute;inset:0;overflow:hidden;background:var(--papier)}.w{position:absolute;left:0;right:0;top:0;height:1920px;display:flex;flex-direction:column}
-.ph{position:absolute;inset:0;transform-origin:50% 38%}.fil{height:12px}.corps{padding:36px 72px 0;gap:22px}.tag{font-size:40px}.tps svg{width:62px;height:62px}.res{font-size:44px}.pied{margin:34px 0 0;padding:0 72px 180px;height:340px;border:0;background:var(--encre);color:#fff;font-size:36px}.pied strong{font-size:104px;color:#fff}.pied b{color:#e0a040}
+.ph{position:absolute;inset:0;transform-origin:50% 38%}.fil{height:12px}.corps{padding:36px 72px 0;gap:22px}.tag{font-size:40px}.tps svg{width:62px;height:62px}.res{font-size:58px}.pied{margin:34px 0 0;padding:0 72px 130px;height:226px;border:0;background:var(--encre);color:#fff;font-size:32px}.pied strong{font-size:64px;color:#fff}.pied b{color:#e0a040}
 h3{font:800 112px/1 Archivo;font-stretch:78%;letter-spacing:-1px;word-spacing:.05em;text-wrap:balance}
 #ouv{position:absolute;left:72px;top:222px}#ouv p{font:700 38px Archivo;color:var(--ocre)}h1{font-size:132px;line-height:1;font-stretch:76%;letter-spacing:-2px;margin-top:10px;white-space:nowrap}
 #doigt{position:absolute;left:560px;top:1500px;width:0;height:0}#doigt::after{content:"";position:absolute;inset:-46px;width:92px;height:92px;border-radius:50%;background:rgba(184,120,26,.34);border:5px solid var(--trait)}
@@ -123,18 +123,19 @@ h3{font:800 112px/1 Archivo;font-stretch:78%;letter-spacing:-1px;word-spacing:.0
 # Le téléphone montre la première nouvelle, un doigt le touche, il s'agrandit jusqu'à remplir l'écran ; ensuite, une nouvelle par page.
 SCRIPT = """const S=[...document.querySelectorAll('section')],Q=x=>document.getElementById(x);
 const z=x=>Math.max(0,Math.min(1,x)),o=x=>1-Math.pow(1-z(x),3),boum=x=>{x=z(x)-1;return 1+5*x*x*x+4*x*x};      // dépasse la taille finale, puis revient : l'image saute vers nous
-function E(s,q,t,d){s.querySelectorAll(q).forEach(e=>{const p=o((t-d)/.35);e.style.opacity=p;e.style.transform=`translateY(${(1-p)*36}px)`})}
-function R(t){const n=T.length-1,u0=boum((t-B*2)/(B*1.2)),k=.74+.26*u0,t1=(t/B)%2,coup=Math.pow(1-(t/B)%1,2.5)*(t1<1?.1:.045);
-Q('ouv').style.opacity=1-z(u0*2.5);const d=(t-B*.8)/(B*1.5);Q('doigt').style.opacity=Math.max(0,Math.sin(Math.PI*z(d)));Q('doigt').style.transform=`scale(${.7+.7*o(d)})`;
+function E(s,q,t,d){s.querySelectorAll(q).forEach(e=>{const p=o((t-d)/.18);e.style.opacity=p;e.style.transform=`translateY(${(1-p)*60}px)`})}
+function R(t){const n=T.length-1,u0=boum((t-B*4)/(B*1.1)),k=.74+.26*u0,b=t/B+1e-6,coup=b>T[n]/B-6?0:Math.pow(Math.max(0,1-(b%4)/1.3),2.5)*(b%8<4||b<8?.16:.08);
+Q('ouv').style.opacity=1-z(u0*2.5);const d=(t-B*2.6)/(B*1.5);Q('doigt').style.opacity=Math.max(0,Math.sin(Math.PI*z(d)));Q('doigt').style.transform=`scale(${.7+.7*o(d)})`;
 S.forEach((s,i)=>{const u=t-T[i];s.style.visibility=u<-1e-6||t>T[i+1]+.3?'hidden':'visible';if(u<-1e-6)return;
-if(i)s.style.transform=`translateX(${(1-o(u/.3))*1080}px)`;else{s.style.transformOrigin='0 0';s.style.transform=`translate(${(1-u0)*140.4}px,${(1-u0)*566}px) scale(${k})`;s.style.borderRadius=Math.max(0,1-u0)*70+'px';s.style.boxShadow=`0 0 0 ${15*Math.max(0,1-u0)}px #121212,0 40px 90px rgba(0,0,0,${.35*Math.max(0,1-u0)})`}
-s.querySelectorAll('.ph').forEach(e=>{e.style.transform=`scale(${1.02+u*.018+coup+(i?.22*(1-o(u/.45)):0)})`});s.querySelectorAll('.fil i').forEach(e=>{e.style.width=100*t/T[n]+'%'});const w=i?u:9;E(s,'.a',w,.05);E(s,'.a2',w,.16);E(s,'.a3',w,.3)})}"""
+if(i)s.style.transform=`translateX(${(1-o(u/.16))*1080}px)`;else{s.style.transformOrigin='0 0';s.style.transform=`translate(${u0>1?(1-k)*540:(1-u0)*140.4}px,${u0>1?(1-k)*960:(1-u0)*566}px) scale(${k})`;s.style.borderRadius=Math.max(0,1-u0)*70+'px';s.style.boxShadow=`0 0 0 ${15*Math.max(0,1-u0)}px #121212,0 40px 90px rgba(0,0,0,${.35*Math.max(0,1-u0)})`}
+s.querySelectorAll('.ph').forEach(e=>{e.style.transform=`scale(${1.02+u*.018+coup})`});s.querySelectorAll('.fil i').forEach(e=>{e.style.width=100*t/T[n]+'%'});const w=i?u:9;      // le texte arrive avec le boum
+E(s,'.a',w,-.04);E(s,'.a2',w,-.02);E(s,'.a3',w,.06)})}"""
 
 
 def reperes(n_cartes: int) -> list[float]:
     """Le début de chaque écran, en secondes, puis la fin de la vidéo."""
     t = [0.0]
-    for battements in [OUVERTURE] + [CARTE] * (n_cartes - 1) + [FIN]:
+    for battements in [PHRASE] * n_cartes + [FIN]:
         t.append(round(t[-1] + battements * TEMPS, 2))
     return t
 
@@ -157,6 +158,30 @@ def texte(c: dict, cartes: list, items: dict) -> str:
     sources = ", ".join(dict.fromkeys(t["source"] for _, t in cartes))
     return fr(f"La météo de l'actu, {c['jour']} : {zones['Monde']['g']}/10 dans le monde, {zones['France']['g']}/10 en France\n\n"
                 f"{c['raison']}\n\n{g.REGLE}\n\n{lignes}\n\nPhotos : {sources}").replace("'", "’")
+
+
+def bande_son(n_cartes: int, sortie: Path) -> None:
+    """Le morceau depuis son début, puis son accord final sur le dernier écran ; et son propre « boum » (celui du huitième temps, isolé)
+    à chaque changement d'image, plus léger au milieu d'une nouvelle (propriétaire, 30 décembre 2026 : « les boums synchro avec les images »)."""
+    import numpy as np
+    lire = ["ffmpeg", "-loglevel", "error", "-i", str(MUSIQUE)]
+    brut = lambda *filtre: np.frombuffer(subprocess.run(lire + [*filtre, "-ac", "2", "-ar", "48000", "-f", "f32le", "-"], capture_output=True, check=True).stdout, "f4").reshape(-1, 2)
+    piste, grave = brut(), brut("-af", "lowpass=f=220")
+    ici = lambda temps: round(temps * TEMPS * 48000)
+    corps, fin, lien = n_cartes * PHRASE, MORCEAU - FIN, 960              # on saute un nombre entier de mesures ; 20 ms de fondu à la jonction
+    morceau = np.concatenate([piste[:ici(corps)], piste[ici(fin):ici(MORCEAU)]]).copy()
+    if corps < fin:
+        pente = np.linspace(0, 1, lien)[:, None]
+        morceau[ici(corps) - lien:ici(corps)] = piste[ici(corps) - lien:ici(corps)] * (1 - pente) + piste[ici(fin) - lien:ici(fin)] * pente
+    calme = np.interp(np.arange(len(morceau)), [ici(1), ici(2), ici(7.8), ici(8)], [1, 2.2, 2.2, 1])[:, None]      # l'introduction est très douce : on la monte
+    morceau *= calme
+    coup = grave[ici(PHRASE) - 480:ici(PHRASE + 1.7)].copy()              # 10 ms avant le temps : l'attaque entière
+    coup *= (np.linspace(1, 0, len(coup)) ** 1.5)[:, None] * .75 / np.abs(coup).max()
+    for temps in range(0, corps + 1, PHRASE // 2):
+        a = max(0, ici(temps) - 480)
+        morceau[a:a + len(coup)] += coup[:len(morceau) - a] * (1 if temps % PHRASE == 0 or temps == PHRASE // 2 else .5)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", "48000", "-ac", "2", "-i", "-", "-af", "alimiter=limit=0.89:level=false", str(sortie)],
+                   input=(morceau * 1.25).astype("f4").tobytes(), check=True)
 
 
 def _images(lot: tuple) -> None:
@@ -193,11 +218,10 @@ def main(sortie: Path) -> int:
         total = round(temps[-1] * FPS)
         with ProcessPoolExecutor(4) as fils:
             list(fils.map(_images, [(dossier, k, total) for k in range(4)]))
-        debut = max(0, MORCEAU * TEMPS - temps[-1])      # l'introduction du morceau est passée : le rythme est là tout de suite, l'accord final reste sur le dernier écran
-        son = f"loudnorm=I=-14:TP=-1.5,afade=t=in:d=0.05,afade=t=out:st={temps[-1] - .5:.2f}:d=0.5"
+        bande_son(len(cartes), dossier / "son.wav")
         ff = ["ffmpeg", "-y", "-loglevel", "error"]
-        subprocess.run(ff + ["-framerate", str(FPS), "-i", str(dossier / "%04d.jpg"), "-ss", f"{debut:.3f}", "-i", str(MUSIQUE), "-t", str(temps[-1]),
-                             "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p", "-af", son, "-ar", "48000", "-c:a", "aac",
+        subprocess.run(ff + ["-framerate", str(FPS), "-i", str(dossier / "%04d.jpg"), "-i", str(dossier / "son.wav"), "-t", str(temps[-1]),
+                             "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p", "-ar", "48000", "-c:a", "aac",
                              "-b:a", "192k", "-movflags", "+faststart", str(sortie / "reel.mp4")], check=True)
         # Planche de contrôle : chaque écran juste avant qu'il change.
         vues = "+".join(f"eq(n\\,{round(t * FPS) - 3})" for t in temps[1:])
