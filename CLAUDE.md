@@ -13,6 +13,7 @@ S'applique à tout ce que j'écris moi-même et à tout ce que les programmes é
 - **Titre très accrocheur** : le fait le plus fort d'abord (chiffre, conséquence pour les gens), verbe d'action, phrase courte. Accrocheur, jamais exagéré ni racoleur.
 - **Le sous-titre n'est jamais une redite ni une paraphrase du titre** : il apporte un fait de plus (pourquoi, combien, ce que cela change, la suite). Une formule creuse compte comme une redite. Rien à ajouter : pas de sous-titre. Ce fait porte sur **la même histoire que le titre** (mêmes personnes, même événement) : « 33 Français à Cuba » suivi de « Trump se félicite » est une faute (30 décembre 2026).
 - **Extrêmement simple** : tout le monde comprend à la première lecture ; ni sigle, ni jargon, ni nom inconnu sans explication (« le virus Ebola », « République démocratique du Congo »).
+- **Un chiffre relatif dit toujours sa référence** (30 décembre 2026) : « la meilleure année depuis 2019 », jamais « 30 millions de plus » seul ; et la référence la plus parlante (un record), pas l'année d'avant par réflexe. Titres, textes, cartes, et mes réponses au propriétaire.
 - Toute nouvelle consigne donnée à un modèle qui écrit un titre reprend `REGLE_TITRES`.
 
 ## Éditions
@@ -64,7 +65,7 @@ Toute modification visuelle se vérifie à l'écran avant de la livrer, pas seul
 - Pied discret (date et « Scénario » en taille moyenne), sous-titre bien lisible : 46 px au moins sur les images, 54 dans la vidéo.
 
 ## Décryptages sur les réseaux (28 décembre 2026)
-- Chaque décryptage part sur Instagram, Facebook et Threads (Buffer) en carrousel : une couverture, puis 3 ou 4 cartes explicatives sur fond clair (photo nette en haut, texte noir), une petite flèche en bas à droite sauf sur la dernière. Les phrases sont recopiées mot pour mot de l'article (`decryptage.cartes`), jamais réécrites. Moins de trois cartes valables : la couverture seule.
+- Chaque décryptage part sur Instagram, Facebook et Threads (Buffer) en carrousel : une couverture, puis 2 ou 3 cartes explicatives (30 décembre 2026), toujours, même si l'information est déjà passée en nouvelle ; elles sont sur fond clair (photo nette en haut, texte noir), une petite flèche en bas à droite sauf sur la dernière. Les phrases sont recopiées mot pour mot de l'article (`decryptage.cartes`), jamais réécrites. Si le modèle ne répond pas, le programme les choisit lui-même (`cartes_de_secours`).
 
 ## Scénario du jour sur les réseaux (28 décembre 2026)
 - Quatre cartes : couverture, « Le contexte », « À savoir » (trois faits), « Notre réponse » (la question, oui ou non avec son pourcentage, une phrase d'explication). Fond clair et petite flèche comme les décryptages. Les trois scénarios se lisent sur le site.
@@ -83,7 +84,7 @@ Toute modification visuelle se vérifie à l'écran avant de la livrer, pas seul
 
 ## Relecture de l'édition et forfait du propriétaire (28 décembre 2026)
 - L'édition de demain est écrite par Claude Sonnet sur le forfait, depuis GitHub (`redaction_claude.py`, 28 décembre 2026 ; Sonnet depuis le 29), puis vérifiée par Opus ; OpenRouter ne sert qu'en secours. La recherche des faits (le dossier) reste sur OpenRouter. Essai sans rien publier : workflow « Essai de rédaction par Claude ».
-- Les décryptages sont écrits par Claude Sonnet de la même façon (29 décembre 2026), après l'édition de demain ; recherche et vérification des faits restent sur OpenRouter, Gemini écrit en secours.
+- Les décryptages sont écrits par Claude Sonnet de la même façon (29 décembre 2026), après l'édition de demain ; recherche et vérification des faits restent sur OpenRouter, Gemini écrit en secours. Lancés dès que l'édition de demain est relue (`hot-topics.yml`, mode `decryptage`), nouvel essai à 15 h et à 18 h ; un jour sans décryptage est signalé après 18 h avec sa raison (30 décembre 2026).
 - Puis Claude vérifie : chaque jour, dès l'aperçu prêt, GitHub fait relire l'édition de demain à Claude, fait par fait (`relecture-edition.yml`, jeton du forfait, jamais de clé API ; `docs/relecture-edition.md`), s'il reste assez du forfait (`relecture_edition.peut_relire`) ; sinon, ou si le jeton est refusé, la même relecture passe par OpenRouter (Gemini).
 - Textes demandés par le propriétaire en conversation (correction, réécriture, décryptage à la demande) : Claude les écrit et les vérifie lui-même. OpenRouter seulement pour essayer un programme qui en dépend, avec le moins d'essais possible.
 - Les titres de L'actualité (note 3 et plus) sont écrits par Claude Sonnet sur le forfait, Gemini en secours (29 décembre 2026) ; le reste de L'actualité, les réseaux et le podcast automatiques restent sur OpenRouter.

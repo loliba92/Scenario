@@ -165,6 +165,15 @@ class Automatique(unittest.TestCase):
         self.assertEqual((texte.count("refusé"), reglage["cout"]), (1, 0.08))
         self.assertEqual(self.lancer(reglage={"dernier_essai": "2026-12-24", "cout": 0.05}, produire=payer)[1]["cout"], 0.13)      # la journée s'additionne
 
+    def test_un_jour_sans_article_est_explique(self):
+        for reglage, attendu in (({"actif": True}, "aucun essai aujourd'hui"), ({"actif": False}, None), ({"actif": True, "retire_le": "2026-12-24"}, None),
+                                 ({"actif": True, "dernier_essai": "2026-12-24", "bilan": ["refusé (x)"]}, "refusé (x)")):
+            self.reglage.write_text(json.dumps(reglage), encoding="utf-8")
+            with mock.patch.object(d, "REGLAGE", self.reglage), mock.patch.object(p, "index", lambda *_: []):
+                self.assertEqual(d.absence("2026-12-24"), attendu)
+            with mock.patch.object(d, "REGLAGE", self.reglage), mock.patch.object(p, "index", lambda *_: [{"jour": "2026-12-24"}]):
+                self.assertIsNone(d.absence("2026-12-24"))
+
     def test_une_panne_est_notee(self):
         def panne(*_):
             raise ValueError("réponse illisible")

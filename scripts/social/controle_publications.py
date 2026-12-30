@@ -154,6 +154,20 @@ def regles(posts: list[dict], maintenant: dt.datetime) -> list[str]:
     return soucis
 
 
+def sans_decryptage(maintenant: dt.datetime) -> list[str]:
+    """Après le passage de 18 h : un jour sans décryptage est signalé, avec sa raison (demande du propriétaire, 30 décembre 2026)."""
+    local = maintenant.astimezone(PARIS)
+    if local.hour < 18:
+        return []
+    try:
+        sys.path.insert(0, str(ROOT / "scripts" / "edition"))
+        import decryptage
+        raison = decryptage.absence(local.date().isoformat())
+    except Exception as err:  # noqa: BLE001 — un contrôle muet est un problème en soi
+        raison = f"contrôle impossible, {type(err).__name__}"
+    return [f"Pas de décryptage aujourd'hui : {raison}"] if raison else []
+
+
 def images_du_jour(jour: str) -> list[tuple[Path, list[str]]]:
     """Les images finies du jour et les titres qu'elles portent."""
     lire = lambda f: json.loads((ROOT / f).read_text(encoding="utf-8")) if (ROOT / f).exists() else {}
@@ -249,7 +263,7 @@ def main() -> int:
         envois, republiees = etat.get("envois", {}), set(etat.get("republiees", []))
         guid_de = {i: g for g, f in envois.items() for i in f["reseaux"].values()}
         for premiere, copie in doublons(posts):
-            if est_scenario(guid_de.get(copie["id"], "")) or guid_de.get(copie["id"]) in republiees:
+            if est_scenario(guid_de.get(copie["id"], "")) or "-decryptage-" in guid_de.get(copie["id"], "") or guid_de.get(copie["id"]) in republiees:
                 continue          # « republiees » : renvoyée à la demande du propriétaire, qui a supprimé la première (Buffer la croit toujours en ligne)
             ligne = f"Doublon sur {copie['channelService']} : « {titre(copie)[:70]} » répète « {titre(premiere)[:70]} »"
             guid = guid_de.get(copie["id"])
@@ -261,6 +275,7 @@ def main() -> int:
         print(f"Buffer : {len(posts)} publication(s) relue(s)")
     except Exception as err:  # noqa: BLE001 — un contrôle muet est un problème en soi
         soucis.append(f"Buffer n'a pas pu être relu ({type(err).__name__})")
+    soucis += sans_decryptage(maintenant)
     soucis += relire_images(jour, bilan, os.environ.get("OPENROUTER_API_KEY", "").strip())
 
     connus = bilan.setdefault("signales", {})

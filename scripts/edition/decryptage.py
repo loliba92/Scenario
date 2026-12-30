@@ -578,7 +578,7 @@ def controler(article: dict, faits: list[dict], sources: list[dict], cle: str, j
             or relire(article, faits, cle, journal, RELECTEURS[0]) or relire(article, faits, cle, journal, RELECTEURS[1]))
 
 
-CARTES_MAX = 4                                  # cartes explicatives des réseaux, après la couverture (propriétaire, 28 décembre 2026)
+CARTES_MIN, CARTES_MAX = 2, 3                  # cartes explicatives des réseaux, après la couverture, pour chaque article (propriétaire, 30 décembre 2026)
 CARTE_MIN, CARTE_LONGUEUR = 70, 260             # signes : une ou deux phrases, lisibles sur un téléphone
 
 
@@ -596,11 +596,12 @@ def cartes_valables(choix, article: dict) -> list[dict]:
 
 
 def cartes(article: dict, cle: str, journal: list) -> list[dict]:
-    """Les cartes du carrousel : le modèle choisit seulement, il n'écrit rien. Moins de trois cartes valables : l'image unique d'avant."""
+    """Les cartes du carrousel : le modèle choisit seulement, il n'écrit rien. S'il en manque, `cartes_de_secours` complète :
+    chaque article part avec ses cartes."""
     try:
         r = demander(
-            "Cet article devient un carrousel pour Instagram, Facebook et Threads : 4 cartes qui, lues dans l'ordre, font comprendre le POURQUOI à quelqu'un "
-            "qui n'a rien suivi. Choisis 4 parties. Pour chacune, donne son intertitre exact et UNE ou DEUX phrases de cette partie, recopiées "
+            "Cet article devient un carrousel pour Instagram, Facebook et Threads : 3 cartes qui, lues dans l'ordre, font comprendre le POURQUOI à quelqu'un "
+            "qui n'a rien suivi. Choisis 3 parties. Pour chacune, donne son intertitre exact et UNE ou DEUX phrases de cette partie, recopiées "
             f"EXACTEMENT, sans rien changer ({CARTE_LONGUEUR} signes au plus en tout). Elles doivent se comprendre seules (pas de « il », « cette » ou "
             "« mais » qui renvoie à une phrase absente), apprendre un fait concret et ne pas répéter le chapeau, le titre ni une autre carte. "
             "Réponds en JSON {\"cartes\": [{\"titre\": \"...\", \"texte\": \"...\"}]}.\n\n"
@@ -610,8 +611,30 @@ def cartes(article: dict, cle: str, journal: list) -> list[dict]:
         choix = cartes_valables(r.get("cartes"), article)
     except Exception as err:  # noqa: BLE001 — sans cartes, l'article se publie quand même
         print(f"cartes du décryptage indisponibles ({type(err).__name__})", file=sys.stderr)
-        return []
-    return choix if len(choix) >= 3 else []
+        choix = []
+    return choix if len(choix) >= CARTES_MIN else cartes_de_secours(article, choix)
+
+
+RENVOI = re.compile(r"^(?:il|elle|ils|elles|ce|cet|cette|ces|cela|ceci|c['’]|mais|or|et|puis|ainsi|cependant|pourtant|toutefois|en effet|celui|celle|son|sa|ses|leur|leurs|selon (?:lui|elle))\b|^c['’]", re.I)
+
+
+def cartes_de_secours(article: dict, gardees: list[dict] = ()) -> list[dict]:
+    """Sans modèle : la première phrase de chaque partie qui se comprend seule, avec la suivante si elle tient. Toujours recopié mot pour mot."""
+    choix = list(gardees)
+    for s in article.get("sections") or []:
+        if len(choix) >= CARTES_MAX:
+            break
+        if s["intertitre"] in {c["titre"] for c in choix}:
+            continue
+        for q in s["paragraphes"]:
+            suite = phrases(q["texte"])
+            debut = next((n for n, x in enumerate(suite) if not RENVOI.match(x.strip())), None)
+            essais = [] if debut is None else [" ".join(suite[debut:debut + 2]), suite[debut]]
+            if texte := next((x for x in essais if CARTE_MIN <= len(x) <= CARTE_LONGUEUR), None):
+                choix.append({"titre": s["intertitre"], "texte": texte})
+                break
+    choix = cartes_valables(choix, article)
+    return choix if len(choix) >= CARTES_MIN else []
 
 
 def deja_traite(sujet: dict, publies: list[dict]) -> bool:
@@ -637,6 +660,18 @@ def lire_sources(liens: list[str], lire=fetch_source_full_text) -> list[dict]:
 
 def assez_de_medias(sources: list[dict]) -> bool:
     return len({media(s["url"]) for s in sources}) >= MEDIAS_MIN
+
+
+def absence(jour: str) -> str | None:
+    """Pourquoi aucun article n'est paru ce jour-là ; None s'il y en a un, ou s'il a été retiré ou arrêté par le propriétaire (30 décembre 2026)."""
+    try:
+        r = json.loads(REGLAGE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        r = {"actif": True}
+    if not r.get("actif") or r.get("retire_le") == jour or any(p["jour"] == jour for p in publication.index()):
+        return None
+    raisons = [str(x) for x in (r.get("bilan") or []) + (r.get("erreurs") or [])] if r.get("dernier_essai") == jour else []
+    return " ; ".join(raisons)[:300] or "aucun essai aujourd'hui"
 
 
 def automatique(cle: str, maintenant: dt.datetime | None = None) -> str:

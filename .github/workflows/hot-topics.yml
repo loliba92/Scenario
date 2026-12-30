@@ -34,9 +34,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "complet = file de sujets + page actualité (passage de 05:00) ; page = page actualité seulement (passages de 08:00, 13:00 et 18:00) ; buffer = envoyer seulement ce qui attend dans le flux réseaux, sans appel à un modèle"
+        description: "decryptage = seulement l'article du jour, dès que l'édition de demain est relue ; complet = file de sujets + page actualité (passage de 05:00) ; page = page actualité seulement (passages de 08:00, 13:00 et 18:00) ; buffer = envoyer seulement ce qui attend dans le flux réseaux, sans appel à un modèle"
         type: choice
-        options: [complet, page, buffer]
+        options: [complet, page, decryptage, buffer]
         default: complet
       retirer:
         description: "Publications programmées à retirer de Buffer (identifiants de data/buffer.json, séparés par des espaces)"
@@ -72,7 +72,7 @@ jobs:
 
       # Images du flux « réseaux » (feed-reseaux.xml) : Chromium compose les images. Un échec ici ne bloque rien.
       - name: Installer Chromium (images du flux réseaux)
-        if: inputs.mode != 'buffer'
+        if: inputs.mode != 'buffer' && inputs.mode != 'decryptage'
         run: |
           pip install playwright || true
           python3 -m playwright install --with-deps chromium || echo "Chromium non installé : les images réseaux seront ignorées."
@@ -110,6 +110,9 @@ jobs:
             [ -f data/decryptages.json ] && python3 scripts/edition/decryptage_publication.py --plan
             git add data/decryptage.json sitemap.xml sitemap-news.xml
             git add decryptages assets/decryptage data/decryptages.json 2>/dev/null || true
+            if [ "${{ inputs.mode }}" = "decryptage" ] && ! git diff --cached --quiet -- decryptages; then      # sinon, l'étape suivante refait ces pages
+              python3 scripts/edition/refaire_actualite.py && git add actualite.html index.html feed-actualite.xml || git checkout -q -- actualite.html index.html feed-actualite.xml
+            fi
             git diff --cached --quiet && exit 0
             git commit -m "[decryptage] article du jour"
             git push origin main && exit 0
@@ -148,7 +151,7 @@ jobs:
       # appel OpenRouter à chaque conflit reste un coût largement
       # acceptable face au risque de recorrompre le fichier.
       - name: Chercher, committer et pousser (relance depuis zéro si le push est refusé)
-        if: inputs.mode != 'buffer'
+        if: inputs.mode != 'buffer' && inputs.mode != 'decryptage'
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}      # Sonnet écrit les titres et les nouvelles réunies sur le forfait ; à défaut OpenRouter (redaction_claude.pour_titres)
@@ -191,7 +194,7 @@ jobs:
       # Envoi direct vers Buffer (désactivé tant que data/buffer.json dit « actif : false » : la clé est seulement vérifiée).
       # Après le push : les images partent en fichiers, seul data/buffer.json est à enregistrer. Jamais bloquant.
       - name: Envoyer à Buffer
-        if: always()
+        if: always() && inputs.mode != 'decryptage'
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           RETIRER: ${{ inputs.retirer }}
@@ -226,7 +229,7 @@ jobs:
 
       # Du lundi au samedi soir : la météo en vidéo sur Instagram et Facebook (demande du propriétaire, 30 décembre 2026).
       - name: Lancer le Reel météo
-        if: inputs.mode != 'buffer'
+        if: inputs.mode != 'buffer' && inputs.mode != 'decryptage'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
