@@ -15,8 +15,9 @@ from concurrent.futures import ThreadPoolExecutor
 import actualite as a
 
 MODELE_CONTROLE = "google/gemini-3.7-flash"       # DeepSeek laissait passer des faits d'une autre affaire (essai du 30 décembre 2026)
-NOTE_CONTROLE = 3         # Gemini contrôle les nouvelles importantes ; DeepSeek, dix fois moins cher, les autres
+NOTE_CONTROLE = 3         # en secours (DeepSeek a écrit), Gemini contrôle les nouvelles importantes ; sinon DeepSeek contrôle
 JOURS = 2                 # aujourd'hui et hier
+LOT, LOT_SIGNES = 5, 40_000
 FICHES_MAX = 40           # par passage, les plus importantes d'abord
 ARTICLES_MAX = 40         # par fiche, les plus récents d'abord
 POINTS_MAX, POINT_LONG = 3, 160
@@ -25,11 +26,9 @@ RENVOI = re.compile(r",?\s*\b(?:selon|d['’]après)\s+(?:l['’]|les\s+|plusieu
 INTERNE = re.compile(r"\barticles?\b(?!\s+(?:\d|premier))|\baucune source\b|\bnotre correspondant", re.I)
 SIGLES_CONNUS = {"ONU", "IA", "OTAN", "SNCF", "RATP", "CNIL", "INSEE", "SMIC", "TGV", "PSG", "NASA", "FBI", "CIA", "BBC", "HBO", "OMS", "RN", "LFI", "PS", "PCF", "LR", "UE", "EDF", "BHV", "GPS", "ADN", "SUV", "PDG", "ONG", "II", "III", "IV", "VI", "XIV", "XVI"}
 
-REDIGER = """Plusieurs articles ont été réunis sous une seule fiche d'actualité, lue par un public français non spécialiste. Lis-les TOUS : aucun n'est supposé identique aux autres.
-Titre de la fiche : « {titre} »
-Résumé actuel : « {resume} »
+REDIGER = """Tu tiens une page d'actualité lue par un public français non spécialiste. Sous chaque fiche ci-dessous, plusieurs articles ont été réunis. Lis-les TOUS : aucun n'est supposé identique aux autres.
 
-Renvoie un JSON : {{"resume": "...", "faits": ["...", "..."]}}
+Renvoie un JSON, un élément par fiche, l'id recopié à l'identique : {{"items": [{{"id": "...", "resume": "...", "faits": ["...", "..."]}}]}}
 - resume : le résumé actuel, recopié MOT POUR MOT, sauf si un article le contredit, le nuance (accusation contestée, doute, démenti) ou le dépasse (bilan, décision plus récents). Seulement dans ce cas, réécris-le : deux phrases courtes, 240 caractères au plus EN TOUT, qui gardent ses faits utiles et ajoutent la nuance, sans répéter le titre.
 - faits : de 0 à 3 faits importants que ni le titre ni le resume ne disent, une phrase simple de 130 caractères au plus chacun. Par ordre de priorité : 1. un désaccord ou un doute sur ce que dit le titre ; 2. une conséquence concrète pour les gens ; 3. un chiffre ; 4. une réaction importante. Chaque fait porte sur l'événement du titre et apprend quelque chose de précis au lecteur. Pas de remplissage : liste vide si les articles n'ajoutent rien.
 Règles :
@@ -38,8 +37,11 @@ Règles :
 - Ignore un article qui raconte un autre événement que celui du titre.
 - Chaque fait se comprend seul. La fonction d'une personne (ministre, président…) n'est écrite que si un article la donne noir sur blanc, jamais de mémoire : dans le doute, le nom seul ; un nom peu connu sans fonction donnée : laisse le fait de côté. Ni sigle ni jargon. Écris « américain », jamais « états-unien ».
 
-ARTICLES (du plus récent au plus ancien) :
-{articles}"""
+- N'utilise pour une fiche que ses propres articles (du plus récent au plus ancien), jamais ceux d'une autre fiche.
+
+FICHES :
+
+{fiches}"""
 
 VERIFIER = """Contrôle ces phrases numérotées avec les articles. Elles sont affichées sous le titre « {titre} ». Une phrase est FAUSSE si un nom, un chiffre, un lieu, une date, un auteur, la fonction d'une personne (ministre de quoi, président de quoi) ou une affirmation n'est dans aucun article, ou est démenti par un article plus récent.  N'utilise pas ce que tu sais par ailleurs : seuls les articles comptent. Un résumé fidèle ou une traduction n'est pas faux.
 Renvoie un JSON : {{"controle": [{{"numero": 1, "juste": true, "utile": true}}]}}, une ligne par phrase. utile vaut false si la phrase raconte une autre affaire que celle du titre (même pays ou mêmes personnes ne suffit pas), répète le titre ou une autre phrase, ou n'apprend rien de précis au lecteur (« l'affaire intrigue », « des divergences sont apparues »).
@@ -119,32 +121,67 @@ def defaut_resume(titre: str, resume: str, actuel: str) -> str:
     return ""
 
 
-def lire(it: dict, membres: list[dict], appel, appel_controle) -> tuple[str, list[str]] | None:
-    """(résumé ou « », faits) confirmés ; None si le modèle n'a pas répondu comme il faut (la fiche sera relue au passage suivant)."""
-    titre, articles = it.get("titre_fr") or it["titre"], textes(it, membres)
-    actuel = it.get("en_clair") or ""
-    demande = REDIGER.format(titre=titre, resume=actuel or "(aucun : écris-le)", articles=articles)
-    for essai in (1, 2):
-        rep = appel(demande)
-        if not isinstance(rep, dict) or not isinstance(rep.get("faits"), list):
-            return None
-        resume = propre(rep.get("resume"))
-        defaut = "" if resume == actuel else defaut_resume(titre, resume, actuel)
-        if not defaut:
+def bloc(it: dict, membres: list[dict], refus: str = "") -> str:
+    return (f"=== id : {it['id']}\nTitre de la fiche : « {it.get('titre_fr') or it['titre']} »\nRésumé actuel : « {it.get('en_clair') or '(aucun : écris-le)'} »\n"
+            + (f"ATTENTION, {refus} Réécris-le.\n" if refus else "") + f"Articles :\n{textes(it, membres)}")
+
+
+def lots(couples: list) -> list[list]:
+    """Cinq fiches au plus par demande, et jamais trop de texte à la fois."""
+    sortie, taille = [[]], 0
+    for couple in couples:
+        poids = len(textes(*couple))
+        if sortie[-1] and (len(sortie[-1]) >= LOT or taille + poids > LOT_SIGNES):
+            sortie.append([])
+            taille = 0
+        sortie[-1].append(couple)
+        taille += poids
+    return [lot for lot in sortie if lot]
+
+
+def rediger(couples: list, ecrire, journal=print) -> dict[str, dict]:
+    """id → {"resume", "phrases", "claude"} ; un résumé refusé est redemandé une fois, puis laissé (l'actuel reste)."""
+    recus: dict[str, dict] = {}
+    refus: dict[str, str] = {}
+    a_faire = couples
+    for _ in range(2):
+        for lot in lots(a_faire):
+            try:
+                rep = {str(x.get("id")): x for x in a.elements_reponse(ecrire(REDIGER.format(fiches="\n\n".join(bloc(*c, refus.get(c[0]["id"], "")) for c in lot))))}
+            except Exception as err:        # noqa: BLE001 — jamais bloquant : ces fiches seront relues au prochain passage
+                journal(f"Nouvelles réunies : lot ignoré, relu au prochain passage ({type(err).__name__})")
+                continue
+            for it, _membres in lot:
+                x = rep.get(it["id"])
+                if not x or not isinstance(x.get("faits"), list):
+                    continue
+                resume, actuel = propre(x.get("resume")), it.get("en_clair") or ""
+                defaut = "" if resume == actuel else defaut_resume(it.get("titre_fr") or it["titre"], resume, actuel)
+                refus[it["id"]] = f"ton résumé précédent a été refusé : « {resume} » {defaut}" if defaut else ""
+                recus[it["id"]] = {"resume": "" if defaut or resume == actuel else resume, "faits": [propre(f) for f in x["faits"][:POINTS_MAX + 2]],
+                                   "claude": bool(getattr(ecrire, "etat", {}).get("claude"))}
+        a_faire = [c for c in couples if refus.get(c[0]["id"])]
+        if not a_faire:
             break
-        if essai == 1:
-            demande += f"\n\nATTENTION, ton resume précédent a été refusé : « {resume} » {defaut} Réécris-le."
-    phrases = [resume] + [propre(f if not isinstance(f, dict) else f.get("texte")) for f in rep["faits"][:POINTS_MAX + 2]]
-    controle = appel_controle(VERIFIER.format(titre=titre, phrases="\n".join(f"{n}. {p}" for n, p in enumerate(phrases, 1)), articles=articles))
-    lignes = controle.get("controle") if isinstance(controle, dict) else None
+    return recus
+
+
+def controler(it: dict, membres: list[dict], ecrit: dict, controle) -> tuple[str, list[str]] | None:
+    """(nouveau résumé ou « », faits) confirmés ; None si le contrôle n'a pas répondu (la fiche sera relue au passage suivant)."""
+    titre, articles, resume = it.get("titre_fr") or it["titre"], textes(it, membres), ecrit["resume"]
+    phrases = [resume or it.get("en_clair") or ""] + ecrit["faits"]
+    if not resume and not ecrit["faits"]:
+        return "", []
+    rep = controle(VERIFIER.format(titre=titre, phrases="\n".join(f"{n}. {p}" for n, p in enumerate(phrases, 1)), articles=articles))
+    lignes = rep.get("controle") if isinstance(rep, dict) else None
     if not isinstance(lignes, list):
         return None
     justes = {str(x.get("numero")) for x in lignes if isinstance(x, dict) and x.get("juste") is True and (x.get("utile") is not False or str(x.get("numero")) == "1")}
     connus = nombres(articles + " " + titre)
     sur = [str(n) in justes and nombres(p) <= connus and lisible(p, titre) for n, p in enumerate(phrases, 1)]
-    if defaut or not sur[0] or resume == actuel:
+    if not sur[0]:
         resume = ""
-    deja, points = [titre, resume or actuel], []
+    deja, points = [titre, resume or it.get("en_clair") or ""], []
     for p, ok in list(zip(phrases, sur))[1:]:
         if ok and len(points) < POINTS_MAX and 25 <= len(p) <= POINT_LONG and not redite(p, deja):
             points.append(p)
@@ -152,8 +189,10 @@ def lire(it: dict, membres: list[dict], appel, appel_controle) -> tuple[str, lis
     return resume, points
 
 
-def mettre_a_jour(donnees: dict, appel=None, appel_controle=None, journal=print) -> int:
-    """Relit les fiches d'aujourd'hui et d'hier qui réunissent plusieurs nouvelles. Renvoie le nombre de fiches relues."""
+def mettre_a_jour(donnees: dict, ecrire=None, controle=None, controle_secours=None, journal=print) -> int:
+    """Relit les fiches d'aujourd'hui et d'hier qui réunissent plusieurs nouvelles. Renvoie le nombre de fiches relues.
+    Sonnet écrit, sur le forfait (choix du propriétaire, 30 décembre 2026), et DeepSeek contrôle. Forfait à préserver ou panne : DeepSeek écrit,
+    et Gemini contrôle les nouvelles importantes."""
     par_fiche, a_lire = groupes(donnees), []
     for j in sorted(donnees["jours"], reverse=True)[:JOURS]:
         for it in donnees["jours"][j]:
@@ -163,16 +202,25 @@ def mettre_a_jour(donnees: dict, appel=None, appel_controle=None, journal=print)
     a_lire = sorted(a_lire, key=lambda x: x[0].get("note") or 0, reverse=True)[:FICHES_MAX]
     if not a_lire:
         return 0
-    if appel is None:
+    if ecrire is None:
         cle = os.environ.get("OPENROUTER_API_KEY")
         if not cle:
             journal("Pas de clé OPENROUTER_API_KEY : nouvelles réunies non relues.")
             return 0
-        appel, appel_controle = a._appel_modele(a.MODELE, cle), appel_controle or a._appel_modele(MODELE_CONTROLE, cle)
+        import redaction_claude
+        controle = a._appel_modele(a.MODELE, cle)
+        ecrire, controle_secours = redaction_claude.pour_titres(controle, journal, "nouvelles réunies"), a._appel_modele(MODELE_CONTROLE, cle)
+    controle = controle or ecrire
+    ecrits = rediger(a_lire, ecrire, journal)
 
     def essai(couple):
+        it, membres = couple
+        ecrit = ecrits.get(it["id"])
+        if not ecrit:
+            return None
+        strict = controle_secours and not ecrit["claude"] and (it.get("note") or 0) >= NOTE_CONTROLE
         try:
-            return lire(*couple, appel, appel_controle if appel_controle and (couple[0].get("note") or 0) >= NOTE_CONTROLE else appel)
+            return controler(it, membres, ecrit, controle_secours if strict else controle)
         except Exception as err:        # noqa: BLE001 — jamais bloquant : la fiche garde son texte
             journal(f"Nouvelles réunies : fiche ignorée, relue au prochain passage ({type(err).__name__})")
             return None
@@ -199,3 +247,25 @@ def mettre_a_jour(donnees: dict, appel=None, appel_controle=None, journal=print)
     journal(f"Nouvelles réunies : {faites} fiche(s) relue(s) en entier, {sum(bool(r and r[0]) for r in resultats)} résumé(s) refait(s), "
             f"{sum(len(r[1]) for r in resultats if r)} fait(s) ajouté(s)")
     return faites
+
+
+def essai(combien: int) -> None:
+    """Essai sans rien enregistrer : relit les fiches les plus importantes et montre avant et après (workflow « Essai de rédaction par Claude »)."""
+    donnees = a.charger_json(a.HISTORIQUE, {})
+    par_fiche = groupes(donnees)
+    fiches = [it for j in sorted(donnees["jours"], reverse=True)[:JOURS] for it in donnees["jours"][j] if it["id"] in par_fiche and not it.get("doublon_de") and not it.get("incoherent")]
+    fiches = sorted(fiches, key=lambda it: it.get("note") or 0, reverse=True)[:combien]
+    donnees["jours"] = {donnees["genere_le"]: fiches + [m for it in fiches for m in par_fiche[it["id"]]]}
+    avant = {it["id"]: (it.get("en_clair"), it.get("points")) for it in fiches}
+    for it in fiches:
+        it.pop("reunis", None)
+    mettre_a_jour(donnees)
+    for it in fiches:
+        resume, points = avant[it["id"]]
+        print(f"\n# {it.get('titre_fr') or it['titre']}\n  avant : {resume}\n  après : {'(gardé)' if it.get('en_clair') == resume else it.get('en_clair')}")
+        print("\n".join([f"    avant - {p}" for p in points or []] + [f"    APRÈS - {p}" for p in it.get("points") or []]))
+
+
+if __name__ == "__main__":
+    import sys
+    essai(int(sys.argv[1]) if len(sys.argv) > 1 else 10)
