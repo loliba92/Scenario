@@ -866,54 +866,39 @@ class PhotoRevueDePresseTest(unittest.TestCase):
 
 
 class CadrageImageTest(unittest.TestCase):
-    def setUp(self):
+    """Le style de Scénario (docs/charte-visuelle.md), mesuré dans le navigateur."""
+    def mesures(self, cas):
         sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "social"))
         import generate_actualite_image as g
-        self.g = g
+        from _chromium import chromium_launch_kwargs
         from PIL import Image
-        self.tmp = Path(tempfile.mkdtemp())
-        self.large, self.haute = self.tmp / "large.png", self.tmp / "haute.png"
-        Image.new("RGB", (1600, 900)).save(self.large)
-        Image.new("RGB", (1000, 2000)).save(self.haute)
+        from playwright.sync_api import sync_playwright
+        tmp, sorties = Path(tempfile.mkdtemp()), []
+        with sync_playwright() as p:
+            nav = p.chromium.launch(**chromium_launch_kwargs())
+            vue = nav.new_page(viewport={"width": 1080, "height": 1350})
+            for taille, visage, texte in cas:                       # visage : son centre, en %
+                Image.new("RGB", taille, "#456").save(tmp / "p.png")
+                with unittest.mock.patch.object(g.charte, "foyer", return_value=(*visage, visage[1] - 12, visage[1] + 14)):
+                    vue.set_content(g.composer({"title": texte, "resume": texte, "rubrique": "L'actualité", "tag": "Monde · Politique", "style": "actu"}, tmp / "p.png"))
+                vue.evaluate("document.fonts.ready.then(() => true)")
+                vue.evaluate(g.charte.AJUSTER)
+                sorties.append(vue.evaluate("""() => { const r = s => document.querySelector(s).getBoundingClientRect(), i = r('.photo img'), c = r('.photo'), o = r('.une'), p = r('.corps');
+                    return {haut: i.top - c.top, bas: i.bottom - c.bottom, gauche: i.left, droite: i.right, hauteur: i.height, cadre: c.height, bandeau: o.bottom - c.top, pied: p.bottom, large: document.documentElement.scrollWidth} }"""))
+            nav.close()
+        return sorties
 
-    def position(self, photo, focus):
-        css = dict(m.split(":") for m in self.g.cadrage_actu(photo, focus).split(";"))
-        return {k: float(v[:-2]) for k, v in css.items() if v.endswith("px")}
-
-    def couvre_le_cadre(self, p):
-        self.assertLessEqual(p["top"], 0)
-        self.assertGreaterEqual(p["top"] + p["height"], self.g.HAUTEUR_PHOTO_ACTU - 1)
-        self.assertLessEqual(p["left"], 0)
-        self.assertGreaterEqual(p["left"] + p["width"], self.g.LARGEUR - 1)
-
-    def avec_visage(self, visage):
-        with unittest.mock.patch.object(self.g, "visage_de", return_value=visage):
-            p = self.position(self.large, None)
-        self.couvre_le_cadre(p)
-        return p
-
-    def test_un_visage_bas_sur_une_photo_large_remonte_au_dessus_du_texte(self):
-        p = self.avec_visage((50, 55))
-        self.assertAlmostEqual(p["top"] + 0.55 * p["height"], self.g.VISAGE_CIBLE_Y, delta=2)
-
-    def test_jamais_agrandi_au_dela_de_la_limite(self):
-        self.assertLessEqual(self.avec_visage((50, 90))["height"], self.g.HAUTEUR_PHOTO_ACTU * self.g.ZOOM_MAX + 1)
-
-    def test_visage_deja_haut_pas_d_agrandissement(self):
-        self.assertEqual(round(self.avec_visage((50, 20))["height"]), self.g.HAUTEUR_PHOTO_ACTU)
-
-    def test_sans_visage_pas_d_agrandissement(self):
-        p = self.position(self.large, [50, 60])
-        self.couvre_le_cadre(p)
-        self.assertEqual(round(p["height"]), self.g.HAUTEUR_PHOTO_ACTU)
-
-    def test_le_visage_detecte_passe_avant_le_point_focal(self):
-        with unittest.mock.patch.object(self.g, "visage_de", return_value=(50, 55)):
-            p = self.position(self.large, [50, 10])
-        self.assertAlmostEqual(p["top"] + 0.55 * p["height"], self.g.VISAGE_CIBLE_Y, delta=2)
-
-    def test_photo_illisible_cadrage_demande(self):
-        self.assertIn("object-position:50% 40%", self.g.cadrage_actu(self.tmp / "absente.png", [50, 40]))
+    def test_la_photo_remplit_son_cadre_et_le_visage_reste_visible(self):
+        cas = [((1600, 900), (50, 20), "Titre court"), ((1600, 900), (50, 72), "Titre court"), ((1000, 2000), (50, 60), "Titre court"), ((1600, 900), (20, 40), "Un titre bien plus long que les autres " * 4)]
+        for m, (_, visage, texte) in zip(self.mesures(cas), cas):
+            self.assertLessEqual(max(m["haut"], m["gauche"]), 0.5)
+            self.assertGreaterEqual(min(m["bas"], m["droite"] - 1080), -0.5)                    # jamais de vide autour de la photo
+            self.assertLess(m["haut"] + visage[1] / 100 * m["hauteur"], 0.7 * m["cadre"])      # le visage n'est ni coupé en bas…
+            self.assertGreater(m["haut"] + visage[1] / 100 * m["hauteur"], 0.1 * m["cadre"])    # …ni en haut
+            self.assertLessEqual(m["bandeau"], 0.5)                                             # rien ne couvre la photo
+            self.assertGreaterEqual(m["cadre"], 490, texte)                                     # un long titre se resserre, la photo garde sa place
+            self.assertLessEqual(m["pied"], 1351)
+            self.assertEqual(m["large"], 1080)
 
 
 class MatiereEditionTest(unittest.TestCase):

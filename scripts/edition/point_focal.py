@@ -102,6 +102,12 @@ def nombre_de_visages(im) -> int:
 def visage(im, part: int = 12) -> tuple[int, int] | None:
     """Centre (x, y en %) du plus grand visage de face, détecté en local et gratuitement (OpenCV). None sans visage ou sans OpenCV.
     `part` : le visage occupe au moins un douzième (ou un neuvième…) de la largeur."""
+    tete = tete_et_visage(im, part)
+    return tete[:2] if tete else None
+
+
+def tete_et_visage(im, part: int = 12) -> tuple[int, int, int, int] | None:
+    """Le centre du visage, puis le haut de la tête et le bas du menton (y en %) : un cadrage ne doit pas les couper."""
     try:
         import cv2
         import numpy as np
@@ -115,7 +121,7 @@ def visage(im, part: int = 12) -> tuple[int, int] | None:
     if len(trouves) == 0:
         return None
     x, y, w, h = max(trouves, key=lambda f: f[2] * f[3])
-    return round((x + w / 2) / g.width * 100), round((y + h / 2) / g.height * 100)
+    return round((x + w / 2) / g.width * 100), round((y + h / 2) / g.height * 100), max(0, round((y - .3 * h) / g.height * 100)), min(100, round((y + 1.05 * h) / g.height * 100))
 
 
 def point_auto(im) -> tuple[int, int]:

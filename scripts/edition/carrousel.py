@@ -27,7 +27,6 @@ import climat_page  # noqa: E402
 import generate_meteo_pub as g  # noqa: E402
 import ondes  # noqa: E402
 import reseaux  # noqa: E402
-from typo_fr import fr  # noqa: E402
 
 ROOT = a.ROOT
 PARIS = ZoneInfo("Europe/Paris")
@@ -101,10 +100,8 @@ def titre_rubrique(n: int) -> str:
 def pages(c: dict, aujourdhui: dt.date) -> list[str]:
     """La couverture (la grande nouvelle de la semaine), une photo en grand par nouvelle, avec son jour, puis le graphique des sept jours."""
     premiere, montrees = g.vedette(c), g.a_montrer(c)
-    sous = f'<p style="margin-top:8px;font:700 40px Inter;text-shadow:0 2px 14px rgba(0,0,0,.7)">{fr(f"Les {len(montrees)} actus de la semaine")}</p>'
-    return [g.couverture(periode(aujourdhui), "On <em>rembobine</em>", sous, premiere, '<div style="height:30px"></div>', g.sources(premiere or {})),
-            *(g.page_nouvelle(nom, t, date_courte(t["fiche"].get("date") or "")) for nom, t in montrees if t is not premiere),
-            *g.page_semaine(c.get("semaine"), periode(aujourdhui), SUIVRE)]
+    return g.carrousel(periode(aujourdhui), titre_rubrique(len(montrees)), "", g.sources(premiere or {}), premiere,
+                       [(nom, t, date_courte(t["fiche"].get("date") or "")) for nom, t in montrees if t is not premiere], c.get("semaine"), SUIVRE)
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -94,7 +94,7 @@ class ContenuTest(unittest.TestCase):
         self.assertEqual([n for n, _ in m.a_montrer(c)], ["France"] * 4 + ["Monde"] * 2 + ["Culture"] * 2)
         pages = m.pages(c)
         self.assertEqual(len(pages), 8)                      # huit nouvelles, la première en couverture
-        self.assertTrue(all(p.count("<h3") == 1 for p in pages))
+        self.assertTrue(all(p.count("<h1") == 1 for p in pages))
         self.assertNotIn("Sport", "".join(pages))
         self.assertEqual(m.credits(c), "France, Monde, Culture")
 

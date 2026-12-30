@@ -36,7 +36,7 @@ class TestCarrousel(unittest.TestCase):
         x = {"tuiles": [{"nom": "France", "titres": [nouvelle("Le Sénat vote le budget", 5), nouvelle("La SNCF supprime des trains", 4)]}, {"nom": "Monde", "titres": [nouvelle("Chili : un vote", 6)]}]}
         pages = c.pages(x, dt.date(2026, 12, 27))
         self.assertEqual(len(pages), 3)
-        for attendu in ("du 21 au 27 décembre", "On <em>rembobine</em>", "Les 3 actus de la semaine", "Le Sénat vote le budget", "Source\u00a0: Le Monde et 4 autres médias"):
+        for attendu in ("Du 21 au 27 décembre", "On rembobine\u00a0: les 3 actus de la semaine", "Le\u00a0Sénat vote le budget", "Source\u00a0: Le Monde et 4 autres médias"):
             self.assertIn(attendu, pages[0].replace("\u202f", "\u00a0"))
         self.assertIn("22 décembre", pages[1])                       # le jour de chaque nouvelle
         self.assertNotIn("Glissez", "".join(pages))
