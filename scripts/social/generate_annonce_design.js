@@ -16,42 +16,31 @@ const VUES = [
 
 const IMG = n => 'data:image/png;base64,' + require('fs').readFileSync(`${SORTIE}/${n}.png`).toString('base64');
 const tel = (n, css) => `<div class="tel" style="${css}"><img src="${IMG(n)}"></div>`;
-// Dernière carte : l'éventail du site devient un sapin (un seul départ, l'étoile, et beaucoup de suites), avec le Père Noël, des cadeaux et de la neige
-const etoile = (x, y, r, couleur = '#b8781a', o = 1) => `<path fill="${couleur}" opacity="${o}" d="M${Array.from({ length: 10 }, (_, k) => {
-  const a = Math.PI * (k / 5 - .5), d = k % 2 ? r * .42 : r; return `${(x + d * Math.cos(a)).toFixed(1)} ${(y + d * Math.sin(a)).toFixed(1)}`; }).join('L')}Z" stroke="${couleur}" stroke-width="${r / 7}" stroke-linejoin="round"/>`;
-const branche = (t, u) => {          // un point du sapin : t de -1 (gauche) à 1 (droite), u de 0 (étoile) à 1 (pied)
-  const b = (a, c, d, e) => (1 - u) ** 3 * a + 3 * (1 - u) ** 2 * u * c + 3 * (1 - u) * u * u * d + u ** 3 * e;
-  return [365 + b(0, t * 40, t * 170, t * 285), b(612, 800, 1000, 1190)];
-};
-const cadeau = (x, y, l, h, fond, ruban) => `<rect x="${x}" y="${y - h}" width="${l}" height="${h}" rx="6" fill="${fond}"/><rect x="${x + l / 2 - 7}" y="${y - h}" width="14" height="${h}" fill="${ruban}"/>
-<path d="M${x + l / 2} ${y - h}c-40 -38 -52 6 0 0c52 6 40 -38 0 0" fill="none" stroke="${ruban}" stroke-width="8" stroke-linejoin="round"/>`;
-const PERE_NOEL = `<g transform="translate(815 0)">
-<path d="M-62 1150h50v52h-66q-6 -26 16 -30zM62 1150h-50v52h66q6 -26 -16 -30z" fill="#1d1a17"/>
-<path d="M-78 960C-150 1000 -158 1060 -142 1086L-100 1076C-104 1040 -88 1020 -60 1010zM78 960C150 1000 158 1060 142 1086L100 1076C104 1040 88 1020 60 1010z" fill="#a8402d"/>
-<circle cx="-122" cy="1096" r="25" fill="#3f8a62"/><circle cx="122" cy="1096" r="25" fill="#3f8a62"/>
-<path d="M-70 940Q0 910 70 940Q118 1050 112 1162Q0 1190 -112 1162Q-118 1050 -70 940z" fill="#b5503a"/>
-<path d="M-115 1138Q0 1168 115 1138L115 1168Q0 1198 -115 1168z" fill="#e6dcc6"/>
-<path d="M-108 1062Q0 1088 108 1062L111 1094Q0 1120 -111 1094z" fill="#1d1a17"/><rect x="-24" y="1068" width="48" height="42" rx="6" fill="none" stroke="#dfa84a" stroke-width="9"/>
-<circle cx="0" cy="880" r="66" fill="#f0c9a6"/>
-<path d="M-70 872C-92 960 -50 1022 0 1030C50 1022 92 960 70 872C52 902 30 906 0 902C-30 906 -52 902 -70 872z" fill="#fff"/>
-<path d="M0 906C-16 888 -44 892 -54 912C-34 926 -12 922 0 910C12 922 34 926 54 912C44 892 16 888 0 906z" fill="#efe9dc"/>
-<path d="M-13 932Q0 944 13 932" stroke="#a8402d" stroke-width="5" stroke-linecap="round" fill="none"/>
-<circle cx="0" cy="890" r="12" fill="#dc9474"/><circle cx="-24" cy="868" r="6" fill="#1d1a17"/><circle cx="24" cy="868" r="6" fill="#1d1a17"/>
-<path d="M-70 836C-62 750 0 716 62 742C104 760 118 800 116 838C100 812 84 800 66 800L70 836z" fill="#b5503a"/><circle cx="116" cy="848" r="20" fill="#fff"/>
-<rect x="-84" y="820" width="168" height="36" rx="18" fill="#fff"/></g>`;
+// Dernière carte, sobre comme une carte de vœux : l'éventail du site devient un sapin en traits fins (un seul départ, l'étoile, et beaucoup de suites) ;
+// dans le ciel, le traîneau du Père Noël en silhouette.
+const ENCRE = '#1f3a2d', OR = '#b8781a';
+const etoile = (x, y, r, o = 1) => `<path fill="${OR}" opacity="${o}" d="M${x} ${y - r}Q${x} ${y} ${x + r * .72} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r * .72} ${y}Q${x} ${y} ${x} ${y - r}Z"/>`;
+const renne = (x, y) => `<g transform="translate(${x} ${y})" stroke="${ENCRE}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M-24 0C-10 -5 8 -4 22 -3" stroke-width="19"/><path d="M22 -5L37 -27" stroke-width="11"/><path d="M37 -30L52 -24" stroke-width="10"/>
+<path d="M36 -34L32 -42" stroke-width="5"/><path d="M39 -36C34 -50 38 -58 30 -68M37 -50L48 -60M35 -56L24 -58" stroke-width="3.2"/>
+<path d="M22 4L42 10L54 2M16 6L32 20L46 18" stroke-width="5"/><path d="M-28 4L-42 16L-58 16M-22 6L-32 24L-48 30" stroke-width="5"/><path d="M-33 -4L-40 -10" stroke-width="5"/></g>`;
+const TRAINEAU = `<g stroke="${ENCRE}" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-62 -34C-64 -6 -52 8 -30 8H30C46 8 52 -4 50 -22C40 -12 26 -14 14 -16H-30C-46 -18 -48 -34 -62 -34z" fill="${ENCRE}" stroke-width="3"/>
+<path d="M-60 28H48C64 28 70 16 64 6M-32 10V28M24 10V28" fill="none" stroke-width="4.5"/>
+<path d="M-50 -22C-60 -52 -38 -66 -26 -58C-14 -50 -14 -32 -18 -18z" fill="${ENCRE}" stroke-width="2"/>
+<path d="M-12 -14C-12 -42 0 -48 8 -48C20 -46 24 -30 24 -14z" fill="${ENCRE}" stroke-width="2"/><circle cx="8" cy="-57" r="10" fill="${ENCRE}" stroke="none"/>
+<path d="M-3 -62C-2 -76 10 -78 18 -64M2 -72C-8 -76 -14 -72 -17 -64" fill="${ENCRE}" stroke-width="4"/><circle cx="-18" cy="-61" r="4.5" fill="${ENCRE}" stroke="none"/>
+<path d="M14 -36L36 -30" stroke-width="7" fill="none"/></g>`;
 const fetes = () => {
-  const n = 31, traits = Array.from({ length: n }, (_, k) => {
-    const t = (k / (n - 1)) * 2 - 1;
-    return `<path d="M365 612C${365 + t * 40} 800 ${365 + t * 170} 1000 ${365 + t * 285} 1190" stroke="${k % 5 === 2 ? '#b8781a' : '#3f8a62'}" stroke-width="3.4"/>`;
+  const n = 45, traits = Array.from({ length: n }, (_, k) => {
+    const t = (k / (n - 1)) * 2 - 1, or = k % 11 === 5;
+    return `<path d="M700 640C${700 + t * 30} 850 ${700 + t * 170} 1060 ${700 + t * 300} ${1262 + 26 * (1 - t * t)}" stroke="${or ? OR : '#2f6b4b'}" stroke-width="${or ? 3.2 : 2}"/>`;
   });
-  const boules = [[-.5, .42], [.45, .5], [-.1, .6], [-.72, .68], [.7, .74], [.18, .8], [-.4, .86], [-.88, .93], [.52, .93], [.92, .95]].map(([t, u], k) => {
-    const [x, y] = branche(t, u); return `<circle cx="${x}" cy="${y}" r="${12 + u * 7}" fill="${['#b5503a', '#dfa84a', '#4d7396'][k % 3]}" stroke="#f4efe4" stroke-width="4"/>`; });
-  const ciel = [[640, 610, 15], [930, 560, 22], [1010, 690, 12], [120, 640, 17], [90, 850, 12], [560, 760, 12], [700, 720, 18], [860, 235, 26], [965, 330, 15], [790, 370, 12], [985, 215, 11], [205, 760, 10]].map(([x, y, r]) => etoile(x, y, r, '#dfa84a'));
-  const neige = [[60, 720], [180, 930], [250, 620], [490, 650], [600, 860], [640, 990], [760, 640], [860, 660], [1020, 800], [1030, 980], [50, 1010], [570, 560], [820, 560]].map(([x, y], k) => `<circle cx="${x}" cy="${y}" r="${5 + k % 3 * 2}" fill="#fff"/>`);
-  return `<svg width="1080" height="1350" viewBox="0 0 1080 1350" fill="none">${neige.join('')}${ciel.join('')}<path d="M0 1200C220 1150 420 1168 620 1180S940 1160 1080 1176V1350H0z" fill="#fff"/>
-<rect x="341" y="1180" width="48" height="56" rx="4" fill="#7a5326"/><path d="M365 612C325 800 195 1000 80 1190Q365 1236 650 1190C535 1000 405 800 365 612z" fill="#3f8a62" opacity=".16"/>${traits.join('')}<path d="M80 1190Q365 1236 650 1190" stroke="#3f8a62" stroke-width="4"/>
-${boules.join('')}${etoile(365, 606, 44, '#b8781a')}${cadeau(120, 1268, 120, 86, '#b5503a', '#f0d9a8')}${cadeau(258, 1280, 84, 62, '#4d7396', '#fff')}${cadeau(470, 1272, 104, 78, '#dfa84a', '#b5503a')}
-<g transform="translate(0 58)">${PERE_NOEL}</g></svg>`;
+  const ciel = [[640, 560, 13], [985, 610, 20], [905, 720, 11], [80, 900, 12], [250, 985, 18], [470, 880, 12], [130, 1120, 10], [1010, 860, 13], [400, 1120, 11], [905, 250, 30], [990, 345, 14], [800, 350, 12]].map(([x, y, r]) => etoile(x, y, r, .9));
+  return `<svg width="1080" height="1350" viewBox="0 0 1080 1350" fill="none">${ciel.join('')}${traits.join('')}
+<path d="M700 1290V1312" stroke="${ENCRE}" stroke-width="22"/><path d="M72 1312H1008" stroke="#121212" stroke-width="3"/>${etoile(700, 622, 62)}
+<path d="M72 860C150 830 190 806 226 776" stroke="${OR}" stroke-width="2.4" stroke-dasharray="1 11" stroke-linecap="round"/>
+<g transform="translate(190 742) rotate(-14) scale(.92)">${TRAINEAU}<path d="M36 -30L342 -8M50 -8L342 2" stroke="${ENCRE}" stroke-width="2"/>${renne(160, -4)}${renne(290, -4)}</g></svg>`;
 };
 const CARTES = () => [
   ['Nouveau', 'Scénario fait peau neuve', 'Un site qui se lit comme un journal, sur téléphone comme sur ordinateur.', `<div class="ord"><i></i><i></i><i></i><img src="${IMG('accueil')}"></div>`],

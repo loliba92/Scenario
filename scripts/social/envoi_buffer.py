@@ -53,7 +53,7 @@ HEURES = [(9, 0), (10, 0), (11, 0), (12, 0), (13, 0), (14, 0), (15, 0), (15, 30)
           (21, 0), (22, 0)]      # édition, 11 actualités, météo et décryptage doivent tenir
 DEMI_HEURES = [(h, 30) for h in range(9, 23) if (h, 30) not in HEURES + VITRINE and h != 19]      # Threads seul (19 h 30 : le Reel)
 HEURE_EDITION = [(9, 0)]                                 # le scénario du jour, sur les trois réseaux (demande du propriétaire, 25 décembre 2026 ; midi la veille)
-JOURS_REEL = (0, 2, 4)                           # lundi, mercredi, vendredi : la météo y est en vidéo, le carrousel va sur Threads
+JOURS_REEL = (0, 1, 2, 3, 4, 5)                  # du lundi au samedi (demande du propriétaire, 30 décembre 2026) : la météo y est en vidéo, le carrousel va sur Threads ; dimanche, « On rembobine »
 MARGE = dt.timedelta(minutes=5)
 RESEAUX = ("facebook", "threads", "instagram")
 METADONNEES = {"facebook": {"facebook": {"type": "post"}}, "instagram": {"instagram": {"type": "post", "shouldShareToFeed": True}}}

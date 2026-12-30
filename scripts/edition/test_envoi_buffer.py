@@ -166,9 +166,10 @@ class EnvoiTest(unittest.TestCase):
         jeudi, vendredi = dt.date(2026, 12, 24), dt.date(2026, 12, 25)
         for fiche in ({"creneau": "soir", "rang": 0}, {"creneau": "matin", "rang": 1}):
             self.assertEqual(b.reseaux_de(fiche, jeudi), ("threads",))
-        for fiche in ({"creneau": "edition"}, {"creneau": "pub"}, {"id": "meteo-x", "creneau": "soir"}):
+        for fiche in ({"creneau": "edition"}, {"creneau": "pub"}):
             self.assertEqual(b.reseaux_de(fiche, jeudi), b.RESEAUX)
-        self.assertEqual(b.reseaux_de({"id": "meteo-x", "creneau": "soir"}, vendredi), ("threads",))
+        for jour in (jeudi, vendredi):          # Instagram et Facebook reçoivent le Reel, du lundi au samedi
+            self.assertEqual(b.reseaux_de({"id": "meteo-x", "creneau": "soir"}, jour), ("threads",))
 
     def test_le_scenario_part_a_9_h_et_les_actualites_sur_threads(self):
         etat, faux = {"depuis": self.MATIN.isoformat()}, FauxBuffer()
