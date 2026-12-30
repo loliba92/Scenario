@@ -7,7 +7,10 @@ Le même regard vérifie que la photo va avec le titre (30 décembre 2026 : Dona
 Chaque photo affichée est regardée une seule fois par nouvelle (Gemini, environ 0,0016 $ ; réponses gardées dans data/photos-controle.json). Une photo
 refusée, ou absente, est remplacée : d'abord par notre photothèque (banque_photos), si le titre nomme un de ses sujets, sans montrer deux fois
 la même ni couper une tête ; sinon par la photo d'un autre article du sujet, regardée elle aussi ; sinon une vue
-du pays dans la photothèque, sauf pour des morts ; sinon rien. Jamais bloquant."""
+du pays dans la photothèque, sauf pour des morts ; sinon rien. Jamais bloquant.
+
+Notre photothèque passe d'abord, quand elle convient sans aucun doute ; au moindre doute, la photo du journal reste (choix du propriétaire,
+30 décembre 2026, « graduel ») : seulement les nouvelles du jour, quelques-unes par passage (`phototheque_dabord`)."""
 from __future__ import annotations
 
 import json
@@ -27,6 +30,7 @@ SITE = "https://lesscenarios.fr/"
 MAX_REGARDS = 60          # garde-fou de coût : au plus 60 photos regardées par passage (environ 0,10 $)
 DEJA_VUES = 15            # dont au plus 15 photos déjà regardées pour le texte, à comparer à leur titre
 AUTRES_ARTICLES = 3
+ARCHIVES_PAR_PASSAGE = 6  # notre photothèque d'abord : au plus 6 nouvelles du jour essayées par passage, pour avancer pas à pas
 
 
 def charger(chemin: Path = ETAT) -> dict:
@@ -34,7 +38,8 @@ def charger(chemin: Path = ETAT) -> dict:
         d = json.loads(chemin.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         d = {}
-    return {"texte": d.get("texte") or {}, "choix": d.get("choix") or {}, "accord": d.get("accord") or {}}
+    return {"texte": d.get("texte") or {}, "choix": d.get("choix") or {}, "accord": d.get("accord") or {},
+            "archives": d.get("archives") or {}}
 
 
 def regarder(url: str, titre: str = "", resume: str = "") -> dict | None:
@@ -51,7 +56,33 @@ def regarder(url: str, titre: str = "", resume: str = "") -> dict | None:
         return None
 
 
-def controler(donnees: dict, voir=regarder, lire=None, chemin: Path = ETAT, choisir=banque_photos.choisir, journal=print) -> int:
+def phototheque_dabord(fiches: list[dict], jour: str, archives: dict, choisir=banque_photos.choisir, sure=point_focal.archive_sure, journal=print) -> int:
+    """Nos photos avant celles des journaux, seulement quand elles conviennent sans aucun doute. `archives` garde chaque réponse : une nouvelle
+    n'est essayée qu'une fois par titre. Renvoie le nombre de photos mises."""
+    prises = {Path(it["image"]).name for it in fiches if (it.get("image") or "").startswith(SITE)}
+    essais = mises = 0
+    for it in fiches:
+        titre, image = it.get("titre_fr") or it["titre"], it.get("image") or ""
+        deja = archives.get(it["id"])
+        if image.startswith(SITE) or climat.bilan_morts(titre):
+            continue
+        if not deja or deja["titre"] != titre:
+            if it.get("date") != jour or essais >= ARCHIVES_PAR_PASSAGE or not (libre := choisir(titre, exclues=prises, large=True)):
+                continue
+            essais += 1
+            sur = sure(libre[0], titre, it.get("en_clair") or "", libre[0].stem.rsplit("-", 1)[0].replace("-", " "))
+            if sur is None:
+                continue                                 # pas de réponse : la photo du journal reste, on redemandera
+            deja = archives[it["id"]] = {"titre": titre, "image": libre[0].name if sur else "", "credit": libre[1] if sur else ""}
+            journal(f"Photothèque {'retenue' if sur else 'écartée, photo du journal gardée'} : {titre[:70]} | {libre[0].name}")
+        if deja["image"] and deja["image"] not in prises:
+            prises.add(deja["image"])
+            it["image"], it["image_source"] = SITE + "assets/banque/" + deja["image"], deja["credit"]
+            mises += 1
+    return mises
+
+
+def controler(donnees: dict, voir=regarder, lire=None, chemin: Path = ETAT, choisir=banque_photos.choisir, journal=print, sure=point_focal.archive_sure) -> int:
     """Remplace ou retire les photos refusées des nouvelles affichées. Renvoie le nombre de fiches changées."""
     if lire is None:
         from press_images import fetch_og_image
@@ -79,6 +110,8 @@ def controler(donnees: dict, voir=regarder, lire=None, chemin: Path = ETAT, choi
         return accord.get(marque(it, url)) is True and texte.get(url) is False
 
     fiches = sorted(a.fiches_affichees(donnees), key=a.date_de, reverse=True)      # les plus récentes d'abord, si le plafond est atteint
+    archives = etat["archives"]
+    changees = phototheque_dabord(fiches, donnees.get("genere_le") or "", archives, choisir, sure, journal)
     a_voir = [(it, u) for it in fiches if (u := (it.get("image") or "").strip()) and not u.startswith(SITE) and not texte.get(u) and marque(it, u) not in accord]
     neuves = [x for x in a_voir if x[1] not in texte]
     a_voir = (neuves + [x for x in a_voir if x[1] in texte][:DEJA_VUES])[:MAX_REGARDS]
@@ -87,7 +120,6 @@ def controler(donnees: dict, voir=regarder, lire=None, chemin: Path = ETAT, choi
             retenir(it, u, rep)
     reste -= len(a_voir)
     prises = {Path(it["image"]).name for it in fiches if (it.get("image") or "").startswith(SITE)} | {Path(c["image"]).name for c in choix.values() if c["image"]}
-    changees = 0
     for it in fiches:
         url = (it.get("image") or "").strip()
         if url.startswith(SITE) or url and not refusee(it, url):
@@ -121,6 +153,7 @@ def controler(donnees: dict, voir=regarder, lire=None, chemin: Path = ETAT, choi
     ids = {it["id"] for l in donnees["jours"].values() for it in l}
     vues = {(it.get("image") or "").strip() for l in donnees["jours"].values() for it in l}
     etat = {"texte": {u: r for u, r in texte.items() if r or u in vues}, "choix": {i: c for i, c in choix.items() if i in ids},
-            "accord": {k: r for k, r in accord.items() if k.split(" ")[0] in ids}}
+            "accord": {k: r for k, r in accord.items() if k.split(" ")[0] in ids},
+            "archives": {i: r for i, r in archives.items() if i in ids}}
     chemin.write_text(json.dumps(etat, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     return changees

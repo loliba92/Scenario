@@ -15,6 +15,14 @@ def fiche(nom, **k):
 
 
 class Enrichir(unittest.TestCase):
+    def test_photos_en_largeur_pour_les_plus_cites(self):
+        """Un portrait serré perd la tête dans un cadre large (30 décembre 2026) : trois photos larges pour une personne souvent citée."""
+        from unittest import mock
+        sujet = {"photos": [{"fichier": "serre-1.jpg"}, {"fichier": "large-1.jpg"}]}
+        with mock.patch.object(x.b, "tient_en_large", lambda f: "large" in f.name):
+            self.assertEqual(x.manque_de_larges(sujet, 3), 2)
+            self.assertEqual(x.manque_de_larges(sujet, 1), 0)
+
     def test_le_fichier_ne_nomme_que_la_personne(self):
         oui = ["Emmanuel Macron February 2025 (cropped).jpg", "Macron au Salon de l'agriculture.jpg"]
         non = ["Emmanuel Macron, Xi Jinping.jpg", "Macron and Merz.jpg", "Protest against Macron.jpg", "Isaac Herzog 2025.jpg", "Signature of Macron.jpg", "Macron banner on a building.jpg", "Macron coin reverse.jpg"]
