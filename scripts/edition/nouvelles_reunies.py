@@ -14,8 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import actualite as a
 
-MODELE_CONTROLE = "google/gemini-3.7-flash"       # DeepSeek laissait passer des faits d'une autre affaire (essai du 30 décembre 2026)
-NOTE_CONTROLE = 3         # en secours (DeepSeek a écrit), Gemini contrôle les nouvelles importantes ; sinon DeepSeek contrôle
+MODELE_SECOURS = "google/gemini-3.7-flash"        # écrit quand le forfait n'est pas disponible (choix du propriétaire, 30 décembre 2026) ; DeepSeek contrôle toujours
 JOURS = 2                 # aujourd'hui et hier
 LOT, LOT_SIGNES = 5, 40_000
 FICHES_MAX = 40           # par passage, les plus importantes d'abord
@@ -140,7 +139,7 @@ def lots(couples: list) -> list[list]:
 
 
 def rediger(couples: list, ecrire, journal=print) -> dict[str, dict]:
-    """id → {"resume", "phrases", "claude"} ; un résumé refusé est redemandé une fois, puis laissé (l'actuel reste)."""
+    """id → {"resume", "faits"} ; un résumé refusé est redemandé une fois, puis laissé (l'actuel reste)."""
     recus: dict[str, dict] = {}
     refus: dict[str, str] = {}
     a_faire = couples
@@ -158,8 +157,7 @@ def rediger(couples: list, ecrire, journal=print) -> dict[str, dict]:
                 resume, actuel = propre(x.get("resume")), it.get("en_clair") or ""
                 defaut = "" if resume == actuel else defaut_resume(it.get("titre_fr") or it["titre"], resume, actuel)
                 refus[it["id"]] = f"ton résumé précédent a été refusé : « {resume} » {defaut}" if defaut else ""
-                recus[it["id"]] = {"resume": "" if defaut or resume == actuel else resume, "faits": [propre(f) for f in x["faits"][:POINTS_MAX + 2]],
-                                   "claude": bool(getattr(ecrire, "etat", {}).get("claude"))}
+                recus[it["id"]] = {"resume": "" if defaut or resume == actuel else resume, "faits": [propre(f) for f in x["faits"][:POINTS_MAX + 2]]}
         a_faire = [c for c in couples if refus.get(c[0]["id"])]
         if not a_faire:
             break
@@ -189,10 +187,10 @@ def controler(it: dict, membres: list[dict], ecrit: dict, controle) -> tuple[str
     return resume, points
 
 
-def mettre_a_jour(donnees: dict, ecrire=None, controle=None, controle_secours=None, journal=print) -> int:
+def mettre_a_jour(donnees: dict, ecrire=None, controle=None, journal=print) -> int:
     """Relit les fiches d'aujourd'hui et d'hier qui réunissent plusieurs nouvelles. Renvoie le nombre de fiches relues.
-    Sonnet écrit, sur le forfait (choix du propriétaire, 30 décembre 2026), et DeepSeek contrôle. Forfait à préserver ou panne : DeepSeek écrit,
-    et Gemini contrôle les nouvelles importantes."""
+    Sonnet écrit, sur le forfait (choix du propriétaire, 30 décembre 2026) ; forfait à préserver ou panne : Gemini, par OpenRouter.
+    DeepSeek contrôle chaque phrase dans les deux cas."""
     par_fiche, a_lire = groupes(donnees), []
     for j in sorted(donnees["jours"], reverse=True)[:JOURS]:
         for it in donnees["jours"][j]:
@@ -209,7 +207,7 @@ def mettre_a_jour(donnees: dict, ecrire=None, controle=None, controle_secours=No
             return 0
         import redaction_claude
         controle = a._appel_modele(a.MODELE, cle)
-        ecrire, controle_secours = redaction_claude.pour_titres(controle, journal, "nouvelles réunies"), a._appel_modele(MODELE_CONTROLE, cle)
+        ecrire = redaction_claude.pour_titres(a._appel_modele(MODELE_SECOURS, cle), journal, "nouvelles réunies")
     controle = controle or ecrire
     ecrits = rediger(a_lire, ecrire, journal)
 
@@ -218,9 +216,8 @@ def mettre_a_jour(donnees: dict, ecrire=None, controle=None, controle_secours=No
         ecrit = ecrits.get(it["id"])
         if not ecrit:
             return None
-        strict = controle_secours and not ecrit["claude"] and (it.get("note") or 0) >= NOTE_CONTROLE
         try:
-            return controler(it, membres, ecrit, controle_secours if strict else controle)
+            return controler(it, membres, ecrit, controle)
         except Exception as err:        # noqa: BLE001 — jamais bloquant : la fiche garde son texte
             journal(f"Nouvelles réunies : fiche ignorée, relue au prochain passage ({type(err).__name__})")
             return None
