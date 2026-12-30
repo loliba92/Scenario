@@ -192,6 +192,7 @@ liste à la main (seul l'ordre/l'ajout automatique compte), sauf pour rayer
 un sujet devenu manifestement sans suite (voir marche à suivre dans
 `docs/ARCHITECTURE.md`).
 
+- 30.12.2026 — [Le judoka Teddy Riner relance sa campagne présidentielle à moins de quatre mois du vote](../archives/2026-12-30.html)
 - 29.12.2026 — [Cuba : les États-Unis vont-ils frapper une nouvelle fois ?](../archives/2026-12-29.html)
 - 28.12.2026 — [Puces IA : les États-Unis bloquent la Chine](../archives/2026-12-28.html)
 - 27.12.2026 — [Tchad : Boko Haram tue 56 soldats, le Sahel s'embrase-t-il ?](../archives/2026-12-27.html)
