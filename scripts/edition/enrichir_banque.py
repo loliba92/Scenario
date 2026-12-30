@@ -53,6 +53,7 @@ MAX_PAR_SUJET, CITATIONS_NOUVEAU, LARGEUR_MIN, AGE_MAX_ANS = 8, 3, 700, 4
 PAUSE_VAINE, PAUSE_PAS_UNE_PERSONNE = 7, 30        # jours avant de rechercher à nouveau un nom qui n'a rien donné : les suivants ont leur tour
 MODELE_THEME = os.environ.get("OPENROUTER_MODEL_THEME", "google/gemini-3.7-flash")
 WIKIS = ("fr", "en")
+LARGES_VOULUES = 3         # photos où la tête tient entière dans un cadre large : le site n'emploie que celles-là (30 décembre 2026)
 LICENCE = re.compile(r"^(public domain|pdm|cc0|cc by(-sa)? \d)", re.I)
 # Fichiers qui ne montrent pas la personne elle-même, la montrent avec quelqu'un d'autre, ou la dégradent.
 ECARTES = re.compile(r"\b(and|with|et|avec|y|con|und|mit|meets?|meeting|rencontre|visit|summit|sommet|family|famille|couple|signature|logo|"
@@ -108,10 +109,18 @@ def mettre_en_pause(nom: str, recherches: dict, jours: int) -> None:
     recherches[nom] = (dt.date.today() + dt.timedelta(days=jours)).isoformat()
 
 
+def manque_de_larges(sujet: dict, citations: int) -> int:
+    """Combien de photos en largeur il manque à une personne souvent citée, même si elle a déjà son compte de portraits serrés."""
+    if citations < CITATIONS_NOUVEAU:
+        return 0
+    return max(0, LARGES_VOULUES - sum(b.tient_en_large(b.DOSSIER / p["fichier"]) for p in sujet["photos"]))
+
+
 def a_servir(titres: list[str], banque: dict, recherches: dict | None = None) -> list[tuple[str, int]]:
     """Les personnes de la banque à qui il manque des photos, les plus citées d'abord."""
     citations = collections.Counter(b.sujet_de(t, banque) for t in titres)
-    manque = [(nom, citations[nom]) for nom, s in banque.items() if s["type"] == "personne" and len(s["photos"]) < droit(citations[nom])
+    manque = [(nom, citations[nom]) for nom, s in banque.items() if s["type"] == "personne"
+              and (len(s["photos"]) < droit(citations[nom]) or manque_de_larges(s, citations[nom]))
               and (s.get("a_prendre") or not en_pause(nom, recherches or {}))]
     return sorted(manque, key=lambda x: -x[1])[:SUJETS_PAR_JOUR]
 
@@ -171,7 +180,7 @@ def fiches(fichiers: list[str], interroger=appel) -> list[dict]:
     for page in (rep.get("query") or {}).get("pages") or []:
         for i in page.get("imageinfo", []):
             lire = lambda c: re.sub(r"\s+", " ", re.sub("<[^>]+>", "", str((i["extmetadata"].get(c) or {}).get("value", "")))).strip()      # noqa: E731,B023
-            sortie.append({"nom": page["title"].split(":", 1)[1], "largeur": i["width"], "licence": lire("LicenseShortName"), "licence_url": lire("LicenseUrl"),
+            sortie.append({"nom": page["title"].split(":", 1)[1], "largeur": i["width"], "hauteur": i.get("height") or 0, "licence": lire("LicenseShortName"), "licence_url": lire("LicenseUrl"),
                            "auteur": lire("Artist"), "date": lire("DateTimeOriginal"), "origine": i["descriptionurl"],
                            "image": i.get("thumburl") if i["width"] > 1280 else i["url"]})
     return sortie
@@ -334,10 +343,10 @@ def enregistrer(im, banque: dict, nom: str, f: dict, dossier: Path) -> None:
                                   "auteur": f["auteur"][:120], "date": f["date"], "origine": f["origine"], "ajoutee": dt.date.today().isoformat()})
 
 
-def ajouter(banque: dict, nom: str, f: dict, octets: bytes, dossier: Path) -> bool:
+def ajouter(banque: dict, nom: str, f: dict, octets: bytes, dossier: Path, large: bool = False) -> bool:
     from PIL import Image, ImageOps
     im = ImageOps.exif_transpose(Image.open(io.BytesIO(octets))).convert("RGB")
-    if im.width < LARGEUR_MIN or point_focal.nombre_de_visages(im) != 1 \
+    if im.width < LARGEUR_MIN or large and not b.tete_entiere(im) or point_focal.nombre_de_visages(im) != 1 \
             or deja_vue(im, [rep / p["fichier"] for p in banque[nom]["photos"] for rep in {b.DOSSIER, dossier}]):
         return False
     avis = sans_texte(im)
@@ -370,7 +379,8 @@ def enrichir(banque: dict, refus: dict, titres: list[str], dossier: Path, ajoute
     connues = {urllib.parse.unquote(p["origine"]) for s in banque.values() for p in s["photos"]}
     servis, echecs = a_servir(titres, banque, recherches), 0
     for nom, citations in servis:
-        place = droit(citations) - len(banque[nom]["photos"])
+        libres, larges = droit(citations) - len(banque[nom]["photos"]), manque_de_larges(banque[nom], citations)
+        place = max(libres, larges)
         retenues = banque[nom].get("a_prendre", [])           # photos déjà choisies à l'œil : elles passent en premier
         try:
             trouvees, echecs = fiches([x for x in dict.fromkeys(retenues + candidates(nom, interroger)) if x not in refus], interroger), 0
@@ -383,7 +393,7 @@ def enrichir(banque: dict, refus: dict, titres: list[str], dossier: Path, ajoute
         except Exception as err:  # noqa: BLE001 — une réponse inattendue pour une personne ne prive pas les autres (29 décembre 2026)
             print(f"{nom} : réponse inattendue ({type(err).__name__}: {str(err)[:80]})")
             continue
-        trouvees.sort(key=lambda f: f["nom"] not in retenues)
+        trouvees.sort(key=lambda f: (f["nom"] not in retenues, f["largeur"] <= f.get("hauteur", 0)))      # en largeur d'abord
         print(f"{nom} : {citations} citations, {place} place(s), {len(trouvees)} photo(s) à examiner")
         avant, non_lues = len(ajoutees), 0
         for f in trouvees:
@@ -392,7 +402,7 @@ def enrichir(banque: dict, refus: dict, titres: list[str], dossier: Path, ajoute
             if urllib.parse.unquote(f["origine"]) in connues or not acceptable(f, dt.date.today()):
                 continue
             try:
-                bonne = ajouter(banque, nom, f, lire_image(f["image"]), dossier)
+                bonne = ajouter(banque, nom, f, lire_image(f["image"]), dossier, large=libres <= 0)
             except Exception as err:  # noqa: BLE001 — image non servie : on réessaiera demain
                 print(f"  photo non lue ({type(err).__name__}) : {f['nom'][:70]}")
                 non_lues += 1

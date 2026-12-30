@@ -51,14 +51,18 @@ def sujet_de(titre: str, banque: dict, decor: bool = False) -> str | None:
 CADRE_LARGE = 1.78           # le cadre le plus allongé du site (téléphone)
 
 
+def tete_entiere(im) -> bool:
+    import point_focal
+    tete = point_focal.tete_et_visage(im)
+    return not tete or (tete[3] - tete[2]) / 100 * im.height <= im.width / CADRE_LARGE
+
+
 def tient_en_large(fichier: Path) -> bool:
     """La tête entière tient-elle dans un cadre large ? Un portrait serré et haut y perd le front ou le menton (30 décembre 2026, Sheikh Hasina)."""
-    import point_focal
     from PIL import Image
     try:
         with Image.open(fichier) as im:
-            tete = point_focal.tete_et_visage(im.convert("RGB"))
-            return not tete or (tete[3] - tete[2]) / 100 * im.height <= im.width / CADRE_LARGE
+            return tete_entiere(im.convert("RGB"))
     except OSError:
         return False
 

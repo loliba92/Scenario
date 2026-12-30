@@ -69,6 +69,24 @@ class PhotosSiteTest(unittest.TestCase):
         self.passer(f, mock.Mock(side_effect=AssertionError), etat=etat)
         self.assertEqual(f[0]["image"], "https://autre.fr/bonne.jpg")
 
+    def test_notre_phototheque_d_abord_seulement_si_elle_convient(self):
+        def fiches():
+            return [fiche("a", "https://m.fr/1.jpg"), fiche("b", "https://m.fr/2.jpg"), fiche("c", "https://m.fr/3.jpg", date="2026-12-28"),
+                    fiche("d", "https://m.fr/4.jpg", titre_fr="Une explosion fait 21 morts à Paris")]
+        choisir = lambda t, exclues=(), decor=False, large=False: next(((Path(n), "Ana") for n in ("x-1.jpg", "x-2.jpg") if n not in exclues), None)    # noqa: E731
+        f, archives = fiches(), {}
+        n = p.phototheque_dabord(f, "2026-12-29", archives, choisir, lambda c, titre, *_: titre == "Titre a", lambda *_: None)
+        self.assertEqual(n, 1)
+        self.assertEqual([x["image"] for x in f], [p.SITE + "assets/banque/x-1.jpg", "https://m.fr/2.jpg", "https://m.fr/3.jpg", "https://m.fr/4.jpg"])   # doute, veille, morts : photo du journal
+        # la photo du journal revient au passage suivant : même réponse, sans redemander
+        f = fiches()
+        p.phototheque_dabord(f, "2026-12-29", archives, choisir, mock.Mock(side_effect=AssertionError), lambda *_: None)
+        self.assertEqual(f[0]["image"], p.SITE + "assets/banque/x-1.jpg")
+        # sans réponse du modèle : photo du journal, et la question sera reposée
+        f, archives = fiches(), {}
+        p.phototheque_dabord(f, "2026-12-29", archives, choisir, lambda *_: None, lambda *_: None)
+        self.assertEqual((f[0]["image"], archives), ("https://m.fr/1.jpg", {}))
+
     def test_un_ancien_choix_refuse_depuis_ne_revient_pas(self):
         """Le chancelier allemand restait au-dessus d'une manifestation à Cuba : refusé, puis repris dans les anciens choix (30 décembre 2026)."""
         url = "https://m.fr/ailleurs.jpg"
