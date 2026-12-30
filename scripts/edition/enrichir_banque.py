@@ -54,6 +54,7 @@ MAX_PAR_SUJET, CITATIONS_NOUVEAU, LARGEUR_MIN, AGE_MAX_ANS = 8, 3, 700, 4
 PAUSE_VAINE, PAUSE_PAS_UNE_PERSONNE = 7, 30        # jours avant de rechercher à nouveau un nom qui n'a rien donné : les suivants ont leur tour
 MODELE_THEME = os.environ.get("OPENROUTER_MODEL_THEME", "google/gemini-3.7-flash")
 WIKIS = ("fr", "en")
+EXAMINEES_MAX = 120
 LARGES_VOULUES = 3         # photos où la tête tient entière dans un cadre large : le site n'emploie que celles-là (30 décembre 2026)
 MOIS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
 CITATIONS_MOIS, MOIS_FOUILLES = 15, 5
@@ -186,8 +187,15 @@ def candidates(nom: str, interroger=appel, citations: int = 0) -> list[str]:
 
 
 def fiches(fichiers: list[str], interroger=appel) -> list[dict]:
+    """La fiche de chaque photo, quarante par question ; un refus après la première garde ce qui est déjà lu."""
     if not fichiers:
         return []
+    if len(fichiers) > 40:
+        debut = fiches(fichiers[:40], interroger)
+        try:
+            return debut + fiches(fichiers[40:EXAMINEES_MAX], interroger)
+        except Sature:
+            return debut
     rep = interroger("commons.wikimedia.org", {"action": "query", "titles": "|".join("File:" + f for f in fichiers[:40]), "prop": "imageinfo",
                                                "iiprop": "url|size|extmetadata", "iiurlwidth": 1280})
     sortie = []
@@ -233,7 +241,8 @@ def photos_de_theme(recherches: list[str], interroger=appel) -> list[list[str]]:
 
 QUESTION_PERSONNE = ("Cette image doit illustrer un article sur une personnalité, sur un site d'information. Convient-elle ? Non si l'on peut y lire un texte, "
                      "un slogan ou le nom ou le logo d'un média, d'un parti ou d'une marque (pupitre, affiche, mur, écran, vêtement) ; non si ce n'est pas une vraie photo "
-                     "(dessin, pièce, montage) ; non si elle est floue ou ridicule. Un drapeau, un insigne minuscule ou un texte illisible ne gênent pas. "
+                     "(dessin, pièce, montage) ; non si elle est floue, en noir et blanc, trop sombre ou ridicule ; "
+                     "non si la tête ou le chapeau est coupé ou touche le bord, si la personne est petite, de dos ou cachée, si un objet ou quelqu'un de flou gêne au premier plan. Un drapeau, un insigne minuscule ou un texte illisible ne gênent pas. "
                      'Réponds en JSON : {"convient": true ou false, "raison": "une phrase courte"}')
 
 
@@ -372,7 +381,7 @@ def ajouter(banque: dict, nom: str, f: dict, octets: bytes, dossier: Path, large
     if im.width < LARGEUR_MIN or point_focal.nombre_de_visages(im) != 1 \
             or deja_vue(im, [rep / p["fichier"] for p in banque[nom]["photos"] for rep in {b.DOSSIER, dossier}]):
         return False
-    avis = sans_texte(im)
+    avis = sans_texte(b.recadrer(im, b.CADRES[0], point_focal.point_auto(im))[0] if large else im)      # en large : jugée comme le lecteur la verra
     if avis is None:
         raise OSError("sans avis")
     if avis:
