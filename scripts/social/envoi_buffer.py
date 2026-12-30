@@ -423,13 +423,15 @@ def envoyer_reel(etat: dict, dossier: Path, heure: str, buffer, maintenant: dt.d
     org, canaux = buffer.canaux()
     cle = f"reel-{fiche.get('id') or fiche['jour']}"          # « id » : une vidéo à part, en plus du Reel météo du soir
     note = etat.setdefault("envois", {}).get(cle) or {"quand": quand, "reseaux": {}}
-    manquants = [r for r in RESEAUX_REEL if note["reseaux"].get(r) in (None, "retirée")]          # retiré puis redemandé : il repart
+    manquants = [r for r in fiche.get("reseaux") or RESEAUX_REEL if note["reseaux"].get(r) in (None, "retirée")]          # retiré puis redemandé : il repart
     if not manquants:
         return 0
     erreurs = [f"Reel {r} : réseau déconnecté dans Buffer" for r in manquants if r not in canaux]
+    if all(i == "retirée" for i in note["reseaux"].values()):
+        note["quand"] = quand          # tout repart : c'est la nouvelle heure qui compte
     video = buffer.envoyer_fichier(org, dossier / "reel.mp4")
     for r in [r for r in manquants if r in canaux]:
-        fin = "lesscenarios.fr" if r == "facebook" else "Lien en bio pour tout lire sur lesscenarios.fr"
+        fin = "lesscenarios.fr" if r != "instagram" else "Lien en bio pour tout lire sur lesscenarios.fr"
         for essai in range(4):
             try:
                 note["reseaux"][r] = buffer.programmer(canaux[r], r, f"{couper(fiche['texte'], LIMITES[r] - len(fin) - 2)}\n\n{fin}", [video], quand, reel=True)
