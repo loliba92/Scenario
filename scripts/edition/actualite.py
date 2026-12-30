@@ -527,7 +527,7 @@ def fusionner(histo: dict, veille: dict, archives: list[dict] | None = None) -> 
                 if ancien.get("titre_fr") and not it.get("titre_fr"):
                     it["titre_fr"] = ancien["titre_fr"]
             elif ancien.get("en_clair") and len(ancien["en_clair"]) <= RESUME_MAX and memes_liens:
-                for cle in ("titre_fr", "titre_court", "en_clair", "theme", "theme_origine", "titre_relu", "sans_fait", "texte_du"):
+                for cle in ("titre_fr", "titre_court", "en_clair", "theme", "theme_origine", "titre_relu", "sans_fait", "texte_du", "points", "reunis"):
                     if ancien.get(cle):
                         it[cle] = ancien[cle]
             elif ancien.get("titre_fr") and not it.get("titre_fr"):     # titre traduit seul, sans explication
@@ -1485,6 +1485,7 @@ def relire_coherence(donnees: dict, appel=None, appel_explication=None, appel_ve
             continue
         if v.get("faute") == "resume" and it.get("liens") and id(it) in du_jour and appel_explication:
             it["en_clair"] = None            # refait par le modèle avec le motif, puis relu
+            it.pop("points", None)
             a_refaire.append((it, motif))
         else:
             journal(f"Fiche écartée : {(it.get('titre_fr') or it['titre'])[:70]} — {motif[:100]}")
@@ -3119,6 +3120,12 @@ def aussi_sur(liens: list[dict]) -> str:
     return ('<p class="fl-aussi">' + (f"Aussi\u00a0: {fr}" if fr else "") + ((("\u00a0; " if fr else "Aussi, ") + f"en anglais\u00a0: {en}") if en else "") + "</p>")
 
 
+def points_de(it: dict) -> str:
+    """Les faits apportés par les autres nouvelles réunies sous cette fiche (nouvelles_reunies.py), sous le résumé."""
+    lignes = "".join(f"<li>{typo(guillemets(p))}</li>" for p in it.get("points") or [])
+    return f'<ul class="fl-points">{lignes}</ul>' if lignes else ""
+
+
 def carte_fil(it: dict, aujourdhui: dt.date, grande: bool = False) -> str:
     """Une carte du fil : photo, titre, média. Elle se déplie : résumé, scénario lié, article à lire. Sans résumé, elle mène
     à l'article ; sans article, à l'édition de Scénario qui a traité le sujet ; sinon pas de carte."""
@@ -3149,7 +3156,7 @@ def carte_fil(it: dict, aujourdhui: dt.date, grande: bool = False) -> str:
         return (f'{tete}<a class="fl-a" href="{e(l["url"])}" target="_blank" rel="noopener noreferrer" aria-label="{e(titre)}, sur {e(source)} (nouvel onglet)">'
                 + texte(langue_source(source, " · ") + (" · parfois réservé aux abonnés" if payant(l) else "")) + "</a></article>")
     scenario = boite_scenario(c["date"], liee=True) if c["etat"] in ("traite", "deja", "ancien") and c.get("date") else ""
-    return (f'{tete}<details><summary class="fl-a">{texte(PLUS)}</summary><div class="fl-d"><p class="fl-res">{typo(it["en_clair"])}</p>{scenario}'
+    return (f'{tete}<details><summary class="fl-a">{texte(PLUS)}</summary><div class="fl-d"><p class="fl-res">{typo(it["en_clair"])}</p>{points_de(it)}{scenario}'
             f'<p class="fl-lire"><a href="{e(l["url"])}" target="_blank" rel="noopener noreferrer" aria-label="Lire sur {e(source)}{langue_source(source, ", ")} (nouvel onglet)">Lire sur {e(source)}{langue_source(source, ", ")}</a>{ABONNES if payant(l) else ""}</p>'
             + aussi_sur([x for x in uniques if x is not l])
             + "</div></details></article>")
@@ -4308,6 +4315,8 @@ def main(argv=None) -> int:
         remonter_dates_doublons(donnees)
         marquer_importance(donnees["jours"].get(donnees["genere_le"], []), une_forcee())
     if not args.sans_modele and not args.dry_run:      # après les doublons : une fiche a pu recevoir le titre d'une autre
+        import nouvelles_reunies             # toutes les nouvelles réunies sont lues : aucun détail important perdu (30 décembre 2026)
+        etape_sans_bloquer("Nouvelles réunies", nouvelles_reunies.mettre_a_jour, donnees)
         etape_sans_bloquer("Zone et domaine, titres changés", classer_nouvelles, donnees)
         etape_sans_bloquer("Contrôle des étiquettes", relire_etiquettes, donnees)
     etape_sans_bloquer("Contrôle fixe", controle_fixe, donnees)

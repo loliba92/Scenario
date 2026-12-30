@@ -893,61 +893,61 @@
    "variation": -4
   },
   "2026-12-29": {
-   "score": 33,
+   "score": 36,
    "etiquette": "Inquiétant",
-   "nb": 83,
+   "nb": 82,
    "cote": "off",
    "facteurs": [
     {
-     "id": "frappes-americaines-sur-cuba-donald-trump-veut-imposer-son-t",
-     "titre": "Par crainte de tirs de missiles, les avions de ligne n'ont plus le droit de survoler Cuba",
+     "id": "une-nouvelle-attaque-russe-fait-trois-morts-a-zaporijjia-dan",
+     "titre": "Des frappes russes font au moins trois morts à Zaporijjia, en Ukraine",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 3
+    },
+    {
+     "id": "gunmen-kill-at-least-34-people-in-mozambique-church-attack-c",
+     "titre": "Au moins 34 personnes ont été tuées dans l'attaque d'une église au Mozambique",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 1
     },
     {
      "id": "palestine-le-bilan-des-morts-a-gaza-atteint-les-75-000-perso",
      "titre": "Le bilan des morts à Gaza atteint 75 000 personnes, selon les autorités locales",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 4
-    },
-    {
-     "id": "missile-abattu-en-finlande-vladimir-poutine-reconna-t-la-res",
-     "titre": "Poutine présente ses excuses à la Finlande après l'intrusion d'un missile russe",
      "sens": "on",
-     "facteur": "avis du modèle",
+     "facteur": "cessez-le-feu",
      "part": 4
     }
    ],
    "cotes": {
     "off": [
-     "Par crainte de tirs de missiles, les avions de ligne n'ont plus le droit de survoler Cuba",
-     "Le bilan des morts à Gaza atteint 75 000 personnes, selon les autorités locales",
-     "Des frappes russes font au moins trois morts à Zaporijjia, en Ukraine"
+     "Des frappes russes font au moins trois morts à Zaporijjia, en Ukraine",
+     "Au moins 34 personnes ont été tuées dans l'attaque d'une église au Mozambique",
+     "Des milliers de personnes fuient les combats à la frontière entre le Soudan et l'Éthiopie"
     ],
     "on": [
+     "Le bilan des morts à Gaza atteint 75 000 personnes, selon les autorités locales",
      "Poutine présente ses excuses à la Finlande après l'intrusion d'un missile russe",
-     "Donald Trump annonce un échange de 1 400 prisonniers russes et ukrainiens fin décembre",
-     "Le paracétamol fabriqué en France arrivera en pharmacie en juillet, sans coûter plus cher aux patients"
+     "Donald Trump annonce un échange de 1 400 prisonniers russes et ukrainiens fin décembre"
     ]
    },
    "sur": 10,
-   "inquietent": 57,
-   "rassurent": 6,
+   "inquietent": 56,
+   "rassurent": 7,
    "temps": [
-    11,
-    46,
-    20,
-    6,
+    9,
+    47,
+    19,
+    7,
     0
    ],
-   "variation": 8
+   "variation": 11
   },
   "2026-12-30": {
-   "score": 30,
+   "score": 32,
    "etiquette": "Inquiétant",
-   "nb": 96,
+   "nb": 92,
    "cote": "off",
    "facteurs": [
     {
@@ -961,15 +961,15 @@
      "id": "frappes-americaines-a-cuba-donald-trump-affirme-que-washingt",
      "titre": "Après avoir frappé Cuba, Trump affirme mener des discussions « extrêmement bonnes » avec l'île",
      "sens": "off",
-     "facteur": "avis du modèle",
+     "facteur": "frappe",
      "part": 1
     },
     {
-     "id": "donald-trump-annonce-un-echange-de-prisonniers-russes-et-ukr",
-     "titre": "Donald Trump annonce un échange de 1 400 prisonniers russes et ukrainiens fin décembre",
+     "id": "missile-abattu-en-finlande-vladimir-poutine-reconna-t-la-res",
+     "titre": "Poutine présente ses excuses à la Finlande après l'intrusion d'un missile russe",
      "sens": "on",
      "facteur": "avis du modèle",
-     "part": 1
+     "part": 2
     }
    ],
    "cotes": {
@@ -979,22 +979,22 @@
      "La communauté internationale presse les États-Unis de ne plus attaquer Cuba"
     ],
     "on": [
-     "Donald Trump annonce un échange de 1 400 prisonniers russes et ukrainiens fin décembre",
+     "Poutine présente ses excuses à la Finlande après l'intrusion d'un missile russe",
      "Le paracétamol fabriqué en France arrivera en pharmacie en juillet, sans coûter plus cher aux patients",
      "Le Royaume-Uni refuse de soutenir les frappes américaines contre Cuba"
     ]
    },
    "sur": 10,
-   "inquietent": 64,
-   "rassurent": 7,
+   "inquietent": 60,
+   "rassurent": 8,
    "temps": [
-    16,
-    48,
-    25,
-    7,
+    13,
+    47,
+    24,
+    8,
     0
    ],
-   "variation": -3
+   "variation": -4
   }
  }
 }

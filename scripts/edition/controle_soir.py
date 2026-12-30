@@ -34,6 +34,7 @@ def fiche(it: dict, tete: bool) -> str:
     if it.get("titre_court"):
         lignes.append(f'  court : {it["titre_court"]}')
     lignes.append(f'  texte : {it.get("en_clair") or "(aucun)"}')
+    lignes += [f"  fait ajouté : {p}" for p in it.get("points") or []]
     if (it.get("titre_fr") or it["titre"]) != it["titre"]:
         lignes.append(f'  titre de presse : {it["titre"][:200]}')
     lignes += [f'  article : {l.get("source")} : {(l.get("titre") or "")[:150]}' for l in (it.get("liens") or [])]
