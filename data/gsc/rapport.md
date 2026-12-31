@@ -2,18 +2,18 @@
 
 Site `sc-domain:lesscenarios.fr` · données Google du 2026-12-01 au 2026-12-28 · synchronisé le 2026-12-31 (les chiffres de Google ont ~3 jours de retard).
 
-**Verdict : CRITIQUE** — 1 édition de plus de 7 jours est inconnue de Google (sur 50 pages inspectées). Demander l'indexation dans Search Console, vérifier un lien interne depuis une page déjà indexée, patienter si la page a moins de 7 jours.
+**Verdict : CRITIQUE** — 1 édition de plus de 7 jours est inconnue de Google (sur 59 pages inspectées). Demander l'indexation dans Search Console, vérifier un lien interne depuis une page déjà indexée, patienter si la page a moins de 7 jours.
 
 ## Chiffres (28 jours)
 
 - 2 clics, 297 impressions, taux de clic 0,7 %, position moyenne 16,3.
-- Pages indexées : 46 sur 50 inspectées ; éditions inconnues de Google : 4 (dont 1 de plus de 7 jours).
+- Pages indexées : 52 sur 59 inspectées ; éditions inconnues de Google : 7 (dont 1 de plus de 7 jours).
 - Requêtes : 24 (dont 8 avec le nom du site).
 - Tendance (14 jours, jusqu'au 2026-12-28) : impressions 176 contre 121, clics 1 contre 1.
 
 ## À résoudre — critique
 
-- 1 édition de plus de 7 jours est inconnue de Google (sur 50 pages inspectées). **Action** : Demander l'indexation dans Search Console, vérifier un lien interne depuis une page déjà indexée, patienter si la page a moins de 7 jours. **Agent à envoyer** : seo-technical + seo-sitemap. **Mission** : Diagnostiquer pourquoi ces éditions restent inconnues de Google : profondeur de clics depuis l'accueil, liens internes vers les éditions récentes, structure et dates du plan du site, robots.txt, vitesse. Rendre un plan correctif chiffré, classé par impact.
+- 1 édition de plus de 7 jours est inconnue de Google (sur 59 pages inspectées). **Action** : Demander l'indexation dans Search Console, vérifier un lien interne depuis une page déjà indexée, patienter si la page a moins de 7 jours. **Agent à envoyer** : seo-technical + seo-sitemap. **Mission** : Diagnostiquer pourquoi ces éditions restent inconnues de Google : profondeur de clics depuis l'accueil, liens internes vers les éditions récentes, structure et dates du plan du site, robots.txt, vitesse. Rendre un plan correctif chiffré, classé par impact.
 
 ## À résoudre — important
 
@@ -26,10 +26,10 @@ Site `sc-domain:lesscenarios.fr` · données Google du 2026-12-01 au 2026-12-28 
 ## Ce qui fonctionne
 
 - Visibilité en hausse : 176 impressions sur les 14 derniers jours contre 121 avant.
-- 30 pages principales indexées : `/`, `/archives.html`, `/actualite.html`, `/climat.html`, `/guide-pedagogique.html`, `/le-projet.html`.
-- 16 éditions indexées par Google.
-- Plan du site `/sitemap.xml` lu par Google sans erreur (238 adresses envoyées).
-- Plan du site `/sitemap-news.xml` lu par Google sans erreur (4 adresses envoyées).
+- 37 pages principales indexées : `/`, `/archives.html`, `/actualite.html`, `/climat.html`, `/guide-pedagogique.html`, `/le-projet.html`.
+- 15 éditions indexées par Google.
+- Plan du site `/sitemap.xml` lu par Google sans erreur (241 adresses envoyées).
+- Plan du site `/sitemap-news.xml` lu par Google sans erreur (5 adresses envoyées).
 
 ## Ce qui ne fonctionne pas
 
@@ -137,8 +137,9 @@ Prochain contrôle : 2026-12-28.
 - `/climat.html` : ok
 - `/guide-pedagogique.html` : ok
 - `/le-projet.html` : ok
-- `/sources.html` : ok
+- `/culture.html` : inconnue (Google ne reconnaît pas cette URL)
 - `/glossaire.html` : ok
+- `/archives/2026-12-31.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 0 j
 - `/archives/2026-12-30.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 1 j
 - `/archives/2026-12-29.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 2 j
 - `/archives/2026-12-28.html` : ok, publiée il y a 3 j
@@ -158,7 +159,15 @@ Prochain contrôle : 2026-12-28.
 - `/archives/2026-12-14.html` : ok, publiée il y a 17 j
 - `/archives/2026-12-13.html` : ok, publiée il y a 18 j
 - `/archives/2026-12-12.html` : ok, publiée il y a 19 j
-- `/archives/2026-12-11.html` : ok, publiée il y a 20 j
+- `/decryptages/` : ok
+- `/decryptages/2026-12-31-voitures-chinoises-washington-les-bannit-jusquen-2042.html` : inconnue (Google ne reconnaît pas cette URL)
+- `/decryptages/2026-12-31-enfants-et-reseaux-sociaux-quels-pays-les-interdisent-deja.html` : ok
+- `/decryptages/2026-12-30-cinema-dou-viennent-30-millions-dentrees-de-plus.html` : ok
+- `/decryptages/2026-12-28-pourquoi-les-etats-unis-frappent-cuba-lile-des-vacances.html` : ok
+- `/decryptages/2026-12-27-frappe-israelienne-a-beyrouth-le-chef-du-hezbollah-vise.html` : ok
+- `/decryptages/2026-12-26-missile-russe-abattu-lotan-muscle-sa-defense.html` : ok
+- `/decryptages/2026-12-24-presidentielle-2027-david-lisnard-son-programme-et-les-critiques.html` : ok
+- `/decryptages/2026-12-24-guerre-en-ukraine-pourquoi-spacex-bride-starlink.html` : ok
 - `/dossiers/asie.html` : ok
 - `/dossiers/autres-sports.html` : ok
 - `/dossiers/budget-de-la-france.html` : ok

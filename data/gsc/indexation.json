@@ -62,14 +62,14 @@
       "indexation": "INDEXING_ALLOWED"
     },
     {
-      "url": "https://lesscenarios.fr/sources.html",
-      "verdict": "PASS",
-      "etat": "Envoyée et indexée",
-      "derniere_exploration": "2026-11-22T10:40:33Z",
-      "canonique_google": "https://lesscenarios.fr/sources.html",
-      "canonique_declaree": "https://lesscenarios.fr/sources.html",
-      "robots": "ALLOWED",
-      "indexation": "INDEXING_ALLOWED"
+      "url": "https://lesscenarios.fr/culture.html",
+      "verdict": "NEUTRAL",
+      "etat": "Google ne reconnaît pas cette URL",
+      "derniere_exploration": null,
+      "canonique_google": null,
+      "canonique_declaree": null,
+      "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
+      "indexation": "INDEXING_STATE_UNSPECIFIED"
     },
     {
       "url": "https://lesscenarios.fr/glossaire.html",
@@ -80,6 +80,16 @@
       "canonique_declaree": "https://lesscenarios.fr/glossaire.html",
       "robots": "ALLOWED",
       "indexation": "INDEXING_ALLOWED"
+    },
+    {
+      "url": "https://lesscenarios.fr/archives/2026-12-31.html",
+      "verdict": "NEUTRAL",
+      "etat": "Google ne reconnaît pas cette URL",
+      "derniere_exploration": null,
+      "canonique_google": null,
+      "canonique_declaree": null,
+      "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
+      "indexation": "INDEXING_STATE_UNSPECIFIED"
     },
     {
       "url": "https://lesscenarios.fr/archives/2026-12-30.html",
@@ -272,12 +282,92 @@
       "indexation": "INDEXING_ALLOWED"
     },
     {
-      "url": "https://lesscenarios.fr/archives/2026-12-11.html",
+      "url": "https://lesscenarios.fr/decryptages/",
       "verdict": "PASS",
       "etat": "Envoyée et indexée",
-      "derniere_exploration": "2026-12-24T07:53:17Z",
-      "canonique_google": "https://lesscenarios.fr/archives/2026-12-11.html",
-      "canonique_declaree": "https://lesscenarios.fr/archives/2026-12-11.html",
+      "derniere_exploration": "2026-12-24T16:09:22Z",
+      "canonique_google": "https://lesscenarios.fr/decryptages/",
+      "canonique_declaree": "https://lesscenarios.fr/decryptages/",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
+    },
+    {
+      "url": "https://lesscenarios.fr/decryptages/2026-12-31-voitures-chinoises-washington-les-bannit-jusquen-2042.html",
+      "verdict": "NEUTRAL",
+      "etat": "Google ne reconnaît pas cette URL",
+      "derniere_exploration": null,
+      "canonique_google": null,
+      "canonique_declaree": null,
+      "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
+      "indexation": "INDEXING_STATE_UNSPECIFIED"
+    },
+    {
+      "url": "https://lesscenarios.fr/decryptages/2026-12-31-enfants-et-reseaux-sociaux-quels-pays-les-interdisent-deja.html",
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-31T13:23:55Z",
+      "canonique_google": "https://lesscenarios.fr/decryptages/2026-12-31-enfants-et-reseaux-sociaux-quels-pays-les-interdisent-deja.html",
+      "canonique_declaree": "https://lesscenarios.fr/decryptages/2026-12-31-enfants-et-reseaux-sociaux-quels-pays-les-interdisent-deja.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
+    },
+    {
+      "url": "https://lesscenarios.fr/decryptages/2026-12-30-cinema-dou-viennent-30-millions-dentrees-de-plus.html",
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-30T17:44:54Z",
+      "canonique_google": "https://lesscenarios.fr/decryptages/2026-12-30-cinema-dou-viennent-30-millions-dentrees-de-plus.html",
+      "canonique_declaree": "https://lesscenarios.fr/decryptages/2026-12-30-cinema-dou-viennent-30-millions-dentrees-de-plus.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
+    },
+    {
+      "url": "https://lesscenarios.fr/decryptages/2026-12-28-pourquoi-les-etats-unis-frappent-cuba-lile-des-vacances.html",
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-28T12:22:18Z",
+      "canonique_google": "https://lesscenarios.fr/decryptages/2026-12-28-pourquoi-les-etats-unis-frappent-cuba-lile-des-vacances.html",
+      "canonique_declaree": "https://lesscenarios.fr/decryptages/2026-12-28-pourquoi-les-etats-unis-frappent-cuba-lile-des-vacances.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
+    },
+    {
+      "url": "https://lesscenarios.fr/decryptages/2026-12-27-frappe-israelienne-a-beyrouth-le-chef-du-hezbollah-vise.html",
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-27T13:35:18Z",
+      "canonique_google": "https://lesscenarios.fr/decryptages/2026-12-27-frappe-israelienne-a-beyrouth-le-chef-du-hezbollah-vise.html",
+      "canonique_declaree": "https://lesscenarios.fr/decryptages/2026-12-27-frappe-israelienne-a-beyrouth-le-chef-du-hezbollah-vise.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
+    },
+    {
+      "url": "https://lesscenarios.fr/decryptages/2026-12-26-missile-russe-abattu-lotan-muscle-sa-defense.html",
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-27T05:25:54Z",
+      "canonique_google": "https://lesscenarios.fr/decryptages/2026-12-26-missile-russe-abattu-lotan-muscle-sa-defense.html",
+      "canonique_declaree": "https://lesscenarios.fr/decryptages/2026-12-26-missile-russe-abattu-lotan-muscle-sa-defense.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
+    },
+    {
+      "url": "https://lesscenarios.fr/decryptages/2026-12-24-presidentielle-2027-david-lisnard-son-programme-et-les-critiques.html",
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-24T16:21:55Z",
+      "canonique_google": "https://lesscenarios.fr/decryptages/2026-12-24-presidentielle-2027-david-lisnard-son-programme-et-les-critiques.html",
+      "canonique_declaree": "https://lesscenarios.fr/decryptages/2026-12-24-presidentielle-2027-david-lisnard-son-programme-et-les-critiques.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
+    },
+    {
+      "url": "https://lesscenarios.fr/decryptages/2026-12-24-guerre-en-ukraine-pourquoi-spacex-bride-starlink.html",
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-24T21:02:46Z",
+      "canonique_google": "https://lesscenarios.fr/decryptages/2026-12-24-guerre-en-ukraine-pourquoi-spacex-bride-starlink.html",
+      "canonique_declaree": "https://lesscenarios.fr/decryptages/2026-12-24-guerre-en-ukraine-pourquoi-spacex-bride-starlink.html",
       "robots": "ALLOWED",
       "indexation": "INDEXING_ALLOWED"
     },
