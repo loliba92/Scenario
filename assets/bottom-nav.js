@@ -88,7 +88,7 @@
         spotify: "Listen on Spotify", private: "Private access", close: "Close" }
     : { nav: "Navigation principale", home: "Accueil", archives: "Scénarios", search: "Recherche", glossary: "Glossaire", project: "Le projet",
         more: "Plus", press: "Revue de presse", newsletter: "Newsletter", contact: "Contact", follow: "Nous suivre", support: "Soutenir",
-        spotify: "Écouter sur Spotify", private: "Accès privé", close: "Fermer", themes: "Matières", upcoming: "Signaux", news: "Actualité", climate: "Météo" };
+        spotify: "Écouter sur Spotify", private: "Accès privé", close: "Fermer", themes: "Matières", upcoming: "Signaux", news: "Actualité", climate: "Météo", decryptages: "Décryptages" };
 
   function svg(paths) {
     return '<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" ' +
@@ -131,7 +131,8 @@
   else if (inArchives || /\/(hebdo|themes|suivi)\//.test(path)) active = "archives";
   else if (file === "recherche.html") active = "archives";  // la recherche se lance depuis « Scénarios »
   else if (file === "a-venir.html" && LANG === "fr") active = "upcoming";
-  else if ((file === "actualite.html" || /\/decryptages(\/|$)/.test(path)) && LANG === "fr") active = "news";
+  else if (/\/decryptages(\/|$)/.test(path) && LANG === "fr") active = "decryptages";
+  else if (file === "actualite.html" && LANG === "fr") active = "news";
   else if (file === "climat.html" && LANG === "fr" && !SIGNAUX) active = "climate";
   else if (LANG === "fr" && (file === "le-projet.html" || file === "glossaire.html" || file === "climat.html" || file === "quiz.html")) active = "more";
   else if (file === "le-projet.html") active = "project";
@@ -155,6 +156,7 @@
       ];
   var more = [
     LANG === "fr" && SIGNAUX ? { id: "climate", href: root + "climat.html", label: T.climate } : null,
+    LANG === "fr" ? { id: "decryptages", href: root + "decryptages/", label: T.decryptages } : null,
     LANG === "fr" ? { id: "glossary", href: root + "glossaire.html", label: T.glossary } : null,
     LANG === "fr" ? { id: "project", href: root + "le-projet.html", label: T.project } : null,
     { id: "press", href: root + "sources.html", label: T.press },
@@ -165,10 +167,10 @@
     { id: "private", href: root + "dashboard.html", label: T.private },
     { id: "support", href: "https://buymeacoffee.com/scenario", label: T.support, external: true, gold: true }
   ].filter(Boolean);
-  // Pages « journal » (assets/journal.css) : le quiz ouvre « Plus » ; sur ordinateur, les pages principales restent visibles dans le menu.
+  // Pages « journal » (assets/journal.css) : « Décryptages » ouvre « Plus », puis le quiz ; sur ordinateur, les pages principales restent visibles dans le menu.
   var JOURNAL = document.documentElement.classList.contains("journal"), EN_VUE = 0;
-  if (JOURNAL && LANG === "fr") { more.unshift({ id: "quiz", href: root + "quiz.html", label: "Le quiz" }); EN_VUE = 5; }
-  ICONS.quiz = "";
+  if (JOURNAL && LANG === "fr") { more.splice(1, 0, { id: "quiz", href: root + "quiz.html", label: "Le quiz" }); EN_VUE = window.innerWidth < 860 ? 5 : 6;   /* tablette étroite : « Newsletter » passe dans « Plus », jamais seul à la ligne */ }
+  ICONS.quiz = ""; ICONS.decryptages = ICONS.search;
   if (JOURNAL) {   // barre du bas : cinq dessins au trait, d'une seule couleur ; les trois branches du logo désignent les scénarios
     ICONS.home = svg('<path d="M4 11 12 4l8 7v8.5h-5.5v-6h-5v6H4z"/>');
     ICONS.news = svg('<path d="M4 5h13v14.5H6a2 2 0 0 1-2-2zM17 9h3v8.5a2 2 0 0 1-2 2h-1"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/>');
@@ -260,13 +262,13 @@
   nav.innerHTML =
     tabs.map(tabHtml).join("") +
     '<button type="button" id="bottom-nav-more" aria-haspopup="true" aria-expanded="false" aria-controls="bottom-nav-sheet"' +
-    (active === "more" ? ' class="is-active"' : "") + ">" +
+    (active === "more" || active === "decryptages" ? ' class="is-active"' : "") + ">" +
     ICONS.more + '<span class="bn-label">' + T.more + "</span></button>";
 
   var sheet = document.createElement("div");
   sheet.id = "bottom-nav-sheet";
   sheet.innerHTML = more.map(function (m) {
-    var cur = active === "more" && m.href.indexOf(file) !== -1 && file !== "index.html";
+    var cur = active === m.id || active === "more" && m.href.indexOf(file) !== -1 && file !== "index.html";
     return '<a href="' + m.href + '"' + (m.gold ? ' class="is-gold"' : "") + (cur ? ' aria-current="page"' : "") +
            (m.external ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" +
            ICONS[m.id] + "<span>" + m.label + "</span></a>";
