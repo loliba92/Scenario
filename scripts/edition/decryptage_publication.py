@@ -153,11 +153,22 @@ def avec_chrono(html_: str, fiche: dict) -> str:
     accroche = re.split(r"(?<=[.!?])\s", fiche["chapeau"])[0]
     pages = [{"label": "Décryptage" + (f" · {fiche['domaine']}" if fiche.get("domaine") else ""), "titre": fiche["titre"], "texte": accroche}] + \
             [{"titre": c["titre"], "texte": c["texte"]} for c in cartes]
-    if not cartes or 'id="chrono"' in html_ or sum(len((p["titre"] + " " + p["texte"]).split()) for p in pages) > CHRONO_MOTS:
+    if not cartes:
         return html_
-    donnees = json.dumps({"pages": pages}, ensure_ascii=False).replace("</", "<\\/")
-    html_ = re.sub(r'(<p class="art-date">)(.*? min)( de lecture)</p>', lambda m: f'{m[1]}<span>{m[2]}<span class="lect-long">{m[3]}</span></span>'
-                   '<button type="button" class="art-chrono" hidden>30 secondes chrono</button></p>', html_, count=1)
+    return poser_chrono(html_, {"pages": pages}, r'(<p class="art-date">)(.*? min)( de lecture)</p>',
+                        lambda m: f'{m[1]}<span>{m[2]}<span class="lect-long">{m[3]}</span></span>{BOUTON_CHRONO}</p>')
+
+
+BOUTON_CHRONO = '<button type="button" class="art-chrono" hidden>30 secondes chrono</button>'
+
+
+def poser_chrono(html_: str, donnees: dict, ligne: str, bouton) -> str:
+    """Le bouton sur la ligne repérée par `ligne`, et les textes en fin de page. Servi aux décryptages et au scénario du jour (cartes_scenario.py)."""
+    if 'id="chrono"' in html_ or not re.search(ligne, html_) or sum(len((p["titre"] + " " + p["texte"]).split()) for p in donnees["pages"]) > CHRONO_MOTS:
+        return html_
+    donnees = json.loads(re.sub(r" (?=[:;?!%»])|(?<=«) ", "\u00a0", json.dumps(donnees, ensure_ascii=False)).replace("\"\u00a0:", "\":"))      # jamais « ? » ou « % » seul en début de ligne
+    donnees = json.dumps(donnees, ensure_ascii=False).replace("</", "<\\/")
+    html_ = re.sub(ligne, bouton, html_, count=1)
     return html_.replace("</body>", f'<script type="application/json" id="chrono">{donnees}</script>\n<script defer src="../assets/chrono.js"></script>\n</body>', 1)
 
 

@@ -11,6 +11,7 @@ import json
 import os
 import re
 import sys
+from pathlib import Path
 
 import pedagogie
 
@@ -18,6 +19,8 @@ REDACTEUR = "google/gemini-3.7-flash"           # le modèle des titres (décisi
 RELECTEUR = "deepseek/deepseek-v4-flash"
 TITRE_MAX, TEXTE_MAX = 45, 85
 ESSAIS = 2
+RACINE = Path(__file__).resolve().parents[2]
+FICHIER = RACINE / "data" / "cartes-scenario.json"          # les textes du jour, écrits une seule fois : le site et les réseaux prennent les mêmes
 
 
 def propre(x) -> str:
@@ -83,7 +86,7 @@ Carte 1, déjà faite : le titre « {propre(contenu.get('h1'))} ».
 - "savoir" : "titre" : le fait dont dépend la réponse, {TITRE_MAX - 5} signes au plus. "texte" : une seule phrase très courte qui donne le point de comparaison (où l'on en est aujourd'hui), {TEXTE_MAX - 15} signes au plus, sans répéter le titre.
 - "raison" : pourquoi nous répondons « {r['mot']}, à {r['pct']} % » à la question « {propre(contenu.get('question_text'))} ». Une seule phrase très simple, {TEXTE_MAX - 15} signes au plus, sans redire la question, la réponse ni le pourcentage.
 
-Chaque carte se lit seule : nomme la personne ou le pays, jamais « il », « elle » ou « l'île » sans son nom. La phrase explique son titre, elle ne le contredit pas. Aucune carte ne répète une autre carte ni la carte 1. Un bilan ou un chiffre donné par une seule partie reste attribué (« l'armée annonce 145 blessés »).
+Chaque carte se lit seule : nomme la personne ou le pays, jamais « il », « elle » ou « l'île » sans son nom. La phrase explique son titre, elle ne le contredit pas. Une échéance garde son année (« fin 2027 », jamais « la fin de l'année »). Aucune carte ne répète une autre carte ni la carte 1. Un bilan ou un chiffre donné par une seule partie reste attribué (« l'armée annonce 145 blessés »).
 Un exemple du ton attendu : « 26 centimes de moins depuis septembre », puis « Le litre d'essence est passé de 2,15 à 1,89 euro. »
 Ni sigle, ni nom de loi, ni unité technique, ni nom inconnu sans dire de qui ou de quoi il s'agit. Pas de point-virgule ni de tiret long.
 
@@ -139,3 +142,47 @@ def ecrire(contenu: dict, demander=None, cle: str | None = None) -> dict:
             fin[carte] = {"titre": bons.get(f"{carte}.titre", ""), "texte": bons[f"{carte}.texte"]}
     fin["raison"] = bons.get("raison") or fin["raison"]
     return fin
+
+
+def lire_jour(jour: str) -> dict:
+    try:
+        return json.loads(FICHIER.read_text(encoding="utf-8")).get(jour) or {}
+    except (OSError, ValueError):
+        return {}
+
+
+def chrono(page: str, contenu: dict, textes: dict, courte: dict, cadrage: str = "") -> str:
+    """« 30 secondes chrono » sur la page du scénario (propriétaire, 31 décembre 2026) : la question, le contexte, un fait, notre réponse."""
+    from decryptage_publication import BOUTON_CHRONO, poser_chrono
+    r, c, s = contenu.get("reponse"), textes.get("contexte") or {}, textes.get("savoir") or {}
+    if not (r and c.get("texte") and s.get("texte") and textes.get("raison")):
+        return page
+    chapeau = re.search(r'<p class="sous-titre">(.*?)</p>', page, re.S)
+    pages = [{"label": " · ".join(x for x in ("Scénario du jour", courte.get("echeance")) if x), "titre": courte.get("question") or propre(contenu.get("h1")),
+              "texte": propre(chapeau[1]) if chapeau else ""},
+             {"label": "Le contexte", "titre": c.get("titre") or "", "texte": c["texte"]},
+             {"label": "À savoir", "titre": s.get("titre") or "", "texte": s["texte"]},
+             {"label": "Notre réponse", "titre": f"{r['mot'].capitalize()}, à {r['pct']}\u00a0%", "texte": textes["raison"]}]
+    return poser_chrono(page, {"pages": pages, "fin": "Lire le scénario", **({"cadrage": cadrage} if cadrage else {})}, r'<p class="eyebrow">(\w+, )?(.*?)</p>',
+                        lambda m: f'<div class="ed-ligne"><p class="eyebrow"><span class="ed-jour">{m[1] or ""}</span>{m[2]}</p>{BOUTON_CHRONO}</div>')      # sur téléphone, le jour s'efface : il est déjà en haut de page
+
+
+def publier(jour: str, courte: dict) -> None:
+    """Après la parution : écrit les textes des cartes une seule fois, puis les pose sur la page. Ne lève jamais : sans eux, la page reste telle quelle."""
+    try:
+        import build_html
+        contenu = json.loads((RACINE / "editorial-previews" / f"{jour}.content.json").read_text(encoding="utf-8"))
+        if not contenu.get("reponse"):
+            return
+        if not (textes := lire_jour(jour)):
+            textes = ecrire(contenu)
+            tous = json.loads(FICHIER.read_text(encoding="utf-8")) if FICHIER.exists() else {}
+            FICHIER.write_text(json.dumps({**tous, jour: textes}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        f = RACINE / "archives" / f"{jour}.html"
+        avant = f.read_text(encoding="utf-8")
+        apres = chrono(avant, contenu, textes, courte, build_html.cadrage(f"assets/social/topic-images/{jour}.jpg")["large"])
+        if apres != avant:
+            f.write_text(apres, encoding="utf-8")
+        print(f"[chrono] {jour} : {'en place' if 'id=\"chrono\"' in apres else 'non posé'}")
+    except Exception as err:  # noqa: BLE001
+        print(f"::warning::30 secondes chrono non posé sur le scénario ({type(err).__name__})")

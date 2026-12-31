@@ -899,7 +899,7 @@ def ajouter_edition(etat: dict, jour: str, generer=None, feed: Path = FEED_EDITI
             import generate_actualite_image as g
             generer = g.generer
         photo, faite = PHOTOS_EDITION / f"{jour}.jpg", IMAGES_EDITION / f"{jour}.png"
-        textes = cartes_scenario.ecrire(contenu) if contenu.get("reponse") else {}
+        textes = (cartes_scenario.lire_jour(jour) or cartes_scenario.ecrire(contenu)) if contenu.get("reponse") else {}
         cartes = images_suivantes_edition(contenu, textes, question_accueil.lire(jour))
         DOSSIER.mkdir(parents=True, exist_ok=True)
         try:

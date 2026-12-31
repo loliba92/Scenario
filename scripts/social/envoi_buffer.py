@@ -92,7 +92,7 @@ def couper(texte: str, maxi: int) -> str:
 def invitation(e: dict) -> str:
     """Le lien en tête du texte sur Facebook, quand la suite des cartes se lit sur le site : « 30 secondes chrono » s'il existe pour cet article."""
     page = ROOT / e["lien"].removeprefix(SITE)
-    if e["categorie"] == DECRYPTAGE and page.is_file() and 'id="chrono"' in page.read_text(encoding="utf-8"):
+    if e["categorie"] in (DECRYPTAGE, EDITION) and page.is_file() and 'id="chrono"' in page.read_text(encoding="utf-8"):
         return f"À lire en 30 secondes chrono\u00a0: {e['lien']}#30-secondes"
     return f"La suite à lire ici\u00a0: {e['lien']}"
 

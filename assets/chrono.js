@@ -1,5 +1,5 @@
-/* « 30 secondes chrono » : les cartes d'un décryptage, un écran à la fois (propriétaire, 31 décembre 2026). Un seul sujet, alors qu'« On rembobine » parcourt la semaine.
-   Textes et photo : <script id="chrono"> dans la page (decryptage_publication.avec_chrono). S'ouvre aussi par l'adresse, avec #30-secondes. */
+/* « 30 secondes chrono » : les cartes d'un décryptage ou du scénario du jour, un écran à la fois (propriétaire, 31 décembre 2026). Un seul sujet, alors qu'« On rembobine » parcourt la semaine.
+   Textes et photo : <script id="chrono"> dans la page (decryptage_publication.poser_chrono). S'ouvre aussi par l'adresse, avec #30-secondes. */
 (function () {
   "use strict";
   var source = document.getElementById("chrono"), bouton = document.querySelector(".art-chrono");
@@ -7,6 +7,11 @@
   var d = JSON.parse(source.textContent), P = d.pages, ANCRE = "#30-secondes", page = location.pathname + location.search;
   var boite = null, i = 0, ajoutee = false, vuJusquAuBout = false, x0 = 0, y0 = 0;
   function el(nom, classe, texte) { var n = document.createElement(nom); if (classe) n.className = classe; if (texte) n.textContent = texte; return n; }
+  function titre(t) {                                      // « au-dessus », « va-t-il » ne se coupent pas en fin de ligne
+    var h = el("h2");
+    t.split(/(\S+-\S+)/).forEach(function (m, k) { if (!(k % 2)) h.append(m); else { var s = el("span", "", m); s.style.whiteSpace = "nowrap"; h.append(s); } });
+    return h;
+  }
   function compter(quoi) { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "chrono/" + quoi, title: "30 secondes chrono : " + quoi, event: true }); }
   function q(s) { return boite.querySelector(s); }
   function partager() {
@@ -21,7 +26,8 @@
   function remplir(txt, n) {
     var p = P[n], corps = el("div", "ch-page");
     if (p.label) corps.append(el("p", "ch-label", p.label));
-    corps.append(el("h2", "", p.titre), el("p", "", p.texte));
+    if (p.titre) corps.append(titre(p.titre));
+    corps.append(el("p", "", p.texte));
     if (n === P.length - 1) { var b = el("button", "ch-l ch-part", "Partager"); b.type = "button"; b.onclick = partager; corps.append(b); }
     txt.replaceChildren(corps);
     return corps;
@@ -34,7 +40,7 @@
     q(".ch-barre span").style.width = (n + 1) / P.length * 100 + "%";
     q(".ch-cpt").textContent = (n + 1) + " sur " + P.length;
     q(".ch-prec").disabled = !n;
-    q(".ch-suiv").textContent = fin ? "Lire le décryptage" : "Suivant";
+    q(".ch-suiv").textContent = fin ? d.fin || "Lire le décryptage" : "Suivant";
     q(".ch-suiv").classList.toggle("ch-l", fin);
     q(".ch-scene").scrollTop = 0;
     if (fin && !vuJusquAuBout) { vuJusquAuBout = true; compter("lu-en-entier"); }
@@ -52,7 +58,8 @@
     boite.innerHTML = '<div class="ch-haut"><p><strong>30 secondes chrono</strong> <span class="ch-cpt"></span></p><button type="button" class="ch-l ch-fermer">Fermer</button></div>' +
       '<div class="ch-barre"><span></span></div><div class="ch-scene"><figure><img alt=""></figure><div class="ch-txt" aria-live="polite"></div></div>' +
       '<div class="ch-bas"><button type="button" class="ch-prec">Précédent</button><button type="button" class="ch-suiv"></button></div>';
-    q("img").src = document.querySelector(".art figure img").src;
+    q("img").src = document.querySelector(".art figure img, .ed-photo img").src;
+    if (d.cadrage) q("img").style.objectPosition = d.cadrage;
     document.body.append(boite);
     document.documentElement.classList.add("chrono-ouvert");
     q(".ch-fermer").onclick = fermer;

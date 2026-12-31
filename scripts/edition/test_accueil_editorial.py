@@ -205,8 +205,8 @@ class TestAccueilAssemble(unittest.TestCase):
         self.assertNotIn("archives/2026-12-07.html", prec)
 
     def test_rembobine_et_quiz_avec_l_actualite(self):
-        self.assertIn("actualite.html?rembobine=1", b.JEUX)
-        self.assertIn("quiz.html", b.JEUX)
+        self.assertIn("actualite.html?rembobine=1", b.jeux())
+        self.assertIn("quiz.html", b.jeux())
 
     def test_le_gabarit_des_editions_survit_a_l_accueil(self):
         """L'accueil sert de gabarit aux éditions suivantes : reconstruit deux fois, il rend exactement les mêmes morceaux."""
@@ -237,6 +237,19 @@ class TestAccueilAssemble(unittest.TestCase):
     def test_style_present(self):
         self.assertIn("<style", self.page)
         self.assertIn("</style>", self.page)
+
+
+class LaVideo(unittest.TestCase):
+    def test_une_video_trop_ancienne_disparait(self):
+        import datetime as dt, tempfile
+        from pathlib import Path
+        from unittest import mock
+        import build_html as bh
+        f = Path(tempfile.mkdtemp()) / "video.json"
+        f.write_text('{"jour": "2026-12-30", "duree": 36, "credits": ""}', encoding="utf-8")
+        for jour, vue in (("2026-12-30", True), ("2027-01-02", True), ("2027-01-03", False)):
+            with mock.patch.object(bh, "VIDEO", f), mock.patch.object(bh.dates_texte, "aujourdhui", return_value=dt.date.fromisoformat(jour)):
+                self.assertEqual("jeu-video" in bh.jeux(), vue, jour)
 
 
 if __name__ == "__main__":
