@@ -122,6 +122,10 @@ class ArticleComplet(unittest.TestCase):
         self.assertEqual([c["titre"] for c in d.cartes_valables([{"titre": "Un blocage", "texte": deux}, {"titre": "Une nuit", "texte": une}], art)], ["Une nuit", "Un blocage"])
         self.assertEqual(d.cartes_valables([{"titre": "Une nuit", "texte": deux}, {"titre": "Inventé", "texte": une},
                                             {"titre": "Un blocage", "texte": deux.replace("soixante", "cent")}, None], art), [])
+        cite = "Donald Trump a signé la loi sur les véhicules connectés, selon Le Figaro."            # jamais un média sur une carte (31 décembre 2026)
+        art2 = {"sections": [{"intertitre": "Un blocage", "paragraphes": [{"texte": f"{cite} {deux}", "faits": [1]}]}, art["sections"][0]]}
+        self.assertEqual(d.cartes_valables([{"titre": "Un blocage", "texte": cite}], art2), [])
+        self.assertEqual(d.cartes_de_secours(art2)[0]["texte"], deux)
         with unittest.mock.patch.object(d, "demander", side_effect=OSError):          # modèle en panne : les cartes existent quand même
             self.assertEqual(d.cartes(art, "k", []), [{"titre": "Une nuit", "texte": une}, {"titre": "Un blocage", "texte": deux}])
 
