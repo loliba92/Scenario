@@ -866,7 +866,14 @@
   "reseaux-2026-12-31-trump-hits-refined-copper-imports-with-15-import-tariff.jpg": {
    "quand": "2026-12-31T15:00:00Z",
    "reseaux": {
-    "threads": "6b364762bb0f54f22dd8c9d4"
+    "threads": "6b364fe0066df54c8210c31f"
+   }
+  },
+  "reseaux-2026-12-31-tempete-eric-56-departements-places-en-vigilance-orange-vend.jpg#story-2026-12-31-16h40": {
+   "quand": "2026-12-31T15:40:00Z",
+   "reseaux": {
+    "facebook": "6b364fdf2d966fc1e32f2297",
+    "instagram": "6b364fdf2d966fc1e32f2298"
    }
   }
  },
@@ -992,9 +999,21 @@
    "reseau": "threads",
    "titre": "Cuivre : Trump taxe les importations de 15 %, les prix s'envolent",
    "statut": "scheduled"
+  },
+  {
+   "quand": "2026-12-31T15:40:00.000Z",
+   "reseau": "facebook",
+   "titre": "Tempête Eric : 56 départements en alerte orange vendredi",
+   "statut": "scheduled"
+  },
+  {
+   "quand": "2026-12-31T15:40:00.000Z",
+   "reseau": "instagram",
+   "titre": "Tempête Eric : 56 départements en alerte orange vendredi",
+   "statut": "scheduled"
   }
  ],
- "quota": 2094,
+ "quota": 2085,
  "republiees": [
   "reseaux-2026-12-29-etats-unis-trump-refuse-de-signer-les-contr-les-a-l-export-s.jpg",
   "reseaux-2026-12-29-etats-unis-trump-refuse-de-signer-les-contr-les-a-l-export-s.jpg#2026-12-29-11h15"
