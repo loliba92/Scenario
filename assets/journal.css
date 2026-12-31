@@ -724,8 +724,8 @@ html.journal .pwa-install-btn{font:700 15px var(--police);letter-spacing:0;text-
 /* Trois entrées sur téléphone : trois colonnes, le dessin au-dessus du nom */
 @media (max-width:799px){.home-jeux:has(.jeu-video),.home-cote .home-jeux:has(.jeu-video),.fl-j .home-jeux:has(.jeu-video){grid-template-columns:auto auto auto;justify-content:space-between}
   .home-jeux:has(.jeu-video) a{padding:11px 0 10px}.home-jeux:has(.jeu-video) a+a{padding-left:14px}
-  .home-jeux:has(.jeu-video) svg{float:none;display:block;margin:0 0 5px}.home-jeux:has(.jeu-video) :is(strong,small){margin-left:0}.home-jeux:has(.jeu-video) strong{font-size:20px}.home-jeux:has(.jeu-video) small{font-size:14px;line-height:1.3;max-width:104px}}
-@media (max-width:380px){.home-jeux:has(.jeu-video) strong{font-size:18px;white-space:nowrap}.home-jeux:has(.jeu-video) a+a{padding-left:9px}.home-jeux:has(.jeu-video) small{font-size:13px;max-width:92px}}
+  .home-jeux:has(.jeu-video) svg{float:none;display:block;margin:0 0 5px}.home-jeux:has(.jeu-video) :is(strong,small){margin-left:0}.home-jeux:has(.jeu-video) strong{font-size:20px}.home-jeux:has(.jeu-video) small{font-size:14px;line-height:1.3;white-space:nowrap}}
+@media (max-width:380px){.home-jeux:has(.jeu-video) strong{font-size:18px;white-space:nowrap}.home-jeux:has(.jeu-video) a+a{padding-left:9px}.home-jeux:has(.jeu-video) small{font-size:13px}}
 /* La dernière vidéo, en plein écran (assets/video.js), dans le cadre de « 30 secondes chrono » */
 .chrono .vd{flex:1 1 0;min-height:0;display:flex;justify-content:center;padding:14px 0}.vd video{height:100%;max-width:100%;aspect-ratio:9/16;background:#fff}
 .chrono .vd-c{color:var(--gris);font-size:13px;line-height:1.35;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
