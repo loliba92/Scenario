@@ -86,18 +86,33 @@ def raccourcir(question: str, demander=None, cle: str | None = None) -> dict | N
     return None
 
 
+def lire(jour: str) -> dict:
+    """{"question", "echeance"} déjà faite pour ce jour, ou {}."""
+    try:
+        return json.loads(FICHIER.read_text(encoding="utf-8")).get(jour) or {}
+    except (OSError, ValueError):
+        return {}
+
+
+def preparer(jour: str, question: str) -> dict:
+    """La question courte du jour, écrite une seule fois : l'accueil, la première carte des réseaux et l'image de la lettre prennent la même."""
+    if (deja := lire(jour)).get("origine") == question:
+        return deja
+    if not (courte := raccourcir(question)):
+        return {}
+    toutes = json.loads(FICHIER.read_text(encoding="utf-8")) if FICHIER.exists() else {}
+    toutes[jour] = {**courte, "origine": question}
+    FICHIER.write_text(json.dumps(toutes, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return toutes[jour]
+
+
 def main() -> None:
     jour = max(m.group(1) for f in (RACINE / "archives").glob("*.html") if (m := re.fullmatch(r"(\d{4}-\d\d-\d\d)", f.stem)))
     page = (RACINE / "archives" / f"{jour}.html").read_text(encoding="utf-8")
     question = build_html.extract_problematique(page)
-    toutes = json.loads(FICHIER.read_text(encoding="utf-8")) if FICHIER.exists() else {}
     # sans réponse par oui ou par non, une question seule n'éclaire rien : l'accueil garde le titre
-    if question and build_html.extract_reponse(page) and (toutes.get(jour) or {}).get("origine") != question:
-        courte = raccourcir(question)
-        if courte:
-            toutes[jour] = {**courte, "origine": question}
-            FICHIER.write_text(json.dumps(toutes, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"Question de l'accueil, {jour} : {(toutes.get(jour) or {}).get('question') or 'titre de l’édition gardé'}")
+    faite = preparer(jour, question) if question and build_html.extract_reponse(page) else {}
+    print(f"Question de l'accueil, {jour} : {faite.get('question') or 'titre de l’édition gardé'}")
     import refaire_accueil
     refaire_accueil.main()
 

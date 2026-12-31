@@ -243,7 +243,9 @@ class FluxTest(unittest.TestCase):
 
     def test_l_edition_du_jour_entre_une_fois_dans_le_flux_avant_les_actualites(self):
         feed = self._feed_edition()
-        etat = {}
+        etat, ancien = {}, r.IMAGES_EDITION
+        r.IMAGES_EDITION = self.tmp / "aucune"
+        self.addCleanup(setattr, r, "IMAGES_EDITION", ancien)
         f = r.ajouter_edition(etat, "2026-12-13", self.faux, feed, quand=self.t8)
         self.assertEqual(f.name, "2026-12-13-scenario-du-jour.jpg")
         self.assertEqual(self.appels[-1][0], "À qui appartient la performance d'un athlète ?")
@@ -791,12 +793,27 @@ class CarrouselEditionTest(unittest.TestCase):
         self.addCleanup(setattr, r, "APERCUS_EDITION", ancien)
 
     REPONSE = {"question_text": "Le texte sera-t-il voté avant juin ?", "reponse": {"mot": "oui", "pct": 85, "raison": "La majorité est acquise."}}
-    TEXTES = {"contexte": {"titre": "Un vote attendu", "texte": "Le texte change les règles."}, "savoir": {"titre": "45 voix", "faits": ["Un.", "Deux.", "Trois."]}, "raison": "Assez de voix."}
+    TEXTES = {"contexte": {"titre": "Un vote attendu", "texte": "Le texte change les règles."}, "savoir": {"titre": "45 voix", "texte": "Il en fallait 40."}, "raison": "Assez de voix."}
 
-    def test_la_premiere_image_porte_la_phrase(self):
-        self.avec_contenu(self.CONTENU)
-        d, _ = r.donnees_image_edition({"jour": "2026-12-16", "titre": "Loi Logement : le texte peut-il débloquer le marché ?", "question": "?"})
-        self.assertEqual((d["style"], d["resume"]), ("actu", "L'Assemblée examine une loi remaniée."))
+    def test_la_premiere_carte_ne_porte_que_la_question_courte(self):
+        from unittest import mock
+        with mock.patch.object(r.question_accueil, "lire", return_value={"question": "Le texte passera-t-il ?", "echeance": "Avant juin"}):
+            d = r.couverture_edition("2026-12-16", "Un long titre", dict(self.CONTENU, **self.REPONSE), "Politique")
+            self.assertEqual((d["title"], d["tag"], d["rubrique"], d["suivant"]), ("Le texte passera-t-il ?", "Politique", "Avant juin", True))
+            self.assertNotIn("resume", d)
+            self.assertEqual(r.couverture_edition("2026-12-16", "Un long titre", self.CONTENU, "")["title"], "Un long titre")      # sans oui ou non : le titre
+
+    def test_l_image_de_la_lettre_est_reprise_sans_etre_refaite(self):
+        import tempfile
+        from unittest import mock
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as t, mock.patch.object(r, "DOSSIER", Path(t)), mock.patch.object(r, "IMAGES_EDITION", Path(t)), \
+                mock.patch.object(r, "lire_edition", return_value={"jour": "2026-12-16", "titre": "T", "question": "?", "lien": "l", "quand": r.maintenant()}):
+            self.avec_contenu(self.CONTENU)
+            Image.new("RGB", (20, 25), "red").save(Path(t) / "2026-12-16.png")
+            faites = []
+            f = r.ajouter_edition({}, "2026-12-16", generer=lambda *x: faites.append(x))
+            self.assertEqual((Image.open(f).size, faites), ((20, 25), []))
 
     def test_l_etiquette_doree_est_la_matiere_de_l_edition(self):
         import tempfile
@@ -808,24 +825,21 @@ class CarrouselEditionTest(unittest.TestCase):
         self.assertEqual(r.matiere_edition("2026-12-16"), "Politique")
         self.assertEqual(r.matiere_edition("2026-12-17"), "")      # balise absente : pas d'étiquette
         self.assertEqual(r.matiere_edition("2026-12-18"), "")      # page absente : pas d'étiquette
-        self.avec_contenu(self.CONTENU)
-        self.assertEqual(r.donnees_image_edition({"jour": "2026-12-16", "titre": "T", "question": "?"})[0]["tag"], "Politique")
 
     def test_sans_les_trois_scenarios_une_seule_image_et_la_question(self):
         ed = {"jour": "2026-12-16", "titre": "T", "question": "Une question ?"}
         illisible = {**self.CONTENU, "cards": {**self.CONTENU["cards"], "stable": {"pct": "abc", "h3": "Report"}}}
         for contenu in (None, illisible):
             self.avec_contenu(contenu)
-            self.assertEqual(r.images_suivantes_edition(r.contenu_edition(ed["jour"]), {}), [])
+            self.assertEqual(r.images_suivantes_edition(r.contenu_edition(ed["jour"]), {}, {}), [])
             self.assertEqual(r.texte_edition(ed), "Une question ?")
 
     def test_le_carrousel_contexte_faits_puis_question_et_reponse(self):
-        cartes = r.images_suivantes_edition(dict(self.CONTENU, **self.REPONSE), self.TEXTES)
+        cartes = r.images_suivantes_edition(dict(self.CONTENU, **self.REPONSE), self.TEXTES, {})
         self.assertEqual([(c["tag"], c.get("suivant")) for c in cartes], [("Le contexte", True), ("À savoir", True), ("Notre réponse", None)])      # pas de flèche sur la dernière
-        self.assertEqual(cartes[1]["resume"], "Un.\nDeux.\nTrois.")
+        self.assertEqual(cartes[1]["resume"], "Il en fallait 40.")
         self.assertEqual((cartes[2]["title"], cartes[2]["reponse"], cartes[2]["resume"]), ("Le texte sera-t-il voté avant juin ?", "Oui, à 85\u00a0%", "Assez de voix."))
-        self.assertTrue(all(c["explique"] for c in cartes))
-        self.assertEqual(r.images_suivantes_edition(self.CONTENU, self.TEXTES), [])          # sans réponse oui ou non
+        self.assertEqual(r.images_suivantes_edition(self.CONTENU, self.TEXTES, {}), [])          # sans réponse oui ou non
 
     def test_le_texte_donne_les_trois_suites_et_finit_par_une_question(self):
         self.avec_contenu(self.CONTENU)
@@ -932,7 +946,7 @@ class TexteUtileTest(unittest.TestCase):
         from unittest import mock
         with mock.patch.object(r, "matiere_edition", lambda j: "Sciences"):
             contenu = {"enjeu_en_clair": {"lead": "Le piratage des données de milliers de journalistes."}}
-            self.assertEqual(r.etiquette_edition({"jour": "x", "titre": "Carte de presse"}, contenu), "Cybersécurité")
-            self.assertEqual(r.etiquette_edition({"jour": "x", "titre": "Atomes froids"}, {}), "Sciences")
+            self.assertEqual(r.etiquette_edition("Carte de presse", contenu, "Sciences"), "Cybersécurité")
+            self.assertEqual(r.etiquette_edition("Atomes froids", {}, "Sciences"), "Sciences")
 
 

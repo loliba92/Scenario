@@ -47,7 +47,6 @@ RETARD = dt.timedelta(hours=2)                   # rien de choisi à temps : le 
 ATTENTE_MAX = 10                                 # offre gratuite de Buffer : dix publications en attente par réseau
 QUOTA_BAS = 300                                  # et 3 000 appels sur trente jours : alerte quand il en reste moins
 STORIES = [(10, 10), (14, 10), (16, 40), (20, 40)]      # stories de Facebook et d'Instagram (demandes du propriétaire, 27 décembre 2026) : le scénario, puis des actualités que la page n'a pas montrées
-SANS_APPEL = .892                                       # la part de l'image du scénario au-dessus de cette ligne (1 205 px sur 1 350)
 AVANCE_STORY = dt.timedelta(hours=3, minutes=15)        # choisie au passage qui précède
 HEURES = [(9, 0), (10, 0), (11, 0), (12, 0), (13, 0), (14, 0), (15, 0), (15, 30), (16, 0), (17, 0), (18, 0), (19, 7), (20, 0),
           (21, 0), (22, 0)]      # édition, 11 actualités, météo et décryptage doivent tenir
@@ -109,9 +108,6 @@ def image_story(source: Path) -> Path:
     rien. Le fond est la même photo, floue et sombre. Aucune nouvelle image à fabriquer ni à garder dans le dépôt."""
     from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageOps
     im = Image.open(source).convert("RGB")
-    if source.stem.endswith("-scenario-du-jour"):                         # sans « Trois suites possibles → » : une story ne se glisse pas
-        y = round(im.height * SANS_APPEL)
-        im.paste(im.crop((0, im.height - 40, im.width, im.height)).resize((im.width, im.height - y)), (0, y))      # le noir du bas prend sa place
     haut = im.crop((0, 0, im.width, im.height // 2))                     # la moitié du bas ne porte que du texte sur du noir
     fond = ImageEnhance.Brightness(ImageOps.fit(haut, (1080, 1920)).filter(ImageFilter.GaussianBlur(60))).enhance(.45)
     carte = ImageOps.contain(im, (972, 1300))

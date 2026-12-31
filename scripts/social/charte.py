@@ -39,7 +39,7 @@ def e(texte) -> str:
 
 def titre(texte) -> str:
     """Un mot composé (« États-Unis »), un nom à article (« Le Pen ») ou un nombre et son mot (« 13 euros ») ne se coupent jamais en fin de ligne."""
-    texte = re.sub(r"\b(Le|La) (?=[A-ZÉ])|(?<=\d) (?=\w)", lambda m: (m.group(1) or "") + "\u00a0", str(texte))
+    texte = re.sub(r"\b(Le|La) (?=[A-ZÉ])|(?<=\d) (?=[\w%€$])", lambda m: (m.group(1) or "") + "\u00a0", str(texte))
     return re.sub(r"(\w+(?:-\w+)+)", r'<span class="nb">\1</span>', e(texte))
 
 
@@ -104,9 +104,17 @@ IMAGE = """body{width:1080px;height:1350px;display:flex;flex-direction:column}
 .rep{font:800 176px/1 Archivo;font-stretch:78%;letter-spacing:-5px;color:var(--ocre)}.court h1{font-size:72px}
 .fait{display:block;padding:18px 0;border-top:2px solid var(--fin)}.fait:first-child{border-top:0;padding-top:4px}.fait:last-child{padding-bottom:0}
 .deces .photo img{filter:grayscale(1) contrast(1.06)}
+.gros h1{font-size:124px}.gros .res{font-size:60px}.gros .rep{font-size:196px;white-space:nowrap}.gros.court h1{font-size:84px}
 .sans .corps{flex:1;padding-top:44px}.sans>.fil{margin-top:0}
 .notes{display:flex;border-top:2px solid var(--fin);margin-top:6px}.notes div{flex:1;display:flex;align-items:center;gap:16px;padding-top:20px;font:600 38px Archivo}.notes div+div{border-left:2px solid var(--fin);padding-left:32px}
 .notes strong{font:800 88px/1 Archivo;font-stretch:78%}.notes small{font:600 34px Archivo;color:var(--gris)}.notes svg{width:74px;height:74px}"""
+
+# La première carte d'un carrousel (propriétaire, 31 décembre 2026 : « une image sur toute la carte », peu à lire) : la photo sur toute la surface, une ombre
+# progressive en bas, et le titre seul, très grand. C'est aussi l'image de la lettre : une seule image par édition.
+COUVERTURE = """body{width:1080px;height:1350px}.photo{position:absolute;inset:0}.bas{position:absolute;left:0;right:0;bottom:0;color:#fff;padding:330px 64px 0;
+background:linear-gradient(to bottom,rgba(10,10,10,0) 0,rgba(10,10,10,.16) 18%,rgba(10,10,10,.5) 42%,rgba(10,10,10,.8) 70%,rgba(10,10,10,.9) 100%)}
+.bas .tag,.bas .pied b{color:#f0b557}.bas .tps,.bas .pied,.bas .pied strong{color:#fff}.bas .pied{margin:34px 0 26px;border-color:rgba(255,255,255,.45)}.bas h1{margin-top:16px;font-size:136px}.moyen h1{font-size:114px}.long h1{font-size:96px}
+.bas .fil{position:absolute;left:0;right:0;bottom:0}"""
 
 FLECHE = '<span class="fl"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>'
 
@@ -115,12 +123,12 @@ AJUSTER = """() => { const taille = x => parseFloat(getComputedStyle(x).fontSize
   document.querySelectorAll('.photo').forEach(p => { const q = s => p.parentElement.querySelector(s), t = [['h1', 60], ['h3', 70], ['.res', +p.dataset.res || 46]].map(([s, m]) => [q(s), m]).filter(x => x[0]);
     const i = q('.photo img'), [, , tete, menton] = i.dataset.foyer.split(',').map(v => v / 100);
     const portrait = tete === undefined ? 0 : (menton - tete) * i.naturalHeight * p.offsetWidth / i.naturalWidth + 16;      // un gros plan demande plus de hauteur, pour garder la tête entière
-    const mini = Math.max(+p.dataset.mini, Math.min(portrait, 720)); for (let k = 0; k < 60 && p.offsetHeight < mini; k++) t.forEach(([x, m]) => { if (taille(x) > m) x.style.fontSize = taille(x) - 1 + 'px'; }); });
+    const mini = Math.max(+p.dataset.mini, Math.min(portrait, 720)); for (let k = 0; k < 80 && p.offsetHeight < mini; k++) t.forEach(([x, m]) => { if (taille(x) > m) x.style.fontSize = taille(x) - 1 + 'px'; }); });
   document.querySelectorAll('.photo img').forEach(i => { if (!i.naturalWidth) return; const p = i.closest('.photo');
-    const [x, y, tete, menton] = i.dataset.foyer.split(',').map(v => v / 100), L = p.offsetWidth, H = p.offsetHeight, w = i.naturalWidth, h = i.naturalHeight, k0 = Math.max(L / w, H / h);
+    const [x, y, tete, menton] = i.dataset.foyer.split(',').map(v => v / 100), L = p.offsetWidth, H = p.offsetHeight, U = H * (p.dataset.utile || 1), w = i.naturalWidth, h = i.naturalHeight, k0 = Math.max(L / w, H / h);
     const k = Math.max(k0, Math.min(k0 * 1.3, .4 * H / (Math.max(1 - y, .01) * h))), cale = (v, n, cadre) => Math.min(0, Math.max(cadre - n * k, v));      // un sujet tout en bas : on agrandit un peu pour le remonter
-    let haut = H * .38 - y * h * k;
-    if (tete !== undefined) { const a = 8 - tete * h * k, b = H - 8 - menton * h * k; haut = a <= b ? Math.max(a, Math.min(b, haut)) : H / 2 - y * h * k; }      // la tête entière ; un très gros plan : le visage au milieu
+    let haut = U * .38 - y * h * k;
+    if (tete !== undefined) { const a = 8 - tete * h * k, b = U - 8 - menton * h * k; haut = a <= b ? Math.max(a, Math.min(b, haut)) : U / 2 - y * h * k; }      // la tête entière ; un très gros plan : le visage au milieu
     Object.assign(i.style, {width: w * k + 'px', height: h * k + 'px', left: cale(L / 2 - x * w * k, w, L) + 'px', top: cale(haut, h, H) + 'px'}); }); }"""
 
 
@@ -134,3 +142,12 @@ def image(*, photo: str = "", foyer: tuple = (50, 40), rubrique: str = "", tag: 
     return (f'<!doctype html><meta charset="utf-8"><style>{polices()}{BASE}{IMAGE}</style><body class="{classe}{"" if photo else " sans"}">{haut}'
             f'<div class="fil"><i style="width:{avancement * 100:.1f}%"></i></div><div class="corps">{corps}</div>'
             f'{signature(jour, suivant)}</body>')
+
+
+def couverture(*, photo: str, foyer: tuple, titre_texte: str, tag: str = "", rubrique: str = "", jour: str = "", suivant: bool = False, avancement: float = 0) -> str:
+    """La première carte, 1080 x 1350 : la photo partout, le titre dessus. Un visage reste au-dessus du titre (`data-utile` : la part de la photo sans texte)."""
+    taille = "" if len(titre_texte) <= 45 else "moyen" if len(titre_texte) <= 65 else "long"
+    return (f'<!doctype html><meta charset="utf-8"><style>{polices()}{BASE}{COUVERTURE}</style><body class="{taille}">'
+            f'<div class="photo" data-mini="0" data-utile=".6"><img src="{photo}" data-foyer="{",".join(map(str, foyer))}"></div><div class="bas">'
+            f'{etiquette(tag, f"""<span class="tps">{e(rubrique)}</span>""" if rubrique else "")}<h1>{titre(titre_texte)}</h1>{signature(jour, suivant)}'
+            f'<div class="fil"><i style="width:{avancement * 100:.1f}%"></i></div></div></body>')

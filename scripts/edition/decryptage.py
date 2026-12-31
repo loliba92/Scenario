@@ -579,7 +579,7 @@ def controler(article: dict, faits: list[dict], sources: list[dict], cle: str, j
 
 
 CARTES_MIN, CARTES_MAX = 2, 3                  # cartes explicatives des réseaux, après la couverture, pour chaque article (propriétaire, 30 décembre 2026)
-CARTE_MIN, CARTE_LONGUEUR = 70, 260             # signes : une ou deux phrases, lisibles sur un téléphone
+CARTE_MIN, CARTE_LONGUEUR = 40, 150             # signes : une seule phrase courte (propriétaire, 31 décembre 2026 : trop à lire)
 
 
 def cartes_valables(choix, article: dict) -> list[dict]:
@@ -601,8 +601,8 @@ def cartes(article: dict, cle: str, journal: list) -> list[dict]:
     try:
         r = demander(
             "Cet article devient un carrousel pour Instagram, Facebook et Threads : 3 cartes qui, lues dans l'ordre, font comprendre le POURQUOI à quelqu'un "
-            "qui n'a rien suivi. Choisis 3 parties. Pour chacune, donne son intertitre exact et UNE ou DEUX phrases de cette partie, recopiées "
-            f"EXACTEMENT, sans rien changer ({CARTE_LONGUEUR} signes au plus en tout). Elles doivent se comprendre seules (pas de « il », « cette » ou "
+            "qui n'a rien suivi. Choisis 3 parties. Pour chacune, donne son intertitre exact et UNE phrase de cette partie, la plus courte qui explique, recopiée "
+            f"EXACTEMENT, sans rien changer ({CARTE_LONGUEUR} signes au plus). Elle doit se comprendre seule (pas de « il », « cette » ou "
             "« mais » qui renvoie à une phrase absente), apprendre un fait concret et ne pas répéter le chapeau, le titre ni une autre carte. "
             "Réponds en JSON {\"cartes\": [{\"titre\": \"...\", \"texte\": \"...\"}]}.\n\n"
             + json.dumps({"titre": article["titre"], "chapeau": article["chapeau"], "parties": [
@@ -619,7 +619,7 @@ RENVOI = re.compile(r"^(?:il|elle|ils|elles|ce|cet|cette|ces|cela|ceci|c['’]|m
 
 
 def cartes_de_secours(article: dict, gardees: list[dict] = ()) -> list[dict]:
-    """Sans modèle : la première phrase de chaque partie qui se comprend seule, avec la suivante si elle tient. Toujours recopié mot pour mot."""
+    """Sans modèle : la première phrase de chaque partie qui se comprend seule, jamais plus. Toujours recopié mot pour mot."""
     choix = list(gardees)
     for s in article.get("sections") or []:
         if len(choix) >= CARTES_MAX:
@@ -628,9 +628,7 @@ def cartes_de_secours(article: dict, gardees: list[dict] = ()) -> list[dict]:
             continue
         for q in s["paragraphes"]:
             suite = phrases(q["texte"])
-            debut = next((n for n, x in enumerate(suite) if not RENVOI.match(x.strip())), None)
-            essais = [] if debut is None else [" ".join(suite[debut:debut + 2]), suite[debut]]
-            if texte := next((x for x in essais if CARTE_MIN <= len(x) <= CARTE_LONGUEUR), None):
+            if texte := next((x for x in suite if not RENVOI.match(x.strip()) and CARTE_MIN <= len(x) <= CARTE_LONGUEUR), None):
                 choix.append({"titre": s["intertitre"], "texte": texte})
                 break
     choix = cartes_valables(choix, article)

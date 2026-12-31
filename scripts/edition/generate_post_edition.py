@@ -11,7 +11,7 @@ docs/BACKLOG.md § « Chaîne rédaction OpenRouter » :
      documente une sélection humaine par défaut) ;
   2. HTML final réassemblé avec cette photo (build_html.assemble_index_html,
      paramètre `photo`) ;
-  3. image Instagram (scripts/social/generate_instagram_image.py) ;
+  3. image Instagram (scripts/social/generate_actualite_image.py) ;
   4. feed.xml (nouvel <item>) ;
   4bis. glossaire.html : report mécanique des nouveaux termes du lexique
      du jour (voir docs/routine-prompt.md, étape 6ter) — un terme déjà
@@ -510,42 +510,23 @@ def select_registry_fallback_photo(registre, edition_id, sandbox_root):
 # ---------------------------------------------------------------------------
 # 2. Image Instagram
 # ---------------------------------------------------------------------------
-def generate_instagram_image(content, date_str, sandbox_root, photo):
-    """Reconstruit /tmp/ig-data.json à la volée et appelle
-    generate_instagram_image.py. Structure simplifiée le 14 septembre
-    2026 (retour utilisateur, image réelle relue) : titre + question
-    posée, plus de bloc listant les 3 scénarios — leurs libellés (repris
-    tels quels des titres de cartes du site, simplification Phase 1
-    assumée) étaient systématiquement tronqués par le CSS une seule
-    ligne du template (`text-overflow: ellipsis`), illisible. Voir
-    scripts/social/generate_instagram_image.py pour le détail du
-    changement de gabarit."""
-    ig_data = {
-        "title": content["h1"],
-        "context": content["question_text"],
-    }
+def generate_instagram_image(content, date_str, sandbox_root, photo, matiere):
+    """L'image de l'édition : la première carte des réseaux, aussi dans la lettre et au partage de la page. Une seule image, faite une seule
+    fois (propriétaire, 31 décembre 2026 ; avant, une image à part répétait la question sous le titre)."""
+    import question_accueil
+    import reseaux
+    question = build_html.extract_problematique(f'<p class="question-text">{content.get("question_text") or ""}</p>')
+    if content.get("reponse") and question:
+        question_accueil.preparer(date_str, question)
     data_path = sandbox_root / "ig-data.json"
-    data_path.write_text(json.dumps(ig_data, ensure_ascii=False, indent=2), encoding="utf-8")
-
-    out_dir = sandbox_root / "assets" / "social" / "instagram"
-    out_dir.mkdir(parents=True, exist_ok=True)
-    output_path = out_dir / f"{date_str}.png"
-
-    cmd = [
-        sys.executable, str(SOCIAL_DIR / "generate_instagram_image.py"),
-        "--data", str(data_path), "--output", str(output_path),
-    ]
+    data_path.write_text(json.dumps(reseaux.couverture_edition(date_str, content["h1"], content, reseaux.MATIERES_EDITION.get(matiere, "")), ensure_ascii=False), encoding="utf-8")
+    output_path = sandbox_root / "assets" / "social" / "instagram" / f"{date_str}.png"
+    cmd = [sys.executable, str(SOCIAL_DIR / "generate_actualite_image.py"), "--data", str(data_path), "--output", str(output_path)]
     if photo:
-        cmd += ["--template", str(SOCIAL_DIR / "instagram-photo-template.html"),
-                "--photo", str(photo["square_path"])]
-    else:
-        cmd += ["--template", str(SOCIAL_DIR / "instagram-template.html")]
-
+        cmd += ["--photo", str(photo["square_path"])]
     result = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
-    if result.returncode != 0:
-        raise PostEditionError(f"generate_instagram_image.py a échoué : {result.stderr[-1000:]}")
-    if not output_path.exists():
-        raise PostEditionError(f"generate_instagram_image.py n'a produit aucun fichier : {output_path}")
+    if result.returncode != 0 or not output_path.exists():
+        raise PostEditionError(f"Image de l'édition non produite : {result.stderr[-1000:]}")
     return output_path
 
 
@@ -1346,7 +1327,7 @@ def main():
     print(f"[post-edition] HTML final (édition N°{edition_number}) écrit : {index_out} (racine, résumé) et {archive_path} (archive, contenu complet, liens réajustés d'un niveau)")
 
     # 3. Image Instagram
-    ig_image_path = generate_instagram_image(content, edition_id, sandbox_root, photo)
+    ig_image_path = generate_instagram_image(content, edition_id, sandbox_root, photo, brief["sujet"]["domain"])
     ig_image_size = ig_image_path.stat().st_size
     ig_image_url = f"{SITE_URL}/assets/social/instagram/{edition_id}.png"
     print(f"[post-edition] image Instagram écrite : {ig_image_path} ({ig_image_size} octets)")

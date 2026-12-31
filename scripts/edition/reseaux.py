@@ -39,6 +39,7 @@ import actualite as a  # noqa: E402
 import banque_photos  # noqa: E402
 import cartes_scenario  # noqa: E402
 import decryptage_publication  # noqa: E402
+import question_accueil  # noqa: E402
 import actualite_diffusion as diff  # noqa: E402
 import themes  # noqa: E402
 
@@ -637,6 +638,7 @@ def generer_images(donnees: dict, generer=None, etat: dict | None = None, crenea
 
 FEED_EDITION = ROOT / "feed.xml"
 PHOTOS_EDITION = ROOT / "assets" / "social" / "topic-images"
+IMAGES_EDITION = ROOT / "assets" / "social" / "instagram"
 RUBRIQUE_EDITION = "Scénario du jour"
 
 
@@ -681,28 +683,18 @@ def contenu_edition(jour: str) -> dict:
         return {}
 
 
-def donnees_image_edition(ed: dict) -> tuple[dict, Path | None]:
-    """Mêmes données qu'une actualité (même gabarit, même écriture) : rubrique « Scénario du jour », étiquette dorée, titre, phrase
-    d'explication de l'édition. C'est la première image du carrousel."""
-    photo, credit = PHOTOS_EDITION / f"{ed['jour']}.jpg", ""
-    try:
-        credit = json.loads((PHOTOS_EDITION / f"{ed['jour']}.json").read_text(encoding="utf-8")).get("photographer") or ""
-    except (OSError, ValueError):
-        pass
-    if not photo.exists():
-        photo = None
-    contenu = contenu_edition(ed["jour"])
-    resume = re.sub(r"\s+", " ", str((contenu.get("enjeu_en_clair") or {}).get("lead") or "")).strip()
-    donnees = {"style": "actu", "title": ed["titre"], "rubrique": RUBRIQUE_EDITION, "tag": etiquette_edition(ed, contenu),
-               "resume": resume, "credit": f"{credit} / Pexels" if credit else "Pexels"}
-    return donnees, photo
+def couverture_edition(jour: str, titre: str, contenu: dict, matiere: str) -> dict:
+    """La première carte du scénario : la photo en plein format et la question courte, rien d'autre (propriétaire, 31 décembre 2026). La même image
+    sert à la lettre et aux réseaux ; elle est faite une seule fois, à la parution (generate_post_edition.py)."""
+    courte = question_accueil.lire(jour) if contenu.get("reponse") else {}
+    return {"couverture": True, "title": courte.get("question") or titre, "tag": etiquette_edition(titre, contenu, matiere), "rubrique": courte.get("echeance") or "",
+            "suivant": bool(contenu.get("reponse")), "avancement": .25 if contenu.get("reponse") else 0}
 
 
-def etiquette_edition(ed: dict, contenu: dict) -> str:
+def etiquette_edition(titre: str, contenu: dict, matiere: str) -> str:
     """L'étiquette dorée du scénario : le thème précis de sa question (« Cybersécurité »), sinon sa matière. « Sciences » sert aussi de
     fourre-tout : on y regarde en plus la phrase d'explication (25 décembre 2026 : un piratage était étiqueté « Sciences »)."""
-    matiere = matiere_edition(ed["jour"])
-    textes = [ed["titre"]] + ([sans_balises((contenu.get("enjeu_en_clair") or {}).get("lead"))] if matiere == "Sciences" else [])
+    textes = [titre] + ([sans_balises((contenu.get("enjeu_en_clair") or {}).get("lead"))] if matiere == "Sciences" else [])
     for texte in textes:
         theme = themes.theme_local({"titre_fr": texte})
         if theme in THEMES_DURABLES:
@@ -724,19 +716,16 @@ def sans_balises(texte) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", str(texte or "")))).strip()
 
 
-APPEL_EDITION = "Notre réponse en 3 cartes"
-
-
-def images_suivantes_edition(contenu: dict, textes: dict) -> list[dict]:
+def images_suivantes_edition(contenu: dict, textes: dict, courte: dict) -> list[dict]:
     """La suite du carrousel de l'édition (choix du propriétaire, 28 décembre 2026) : le contexte, ce qu'il faut savoir, puis la question et
-    notre réponse, sur fond clair comme les décryptages. `textes` : cartes_scenario.ecrire. Vide sans réponse oui ou non : l'image seule."""
+    notre réponse, sur fond clair comme les décryptages : un gros titre, une phrase. `courte` : la question de la couverture (question_accueil.lire). `textes` : cartes_scenario.ecrire. Vide sans réponse oui ou non : l'image seule."""
     r, c, s = contenu.get("reponse"), textes.get("contexte") or {}, textes.get("savoir") or {}
-    if not r or not c.get("texte") or not s.get("faits"):
+    if not r or not c.get("texte") or not s.get("texte"):
         return []
-    commun = {"style": "actu", "fiche": True, "explique": True, "rubrique": RUBRIQUE_EDITION, "credit": ""}
+    commun = {"style": "actu", "fiche": True}
     return [{**commun, "suivant": True, "tag": "Le contexte", "title": c.get("titre") or "", "resume": c["texte"]},
-            {**commun, "suivant": True, "tag": "À savoir", "title": s.get("titre") or "", "resume": "\n".join(s["faits"])},
-            {**commun, "tag": "Notre réponse", "title": sans_balises(contenu.get("question_text")), "resume": textes.get("raison") or "",
+            {**commun, "suivant": True, "tag": "À savoir", "title": s.get("titre") or "", "resume": s["texte"]},
+            {**commun, "tag": "Notre réponse", "rubrique": courte.get("echeance") or "", "title": courte.get("question") or sans_balises(contenu.get("question_text")), "resume": textes.get("raison") or "",
              "reponse": f"{r['mot'].capitalize()}, à {r['pct']}{NBSP}%"}]
 
 
@@ -903,16 +892,18 @@ def ajouter_edition(etat: dict, jour: str, generer=None, feed: Path = FEED_EDITI
             sys.path.insert(0, str(ROOT / "scripts" / "social"))
             import generate_actualite_image as g
             generer = g.generer
-        d, photo = donnees_image_edition(ed)
+        photo, faite = PHOTOS_EDITION / f"{jour}.jpg", IMAGES_EDITION / f"{jour}.png"
         textes = cartes_scenario.ecrire(contenu) if contenu.get("reponse") else {}
-        cartes = images_suivantes_edition(contenu, textes)
-        if cartes:
-            d.update(appel=APPEL_EDITION, avancement=1 / (len(cartes) + 1))
+        cartes = images_suivantes_edition(contenu, textes, question_accueil.lire(jour))
         DOSSIER.mkdir(parents=True, exist_ok=True)
         try:
             for n, carte in enumerate(cartes, 2):      # envoi_buffer.py joint ces images dans l'ordre
                 generer({**carte, "avancement": n / (len(cartes) + 1)}, fichier.with_name(f"{fichier.stem}-{n}.jpg"), photo)
-            generer(d, fichier, photo)
+            if faite.exists():                         # déjà faite à la parution, pour la lettre : la même image
+                from PIL import Image
+                Image.open(faite).convert("RGB").save(fichier, quality=90)
+            else:
+                generer(couverture_edition(jour, ed["titre"], contenu, matiere_edition(jour)), fichier, photo)
         except Exception as err:  # noqa: BLE001
             print(f"[reseaux] image de l'édition non produite ({type(err).__name__})")
             return None
@@ -954,10 +945,8 @@ def _ajouter_un_decryptage(etat: dict, quand: dt.datetime, jour: str, d: dict, g
         DOSSIER.mkdir(parents=True, exist_ok=True)
         try:
             for n, c in enumerate(d.get("cartes") or [], 2):          # le carrousel explicatif : envoi_buffer.py joint ces images dans l'ordre
-                generer({"style": "actu", "fiche": True, "explique": True, "suivant": n <= len(d["cartes"]), "avancement": n / (len(d["cartes"]) + 1), "rubrique": RUBRIQUE_DECRYPTAGE, "tag": f"{n - 1}/{len(d['cartes'])}", "title": c["titre"],
-                         "resume": c["texte"], "credit": ""}, fichier.with_name(f"{fichier.stem}-{n}.jpg"), photo if photo.exists() else None)
-            generer({"style": "actu", "title": d["titre"], "rubrique": RUBRIQUE_DECRYPTAGE, "tag": d["domaine"], "resume": d["chapeau"],
-                     "credit": f"{d['credit']} / Pexels", "appel": f"Comprendre en {len(d['cartes'])} cartes" if d.get("cartes") else "",
+                generer({"style": "actu", "fiche": True, "suivant": n <= len(d["cartes"]), "avancement": n / (len(d["cartes"]) + 1), "tag": f"{n - 1}/{len(d['cartes'])}", "title": c["titre"], "resume": c["texte"]}, fichier.with_name(f"{fichier.stem}-{n}.jpg"), photo if photo.exists() else None)
+            generer({"couverture": True, "title": d["titre"], "rubrique": RUBRIQUE_DECRYPTAGE, "tag": d["domaine"], "suivant": bool(d.get("cartes")),
                      "avancement": 1 / (len(d["cartes"]) + 1) if d.get("cartes") else 0}, fichier, photo if photo.exists() else None)
         except Exception as err:  # noqa: BLE001
             print(f"[reseaux] image du décryptage non produite ({type(err).__name__})")

@@ -10,7 +10,7 @@ que s'il existe réellement ; sinon Playwright retrouve tout seul le
 navigateur qu'il a installé lui-même — voir chromium_launch_kwargs().
 
 Introduit le 12 septembre 2026 en même temps que la première utilisation
-CI (generate_instagram_image.py, --lang en) ; les autres scripts de
+CI (version anglaise) ; les autres scripts de
 génération d'image (generate_pub_image.py, generate_suivi_image.py)
 avaient le même chemin en dur, corrigés dans la foulée pour rester
 utilisables sur un runner.
