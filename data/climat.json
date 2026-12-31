@@ -947,7 +947,7 @@
   "2026-12-30": {
    "score": 35,
    "etiquette": "Inquiétant",
-   "nb": 69,
+   "nb": 67,
    "cote": "off",
    "facteurs": [
     {
@@ -985,13 +985,13 @@
     ]
    },
    "sur": 10,
-   "inquietent": 48,
-   "rassurent": 8,
+   "inquietent": 47,
+   "rassurent": 7,
    "temps": [
     17,
-    31,
+    30,
     13,
-    8,
+    7,
     0
    ],
    "variation": 0
@@ -999,15 +999,15 @@
   "2026-12-31": {
    "score": 37,
    "etiquette": "Inquiétant",
-   "nb": 96,
+   "nb": 89,
    "cote": "off",
    "facteurs": [
     {
-     "id": "avalanche-dans-le-cachemire-au-moins-65-personnes-sont-morte",
-     "titre": "Au moins 65 morts dans une avalanche au Cachemire",
+     "id": "le-president-americain-donald-trump-envisagerait-une-nouvell",
+     "titre": "L'Iran se dit prêt à une guerre totale après les menaces de Trump",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 3
+     "part": 4
     },
     {
      "id": "frappes-meurtrieres-entre-l-ukraine-et-la-russie-a-quelques-",
@@ -1018,7 +1018,7 @@
     },
     {
      "id": "snapchat-will-add-a-90-minute-time-limit-for-teens-as-part-o",
-     "titre": "Snapchat : un accord à 500 millions de dollars pour protéger les ados",
+     "titre": "Snapchat limitera l'accès des ados à 90 minutes par jour",
      "sens": "on",
      "facteur": "avis du modèle",
      "part": 3
@@ -1026,24 +1026,24 @@
    ],
    "cotes": {
     "off": [
-     "Au moins 65 morts dans une avalanche au Cachemire",
+     "L'Iran se dit prêt à une guerre totale après les menaces de Trump",
      "Dix morts en Russie dans une frappe ukrainienne avant la trêve",
-     "Turquie : un autocar de touristes chute dans un ravin, 23 morts"
+     "Au moins 65 morts dans une avalanche au Cachemire"
     ],
     "on": [
-     "Snapchat : un accord à 500 millions de dollars pour protéger les ados",
+     "Snapchat limitera l'accès des ados à 90 minutes par jour",
      "Budget et Sécu : le Conseil constitutionnel valide l'essentiel",
      "La Grèce va interdire les réseaux sociaux aux moins de 15 ans"
     ]
    },
    "sur": 10,
-   "inquietent": 61,
-   "rassurent": 19,
+   "inquietent": 55,
+   "rassurent": 17,
    "temps": [
+    12,
+    43,
     17,
-    44,
-    16,
-    19,
+    17,
     0
    ],
    "variation": 2
