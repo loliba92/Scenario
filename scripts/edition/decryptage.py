@@ -503,7 +503,9 @@ STYLE
 - Le lecteur ne connaît rien au sujet. Construis l'article comme une explication : 1) ce qui s'est passé, 2) de quoi on parle et comment
   ça marche, à l'aide des REPÈRES, 3) pourquoi c'est important et qui n'est pas d'accord, 4) ce qui reste ouvert.
 - Montre le lien entre les idées (« concrètement », « c'est pourquoi », « autrement dit »), mais seulement si les faits l'établissent.
-- 4 à 6 intertitres précis et parlants, dont un sous forme de question que se pose le lecteur (pas « Ce qui s'est passé » ni « Pourquoi cela compte »).
+- 4 à 6 intertitres. Chacun est une phrase courte qui DIT un fait (« Elles étaient déjà presque introuvables »), jamais un thème (« Les conséquences
+  sur le commerce mondial », « Ce qui s'est passé ») ni une question.
+- La première phrase de chaque partie se comprend seule et apporte le fait le plus important, sans répéter l'intertitre : elle peut servir de carte.
 - Paragraphes de 2 ou 3 phrases, une idée par paragraphe, reliés par des transitions (« Mais », « En face », « Reste que »).
 - Phrases de longueur variée, voix active, français naturel : aucun calque de l'anglais.
 - Une personne dont les faits ne disent pas la fonction n'est pas nommée : laisse ce fait de côté.
@@ -517,8 +519,8 @@ STYLE
 RIGUEUR
 - Utilise UNIQUEMENT les faits fournis : aucun autre nombre, nom, date, cause ou conséquence.
 - Quand les faits donnent la réponse de la partie mise en cause, elle figure dans l'article.
-- Un fait qui commence par « Selon LCP : » ne vient que de ce média : écris « selon LCP » (avec le nom indiqué) au moins une fois
-  dans la partie qui l'emploie. Les autres faits sont recoupés, n'y ajoute pas de média.
+- Un fait qui commence par « Selon LCP : » ne vient que de ce média : écris « selon LCP » (avec le nom indiqué) UNE seule fois
+  dans la partie qui l'emploie, pas dans sa première phrase. Les autres faits sont recoupés, n'y ajoute pas de média.
 - Une déclaration n'est pas une vérité établie : garde son auteur, tel qu'il figure dans le fait, et n'en ajoute aucun.
 - Pas de scénarios, de prévisions ni d'avis. Utilise tous les faits qui apprennent quelque chose, sans te répéter.
 - Écris les nombres en chiffres, tels qu'ils figurent dans les faits, avec leur unité. Espace avant « : ».
@@ -584,6 +586,10 @@ CARTES_MIN, CARTES_MAX = 2, 3                  # cartes explicatives des réseau
 CARTE_MIN, CARTE_LONGUEUR = 40, 150             # signes : une seule phrase courte (propriétaire, 31 décembre 2026 : trop à lire)
 
 
+# « selon Le Figaro », « Selon Channel NewsAsia » : rien à faire sur une carte (31 décembre 2026).
+MEDIA_CITE = re.compile(r"\b(?:[Ss]elon|[Dd]['’]après) (?:(?:le|la|les|l['’]) ?)?[A-Z]")
+
+
 def cartes_valables(choix, article: dict) -> list[dict]:
     """Garde les cartes dont le titre est un intertitre de l'article et dont chaque phrase y figure mot pour mot, dans cette partie."""
     parties, gardees = {normaliser(s["intertitre"]): s for s in article.get("sections") or []}, []
@@ -591,7 +597,7 @@ def cartes_valables(choix, article: dict) -> list[dict]:
         s = parties.pop(normaliser(str(c.get("titre") or "")), None) if isinstance(c, dict) else None
         texte = re.sub(r"\s+", " ", str(c.get("texte") or "")).strip() if s else ""
         permises = {normaliser(p) for q in s["paragraphes"] for p in phrases(q["texte"])} if s else set()
-        if CARTE_MIN <= len(texte) <= CARTE_LONGUEUR and all(normaliser(p) in permises for p in phrases(texte)):
+        if CARTE_MIN <= len(texte) <= CARTE_LONGUEUR and not MEDIA_CITE.search(texte) and all(normaliser(p) in permises for p in phrases(texte)):
             gardees.append({"titre": s["intertitre"], "texte": texte})
     ordre = [s["intertitre"] for s in article.get("sections") or []]
     return sorted(gardees[:CARTES_MAX], key=lambda c: ordre.index(c["titre"]))
@@ -605,7 +611,8 @@ def cartes(article: dict, cle: str, journal: list) -> list[dict]:
             "Cet article devient un carrousel pour Instagram, Facebook et Threads : 3 cartes qui, lues dans l'ordre, font comprendre le POURQUOI à quelqu'un "
             "qui n'a rien suivi. Choisis 3 parties. Pour chacune, donne son intertitre exact et UNE phrase de cette partie, la plus courte qui explique, recopiée "
             f"EXACTEMENT, sans rien changer ({CARTE_LONGUEUR} signes au plus). Elle doit se comprendre seule (pas de « il », « cette » ou "
-            "« mais » qui renvoie à une phrase absente), apprendre un fait concret et ne pas répéter le chapeau, le titre ni une autre carte. "
+            "« mais » qui renvoie à une phrase absente), apprendre un fait concret et ne pas répéter le chapeau, le titre, son intertitre ni une autre carte. "
+            "Si l'intertitre pose une question, la phrase y répond. Dis ce qui change pour les gens, jamais le nom officiel d'une loi, le nom d'un média, d'un cabinet ou d'un expert. "
             "Réponds en JSON {\"cartes\": [{\"titre\": \"...\", \"texte\": \"...\"}]}.\n\n"
             + json.dumps({"titre": article["titre"], "chapeau": article["chapeau"], "parties": [
                 {"intertitre": s["intertitre"], "textes": [q["texte"] for q in s["paragraphes"]]} for s in article["sections"]]}, ensure_ascii=False),
@@ -630,7 +637,7 @@ def cartes_de_secours(article: dict, gardees: list[dict] = ()) -> list[dict]:
             continue
         for q in s["paragraphes"]:
             suite = phrases(q["texte"])
-            if texte := next((x for x in suite if not RENVOI.match(x.strip()) and CARTE_MIN <= len(x) <= CARTE_LONGUEUR), None):
+            if texte := next((x for x in suite if not RENVOI.match(x.strip()) and not MEDIA_CITE.search(x) and CARTE_MIN <= len(x) <= CARTE_LONGUEUR), None):
                 choix.append({"titre": s["intertitre"], "texte": texte})
                 break
     choix = cartes_valables(choix, article)
