@@ -2,6 +2,22 @@
   "_comment": "Revue de presse — un objet par jour, articles croisés pendant la recherche éditoriale (docs/routine-prompt.md, étape 3), jamais liés au sujet du jour lui-même. Champ 'image' = og:image du média d'origine (hotlink assumé, jamais téléchargée/hébergée chez nous — voir docs/routine-prompt.md pour le choix et ses limites) ; laisser vide si l'article n'a pas d'image exploitable. Régénère sources.html avec scripts/seo/generate_sources_page.py après chaque ajout. Domaines : voir la liste fermée de docs/tags.md. « verifie » (28 décembre 2026) : la page de l'article a été ouverte et porte ce titre, ou la recherche web a renvoyé son adresse. Un article sans cette marque n'est jamais affiché.",
   "days": [
     {
+      "date": "2026-12-31",
+      "articles": [
+        {
+          "title": "L'Automobiliste — pas de nouvelle taxe sur les carburants en janvier 2027",
+          "source": "L'Automobiliste",
+          "url": "https://lautomobiliste.fr/22/12/2026/carburants-quen-est-il-de-cette-rumeur-sur-une-nouvelle-taxe-des-janvier/",
+          "image": "https://lautomobiliste.fr/wp-content/uploads/2026/12/Carburants-quen-est-il-de-cette-rumeur-sur-une-nouvelle-taxe-des-janvier-.webp",
+          "lang": "fr",
+          "domain": "economie",
+          "summary": "Rumeur infirmée : aucune nouvelle taxe sur les carburants n'est prévue pour janvier 2027 en France.",
+          "read_minutes": 1,
+          "verifie": true
+        }
+      ]
+    },
+    {
       "date": "2026-12-29",
       "articles": [
         {
