@@ -44,10 +44,12 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 ACTUALITES = ROOT / "data" / "actualites.json"
 REGLAGE = ROOT / "data" / "decryptage.json"      # {"actif": true} : l'interrupteur de la publication automatique
 APERCUS = ROOT / "editorial-previews"
-HEURE_MIN = 11                                 # pas avant 11 h (Paris) : le passage de 13 h a plus de sources du jour
+HEURE_MIN, MIDI = 6, 12                         # deux rendez-vous (propriétaire, 31 décembre 2026) : le passage de 7 h prépare l'article de 11 h, ceux de
+                                               # l'après-midi l'article de 17 h 30. Le second ne paraît que sur une nouvelle majeure (NOTE_SECOND).
+NOTE_SECOND = 5
 DEPENSE_MAX = 0.15                               # $ par jour pour le décryptage seul (faits et vérification, environ 0,08 $ ; Claude écrit sur le forfait).
                                                # Les autres tâches ne comptent plus : elles l'avaient bloqué le 30 décembre 2026 (remarque du propriétaire)
-SUJETS_PAR_PASSAGE = 2                         # essais au plus à chaque passage (un seul article publié par jour), pour borner le coût
+SUJETS_PAR_PASSAGE = 2                         # essais au plus à chaque passage (un seul article par demi-journée), pour borner le coût
 SUJETS_PAR_JOUR = 4                            # après un refus, les passages suivants de la journée essaient d'autres sujets
 SPECULATION = re.compile(r"\b(?:pourrai(?:t|ent)|devrai(?:t|ent)|risque(?:nt)? de|laisse présager|interroge(?:nt)? sur|reste à savoir)\b", re.I)
 BROUILLONS = ROOT / "data" / "decryptages" / "brouillons"
@@ -266,11 +268,11 @@ def longueur(article: dict) -> int:
     return len(" ".join([article.get("chapeau", "")] + [p["texte"] for s in article.get("sections", []) for p in s["paragraphes"]]).split())
 
 
-def candidats(items: list[dict], deja: set[str], jour: str | None = None) -> list[dict]:
-    jour = jour or max((x.get("date") or "" for x in items), default="")
+def candidats(items: list[dict], deja: set[str], jours: tuple = (), note: int = 4) -> list[dict]:
+    jours = jours or (max((x.get("date") or "" for x in items), default=""),)
     bons = [x for x in items
-            if x.get("date") == jour and not x.get("doublon_de") and not x.get("incoherent") and x["id"] not in deja
-            and (x.get("importance_note") or 0) >= 4 and x.get("domaine_slug") not in EXCLUS
+            if x.get("date") in jours and not x.get("doublon_de") and not x.get("incoherent") and x["id"] not in deja
+            and (x.get("importance_note") or 0) >= note and x.get("domaine_slug") not in EXCLUS
             and len([m for m in (x.get("source") or "").split(",") if m.strip()]) >= MEDIAS_MIN
             and len({media(u) for u in x.get("liens") or []}) >= 2 and not DECES.search(x.get("titre", "")) and not OPINION.search(x.get("titre", ""))]
     return sorted(bons, key=lambda x: (-(x.get("importance_note") or 0), x.get("zone") == "international"))
@@ -673,7 +675,7 @@ def absence(jour: str) -> str | None:
 
 
 def automatique(cle: str, maintenant: dt.datetime | None = None) -> str:
-    """Un article par jour au plus, publié seulement s'il passe tous les contrôles. Renvoie ce qui s'est passé et le note dans REGLAGE."""
+    """Un article le matin, un second l'après-midi si une nouvelle majeure le mérite, publiés seulement s'ils passent tous les contrôles. Renvoie ce qui s'est passé et le note dans REGLAGE."""
     maintenant = maintenant or dt.datetime.now(publication.PARIS)
     try:
         reglage = json.loads(REGLAGE.read_text(encoding="utf-8"))
@@ -682,14 +684,16 @@ def automatique(cle: str, maintenant: dt.datetime | None = None) -> str:
     jour = maintenant.date().isoformat()
     if not reglage.get("actif"):
         return "inactif"
-    if reglage.get("retire_le") == jour:        # article du jour retiré par le propriétaire : pas de second article, ni de seconde dépense
+    if reglage.get("retire_le") == jour:        # article du jour retiré par le propriétaire : ni autre article, ni autre dépense
         return "article du jour retiré, pas d'autre aujourd'hui"
     publies = publication.index()
     tentes = list(reglage.get("tentes") or []) if reglage.get("dernier_essai") == jour else []      # déjà refusés aujourd'hui
-    if maintenant.hour < HEURE_MIN or len(tentes) >= SUJETS_PAR_JOUR or any(p["jour"] == jour for p in publies):
+    matin = maintenant.hour < MIDI
+    parus = [dt.datetime.fromisoformat(p["publie_le"]).astimezone(publication.PARIS).hour < MIDI for p in publies if p["jour"] == jour]
+    if maintenant.hour < HEURE_MIN or len(tentes) >= SUJETS_PAR_JOUR or matin in parus or parus and maintenant.hour >= HEURE_LIMITE:
         return "rien à faire à ce passage"
     demain = maintenant.date() + dt.timedelta(days=1)
-    if os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") and maintenant.hour < HEURE_LIMITE and not (APERCUS / f"{demain.isoformat()}.content.json").exists():
+    if os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") and not matin and maintenant.hour < HEURE_LIMITE and not (APERCUS / f"{demain.isoformat()}.content.json").exists():
         return "l'édition de demain passe d'abord : décryptage au prochain passage"
     avant = float(reglage.get("cout") or 0) if reglage.get("dernier_essai") == jour else 0.0
     if avant >= DEPENSE_MAX:
@@ -698,7 +702,12 @@ def automatique(cle: str, maintenant: dt.datetime | None = None) -> str:
     bilan, erreurs, couts = [], [], []
     depense = lambda: avant + sum(float(c.get("cout") or 0) for c in couts)
     ecartes = publies + [{"sujet": x["id"], "sujet_titre": x["titre"]} for x in tentes]
-    liste = classer([x for x in candidats(items, set(), jour) if not deja_traite(x, ecartes)], cle, couts,
+    try:                                        # jamais l'affaire du scénario du jour, parti à 9 h
+        ecartes.append({"sujet": "", "titre": json.loads((APERCUS / f"{jour}.content.json").read_text(encoding="utf-8"))["h1"]})
+    except (OSError, ValueError, KeyError):
+        pass
+    jours = (jour, (maintenant.date() - dt.timedelta(days=1)).isoformat()) if matin else (jour,)       # à 7 h, l'essentiel date de la veille au soir
+    liste = classer([x for x in candidats(items, set(), jours, NOTE_SECOND if parus else 4) if not deja_traite(x, ecartes)], cle, couts,
                     [p["titre"] for p in publies if p.get("titre") and p.get("jour", "") >= (dt.date.fromisoformat(jour) - dt.timedelta(days=7)).isoformat()])
     # Lire d'abord (gratuit) : seuls les sujets que l'on peut vraiment recouper sont proposés au modèle.
     lisibles: list[tuple[dict, list[dict]]] = []
@@ -781,7 +790,7 @@ def produire(sujet: dict, cle: str, sources: list[dict], journal: list | None = 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--sujet")
-    ap.add_argument("--auto", action="store_true", help="publie au plus un article par jour (voir data/decryptage.json)")
+    ap.add_argument("--auto", action="store_true", help="publie au plus un article par demi-journée (voir data/decryptage.json)")
     args = ap.parse_args()
     cle = os.environ.get("OPENROUTER_API_KEY", "")
     if not cle:

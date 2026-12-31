@@ -82,7 +82,7 @@ jobs:
         if: inputs.mode != 'buffer'
         run: npm install -g --silent @anthropic-ai/claude-code@2.1.358 || echo "::warning::Claude Code non installé, OpenRouter écrira"
 
-      # Article « Décryptage » : un par jour au plus, à partir de 11 h, publié seulement s'il passe tous les contrôles
+      # Article « Décryptage » : celui de 11 h, préparé au passage de 7 h ; un second l'après-midi si une nouvelle majeure le mérite. Publié seulement s'il passe tous les contrôles
       # (accord du propriétaire, 24 décembre 2026). Interrupteur : "actif" dans data/decryptage.json. Jamais bloquant.
       - name: Décryptage du jour
         if: inputs.mode != 'buffer'
@@ -186,6 +186,8 @@ jobs:
               echo "Poussé avec succès (essai $attempt)."
               exit 0
             fi
+            # Tout refaire se paie deux fois (18 centimes perdus le 31 décembre 2026) : si l'autre enregistrement touchait d'autres fichiers, on passe simplement après lui.
+            bash scripts/edition/pousser_apres.sh && exit 0
             echo "Push refusé (essai $attempt) — main a bougé entre-temps, on relance depuis un état frais."
           done
           echo "Échec après 3 essais — abandon." >&2

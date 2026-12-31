@@ -150,7 +150,7 @@ class EnvoiTest(unittest.TestCase):
         fiches = {str(n): {"creneau": "matin", "rang": n} for n in range(14)}
         self.assertEqual(b.envoyer(etat, liste, faux, self.MATIN, fiches), 10)
         self.assertEqual(b.envoyer(etat, liste, faux, self.MATIN, fiches), 0)
-        self.assertEqual(b.envoyer(etat, liste, faux, self.MATIN + dt.timedelta(hours=5), fiches), 6)         # quatre actualités et une story sur deux réseaux
+        self.assertEqual(b.envoyer(etat, liste, faux, self.MATIN + dt.timedelta(hours=5), fiches), 5)         # trois actualités (11 h est gardé pour le décryptage) et une story sur deux réseaux
 
     def test_le_decryptage_va_la_ou_le_sujet_n_est_pas_passe(self):
         """26 décembre 2026 : un sujet passé sur Threads seul bloquait l'article sur Instagram et Facebook."""
@@ -159,8 +159,26 @@ class EnvoiTest(unittest.TestCase):
         self.assertEqual(b.reseaux_de({"creneau": "decryptage"}, jour), b.RESEAUX)
         treize = dt.datetime(2026, 12, 24, 12, 5, tzinfo=dt.timezone.utc)
         envois = {"x": {"quand": "2026-12-24T13:00:00Z", "reseaux": {"instagram": "1"}}}
-        self.assertEqual(b.heure_decryptage(treize, envois), "2026-12-24T14:00:00Z")          # à une heure de 14 h et de 17 h 30
-        self.assertEqual(b.heure_decryptage(treize.replace(hour=16), envois), "2026-12-24T21:00:00Z")      # jamais collé à la météo du soir, ni à l'actualité de 21 h
+        self.assertEqual(b.heure_annonce(treize, envois), "2026-12-24T14:00:00Z")          # à une heure de 14 h et de 17 h 30
+        self.assertEqual(b.heure_annonce(treize.replace(hour=16), envois), "2026-12-24T21:00:00Z")      # jamais collé à la météo du soir, ni à l'actualité de 21 h
+
+    def test_le_decryptage_a_11_h_et_17_h_30_remplace_la_nouvelle(self):
+        etat, faux = {"depuis": self.MATIN.isoformat()}, FauxBuffer()
+        titres = {"a": "Séisme majeur au Chili", "b": "Trêve commerciale entre Pékin et Washington", "c": "Vol de fichiers de journalistes"}
+        liste = [{**self.entree(f"reseaux-{k}", self.MATIN), "titre": t} for k, t in titres.items()]
+        fiches = {k: {"creneau": "matin", "rang": n, "phare": True, "poids": [4, 9 - n]} for n, k in enumerate(titres)}
+        explique = lambda nom, titre, quand: {**self.entree(f"reseaux-{nom}", quand), "categorie": b.DECRYPTAGE, "titre": titre}
+        fiches |= {n: {"creneau": "decryptage", "reseaux": list(b.RESEAUX)} for n in ("x", "y")}
+        liste.append(explique("x", "Pourquoi le blé russe devient plus cher", self.MATIN))
+        b.envoyer(etat, liste, faux, self.MATIN, fiches)
+        page = lambda: {g.split("#")[0]: f["quand"][11:16] for g, f in etat["envois"].items() if "instagram" in f["reseaux"] and "#story" not in g}
+        self.assertEqual(page(), {"reseaux-x": "10:00", "reseaux-a": "11:30"})          # 11 h à Paris, et plus rien à 11 h 15
+        self.assertEqual(set(etat["envois"]["reseaux-x"]["reseaux"]), set(b.RESEAUX))
+        quinze = self.MATIN.replace(hour=14, minute=5)
+        liste.append(explique("y", "Comment marche le nouveau vaccin", quinze))
+        b.envoyer(etat, liste, faux, quinze, fiches)
+        self.assertEqual(page(), {"reseaux-x": "10:00", "reseaux-a": "11:30", "reseaux-y": "16:30"})
+        self.assertNotIn("2026-12-24T10:00:00Z", [f["quand"] for g, f in etat["envois"].items() if g != "reseaux-x"])
 
     def test_threads_garde_tout(self):
         jeudi, vendredi = dt.date(2026, 12, 24), dt.date(2026, 12, 25)
