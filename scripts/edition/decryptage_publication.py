@@ -204,11 +204,13 @@ def page_liste(articles: list[dict]) -> str:
 
 
 def inscrire_dans_les_plans(racine: Path = RACINE, maintenant: dt.datetime | None = None) -> None:
-    """Ajoute les articles absents au plan du site et, pour ceux de moins de 46 heures, au plan d'actualités. Sans doublon."""
+    """Ajoute les articles absents au plan du site et, pour ceux de moins de 46 heures, au plan d'actualités (Google Actualités).
+    Les articles y sont réécrits à chaque fois : un titre corrigé après la parution gardait l'ancien (31 décembre 2026)."""
     maintenant = maintenant or dt.datetime.now(PARIS)
     plan, nouv = racine / "sitemap.xml", racine / "sitemap-news.xml"
     texte, actus = plan.read_text(encoding="utf-8"), nouv.read_text(encoding="utf-8")
     articles = index(racine)
+    actus = re.sub(rf"<url><loc>{re.escape(SITE)}decryptages/.*?</url>", "", actus, flags=re.S)
     if articles:                                  # la page qui les liste, datée du dernier article
         url, jour = SITE + "decryptages/", articles[-1]["jour"]
         if f"<loc>{url}</loc>" in texte:
@@ -221,8 +223,7 @@ def inscrire_dans_les_plans(racine: Path = RACINE, maintenant: dt.datetime | Non
         if f"<loc>{url}</loc>" not in texte:
             texte = texte.replace("</urlset>", f"  <url>\n    <loc>{url}</loc>\n    <lastmod>{f['jour']}</lastmod>\n"
                                   "    <priority>0.6</priority>\n  </url>\n</urlset>")
-        recent = maintenant - dt.datetime.fromisoformat(f["publie_le"]) < dt.timedelta(hours=46)
-        if recent and f"<loc>{url}</loc>" not in actus:
+        if maintenant - dt.datetime.fromisoformat(f["publie_le"]) < dt.timedelta(hours=46):
             actus = actus.replace("</urlset>", f"<url><loc>{url}</loc><news:news><news:publication><news:name>Scénario</news:name>"
                                   "<news:language>fr</news:language></news:publication>"
                                   f"<news:publication_date>{f['publie_le']}</news:publication_date>"

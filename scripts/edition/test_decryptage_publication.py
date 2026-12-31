@@ -35,7 +35,11 @@ class Publication(unittest.TestCase):
         for attendu in ('"@type": "NewsArticle"', f'rel="canonical" href="https://lesscenarios.fr/{entree["chemin"]}"',
                         "Un &lt;texte&gt; &amp; sa suite\u00a0; voici.", "bbc.com", "<title>Ukraine\u00a0: SpaceX bride Starlink — Scénario</title>"):
             self.assertIn(attendu, page)
+        self.assertIn("max-image-preview:large", page)                      # la photo en grand dans Google Actualités et Discover
+        fiches = self.racine / "data" / "decryptages.json"                  # titre corrigé après la parution : le plan d'actualités suit
+        fiches.write_text(fiches.read_text(encoding="utf-8").replace("SpaceX bride Starlink", "SpaceX freine Starlink"), encoding="utf-8")
         p.inscrire_dans_les_plans(self.racine, QUAND)                       # sans doublon
+        self.assertIn("SpaceX freine Starlink", (self.racine / "sitemap-news.xml").read_text(encoding="utf-8"))
         for plan in ("sitemap.xml", "sitemap-news.xml"):
             self.assertEqual((self.racine / plan).read_text(encoding="utf-8").count(entree["chemin"]), 1)
         self.assertIn(entree["nom"], (self.racine / "decryptages/index.html").read_text(encoding="utf-8"))
