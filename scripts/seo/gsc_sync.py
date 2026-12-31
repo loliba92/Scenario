@@ -52,7 +52,8 @@ INSPECT_API = "https://searchconsole.googleapis.com/v1/urlInspection/index:inspe
 
 SITEMAPS = ("sitemap.xml", "sitemap-news.xml")
 KEY_PAGES = ("", "archives.html", "actualite.html", "climat.html", "guide-pedagogique.html", "le-projet.html", "sources.html", "glossaire.html")
-LAST_EDITIONS = 20          # éditions françaises inspectées (quota Google : 2000 par jour, on en utilise ~35)
+LAST_EDITIONS = 20          # éditions françaises inspectées (quota Google : 2000 par jour, on en utilise ~60)
+LAST_DECRYPTAGES = 10       # et les derniers décryptages, avec la page qui les liste
 DATA_LAG_DAYS = 3           # Search Console publie ses chiffres avec ~2-3 jours de retard
 WINDOW_DAYS = 28
 ROW_LIMIT = 100
@@ -172,6 +173,9 @@ def pages_to_inspect(root: Path = ROOT) -> list[str]:
     urls = [f"{SITE_URL_PUBLIC}/{p}" for p in KEY_PAGES]
     editions = sorted((root / "archives").glob("2026-*.html"), reverse=True)[:LAST_EDITIONS]
     urls += [f"{SITE_URL_PUBLIC}/archives/{e.name}" for e in editions]
+    if (root / "decryptages").is_dir():
+        urls.append(f"{SITE_URL_PUBLIC}/decryptages/")
+        urls += [f"{SITE_URL_PUBLIC}/decryptages/{p.name}" for p in sorted((root / "decryptages").glob("2*.html"), reverse=True)[:LAST_DECRYPTAGES]]
     urls += [f"{SITE_URL_PUBLIC}/dossiers/{p.name}" for p in sorted((root / "dossiers").glob("*.html"))]   # les pages des thèmes
     return urls
 
