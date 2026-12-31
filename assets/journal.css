@@ -549,7 +549,7 @@ html.journal :is(.pwa-install-text,.pwa-install-dismiss){color:var(--gris)}
 html.journal .pwa-install-text strong{color:var(--encre)}
 html.journal .pwa-install-btn{font:700 15px var(--police);letter-spacing:0;text-transform:none;border-radius:0;color:var(--fond);background:var(--encre);border-color:var(--encre)}
 
-@media (min-width:721px) and (max-width:920px){html.journal nav.topnav .wrap{column-gap:12px;font-size:14px}}
+@media (min-width:721px) and (max-width:1089px){html.journal nav.topnav .wrap{column-gap:min(12px,1.2vw);font-size:14px}}
 @media (min-width:721px){
   html.journal nav.topnav .wrap{padding:0 20px;position:relative}
   html.journal nav.topnav .wrap::after{content:"";position:absolute;inset:auto 20px 0;border-bottom:1px solid var(--fin)}
