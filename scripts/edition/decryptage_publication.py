@@ -143,6 +143,24 @@ def tableau(t: dict | None) -> str:
     return f'<table class="art-tab"><thead><tr>{tete}</tr></thead><tbody>{lignes}</tbody></table>'
 
 
+CHRONO_MOTS = 130                                  # au-delà, « 30 secondes chrono » serait une promesse fausse
+
+
+def avec_chrono(html_: str, fiche: dict) -> str:
+    """La page avec « 30 secondes chrono » : les cartes des réseaux, lues en plein écran (assets/chrono.js). Rien d'autre à écrire, aucun coût.
+    Sans cartes, ou si elles sont trop longues, la page reste telle quelle."""
+    cartes = fiche.get("cartes") or []
+    accroche = re.split(r"(?<=[.!?])\s", fiche["chapeau"])[0]
+    pages = [{"label": "Décryptage" + (f" · {fiche['domaine']}" if fiche.get("domaine") else ""), "titre": fiche["titre"], "texte": accroche}] + \
+            [{"titre": c["titre"], "texte": c["texte"]} for c in cartes]
+    if not cartes or 'id="chrono"' in html_ or sum(len((p["titre"] + " " + p["texte"]).split()) for p in pages) > CHRONO_MOTS:
+        return html_
+    donnees = json.dumps({"pages": pages}, ensure_ascii=False).replace("</", "<\\/")
+    html_ = re.sub(r'(<p class="art-date">)(.*? min)( de lecture)</p>', lambda m: f'{m[1]}<span>{m[2]}<span class="lect-long">{m[3]}</span></span>'
+                   '<button type="button" class="art-chrono" hidden>30 secondes chrono</button></p>', html_, count=1)
+    return html_.replace("</body>", f'<script type="application/json" id="chrono">{donnees}</script>\n<script defer src="../assets/chrono.js"></script>\n</body>', 1)
+
+
 def page(fiche: dict, precedents: list[dict] = ()) -> str:
     a, url = fiche["article"], SITE + fiche["chemin"]
     titre_page = a["titre"] + " — Scénario" if len(a["titre"]) <= 59 else couper(a["titre"], 70)
@@ -162,9 +180,10 @@ def page(fiche: dict, precedents: list[dict] = ()) -> str:
     import actualite                              # actualite importe ce module : import au moment de l'appel
     scenario = actualite.boite_scenario(actualite.derniere_edition(fiche["jour"]))
     minutes = max(1, round(len(re.findall(r"\w+", " ".join(p["texte"] for s in a["sections"] for p in s["paragraphes"]))) / 200))
-    return assembler(titre_page, description, url, image, a["titre"], json.dumps(donnees, ensure_ascii=False).replace("</", "<\\/"),
+    html_ = assembler(titre_page, description, url, image, a["titre"], json.dumps(donnees, ensure_ascii=False).replace("</", "<\\/"),
                      domaine=fiche["domaine"], publie_le=fiche["publie_le"], jour=jour_long(fiche["jour"]), minutes=minutes, chapeau=e(a["chapeau"]),
                      photo=fiche["image"], alt=fiche["alt"], credit=fiche["credit"], corps=corps, lexique=lexique, scenario=scenario, sources=sources, suite=suite)
+    return avec_chrono(html_, dict(fiche, titre=a["titre"], chapeau=a["chapeau"]))
 
 
 def _og(page_: str, titre: str, image: str, article: bool = False) -> str:

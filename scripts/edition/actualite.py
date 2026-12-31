@@ -3176,15 +3176,17 @@ def carte_maison(d: dict) -> str:
     theme = f' data-theme="{themes.slug(d["theme"])}"' if d.get("theme") else ""
     rub = next((s for s, nom in DOMAINES.items() if d.get("domaine") in (s, nom)), "monde" if d.get("domaine") == "International" else "")
     try:
-        lecture = re.search(r"\d+ min de lecture", (ROOT / d["chemin"]).read_text(encoding="utf-8"))[0]
-    except (OSError, TypeError):
-        lecture = ""
+        texte = (ROOT / d["chemin"]).read_text(encoding="utf-8")
+    except OSError:
+        texte = ""
+    duree = re.search(r"\d+ min de lecture", texte)
+    droite = f'<a class="fl-chrono" href="{e(d["chemin"])}#30-secondes">30 secondes chrono</a>' if 'id="chrono"' in texte else duree[0] if duree else ""
     domaine = DOMAINES.get(d.get("domaine"), d.get("domaine") or "")
     return (f'<article class="fl fl-maison" id="n-dc-{e(d["nom"])}" data-date="{e(d["jour"])}"{theme} data-rub="{rub}">'
-            f'<a class="fl-a" href="{e(d["chemin"])}"><figure class="nw-fig"><img src="{e(d["image"])}" alt="{e(d["titre"])}" loading="lazy" decoding="async">'
+            f'<div class="fl-a"><figure class="nw-fig"><img src="{e(d["image"])}" alt="{e(d["titre"])}" loading="lazy" decoding="async">'
             f'<figcaption>Photo&nbsp;: {e(d["credit"])} / Pexels</figcaption></figure>'
-            f'<div class="fl-txt"><p class="fl-tag">Notre décryptage{" · " + e(domaine) if domaine else ""}</p><h3 class="fl-t">{build_html.mots_entiers(typo(guillemets(d["titre"])))}</h3>'
-            f'<p class="fl-chapo">{typo(d["chapeau"])}</p><p class="fl-src"><span class="suite">Lire le décryptage</span>{lecture}</p></div></a></article>')
+            f'<div class="fl-txt"><p class="fl-tag">Notre décryptage{" · " + e(domaine) if domaine else ""}</p><h3 class="fl-t"><a href="{e(d["chemin"])}">{build_html.mots_entiers(typo(guillemets(d["titre"])))}</a></h3>'
+            f'<p class="fl-chapo">{typo(d["chapeau"])}</p><p class="fl-src"><span class="suite">Lire le décryptage</span>{droite}</p></div></div></article>')
 
 
 def carte_maison_lecteur(d: dict) -> str:

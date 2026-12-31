@@ -69,6 +69,9 @@ Toute modification visuelle se vérifie à l'écran avant de la livrer, pas seul
 
 ## Décryptages sur les réseaux (28 décembre 2026)
 - Chaque décryptage part sur Instagram, Facebook et Threads (Buffer) en carrousel : une couverture, puis 2 ou 3 cartes explicatives (30 décembre 2026), toujours, même si l'information est déjà passée en nouvelle ; elles sont sur fond clair (photo nette en haut, texte noir), une petite flèche en bas à droite sauf sur la dernière. Les phrases sont recopiées mot pour mot de l'article (`decryptage.cartes`), jamais réécrites. Si le modèle ne répond pas, le programme les choisit lui-même (`cartes_de_secours`).
+- Jamais de nom de média, d'entreprise ni d'expert inconnu sur une carte (« Enlève selon Le Figaro ») ; chaque intertitre d'un décryptage dit un fait, ni thème ni question.
+- **« 30 secondes chrono »** (nom et mise en ligne voulus par le propriétaire, 31 décembre 2026) : les mêmes cartes se lisent en plein écran sur la page du décryptage (`avec_chrono`, `assets/chrono.js`, adresse `#30-secondes`), 130 mots au plus en tout. Un seul sujet : à ne pas confondre avec « On rembobine », qui parcourt la semaine.
+- **Facebook : une seule carte, la première, et le lien en tête du texte** (31 décembre 2026) : il affiche plusieurs cartes en mosaïque et coupe leurs bords. Vaut pour tout ce qui a plusieurs cartes ; Instagram et Threads gardent le carrousel.
 
 ## Scénario du jour sur les réseaux (28 décembre 2026)
 - **Première carte : la photo sur toute la carte, le titre seul dessus** (31 décembre 2026, scénarios et décryptages, `charte.couverture`). C'est l'image unique de l'édition, faite une seule fois à la parution : la lettre, le partage et les réseaux prennent la même. Très peu à lire : sur les cartes suivantes, un gros titre et une seule phrase courte.

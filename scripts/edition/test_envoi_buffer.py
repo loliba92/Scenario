@@ -2,6 +2,7 @@ import datetime as dt
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "social"))
 import envoi_buffer as b  # noqa: E402
@@ -63,6 +64,21 @@ class EnvoiTest(unittest.TestCase):
         self.assertEqual(b.envoyer(etat, liste, faux, self.MATIN), 3)
         self.assertEqual(etat["envois"]["a"]["quand"], heure)
         self.assertEqual(b.retirer(etat, ["a"], faux, self.MATIN + dt.timedelta(hours=9)), 0)      # déjà partie : on n'y touche pas
+
+    def test_facebook_ne_recoit_que_la_premiere_carte_et_le_lien_en_tete(self):
+        recus = {}
+        class Note(FauxBuffer):
+            def programmer(self, canal, reseau, texte, ids, quand, reel=False, story=False):
+                if not story:                    # la story qui suit est une autre publication
+                    recus[reseau] = (texte, len(ids))
+                return "x"
+        e = dict(self.entree("a", self.MATIN), categorie=b.EDITION, texte="Enjeu.")
+        cartes = [Path(b.ROOT, e["image"].removeprefix(b.SITE))] * 3
+        with mock.patch.object(b, "images", return_value=cartes):
+            b.envoyer({"depuis": self.MATIN.isoformat()}, [e], Note(), self.MATIN)
+        self.assertEqual({r: n for r, (_, n) in recus.items()}, {"facebook": 1, "threads": 3, "instagram": 3})
+        self.assertEqual(recus["facebook"][0], "La suite à lire ici\u00a0: https://lesscenarios.fr/x\n\nTitre\n\nEnjeu.")
+        self.assertIn("Photos\u00a0: A", b.message(e, "facebook", "A", "", True))
 
     def test_rien_d_avant_l_activation_ni_apres_la_derniere_heure(self):
         self.assertEqual(b.envoyer({}, [self.entree("a", self.MATIN - dt.timedelta(hours=1))], FauxBuffer(), self.MATIN), 0)

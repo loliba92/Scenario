@@ -89,7 +89,15 @@ def couper(texte: str, maxi: int) -> str:
     return court[:point + 1] if point > maxi // 2 else court[:court.rfind(" ")].rstrip(",;:") + "…"
 
 
-def message(e: dict, reseau: str, credit: str = "", suite: str = "") -> str:
+def invitation(e: dict) -> str:
+    """Le lien en tête du texte sur Facebook, quand la suite des cartes se lit sur le site : « 30 secondes chrono » s'il existe pour cet article."""
+    page = ROOT / e["lien"].removeprefix(SITE)
+    if e["categorie"] == DECRYPTAGE and page.is_file() and 'id="chrono"' in page.read_text(encoding="utf-8"):
+        return f"À lire en 30 secondes chrono\u00a0: {e['lien']}#30-secondes"
+    return f"La suite à lire ici\u00a0: {e['lien']}"
+
+
+def message(e: dict, reseau: str, credit: str = "", suite: str = "", carrousel: bool = False) -> str:
     """Le texte de la publication. `suite` : la liste des nouvelles de la météo, sur Instagram et Facebook (trop longue pour Threads). Le crédit des photos n'est jamais sur l'image : il ferme le texte, sur sa propre ligne."""
     fin = {"facebook": f"Lire\u00a0: {e['lien']}", "instagram": "Lien en bio pour tout lire sur lesscenarios.fr",
            "threads": "lesscenarios.fr"}[reseau]
@@ -101,6 +109,9 @@ def message(e: dict, reseau: str, credit: str = "", suite: str = "") -> str:
         corps += "\n\n" + fr(suite)
     if e["categorie"] == EDITION and len(corps) + len(fin) + 2 > LIMITES[reseau]:        # Threads : les trois suites se lisent sur les images
         corps = "\n\n".join(p for p in corps.split("\n\n") if not p.startswith(("Trois suites possibles", "Les trois suites possibles")))
+    if carrousel and reseau == "facebook":            # une seule carte y part : le lien d'abord, sinon Facebook le cache derrière « plus »
+        lien = f"Lire\u00a0: {e['lien']}"
+        return "\n\n".join(x for x in (invitation(e), couper(corps, 4000), fin.removeprefix(lien).strip()) if x)
     return f"{couper(corps, LIMITES[reseau] - len(fin) - 2)}\n\n{fin}"
 
 
@@ -420,7 +431,8 @@ def envoyer(etat: dict, liste: list[dict], buffer, maintenant: dt.datetime, fich
                 if e.get("story"):               # Facebook n'affiche pas le texte d'une story : le titre sert au suivi
                     partis[reseau] = buffer.programmer(canaux[reseau], reseau, fr(e["titre"]), ids, quand, story=True)
                 else:
-                    partis[reseau] = buffer.programmer(canaux[reseau], reseau, message(e, reseau, fiche_de(e).get("credit", ""), fiche_de(e).get("suite", "")), ids, quand)
+                    partis[reseau] = buffer.programmer(canaux[reseau], reseau, message(e, reseau, fiche_de(e).get("credit", ""), fiche_de(e).get("suite", ""), len(ids) > 1),
+                                                        ids[:1] if reseau == "facebook" else ids, quand)          # Facebook coupe les bords de plusieurs cartes : la première seule (propriétaire, 31 décembre 2026)
                 n += 1
                 envois[e["guid"]] = {"quand": quand, "reseaux": partis}
             except Exception as err:  # noqa: BLE001
@@ -476,7 +488,7 @@ def suivre(etat: dict, posts: list[dict], maintenant: dt.datetime) -> None:
     suivi = []
     for p in sorted(posts, key=lambda p: (p.get("dueAt") or "", p["channelService"])):
         prevu = dt.datetime.fromisoformat((p.get("dueAt") or maintenant.isoformat()).replace("Z", "+00:00"))
-        ligne = {"quand": p.get("dueAt"), "reseau": p["channelService"], "titre": (p.get("text") or "").split("\n")[0][:80], "statut": p["status"]}
+        ligne = {"quand": p.get("dueAt"), "reseau": p["channelService"], "titre": next((l for l in (p.get("text") or "").split("\n") if l and "https://" not in l), "")[:80], "statut": p["status"]}
         souci = (p.get("error") or {}).get("message") or ""
         if not souci and p["status"] != "sent" and maintenant - prevu > dt.timedelta(minutes=15):
             souci = "pas encore publiée" + (" : Buffer attend une validation sur le téléphone" if p.get("schedulingType") == "notification" else "")

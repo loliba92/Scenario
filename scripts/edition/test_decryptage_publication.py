@@ -46,6 +46,16 @@ class Publication(unittest.TestCase):
         self.assertEqual((self.racine / "sitemap.xml").read_text(encoding="utf-8").count("decryptages/</loc>"), 1)
         self.assertEqual(p.index(self.racine)[0]["sujet"], "abc")
 
+    def test_trente_secondes_chrono(self):
+        cartes = [{"titre": "Un fait", "texte": "Une phrase </script> courte."}]
+        page = (self.racine / self.publier(dict(FICHE, cartes=cartes))["chemin"]).read_text(encoding="utf-8")
+        self.assertIn('class="art-chrono" hidden>30 secondes chrono</button>', page)
+        donnees = json.loads(page.split('id="chrono">')[1].split("</script>")[0])
+        self.assertEqual([x["texte"] for x in donnees["pages"]], ["Deux phrases.", "Une phrase </script> courte."])
+        self.assertEqual(p.avec_chrono(page, dict(titre="T", chapeau="C.", cartes=cartes)), page)      # jamais deux fois
+        for sans in ([], [{"titre": "Trop long", "texte": "mot " * 130}]):
+            self.assertEqual(p.avec_chrono("<body></body>", dict(titre="T", chapeau="C.", cartes=sans)), "<body></body>")
+
     def test_unites_et_espaces(self):
         self.assertEqual(p.typographier("Limite de 80 mph : 5 % sur 3 000 km"), "Limite de environ 130\u00a0km/h\u00a0: 5\u00a0% sur 3\u00a0000\u00a0km".replace("de environ", "d’environ"))
 
