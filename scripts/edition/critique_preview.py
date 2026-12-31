@@ -63,7 +63,7 @@ CRITIQUE_MODEL = "google/gemini-3.7-flash"
 # Champs du brief réellement utiles à CETTE critique (cohérence des
 # chiffres déjà publiés, attribution contre les sources, cohérence du
 # graphique) — jamais le brief complet (acteurs/scenarios_prospectifs/
-# elements_incertains/revue_de_presse/recommandations_redaction sont du
+# elements_incertains/recommandations_redaction sont du
 # matériau de RECHERCHE, pas des éléments que le contenu publié doit
 # rester cohérent avec au sens de cette critique). Réduit le prompt
 # d'environ moitié (~17K → ~6,8K caractères sur l'édition du 22

@@ -17,12 +17,6 @@ class PressImagesTest(unittest.TestCase):
         self.assertIsNone(pi.extract_og_image(page, "https://x.fr/art"))
         self.assertIsNone(pi.extract_og_image("<html></html>", "https://x.fr/art"))
 
-    def test_fill_missing_images(self):
-        arts = [{"url": "https://a", "image": None}, {"url": "https://b", "image": "https://deja.jpg"}, {"url": "https://c", "image": ""}]
-        n = pi.fill_missing_images(arts, fetch=lambda u: None if u.endswith("c") else "https://img/" + u[-1])
-        self.assertEqual(n, 1)
-        self.assertEqual([a["image"] for a in arts], ["https://img/a", "https://deja.jpg", ""])
-
 
 if __name__ == "__main__":
     unittest.main()

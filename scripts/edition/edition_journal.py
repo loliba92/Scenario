@@ -476,7 +476,6 @@ def contenu(s, date: str) -> str:
     <h2 class="section-title">Sources</h2>
     <ul class="sources-list">{sources}
     </ul>{avis}
-    <a class="suite" href="../sources.html#{date}">La revue de presse du jour</a>
   </div>
 </section>
 </main>"""

@@ -286,23 +286,6 @@ grille de décision valable (3 critères, jamais forcé) — mais renseigne
 script JS à écrire à la main, `build_html.py` s'occupe du rendu depuis le
 15 septembre 2026.
 
-**Revue de presse — 2 à 5 liens croisés, jamais bloquant. Mécanique
-automatisée depuis le 14 septembre 2026, mais la sélection reste ton
-travail.** Comme avant : en plus des sources qui servent directement au
-sujet du jour (celles-là vont dans `sources[]`, voir schéma), garder trace
-de quelques autres articles intéressants croisés pendant cette
-recherche — même ceux qui n'ont pas servi, même sur un tout autre registre
-que celui du jour. Jamais un avis dessus, jamais un scénario : juste ce
-que l'article dit, en 1-2 phrases factuelles (`summary`). Ce qui change :
-ne plus toucher `sources-log.json`/`sources.html` toi-même — les noter
-dans le nouveau champ `revue_de_presse` du brief (même forme que
-`sources[]`, sans `id` — voir `docs/routine-brief-format.md`).
-`generate_post_edition.py` s'occupe ensuite seul d'ajouter le jour à
-`sources-log.json` et de régénérer `sources.html`. **Jamais bloquant** :
-rien de notable croisé aujourd'hui → `revue_de_presse` reste vide ou
-absent, aucun jour ajouté pour aujourd'hui (comme avant : pas de section
-vide forcée).
-
 **Recoupement avec `archives.html`/suivis actifs.** Vérifier `archives.html`
 et « Suivis actifs » de `docs/sujets-a-suivre.md` sur **deux niveaux, pas
 un seul** : 1) noms propres exacts du sujet du jour (comme avant) ; 2)
@@ -335,10 +318,7 @@ correcte, la seconde vérification a été sautée).
    docs/sujets-a-suivre.md` (les 2 derniers seulement s'ils ont changé —
    case cochée en Étape 0, suivi mis à jour), puis `git commit` et `git
    push origin main`. **Ne jamais committer autre chose** — jamais
-   `index.html`, jamais `archives/`, jamais `feed.xml`, jamais
-   `sources-log.json`/`sources.html` (générés automatiquement par le
-   pipeline à partir de `revue_de_presse` dans le brief, voir Étape 3
-   ci-dessus) : ce n'est plus le rôle de cette routine.
+   `index.html`, jamais `archives/`, jamais `feed.xml` : ce n'est plus le rôle de cette routine.
 3. Déclencher le pipeline de rédaction + publication — **que tu arrives
    ici après avoir committé un nouveau brief (points 1-2), ou directement
    depuis le garde-fou en tête de fichier (brief déjà existant) : même
@@ -384,12 +364,6 @@ fin de l'Étape 3bis ci-dessus et ne doit jamais exécuter ce qui suit.**
 
 ### Étape 3 (version historique, non exécutée) — Vérification et rédaction du contexte
 Croiser au moins deux sources récentes et distinctes avant d'affirmer un fait. Vérifier qu'un événement présenté comme en cours n'a pas déjà été remplacé par un développement plus récent contradictoire. Signaler toute contradiction entre sources plutôt que trancher arbitrairement.
-
-**Revue de presse — noter 2 à 5 liens croisés au passage.** En plus des sources qui servent directement à l'édition du jour, garder trace de quelques autres articles intéressants croisés pendant cette recherche — même ceux qui n'ont pas servi, même sur un tout autre registre que celui du jour. Jamais un avis dessus, jamais un scénario : juste ce que l'article dit, en 1-2 phrases factuelles. **Jamais bloquant** : rien de notable croisé aujourd'hui → on ne force rien, section vide ce jour-là, comme les catégories `futur`/`chiffre` du flux pub. Si des liens sont retenus :
-1. Ouvrir `sources-log.json` (racine du dépôt) — un objet par jour dans `"days"`. Ajouter un nouvel objet (ou compléter celui du jour s'il existe déjà) : `{"date": "AAAA-MM-JJ", "articles": [{"title", "source", "url", "image", "lang" ("fr"/"en"/"other"), "domain" (un des 6 slugs de `docs/tags.md`), "summary", "read_minutes"}, ...]}`. `read_minutes` : estimation simple, pas la peine de chronométrer.
-   **`image`** (une vignette par article, pas juste du texte) : l'URL de l'image principale (`og:image`) de l'article source — jamais téléchargée ni hébergée chez nous, un simple hotlink vers l'image telle qu'elle vit chez le média d'origine. Choix assumé, pas un oubli : recharger l'article, chercher la balise `<meta property="og:image" ...>` dans son HTML (`curl` suffit, pas la peine d'un navigateur complet), copier l'URL telle quelle. Laisser vide si l'article n'a visiblement pas d'image exploitable (og:image absent) — jamais une image générique ou hors-sujet à la place. **Limite connue et acceptée** : un hotlink dépend du média (URL qui peut changer, hotlink parfois bloqué par leur serveur) — `scripts/seo/generate_sources_page.py` masque silencieusement la vignette si l'image ne charge plus (`onerror`), jamais de lien cassé visible. Le média n'est jamais crédité par son nom sous l'image (déjà visible juste à côté, `.sources-meta`) — inutile de dupliquer.
-2. Lancer `python3 scripts/seo/generate_sources_page.py` — régénère `sources.html` à partir de ce fichier, aucune édition manuelle de `sources.html` lui-même. Économie de tokens : cette étape est déterministe (lecture JSON + script), pas de jugement éditorial au-delà du choix des 2-5 liens et de leur résumé — la routine n'a jamais à relire toute la page ni tout l'historique du JSON pour ajouter le jour courant.
-3. Committer `sources-log.json` et `sources.html` avec le reste de l'édition du jour, même commit.
 
 **Anti-péremption des données chiffrées.** Un palmarès/classement/rapport annuel est un instantané daté : vérifier par une recherche datée si un événement plus récent que sa publication a fait bouger le chiffre. Le rythme d'actualisation dépend de la donnée (marché financier/patrimoine boursier/situation géopolitique évoluent bien plus vite qu'un palmarès annuel).
 
@@ -769,8 +743,6 @@ Public 15-35 ans en priorité sans exclure personne : phrases directes, exemples
 </section>
 ```
 2 à 4 liens vers les sources principales **effectivement consultées** — jamais une source non consultée. CSS `.sources-list` déjà dans le gabarit. **Libellé « Pour aller plus loin »**, jamais « Pour vérifier par vous-même ».
-
-**Lien "Voir aussi la revue de presse du jour".** Toujours ajouté, même si aucun article n'a encore été noté dans `sources-log.json` ce jour-là (dans ce cas, le lien atterrit simplement en haut de `sources.html`, sans rien de cassé — même logique que le lien "Récap de la semaine" qui pointe toujours vers une cible fixe sans vérification préalable). `{AAAA-MM-JJ}` = la date du jour, format identique à l'ancre `id="{date}"` posée par `scripts/seo/generate_sources_page.py` sur chaque jour de `sources.html` — jamais une autre date, jamais sans l'ancre `#`. Recopier tel quel chaque jour, aucune logique supplémentaire requise.
 
 **Cohérence des KPI entre `indicator-strip` et les 3 cartes.** Choisir 2 (jamais plus de 3) KPI fixes pendant la rédaction, réutilisés identiques dans les 3 cartes — jamais un indicateur propre à une seule carte (un fait notable qui ne rentre dans aucun KPI commun va dans `why`, jamais dans "Indicateurs touchés"). Ces mêmes 2-3 KPI apparaissent aussi dans `indicator-strip` en haut (avec valeur de référence/année de base) — pas des chiffres différents ou une variante : un seul tableau de bord qui évolue. **Toujours chiffrés, jamais une tendance qualitative seule** (ex. `"42 %"`, jamais `"en baisse continue"`) — voir `docs/routine-redaction-prompt.md` § `indicators` pour la règle complète et la validation automatique qui en découle depuis le 28 septembre 2026.
 

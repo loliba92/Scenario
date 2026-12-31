@@ -8,7 +8,7 @@
  * que depuis archives/, hebdo/ ou en/.
  *
  * 4 onglets directs en français (Accueil, Actualité, Scénarios, Météo) + « Plus » (5 éléments ; 4 onglets + « Plus » en anglais)
- * qui ouvre un petit panneau (Glossaire, Le projet, Revue de presse, Newsletter, Spotify, Soutenir).
+ * qui ouvre un petit panneau (Monde et culture, Décryptages, quiz, Glossaire, Le projet, Newsletter, Spotify, Soutenir).
  * Sur mobile, le menu du haut est masqué pour éviter un double menu ;
  * sur ordinateur, en français, le menu du haut reprend les mêmes entrées.
  */
@@ -87,8 +87,8 @@
         more: "More", press: "Press review", newsletter: "Newsletter", contact: "Contact", follow: "Follow us", support: "Support us",
         spotify: "Listen on Spotify", private: "Private access", close: "Close" }
     : { nav: "Navigation principale", home: "Accueil", archives: "Scénarios", search: "Recherche", glossary: "Glossaire", project: "Le projet",
-        more: "Plus", press: "Revue de presse", newsletter: "Newsletter", contact: "Contact", follow: "Nous suivre", support: "Soutenir",
-        spotify: "Écouter sur Spotify", private: "Accès privé", close: "Fermer", themes: "Matières", upcoming: "Signaux", news: "Actualité", climate: "Météo", decryptages: "Décryptages" };
+        more: "Plus", newsletter: "Newsletter", contact: "Contact", follow: "Nous suivre", support: "Soutenir",
+        spotify: "Écouter sur Spotify", private: "Accès privé", close: "Fermer", themes: "Matières", upcoming: "Signaux", news: "Actualité", climate: "Météo", decryptages: "Décryptages", culture: "Monde et culture" };
 
   function svg(paths) {
     return '<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" ' +
@@ -134,7 +134,7 @@
   else if (/\/decryptages(\/|$)/.test(path) && LANG === "fr") active = "decryptages";
   else if (file === "actualite.html" && LANG === "fr") active = "news";
   else if (file === "climat.html" && LANG === "fr" && !SIGNAUX) active = "climate";
-  else if (LANG === "fr" && (file === "le-projet.html" || file === "glossaire.html" || file === "climat.html" || file === "quiz.html")) active = "more";
+  else if (LANG === "fr" && (file === "culture.html" || file === "le-projet.html" || file === "glossaire.html" || file === "climat.html" || file === "quiz.html")) active = "more";
   else if (file === "le-projet.html") active = "project";
   else if (file === "glossaire.html") active = "glossary";
   else if (file === "newsletter.html" || file === "contact.html" || file === "sources.html") active = "more";
@@ -156,10 +156,11 @@
       ];
   var more = [
     LANG === "fr" && SIGNAUX ? { id: "climate", href: root + "climat.html", label: T.climate } : null,
+    LANG === "fr" ? { id: "culture", href: root + "culture.html", label: T.culture } : null,
     LANG === "fr" ? { id: "decryptages", href: root + "decryptages/", label: T.decryptages } : null,
     LANG === "fr" ? { id: "glossary", href: root + "glossaire.html", label: T.glossary } : null,
     LANG === "fr" ? { id: "project", href: root + "le-projet.html", label: T.project } : null,
-    { id: "press", href: root + "sources.html", label: T.press },
+    LANG === "fr" ? null : { id: "press", href: root + "sources.html", label: T.press },
     { id: "newsletter", href: root + "newsletter.html", label: T.newsletter },
     LANG === "fr" ? null : { id: "contact", href: root + "contact.html", label: T.contact },
     LANG === "fr" ? null : { id: "follow", href: root + "index.html#nous-suivre", label: T.follow },
@@ -167,10 +168,10 @@
     { id: "private", href: root + "dashboard.html", label: T.private },
     { id: "support", href: "https://buymeacoffee.com/scenario", label: T.support, external: true, gold: true }
   ].filter(Boolean);
-  // Pages « journal » (assets/journal.css) : « Décryptages » ouvre « Plus », puis le quiz ; sur ordinateur, les pages principales restent visibles dans le menu.
+  // Pages « journal » (assets/journal.css) : « Monde et culture » ouvre « Plus », puis les décryptages et le quiz ; sur ordinateur, les pages principales restent visibles dans le menu.
   var JOURNAL = document.documentElement.classList.contains("journal"), EN_VUE = 0;
-  if (JOURNAL && LANG === "fr") { more.splice(1, 0, { id: "quiz", href: root + "quiz.html", label: "Le quiz" }); EN_VUE = window.innerWidth < 860 ? 5 : 6;   /* tablette étroite : « Newsletter » passe dans « Plus », jamais seul à la ligne */ }
-  ICONS.quiz = ""; ICONS.decryptages = ICONS.search;
+  if (JOURNAL && LANG === "fr") { more.splice(2, 0, { id: "quiz", href: root + "quiz.html", label: "Le quiz" }); EN_VUE = window.innerWidth < 860 ? 5 : 6;   /* tablette étroite : « Newsletter » passe dans « Plus », jamais seul à la ligne */ }
+  ICONS.culture = svg('<path d="M4 9.5 12 4.5l8 5zM6 9.5v8M10 9.5v8M14 9.5v8M18 9.5v8M4 19.5h16"/>'); ICONS.quiz = ""; ICONS.decryptages = ICONS.search;
   if (JOURNAL) {   // barre du bas : cinq dessins au trait, d'une seule couleur ; les trois branches du logo désignent les scénarios
     ICONS.home = svg('<path d="M4 11 12 4l8 7v8.5h-5.5v-6h-5v6H4z"/>');
     ICONS.news = svg('<path d="M4 5h13v14.5H6a2 2 0 0 1-2-2zM17 9h3v8.5a2 2 0 0 1-2 2h-1"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/>');

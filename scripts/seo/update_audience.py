@@ -332,7 +332,7 @@ CLICS_DEPUIS = "2026-12-28"          # mise en service d'assets/clics-presse.js
 # Les grandes parties du site, dans l'ordre où l'on cherche (demande du propriétaire, 28 décembre 2026 : « l'ampleur du trafic sur chaque partie »).
 PARTIES = [(nom, re.compile(motif)) for nom, motif in (
     ("Scénarios", r"^/(en/)?(archives/|archives(\.html)?$|suivi/|themes/)"),
-    ("Actualité", r"^/(actualite(\.html)?$|decryptages/|dossiers/|sources(\.html)?$)"),
+    ("Actualité", r"^/(actualite(\.html)?$|culture(\.html)?$|decryptages/|dossiers/|sources(\.html)?$)"),
     ("Météo", r"^/climat(\.html)?$"),
     ("Accueil", r"^/(en/)?(index\.html)?$"),
     ("Quiz", r"^/quiz(\.html)?$"),

@@ -131,7 +131,9 @@ def controler(donnees: dict, voir=regarder, lire=None, chemin: Path = ETAT, choi
             retenir(it, url, voir(url, titre(it), it.get("en_clair") or ""))
         return accord.get(marque(it, url)) is True and texte.get(url) is False
 
-    fiches = sorted(a.fiches_affichees(donnees), key=a.date_de, reverse=True)      # les plus récentes d'abord, si le plafond est atteint
+    import culture
+    affichees = {it["id"]: it for it in a.fiches_affichees(donnees) + culture.a_regarder(donnees)}
+    fiches = sorted(affichees.values(), key=a.date_de, reverse=True)      # les plus récentes d'abord, si le plafond est atteint
     archives = etat["archives"]
     changees = phototheque_dabord(fiches, donnees.get("genere_le") or "", archives, choisir, sure, journal)
     a_voir = [(it, u) for it in fiches if (u := (it.get("image") or "").strip()) and not u.startswith(SITE) and not texte.get(u) and marque(it, u) not in accord]

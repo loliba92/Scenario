@@ -100,18 +100,6 @@ sur un fichier partagé entre deux process).
       "read_minutes": 0
     }
   ],
-  "revue_de_presse": [
-    {
-      "title": "string",
-      "source": "string (nom du média)",
-      "url": "string",
-      "image": "string ou null (URL og:image du média, jamais téléchargée/hébergée chez nous)",
-      "lang": "fr|en|other",
-      "domain": "un des 6 slugs de docs/tags.md",
-      "summary": "string, 1-2 phrases factuelles, jamais un avis",
-      "read_minutes": 0
-    }
-  ],
   "articles_connexes": [
     {
       "date": "AAAA-MM-JJ",
@@ -205,29 +193,6 @@ complexe** revient à forcer un 2e `comprendre_box` sans matière
 distincte — le même garde-fou anti contenu artificiel que pour l'encart
 lui-même s'applique ici : la note doit refléter une vraie difficulté de
 compréhension, jamais être gonflée pour obtenir plus d'encarts.
-
-## Champ `revue_de_presse` (utilisé par `generate_post_edition.py`, pas la rédaction)
-
-Ajouté le 14 septembre 2026 pour automatiser `sources-log.json`/
-`sources.html` — voir `docs/routine-prompt.md`, § « Revue de presse » pour
-la règle éditoriale complète (2 à 5 liens croisés pendant la recherche,
-même hors sujet du jour, jamais un avis dessus). **Distinct de `sources[]`
-ci-dessus** : `sources[]` porte les sources qui servent directement aux
-`faits_verifies` de l'édition du jour (presque toujours sur le même
-sujet) ; `revue_de_presse` porte au contraire des articles croisés au
-passage, pas forcément liés au sujet du jour, gardés juste pour leur
-intérêt factuel propre — les deux listes ne se recoupent pas forcément et
-aucune des deux ne doit être déduite de l'autre.
-
-`generate_post_edition.py` construit l'entrée du jour de
-`sources-log.json` **directement à partir de `revue_de_presse`** (mêmes
-champs, sans `id`) et régénère `sources.html` — aucune action manuelle.
-**Jamais bloquant** : `[]` ou champ absent → aucun jour ajouté pour la
-date du brief (comme le faisait la routine manuelle : « rien de notable
-croisé aujourd'hui → section vide ce jour-là », jamais une entrée vide
-forcée). Relancer le pipeline sur un brief déjà traité **remplace**
-l'entrée du jour plutôt que de la dupliquer (idempotent, mêmes garanties
-que le reste de la post-édition).
 
 ## Champ `graphique_dc_chart.serie` (utilisé par `scripts/edition/build_html.py`, pas la rédaction)
 
@@ -397,15 +362,6 @@ sujet, en JSON**, est son point de départ : `id`, `registre`, `titre`, `questio
   sourcé) plutôt que d'abandonner la recherche pour une tendance vague.
 - `sources` : au moins 1 élément ; chaque `id` référencé dans
   `faits_verifies[].sources` doit exister dans `sources`.
-- `revue_de_presse` : **pas** de minimum, absent ou `[]` valide (à
-  l'inverse de `sources` ci-dessus) — voir § dédié plus haut. **Depuis le
-  10 octobre 2026** : un brief à `[]` n'est plus la fin de l'histoire. À la
-  publication, `generate_post_edition.py` lance une recherche web dédiée
-  (`scripts/edition/revue_de_presse.py`, 3 à 5 articles du jour, liens
-  contrôlés, moins de 2 valables = rien) ; une revue encore vide laisse un
-  avertissement `::warning::` dans le journal du workflow. Cause d'origine :
-  le modèle du brief de repli laissait `[]` sans que rien ne relance la
-  recherche (revues du 6, 9 et 10 octobre absentes).
 - `sujet.complexite` : entier entre 1 et 5 (ajouté le 16 septembre 2026,
   voir § dédié plus haut).
 - `encarts_decides.comprendre_box` : le nombre requis dépend de

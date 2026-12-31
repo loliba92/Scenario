@@ -351,7 +351,6 @@ jobs:
         working-directory: scripts/edition
         env:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-          # 10 octobre 2026 : recherche web dédiée de la revue de presse quand le brief n'en a pas (revue_de_presse.py)
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
           ARGS="--brief ../../${{ steps.config.outputs.brief }} --content ../../_prototype-out/output.content.json"
@@ -408,7 +407,7 @@ jobs:
         run: |
           git config user.name "scenario-edition-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add index.html data/questions-accueil.json data/cartes-scenario.json archives/ feed.xml sitemap.xml sitemap-news.xml glossaire.html archives.html themes/ assets/social/topic-images/ assets/social/instagram/ assets/social/archive-thumbs/ assets/social/theme-wide/ sources-log.json sources.html editorial-briefs/ docs/sujets-a-suivre.md
+          git add index.html data/questions-accueil.json data/cartes-scenario.json archives/ feed.xml sitemap.xml sitemap-news.xml glossaire.html archives.html themes/ assets/social/topic-images/ assets/social/instagram/ assets/social/archive-thumbs/ assets/social/theme-wide/ editorial-briefs/ docs/sujets-a-suivre.md
           if git diff --cached --quiet; then
             echo "Aucun changement — rien à committer (édition déjà publiée aujourd'hui, ou generate_post_edition.py s'est arrêté avant --publish)."
             exit 0
