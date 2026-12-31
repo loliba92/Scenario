@@ -38,10 +38,10 @@ CARTES = 4                         # propriétaire, 31 décembre 2026 : quatre n
 
 
 def nouvelles(items: dict, jour: str, chemin: Path | None = None) -> list[tuple[dict, dict]]:
-    """Les nouvelles du carrousel de ce soir, et elles seules : Instagram, Facebook et Threads racontent la même soirée (propriétaire,
+    """Les nouvelles de la météo de ce soir (data/meteo-pub.json), et elles seules : Instagram, Facebook et Threads racontent la même soirée (propriétaire,
     30 décembre 2026). France et monde en alternance, la plus importante de chaque côté d'abord ; la plus forte des deux ouvre la vidéo.
     Retrouvées par leur identifiant : un titre peut être réécrit entre les deux."""
-    fiche = json.loads((chemin or reseaux.CARROUSEL_JSON).read_text(encoding="utf-8"))
+    fiche = json.loads((chemin or reseaux.METEO_JSON).read_text(encoding="utf-8"))
     if fiche["date"] != jour:
         return []
     note = lambda it: -(it.get("note") or 0)

@@ -1,6 +1,6 @@
 name: Reel météo
 
-# Vidéo de 33 secondes « La météo de l'actu ». Du lundi au samedi soir, hot-topics.yml le lance avec « envoi_direct ».
+# Vidéo de 33 secondes « La météo de l'actu ». Chaque soir, hot-topics.yml le lance avec « envoi_direct ».
 # À la main, en deux temps :
 #   1. sans « fabrique » : la vidéo est fabriquée et gardée en pièce jointe du passage, rien n'est envoyé ;
 #   2. avec « fabrique » (le numéro du premier passage, une fois la vidéo contrôlée) : ce fichier-là part vers Buffer.
