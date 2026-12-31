@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Réécrit L'actualité, son flux, « Monde et culture » et l'accueil avec les nouvelles déjà enregistrées : aucun modèle, aucune recherche, donc gratuit.
+"""Réécrit L'actualité, son flux, « Monde & Culture » et l'accueil avec les nouvelles déjà enregistrées : aucun modèle, aucune recherche, donc gratuit.
 Sert après la parution d'un décryptage entre deux passages (30 décembre 2026).
 
 Usage : python3 scripts/edition/refaire_actualite.py"""

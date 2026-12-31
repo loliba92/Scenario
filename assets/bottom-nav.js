@@ -88,7 +88,7 @@
         spotify: "Listen on Spotify", private: "Private access", close: "Close" }
     : { nav: "Navigation principale", home: "Accueil", archives: "Scénarios", search: "Recherche", glossary: "Glossaire", project: "Le projet",
         more: "Plus", newsletter: "Newsletter", contact: "Contact", follow: "Nous suivre", support: "Soutenir",
-        spotify: "Écouter sur Spotify", private: "Accès privé", close: "Fermer", themes: "Matières", upcoming: "Signaux", news: "Actualité", climate: "Météo", decryptages: "Décryptages", culture: "Monde et culture" };
+        spotify: "Écouter sur Spotify", private: "Accès privé", close: "Fermer", themes: "Matières", upcoming: "Signaux", news: "Actualité", climate: "Météo", decryptages: "Décryptages", culture: "Monde &amp; Culture" };
 
   function svg(paths) {
     return '<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" ' +
@@ -140,7 +140,7 @@
   else if (file === "glossaire.html") active = "glossary";
   else if (file === "newsletter.html" || file === "contact.html" || file === "sources.html") active = "more";
 
-  // Français : 5 éléments (Accueil, Actualité, Scénarios, Monde et culture, Plus) ; Météo, Glossaire et Le projet passent dans « Plus ».
+  // Français : 5 éléments (Accueil, Actualité, Scénarios, Monde & Culture, Plus) ; Météo, Glossaire et Le projet passent dans « Plus ».
   // Anglais : pas de page « À venir », on garde les 4 onglets d'origine.
   var tabs = LANG === "fr"
     ? [

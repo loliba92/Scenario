@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""« Monde et culture » (nom choisi par le propriétaire, 31 décembre 2026) : œuvres, patrimoine, traditions, religions, langues et façons de vivre.
+"""« Monde & Culture » (nom choisi par le propriétaire, 31 décembre 2026) : œuvres, patrimoine, traditions, religions, langues et façons de vivre.
 Ces nouvelles, peu urgentes, se perdaient en bas de L'actualité ; elles y restent, et cette page réunit les meilleures de la semaine.
 
 À chaque passage de la veille, DeepSeek lit une seule fois chaque nouvelle récente et dit si elle fait découvrir quelque chose. Titre, résumé
@@ -23,7 +23,7 @@ import page_journal  # noqa: E402
 
 ETAT, SORTIE = a.ROOT / "data" / "culture.json", a.ROOT / "culture.html"
 URL = "https://lesscenarios.fr/culture.html"
-NOM, CHAPEAU = "Monde et culture", "Œuvres, traditions et patrimoine, cette semaine"
+NOM, CHAPEAU = "Monde & Culture", "Œuvres, traditions et patrimoine, cette semaine"
 DESCRIPTION = "Œuvres, patrimoine, traditions, religions et langues : les nouvelles de la semaine qui font découvrir le monde."
 START, END = "<!-- culture:start -->", "<!-- culture:end -->"
 DOMAINES = ("culture-divertissement", "societe", "sciences-environnement")
@@ -32,7 +32,7 @@ LOT, PAR_JOUR, RANGEES = 25, 3, 6
 DISPARITION = re.compile(r"(?i:\best (?:morte?|décédée?)\b|\bmeurt\b|[’']est éteinte?\b)|(?i:\b(?:mort|décès|disparition)) d(?:e |u |[’'])(?:l[’']ancien|[A-ZÀ-Ý])")
 PASSAGER = re.compile(r"\b(?:hier|demain|aujourd['’]hui|ce soir|cette nuit|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\b", re.I)
 
-CONSIGNE = """Tu choisis les nouvelles de la page « Monde et culture » d'un site français. Elle fait découvrir le monde : œuvres, patrimoine, musées, archéologie, traditions, religions, langues, littérature, musique, artisanat, cuisine, façons de vivre d'un peuple.
+CONSIGNE = """Tu choisis les nouvelles de la page « Monde & Culture » d'un site français. Elle fait découvrir le monde : œuvres, patrimoine, musées, archéologie, traditions, religions, langues, littérature, musique, artisanat, cuisine, façons de vivre d'un peuple.
 
 Pose-toi une question : cette nouvelle fait-elle découvrir ce que des peuples ont créé, transmis, cru ou parlé ? `interet` va de 0 à 5 :
 - 5 : événement culturel marquant et rare, qu'on a envie de raconter (un musée détruit par la guerre rouvre, un enfant intronisé chef religieux d'un pays)
@@ -180,7 +180,7 @@ def contenu(donnees: dict) -> str:
     notres = decryptages(donnees)
     liste = retenues(donnees, len(notres))
     cartes = "".join([carte(it, True) for it in liste[:1]] + [carte_decryptage(d) for d in notres] + [carte(it) for it in liste[1:]]) or "<li><p>Les nouvelles arrivent bientôt.</p></li>"
-    return (f'<div class="wrap"><div class="mc-tete"><h1>{NOM}</h1><p>{CHAPEAU}</p></div><ul class="mc">{cartes}</ul></div>\n{a.JS_CADRAGE}')
+    return (f'<div class="wrap"><div class="mc-tete"><h1>{a.e(NOM)}</h1><p>{CHAPEAU}</p></div><ul class="mc">{cartes}</ul></div>\n{a.JS_CADRAGE}')
 
 
 def bloc_accueil(donnees: dict) -> str:
@@ -190,8 +190,8 @@ def bloc_accueil(donnees: dict) -> str:
     libre = next((it for it in retenues(donnees) if it["id"] not in deja), None)
     if not libre:
         return f"{START}\n{END}"
-    return (f'{START}\n<section class="home-culture" aria-labelledby="t-mc"><div class="wrap"><div class="bloc-tete"><h2 id="t-mc">{NOM}</h2>'
-            f'<a class="suite" href="culture.html" aria-label="Tout voir\u00a0: {NOM}">Tout voir</a></div><ul class="mc">{carte(libre, True)}</ul></div></section>\n{END}')
+    return (f'{START}\n<section class="home-culture" aria-labelledby="t-mc"><div class="wrap"><div class="bloc-tete"><h2 id="t-mc">{a.e(NOM)}</h2>'
+            f'<a class="suite" href="culture.html" aria-label="Tout voir\u00a0: {a.e(NOM)}">Tout voir</a></div><ul class="mc">{carte(libre, True)}</ul></div></section>\n{END}')
 
 
 def bloc_depuis_fichier() -> str:
