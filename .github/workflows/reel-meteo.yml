@@ -77,6 +77,8 @@ jobs:
         run: |
           git config user.name "scenario-topics-bot"
           git config user.email "actions@users.noreply.github.com"
+          git fetch origin main && git checkout FETCH_HEAD -- data/buffer.json      # le suivi le plus récent, même lancé depuis une branche (31 décembre 2026)
+          pip install -q beautifulsoup4          # video_site.py en a besoin, même quand la vidéo a été fabriquée ailleurs
           code=0
           python3 scripts/social/envoi_buffer.py --reel "$DOSSIER" --heure "$HEURE" || code=$?
           cp data/buffer.json /tmp/buffer.json

@@ -31,7 +31,7 @@ FPS = 30
 TEMPS = 60 / 128                  # un battement de la musique, en secondes
 MUSIQUE = ROOT / "assets" / "social" / "musique-reel.mp3"      # morceau choisi par le propriétaire (29 décembre 2026)
 PHRASE, FIN, MORCEAU = 16, 6, 62    # en battements : quatre mesures par nouvelle (7,5 s, pour lire sans effort : propriétaire, 31 décembre 2026), puis l'accord final
-OUVRE, BOUM, REPRISE = 4, 8, 48    # le téléphone s'agrandit ; le « boum » le mieux isolé du morceau ; la mesure d'où l'on reprend le rythme quand la vidéo est plus longue
+OUVRE, BOUM, REPRISE = 4, 8, 48    # les bandes noires s'ouvrent ; le « boum » le mieux isolé du morceau ; la mesure d'où l'on reprend le rythme quand la vidéo est plus longue
 
 
 CARTES = 4                         # propriétaire, 31 décembre 2026 : quatre nouvelles qu'on a le temps de lire, plutôt que cinq
@@ -73,24 +73,26 @@ def carte(x: dict, t: dict, it: dict, jour: str = "") -> str:
 
 
 # Les couleurs, les polices et les éléments communs viennent de charte.py (le style de Scénario, docs/charte-visuelle.md) ; ici, seulement la place de chaque chose.
-STYLE = charte.BASE + """body{width:1080px;height:1920px}section{position:absolute;inset:0;overflow:hidden;background:var(--papier)}.w{position:absolute;left:0;right:0;top:0;height:1920px;display:flex;flex-direction:column}
+STYLE = charte.BASE + """body{width:1080px;height:1920px;background:#000}section{position:absolute;inset:0;overflow:hidden;background:var(--papier)}.w{position:absolute;left:0;right:0;top:0;height:1920px;display:flex;flex-direction:column}
 .ph{position:absolute;inset:0;transform-origin:50% 38%}.fil{height:12px}.corps{padding:36px 72px 0;gap:22px}.tag{font-size:40px}.tps svg{width:62px;height:62px}.res{font-size:58px}.pied{margin:34px 0 0;padding:0 72px 130px;height:226px;border:0;background:var(--encre);color:#fff;font-size:32px}.pied strong{font-size:64px;color:#fff}.pied b{color:#e0a040}
 h3{font:800 112px/1 Archivo;font-stretch:78%;letter-spacing:-1px;word-spacing:.05em;text-wrap:balance}
-#ouv{position:absolute;left:72px;top:222px}#ouv p{font:700 38px Archivo;color:var(--ocre)}h1{font-size:132px;line-height:1;font-stretch:76%;letter-spacing:-2px;margin-top:10px;white-space:nowrap}
-#doigt{position:absolute;left:560px;top:1500px;width:0;height:0}#doigt::after{content:"";position:absolute;inset:-46px;width:92px;height:92px;border-radius:50%;background:rgba(184,120,26,.34);border:5px solid var(--trait)}
+.noir{position:absolute;left:0;right:0;z-index:5;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center}
+#haut{top:0;height:500px;justify-content:flex-end;padding-bottom:70px}#haut b{font:700 172px/1 Fraunces;letter-spacing:.01em}#haut em{font-style:normal;color:#e0a040}#haut p{font:500 58px/1 Archivo;letter-spacing:.38em;margin:34px 0 0 .38em}
+#bas{bottom:0;height:1000px;padding-top:64px}#bas p{font:700 78px/1.1 Archivo;font-stretch:84%}#bas small{font:500 44px Archivo;color:#d6d6d6;margin-top:20px}
 .c~.pied{margin-top:0}.c{flex:1;padding:300px 72px 0}.c .l{font:700 40px Archivo;color:var(--ocre)}.c h2{font:800 124px/1 Archivo;font-stretch:78%;letter-spacing:-2px;margin-top:12px}
 .deg{display:flex;align-items:center;gap:44px;font:800 330px/1 Archivo;letter-spacing:-14px;margin:40px 0 30px}.deg small{font:700 .3em Archivo;letter-spacing:0;margin-left:14px;color:var(--gris)}.deg svg{width:270px;height:270px}
 .s{font:500 48px/1.35 Archivo}.pill{display:inline-block;background:var(--encre);color:#fff;font:700 52px Archivo;padding:22px 40px;margin-top:60px}"""
 
-# Le téléphone montre la première nouvelle, un doigt le touche, il s'agrandit jusqu'à remplir l'écran ; ensuite, une nouvelle par page.
+# Comme un film (propriétaire, 31 décembre 2026) : « Scénario présente », la photo de la première nouvelle entre deux bandes noires, qui s'ouvrent sur le
+# premier « boum », avant deux secondes. La photo est là dès la première image : c'est elle que les réseaux gardent comme vignette. Ensuite, une nouvelle par page.
 SCRIPT = """const S=[...document.querySelectorAll('section')],Q=x=>document.getElementById(x);
-const z=x=>Math.max(0,Math.min(1,x)),o=x=>1-Math.pow(1-z(x),3),boum=x=>{x=z(x)-1;return 1+5*x*x*x+4*x*x};      // dépasse la taille finale, puis revient : l'image saute vers nous
+const z=x=>Math.max(0,Math.min(1,x)),o=x=>1-Math.pow(1-z(x),3);
 function E(s,q,t,d){s.querySelectorAll(q).forEach(e=>{const p=o((t-d)/.18);e.style.opacity=p;e.style.transform=`translateY(${(1-p)*60}px)`})}
-function R(t){const n=T.length-1,u0=boum((t-B*O)/(B*1.1)),k=.74+.26*u0,b=t/B+1e-6,f=b%1,kick=Math.floor(b)+(f>.8),vague=(1+Math.cos(Math.PI*(f>.8?(1-f)/.2:f/.8)))/2,coup=vague*(kick%P==0||kick==O?.08:.04);      // la photo respire à chaque kick, un peu plus quand l'image change ; montée douce, jamais un saut : elle scintillait (propriétaire, 30 décembre 2026)
+function R(t){const n=T.length-1,u0=o((t-B*O+.12)/(B*1.5)),b=t/B+1e-6,f=b%1,kick=Math.floor(b)+(f>.8),vague=(1+Math.cos(Math.PI*(f>.8?(1-f)/.2:f/.8)))/2,coup=vague*(kick%P==0||kick==O?.08:.04);      // la photo respire à chaque kick, un peu plus quand l'image change ; montée douce, jamais un saut : elle scintillait (propriétaire, 30 décembre 2026)
 
-Q('ouv').style.opacity=1-z(u0*2.5);const d=(t-B*2.6)/(B*1.5);Q('doigt').style.opacity=Math.max(0,Math.sin(Math.PI*z(d)));Q('doigt').style.transform=`scale(${.7+.7*o(d)})`;
+Q('haut').style.transform=`translateY(${-100*u0}%)`;Q('bas').style.transform=`translateY(${101*u0}%)`;Q('bas').style.height=1420-S[0].querySelector('.photo').offsetHeight+'px';
 S.forEach((s,i)=>{const u=t-T[i];s.style.visibility=u<-1e-6||t>T[i+1]+.3?'hidden':'visible';if(u<-1e-6)return;
-if(i)s.style.transform=`translateX(${(1-o(u/.16))*1080}px)`;else{s.style.transformOrigin='0 0';s.style.transform=`translate(${u0>1?(1-k)*540:(1-u0)*140.4}px,${u0>1?(1-k)*960:(1-u0)*566}px) scale(${k})`;s.style.borderRadius=Math.max(0,1-u0)*70+'px';s.style.boxShadow=`0 0 0 ${15*Math.max(0,1-u0)}px #121212,0 40px 90px rgba(0,0,0,${.35*Math.max(0,1-u0)})`}
+if(i)s.style.transform=`translateX(${(1-o(u/.16))*1080}px)`;else s.style.transform=`translateY(${(1-u0)*500}px)`;
 s.querySelectorAll('.ph').forEach(e=>{e.style.transform=`scale(${1.02+u*.0135+coup})`});s.querySelectorAll('.fil i').forEach(e=>{e.style.width=100*t/T[n]+'%'});const w=i?u:9;      // le texte arrive avec le boum
 E(s,'.a',w,-.04);E(s,'.a2',w,-.02);E(s,'.a3',w,.06)})}"""
 
@@ -106,12 +108,13 @@ def reperes(n_cartes: int) -> list[float]:
 def page(c: dict, cartes: list, items: dict, temps: list[float]) -> str:
     monde = next(x for x in c["tuiles"] if x["nom"] == "Monde")
     _, dessin, mot, _ = climat.METEO[g.rang_du_temps(monde["s"])]
-    ouverture = f'<div id="ouv"><p>{charte.e(c["jour"]).capitalize()}</p><h1>L’essentiel du jour<br>en {round(temps[-1])} secondes</h1></div>'
+    ouverture = ('<div class="noir" id="haut"><b>Scéna<em>rio</em></b><p>présente</p></div>'
+                 f'<div class="noir" id="bas"><p>L’essentiel du jour</p><small>{charte.e(c["jour"]).capitalize()}</small></div>')
     fin = (f'<section><div class="w"><div class="c"><p class="l a">La météo de l’actu</p><h2 class="a">Le monde aujourd’hui{chr(160)}: {mot.lower()}</h2>'
            f'<div class="deg a"><span>{monde["g"]}<small>/10</small></span>{climat_page.dessin_temps(dessin)}</div>'
            '<p class="s a2">Sous 5, les nouvelles inquiètent.<br>Au-dessus, elles rassurent.</p><p class="pill a2">lesscenarios.fr</p></div><div class="fil"><i></i></div>' + charte.signature(c["jour"]) + '</div></section>')
-    return (f'<!doctype html><meta charset="utf-8"><style>{charte.polices()}{STYLE}</style>{ouverture}'
-            f'{"".join(carte(x, t, items[t["id"]], c["jour"]) for x, t in cartes)}{fin}<div id="doigt"></div><script>const T={json.dumps(temps)},B={TEMPS},P={PHRASE},O={OUVRE};{SCRIPT}</script>')
+    return (f'<!doctype html><meta charset="utf-8"><style>{charte.polices()}{STYLE}</style>'
+            f'{"".join(carte(x, t, items[t["id"]], c["jour"]) for x, t in cartes)}{fin}{ouverture}<script>const T={json.dumps(temps)},B={TEMPS},P={PHRASE},O={OUVRE};{SCRIPT}</script>')
 
 
 def texte(c: dict, cartes: list, items: dict) -> str:

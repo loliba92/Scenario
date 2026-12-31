@@ -63,5 +63,13 @@ Décès : même image, photo en noir et blanc, les années à la place de l'éti
 
 ## Le Reel du soir
 
-En bas de la vidéo, la signature est sur une bande noire qui va jusqu'au bord : Instagram et Facebook y écrivent le nom du compte et la légende, en blanc. Jamais de blanc vide à cet endroit. À chaque battement fort, la photo saute vers nous : le « boum » doit se voir (demande du propriétaire). Il s'ouvre sur un téléphone qui montre la nouvelle la plus forte du jour. Un doigt la touche, elle s'agrandit, puis les autres suivent.
+En bas de la vidéo, la signature est sur une bande noire qui va jusqu'au bord : Instagram et Facebook y écrivent le nom du compte et la légende, en blanc. Jamais de blanc vide à cet endroit. À chaque battement fort, la photo saute vers nous : le « boum » doit se voir (demande du propriétaire). Il s'ouvre comme un film : « Scénario présente » (« rio » en doré), la photo de la nouvelle la plus forte entre deux bandes noires, qui s'ouvrent sur le premier « boum », avant deux secondes. La photo est visible dès la première image, parce que les réseaux en font la vignette.
 Plus de ciel d'orage en ouverture : le 25 décembre, 82 % des gens partaient dès les premières secondes.
+
+## Le film du dimanche (Monde & Culture)
+
+Un film par semaine, sur le plus beau sujet culturel de la semaine : `scripts/social/film.py` et sa fiche (`assets/social/films/culture.json` sert de modèle).
+- « Scénario présente » sur fond noir, deux plans entre des bandes noires, puis l'image pleine quand le grand thème de la musique commence ; un plan par mesure.
+- Peu de mots, jamais de point à la fin. Pour finir : « Rien n'est écrit à l'avance / La suite, c'est à vous de l'écrire », Scénario, l'adresse du site.
+- Moins d'une minute. Musique classique libre de droits, vidéos libres de Pexels. Une vidéo d'illustration ne doit jamais laisser croire qu'elle montre l'événement lui-même.
+- Toujours montré au propriétaire avant d'être publié.
