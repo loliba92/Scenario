@@ -16,6 +16,7 @@ S'applique à tout ce que j'écris moi-même et à tout ce que les programmes é
 - **Extrêmement simple** : tout le monde comprend à la première lecture ; ni sigle, ni jargon, ni nom inconnu sans explication (« le virus Ebola », « République démocratique du Congo »).
 - **Un chiffre relatif dit toujours sa référence** (30 décembre 2026) : « la meilleure année depuis 2019 », jamais « 30 millions de plus » seul ; et la référence la plus parlante (un record), pas l'année d'avant par réflexe. Titres, textes, cartes, et mes réponses au propriétaire.
 - **Ce qui est prévu se dit au futur, avec son jour** (30 décembre 2026, tempête Eric écrite comme déjà là). Un danger annoncé sur une grande partie de la France (tempête, canicule, transports) est noté 4 par la veille.
+- **Une loi, un recours, un procès : dire ce que cela change et pour qui** (31 décembre 2026, « il manque le contexte » : « Un juge rejette le recours de Google, Meta et TikTok », sans dire quelle loi).
 - Toute nouvelle consigne donnée à un modèle qui écrit un titre reprend `REGLE_TITRES`.
 
 ## Éditions
@@ -70,7 +71,8 @@ Toute modification visuelle se vérifie à l'écran avant de la livrer, pas seul
 - Chaque décryptage part sur Instagram, Facebook et Threads (Buffer) en carrousel : une couverture, puis 2 ou 3 cartes explicatives (30 décembre 2026), toujours, même si l'information est déjà passée en nouvelle ; elles sont sur fond clair (photo nette en haut, texte noir), une petite flèche en bas à droite sauf sur la dernière. Les phrases sont recopiées mot pour mot de l'article (`decryptage.cartes`), jamais réécrites. Si le modèle ne répond pas, le programme les choisit lui-même (`cartes_de_secours`).
 
 ## Scénario du jour sur les réseaux (28 décembre 2026)
-- Quatre cartes : couverture, « Le contexte », « À savoir » (trois faits), « Notre réponse » (la question, oui ou non avec son pourcentage, une phrase d'explication). Fond clair et petite flèche comme les décryptages. Les trois scénarios se lisent sur le site.
+- **Première carte : la photo sur toute la carte, le titre seul dessus** (31 décembre 2026, scénarios et décryptages, `charte.couverture`). C'est l'image unique de l'édition, faite une seule fois à la parution : la lettre, le partage et les réseaux prennent la même. Très peu à lire : sur les cartes suivantes, un gros titre et une seule phrase courte.
+- Quatre cartes : couverture, « Le contexte », « À savoir » (un fait), « Notre réponse » (la question, oui ou non avec son pourcentage, une phrase d'explication). Fond clair et petite flèche comme les décryptages. Les trois scénarios se lisent sur le site.
 - Textes : `scripts/edition/cartes_scenario.py` (Gemini écrit, DeepSeek vérifie chaque phrase ; ce qui est refusé reprend la phrase de l'édition).
 
 ## Météo du soir sur les réseaux (30 décembre 2026)

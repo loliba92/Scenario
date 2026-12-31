@@ -903,6 +903,7 @@ def prompt_controle_titres(lot: list[dict]) -> str:
         "6. le titre se comprend seul, sans sigle ni nom inconnu non expliqué, et c'est une phrase correcte.\n"
         "7. le raccourci : le titre est court et accrocheur, il ne doit pas tromper. Un lecteur qui ne lit que lui croit-il quelque chose que les sources ne disent pas "
         "(un projet devenu une décision, une partie devenue tout, un propos durci, une citation changée, un lien de cause inventé, un mot plus fort que les faits) ? Si oui, c'est une faute.\n"
+        "8. une loi, un recours, un procès ou un accord : après avoir lu le titre et le sous-titre, un lecteur qui n'a rien suivi sait ce que cela change et pour qui. Sinon, et si les sources le disent, c'est une faute du sous-titre : écris ce qu'il doit ajouter.\n"
         "Ne signale que de vraies fautes : un détail omis, un synonyme exact ou une traduction fidèle n'en sont pas.\n\n"
         "À part, pour chaque nouvelle : « titre_parle_de » (qui et quel fait, dix mots au plus), « sous_titre_parle_de » (pareil, pour sa PREMIÈRE phrase seulement), puis « meme_histoire » : true si cette première phrase "
         "donne la cause, un détail, la suite ou la conséquence du fait du titre, ou présente la personne du titre ; false si elle passe à d'autres personnes et à un autre épisode de la même affaire "

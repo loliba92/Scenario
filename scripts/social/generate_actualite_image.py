@@ -52,6 +52,11 @@ def composer(data: dict, photo: Path | None) -> str:
         ext = {"jpg": "jpeg", "photo": "jpeg"}.get(photo.suffix.lstrip(".").lower(), photo.suffix.lstrip(".").lower() or "jpeg")
         donnees = f"data:image/{ext};base64,{base64.b64encode(photo.read_bytes()).decode()}"
         foyer = charte.foyer(photo, data.get("focus"))
+    if data.get("couverture") and donnees:
+        return charte.couverture(photo=donnees, foyer=foyer, titre_texte=data["title"], tag=data.get("tag", ""), rubrique=data.get("rubrique", ""),
+                                 suivant=bool(data.get("suivant")), avancement=data.get("avancement") or 0)
+    if data.get("fiche"):
+        classes.append("gros")
     if data.get("style") == "actu" and donnees and (data.get("deces") or est_deces(data.get("title", ""))):    # hommage : noir et blanc, sans résumé
         classes.append("deces")
         annees = ANNEES.search(f'{data.get("title", "")} {data.get("resume", "")}')       # jamais calculées : seulement si les textes les donnent
@@ -62,8 +67,8 @@ def composer(data: dict, photo: Path | None) -> str:
     # jamais de crédit sur l'image : il est en fin de texte de la publication (envoi_buffer.py, demande du propriétaire)
     return charte.image(photo=donnees, foyer=foyer, rubrique="" if data.get("rubrique") == "L'actualité" else data.get("rubrique", ""), tag=data.get("tag", ""), suite_tag=ICONES.get(data.get("icone", ""), ""),
                         titre_html=charte.titre(data["title"]) if data.get("title") else "", resume_html=texte_resume(data.get("resume") or ""), reponse=data.get("reponse", ""),
-                        suivant=bool(data.get("suivant") or data.get("appel")), avancement=data.get("avancement") or 0,
-                        mini=380 if data.get("fiche") else 500, classe=" ".join(classes))
+                        suivant=bool(data.get("suivant")), avancement=data.get("avancement") or 0,
+                        mini=500, classe=" ".join(classes))
 
 
 def generer(data: dict, sortie: Path, photo: Path | None = None) -> Path:

@@ -246,7 +246,7 @@ def _build_og_tags(brief: Dict[str, Any], date: str) -> str:
         f'<meta property="og:description" content="{html.escape(description)}">',
         f'<meta property="og:image" content="{image_url}">',
         f'<meta property="og:image:width" content="1080">',
-        f'<meta property="og:image:height" content="1080">',
+        f'<meta property="og:image:height" content="1350">',
         f'<meta property="og:image:alt" content="Photo d\'illustration — {html.escape(h1)}">',
         f'<meta property="og:image:type" content="image/png">',
     ]
