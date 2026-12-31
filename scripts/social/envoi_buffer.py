@@ -445,11 +445,12 @@ def envoyer_reel(etat: dict, dossier: Path, heure: str, buffer, maintenant: dt.d
     """Programme la vidéo du jour en Reel, une seule fois par réseau et par jour. Une vidéo d'un autre jour est refusée."""
     fiche = json.loads((dossier / "reel.json").read_text(encoding="utf-8"))
     local = maintenant.astimezone(PARIS)
-    if fiche["jour"] != local.date().isoformat():
+    jour = dt.date.fromisoformat(fiche["jour"])
+    if jour != local.date() and not (fiche.get("id") and jour == local.date() + dt.timedelta(days=1)):          # une vidéo à part peut se confier la veille
         raise RuntimeError(f"vidéo du {fiche['jour']}, pas d'aujourd'hui")
     h, m = map(int, heure.split(":"))
-    prevu = max(local.replace(hour=h, minute=m, second=0, microsecond=0), local + MARGE)      # heure passée : au plus tôt
-    if prevu.date() != local.date():
+    prevu = max(local.replace(year=jour.year, month=jour.month, day=jour.day, hour=h, minute=m, second=0, microsecond=0), local + MARGE)      # heure passée : au plus tôt
+    if prevu.date() != jour:
         raise RuntimeError("trop tard pour aujourd'hui")
     quand = prevu.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     org, canaux = buffer.canaux()
@@ -548,6 +549,11 @@ def main() -> int:
     return 1 if etat.get("actif") and etat.get("erreurs") else 0     # code 1 : le workflow lève une alerte sur le tableau de bord
 
 
+def film_a_faire(etat: dict, la: dt.datetime) -> bool:
+    demain = la.date() + dt.timedelta(days=1)
+    return la.weekday() == 5 and 12 <= la.hour < 17 and f"reel-film-{demain}" not in etat.get("envois", {})
+
+
 def main_reel(arguments: list[str]) -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--reel", type=Path, required=True)
@@ -564,4 +570,8 @@ if __name__ == "__main__":
         soir = dt.datetime.now(PARIS)
         actif = json.loads(ETAT.read_text(encoding="utf-8")).get("actif")
         sys.exit(0 if actif and 17 <= soir.hour < 21 else 1)
+    if "--film-a-faire" in sys.argv:         # code 0 : samedi après-midi, et le film de demain n'est pas encore confié à Buffer (hot-topics.yml)
+        la = dt.datetime.now(PARIS)
+        etat = json.loads(ETAT.read_text(encoding="utf-8"))
+        sys.exit(0 if etat.get("actif") and film_a_faire(etat, la) else 1)
     sys.exit(main_reel(sys.argv[1:]) if "--reel" in sys.argv else main())

@@ -241,6 +241,10 @@ jobs:
           if python3 scripts/social/envoi_buffer.py --reel-ce-soir; then
             gh workflow run reel-meteo.yml --repo "${{ github.repository }}" --ref main -f envoi_direct=true -f heure="$([ "$(TZ=Europe/Paris date +%u)" = 7 ] && echo 20:00 || echo 19:30)"
           fi
+          # Le film du dimanche, « La semaine en huit verbes » : fabriqué et contrôlé le samedi après-midi, il paraît le lendemain à 15 h (31 décembre 2026)
+          if python3 scripts/social/envoi_buffer.py --film-a-faire; then
+            gh workflow run reel-meteo.yml --repo "${{ github.repository }}" --ref main -f film=true -f envoi_direct=true -f heure=15:00
+          fi
 
       - name: Créer une issue récapitulative si des sujets ont été ajoutés
         env:
