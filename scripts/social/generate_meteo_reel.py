@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""« La météo de l'actu » en vidéo verticale de 30 secondes (Reel Instagram et Facebook) : une actualité par carte pleine.
+"""« La météo de l'actu » en vidéo verticale de 40 secondes (Reel Instagram et Facebook) : une actualité par carte pleine.
 
 Mêmes chiffres et mêmes titres que les images météo (generate_meteo_pub.contenu). Aucun modèle, aucun coût : une page HTML est
 photographiée image par image par Chromium, puis assemblée par ffmpeg avec la musique de Scénario. Les changements d'image et
@@ -30,7 +30,7 @@ from typo_fr import fr  # noqa: E402
 FPS = 30
 TEMPS = 60 / 128                  # un battement de la musique, en secondes
 MUSIQUE = ROOT / "assets" / "social" / "musique-reel.mp3"      # morceau choisi par le propriétaire (29 décembre 2026)
-PHRASE, FIN, MORCEAU = 12, 6, 62    # en battements : trois mesures par nouvelle (5,6 s, pour lire sans effort : propriétaire, 30 décembre 2026), puis l'accord final
+PHRASE, FIN, MORCEAU = 16, 6, 62    # en battements : quatre mesures par nouvelle (7,5 s, pour lire sans effort : propriétaire, 31 décembre 2026), puis l'accord final
 OUVRE, BOUM, REPRISE = 4, 8, 48    # le téléphone s'agrandit ; le « boum » le mieux isolé du morceau ; la mesure d'où l'on reprend le rythme quand la vidéo est plus longue
 
 
@@ -91,7 +91,7 @@ function R(t){const n=T.length-1,u0=boum((t-B*O)/(B*1.1)),k=.74+.26*u0,b=t/B+1e-
 Q('ouv').style.opacity=1-z(u0*2.5);const d=(t-B*2.6)/(B*1.5);Q('doigt').style.opacity=Math.max(0,Math.sin(Math.PI*z(d)));Q('doigt').style.transform=`scale(${.7+.7*o(d)})`;
 S.forEach((s,i)=>{const u=t-T[i];s.style.visibility=u<-1e-6||t>T[i+1]+.3?'hidden':'visible';if(u<-1e-6)return;
 if(i)s.style.transform=`translateX(${(1-o(u/.16))*1080}px)`;else{s.style.transformOrigin='0 0';s.style.transform=`translate(${u0>1?(1-k)*540:(1-u0)*140.4}px,${u0>1?(1-k)*960:(1-u0)*566}px) scale(${k})`;s.style.borderRadius=Math.max(0,1-u0)*70+'px';s.style.boxShadow=`0 0 0 ${15*Math.max(0,1-u0)}px #121212,0 40px 90px rgba(0,0,0,${.35*Math.max(0,1-u0)})`}
-s.querySelectorAll('.ph').forEach(e=>{e.style.transform=`scale(${1.02+u*.018+coup})`});s.querySelectorAll('.fil i').forEach(e=>{e.style.width=100*t/T[n]+'%'});const w=i?u:9;      // le texte arrive avec le boum
+s.querySelectorAll('.ph').forEach(e=>{e.style.transform=`scale(${1.02+u*.0135+coup})`});s.querySelectorAll('.fil i').forEach(e=>{e.style.width=100*t/T[n]+'%'});const w=i?u:9;      // le texte arrive avec le boum
 E(s,'.a',w,-.04);E(s,'.a2',w,-.02);E(s,'.a3',w,.06)})}"""
 
 
