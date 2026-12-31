@@ -33,6 +33,7 @@ from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import controle_doublon as cd  # noqa: E402
+import culture  # noqa: E402
 import generate_hot_topics as ht  # noqa: E402
 import sujets as sj  # noqa: E402
 import veille_flux as vf  # noqa: E402
@@ -382,7 +383,7 @@ def traiter(data, doc, today, dry_run, ctx):
     return ajoutes, journal
 
 
-def ecrire_candidats(doc, today, data, maxi=CANDIDATS_A_EXAMINER + vf.PLACES_FRANCE):
+def ecrire_candidats(doc, today, data, maxi=CANDIDATS_A_EXAMINER + vf.PLACES_FRANCE + vf.PLACES_CULTURE):
     """Écrit le JSON lisible de la veille du jour : le classement global avec, pour chaque sujet, ses articles de départ,
     son domaine déterminé par le modèle, son dossier et la décision prise. C'est la trace complète « flux RSS → sujet »."""
     cands = []
@@ -438,7 +439,7 @@ def main(argv=None):
     }
     # Titres donnés au modèle pour qu'il repère lui-même les doublons : file, éditions publiées, sujets retirés.
     existants = list(dict.fromkeys(t[:110] for t in ctx["connus"]))
-    doc = vf.veille(today, limite=CANDIDATS_A_EXAMINER, france=vf.PLACES_FRANCE,
+    doc = vf.veille(today, limite=CANDIDATS_A_EXAMINER, france=vf.PLACES_FRANCE, culture=culture.reperer,
                     fusion=lambda items: vf.demander_fusions(items, args.model, cle_api))
     for f in doc.get("fusions", []):
         print(f"[fusion] {len(f)} sujets réunis : {f[0][:70]}")

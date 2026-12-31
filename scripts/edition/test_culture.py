@@ -87,5 +87,22 @@ class TestCulture(unittest.TestCase):
         self.assertEqual(len(c.retenues({"genere_le": "2026-12-31", "jours": jours})), 1)
 
 
+class Reperer(unittest.TestCase):
+    SUJETS = [{"id": "c1", "titre": "Des souterrains de Rome ouvrent", "resume": "", "liens": ["https://a.fr/1"]}, {"id": "c2", "titre": "Palmarès", "resume": "", "liens": ["https://a.fr/2"]}]
+
+    def test_deux_lectures_puis_seuls_les_sujets_connus(self):
+        def appel(texte):
+            if "CANDIDATES" in texte:
+                self.assertNotIn("Palmarès", texte)
+                return {"items": [{"id": "c1"}, {"id": "invente"}]}
+            return {"items": [{"id": "c1", "interet": 5}, {"id": "c2", "interet": 0}]}
+        self.assertEqual(c.reperer(self.SUJETS, appel), ["c1"])
+
+    def test_une_panne_n_arrete_pas_la_veille(self):
+        def panne(texte):
+            raise OSError("coupure")
+        self.assertEqual(c.reperer(self.SUJETS, panne), [])
+
+
 if __name__ == "__main__":
     unittest.main()

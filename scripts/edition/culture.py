@@ -61,6 +61,49 @@ def candidates(donnees: dict) -> list[dict]:
     return sortie
 
 
+CONSIGNE_REVUES = """Ces titres viennent de revues et de rubriques spécialisées, parfois en anglais. Ne garde que ce qu'on raconterait à des amis qui ne lisent pas ces revues : un fait précis (une découverte, une ouverture, un retour, une première, une disparition). Vaut toujours 0 : critique, classement ou bilan de l'année, sélection, agenda, entretien, conseil, sortie ou promotion, marché de l'art, nomination, querelle interne.
+Vaut aussi 0 : ce qui raconte la même chose qu'une nouvelle déjà publiée :
+"""
+
+FINALE = """Choisis les six plus belles nouvelles pour la page culture d'un site français grand public, de la meilleure à la moins bonne. Chacune doit :
+- annoncer un fait arrivé ces jours-ci et déjà clair dans le titre (découverte, ouverture, retour d'une œuvre, première, fête, disparition d'une personne connue) ; ni émission, ni vidéo, ni portrait, ni explication d'une œuvre ou d'une époque ;
+- étonner ou émouvoir quelqu'un qui ne connaît rien au sujet ;
+- parler d'un autre pays et d'un autre domaine que les précédentes (musique, patrimoine, religion, archéologie, livres, société…), sans jamais reprendre une nouvelle déjà publiée.
+S'il n'y en a pas six, donnes-en moins. Réponds par un JSON : {"items": [{"id": "..."}]}
+
+DÉJÀ PUBLIÉES :
+"""
+
+
+def reperer(sujets: list[dict], appel=None) -> list[str]:
+    """Parmi les sujets d'un seul média, ceux qui méritent une place dans la veille : une première lecture garde l'intérêt 4 ou 5, une finale les compare.
+    Jamais bloquant : sans modèle, la veille continue sans eux."""
+    if appel is None:
+        if not os.environ.get("OPENROUTER_API_KEY"):
+            return []
+        appel = a._appel_modele(a.MODELE, os.environ["OPENROUTER_API_KEY"])
+    connues = [it for jour in a.charger_json(a.HISTORIQUE, {"jours": {}})["jours"].values() for it in jour]
+    lus, etat = {l["url"] for it in connues for l in it.get("liens") or []}, lire()
+    sujets = [s for s in sujets if not lus & set(s["liens"])]
+    deja = "\n".join(f'- {it["titre_fr"]}' for it in connues if it.get("titre_fr") and (etat.get(it["id"], {}).get("interet") or DISPARITION.search(it["titre_fr"])))
+
+    def juger(lot: list[dict]) -> list[dict]:
+        texte = "\n".join(f'- id : {s["id"]}\n  {s["titre"]}. {s["resume"][:200]}' for s in lot)
+        return a.elements_reponse(appel(CONSIGNE_REVUES + deja + "\n\n" + CONSIGNE + texte))
+
+    try:
+        with ThreadPoolExecutor(6) as ex:
+            notes = {str(x.get("id")): x.get("interet") for rep in ex.map(juger, [sujets[n:n + LOT] for n in range(0, len(sujets), LOT)]) for x in rep}
+        bons = {s["id"]: s for s in sujets if notes.get(s["id"]) in (4, 5)}
+        liste = "\n".join(f'- id : {i}\n  {s["titre"]}. {s["resume"][:200]}' for i, s in bons.items())
+        choisis = [i for x in (a.elements_reponse(appel(FINALE + deja + "\n\nCANDIDATES :\n" + liste)) if bons else []) if (i := str(x.get("id"))) in bons]
+    except Exception as err:  # noqa: BLE001 — un service en panne ne doit pas arrêter la veille
+        print(f"[culture] choix impossible : {type(err).__name__}", file=sys.stderr)
+        return []
+    print(f"[culture] {len(sujets)} sujets de revues lus, {len(bons)} intéressants, finale : " + " | ".join(bons[i]["titre"][:80] for i in choisis))
+    return choisis
+
+
 def lire() -> dict:
     return a.charger_json(ETAT, {})
 
