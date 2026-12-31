@@ -224,6 +224,14 @@ class ArticleDuSujetTest(unittest.TestCase):
         self.assertIsNone(f(titre="SpaceX reconnaît avoir limité Starlink en Ukraine", date="2026-11-01"))
 
 
+class Tableau(unittest.TestCase):
+    def test_facultatif_et_texte_protege(self):
+        self.assertEqual(p.tableau(None), "")
+        t = p.tableau({"entetes": ["Pays", "Âge"], "lignes": [["Grèce", "15 ans"], ["<b>", "16 ans"]]})
+        self.assertEqual(t.count("<tr>"), 3)
+        self.assertNotIn("<b>", t)
+
+
 class PlaceSelonImportance(unittest.TestCase):
     def test_rang(self):
         d = {"sujet": "x", "sujet_titre": "", "jour": "2026-12-28", "liens": ["u"]}
