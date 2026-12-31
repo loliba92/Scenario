@@ -899,7 +899,7 @@ def prompt_controle_titres(lot: list[dict]) -> str:
         "2. chaque lieu : l'événement s'y est bien passé (un missile venu du Yémen qui tombe à Riyad, c'est en Arabie saoudite) ;\n"
         "3. qui a fait quoi : personne n'est présenté comme coupable s'il est seulement soupçonné, accusé ou poursuivi ; « attribué à », « selon », « probablement », « affirme » restent quand les sources le disent ; la fonction d'une personne (ministre, président…) est celle qu'écrivent les sources ;\n"
         "4. chaque cause, but, durée ou qualificatif figure dans les sources ;\n"
-        "5. le sous-titre apprend un fait que le titre ne dit pas, et sa première phrase ne raconte pas la même chose que le titre ;\n"
+        "5. le sous-titre apprend un fait que le titre ne dit pas, sa première phrase ne raconte pas la même chose que le titre, et il ne le contredit pas (titre : « le pays pourrait perdre des habitants », sous-titre : « 47 000 habitants de plus ») ; deux études différentes ne sont jamais mêlées, chacune garde son auteur ;\n"
         "6. le titre se comprend seul, sans sigle ni nom inconnu non expliqué, et c'est une phrase correcte.\n"
         "7. le raccourci : le titre est court et accrocheur, il ne doit pas tromper. Un lecteur qui ne lit que lui croit-il quelque chose que les sources ne disent pas "
         "(un projet devenu une décision, une partie devenue tout, un propos durci, une citation changée, un lien de cause inventé, un mot plus fort que les faits) ? Si oui, c'est une faute.\n"
