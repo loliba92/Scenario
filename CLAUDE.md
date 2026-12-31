@@ -82,7 +82,7 @@ Toute modification visuelle se vérifie à l'écran avant de la livrer, pas seul
 - Textes : `scripts/edition/cartes_scenario.py` (Gemini écrit, DeepSeek vérifie chaque phrase ; ce qui est refusé reprend la phrase de l'édition).
 
 ## Météo du soir sur les réseaux (30 décembre 2026)
-- Du lundi au samedi, Instagram et Facebook reçoivent le Reel, à la place du carrousel (demande du propriétaire : les Reels accrochent mieux) ; Threads garde le carrousel. Le Reel prend ses quatre nouvelles dans ce même carrousel (`nouvelles`, 30 décembre 2026), jamais un second choix à part. Le dimanche : le carrousel « On rembobine ».
+- **Un Reel chaque soir, dimanche compris** (sa demande, 31 décembre 2026) : 19 h 30, et 20 h le dimanche, où il s'ajoute au carrousel « On rembobine » (19 h 07). Il coûte environ un centime. Instagram et Facebook reçoivent le Reel à la place du carrousel de la météo (demande du propriétaire : les Reels accrochent mieux) ; Threads garde le carrousel. Le Reel prend ses quatre nouvelles dans ce même carrousel (`nouvelles`, 30 décembre 2026), jamais un second choix à part.
 
 ## Nouvelles sur les réseaux : une seule règle (29 décembre 2026)
 - « La nouvelle apprend-elle un fait nouveau par rapport à ce que nous avons déjà publié ? » DeepSeek lit les textes et répond (`reseaux.candidates`, `CONSIGNE_NOUVEAU`). Ne plus empiler d'exceptions ni de comparaisons de mots : si le choix est mauvais, corriger cette consigne. Les mots ne servent que de secours, quand le modèle ne répond pas.

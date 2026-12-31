@@ -53,7 +53,6 @@ HEURES = [(9, 0), (10, 0), (11, 0), (12, 0), (13, 0), (14, 0), (15, 0), (15, 30)
 DEMI_HEURES = [(h, 30) for h in range(9, 23) if (h, 30) not in HEURES + VITRINE and h != 19]      # Threads seul (19 h 30 : le Reel)
 HEURE_EDITION = [(9, 0)]                                 # le scénario du jour, sur les trois réseaux (demande du propriétaire, 25 décembre 2026 ; midi la veille)
 HEURES_DECRYPTAGE = [(11, 0), (17, 30)]           # les deux rendez-vous du décryptage (propriétaire, 31 décembre 2026) : il prend la place de la nouvelle de 11 h 15 ou de 17 h 30, sans s'y ajouter
-JOURS_REEL = (0, 1, 2, 3, 4, 5)                  # du lundi au samedi (demande du propriétaire, 30 décembre 2026) : la météo y est en vidéo, le carrousel va sur Threads ; dimanche, « On rembobine »
 MARGE = dt.timedelta(minutes=5)
 RESEAUX = ("facebook", "threads", "instagram")
 METADONNEES = {"facebook": {"facebook": {"type": "post"}}, "instagram": {"instagram": {"type": "post", "shouldShareToFeed": True}}}
@@ -156,7 +155,7 @@ def reseaux_de(fiche: dict, jour: dt.date) -> tuple[str, ...]:
     meteo = str(fiche.get("id", "")).startswith("meteo-")
     if fiche.get("reseaux"):                        # Décryptage : seulement les réseaux où le sujet n'est pas encore passé
         return tuple(r for r in RESEAUX if r in fiche["reseaux"])
-    if "rang" in fiche or (meteo and jour.weekday() in JOURS_REEL):
+    if "rang" in fiche or meteo:                    # la météo passe en vidéo sur Instagram et Facebook, chaque soir
         return ("threads",)
     return RESEAUX
 
@@ -561,8 +560,8 @@ def main_reel(arguments: list[str]) -> int:
 
 
 if __name__ == "__main__":
-    if "--jour-de-reel" in sys.argv:         # code 0 : un Reel est prévu ce soir (hot-topics.yml)
+    if "--reel-ce-soir" in sys.argv:         # code 0 : c'est l'heure de fabriquer le Reel (hot-topics.yml)
         soir = dt.datetime.now(PARIS)
         actif = json.loads(ETAT.read_text(encoding="utf-8")).get("actif")
-        sys.exit(0 if actif and soir.weekday() in JOURS_REEL and 17 <= soir.hour < 21 else 1)
+        sys.exit(0 if actif and 17 <= soir.hour < 21 else 1)
     sys.exit(main_reel(sys.argv[1:]) if "--reel" in sys.argv else main())

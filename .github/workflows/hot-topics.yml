@@ -230,15 +230,16 @@ jobs:
           GSC_SITE: ${{ vars.GSC_SITE }}
         run: python3 scripts/seo/gsc_sync.py --annoncer
 
-      # Du lundi au samedi soir : la météo en vidéo sur Instagram et Facebook (demande du propriétaire, 30 décembre 2026).
+      # Chaque soir, dimanche compris (demande du propriétaire, 31 décembre 2026) : l'actualité en vidéo sur Instagram et Facebook. Le dimanche à 20 h,
+      # entre le carrousel « On rembobine » (19 h 07) et la nouvelle de 21 h.
       - name: Lancer le Reel météo
         if: inputs.mode != 'buffer' && inputs.mode != 'decryptage'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if python3 scripts/social/envoi_buffer.py --jour-de-reel; then
-            gh workflow run reel-meteo.yml --repo "${{ github.repository }}" --ref main -f envoi_direct=true
+          if python3 scripts/social/envoi_buffer.py --reel-ce-soir; then
+            gh workflow run reel-meteo.yml --repo "${{ github.repository }}" --ref main -f envoi_direct=true -f heure="$([ "$(TZ=Europe/Paris date +%u)" = 7 ] && echo 20:00 || echo 19:30)"
           fi
 
       - name: Créer une issue récapitulative si des sujets ont été ajoutés
