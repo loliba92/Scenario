@@ -428,5 +428,22 @@ class ArticlesDuTitre(unittest.TestCase):
         self.assertEqual(ordre[:2], [vrai, proche])
 
 
+class PlacesCulture(unittest.TestCase):
+    def groupe(self, rang, registre, famille="actu"):
+        return {"rang": rang, "titre": f"Sujet {rang}", "registres_probables": [registre], "familles": [famille], "articles": [{"lien": f"https://x.fr/{rang}", "resume": ""}]}
+
+    def test_une_revue_seule_entre_si_elle_est_choisie_et_jamais_plus_de_trois(self):
+        tous = [self.groupe(1, "geopolitique")] + [self.groupe(n, "culture") for n in range(2, 8)] + [self.groupe(8, "sport"), self.groupe(9, "culture", "fond")]
+        proposes = []
+
+        def choisir(sujets):
+            proposes.extend(x["id"] for x in sujets)
+            return ["c7", "inconnu", "c3", "c4", "c5"]
+        gardes = vf.places_culture(tous, tous[:1], choisir)
+        self.assertEqual(proposes, ["c2", "c3", "c4", "c5", "c6", "c7"])          # ni sport, ni émission de fond, ni sujet déjà retenu
+        self.assertEqual([g["rang"] for g in gardes], [1, 3, 7])
+        self.assertEqual(vf.places_culture(tous, tous[:1], lambda s: []), tous[:1])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -411,9 +411,22 @@ def places_france(classes, limite, places):
     return classes[:limite] + france[:places]
 
 
-def prioriser(groupes, recents, maintenant, limite=30):
+# Places réservées à la culture (propriétaire, 31 décembre 2026) : une revue d'art ou de musique est souvent seule à raconter un sujet, que la règle
+# des deux médias écartait toujours. Le modèle choisit avec la consigne de la page « Monde & Culture » (culture.reperer).
+PLACES_CULTURE = 3
+
+
+def places_culture(tous, retenus, choisir):
+    """Les sujets de culture restés hors du classement que `choisir(sujets)` désigne, du meilleur au moins bon."""
+    pris = {id(g) for g in retenus}
+    reste = {f"c{g['rang']}": g for g in tous if id(g) not in pris and g["registres_probables"][:1] == ["culture"] and "actu" in g["familles"]}
+    ids = choisir([{"id": i, "titre": g["titre"], "resume": g["articles"][0].get("resume") or "", "liens": [a["lien"] for a in g["articles"]]} for i, g in reste.items()])
+    return retenus + sorted((reste[i] for i in ids[:PLACES_CULTURE] if i in reste), key=lambda g: g["rang"])
+
+
+def prioriser(groupes, recents, maintenant, limite=30, garder=retenable):
     notes = [noter(g, recents, maintenant) for g in groupes]
-    notes = [g for g in notes if retenable(g)]
+    notes = [g for g in notes if garder(g)]
     notes.sort(key=lambda g: (-g["score"]["total"], -(g["date"].timestamp() if g["date"] else 0)))
     for rang, g in enumerate(notes, 1):
         g["rang"] = rang
@@ -755,7 +768,7 @@ def appliquer_fusions(groupes, listes):
 
 # ---------------------------------------------------------------- orchestration
 
-def veille(aujourdhui=None, limite=40, lecteur=lire_source, editions=None, sources=None, fusion=None, france=0):
+def veille(aujourdhui=None, limite=40, lecteur=lire_source, editions=None, sources=None, fusion=None, france=0, culture=None):
     """Lit TOUS les flux une fois, regroupe, écarte le déjà traité, note et classe : un seul classement, tous domaines
     mélangés. Le domaine de chaque sujet n'est PAS décidé ici : il l'est par le modèle (problematiser).
     `fusion(items)` (facultatif) renvoie les listes d'identifiants qui racontent le même événement : les groupes sont
@@ -776,10 +789,13 @@ def veille(aujourdhui=None, limite=40, lecteur=lire_source, editions=None, sourc
         pool = places_france(tout, POOL_FUSION, 2 * PLACES_FRANCE if france else 0)
         items = [{"id": f"g{i + 1}", "titre": g["titre"], "medias": len(g["medias"])} for i, g in enumerate(pool)]
         pris = {id(g) for g in pool}
-        reste = [g for g in tout if id(g) not in pris]      # hors du lot regroupé : encore candidats aux places France
+        reste = [g for g in nouveaux if id(g) not in pris]      # hors du lot regroupé : encore candidats aux places France
         nouveaux, fusions = appliquer_fusions(pool, fusion(items))
         nouveaux = nouveaux + reste
-    classes = places_france(prioriser(nouveaux, recents, maintenant, len(nouveaux)), limite, france)
+    tous = prioriser(nouveaux, recents, maintenant, len(nouveaux), garder=lambda g: True)
+    classes = places_france([g for g in tous if retenable(g)], limite, france)
+    if culture is not None:
+        classes = sorted(places_culture(tous, classes, culture), key=lambda g: g["rang"])
     doc = candidats_json(classes, len(articles), pannes, len(sources), aujourdhui, vus)
     doc["fusions"] = fusions
     return doc

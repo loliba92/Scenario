@@ -253,6 +253,43 @@ Ploum.net|https://ploum.net/feed/|fond|U|fr|BE
 ProPublica|http://feeds.propublica.org/propublica/main|actu|G|en|US
 404 Media|https://www.404media.co/rss/|actu|SU|en|US
 Schneier on Security|https://www.schneier.com/blog/atom.xml|fond|SU|en|US
+# --- Ajout du 31 décembre 2026 : sites spécialisés pour « Monde & Culture » (demande du propriétaire, flux testés). Écartés après essai :
+# GEO, National Geographic, Les Inrocks, ActuaLitté, Olyrix, La Vie, Akadem, Hyperallergic (plus de flux) ; Historia, Inrap, Pan African Music,
+# Songlines, ActuaBD, Gallica, Slate (refusent les robots) ; Le Journal des Arts (sans date) ; Positivr (jardinage).
+Beaux Arts|https://www.beauxarts.com/feed/|actu|C|fr|FR
+La Tribune de l'Art|https://www.latribunedelart.com/spip.php?page=backend|actu|C|fr|FR
+Le Monde — arts|https://www.lemonde.fr/arts/rss_full.xml|actu|C|fr|FR
+Le Monde — histoire|https://www.lemonde.fr/histoire/rss_full.xml|actu|C|fr|FR
+Le Monde — religions|https://www.lemonde.fr/le-monde-des-religions/rss_full.xml|actu|C|fr|FR
+Le Monde — disparitions|https://www.lemonde.fr/disparitions/rss_full.xml|actu|C|fr|FR
+Le Figaro — culture|https://www.lefigaro.fr/rss/figaro_culture.xml|actu|C|fr|FR
+Le Figaro — musique|https://www.lefigaro.fr/rss/figaro_musique.xml|actu|C|fr|FR
+Libération — culture|https://www.liberation.fr/arc/outboundfeeds/rss/category/culture/|actu|C|fr|FR
+Livres Hebdo|https://www.livreshebdo.fr/rss.xml|actu|C|fr|FR
+France Musique|https://www.radiofrance.fr/francemusique/rss|actu|C|fr|FR
+Diapason|https://www.diapasonmag.fr/feed|actu|C|fr|FR
+ResMusica|https://www.resmusica.com/feed/|actu|C|fr|FR
+Rolling Stone France|https://www.rollingstone.fr/feed/|actu|C|fr|FR
+Tsugi|https://www.tsugi.fr/feed/|actu|C|fr|FR
+Sceneweb|https://sceneweb.fr/feed/|actu|C|fr|FR
+Sciences Humaines|https://www.scienceshumaines.com/rss|actu|C|fr|FR
+Usbek & Rica|https://usbeketrica.com/fr/rss|actu|C|fr|FR
+Vatican News|https://www.vaticannews.va/fr.rss.xml|actu|C|fr|VA
+Réforme|https://www.reforme.net/feed/|actu|C|fr|FR
+Saphirnews|https://www.saphirnews.com/xml/syndication.rss|actu|C|fr|FR
+Bouddha News|https://bouddhanews.fr/feed/|actu|C|fr|FR
+K. La revue|https://k-larevue.com/feed/|actu|C|fr|FR
+Nippon.com|https://www.nippon.com/fr/feed/|actu|C|fr|JP
+Euronews — culture|https://fr.euronews.com/rss?level=vertical&name=culture|actu|C|fr|EU
+RTS — culture|https://www.rts.ch/info/culture/?format=rss/news|actu|C|fr|CH
+Le Devoir — culture|https://www.ledevoir.com/rss/section/culture.xml|actu|C|fr|CA
+BBC — arts|https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml|actu|C|en|GB
+The Art Newspaper|https://www.theartnewspaper.com/rss.xml|actu|C|en|GB
+ARTnews|https://www.artnews.com/feed/|actu|C|en|US
+Smithsonian|https://www.smithsonianmag.com/rss/smart-news/|actu|C|en|US
+Archaeology Magazine|https://www.archaeology.org/feed|actu|C|en|US
+Archaeology News|https://archaeologymag.com/feed/|actu|C|en|US
+NPR — musique|https://feeds.npr.org/1039/rss.xml|actu|C|en|US
 Google News — à la une|https://news.google.com/rss?hl=fr&gl=FR&ceid=FR:fr|actu|T|fr|FR
 Google News — sport|https://news.google.com/rss/search?q=sport&hl=fr&gl=FR&ceid=FR:fr|actu|P|fr|FR
 Google News — divertissement|https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=fr&gl=FR&ceid=FR:fr|actu|C|fr|FR
