@@ -895,7 +895,7 @@
   "2026-12-29": {
    "score": 34,
    "etiquette": "Inquiétant",
-   "nb": 72,
+   "nb": 71,
    "cote": "off",
    "facteurs": [
     {
@@ -933,11 +933,11 @@
     ]
    },
    "sur": 10,
-   "inquietent": 46,
+   "inquietent": 45,
    "rassurent": 5,
    "temps": [
     6,
-    40,
+    39,
     21,
     5,
     0
@@ -945,9 +945,9 @@
    "variation": 4
   },
   "2026-12-30": {
-   "score": 34,
+   "score": 35,
    "etiquette": "Inquiétant",
-   "nb": 72,
+   "nb": 71,
    "cote": "off",
    "facteurs": [
     {
@@ -985,21 +985,21 @@
     ]
    },
    "sur": 10,
-   "inquietent": 52,
+   "inquietent": 50,
    "rassurent": 8,
    "temps": [
     17,
-    35,
-    12,
+    33,
+    13,
     8,
     0
    ],
-   "variation": 0
+   "variation": 1
   },
   "2026-12-31": {
    "score": 37,
    "etiquette": "Inquiétant",
-   "nb": 90,
+   "nb": 100,
    "cote": "off",
    "facteurs": [
     {
@@ -1010,43 +1010,43 @@
      "part": 3
     },
     {
-     "id": "epstein-abused-9-women-at-new-mexico-ranch-law-enforcement-i",
-     "titre": "Neuf femmes, dont cinq mineures, abusées par Epstein",
+     "id": "frappes-meurtrieres-entre-l-ukraine-et-la-russie-a-quelques-",
+     "titre": "Dix morts en Russie dans une frappe ukrainienne avant la trêve",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 1
+     "part": 2
     },
     {
-     "id": "projet-de-loi-encadrant-l-acces-des-mineurs-aux-reseaux-soci",
-     "titre": "Projet de loi encadrant l'accès des mineurs aux réseaux sociaux",
+     "id": "debut-de-la-treve-du-nouvel-an-entre-la-russie-et-l-ukraine-",
+     "titre": "Russie et Ukraine : une trêve de 48 heures débute",
      "sens": "on",
      "facteur": "avis du modèle",
-     "part": 1
+     "part": 3
     }
    ],
    "cotes": {
     "off": [
      "Les avions de ligne n'ont plus le droit de survoler Cuba",
-     "Neuf femmes, dont cinq mineures, abusées par Epstein",
+     "Dix morts en Russie dans une frappe ukrainienne avant la trêve",
      "Huit morts dans l'effondrement d'un immeuble à Leverkusen, un suspect grièvement blessé"
     ],
     "on": [
-     "Projet de loi encadrant l'accès des mineurs aux réseaux sociaux",
      "Russie et Ukraine : une trêve de 48 heures débute",
-     "Snapchat limite les ados à 90 minutes par jour"
+     "Snapchat limite les ados à 90 minutes par jour",
+     "La France a son budget au 1er janvier, une première en deux ans"
     ]
    },
    "sur": 10,
-   "inquietent": 63,
-   "rassurent": 16,
+   "inquietent": 66,
+   "rassurent": 19,
    "temps": [
     19,
-    44,
-    11,
-    16,
+    47,
+    15,
+    19,
     0
    ],
-   "variation": 3
+   "variation": 2
   }
  }
 }
