@@ -32,8 +32,8 @@ from _chromium import chromium_launch_kwargs  # noqa: E402
 
 FILMS = ROOT / "assets" / "social" / "films"
 L, H, FPS, PHOTO = 1080, 1920, 30, 1090          # la photo occupe le haut de l'écran, sur PHOTO pixels
-MINIMUM, MAXIMUM, LEGENDE_MAX = 2, 8, 75
-NOMBRES = {2: "deux", 3: "trois", 4: "quatre", 5: "cinq", 6: "six", 7: "sept", 8: "huit"}
+MINIMUM, MAXIMUM, LEGENDE_MAX = 5, 8, 75
+NOMBRES = {5: "cinq", 6: "six", 7: "sept", 8: "huit"}
 VERBE = re.compile(r"(?:S[’']|Se )?[A-ZÀ-Ý]?[a-zà-ÿœ]*(?:er|ir|re)$")
 STYLE = """*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;background:transparent;color:#fff;font-family:Archivo}
 .mid{position:absolute;inset:0;padding:0 70px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-shadow:0 2px 40px rgba(0,0,0,.6)}
@@ -52,7 +52,7 @@ Prends toutes les nouvelles qui conviennent, douze au plus, de la plus belle à 
 - `lieu` : le pays, sans sigle, ou « Monde » ;
 - `legende` : une phrase complète de 75 caractères au plus, au présent, comprise par un enfant de douze ans, qui dit le fait précis : qui, quoi, où. Un nom peu connu est expliqué en deux mots (« la peintre Marie Laurencin »). Pas de point à la fin. Rien qui ne soit écrit dans la nouvelle. Un chiffre dit toujours sa référence (« la meilleure année depuis 2019 »), sinon il ne s'écrit pas. Ni « hier » ni « demain » ni jour de la semaine : le film paraît dimanche.
 
-Le film est positif et poétique. Écarte : mort et disparition, guerre en cours, crime, accident, procès, politique, militantisme ou mobilisation (même racontés par un musée), polémique, sujet triste, sondage, publicité. Une réparation après un drame est la bienvenue. Écarte aussi ce qui ne se voit pas sur une photo, et ne garde qu'une nouvelle par affaire. Varie les pays et les domaines. S'il y en a moins de douze qui conviennent, donnes-en moins.
+Le film est positif et poétique. Écarte : mort et disparition, guerre en cours, crime, accident, procès, politique d'aujourd'hui, militantisme ou mobilisation (même racontés par un musée ; les personnages de l'Histoire conviennent), polémique, sujet triste, sondage, publicité. Une réparation après un drame est la bienvenue. Écarte aussi ce qui ne se voit pas sur une photo, et ne garde qu'une nouvelle par affaire. Varie les pays et les domaines. S'il y en a moins de douze qui conviennent, donnes-en moins.
 
 Réponds par un JSON : {"items": [{"id": "...", "verbe": "...", "lieu": "...", "legende": "..."}]}
 
@@ -61,7 +61,7 @@ VERIFICATION = """Tu contrôles les légendes d'un film diffusé sans autre rele
 - tout ce que dit la légende est écrit dans les faits, sans exagération ni raccourci qui change le sens (« va rouvrir » n'est pas « a rouvert ») ; le lieu est le bon ;
 - le verbe correspond vraiment à ce qui se passe ;
 - un chiffre qui mesure un succès ou une hausse dit sa référence (« la meilleure année depuis 2019 ») ;
-- le sujet n'est ni un décès, ni un drame, ni une polémique, et il ne touche ni à la politique, ni à un parti, ni à une mobilisation militante ;
+- le sujet n'est ni un décès, ni un drame, ni une polémique, et il ne touche ni à la politique, ni à un parti, ni à une mobilisation militante d'aujourd'hui (le patrimoine et les personnages de l'Histoire, comme la maison du général de Gaulle, conviennent) ;
 - un lecteur qui ne connaît rien au sujet comprend la phrase, écrite en bon français.
 Sinon `ok` est faux et `pourquoi` dit la faute en une phrase. Réponds par un JSON : {"items": [{"id": "...", "ok": true, "pourquoi": ""}]}
 
@@ -347,7 +347,7 @@ def mesurer(film: Path) -> str:
     infos = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(film), "-af", "volumedetect", "-vf", "blackdetect=d=1.5:pix_th=0.06", "-f", "null", "-"], capture_output=True, text=True).stderr
     h, m, s = map(float, re.search(r"Duration: (\d+):(\d+):([\d.]+)", infos).groups())
     volume, noir = float(re.search(r"mean_volume: (-?[\d.]+)", infos)[1]), [float(x) for x in re.findall(r"black_start:([\d.]+)", infos)]
-    if not 20 <= h * 3600 + m * 60 + s <= 60:
+    if not 35 <= h * 3600 + m * 60 + s <= 60:
         return "durée anormale"
     if not -26 <= volume <= -10:
         return f"son anormal ({volume} dB)"
