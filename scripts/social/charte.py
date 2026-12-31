@@ -111,16 +111,26 @@ IMAGE = """body{width:1080px;height:1350px;display:flex;flex-direction:column}
 
 # La première carte d'un carrousel (propriétaire, 31 décembre 2026 : « une image sur toute la carte », peu à lire) : la photo sur toute la surface, une ombre
 # progressive en bas, et le titre seul, très grand. C'est aussi l'image de la lettre : une seule image par édition.
-COUVERTURE = """body{width:1080px;height:1350px}.photo{position:absolute;inset:0}.bas{position:absolute;left:0;right:0;bottom:0;color:#fff;padding:330px 64px 0;
+BAS = """.bas{position:absolute;left:0;right:0;bottom:0;color:#fff;padding:330px 64px 0;
 background:linear-gradient(to bottom,rgba(10,10,10,0) 0,rgba(10,10,10,.16) 18%,rgba(10,10,10,.5) 42%,rgba(10,10,10,.8) 70%,rgba(10,10,10,.9) 100%)}
-.bas .tag,.bas .pied b{color:#f0b557}.bas .tps,.bas .pied,.bas .pied strong{color:#fff}.bas .pied{margin:34px 0 26px;border-color:rgba(255,255,255,.45)}.bas h1{margin-top:16px;font-size:136px}.moyen h1{font-size:114px}.long h1{font-size:96px}
+.bas .tag,.bas .pied b{color:#f0b557}.bas .tps,.bas .pied,.bas .pied strong{color:#fff}"""
+COUVERTURE = BAS + """body{width:1080px;height:1350px}.photo{position:absolute;inset:0}
+.bas .pied{margin:34px 0 26px;border-color:rgba(255,255,255,.45)}.bas h1{margin-top:16px;font-size:136px}.moyen h1{font-size:114px}.long h1{font-size:96px}
 .bas .fil{position:absolute;left:0;right:0;bottom:0}"""
+
+# Une nouvelle (propriétaire, 31 décembre 2026) : le titre dans la photo, son explication dessous, en noir sur blanc.
+DEDANS = """.photo .bas{padding:320px 64px 34px;text-shadow:0 2px 22px rgba(0,0,0,.4);background:linear-gradient(to bottom,rgba(10,10,10,0) 0,rgba(10,10,10,.14) 18%,rgba(10,10,10,.5) 44%,rgba(10,10,10,.78) 72%,rgba(10,10,10,.87) 100%)}
+.photo .bas h1{margin-top:12px;font-size:112px}.photo .bas .tps svg{color:#fff}.corps{padding-top:30px}.pied{margin-top:26px}"""
 
 FLECHE = '<span class="fl"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>'
 
 # Le texte se resserre tant que la photo n'a pas sa hauteur minimale ; puis la photo se cale sur le visage ou le sujet, jamais au hasard.
 AJUSTER = """() => { const taille = x => parseFloat(getComputedStyle(x).fontSize);
-  document.querySelectorAll('.photo').forEach(p => { const q = s => p.parentElement.querySelector(s), t = [['h1', 60], ['h3', 70], ['.res', +p.dataset.res || 46]].map(([s, m]) => [q(s), m]).filter(x => x[0]);
+  document.querySelectorAll('.photo:has(.bas)').forEach(p => { const h = p.querySelector('h1'), r = document.querySelector('.res'), haut = () => p.querySelector('.tag, h1').offsetTop + p.querySelector('.bas').offsetTop;
+    while (r && p.offsetHeight < 900 && taille(r) > 46) r.style.fontSize = taille(r) - 1 + 'px';
+    while (haut() < p.offsetHeight * .54 && taille(h) > 62) h.style.fontSize = taille(h) - 1 + 'px';      // le titre laisse plus de la moitié de la photo
+    p.dataset.utile = haut() / p.offsetHeight; });
+  document.querySelectorAll('.photo:not(:has(.bas))').forEach(p => { const q = s => p.parentElement.querySelector(s), t = [['h1', 60], ['h3', 70], ['.res', +p.dataset.res || 46]].map(([s, m]) => [q(s), m]).filter(x => x[0]);
     const i = q('.photo img'), [, , tete, menton] = i.dataset.foyer.split(',').map(v => v / 100);
     const portrait = tete === undefined ? 0 : (menton - tete) * i.naturalHeight * p.offsetWidth / i.naturalWidth + 16;      // un gros plan demande plus de hauteur, pour garder la tête entière
     const mini = Math.max(+p.dataset.mini, Math.min(portrait, 720)); for (let k = 0; k < 80 && p.offsetHeight < mini; k++) t.forEach(([x, m]) => { if (taille(x) > m) x.style.fontSize = taille(x) - 1 + 'px'; }); });
@@ -133,14 +143,16 @@ AJUSTER = """() => { const taille = x => parseFloat(getComputedStyle(x).fontSize
 
 
 def image(*, photo: str = "", foyer: tuple = (50, 40), rubrique: str = "", tag: str = "", suite_tag: str = "", titre_html: str = "", resume_html: str = "", reponse: str = "", apres: str = "",
-          jour: str = "", suivant: bool = False, avancement: float = 0, mini: int = 520, classe: str = "") -> str:
+          jour: str = "", suivant: bool = False, avancement: float = 0, mini: int = 520, classe: str = "", dedans: bool = False) -> str:
     """Une image 1080 x 1350 : la photo bord à bord, le filet noir, l'étiquette, le titre, le texte, puis la date et « Scénario » en bas.
-    La photo prend toute la place que le texte laisse : jamais de vide. `avancement` : la part du carrousel déjà vue, en ocre sur le filet."""
-    haut = f'<div class="photo" data-mini="{mini}"><img src="{photo}" data-foyer="{",".join(map(str, foyer))}"></div>' if photo else ""
-    corps = (etiquette(tag, (f'<span class="tps">{e(rubrique)}</span>' if rubrique else "") + suite_tag) + (f"<h1>{titre_html}</h1>" if titre_html else "") + (f'<p class="rep">{e(reponse)}</p>' if reponse else "")
-             + (f'<div class="res">{resume_html}</div>' if resume_html else "") + apres)
-    return (f'<!doctype html><meta charset="utf-8"><style>{polices()}{BASE}{IMAGE}</style><body class="{classe}{"" if photo else " sans"}">{haut}'
-            f'<div class="fil"><i style="width:{avancement * 100:.1f}%"></i></div><div class="corps">{corps}</div>'
+    `dedans` (les nouvelles) : l'étiquette et le titre sont écrits dans la photo. Elle prend toute la place que le texte laisse : jamais de vide. `avancement` : la part du carrousel déjà vue, en ocre sur le filet."""
+    dedans = dedans and bool(photo and titre_html)
+    tete = etiquette(tag, (f'<span class="tps">{e(rubrique)}</span>' if rubrique else "") + suite_tag) + (f"<h1>{titre_html}</h1>" if titre_html else "")
+    bas = f'<div class="bas">{tete}</div>' if dedans else ""
+    haut = f'<div class="photo" data-mini="{mini}"><img src="{photo}" data-foyer="{",".join(map(str, foyer))}">{bas}</div>' if photo else ""
+    corps = ("" if dedans else tete) + (f'<p class="rep">{e(reponse)}</p>' if reponse else "") + (f'<div class="res">{resume_html}</div>' if resume_html else "") + apres
+    return (f'<!doctype html><meta charset="utf-8"><style>{polices()}{BASE}{IMAGE}{BAS + DEDANS if dedans else ""}</style><body class="{classe}{"" if photo else " sans"}">{haut}'
+            f'<div class="fil"><i style="width:{avancement * 100:.1f}%"></i></div>' + (f'<div class="corps">{corps}</div>' if corps else "") +
             f'{signature(jour, suivant)}</body>')
 
 

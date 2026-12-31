@@ -37,6 +37,7 @@ from urllib.request import Request, urlopen
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from generate_daily_edition import GenerationError, call_openrouter, fetch_source_full_text, strip_markdown_json_fence  # noqa: E402
 import decryptage_publication as publication  # noqa: E402
+import dates_texte  # noqa: E402
 import pedagogie  # noqa: E402
 import redaction_claude  # noqa: E402
 
@@ -228,6 +229,7 @@ def problemes_du_texte(article: dict, faits: list[dict], sources: list[dict]) ->
             for prefixe, qui in re.findall(r"\b(selon|d['’]après) ([^,.;:]{2,40})", x, flags=re.I):
                 if f"{normaliser(prefixe)} {normaliser(qui)}" not in appui:
                     raisons.append(f"attribution « {prefixe} {qui} » absente des faits")
+            raisons += [f"date à corriger, {d.replace(' : ', ', ')}" for d in dates_texte.defauts(x)]
             raisons += [f"supposition « {mot} » absente des faits" for mot in SPECULATION.findall(x) if normaliser(mot) not in appui]
             raisons += [f"citation « {c[:40]} » introuvable dans les sources" for c in re.findall(r"[«\"“]\s*([^«»\"“”]{8,}?)\s*[»\"”]", x)
                         if normaliser(c) not in textes_sources]

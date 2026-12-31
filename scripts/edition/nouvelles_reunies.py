@@ -12,6 +12,7 @@ import os
 import re
 from concurrent.futures import ThreadPoolExecutor
 
+import dates_texte
 import actualite as a
 
 MODELE_SECOURS = "google/gemini-3.7-flash"        # écrit quand le forfait n'est pas disponible (choix du propriétaire, 30 décembre 2026) ; DeepSeek contrôle toujours
@@ -176,7 +177,7 @@ def controler(it: dict, membres: list[dict], ecrit: dict, controle) -> tuple[str
         return None
     justes = {str(x.get("numero")) for x in lignes if isinstance(x, dict) and x.get("juste") is True and (x.get("utile") is not False or str(x.get("numero")) == "1")}
     connus = nombres(articles + " " + titre)
-    sur = [str(n) in justes and nombres(p) <= connus and lisible(p, titre) for n, p in enumerate(phrases, 1)]
+    sur = [str(n) in justes and nombres(p) <= connus and lisible(p, titre) and not dates_texte.defauts(p) for n, p in enumerate(phrases, 1)]
     if not sur[0]:
         resume = ""
     deja, points = [titre, resume or it.get("en_clair") or ""], []

@@ -319,7 +319,7 @@ def vedette(c: dict) -> dict | None:
 def couverture(droite: str, nom: str, premiere: dict | None, bas: str, avancement: float) -> str:
     """La couverture des carrousels du soir et du dimanche : le nom de la rubrique, puis une nouvelle en grand."""
     return charte.image(photo=(premiere or {}).get("photo", ""), foyer=charte.foyer(premiere["photo"], premiere.get("focus")) if premiere else (50, 40), jour=droite, tag=nom,
-                        titre_html=charte.titre(premiere["titre"]) if premiere else "", apres=bas, suivant=True, avancement=avancement)
+                        titre_html=charte.titre(premiere["titre"]) if premiere else "", apres=bas, suivant=True, avancement=avancement, dedans=True)
 
 
 def page_nouvelle(nom: str, t: dict, droite: str, avancement: float, suivant: bool = True) -> str:
@@ -327,7 +327,7 @@ def page_nouvelle(nom: str, t: dict, droite: str, avancement: float, suivant: bo
     n = climat.note_montree(t.get("fiche") or {}, t.get("sens"))
     return charte.image(photo=t["photo"], foyer=charte.foyer(t["photo"], t.get("focus")), jour=droite, tag=etiquette(nom, t),
                         suite_tag="" if n is None else charte.temps(rang_du_temps(n * 10)), titre_html=charte.titre(t["titre"]),
-                        resume_html=charte.titre(charte.resume((t.get("fiche") or {}).get("en_clair") or "")), suivant=suivant, avancement=avancement)
+                        resume_html=charte.titre(charte.resume((t.get("fiche") or {}).get("en_clair") or "")), suivant=suivant, avancement=avancement, dedans=True)
 
 
 def page_semaine(zones: list[dict] | None, droite: str) -> list[str]:

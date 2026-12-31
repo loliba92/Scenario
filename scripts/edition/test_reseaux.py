@@ -895,7 +895,7 @@ class CadrageImageTest(unittest.TestCase):
                 vue.evaluate("document.fonts.ready.then(() => true)")
                 vue.evaluate(g.charte.AJUSTER)
                 sorties.append(vue.evaluate("""() => { const r = s => document.querySelector(s).getBoundingClientRect(), i = r('.photo img'), c = r('.photo'), p = r('.pied');
-                    return {haut: i.top - c.top, bas: i.bottom - c.bottom, gauche: i.left, droite: i.right, hauteur: i.height, cadre: c.height, pied: p.bottom, large: document.documentElement.scrollWidth} }"""))
+                    return {haut: i.top - c.top, bas: i.bottom - c.bottom, gauche: i.left, droite: i.right, hauteur: i.height, cadre: c.height, libre: r('.photo .tag').top - c.top, texte: r('.res').bottom, bas_pied: p.top, pied: p.bottom, large: document.documentElement.scrollWidth} }"""))
             nav.close()
         return sorties
 
@@ -906,7 +906,9 @@ class CadrageImageTest(unittest.TestCase):
             self.assertGreaterEqual(min(m["bas"], m["droite"] - 1080), -0.5)                    # jamais de vide autour de la photo
             self.assertLess(m["haut"] + visage[1] / 100 * m["hauteur"], 0.7 * m["cadre"])      # le visage n'est ni coupé en bas…
             self.assertGreater(m["haut"] + visage[1] / 100 * m["hauteur"], 0.1 * m["cadre"])    # …ni en haut
-            self.assertGreaterEqual(m["cadre"], 490, texte)                                     # un long titre se resserre, la photo garde sa place
+            self.assertGreaterEqual(m["libre"], 490, texte)                                     # un long titre se resserre, la photo garde sa place
+            self.assertLessEqual(m["texte"], m["bas_pied"])
+            self.assertLess(m["haut"] + visage[1] / 100 * m["hauteur"], m["libre"])             # le titre ne passe pas sur le visage
             self.assertLessEqual(m["pied"], 1351)
             self.assertEqual(m["large"], 1080)
 
