@@ -63,7 +63,7 @@ Toute modification visuelle se vérifie à l'écran avant de la livrer, pas seul
 
 ## Le style de Scénario sur les réseaux (30 décembre 2026)
 - « C'est notre stratégie d'avoir un vrai style » : toutes les images et les vidéos suivent `docs/charte-visuelle.md`, et prennent couleurs, polices et éléments dans `scripts/social/charte.py`, seul endroit où le style est écrit. Fond **blanc** (jamais crème ni sombre), grande photo bord à bord sans voile, filet noir qui se remplit d'ocre, étiquette ocre, grand titre resserré ; en bas, la date du jour à gauche et « Scénario » en grand à droite ; ni source ni crédit sur l'image (demande du propriétaire).
-- Le Reel du soir s'ouvre sur la nouvelle la plus forte, dans un téléphone qui s'agrandit ; jamais sur un ciel d'orage. Cinq nouvelles de 7,5 secondes chacune, pour lire sans effort (quatre mesures, 31 décembre 2026 ; à 5,6 secondes c'était trop rapide) : la musique part de son vrai début et chaque grand « boum » tombe sur un changement d'image ; la photo zoome à chaque kick, toujours, mais en douceur : 4 %, 8 % au changement d'image, montée progressive (plus fort et d'un coup, elle scintillait ; `bande_son`, `SCRIPT`, demandes du propriétaire, 30 décembre 2026).
+- Le Reel du soir s'ouvre sur la nouvelle la plus forte, dans un téléphone qui s'agrandit ; jamais sur un ciel d'orage. Quatre nouvelles de 7,5 secondes chacune, pour lire sans effort (quatre mesures, 31 décembre 2026 ; à 5,6 secondes c'était trop rapide) : la musique part de son vrai début et chaque grand « boum » tombe sur un changement d'image ; la photo zoome à chaque kick, toujours, mais en douceur : 4 %, 8 % au changement d'image, montée progressive (plus fort et d'un coup, elle scintillait ; `bande_son`, `SCRIPT`, demandes du propriétaire, 30 décembre 2026).
 - Pied discret (date et « Scénario » en taille moyenne), sous-titre bien lisible : 46 px au moins sur les images, 54 dans la vidéo.
 
 ## Décryptages sur les réseaux (28 décembre 2026)
@@ -74,7 +74,7 @@ Toute modification visuelle se vérifie à l'écran avant de la livrer, pas seul
 - Textes : `scripts/edition/cartes_scenario.py` (Gemini écrit, DeepSeek vérifie chaque phrase ; ce qui est refusé reprend la phrase de l'édition).
 
 ## Météo du soir sur les réseaux (30 décembre 2026)
-- Du lundi au samedi, Instagram et Facebook reçoivent le Reel, à la place du carrousel (demande du propriétaire : les Reels accrochent mieux) ; Threads garde le carrousel. Le Reel prend ses cinq nouvelles dans ce même carrousel (`nouvelles`, 30 décembre 2026), jamais un second choix à part. Le dimanche : le carrousel « On rembobine ».
+- Du lundi au samedi, Instagram et Facebook reçoivent le Reel, à la place du carrousel (demande du propriétaire : les Reels accrochent mieux) ; Threads garde le carrousel. Le Reel prend ses quatre nouvelles dans ce même carrousel (`nouvelles`, 30 décembre 2026), jamais un second choix à part. Le dimanche : le carrousel « On rembobine ».
 
 ## Nouvelles sur les réseaux : une seule règle (29 décembre 2026)
 - « La nouvelle apprend-elle un fait nouveau par rapport à ce que nous avons déjà publié ? » DeepSeek lit les textes et répond (`reseaux.candidates`, `CONSIGNE_NOUVEAU`). Ne plus empiler d'exceptions ni de comparaisons de mots : si le choix est mauvais, corriger cette consigne. Les mots ne servent que de secours, quand le modèle ne répond pas.
