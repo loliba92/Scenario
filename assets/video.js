@@ -13,8 +13,8 @@
     lien = l;
     boite = document.createElement("div");
     boite.className = "chrono"; boite.tabIndex = -1;
-    boite.setAttribute("role", "dialog"); boite.setAttribute("aria-modal", "true"); boite.setAttribute("aria-label", "La vidéo");
-    boite.innerHTML = '<div class="ch-haut"><p><strong>La vidéo</strong> <span class="ch-cpt"></span></p><button type="button" class="ch-l ch-fermer">Fermer</button></div>' +
+    boite.setAttribute("role", "dialog"); boite.setAttribute("aria-modal", "true"); boite.setAttribute("aria-label", "Le synopsis");
+    boite.innerHTML = '<div class="ch-haut"><p><strong>Le synopsis</strong> <span class="ch-cpt"></span></p><button type="button" class="ch-l ch-fermer">Fermer</button></div>' +
       '<div class="ch-barre"></div><div class="vd"><video controls playsinline></video></div><p class="vd-c"></p>';
     boite.querySelector(".ch-cpt").textContent = l.dataset.quand;
     boite.querySelector(".vd-c").textContent = l.dataset.credits ? "Photos\u00a0: " + l.dataset.credits : "";
@@ -27,7 +27,7 @@
     boite.focus({ preventScroll: true });
     var lecture = v.play();
     if (lecture) lecture.catch(function () {});              // refusée par le navigateur : le bouton de lecture reste
-    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "video/ouverte", title: "La vidéo : ouverte", event: true });
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "video/ouverte", title: "Le synopsis : ouvert", event: true });
   }
   document.querySelectorAll(".jeu-video").forEach(function (l) {
     l.addEventListener("click", function (t) { if (t.ctrlKey || t.metaKey || t.shiftKey || boite) return; t.preventDefault(); ouvrir(l); });
