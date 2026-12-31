@@ -98,16 +98,17 @@ jobs:
           git fetch origin main && git reset --hard origin/main
           python3 scripts/edition/decryptage.py --auto || echo "Décryptage : le script s'est arrêté (voir ci-dessus)."
           rm -rf /tmp/dc && mkdir /tmp/dc
-          for f in decryptages assets/decryptage data/decryptages.json data/decryptage.json; do
-            [ -e "$f" ] && cp -r --parents "$f" /tmp/dc/
-          done
+          # Seulement ce qui vient d'être écrit : un article publié sur main pendant ce passage ne doit jamais être effacé (31 décembre 2026).
+          git ls-files -o --exclude-standard decryptages assets/decryptage | xargs -r cp --parents -t /tmp/dc/
+          cp --parents data/decryptage.json /tmp/dc/
+          cp data/decryptages.json /tmp/dc-liste.json || echo "[]" > /tmp/dc-liste.json
           for attempt in 1 2 3; do
             git fetch origin main && git reset --hard origin/main
             cp data/decryptage.json /tmp/dc-main.json
             cp -r /tmp/dc/. .
             # « actif » reste celui de main : un arrêt demandé pendant le passage n'est jamais annulé, et rien n'est alors publié.
             python3 -c "import json;n=json.load(open('data/decryptage.json'));n['actif']=json.load(open('/tmp/dc-main.json')).get('actif',False);json.dump(n,open('data/decryptage.json','w'),ensure_ascii=False,indent=1);print(file=open('data/decryptage.json','a'));raise SystemExit(0 if n['actif'] else 1)" || break
-            [ -f data/decryptages.json ] && python3 scripts/edition/decryptage_publication.py --plan
+            [ -f data/decryptages.json ] && python3 scripts/edition/decryptage_publication.py --reunir /tmp/dc-liste.json
             git add data/decryptage.json sitemap.xml sitemap-news.xml
             git add decryptages assets/decryptage data/decryptages.json 2>/dev/null || true
             if [ "${{ inputs.mode }}" = "decryptage" ] && ! git diff --cached --quiet -- decryptages; then      # sinon, l'étape suivante refait ces pages

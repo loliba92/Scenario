@@ -232,6 +232,22 @@ class Tableau(unittest.TestCase):
         self.assertNotIn("<b>", t)
 
 
+class Reunir(unittest.TestCase):
+    def test_un_article_publie_entre_temps_reste(self):
+        import json, tempfile
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as d:
+            r = Path(d)
+            (r / "data").mkdir(), (r / "decryptages").mkdir()
+            a, b, c = ({"chemin": f"decryptages/{n}.html", "publie_le": f"2026-12-31T{h}:00:00+00:00"} for n, h in (("a", 12), ("b", 11), ("c", 10)))
+            (r / "data" / "decryptages.json").write_text(json.dumps([a]), encoding="utf-8")
+            for x in (a, b):
+                (r / x["chemin"]).write_text("x", encoding="utf-8")
+            with mock.patch.object(p, "page_liste", return_value=""), mock.patch.object(p, "inscrire_dans_les_plans"):
+                self.assertEqual(p.reunir([b, c], r), 1)                    # c n'a pas de page : retiré entre-temps, il ne revient pas
+            self.assertEqual([x["chemin"] for x in p.index(r)], [b["chemin"], a["chemin"]])
+
+
 class PlaceSelonImportance(unittest.TestCase):
     def test_rang(self):
         d = {"sujet": "x", "sujet_titre": "", "jour": "2026-12-28", "liens": ["u"]}
