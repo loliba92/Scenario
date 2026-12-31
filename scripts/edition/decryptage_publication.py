@@ -270,6 +270,21 @@ def publier(fiche: dict, sujet: dict, racine: Path = RACINE, photo=chercher_phot
     return entree
 
 
+def reunir(liste: list[dict], racine: Path = RACINE) -> int:
+    """Ajoute à la liste en place les articles de `liste` qu'elle n'a pas et dont la page est là, puis refait la page « Décryptages » et les plans."""
+    en_place = index(racine)
+    connus = {d["chemin"] for d in en_place}
+    neufs = [d for d in liste if d["chemin"] not in connus and (racine / d["chemin"]).exists()]
+    if neufs:
+        tout = sorted(en_place + neufs, key=lambda d: d["publie_le"])
+        (racine / "data" / "decryptages.json").write_text(json.dumps(tout, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        (racine / "decryptages" / "index.html").write_text(page_liste(tout), encoding="utf-8")
+    inscrire_dans_les_plans(racine)
+    return len(neufs)
+
+
 if __name__ == "__main__":
     if "--plan" in sys.argv:
         inscrire_dans_les_plans()
+    if "--reunir" in sys.argv:
+        print(f"[decryptage] {reunir(json.loads(Path(sys.argv[-1]).read_text(encoding='utf-8')))} article(s) ajouté(s) à la liste")
