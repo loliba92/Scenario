@@ -16,7 +16,7 @@
     boite.setAttribute("role", "dialog"); boite.setAttribute("aria-modal", "true"); boite.setAttribute("aria-label", "La vidéo");
     boite.innerHTML = '<div class="ch-haut"><p><strong>La vidéo</strong> <span class="ch-cpt"></span></p><button type="button" class="ch-l ch-fermer">Fermer</button></div>' +
       '<div class="ch-barre"></div><div class="vd"><video controls playsinline></video></div><p class="vd-c"></p>';
-    boite.querySelector(".ch-cpt").textContent = l.querySelector("small").textContent;
+    boite.querySelector(".ch-cpt").textContent = l.dataset.quand;
     boite.querySelector(".vd-c").textContent = l.dataset.credits ? "Photos\u00a0: " + l.dataset.credits : "";
     var v = boite.querySelector("video");
     v.poster = l.dataset.affiche; v.src = l.getAttribute("href");
