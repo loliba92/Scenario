@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "119be2b353ccad4b6183943f0658f95279cb845c9baabd3170bfaf2a7d469deb"
+    "md_sha256": "17d61daf69ada93b6e444a21cfbcd7143a6e1c5e7b47142629547510f8ffb041"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,94 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-nigeria-le-slogan-tu-triches-t-es-mort-peut-il",
+          "titre": "Nigeria : le slogan 'Tu triches, t'es mort' peut-il provoquer des violences lors des élections de janvier 2027 ?",
+          "question": "Le slogan 'Rig and die' ('Tu triches, t'es mort'), repris par l'opposition nigériane, va-t-il entraîner des violences électorales massives lors des élections générales de janvier 2027, et le scrutin pourra-t-il se tenir dans des conditions acceptables ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "À quelques semaines des élections générales de janvier 2027 au Nigeria, le slogan 'Rig and die' ('Tu triches, t'es mort') est repris par l'opposition pour dissuader la fraude électorale. Il envahit les réseaux sociaux et les meetings, faisant craindre des violences. Le Nigeria a connu des violences électorales par le passé, notamment en 2023.",
+          "rationnel": "La question : Le slogan 'Rig and die' ('Tu triches, t'es mort'), repris par l'opposition nigériane, va-t-il entraîner des violences électorales massives lors des élections générales de janvier 2027, et le scrutin pourra-t-il se tenir dans des conditions acceptables ? L'issue est ouverte car le slogan, qui menace de mort les fraudeurs présumés, est largement relayé sur les réseaux sociaux et dans les meetings, créant un climat de tension. Les élections précédentes au Nigeria ont été marquées par des violences, et la rhétorique de l'opposition pourrait exacerber les affrontements. Pour un lecteur français, l'enjeu est la stabilité du Nigeria, premier producteur de pétrole d'Afrique et partenaire économique de la France.",
+          "angle": null,
+          "a_verifier": "Date exacte des élections générales ; réactions officielles du gouvernement et de la commission électorale ; précédents de violences électorales.",
+          "mots_cles": [
+            "Nigeria",
+            "élections janvier 2027",
+            "Rig and die",
+            "violences électorales",
+            "opposition",
+            "fraude"
+          ],
+          "scenarios": {
+            "favorable": "Les autorités électorales et de sécurité parviennent à contenir les violences, le scrutin se déroule dans le calme malgré le slogan.",
+            "stable": "Des incidents violents localisés se produisent, mais n'empêchent pas la tenue du scrutin et la proclamation des résultats.",
+            "degrade": "Le slogan déclenche des violences généralisées, des bureaux de vote sont attaqués, le scrutin est reporté ou invalidé dans plusieurs régions."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Courrier international — Au Nigeria, le slogan “Tu triches, t’es mort” fait craindre des violences électorales",
+              "url": "https://www.courrierinternational.com/article/politique-au-nigeria-le-slogan-tu-triches-t-es-mort-fait-craindre-des-violences-electorales_298933"
+            },
+            {
+              "titre": "France Culture — 34 morts dans des violences au Mozambique, plus de 30 000 Mahamid chassés du Niger",
+              "url": "https://www.radiofrance.fr/franceculture/podcasts/la-revue-de-presse-internationale/la-revue-de-presse-internationale-emission-du-jeudi-31-decembre-2026-4804183"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-31 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Courrier international, France Culture. Pays : FR. Registre de veille : geopolitique. Score de priorité 66/100 (rang 40). Titre d'origine : « Au Nigeria, le slogan “Tu triches, t’es mort” fait craindre des violences électorales ». Articles de départ : https://www.courrierinternational.com/article/politique-au-nigeria-le-slogan-tu-triches-t-es-mort-fait-craindre-des-violences-electorales_298933 | https://www.radiofrance.fr/franceculture/podcasts/la-revue-de-presse-internationale/la-revue-de-presse-internationale-emission-du-jeudi-31-decembre-2026-4804183. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-31",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-myanmar-organise-des-conferences-de-paix",
+          "titre": "Myanmar organise des conférences de paix régionales : les groupes armés majeurs peuvent-ils rejoindre le processus ?",
+          "question": "Les groupes armés majeurs du Myanmar, qui ont boycotté les conférences régionales de paix de décembre 2026, vont-ils participer à la conférence nationale de paix prévue en février 2027, permettant une avancée vers la fin de la guerre civile ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 31 décembre 2026, le Myanmar a conclu des conférences régionales de paix de trois jours dans neuf États et régions, préparatoires à une conférence nationale de paix prévue début février 2027. Les principaux groupes armés d'opposition, dont le gouvernement d'unité nationale et plusieurs alliances ethniques armées, ont boycotté ces réunions. Un ministre du gouvernement installé par l'armée a suggéré que la conférence de février serait jugée sur les changements concrets sur le terrain.",
+          "rationnel": "La question : les groupes armés majeurs du Myanmar, qui ont boycotté les conférences régionales de paix de décembre 2026, vont-ils participer à la conférence nationale de paix prévue en février 2027, permettant une avancée vers la fin de la guerre civile ? L'issue est ouverte car la junte militaire au pouvoir cherche à légitimer son processus de paix, mais les principales alliances armées (comme le gouvernement d'unité nationale et les groupes ethniques armés) refusent de négocier tant que la junte ne répond pas à leurs conditions (cessez-le-feu, libération des prisonniers politiques). Le scénario favorable verrait un ralliement de certains groupes, le stable un maintien du statu quo avec des pourparlers limités, le dégradé une intensification des combats. Pour un lecteur français, l'enjeu est la stabilité régionale en Asie du Sud-Est et les risques de flux migratoires ou de crise humanitaire.",
+          "angle": null,
+          "a_verifier": "Liste exacte des groupes armés ayant boycotté ; position officielle du gouvernement d'unité nationale ; date précise de la conférence nationale de février 2027.",
+          "mots_cles": [
+            "Myanmar",
+            "conférence de paix février 2027",
+            "groupes armés boycott",
+            "junte militaire",
+            "gouvernement d'unité nationale",
+            "cessez-le-feu"
+          ],
+          "scenarios": {
+            "favorable": "Plusieurs groupes armés majeurs acceptent de participer à la conférence de février 2027, aboutissant à un cessez-le-feu partiel et à des négociations politiques.",
+            "stable": "Les groupes armés maintiennent leur boycott, mais la conférence de février se tient avec des participants mineurs, sans avancée significative sur le terrain.",
+            "degrade": "Le boycott se durcit, les combats s'intensifient dans plusieurs régions, et la conférence de février est reportée ou annulée."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "The Diplomat — Myanmar Concludes Regional Peace Conferences, Major Armed Groups Stay Away",
+              "url": "https://thediplomat.com/2026/12/myanmar-concludes-regional-peace-conferences-major-armed-groups-stay-away/"
+            },
+            {
+              "titre": "Asia Times — Judge Myanmar’s peace offer by what changes on the ground",
+              "url": "https://asiatimes.com/2026/12/judge-myanmars-peace-offer-by-what-changes-on-the-ground/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-31 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Asia Times, The Diplomat. Pays : HK, US. Registre de veille : geopolitique. Score de priorité 68/100 (rang 31). Titre d'origine : « Myanmar Concludes Regional Peace Conferences, Major Armed Groups Stay Away ». Articles de départ : https://thediplomat.com/2026/12/myanmar-concludes-regional-peace-conferences-major-armed-groups-stay-away/ | https://asiatimes.com/2026/12/judge-myanmars-peace-offer-by-what-changes-on-the-ground/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-31",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
@@ -16459,6 +16547,60 @@
         {
           "type": "commentaire",
           "texte": "Faire tourner les sous-thèmes : marchés financiers, monnaies (dollar, or, bitcoin), dette et taux d'intérêt, matières premières (pétrole, énergie), entreprises et secteurs à l'échelle mondiale, inégalités, démographie économique, luxe et consommation… Nouveau registre créé le 12 août (retour utilisateur), scindé de l'ancien slot \"Géopolitique / international — lundi\" qui mélangeait géopolitique dure et économie mondiale — voir la note dans la section Géopolitique — lundi pour la règle de classement des sujets à cheval sur les deux."
+        },
+        {
+          "type": "sujet",
+          "id": "economie-snapchat-va-t-il-imposer-un-temps-d-ecran",
+          "titre": "Snapchat va-t-il imposer un temps d'écran limité aux ados après son accord à 500 millions de dollars ?",
+          "question": "L'accord Snap-Meta sur la sécurité des mineurs va-t-il contraindre toutes les plateformes à limiter le temps d'écran des adolescents d'ici fin 2027 ?",
+          "tag": "Économie & finance",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 30 décembre 2026, Snap Inc. a annoncé un accord avec 39 procureurs américains pour mettre fin à une plainte sur la sécurité des enfants. Snapchat s'engage à imposer une limite quotidienne de 90 minutes aux adolescents, des restrictions nocturnes et un contrôle parental renforcé. Meta avait conclu un accord similaire plus tôt en 2026. Les montants s'élèvent jusqu'à 500 millions de dollars pour Snap.",
+          "rationnel": "La question : L'accord Snap-Meta sur la sécurité des mineurs va-t-il contraindre toutes les plateformes à limiter le temps d'écran des adolescents d'ici fin 2027 ? L'issue est ouverte car Snap et Meta ont accepté des limitations (90 minutes, restrictions nocturnes) sous la pression de 39 procureurs américains, mais TikTok, Google et d'autres résistent encore en justice. L'enjeu pour un lecteur français est que ces précédents américains pourraient inspirer une régulation européenne ou française similaire, affectant l'usage des réseaux sociaux par les jeunes.",
+          "angle": null,
+          "a_verifier": "Vérifier si TikTok et Google ont des procès en cours similaires ; confirmer la date d'entrée en vigueur des mesures Snap ; chercher si l'UE prépare une directive sur le temps d'écran des mineurs.",
+          "mots_cles": [
+            "Snapchat",
+            "Meta",
+            "sécurité enfants",
+            "temps d'écran",
+            "500 millions",
+            "procureurs",
+            "États-Unis",
+            "régulation"
+          ],
+          "scenarios": {
+            "favorable": "D'ici fin 2027, toutes les grandes plateformes (TikTok, YouTube, Instagram) adoptent des limites de temps d'écran obligatoires pour les mineurs, sous la pression des régulateurs américains et européens.",
+            "stable": "Seuls Snap et Meta appliquent des restrictions, tandis que les autres plateformes gagnent leurs procès et maintiennent le statu quo, créant un déséquilibre concurrentiel.",
+            "degrade": "Les accords Snap et Meta sont contestés en appel et annulés, aucun cadre légal contraignant n'émerge, et le temps d'écran des adolescents continue d'augmenter sans limite."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Axios — Snap joins Meta in striking historic social media settlement over child safety",
+              "url": "https://www.axios.com/2026/12/30/snap-meta-social-media-settlement"
+            },
+            {
+              "titre": "Daily Maverick (Afrique du Sud) — SOCIAL MEDIA: Snap to pay up to $500m, overhaul Snapchat in US teen safety harm settlement",
+              "url": "https://www.dailymaverick.co.za/article/2026-12-30-snap-to-pay-up-to-500m-overhaul-snapchat-in-us-teen-safety-harm-settlement/"
+            },
+            {
+              "titre": "BBC World — Snapchat owner agrees to pay up to $500m in US child safety settlement",
+              "url": "https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo?at_medium=RSS&at_campaign=rss"
+            },
+            {
+              "titre": "BBC — Snapchat owner agrees to pay up to $500m in US child safety settlement",
+              "url": "https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo?at_medium=RSS&at_campaign=rss"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-31 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : Axios, BBC, Daily Maverick, RTE, The Verge. Pays : GB, IE, US, ZA. Registre de veille : economie. Score de priorité 73/100 (rang 19). Titre d'origine : « Snap joins Meta in striking historic social media settlement over child safety ». Articles de départ : https://www.axios.com/2026/12/30/snap-meta-social-media-settlement | https://www.dailymaverick.co.za/article/2026-12-30-snap-to-pay-up-to-500m-overhaul-snapchat-in-us-teen-safety-harm-settlement/ | https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo?at_medium=RSS&at_campaign=rss | https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo?at_medium=RSS&at_campaign=rss. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-31",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
