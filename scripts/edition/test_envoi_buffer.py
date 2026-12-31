@@ -1,5 +1,6 @@
 import datetime as dt
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -249,6 +250,24 @@ class EnvoiTest(unittest.TestCase):
             b.envoyer_reel(etat, Path(d), "00:00", faux, soir, attente=0)          # heure passée : tout repart au plus tôt, Threads compris
             self.assertEqual([r for r, _ in faux.partis[4:]], ["threads", "facebook", "instagram"])
             self.assertEqual(etat["envois"]["reel-fetes"]["quand"], "2026-12-24T17:30:00Z")
+
+    def test_le_film_se_confie_la_veille_une_seule_fois(self):
+        samedi = b.dt.datetime(2027, 1, 2, 13, 0, tzinfo=b.PARIS)
+        self.assertTrue(b.film_a_faire({}, samedi))
+        self.assertFalse(b.film_a_faire({"envois": {"reel-film-2027-01-03": {}}}, samedi))
+        self.assertFalse(b.film_a_faire({}, samedi.replace(hour=18)))
+        self.assertFalse(b.film_a_faire({}, samedi + b.dt.timedelta(days=1)))
+
+        class Faux:
+            partis = []
+            def canaux(self): return "o", {"threads": "t"}
+            def envoyer_fichier(self, org, f): return "v"
+            def programmer(self, canal, reseau, texte, ids, quand, reel=False): self.partis.append(quand); return "i"
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "reel.mp4").write_bytes(b"x")
+            (Path(d) / "reel.json").write_text(json.dumps({"id": "film-2027-01-03", "jour": "2027-01-03", "texte": "T", "reseaux": ["threads"]}), encoding="utf-8")
+            self.assertEqual(b.envoyer_reel({}, Path(d), "15:00", Faux(), samedi, attente=0), 0)
+            self.assertEqual(Faux.partis, ["2027-01-03T14:00:00Z"])
 
     def test_suivi_des_publications(self):
         maintenant = b.dt.datetime(2026, 12, 24, 16, 0, tzinfo=b.dt.timezone.utc)

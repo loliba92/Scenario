@@ -1,47 +1,223 @@
 #!/usr/bin/env python3
-"""Un film pour les réseaux, façon générique de cinéma (propriétaire, 31 décembre 2026) : « Scénario présente », des images entre deux bandes noires
-qui s'ouvrent sur le grand thème de la musique, un plan par mesure, deux mots par idée, puis la page présentée et le slogan. Aucun point à la fin des titres.
+"""« La semaine en huit verbes » : le film du dimanche, façon générique de cinéma (propriétaire, 31 décembre 2026).
+Chaque belle nouvelle de Monde & Culture devient un verbe, sur sa vraie photo, avec une légende d'une phrase.
 
-Usage : python3 scripts/social/film.py assets/social/films/<film>.json <dossier de sortie>    → film.mp4, planche.jpg
-La fiche dit tout : musique (son thème et la durée d'une mesure, en secondes), mots, titre, plans (vidéos verticales libres de Pexels ; « mesure » :
-le moment, compté depuis le thème). Le film se montre toujours au propriétaire avant d'être publié (« reel-meteo.yml », entrée « dossier »)."""
+Il part sans validation à la main, à condition de passer tous les contrôles (son accord du même jour) :
+  1. la légende : comparée aux faits de la nouvelle par un second modèle ; ni drame, ni polémique, ni date fausse ;
+  2. la photo : celle d'un article de la nouvelle, jugée dans le cadre exact du film (nette, sans texte ni logo, tête entière, en accord) ;
+  3. le film fini : chaque écran est regardé une dernière fois, puis la durée et le son sont mesurés.
+Un sujet refusé laisse sa place au suivant. À moins de cinq sujets, il n'y a pas de film : le programme s'arrête et l'alerte paraît sur le tableau de bord.
+
+Usage : python3 scripts/social/film.py <dossier de sortie> [--fiche fiche.json]    → reel.mp4, reel.json, fiche.json, planche.jpg
+« --fiche » refait le film depuis la fiche corrigée à la main, dans le même dossier (ses photos sont à côté). Décors et musiques (domaine public) : assets/social/films/decor.json."""
+import argparse
+import datetime as dt
 import json
+import os
+import re
 import subprocess
 import sys
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import cv2
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "scripts" / "social"), str(ROOT / "scripts" / "edition")]
 import charte  # noqa: E402
 from _chromium import chromium_launch_kwargs  # noqa: E402
 
-L, H, FPS, FONDU = 1080, 1920, 30, .3
+FILMS = ROOT / "assets" / "social" / "films"
+L, H, FPS, PHOTO = 1080, 1920, 30, 1090          # la photo occupe le haut de l'écran, sur PHOTO pixels
+MINIMUM, MAXIMUM, LEGENDE_MAX = 5, 8, 75
+NOMBRES = {5: "cinq", 6: "six", 7: "sept", 8: "huit"}
+VERBE = re.compile(r"(?:S[’']|Se )?[A-ZÀ-Ý]?[a-zà-ÿœ]*(?:er|ir|re)$")
 STYLE = """*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;background:transparent;color:#fff;font-family:Archivo}
-.c{position:absolute;left:0;right:0;top:1270px;text-align:center;font-weight:700;font-stretch:88%;font-size:110px;line-height:1.06;white-space:nowrap;letter-spacing:-.01em;text-shadow:0 2px 30px rgba(0,0,0,.65),0 0 4px rgba(0,0,0,.35);padding:0 70px}
-.six{font-size:88px}.mid{top:0;height:1920px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-shadow:0 2px 40px rgba(0,0,0,.6)}
+.mid{position:absolute;inset:0;padding:0 70px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-shadow:0 2px 40px rgba(0,0,0,.6)}
 .logo{font-family:Fraunces;font-weight:700;font-size:176px;letter-spacing:.01em;line-height:1}.logo em{font-style:normal;color:#e0a040}
-i{display:block;width:150px;height:3px;background:#C27C1D;margin:44px 0 40px}
-.pres{font-weight:400;font-stretch:112%;font-size:60px;letter-spacing:.4em;padding-left:.4em}
-.bas{top:auto;bottom:330px;text-align:left;padding:0 80px}.tag{display:inline-block;background:#C27C1D;color:#fff;font-size:42px;font-weight:700;padding:12px 22px 13px;letter-spacing:0;text-shadow:none}
-h1{font-size:196px;line-height:.92;font-weight:800;font-stretch:78%;letter-spacing:-.02em;margin:30px 0 34px}.bas p{font-size:54px;font-weight:500;line-height:1.28;letter-spacing:0;font-stretch:96%}
-.s1{font-size:82px;font-weight:700;letter-spacing:-.01em}.s2{font-size:82px;font-weight:500;margin-top:26px;line-height:1.12}.adr{font-size:44px;font-weight:500;letter-spacing:.02em;margin-top:34px}"""
+i{display:block;width:150px;height:3px;background:#C27C1D;margin:44px 0 40px}.pres{font-stretch:112%;font-size:60px;letter-spacing:.4em;padding-left:.4em}
+.s1{font-size:82px;font-weight:700;font-stretch:88%}.s2{font-size:82px;font-weight:500;font-stretch:88%;margin-top:26px;line-height:1.12}.adr{font-size:44px;font-weight:500;margin-top:34px}
+.titre{position:absolute;left:0;right:0;top:1440px;text-align:center;font-weight:700;font-stretch:84%;font-size:86px;line-height:1.1}.titre small{display:block;font-size:50px;color:#e0a040;margin-bottom:18px}
+.v{position:absolute;left:72px;right:72px;top:1160px}.v small{display:block;font-size:46px;font-weight:700;color:#e0a040}
+.v b{display:block;width:max-content;font-size:190px;font-weight:800;font-stretch:78%;letter-spacing:-.02em;line-height:.98;margin:10px 0 26px}.v p{font-size:59px;font-weight:500;line-height:1.24;text-wrap:balance}"""
 LOGO = '<strong class="logo">Scéna<em>rio</em></strong>'
 
+CONSIGNE = """Tu écris le film du dimanche d'un site d'actualité français : la semaine culturelle du monde, racontée en verbes. Chaque nouvelle devient un verbe, écrit en très grand sur sa photo, avec une légende dessous.
 
-def cartons(f: dict) -> dict[str, str]:
-    """Le texte de chaque écran, posé ensuite sur les images."""
-    bloc = lambda contenu, classe="": f'<div class="c {classe}">{contenu}</div>'
-    return {"ouv": bloc(LOGO + '<i></i><span class="pres">présente</span>', "mid"), **{f"mot{n}": bloc(m) for n, m in enumerate(f["mots"])},
-            "phrase": bloc(f["phrase"], "six"),
-            "page": bloc(f'<b class="tag">{f["etiquette"]}</b><h1>{f["titre"]}</h1><p>{f["explication"]}</p>', "bas"),
-            "fin": bloc(f'<p class="s1">Rien n’est écrit à l’avance</p><p class="s2">La suite, c’est à vous<br>de l’écrire</p><i></i>{LOGO}<span class="adr">lesscenarios.fr</span>', "mid")}
+Choisis dans la liste les douze plus belles nouvelles au plus, de la plus belle à la moins belle, puis pour chacune écris :
+- `verbe` : un seul verbe à l'infinitif, simple et humain, que tout le monde emploie (Réparer, Transmettre, Chanter, Croire, Partager, Accueillir…, jamais « Introniser »), qui dit ce que des gens font vraiment dans cette nouvelle. Jamais deux fois le même, jamais un verbe vague (Être, Faire, Découvrir) ;
+- `lieu` : le pays, sans sigle, ou « Monde » ;
+- `legende` : une phrase complète de 75 caractères au plus, au présent, comprise par un enfant de douze ans, qui dit le fait précis : qui, quoi, où. Un nom peu connu est expliqué en deux mots (« la peintre Marie Laurencin »). Pas de point à la fin. Rien qui ne soit écrit dans la nouvelle. Un chiffre dit toujours sa référence (« la meilleure année depuis 2019 »), sinon il ne s'écrit pas. Ni « hier » ni « demain » ni jour de la semaine : le film paraît dimanche.
+
+Le film est positif et poétique. Écarte : mort et disparition, guerre en cours, crime, accident, procès, politique partisane, polémique, sujet triste, sondage, publicité. Une réparation après un drame est la bienvenue. Écarte aussi ce qui ne se voit pas sur une photo, et ne garde qu'une nouvelle par affaire. Varie les pays et les domaines. S'il y en a moins de douze qui conviennent, donnes-en moins.
+
+Réponds par un JSON : {"items": [{"id": "...", "verbe": "...", "lieu": "...", "legende": "..."}]}
+
+"""
+VERIFICATION = """Tu contrôles les légendes d'un film diffusé sans autre relecture. Compare chacune aux FAITS de sa nouvelle. `ok` est vrai seulement si :
+- tout ce que dit la légende est écrit dans les faits, sans exagération ni raccourci qui change le sens (« va rouvrir » n'est pas « a rouvert ») ; le lieu est le bon ;
+- le verbe correspond vraiment à ce qui se passe ;
+- un chiffre qui mesure un succès ou une hausse dit sa référence (« la meilleure année depuis 2019 ») ;
+- la nouvelle n'est ni un décès, ni un drame, ni une polémique, ni un parti pris ;
+- un lecteur qui ne connaît rien au sujet comprend la phrase, écrite en bon français.
+Sinon `ok` est faux et `pourquoi` dit la faute en une phrase. Réponds par un JSON : {"items": [{"id": "...", "ok": true, "pourquoi": ""}]}
+
+"""
+PLANCHE = """Ces photos numérotées pourraient illustrer cette nouvelle dans un film très soigné : « {legende} » ({lieu}). Elles sont montrées dans le cadre exact du film.
+Laquelle est la plus belle et la plus juste ? Elle doit montrer le sujet lui-même (la personne, le lieu, l'œuvre, la tradition dont on parle), être nette et bien éclairée, sans tête ni sujet coupé, sans titre, bandeau, logo de média ni bande floutée ou brouillée ajoutés, sans violence. Un corps qui dépasse un peu du cadre ne gêne pas si la tête est entière.
+Une image d'illustration vague, un objet sans rapport, un studio de radio ou un simple portrait de journaliste ne conviennent pas. Si aucune ne convient, réponds 0.
+Réponds uniquement en JSON : {{"vu": "ce que montre chacune, en quelques mots", "numero": 0}}."""
+ECRAN = """Voici un écran d'un film soigné, tel que le public le verra : une photo en haut, un verbe et une légende sur fond noir en bas. Cherche seulement un vrai défaut :
+tête ou sujet principal coupé, photo floue ou très sombre, texte, logo de média ou bande floutée ajoutés sur la photo, photo sans rapport avec la légende, texte coupé ou illisible, image choquante.
+Réponds uniquement en JSON : {"vu": "...", "defaut": "le défaut en une phrase, ou vide"}."""
 
 
+# ---------------------------------------------------------------- les sujets
+def candidates(donnees: dict, jour: dt.date) -> list[dict]:
+    """Les nouvelles de Monde & Culture des sept derniers jours et nos décryptages de culture ; jamais une disparition."""
+    import culture
+    etat = culture.lire()
+    liste = [it for it in culture.a_regarder(donnees) if etat[it["id"]].get("theme") != "Disparition" and not culture.DISPARITION.search(it["titre_fr"])
+             and it.get("date") and (jour - dt.date.fromisoformat(it["date"])).days <= 7]
+    sujets = [{"id": it["id"], "faits": f'{it["titre_fr"]}. {it["en_clair"]} ' + " ".join(x[:300] for x in (it.get("extraits") or [])[:3]), "fiche": it} for it in liste]
+    return sujets + [{"id": d["nom"], "faits": f'{d["titre"]}. {d["chapeau"]}', "photo": d["image"], "credit": d["credit"]} for d in culture.decryptages(donnees) if d["domaine"] in ("Culture", "culture-divertissement")]
+
+
+def defaut(x: dict, jour: dt.date, pris: set) -> str:
+    """Ce qu'un programme peut vérifier seul, sans modèle."""
+    import dates_texte
+    if not VERBE.match(x["verbe"]) or len(x["verbe"]) > 13:
+        return "le verbe doit être un seul infinitif, de 13 lettres au plus"
+    if x["verbe"].lower() in pris:
+        return "ce verbe est déjà pris"
+    if not 20 <= len(x["legende"]) <= LEGENDE_MAX:
+        return f"la légende compte {len(x['legende'])} caractères ; il en faut 75 au plus"
+    if not x["lieu"] or len(x["lieu"]) > 34:
+        return "le lieu manque ou est trop long"
+    return " ".join(dates_texte.defauts(x["legende"], jour))
+
+
+def ecrire(sujets: list[dict], jour: dt.date, appel, controle) -> list[dict]:
+    """Verbes et légendes, écrits par l'un, contrôlés par l'autre ; une seule réécriture, puis ce qui est refusé est retiré."""
+    import dates_texte
+    from actualite import elements_reponse
+    par_id = {s["id"]: s for s in sujets}
+    parution = f"Le film paraît le {dates_texte.en_clair(jour)} : juge le présent et le futur à cette date.\n\n"
+    bons, pris, texte = [], set(), "NOUVELLES :\n" + "\n".join(f'- id : {s["id"]}\n  {s["faits"]}' for s in sujets)
+    ordre: list[str] = []
+    for _ in range(2):
+        propres, refus = [], {}
+        for e in elements_reponse(appel(CONSIGNE + parution + texte)):
+            x = {k: " ".join(str(e.get(k) or "").split()) for k in ("id", "verbe", "lieu", "legende")}
+            x["legende"], x["verbe"] = x["legende"].rstrip(" ."), x["verbe"][:1].upper() + x["verbe"][1:]
+            if x["id"] not in par_id or x["id"] in {b["id"] for b in bons + propres}:
+                continue
+            ordre += [x["id"]] if x["id"] not in ordre else []
+            if souci := defaut(x, jour, pris):
+                refus[x["id"]] = (x, souci)
+            else:
+                pris.add(x["verbe"].lower())
+                propres.append(x)
+        if propres:
+            avis = {str(e.get("id")): e for e in elements_reponse(controle(VERIFICATION + parution + "\n".join(
+                f'- id : {x["id"]}\n  écran : {x["lieu"]} / {x["verbe"]} / {x["legende"]}\n  FAITS : {par_id[x["id"]]["faits"]}' for x in propres)))}
+            for x in propres:
+                if avis.get(x["id"], {}).get("ok") is True:          # sans réponse claire, la légende est refusée
+                    bons.append(x)
+                else:
+                    pris.discard(x["verbe"].lower())
+                    refus[x["id"]] = (x, str(avis.get(x["id"], {}).get("pourquoi") or "non vérifiée")[:200])
+        for x, souci in refus.values():
+            print(f"[film] légende refusée : {x['verbe']} — {x['legende']} : {souci}")
+        if not refus:
+            break
+        texte = (f"Réécris seulement ces nouvelles, en corrigeant la faute signalée ; si c'est impossible, ne la rends pas. Verbes déjà pris : {', '.join(sorted(pris)) or 'aucun'}.\n"
+                 + "\n".join(f'- id : {i}\n  {par_id[i]["faits"]}\n  REFUSÉ : {x["verbe"]} / {x["legende"]}\n  FAUTE : {souci}' for i, (x, souci) in refus.items()))
+    return [par_id[x["id"]] | x for x in sorted(bons, key=lambda x: ordre.index(x["id"]))]
+
+
+# ---------------------------------------------------------------- les photos
+def cadrer(im: np.ndarray, point: list, u: float) -> np.ndarray:
+    """La photo dans le cadre du film, à l'avancement u (0 à 1) : un lent mouvement autour du sujet, et un zoom très doux."""
+    h, l = im.shape[:2]
+    k = max(PHOTO / h, L / l) * (1.03 + .07 * u)
+    x = point[0] / 100 * l * k - L / 2 + (u - .5) * 200
+    y = point[1] / 100 * h * k - PHOTO * .42
+    x, y = min(max(x, 0), l * k - L), min(max(y, 0), h * k - PHOTO)
+    return cv2.warpAffine(im, np.float32([[k, 0, -x], [0, k, -y]]), (L, PHOTO), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+
+
+def photos_de(sujet: dict, dossier: Path) -> list[tuple[Path, str]]:
+    """Les photos des articles de la nouvelle, en grand, sans doublon : (fichier, journal)."""
+    if sujet.get("photo"):
+        return [(ROOT / sujet["photo"], sujet["credit"])]
+    import press_images
+    import reseaux
+    it, trouvees, vues = sujet["fiche"], [], []
+    adresses = [(it.get("image"), it.get("image_source"))]
+    for lien in [l for l in reseaux.liens_par_proximite(it) if not reseaux.est_revue_de_presse(l)][:4]:
+        try:
+            adresses.append((press_images.fetch_og_image(lien["url"], timeout=8), lien.get("source")))
+        except Exception:  # noqa: BLE001 — un article qui ne répond pas n'arrête rien
+            continue
+    for n, (url, source) in enumerate(adresses):
+        fichier = dossier / f"{re.sub(r'[^a-z0-9]', '', sujet['id'].lower())[:40]}-{n}.photo"
+        url = str(ROOT / url).replace(str(ROOT), "https://lesscenarios.fr") if url and not url.startswith("http") else url
+        if not url or not reseaux.telecharger_photo(reseaux.photo_grande(url), fichier):
+            continue
+        try:
+            with Image.open(fichier) as im:
+                petite = np.asarray(im.convert("L").resize((16, 16))).astype(int)
+                assez = max(PHOTO / im.height, L / im.width) <= 2.2          # au-delà, l'agrandissement se voit
+        except Exception:  # noqa: BLE001
+            continue
+        if assez and not reseaux.floue(fichier) and all(np.abs(petite - v).mean() > 9 for v in vues):
+            vues.append(petite)
+            trouvees.append((fichier, source or ""))
+    return trouvees[:4]
+
+
+def choisir_photo(sujet: dict, dossier: Path) -> dict | None:
+    """La plus belle photo juste, choisie par le modèle qui la voit dans le cadre du film ; None si aucune ne convient ou s'il ne répond pas."""
+    import point_focal
+    options = []
+    for fichier, source in photos_de(sujet, dossier):
+        point = point_focal.calculer(str(fichier), os.environ.get("OPENROUTER_API_KEY"), lire=lambda f: Path(f).read_bytes()) or [50, 42]
+        options.append((fichier, source, point[:2], cadrer(np.asarray(Image.open(fichier).convert("RGB")), point, .5)))
+    if not options:
+        return None
+    planche = Image.new("RGB", (len(options) * 560 - 20, 600))
+    for n, (*_, vue) in enumerate(options):
+        planche.paste(Image.fromarray(vue).resize((540, 545)), (n * 560, 55))
+        ImageDraw.Draw(planche).text((n * 560 + 8, 6), str(n + 1), fill="white", font_size=40)
+    feuille = dossier / f"choix-{options[0][0].stem}.jpg"
+    planche.save(feuille, quality=88)
+    rep = point_focal._interroger(feuille, PLANCHE.format(**{k: sujet[k] for k in ("legende", "lieu")}), None) or {}
+    n = rep.get("numero")
+    if not isinstance(n, int) or not 1 <= n <= len(options):
+        print(f"[film] {sujet['verbe']} : aucune photo ne convient ({str(rep.get('vu') or 'sans réponse')[:160]})")
+        return None
+    gardee = dossier.parent / "photos" / (options[n - 1][0].stem + ".jpg")          # à côté de la fiche, pour pouvoir refaire le film
+    Image.open(options[n - 1][0]).convert("RGB").save(gardee, quality=95)
+    return {k: sujet[k] for k in ("id", "verbe", "lieu", "legende")} | {"photo": f"photos/{gardee.name}", "credit": options[n - 1][1], "point": options[n - 1][2]}
+
+
+def preparer(sortie: Path, jour: dt.date) -> dict:
+    import actualite as a
+    import redaction_claude
+    cle = os.environ["OPENROUTER_API_KEY"]
+    sujets = candidates(json.loads((ROOT / "data" / "actualite.json").read_text(encoding="utf-8")), jour)
+    ecrits = ecrire(sujets, jour, redaction_claude.pour_titres(a._appel_modele(a.MODELE_TITRES, cle), quoi="film"), a._appel_modele(a.MODELE_TITRES, cle))
+    with ThreadPoolExecutor(4) as fils:
+        choisis = [x for x in fils.map(lambda s: choisir_photo(s, sortie / "travail"), ecrits) if x]
+    print(f"[film] {len(sujets)} nouvelles, {len(ecrits)} légendes sûres, {len(choisis)} belles photos")
+    return {"jour": jour.isoformat(), "sujets": choisis}
+
+
+# ---------------------------------------------------------------- le montage
 def photographier(textes: dict, dossier: Path) -> dict:
     from playwright.sync_api import sync_playwright
     images = {}
@@ -50,12 +226,12 @@ def photographier(textes: dict, dossier: Path) -> dict:
         vue = nav.new_page(viewport={"width": L, "height": H})
         for nom, contenu in textes.items():
             vue.set_content(f"<style>{charte.polices()}{STYLE}</style>{contenu}")
-            vue.evaluate("document.fonts.ready.then(()=>true)")
+            vue.evaluate("document.fonts.ready.then(()=>{const b=document.querySelector('.v b');if(b&&b.offsetWidth>930)b.style.fontSize=190*930/b.offsetWidth+'px'})")
             vue.screenshot(path=str(dossier / f"{nom}.png"), omit_background=True)
             k = np.asarray(Image.open(dossier / f"{nom}.png").convert("RGBA")).astype(np.uint16)
             lignes, colonnes = np.where(k[..., 3].any(1))[0], np.where(k[..., 3].any(0))[0]
-            if colonnes[0] < 20 or colonnes[-1] > L - 20:
-                raise SystemExit(f"Texte trop large pour l'écran : {nom}")
+            if colonnes[0] < 20 or colonnes[-1] > L - 20 or nom != "fin" and lignes[-1] > H - 200:
+                raise SystemExit(f"Texte trop grand pour l'écran : {nom}")
             y0, y1 = lignes[0], lignes[-1] + 1
             images[nom] = (y0, y1, k[y0:y1, :, :3], k[y0:y1, :, 3:])
         nav.close()
@@ -70,64 +246,70 @@ def telecharger(adresse: str, dossier: Path) -> Path:
     return fichier
 
 
-def main(fiche: Path, sortie: Path) -> int:
-    f = json.loads(fiche.read_text(encoding="utf-8"))
-    travail = sortie / "travail"
-    travail.mkdir(parents=True, exist_ok=True)
-    mesure = lambda n: f["theme"] + n * f["mesure"]
-    with ThreadPoolExecutor(6) as fils:
-        videos = list(fils.map(lambda p: telecharger(p["video"], travail), f["plans"]))
-    debuts = [p["seconde"] if "seconde" in p else mesure(p["mesure"]) for p in f["plans"]]
-    m = 2 * len(f["mots"])                        # deux mesures par mot, quatre pour la phrase, quatre pour la page
-    fin = mesure(m + 8) + 7
-    textes = [("ouv", .5, 3.6, .7)] + [(f"mot{n}", mesure(2 * n) + (.1 if n else .35), mesure(2 * n + 2) - .15, .3) for n in range(len(f["mots"]))]
-    textes += [("phrase", mesure(m) + .1, mesure(m + 4) - .2, .4), ("page", mesure(m + 4) + .35, mesure(m + 8) - .2, .5), ("fin", mesure(m + 8) + .3, fin - .5, .8)]
-    images = photographier(cartons(f), travail)
-    plans = [(v, p, int(t * FPS), int((debuts[i + 1] + FONDU if i + 1 < len(debuts) else fin) * FPS)) for i, (v, p, t) in enumerate(zip(videos, f["plans"], debuts))]
-    voile = (np.clip(1 - np.abs(np.arange(H) - 1330) / 520, 0, 1) ** 1.2 * .42)[:, None, None].astype(np.float32)      # derrière les mots seulement
-    doux = lambda x: max(0, min(1, x)) ** 2 * (3 - 2 * max(0, min(1, x)))
+def doux(x: float) -> float:
+    x = max(0, min(1, x))
+    return x * x * (3 - 2 * x)
 
-    def ouvrir(video, p, n):
-        lent = "minterpolate=fps=30:mi_mode=blend," if p["vitesse"] < .5 else ""
-        filtre = (f"setpts=(PTS-STARTPTS)/{p['vitesse']},{lent}fps={FPS},scale={L}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={L}:{H},"
-                  "eq=contrast=1.05:saturation=1.06,vignette=PI/5.5")
-        return subprocess.Popen(["ffmpeg", "-v", "0", "-ss", str(p["debut"]), "-i", str(video), "-an", "-vf", filtre, "-frames:v", str(n + 3), "-pix_fmt", "rgb24",
-                                 "-f", "rawvideo", "-"], stdout=subprocess.PIPE, bufsize=L * H * 3)
 
-    film = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{L}x{H}", "-r", str(FPS), "-i", "-",
-                             "-i", str(fiche.parent / f["musique"]), "-t", str(fin), "-af",
-                             "afade=t=in:d=0.8,acompressor=threshold=-26dB:ratio=2:attack=80:release=900:makeup=4,loudnorm=I=-15:TP=-1.5:LRA=14,"
-                             f"afade=t=out:st={fin - 3.2}:d=3.2", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
-                             "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(sortie / "film.mp4")], stdin=subprocess.PIPE)
-    lecteurs, derniere = {}, {}
-    for n in range(int(fin * FPS)):
-        t, im = n / FPS, np.zeros((H, L, 3), np.uint8)
-        for i, (video, p, a, z) in enumerate(plans):
-            if not a <= n < z:
-                if n >= z and i in lecteurs:
-                    lecteurs.pop(i).kill()
-                continue
-            if i not in lecteurs:
-                lecteurs[i] = ouvrir(video, p, z - a)
-            brut = lecteurs[i].stdout.read(L * H * 3)
-            if len(brut) == L * H * 3:
-                derniere[i] = np.frombuffer(brut, np.uint8).reshape(H, L, 3)
-            elif i not in derniere:
-                raise SystemExit(f"Plan illisible : {video.name}")
-            elif n % 15 == 0:
-                print(f"Plan trop court : {video.name}, à {t:.1f} s")
-            part = doux((n - a) / ((FONDU if i else 1.1) * FPS))
-            im = derniere[i].copy() if part >= 1 else (im * (1 - part) + derniere[i] * part).astype(np.uint8)
-        bande = int(560 * (1 - doux((t - f["theme"] + .25) / 1.5)))      # les bandes noires s'ouvrent sur le thème
-        if bande:
-            im[:bande] = 0
-            im[H - bande:] = 0
-        for nom, a, z, fondu in textes:
+def monter(fiche: dict, sortie: Path) -> list[float]:
+    """Fabrique reel.mp4 et renvoie le milieu de chaque verbe, en secondes. Un verbe par phrase musicale."""
+    from typo_fr import fr
+    travail, sujets = sortie / "travail", fiche["sujets"]
+    decor, semaine = json.loads((FILMS / "decor.json").read_text(encoding="utf-8")), dt.date.fromisoformat(fiche["jour"]).toordinal() // 7
+    tour = lambda liste: liste[semaine % len(liste)]
+    musique, n = tour(decor["musiques"]), len(sujets)
+    coupes = musique["coupes"][:n + 1]
+    fin = coupes[-1] + 7
+    fiche["musique"] = musique["credit"]
+    textes = {"ouv": f'<div class="mid">{LOGO}<i></i><span class="pres">présente</span></div>',
+              "titre": f'<div class="titre"><small>Monde &amp; Culture</small>La semaine<br>en {NOMBRES[n]} verbes</div>',
+              "fin": f'<div class="mid"><p class="s1">Rien n’est écrit à l’avance</p><p class="s2">La suite, c’est à vous<br>de l’écrire</p><i></i>{LOGO}<span class="adr">lesscenarios.fr</span></div>'}
+    ech = lambda s: fr(s).replace("&", "&amp;").replace("<", "&lt;")
+    textes |= {f"v{i}": f'<div class="v"><small>{ech(s["lieu"])}</small><b>{ech(s["verbe"])}</b><p>{ech(s["legende"])}</p></div>' for i, s in enumerate(sujets)}
+    images = photographier(textes, travail)
+    moments = [("ouv", .4, 3.4, .7), ("titre", 4.2, coupes[0] - .3, .6)] + [(f"v{i}", coupes[i] + .12, coupes[i + 1] - .12, .3) for i in range(n)] + [("fin", coupes[-1] + .3, fin - .5, .8)]
+    photos = [np.asarray(Image.open(sortie / s["photo"]).convert("RGB")) for s in sujets]
+    clips = [[tour(decor["debut"]), 3.5, 6.6], [tour(decor["titre"]), 6.3, coupes[0] + .3], [tour(decor["fin"]), coupes[-1] - .3, fin]]
+    with ThreadPoolExecutor(3) as fils:
+        videos = list(fils.map(lambda c: telecharger(c[0]["video"], travail), clips))
+
+    def ouvrir(video: Path, c: dict, nombre: int):
+        lent = "minterpolate=fps=30:mi_mode=blend," if c["vitesse"] < .5 else ""
+        filtre = f"setpts=(PTS-STARTPTS)/{c['vitesse']},{lent}fps={FPS},scale={L}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={L}:{H},eq=contrast=1.05:saturation=1.06"
+        return subprocess.Popen(["ffmpeg", "-v", "0", "-ss", str(c["debut"]), "-i", str(video), "-an", "-vf", filtre, "-frames:v", str(nombre), "-pix_fmt", "rgb24", "-f", "rawvideo", "-"],
+                                stdout=subprocess.PIPE, bufsize=L * H * 3)
+    lecteurs, dernieres = [ouvrir(v, c, int((z - a) * FPS) + 3) for v, (c, a, z) in zip(videos, clips)], {}
+    film = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{L}x{H}", "-r", str(FPS), "-i", "-", "-i", str(FILMS / musique["fichier"]),
+                             "-t", str(fin), "-af", "afade=t=in:d=0.8,acompressor=threshold=-26dB:ratio=2:attack=80:release=900:makeup=4,loudnorm=I=-15:TP=-1.5:LRA=14,"
+                             f"afade=t=out:st={fin - 3.2}:d=3.2", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-c:v", "libx264", "-preset", "fast", "-crf", "20",
+                             "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(sortie / "reel.mp4")], stdin=subprocess.PIPE)
+    for k in range(int(fin * FPS)):
+        t, im = k / FPS, np.zeros((H, L, 3), np.uint8)
+        for j, (_, a, z) in enumerate(clips):
+            if a <= t < z:
+                brut = lecteurs[j].stdout.read(L * H * 3)
+                if len(brut) == L * H * 3:
+                    dernieres[j] = np.frombuffer(brut, np.uint8).reshape(H, L, 3)
+                elif j not in dernieres:
+                    raise SystemExit(f"Décor illisible : {videos[j].name}")
+                vue, part = dernieres[j], doux((t - a) / (.4 if j else 1))
+                if j < 2:                            # les deux premiers plans restent entre deux bandes noires
+                    vue = vue.copy()
+                    vue[:560] = vue[1360:] = 0
+                im = (im * (1 - part) + vue * part).astype(np.uint8)
+        for i in range(n):
+            a, z = coupes[i] - .15, coupes[i + 1] + .2
+            if a <= t < z:
+                photo, part, suite = cadrer(photos[i], sujets[i]["point"], (t - a) / (z - a)), doux((t - a) / .35), np.zeros_like(im)
+                demi = PHOTO // 2 if i else int(400 + (PHOTO // 2 - 400) * doux((t - a) / .9))       # la première s'ouvre comme un rideau
+                bande = slice(PHOTO // 2 - demi, PHOTO // 2 + demi)
+                suite[bande] = photo[bande]
+                im = (im * (1 - part) + suite * part).astype(np.uint8)
+        for nom, a, z, fondu in moments:
             if a <= t < z:
                 part = int(256 * doux(min((t - a) / fondu, (z - t) / fondu)))
                 y0, y1, couleur, alpha = images[nom]
-                if nom != "ouv":
-                    im = (im * (1 - {"page": .30, "fin": .42}.get(nom, voile) * part / 256)).astype(np.uint8)
+                im = (im * (1 - .42 * part / 256)).astype(np.uint8) if nom == "fin" else im.copy()
                 alpha = alpha * part // 256
                 im[y0:y1] = ((im[y0:y1].astype(np.uint16) * (255 - alpha) + couleur * alpha) // 255).astype(np.uint8)
         if fin - t < .6:
@@ -135,11 +317,80 @@ def main(fiche: Path, sortie: Path) -> int:
         film.stdin.write(im.tobytes())
     film.stdin.close()
     if film.wait():
-        return 1
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(sortie / "film.mp4"), "-vf", f"fps={27 / fin},scale=210:-1,tile=9x3", "-frames:v", "1", str(sortie / "planche.jpg")], check=True)
-    print(f"Film : {fin:.1f} secondes.")
+        raise SystemExit("Le montage a échoué.")
+    return [(coupes[i] + coupes[i + 1]) / 2 for i in range(n)]
+
+
+# ---------------------------------------------------------------- le contrôle du film fini
+def regarder(sortie: Path, milieux: list[float], sujets: list[dict]) -> list[int]:
+    """Chaque écran du film fini, vu une dernière fois. Renvoie les numéros des écrans à retirer ; sans réponse, l'écran est retiré."""
+    import point_focal
+
+    def voir(i: int) -> str:
+        image = sortie / "travail" / f"ecran{i}.jpg"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{milieux[i]:.2f}", "-i", str(sortie / "reel.mp4"), "-frames:v", "1", "-vf", "scale=720:-1", str(image)], check=True)
+        rep = point_focal._interroger(image, ECRAN, None)
+        return "sans réponse" if rep is None else str(rep.get("defaut") or "")
+    with ThreadPoolExecutor(4) as fils:
+        defauts = list(fils.map(voir, range(len(milieux))))
+    for s, d in zip(sujets, defauts):
+        if d:
+            print(f"[film] écran retiré : {s['verbe']} : {d[:200]}")
+    return [i for i, d in enumerate(defauts) if d]
+
+
+def mesurer(film: Path) -> str:
+    """Durée, image et son du fichier, mesurés. Vide : tout va bien."""
+    infos = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(film), "-af", "volumedetect", "-vf", "blackdetect=d=1.5:pix_th=0.06", "-f", "null", "-"], capture_output=True, text=True).stderr
+    h, m, s = map(float, re.search(r"Duration: (\d+):(\d+):([\d.]+)", infos).groups())
+    volume, noir = float(re.search(r"mean_volume: (-?[\d.]+)", infos)[1]), [float(x) for x in re.findall(r"black_start:([\d.]+)", infos)]
+    if not 35 <= h * 3600 + m * 60 + s <= 60:
+        return "durée anormale"
+    if not -26 <= volume <= -10:
+        return f"son anormal ({volume} dB)"
+    return "écran noir au milieu du film" if any(4 < x < h * 3600 + m * 60 + s - 3 for x in noir) else ""
+
+
+def fiche_reseaux(fiche: dict) -> dict:
+    """Le texte de la publication. Sa clé (« id ») la distingue du Reel du soir : elle part une seule fois, et le Synopsis du site ne change pas."""
+    verbes, n = [s["verbe"].lower() for s in fiche["sujets"]], len(fiche["sujets"])
+    credits = ", ".join(dict.fromkeys(s["credit"] for s in fiche["sujets"] if s["credit"]))
+    return {"id": f"film-{fiche['jour']}", "jour": fiche["jour"], "reseaux": ["instagram", "facebook", "threads"],
+            "texte": f"La semaine en {NOMBRES[n]} verbes\u00a0: {', '.join(verbes[:-1])} et {verbes[-1]}.\n\n{NOMBRES[n].capitalize()} belles nouvelles du monde, à retrouver dans Monde & Culture.\n\n"
+                     f"Musique\u00a0: {fiche['musique']}\nPhotos\u00a0: {credits}"}
+
+
+def main() -> int:
+    p = argparse.ArgumentParser()
+    p.add_argument("sortie", type=Path)
+    p.add_argument("--fiche", type=Path)
+    p.add_argument("--jour", type=dt.date.fromisoformat, help="dimanche de parution (par défaut : le prochain)")
+    o = p.parse_args()
+    for nom in ("travail", "photos"):
+        (o.sortie / nom).mkdir(parents=True, exist_ok=True)
+    import dates_texte
+    ce_jour = dates_texte.aujourdhui()
+    fiche = json.loads(o.fiche.read_text(encoding="utf-8")) if o.fiche else preparer(o.sortie, o.jour or ce_jour + dt.timedelta(days=(6 - ce_jour.weekday()) % 7))
+    reserve = fiche["sujets"]
+    for _ in range(3):
+        fiche["sujets"] = reserve[:MAXIMUM]
+        if len(fiche["sujets"]) < MINIMUM:
+            raise SystemExit(f"Pas de film : {len(reserve)} sujet(s) seulement ont passé les contrôles, il en faut {MINIMUM}.")
+        milieux = monter(fiche, o.sortie)
+        (o.sortie / "fiche.json").write_text(json.dumps(fiche | {"sujets": reserve}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        mauvais = regarder(o.sortie, milieux, fiche["sujets"])
+        if not mauvais:
+            break
+        reserve = [s for i, s in enumerate(reserve) if i not in mauvais]
+    else:
+        raise SystemExit("Pas de film : des écrans restent refusés après trois montages.")
+    if souci := mesurer(o.sortie / "reel.mp4"):
+        raise SystemExit(f"Pas de film : {souci}.")
+    (o.sortie / "reel.json").write_text(json.dumps(fiche_reseaux(fiche), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(o.sortie / "reel.mp4"), "-vf", "fps=1/2.4,scale=210:-1,tile=8x3", "-frames:v", "1", str(o.sortie / "planche.jpg")], check=True)
+    print("[film] tous les contrôles sont passés : " + ", ".join(s["verbe"] for s in fiche["sujets"]))
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main(Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()))
+    sys.exit(main())

@@ -1,0 +1,110 @@
+{
+ "musiques": [
+  {
+   "fichier": "moldau.mp3",
+   "credit": "La Moldau, de Smetana",
+   "coupes": [
+    9.4,
+    14.22,
+    19.03,
+    23.85,
+    28.67,
+    33.48,
+    38.3,
+    43.12,
+    47.93
+   ]
+  },
+  {
+   "fichier": "matin.mp3",
+   "credit": "Au matin (Peer Gynt), de Grieg",
+   "coupes": [
+    9.4,
+    14.23,
+    19.05,
+    23.83,
+    28.8,
+    33.64,
+    38.52,
+    43.42,
+    48.04
+   ]
+  },
+  {
+   "fichier": "brahms.mp3",
+   "credit": "Symphonie n° 3, de Brahms",
+   "coupes": [
+    9.4,
+    14.29,
+    19.05,
+    23.91,
+    28.59,
+    33.47,
+    38.36,
+    43.23,
+    48.0
+   ]
+  },
+  {
+   "fichier": "nocturne.mp3",
+   "credit": "Nocturne, de Borodine",
+   "coupes": [
+    9.4,
+    14.46,
+    19.21,
+    24.13,
+    28.95,
+    33.53,
+    38.3,
+    42.96,
+    47.91
+   ]
+  }
+ ],
+ "debut": [
+  {
+   "video": "https://videos.pexels.com/video-files/37345734/15818259_1080_1920_25fps.mp4",
+   "debut": 1,
+   "vitesse": 0.8
+  },
+  {
+   "video": "https://videos.pexels.com/video-files/7685291/7685291-hd_1080_1920_30fps.mp4",
+   "debut": 1,
+   "vitesse": 0.8
+  },
+  {
+   "video": "https://videos.pexels.com/video-files/7344850/7344850-hd_1080_1920_25fps.mp4",
+   "debut": 6,
+   "vitesse": 1
+  },
+  {
+   "video": "https://videos.pexels.com/video-files/11384843/11384843-hd_1080_1920_25fps.mp4",
+   "debut": 3,
+   "vitesse": 1
+  },
+  {
+   "video": "https://videos.pexels.com/video-files/31030028/13262336_1080_1920_60fps.mp4",
+   "debut": 5,
+   "vitesse": 0.6
+  }
+ ],
+ "titre": [
+  {
+   "video": "https://videos.pexels.com/video-files/29070292/12564458_1080_1920_30fps.mp4",
+   "debut": 6,
+   "vitesse": 1
+  },
+  {
+   "video": "https://videos.pexels.com/video-files/30404006/13030304_1080_1920_30fps.mp4",
+   "debut": 3,
+   "vitesse": 1
+  }
+ ],
+ "fin": [
+  {
+   "video": "https://videos.pexels.com/video-files/39181586/16672151_1080_2048_120fps.mp4",
+   "debut": 6,
+   "vitesse": 0.35
+  }
+ ]
+}

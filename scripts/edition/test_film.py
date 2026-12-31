@@ -1,0 +1,46 @@
+"""Contrôles du film du dimanche : aucun ne doit laisser passer un doute."""
+import datetime as dt
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "social"))
+try:
+    import film
+except ModuleNotFoundError as err:          # Pillow ou OpenCV absents de ce poste
+    raise unittest.SkipTest(str(err)) from None
+
+JOUR = dt.date(2027, 1, 3)
+SUJETS = [{"id": "a", "faits": "Le musée de Mossoul va rouvrir."}, {"id": "b", "faits": "Un chœur chante à Lyon."}]
+X = lambda i, v, l: {"id": i, "verbe": v, "lieu": "Irak", "legende": l}
+
+
+class Film(unittest.TestCase):
+    def test_defauts_vus_sans_modele(self):
+        bon = X("a", "Réparer", "Le musée de Mossoul va bientôt rouvrir")
+        self.assertEqual(film.defaut(bon, JOUR, set()), "")
+        self.assertTrue(film.defaut(bon, JOUR, {"réparer"}))
+        self.assertTrue(film.defaut(bon | {"verbe": "Le musée"}, JOUR, set()))
+        self.assertTrue(film.defaut(bon | {"legende": "x" * 76}, JOUR, set()))
+        self.assertTrue(film.defaut(bon | {"lieu": ""}, JOUR, set()))
+
+    def test_une_legende_refusee_deux_fois_ou_non_verifiee_disparait(self):
+        ecrit = {"items": [X("a", "réparer", "Le musée de Mossoul a déjà rouvert ses portes."), X("b", "Chanter", "Un chœur chante dans les rues de Lyon"), X("z", "Rêver", "Une nouvelle inventée par le modèle")]}
+        demandes = []
+
+        def appel(texte):
+            demandes.append(texte)
+            return ecrit
+        avis = lambda texte: {"items": [{"id": "a", "ok": False, "pourquoi": "« va rouvrir »"}, {"id": "b", "ok": True}]}
+        self.assertEqual([s["verbe"] for s in film.ecrire(SUJETS, JOUR, appel, avis)], ["Chanter"])
+        self.assertEqual(len(demandes), 2)
+        self.assertIn("FAUTE : « va rouvrir »", demandes[1])
+        self.assertEqual(film.ecrire(SUJETS, JOUR, appel, lambda t: None), [])          # le contrôle ne répond pas : rien ne passe
+
+    def test_texte_de_la_publication(self):
+        f = film.fiche_reseaux({"jour": "2027-01-03", "musique": "M", "sujets": [{"verbe": v, "credit": "Le Monde"} for v in ("Croire", "Bâtir", "Rêver", "Aimer", "Chanter")]})
+        self.assertEqual((f["id"], f["texte"].split("\n")[0]), ("film-2027-01-03", "La semaine en cinq verbes\u00a0: croire, bâtir, rêver, aimer et chanter."))
+
+
+if __name__ == "__main__":
+    unittest.main()

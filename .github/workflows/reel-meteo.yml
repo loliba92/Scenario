@@ -4,7 +4,8 @@ name: Reel météo
 # À la main, en deux temps :
 #   1. sans « fabrique » : la vidéo est fabriquée et gardée en pièce jointe du passage, rien n'est envoyé ;
 #   2. avec « fabrique » (le numéro du premier passage, une fois la vidéo contrôlée) : ce fichier-là part vers Buffer.
-# Aucun modèle n'est appelé : le passage ne coûte rien sur OpenRouter.
+# Avec « film » : « La semaine en huit verbes », le film du dimanche (scripts/social/film.py), lancé le samedi par hot-topics.yml.
+# Un film qui ne passe pas ses contrôles n'est pas envoyé : le passage échoue et l'alerte paraît sur le tableau de bord.
 
 on:
   workflow_dispatch:
@@ -21,6 +22,10 @@ on:
         description: "Vidéo déjà faite, rangée dans le dépôt (dossier contenant reel.mp4 et reel.json) : elle est envoyée telle quelle"
         type: string
         default: ''
+      film:
+        description: "Fabriquer le film du dimanche à la place du Reel du soir"
+        type: boolean
+        default: false
       heure:
         description: "Heure de publication, heure de Paris (HH:MM)"
         type: string
@@ -38,7 +43,7 @@ permissions:
 jobs:
   reel:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -48,17 +53,26 @@ jobs:
       - name: Fabriquer la vidéo
         if: inputs.fabrique == '' && inputs.dossier == ''
         env:
+          FILM: ${{ inputs.film }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ inputs.film && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}      # le film : Sonnet écrit verbes et légendes sur le forfait ; à défaut OpenRouter
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}      # contrôle des photos (titre ou logo d'un média posé dessus)
         run: |
           pip install beautifulsoup4 pillow numpy "opencv-python-headless<4.12" playwright
           python3 -m playwright install --with-deps chromium
           command -v ffmpeg || sudo apt-get install -y ffmpeg
-          python3 scripts/social/generate_meteo_reel.py reel
+          if [ "$FILM" = true ]; then
+            npm install -g --silent @anthropic-ai/claude-code@2.1.358 || echo "::warning::Claude Code non installé, OpenRouter écrira"
+            python3 scripts/social/film.py reel
+          else
+            python3 scripts/social/generate_meteo_reel.py reel
+          fi
       - uses: actions/upload-artifact@v4
         if: inputs.fabrique == '' && inputs.dossier == ''
         with:
           name: reel
-          path: reel
+          path: |
+            reel
+            !reel/travail
           retention-days: 7
 
       - uses: actions/download-artifact@v4
