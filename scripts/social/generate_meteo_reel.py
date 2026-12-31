@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""« La météo de l'actu » en vidéo verticale de 40 secondes (Reel Instagram et Facebook) : une actualité par carte pleine.
+"""« La météo de l'actu » en vidéo verticale de 33 secondes (Reel Instagram et Facebook) : une actualité par carte pleine.
 
 Mêmes chiffres et mêmes titres que les images météo (generate_meteo_pub.contenu). Aucun modèle, aucun coût : une page HTML est
 photographiée image par image par Chromium, puis assemblée par ffmpeg avec la musique de Scénario. Les changements d'image et
@@ -34,7 +34,7 @@ PHRASE, FIN, MORCEAU = 16, 6, 62    # en battements : quatre mesures par nouvell
 OUVRE, BOUM, REPRISE = 4, 8, 48    # le téléphone s'agrandit ; le « boum » le mieux isolé du morceau ; la mesure d'où l'on reprend le rythme quand la vidéo est plus longue
 
 
-CARTES = 5
+CARTES = 4                         # propriétaire, 31 décembre 2026 : quatre nouvelles qu'on a le temps de lire, plutôt que cinq
 
 
 def nouvelles(items: dict, jour: str, chemin: Path | None = None) -> list[tuple[dict, dict]]:
@@ -106,7 +106,7 @@ def reperes(n_cartes: int) -> list[float]:
 def page(c: dict, cartes: list, items: dict, temps: list[float]) -> str:
     monde = next(x for x in c["tuiles"] if x["nom"] == "Monde")
     _, dessin, mot, _ = climat.METEO[g.rang_du_temps(monde["s"])]
-    ouverture = f'<div id="ouv"><p>{charte.e(c["jour"]).capitalize()}</p><h1>L’essentiel du jour<br>en {round(temps[-1] / 5) * 5} secondes</h1></div>'
+    ouverture = f'<div id="ouv"><p>{charte.e(c["jour"]).capitalize()}</p><h1>L’essentiel du jour<br>en {round(temps[-1])} secondes</h1></div>'
     fin = (f'<section><div class="w"><div class="c"><p class="l a">La météo de l’actu</p><h2 class="a">Le monde aujourd’hui{chr(160)}: {mot.lower()}</h2>'
            f'<div class="deg a"><span>{monde["g"]}<small>/10</small></span>{climat_page.dessin_temps(dessin)}</div>'
            '<p class="s a2">Sous 5, les nouvelles inquiètent.<br>Au-dessus, elles rassurent.</p><p class="pill a2">lesscenarios.fr</p></div><div class="fil"><i></i></div>' + charte.signature(c["jour"]) + '</div></section>')
@@ -171,7 +171,7 @@ def main(sortie: Path) -> int:
         return 1
     items = {it["id"]: it for liste in donnees["jours"].values() for it in liste}
     cartes = photos(nouvelles(items, dt.date.fromisoformat(donnees["genere_le"]).isoformat()), items, set())[:CARTES]
-    if len(cartes) < 4:
+    if len(cartes) < CARTES:
         print("Reel : pas assez d'actualités avec une photo.")
         return 1
     temps, sortie = reperes(len(cartes)), sortie.resolve()
