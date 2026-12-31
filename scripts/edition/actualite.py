@@ -739,8 +739,10 @@ def prompt_verification(lot: list[dict]) -> str:
         elif it.get("relu_seul"):
             titres = f"\nTitre (déjà relu, ne le juge pas) : {it['titre_fr']}"
         blocs.append(f"[{it['id']}]\nTitres de presse et extraits :\n{lignes}{titres}{clair}")
+    from zoneinfo import ZoneInfo
     return (
         "Tu es relecteur factuel. Pour chaque sujet, compare le titre et l'explication proposés aux titres de presse.\n"
+        f"Nous sommes le {jour_long(dt.datetime.now(ZoneInfo("Europe/Paris")).date())} : ok=false si un fait à venir est écrit comme déjà commencé (« en vigueur depuis le 1er janvier », écrit la veille).\n"
         "Réponds ok=true UNIQUEMENT si chaque fait (chiffre, nom, lieu, cause, auteur, comparaison) du titre et de l'explication "
         "figure dans les titres ou extraits de presse, ou en est une traduction fidèle. Réponds ok=false dès qu'un fait, un adjectif de "
         "jugement ou une comparaison n'y figure pas, ou si le sens est déformé (un « probablement », « soupçonné » ou « suspected » des sources disparu du titre), ou si l'explication parle d'un autre événement "
