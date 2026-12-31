@@ -1,18 +1,6 @@
-"""Images de la revue de presse (sources.html) — ajouté le 8 octobre 2026.
-
-Constat : depuis la chaîne de rédaction automatique, le modèle laisse
-`revue_de_presse[].image` à null et rien ne le complétait : la revue de presse
-s'affichait sans aucune vignette (tous les jours depuis le 24 septembre).
-L'étape se fait donc ici, de façon déterministe : on lit la balise
-og:image (ou twitter:image) de la page de l'article, comme le décrit
-docs/routine-prompt.md. L'image reste un simple lien vers le média d'origine
-(jamais téléchargée ni hébergée chez nous).
-
-Jamais bloquant : un site qui bloque les robots (Reuters répond 401), un
-délai dépassé ou une page sans image laissent l'article sans vignette —
-generate_sources_page.py gère déjà ce cas. Jamais d'image générique à la
-place d'une image absente (logos, images par défaut : écartés).
-"""
+"""L'image d'aperçu (og:image) de la page d'un article. Servait d'abord à la revue de presse (arrêtée le 31 décembre 2026) ; L'actualité, les
+réseaux et le contrôle des photos s'en servent. L'image reste chez le média, jamais copiée. Jamais bloquant : un site qui refuse les robots, un
+délai dépassé ou une page sans image donnent None ; un logo ou une image par défaut est écarté."""
 
 import html
 import re
@@ -49,16 +37,3 @@ def fetch_og_image(url, timeout=15):
         print(f"[press-images] {url[:70]} : pas d'image ({type(exc).__name__})")
         return None
     return extract_og_image(page, url)
-
-
-def fill_missing_images(articles, fetch=fetch_og_image):
-    """Complète `image` pour les articles qui n'en ont pas. Retourne le nombre ajouté."""
-    added = 0
-    for art in articles:
-        if art.get("image") or not art.get("url"):
-            continue
-        image = fetch(art["url"])
-        if image:
-            art["image"] = image
-            added += 1
-    return added

@@ -68,7 +68,7 @@ FAITS_MIN = 6                                   # en dessous, pas assez de mati�
 RECOUPES_MIN = 4                                # avant tout appel au modèle cher : faits déjà prouvés par deux médias dès le relevé (essais du 26 décembre 2026 : 2 pour un sujet refusé faute de sources, 7 à 21 pour les autres)
 REPERES_MIN = 2                                 # sans repères, l'article raconte mais n'explique pas : il n'est pas publié
 MOTS_MIN = 350                                  # en dessous, après retraits, il ne reste pas un article
-EXCLUS = {"sport", "culture-divertissement"}
+EXCLUS = {"sport"}
 RENVOI = re.compile(r"\W*(?:(?:mais|or|reste que|pourtant|ainsi|en face|de son côté)\W+)?(?:ils?|elles?|ce(?:t|tte|s|lui|lle|ux|la)?|c['’]|leurs?|sa|son|ses|le ministère|le ministre)\b", re.I)
 OPINION = re.compile(r"^\W*(?:édito|éditorial|tribune|opinion|chronique|billet|entretien|interview|en direct|live)\b", re.I)
 DECES = re.compile(r"\b(?:mort|morte|meurt|décès|décédée?|obsèques|hommages?)\b", re.I)
@@ -271,10 +271,13 @@ def longueur(article: dict) -> int:
 
 
 def candidats(items: list[dict], deja: set[str], jours: tuple = (), note: int = 4) -> list[dict]:
+    # Un événement culturel marquant (note 5 de « Monde et culture ») peut avoir son article, même s'il pèse moins que la politique (propriétaire, 31 décembre 2026).
+    import culture
+    marquants = {i for i, x in culture.lire().items() if x.get("interet") == 5} if note <= 4 else set()
     jours = jours or (max((x.get("date") or "" for x in items), default=""),)
     bons = [x for x in items
             if x.get("date") in jours and not x.get("doublon_de") and not x.get("incoherent") and x["id"] not in deja
-            and (x.get("importance_note") or 0) >= note and x.get("domaine_slug") not in EXCLUS
+            and ((x.get("importance_note") or 0) >= note or x["id"] in marquants) and x.get("domaine_slug") not in EXCLUS
             and len([m for m in (x.get("source") or "").split(",") if m.strip()]) >= MEDIAS_MIN
             and len({media(u) for u in x.get("liens") or []}) >= 2 and not DECES.search(x.get("titre", "")) and not OPINION.search(x.get("titre", ""))]
     return sorted(bons, key=lambda x: (-(x.get("importance_note") or 0), x.get("zone") == "international"))
@@ -336,7 +339,7 @@ def classer(liste: list[dict], cle: str, journal: list, recents: list[str] = ())
     lignes = "\n".join(f"{i}. {x['titre']} — {x.get('resume', '')[:120]}" for i, x in enumerate(liste))
     try:
         r = demander("Voici des actualités. Classe les 8 qui méritent le plus un article d'EXPLICATION pour un lecteur français : une règle, une loi, un "
-                     "médicament, une technologie, un mécanisme économique ou institutionnel que l'on comprend mal. Écarte les cérémonies, la météo, les "
+                     "médicament, une technologie, un mécanisme économique ou institutionnel que l'on comprend mal, une tradition, une religion ou un patrimoine mal connu. Écarte les cérémonies officielles, la météo, les "
                      "déclarations sans mesure concrète, les bilans d'accident ou de combat et les titres qui mêlent deux sujets. Une seule actualité par "
                      "affaire. Dans « deja », donne TOUS les numéros qui portent sur une affaire que nous avons déjà expliquée cette semaine, même sous un autre angle : "
                      + (" ; ".join(recents) or "aucune") + ". Réponds en JSON {\"numeros\": [n, …], \"deja\": [n, …]}, le meilleur d'abord.\n\n" + lignes, RELEVEUR, cle, journal=journal)

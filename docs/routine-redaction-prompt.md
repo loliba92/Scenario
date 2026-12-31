@@ -50,14 +50,6 @@ est souvent la vraie cause d'un texte final trop court. Absent pour
 certaines sources (paywall, article inaccessible...) : retombe sur
 `summary` pour celles-là, jamais bloquant.
 
-**`revue_de_presse` (ajouté le 14 septembre 2026) — jamais matière à
-l'article.** Présent dans le brief mais réservé à `generate_post_edition.py`
-(alimente `sources-log.json`/`sources.html`, une page séparée) : ce sont
-des articles croisés pendant la recherche, pas forcément liés au sujet du
-jour — ne jamais en tirer de faits, chiffres ou citations pour `dek`/`why`
-ou les scénarios, même si un titre paraît pertinent. Seuls `sources[]` et
-`faits_verifies[]` sont matière à l'article.
-
 **`recommandations_redaction` (champ existant, jamais exploité jusqu'au
 17 septembre 2026 — incident réel : la recherche avait correctement
 repéré un recoupement avec l'édition du 27 août sur la dette américaine

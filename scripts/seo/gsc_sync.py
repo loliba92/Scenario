@@ -51,7 +51,7 @@ API = "https://www.googleapis.com/webmasters/v3"
 INSPECT_API = "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect"
 
 SITEMAPS = ("sitemap.xml", "sitemap-news.xml")
-KEY_PAGES = ("", "archives.html", "actualite.html", "climat.html", "guide-pedagogique.html", "le-projet.html", "sources.html", "glossaire.html")
+KEY_PAGES = ("", "archives.html", "actualite.html", "climat.html", "guide-pedagogique.html", "le-projet.html", "culture.html", "glossaire.html")
 LAST_EDITIONS = 20          # éditions françaises inspectées (quota Google : 2000 par jour, on en utilise ~60)
 LAST_DECRYPTAGES = 10       # et les derniers décryptages, avec la page qui les liste
 DATA_LAG_DAYS = 3           # Search Console publie ses chiffres avec ~2-3 jours de retard

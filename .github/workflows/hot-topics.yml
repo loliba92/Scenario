@@ -112,7 +112,7 @@ jobs:
             git add data/decryptage.json sitemap.xml sitemap-news.xml
             git add decryptages assets/decryptage data/decryptages.json 2>/dev/null || true
             if [ "${{ inputs.mode }}" = "decryptage" ] && ! git diff --cached --quiet -- decryptages; then      # sinon, l'étape suivante refait ces pages
-              python3 scripts/edition/refaire_actualite.py && git add actualite.html index.html feed-actualite.xml || git checkout -q -- actualite.html index.html feed-actualite.xml
+              python3 scripts/edition/refaire_actualite.py && git add actualite.html culture.html index.html feed-actualite.xml || git checkout -q -- actualite.html culture.html index.html feed-actualite.xml
             fi
             git diff --cached --quiet && exit 0
             git commit -m "[decryptage] article du jour"
@@ -177,7 +177,7 @@ jobs:
             git add dossiers/ data/dossiers.json data/alertes-pipeline.json sujets-prioritaires.md data/sujets.json data/echeances-fermes.json data/veille-candidats.json dashboard.html assets/data/hot-topics-history.json data/actualite.json data/actualites.json data/points-focaux.json data/themes.json actualite.html feed-actualite.xml index.html sitemap.xml feed-reseaux.xml data/reseaux.json assets/social/actualite climat.html quiz.html data/quiz.json data/climat.json data/climat-ia.json
             git add carrousel.json assets/social/carrousel 2>/dev/null || true
             git add assets/social/meteo data/meteo-pub.json 2>/dev/null || true
-            git add data/banque-usage.json data/photos-controle.json 2>/dev/null || true
+            git add data/banque-usage.json data/photos-controle.json culture.html data/culture.json 2>/dev/null || true
             if git diff --cached --quiet; then
               echo "Aucun changement — rien à committer."
               exit 0

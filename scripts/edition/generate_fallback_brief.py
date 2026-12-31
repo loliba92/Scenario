@@ -464,8 +464,7 @@ exact de la liste ; `lien` = une phrase qui nomme précisément ce qui relie les
 === Contexte du jour ===
 Date : {date_str} ({jour})
 
-**Liens sources — règle absolue** : chaque `url` de `sources[]` et de
-`revue_de_presse[]` doit être l'URL EXACTE d'un résultat renvoyé par ton
+**Liens sources — règle absolue** : chaque `url` de `sources[]` doit être l'URL EXACTE d'un résultat renvoyé par ton
 outil de recherche web, copiée telle quelle. N'écris JAMAIS une URL
 reconstituée à partir d'un titre, d'une date ou d'un nom de site (les liens
 inventés mènent à « page introuvable » et sont retirés automatiquement du

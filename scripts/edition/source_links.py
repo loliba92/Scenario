@@ -3,7 +3,7 @@ Contrôle des liens sources d'un brief — ajouté le 30 septembre 2026, retour
 utilisateur : les liens de la source (Reuters, Bloomberg...) du preview du
 1er octobre menaient à « We can't find that page ». Cause : le brief de
 repli (generate_fallback_brief.py) demande au modèle de remplir lui-même
-`sources[].url` et `revue_de_presse[].url`, et rien ne vérifiait qu'une URL
+`sources[].url`, et rien ne vérifiait qu'une URL
 avait réellement été lue — le modèle en composait de plausibles à partir
 d'un titre et d'une date (ex. `..._123456789.html`). Le fait « krach de
 Wall Street » du même brief ne reposait que sur une de ces sources.
@@ -22,11 +22,9 @@ Deux niveaux de contrôle, du plus fiable au plus faible :
    prouvent rien : le lien est gardé mais l'incertitude est loguée.
 """
 
-import html
 import re
 import socket
 import sys
-import unicodedata
 import urllib.error
 import urllib.request
 from urllib.parse import urlsplit
@@ -84,31 +82,6 @@ def http_status(url, timeout=10):
         return None
 
 
-def _mots(texte):
-    sans = unicodedata.normalize("NFD", html.unescape(texte).lower()).encode("ascii", "ignore").decode()
-    return set(re.findall(r"[a-z0-9]{4,}", sans))
-
-
-def titre_de_page(url, timeout=12):
-    """Titre de la page (« title » et og:title), ou "" si elle ne s'ouvre pas."""
-    try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": _UA}), timeout=timeout) as resp:
-            page = resp.read(400000).decode("utf-8", "ignore")
-    except Exception:  # noqa: BLE001 — une page qui ne s'ouvre pas ne prouve rien : article non vérifié
-        return ""
-    return " ".join(a or b for a, b in re.findall(r"<title[^>]*>(.*?)</title>|property=[\"']og:title[\"'][^>]*content=\"([^\"]*)\"", page, re.S))
-
-
-def article_verifie(titre, url, cited_urls=None, lire_titre=titre_de_page):
-    """L'article existe-t-il vraiment ? Oui si la recherche web a renvoyé cette adresse ; sans recherche, si la page s'ouvre
-    et porte ce titre (au moins la moitié des mots). 28 décembre 2026 : sans recherche, le modèle avait inventé des articles et leurs liens
-    (« nouvelle réforme des retraites » trois fois en dix jours) ; un site qui refuse les robots les laissait passer."""
-    if cited_urls:
-        return normalize_url(url) in {normalize_url(u) for u in cited_urls}
-    mots = _mots(titre)
-    return bool(mots) and len(mots & _mots(lire_titre(url))) * 2 >= len(mots)
-
-
 def _is_dead(status):
     return status in (404, 410, "dns")
 
@@ -143,25 +116,18 @@ def find_bad_urls(urls, cited_urls=None, status_fn=http_status, strict=False):
 
 
 def sanitize_brief_sources(brief, cited_urls=None, status_fn=http_status, strict=False):
-    """Retire du brief (en place) les sources et entrées de revue de presse
+    """Retire du brief (en place) les sources
     dont l'URL est écartée, ainsi que leurs références dans
     `faits_verifies[].sources`. Renvoie (retirées, erreurs) : `erreurs`
     liste les faits restés sans aucune source vérifiée, à corriger par le
     modèle (retry) plutôt que publiés sans appui."""
     sources = brief.get("sources") or []
-    press = brief.get("revue_de_presse") or []
-    bad = find_bad_urls([s.get("url") for s in sources] + [p.get("url") for p in press],
-                        cited_urls, status_fn, strict)
-    if cited_urls:                               # la recherche web a renvoyé ces adresses : articles réels (voir article_verifie)
-        for p in press:
-            if p.get("url") not in bad:
-                p["verifie"] = True
+    bad = find_bad_urls([s.get("url") for s in sources], cited_urls, status_fn, strict)
     if not bad:
         return {}, []
 
     dropped_ids = {s.get("id") for s in sources if s.get("url") in bad}
     brief["sources"] = [s for s in sources if s.get("url") not in bad]
-    brief["revue_de_presse"] = [p for p in press if p.get("url") not in bad]
 
     errors = []
     for fait in brief.get("faits_verifies") or []:

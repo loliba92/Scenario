@@ -766,12 +766,6 @@
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://lesscenarios.fr/sources.html</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
     <loc>https://lesscenarios.fr/themes/economie-entreprises.html</loc>
     <lastmod>2026-08-31</lastmod>
     <changefreq>daily</changefreq>
@@ -1439,6 +1433,12 @@
   <url>
     <loc>https://lesscenarios.fr/decryptages/2026-12-31-voitures-chinoises-washington-les-bannit-jusquen-2042.html</loc>
     <lastmod>2026-12-31</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://lesscenarios.fr/culture.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
 </urlset>
