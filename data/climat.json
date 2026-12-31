@@ -759,8 +759,8 @@
      "part": 12
     },
     {
-     "id": "loi-du-23-decembre-2026-relative-a-la-resilience-des-infrast",
-     "titre": "La France adopte une loi pour renforcer la sécurité des infrastructures critiques et la cybersécurité",
+     "id": "le-kenya-declare-la-fin-de-la-premiere-epidemie-d-ebola-sur-",
+     "titre": "Le Kenya déclare la fin de la première épidémie d'Ebola sur son sol, qui a fait deux morts",
      "sens": "on",
      "facteur": "avis du modèle",
      "part": 1
@@ -773,8 +773,8 @@
      "Bébés défenestrés à Pantin : le suspect mis en examen pour meurtre et placé en détention"
     ],
     "on": [
-     "La France adopte une loi pour renforcer la sécurité des infrastructures critiques et la cybersécurité",
-     "Le Kenya déclare la fin de la première épidémie d'Ebola sur son sol, qui a fait deux morts"
+     "Le Kenya déclare la fin de la première épidémie d'Ebola sur son sol, qui a fait deux morts",
+     "La France adopte une loi pour renforcer la sécurité des infrastructures critiques et la cybersécurité"
     ]
    },
    "sur": 10,
@@ -810,8 +810,8 @@
      "part": 7
     },
     {
-     "id": "ignazio-cassis-annonce-un-accord-sur-la-presidence-de-l-osce",
-     "titre": "L'OSCE s'accorde sur ses présidences malgré les divisions sur l'Ukraine",
+     "id": "u-s-and-china-extend-trade-truce-to-july",
+     "titre": "Les États-Unis et la Chine prolongent leur trêve commerciale jusqu'en juillet 2027",
      "sens": "on",
      "facteur": "avis du modèle",
      "part": 1
@@ -824,8 +824,8 @@
      "Brésil : un incendie dans une maison de retraite tue au moins 14 personnes le jour de Noël"
     ],
     "on": [
-     "L'OSCE s'accorde sur ses présidences malgré les divisions sur l'Ukraine",
-     "Les États-Unis et la Chine prolongent leur trêve commerciale jusqu'en juillet 2027"
+     "Les États-Unis et la Chine prolongent leur trêve commerciale jusqu'en juillet 2027",
+     "L'OSCE s'accorde sur ses présidences malgré les divisions sur l'Ukraine"
     ]
    },
    "sur": 10,
@@ -841,24 +841,24 @@
    "variation": 2
   },
   "2026-12-28": {
-   "score": 26,
+   "score": 30,
    "etiquette": "Inquiétant",
    "nb": 45,
    "cote": "off",
    "facteurs": [
-    {
-     "id": "frappes-americaines-a-cuba-emmanuel-macron-deplore-une-actio",
-     "titre": "La communauté internationale presse les États-Unis de ne plus attaquer Cuba",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 10
-    },
     {
      "id": "hezbollah-senior-commander-killed-in-israeli-strike-armed-gr",
      "titre": "Une frappe israélienne tue le chef militaire du Hezbollah près de Beyrouth",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 10
+    },
+    {
+     "id": "le-cameroun-sidere-apres-la-bousculade-meurtriere-lors-d-un-",
+     "titre": "Une bousculade avant un concert de rap fait au moins 21 morts au Cameroun",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 9
     },
     {
      "id": "cryptographie-google-interdit-a-gemini-de-s-attaquer-au-chif",
@@ -870,9 +870,9 @@
    ],
    "cotes": {
     "off": [
-     "La communauté internationale presse les États-Unis de ne plus attaquer Cuba",
      "Une frappe israélienne tue le chef militaire du Hezbollah près de Beyrouth",
-     "Une bousculade avant un concert de rap fait au moins 21 morts au Cameroun"
+     "Une bousculade avant un concert de rap fait au moins 21 morts au Cameroun",
+     "L'Ukraine frappe la Russie avec ses propres missiles balistiques pour la première fois"
     ],
     "on": [
      "Google empêche ses modèles Gemini de casser le chiffrement qui protège Internet",
@@ -881,78 +881,78 @@
     ]
    },
    "sur": 10,
-   "inquietent": 25,
+   "inquietent": 24,
    "rassurent": 8,
    "temps": [
-    9,
+    8,
     16,
-    12,
+    13,
     8,
     0
    ],
-   "variation": -3
+   "variation": 1
   },
   "2026-12-29": {
    "score": 34,
    "etiquette": "Inquiétant",
-   "nb": 76,
+   "nb": 72,
    "cote": "off",
    "facteurs": [
     {
-     "id": "personne-ne-capitule-le-president-cubain-defie-donald-trump-",
-     "titre": "Le président cubain refuse de « s'agenouiller devant l'empire » après les frappes américaines",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 5
-    },
-    {
      "id": "frappes-americaines-sur-cuba-donald-trump-veut-imposer-son-t",
-     "titre": "Par crainte de tirs de missiles, les avions de ligne n'ont plus le droit de survoler Cuba",
+     "titre": "Les avions de ligne n'ont plus le droit de survoler Cuba",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 6
     },
     {
-     "id": "cuba-ne-represente-aucune-menace-pour-aucun-pays-de-monde",
-     "titre": "L'ambassadrice de Cuba affirme que son pays n'a aucun armement offensif après les frappes de Donald Trump",
+     "id": "palestine-le-bilan-des-morts-a-gaza-atteint-les-75-000-perso",
+     "titre": "75 000 morts à Gaza, selon les autorités locales",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 4
+    },
+    {
+     "id": "la-grece-interdira-les-reseaux-sociaux-aux-enfants-de-moins-",
+     "titre": "Grèce : réseaux sociaux interdits aux moins de 15 ans le 1er janvier",
      "sens": "on",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 2
     }
    ],
    "cotes": {
     "off": [
-     "Le président cubain refuse de « s'agenouiller devant l'empire » après les frappes américaines",
-     "Par crainte de tirs de missiles, les avions de ligne n'ont plus le droit de survoler Cuba",
-     "Le bilan des morts à Gaza atteint 75 000 personnes, selon les autorités locales"
+     "Les avions de ligne n'ont plus le droit de survoler Cuba",
+     "75 000 morts à Gaza, selon les autorités locales",
+     "Cuba rompt ses relations avec les États-Unis"
     ],
     "on": [
-     "L'ambassadrice de Cuba affirme que son pays n'a aucun armement offensif après les frappes de Donald Trump",
-     "La Grèce interdira les réseaux sociaux aux moins de 15 ans à partir du 1er janvier",
-     "Le paracétamol fabriqué en France arrivera en pharmacie en juillet, sans coûter plus cher aux patients"
+     "Grèce : réseaux sociaux interdits aux moins de 15 ans le 1er janvier",
+     "Le paracétamol fabriqué en France arrivera en pharmacie en juillet, sans coûter plus cher aux patients",
+     "Le Royaume-Uni refuse de soutenir les frappes américaines contre Cuba"
     ]
    },
    "sur": 10,
-   "inquietent": 50,
-   "rassurent": 6,
+   "inquietent": 46,
+   "rassurent": 5,
    "temps": [
-    8,
-    42,
-    20,
     6,
+    40,
+    21,
+    5,
     0
    ],
-   "variation": 8
+   "variation": 4
   },
   "2026-12-30": {
-   "score": 32,
+   "score": 34,
    "etiquette": "Inquiétant",
-   "nb": 87,
+   "nb": 72,
    "cote": "off",
    "facteurs": [
     {
-     "id": "frappes-americaines-a-cuba-emmanuel-macron-deplore-une-actio",
-     "titre": "La communauté internationale presse les États-Unis de ne plus attaquer Cuba",
+     "id": "trump-cites-cuba-s-weapons-development-in-defending-u-s-stri",
+     "titre": "Trump justifie ses frappes sur Cuba, La Havane nie posséder ces armes",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 4
@@ -962,39 +962,91 @@
      "titre": "Une frappe russe à Barvinkove fait au moins quatre morts",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 3
+     "part": 4
     },
     {
      "id": "echange-de-1400-prisonniers-russes-et-ukrainiens-prevu-les-3",
-     "titre": "La Russie et l'Ukraine doivent échanger 1400 prisonniers de guerre les 30 et 31 décembre",
+     "titre": "1 400 prisonniers russes et ukrainiens doivent être échangés",
      "sens": "on",
      "facteur": "avis du modèle",
-     "part": 4
+     "part": 6
     }
    ],
    "cotes": {
     "off": [
-     "La communauté internationale presse les États-Unis de ne plus attaquer Cuba",
+     "Trump justifie ses frappes sur Cuba, La Havane nie posséder ces armes",
      "Une frappe russe à Barvinkove fait au moins quatre morts",
-     "Plus de 5 700 migrants sont morts en voulant gagner l'Espagne cette année, selon une association"
+     "Après ses frappes, Trump met Cuba en garde contre toute riposte"
     ],
     "on": [
-     "La Russie et l'Ukraine doivent échanger 1400 prisonniers de guerre les 30 et 31 décembre",
-     "La Grèce interdira les réseaux sociaux aux moins de 15 ans à partir du 1er janvier",
-     "Cancer du pancréas : un nouveau médicament pourrait être remboursé à 100 %"
+     "1 400 prisonniers russes et ukrainiens doivent être échangés",
+     "Cuba frappée, Trump vante des discussions « extrêmement bonnes »",
+     "Un juge : Trump n'a sans doute pas le droit de vendre ses messages"
     ]
    },
    "sur": 10,
-   "inquietent": 59,
-   "rassurent": 10,
+   "inquietent": 52,
+   "rassurent": 8,
    "temps": [
-    24,
+    17,
     35,
-    18,
-    9,
-    1
+    12,
+    8,
+    0
    ],
-   "variation": -2
+   "variation": 0
+  },
+  "2026-12-31": {
+   "score": 37,
+   "etiquette": "Inquiétant",
+   "nb": 90,
+   "cote": "off",
+   "facteurs": [
+    {
+     "id": "frappes-americaines-sur-cuba-donald-trump-veut-imposer-son-t",
+     "titre": "Les avions de ligne n'ont plus le droit de survoler Cuba",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 3
+    },
+    {
+     "id": "epstein-abused-9-women-at-new-mexico-ranch-law-enforcement-i",
+     "titre": "Neuf femmes, dont cinq mineures, abusées par Epstein",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 1
+    },
+    {
+     "id": "projet-de-loi-encadrant-l-acces-des-mineurs-aux-reseaux-soci",
+     "titre": "Projet de loi encadrant l'accès des mineurs aux réseaux sociaux",
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "part": 1
+    }
+   ],
+   "cotes": {
+    "off": [
+     "Les avions de ligne n'ont plus le droit de survoler Cuba",
+     "Neuf femmes, dont cinq mineures, abusées par Epstein",
+     "Huit morts dans l'effondrement d'un immeuble à Leverkusen, un suspect grièvement blessé"
+    ],
+    "on": [
+     "Projet de loi encadrant l'accès des mineurs aux réseaux sociaux",
+     "Russie et Ukraine : une trêve de 48 heures débute",
+     "Snapchat limite les ados à 90 minutes par jour"
+    ]
+   },
+   "sur": 10,
+   "inquietent": 63,
+   "rassurent": 16,
+   "temps": [
+    19,
+    44,
+    11,
+    16,
+    0
+   ],
+   "variation": 3
   }
  }
 }

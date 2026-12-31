@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "5b8d8e92cc69494041c8f33b8cedb6761f0390ffc2344f71dc8d97deb400d27b"
+    "md_sha256": "fd37ae3a6a1ad4f6edb8f0d9e5ec9cb41d2b154f9f6be4eea02f786f800e3029"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,57 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-sheikh-hasina-ex-premiere-ministre-du",
+          "titre": "Sheikh Hasina, ex-Première ministre du Bangladesh, va-t-elle réussir à rentrer et déstabiliser le pays ?",
+          "question": "Sheikh Hasina, ex-Première ministre du Bangladesh condamnée à mort, parviendra-t-elle à revenir au Bangladesh d'ici fin 2027 et à provoquer une crise politique ouverte ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 30 décembre 2026, Sheikh Hasina, 79 ans, ex-Première ministre du Bangladesh en exil en Inde depuis 2024 après un soulèvement étudiant, a tenté de rentrer au Bangladesh où elle est condamnée à mort. Sa tentative a échoué à la frontière indienne. En réponse, le Bangladesh a lancé une opération de sécurité nationale impliquant l'armée, la police et les renseignements, après des violences meurtrières liées à cette tentative.",
+          "rationnel": "La question : Sheikh Hasina, ex-Première ministre du Bangladesh condamnée à mort, parviendra-t-elle à revenir au Bangladesh d'ici fin 2027 et à provoquer une crise politique ouverte ? L'issue est ouverte car Hasina a tenté de revenir d'exil depuis l'Inde le 30 décembre 2026, mais a échoué face à l'opposition du gouvernement bangladais qui a lancé une opération de sécurité nationale. Elle a promis de réessayer. Le Bangladesh est divisé entre ses partisans et le nouveau pouvoir, et une tentative réussie pourrait déclencher des violences ou une guerre civile. Pour un lecteur français, l'enjeu est la stabilité d'un pays de 170 millions d'habitants, partenaire commercial de l'UE dans le textile.",
+          "angle": null,
+          "a_verifier": "Statut exact de la condamnation à mort (date, motif). Réaction officielle de l'Inde. Chiffres des violences lors de la tentative du 30 décembre. Position de l'UE et de la France.",
+          "mots_cles": [
+            "Sheikh Hasina retour Bangladesh",
+            "Bangladesh opération sécurité",
+            "exil Inde",
+            "peine de mort Bangladesh",
+            "tentative retour frontière"
+          ],
+          "scenarios": {
+            "favorable": "Hasina renonce à revenir ou est définitivement empêchée par les autorités bangladaises ; le calme revient et le gouvernement actuel se consolide.",
+            "stable": "Hasina tente à nouveau de revenir mais échoue, provoquant des manifestations sporadiques sans renversement du pouvoir ; la situation reste tendue mais sans guerre civile.",
+            "degrade": "Hasina parvient à rentrer au Bangladesh avec un soutien populaire ou militaire, déclenchant un conflit armé entre ses partisans et les forces gouvernementales, avec un risque de guerre civile."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Sky News — Ousted PM vows to try again after failed attempt to return to Bangladesh",
+              "url": "https://news.sky.com/story/ousted-bangladeshi-leader-threatened-with-death-penalty-blocked-from-crossing-border-to-home-country-13627998"
+            },
+            {
+              "titre": "BBC — Ousted PM Sheikh Hasina vows to try again after failed attempt to return to Bangladesh",
+              "url": "https://www.bbc.co.uk/news/articles/cm755z9y31plo?at_medium=RSS&at_campaign=rss"
+            },
+            {
+              "titre": "The Guardian — Sheikh ⁠Hasina arrives at India border as ousted ex-PM vows to return to Bangladesh",
+              "url": "https://www.theguardian.com/world/2026/dec/28/sheikh-hasina-arrives-india-bangladesh-border-return"
+            },
+            {
+              "titre": "Dawn (Pakistan) — Bangladesh launches security crackdown after Sheikh Hasina's failed return from India",
+              "url": "https://www.dawn.com/news/2054761/bangladesh-launches-security-crackdown-after-sheikh-hasinas-failed-return-from-india"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-31 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 6 média(s) : BBC, Dawn, Project Syndicate, Sky News, The Diplomat, The Guardian. Pays : GB, INT, PK, US. Registre de veille : geopolitique. Score de priorité 100/100 (rang 3). Titre d'origine : « Ousted PM vows to try again after failed attempt to return to Bangladesh ». Articles de départ : https://news.sky.com/story/ousted-bangladeshi-leader-threatened-with-death-penalty-blocked-from-crossing-border-to-home-country-13627998 | https://www.bbc.co.uk/news/articles/cm755z9y31plo?at_medium=RSS&at_campaign=rss | https://www.theguardian.com/world/2026/dec/28/sheikh-hasina-arrives-india-bangladesh-border-return | https://www.dawn.com/news/2054761/bangladesh-launches-security-crackdown-after-sheikh-hasinas-failed-return-from-india. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-31",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
@@ -4540,7 +4591,7 @@
           "question": "Les promesses du nouveau gouvernement israélien de lutter contre la violence des colons en Cisjordanie peuvent-elles améliorer durablement les relations avec l'Union européenne, ou resteront-elles lettre morte ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 15 décembre 2026, le nouveau gouvernement israélien dirigé par Gadi Eisenkot a affirmé vouloir améliorer ses relations avec l'Union européenne et agir contre les violences de colons en Cisjordanie. La cheffe de la diplomatie européenne Kaja Kallas est en visite en Israël et a demandé que les Palestiniens « voient la différence sur le terrain ». Les violences de colons se sont intensifiées ces derniers mois, avec des attaques contre des villages palestiniens.",
           "rationnel": "La question : les promesses du nouveau gouvernement israélien de lutter contre la violence des colons en Cisjordanie peuvent-elles améliorer durablement les relations avec l'Union européenne, ou resteront-elles lettre morte ? L'issue est ouverte car la visite de la cheffe de la diplomatie européenne Kaja Kallas crée une fenêtre de pression, mais le gouvernement Eisenkot doit faire face à une opposition de droite et à des colons déterminés. Un scénario favorable verrait des mesures concrètes (arrestations, démantèlements) et un dégel des relations UE-Israël ; un scénario stable, des promesses non suivies d'effets mais un maintien du dialogue ; un scénario dégradé, une recrudescence des violences et des sanctions européennes. L'enjeu pour un lecteur français est la position de la France, membre de l'UE, et l'impact sur la stabilité régionale.",
           "angle": null,
@@ -4579,7 +4630,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 3 média(s) : France 24, Nations unies, RFI. Pays : FR, INT. Registre de veille : geopolitique. Score de priorité 68/100 (rang 34). Titre d'origine : « Israël promet d’agir contre la violence des colons et cherche à améliorer les relations avec l’UE ». Articles de départ : https://www.france24.com/fr/vid%C3%A9o/20261216-isra%C3%ABl-le-gouvernement-promet-%C3%A0-l-ue-d-agir-contre-les-colons-en-cisjordanie-occup%C3%A9e | https://www.rfi.fr/fr/moyen-orient/20261215-isra%C3%ABl-promet-d-agir-contre-la-violence-des-colons-et-cherche-%C3%A0-am%C3%A9liorer-les-relations-avec-l-ue | https://news.un.org/feed/view/fr/story/2026/12/1159992 | https://news.google.com/rss/articles/CBMi7AFBVV95cUxNdE1kZHlWRWQzZU1oZjV0Y1hvUlVDTEp1bXg5cmlWemhoOFFmVDdrNVlQb0owRlNRNUw1X0JDSHAwaU9wZk1PZHRibDZfaGZaeWtMajhiTnd5SFVmcmlnS1h4Vkh4UmRXOTNBRXFQMFRmYWFCZ2ZEUFBWWU8wT2EtVl9zWTl4cjMwUEN4SUpPdTE2NlRXZmxXa2J5X0FfTkxSSHUyYjFEUmsyNHFsaEdyazFwQ1hSOFE0R2ZOcU00ZjhHTUFRRFMyblBWUFRmNmFzazA4SDl4dDVEdWptczZSeHJkSFdua1dYa3FVbg?oc=5. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 3 média(s) : France 24, Nations unies, RFI. Pays : FR, INT. Registre de veille : geopolitique. Score de priorité 68/100 (rang 34). Titre d'origine : « Israël promet d’agir contre la violence des colons et cherche à améliorer les relations avec l’UE ». Articles de départ : https://www.france24.com/fr/vid%C3%A9o/20261216-isra%C3%ABl-le-gouvernement-promet-%C3%A0-l-ue-d-agir-contre-les-colons-en-cisjordanie-occup%C3%A9e | https://www.rfi.fr/fr/moyen-orient/20261215-isra%C3%ABl-promet-d-agir-contre-la-violence-des-colons-et-cherche-%C3%A0-am%C3%A9liorer-les-relations-avec-l-ue | https://news.un.org/feed/view/fr/story/2026/12/1159992 | https://news.google.com/rss/articles/CBMi7AFBVV95cUxNdE1kZHlWRWQzZU1oZjV0Y1hvUlVDTEp1bXg5cmlWemhoOFFmVDdrNVlQb0owRlNRNUw1X0JDSHAwaU9wZk1PZHRibDZfaGZaeWtMajhiTnd5SFVmcmlnS1h4Vkh4UmRXOTNBRXFQMFRmYWFCZ2ZEUFBWWU8wT2EtVl9zWTl4cjMwUEN4SUpPdTE2NlRXZmxXa2J5X0FfTkxSSHUyYjFEUmsyNHFsaEdyazFwQ1hSOFE0R2ZOcU00ZjhHTUFRRFMyblBWUFRmNmFzazA4SDl4dDVEdWptczZSeHJkSFdua1dYa3FVbg?oc=5. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-31 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-16",
           "publie_le": null,
@@ -4593,7 +4644,7 @@
           "question": "L'accord commercial USA-Vietnam conclu en marge du G20 peut-il renforcer l'influence américaine face à la Chine en Asie du Sud-Est d'ici 2030 ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 16 décembre 2026, les États-Unis et le Vietnam ont signé un accord commercial en marge du sommet du G20, mettant fin à 18 mois de négociations. Le tarif final appliqué par Hanoi n'a pas encore été divulgué. L'accord intervient dans un contexte de tensions commerciales entre les États-Unis et la Chine.",
           "rationnel": "La question : l'accord commercial USA-Vietnam conclu en marge du G20 peut-il renforcer l'influence américaine face à la Chine en Asie du Sud-Est d'ici 2030 ? L'issue est ouverte car le tarif final vietnamien n'est pas encore déterminé, et la réaction de la Chine (rétorsion ou surenchère) n'est pas connue. L'enjeu pour un lecteur français est la recomposition des chaînes d'approvisionnement et l'équilibre géopolitique en Asie, qui affecte les exportations et la sécurité européenne.",
           "angle": null,
@@ -4627,7 +4678,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 3 média(s) : Daily Maverick, The Diplomat, The Hindu. Pays : IN, US, ZA. Registre de veille : geopolitique. Score de priorité 70/100 (rang 20). Titre d'origine : « US, Vietnam Conclude Trade Agreement on Sidelines of G20 Summit ». Articles de départ : https://www.thehindu.com/news/international/free-trade-agreement-about-to-be-signed-eu-and-india-must-conclude-bilateral-investment-treaty-soon-ambassador/article71818625.ece | https://thediplomat.com/2026/12/us-vietnam-conclude-trade-agreement-on-sidelines-of-g20-summit/ | https://www.dailymaverick.co.za/article/2026-12-15-india-us-agree-to-trade-deal-targeting-500-bln-trade-by-2030/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 3 média(s) : Daily Maverick, The Diplomat, The Hindu. Pays : IN, US, ZA. Registre de veille : geopolitique. Score de priorité 70/100 (rang 20). Titre d'origine : « US, Vietnam Conclude Trade Agreement on Sidelines of G20 Summit ». Articles de départ : https://www.thehindu.com/news/international/free-trade-agreement-about-to-be-signed-eu-and-india-must-conclude-bilateral-investment-treaty-soon-ambassador/article71818625.ece | https://thediplomat.com/2026/12/us-vietnam-conclude-trade-agreement-on-sidelines-of-g20-summit/ | https://www.dailymaverick.co.za/article/2026-12-15-india-us-agree-to-trade-deal-targeting-500-bln-trade-by-2030/. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-31 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-16",
           "publie_le": null,
@@ -4641,7 +4692,7 @@
           "question": "Le projet d'intercepteur antibalistique Freyja, dont le premier test est annoncé pour début 2027, pourra-t-il offrir à l'Ukraine une défense crédible contre les missiles russes d'ici 2028, ou restera-t-il un prototype sans déploiement opérationnel ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 16 décembre 2026, Emmanuel Macron a annoncé à Paris que le premier intercepteur antibalistique ukraino-européen, issu du projet Freyja, serait testé 'au début de l'année 2027'. Cette annonce a eu lieu lors d'une réunion de la 'coalition antibalistique' en présence du président ukrainien Volodymyr Zelensky. Le projet vise à développer un système de défense alternatif au Patriot américain. La Russie continue de cibler les infrastructures énergétiques ukrainiennes, et une trêve de Noël a été annoncée mais reste fragile.",
           "rationnel": "La question : le projet d'intercepteur antibalistique Freyja, dont le premier test est annoncé pour début 2027, pourra-t-il offrir à l'Ukraine une défense crédible contre les missiles russes d'ici 2028, ou restera-t-il un prototype sans déploiement opérationnel ? L'issue est ouverte car le projet, annoncé par Emmanuel Macron le 16 décembre 2026, est encore en phase de développement et dépend de financements, de tests réussis et de la volonté politique des alliés. Les forces en présence sont la 'coalition antibalistique' (Ukraine, France, partenaires européens) et la Russie, qui intensifie ses frappes. Le scénario favorable verrait un déploiement rapide, le stable des tests réussis mais une production limitée, et le dégradé un échec technique ou un abandon faute de moyens. L'enjeu pour un lecteur français est la crédibilité de la défense européenne et la sécurité de l'Ukraine.",
           "angle": null,
@@ -4679,7 +4730,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : France 24, France Info, Nations unies, RTS, Straits Times. Pays : CH, FR, INT, SG. Registre de veille : geopolitique. Score de priorité 86/100 (rang 5). Titre d'origine : « Guerre en Ukraine : le premier intercepteur antibalistique ukraino-européen sera testé \"au début de l'année 2027\", annonce Emmanuel Macron ». Articles de départ : https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/direct-guerre-en-ukraine-des-frappes-russes-font-sept-morts-a-kiev-quelques-heures-avant-une-visite-de-volodymyr-zelensky-a-paris_8331276.html#xtor=RSS-3-[lestitres] | https://www.france24.com/fr/europe/20261215-en-direct-ukraine-russie-attaques-missiles-balistiques-kiev-morts-zelensky-poutine | https://news.un.org/feed/view/fr/story/2026/12/1160007 | https://www.straitstimes.com/world/europe/frances-macron-says-first-test-of-new-missile-interceptor-for-ukraine-in-early-2027. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : France 24, France Info, Nations unies, RTS, Straits Times. Pays : CH, FR, INT, SG. Registre de veille : geopolitique. Score de priorité 86/100 (rang 5). Titre d'origine : « Guerre en Ukraine : le premier intercepteur antibalistique ukraino-européen sera testé \"au début de l'année 2027\", annonce Emmanuel Macron ». Articles de départ : https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/direct-guerre-en-ukraine-des-frappes-russes-font-sept-morts-a-kiev-quelques-heures-avant-une-visite-de-volodymyr-zelensky-a-paris_8331276.html#xtor=RSS-3-[lestitres] | https://www.france24.com/fr/europe/20261215-en-direct-ukraine-russie-attaques-missiles-balistiques-kiev-morts-zelensky-poutine | https://news.un.org/feed/view/fr/story/2026/12/1160007 | https://www.straitstimes.com/world/europe/frances-macron-says-first-test-of-new-missile-interceptor-for-ukraine-in-early-2027. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-31 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-16",
           "publie_le": null,
@@ -4693,7 +4744,7 @@
           "question": "La déclaration de Volodymyr Zelensky le 16 décembre 2026, se disant prêt à quitter le pouvoir si la Russie arrête la guerre, peut-elle débloquer les négociations de paix ou au contraire affaiblir la position ukrainienne face à Poutine ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 16 décembre 2026, le président ukrainien Volodymyr Zelensky a déclaré être prêt à démissionner et à ne pas se représenter si cela pouvait mettre fin à la guerre avec la Russie. Il a accusé Vladimir Poutine d'envoyer des « messages fous » sur la légitimité de son gouvernement pour éviter les pourparlers. La veille, au G20 de Miami, Poutine avait affirmé que l'Ukraine avait besoin d'un gouvernement légitime avant tout traité de paix, tandis que Trump estimait que Poutine « veut un accord » contrairement à Zelensky.",
           "rationnel": "La question : la déclaration de Volodymyr Zelensky le 16 décembre 2026, se disant prêt à quitter le pouvoir si la Russie arrête la guerre, peut-elle débloquer les négociations de paix ou au contraire affaiblir la position ukrainienne face à Poutine ? L'issue est ouverte car Zelensky répond directement à l'exigence de Poutine, qui a déclaré au G20 que l'Ukraine avait besoin d'un « gouvernement légitime » avant tout traité. Cette offre peut soit forcer Poutine à accepter des pourparlers (car il perd son prétexte), soit être utilisée par Moscou pour exiger des concessions supplémentaires. Un scénario favorable verrait Poutine accepter un cessez-le-feu en échange de la démission de Zelensky, un scénario stable verrait Poutine ignorer l'offre et continuer la guerre, un scénario dégradé verrait Zelensky perdre le soutien de ses alliés et de son opinion publique, affaiblissant l'Ukraine. Pour un lecteur français, l'enjeu est la crédibilité de l'engagement occidental et l'avenir de la démocratie ukrainienne.",
           "angle": null,
@@ -4733,7 +4784,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : Channel NewsAsia, Hindustan Times, Japan Times, Korea Times, Straits Times. Pays : IN, JP, KR, SG. Registre de veille : geopolitique. Score de priorité 66/100 (rang 47). Titre d'origine : « Zelenskyy says he is ready to step down if Russia stops the war ». Articles de départ : https://www.japantimes.co.jp/news/2026/12/16/world/politics/zelenskyy-step-down-russia-war/ | https://www.straitstimes.com/world/europe/ukraines-zelensky-ready-to-step-down-if-russia-stops-the-war | https://www.koreatimes.co.kr/world/20261216/zelenskyy-says-he-is-ready-to-step-down-if-russia-stops-the-war?utm_source=rss | https://www.channelnewsasia.com/world/volodymyr-zelenskyy-vladimir-putin-russia-ends-war-ukraine-6719471. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : Channel NewsAsia, Hindustan Times, Japan Times, Korea Times, Straits Times. Pays : IN, JP, KR, SG. Registre de veille : geopolitique. Score de priorité 66/100 (rang 47). Titre d'origine : « Zelenskyy says he is ready to step down if Russia stops the war ». Articles de départ : https://www.japantimes.co.jp/news/2026/12/16/world/politics/zelenskyy-step-down-russia-war/ | https://www.straitstimes.com/world/europe/ukraines-zelensky-ready-to-step-down-if-russia-stops-the-war | https://www.koreatimes.co.kr/world/20261216/zelenskyy-says-he-is-ready-to-step-down-if-russia-stops-the-war?utm_source=rss | https://www.channelnewsasia.com/world/volodymyr-zelenskyy-vladimir-putin-russia-ends-war-ukraine-6719471. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-31 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-16",
           "publie_le": null,
@@ -4747,7 +4798,7 @@
           "question": "L'absence de mention de la guerre en Ukraine dans la déclaration finale du G20 de Miami, le 15 décembre 2026, et le refus du Brésil de la signer, annoncent-ils un affaiblissement durable du multilatéralisme ou une recomposition des alliances ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le sommet du G20 organisé par Donald Trump à Doral (Miami) les 14 et 15 décembre 2026 s'est achevé sur une déclaration finale qui ne mentionne pas la guerre en Ukraine. Le Brésil, seul pays, a refusé de signer ce texte. Poutine a participé à distance, et Trump a estimé que le président russe « veut un accord » contrairement à Zelensky. Les Européens ont fait front commun pour soutenir l'Ukraine, mais sans parvenir à inscrire le conflit dans la déclaration.",
           "rationnel": "La question : l'absence de mention de la guerre en Ukraine dans la déclaration finale du G20 de Miami, le 15 décembre 2026, et le refus du Brésil de la signer, annoncent-ils un affaiblissement durable du multilatéralisme ou une recomposition des alliances ? L'issue est ouverte car le G20, forum des principales puissances économiques, n'a pas réussi à s'accorder sur le conflit majeur en cours, et le Brésil a fait cavalier seul. Cela peut soit précipiter une fragmentation des instances internationales (G7, ONU, BRICS), soit pousser à une réforme du multilatéralisme. Un scénario favorable verrait un nouveau consensus émerger autour d'un G20 élargi aux puissances émergentes, un scénario stable maintiendrait le statu quo avec des déclarations de plus en plus vides, un scénario dégradé verrait le G20 perdre toute pertinence et les conflits se régler par des alliances ad hoc. Pour un lecteur français, l'enjeu est la place de la France et de l'UE dans un monde où les grandes puissances (États-Unis, Russie, Chine, Brésil) ne partagent plus les mêmes règles.",
           "angle": null,
@@ -4787,7 +4838,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 14 média(s) : 20 Minutes, Courrier international, Dawn, Deutsche Welle, France 24, LCP, La Libre, Le Figaro. Pays : BE, CH, DE, EU, FR, GB, PK. Registre de veille : geopolitique. Score de priorité 93/100 (rang 8). Titre d'origine : « Au G20 de Miami, une déclaration finale muette sur l’Ukraine, que le Brésil refuse de signer ». Articles de départ : https://www.lefigaro.fr/international/au-g20-de-miami-l-ombre-de-vladimir-poutine-plane-sur-le-sommet-malgre-son-absence-20261214 | https://www.france24.com/fr/vid%C3%A9o/20261215-face-%C3%A0-poutine-l-union-europ%C3%A9enne-fait-front-commun-au-g20 | https://www.rfi.fr/fr/%C3%A9conomie/20261214-direct-sommet-du-g20-aux-%C3%A9tats-unis-donald-trump-re%C3%A7oit-en-floride-les-dirigeants-mondiaux-sur-fond-de-multiples-tensions | https://www.touteleurope.eu/l-ue-dans-le-monde/au-g20-vladimir-poutine-defend-sa-guerre-en-ukraine-les-europeens-lui-opposent-un-front-uni/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 14 média(s) : 20 Minutes, Courrier international, Dawn, Deutsche Welle, France 24, LCP, La Libre, Le Figaro. Pays : BE, CH, DE, EU, FR, GB, PK. Registre de veille : geopolitique. Score de priorité 93/100 (rang 8). Titre d'origine : « Au G20 de Miami, une déclaration finale muette sur l’Ukraine, que le Brésil refuse de signer ». Articles de départ : https://www.lefigaro.fr/international/au-g20-de-miami-l-ombre-de-vladimir-poutine-plane-sur-le-sommet-malgre-son-absence-20261214 | https://www.france24.com/fr/vid%C3%A9o/20261215-face-%C3%A0-poutine-l-union-europ%C3%A9enne-fait-front-commun-au-g20 | https://www.rfi.fr/fr/%C3%A9conomie/20261214-direct-sommet-du-g20-aux-%C3%A9tats-unis-donald-trump-re%C3%A7oit-en-floride-les-dirigeants-mondiaux-sur-fond-de-multiples-tensions | https://www.touteleurope.eu/l-ue-dans-le-monde/au-g20-vladimir-poutine-defend-sa-guerre-en-ukraine-les-europeens-lui-opposent-un-front-uni/. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-31 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-16",
           "publie_le": null,
@@ -4854,7 +4905,7 @@
           "question": "L'accord de coopération sur les semi-conducteurs entre Xi Jinping et Donald Trump, annoncé le 15 décembre 2026, peut-il aboutir à une levée des restrictions américaines et à une normalisation des échanges technologiques d'ici 2028 ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 15 décembre 2026, en marge du sommet du G20 à Miami, le président américain Donald Trump et le président chinois Xi Jinping ont convenu d'engager une coopération dans le secteur des semi-conducteurs. Depuis 2022, Washington multiplie les restrictions à l'exportation de puces de pointe vers la Chine. Les semi-conducteurs sont au cœur de la rivalité technologique entre les deux premières puissances mondiales.",
           "rationnel": "La question : l'accord de coopération sur les semi-conducteurs entre Xi Jinping et Donald Trump, annoncé le 15 décembre 2026, peut-il aboutir à une levée des restrictions américaines et à une normalisation des échanges technologiques d'ici 2028 ? L'issue est ouverte car les deux présidents ont annoncé une coopération, mais les restrictions américaines en vigueur depuis 2022 et la rivalité technologique profonde entre les deux pays créent une tension. Le scénario favorable verrait une levée progressive des restrictions et une coopération accrue, le stable un maintien des restrictions avec des exceptions ciblées, le dégradé un échec de la coopération et un durcissement des sanctions. L'enjeu pour un lecteur français est l'impact sur les chaînes d'approvisionnement mondiales, les prix des biens électroniques et la position de l'Europe dans la compétition technologique.",
           "angle": null,
@@ -4893,7 +4944,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 7 média(s) : BFM, BFM TV, Foreign Policy, Ouest-France, RTBF, Radio-Canada, Times of India. Pays : BE, CA, FR, IN, US. Registre de veille : geopolitique. Score de priorité 100/100 (rang 1). Titre d'origine : « Xi et Trump conviennent de coopérer pour les puces électroniques, selon la Chine ». Articles de départ : https://www.ouest-france.fr/monde/etats-unis/xi-jinping-et-donald-trump-sengagent-a-cooperer-dans-les-puces-electroniques-12273b36-f913-11f1-bc35-f5b0b2963f67?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu | https://www.bfmtv.com/economie/international/un-resultat-gagnant-gagnant-selon-pekin-malgre-les-restrictions-imposees-par-washington-donald-trump-et-xi-jinping-affirment-qu-ils-vont-cooperer-dans-le-secteur-des-puces-electroniques_AD-202612160103.html | https://www.bfmtv.com/economie/international/un-resultat-gagnant-gagnant-selon-pekin-malgre-les-restrictions-imposees-par-washington-donald-trump-et-xi-jinping-affirment-qu-ils-vont-cooperer-dans-le-secteur-des-puces-electroniques_AD-202612160103.html | https://www.rtbf.be/article/xi-et-trump-conviennent-de-cooperer-pour-les-puces-electroniques-selon-la-chine-11830826. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 7 média(s) : BFM, BFM TV, Foreign Policy, Ouest-France, RTBF, Radio-Canada, Times of India. Pays : BE, CA, FR, IN, US. Registre de veille : geopolitique. Score de priorité 100/100 (rang 1). Titre d'origine : « Xi et Trump conviennent de coopérer pour les puces électroniques, selon la Chine ». Articles de départ : https://www.ouest-france.fr/monde/etats-unis/xi-jinping-et-donald-trump-sengagent-a-cooperer-dans-les-puces-electroniques-12273b36-f913-11f1-bc35-f5b0b2963f67?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu | https://www.bfmtv.com/economie/international/un-resultat-gagnant-gagnant-selon-pekin-malgre-les-restrictions-imposees-par-washington-donald-trump-et-xi-jinping-affirment-qu-ils-vont-cooperer-dans-le-secteur-des-puces-electroniques_AD-202612160103.html | https://www.bfmtv.com/economie/international/un-resultat-gagnant-gagnant-selon-pekin-malgre-les-restrictions-imposees-par-washington-donald-trump-et-xi-jinping-affirment-qu-ils-vont-cooperer-dans-le-secteur-des-puces-electroniques_AD-202612160103.html | https://www.rtbf.be/article/xi-et-trump-conviennent-de-cooperer-pour-les-puces-electroniques-selon-la-chine-11830826. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-31 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-16",
           "publie_le": null,
@@ -9295,6 +9346,50 @@
       "entrees": [
         {
           "type": "sujet",
+          "id": "actualite-francaise-securite-sociale-2027-le-deficit-peut-il-etre",
+          "titre": "Sécurité sociale 2027 : le déficit peut-il être réduit sans aggraver les inégalités ?",
+          "question": "Le projet de loi de financement de la sécurité sociale pour 2027 peut-il réduire le déficit de la Sécurité sociale sans provoquer une crise sociale en France ?",
+          "tag": "Actu. française",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le projet de loi de financement de la sécurité sociale pour 2027 a été présenté par le gouvernement français. Il prévoit une réduction du déficit de la Sécurité sociale, un gel des allocations familiales, une baisse du remboursement de certains soins, et la prorogation de la contribution exceptionnelle des organismes complémentaires. Le texte est examiné par le Parlement en décembre 2026.",
+          "rationnel": "La question : Le projet de loi de financement de la sécurité sociale pour 2027 peut-il réduire le déficit de la Sécurité sociale sans provoquer une crise sociale en France ? L'issue est ouverte car le texte prévoit des mesures impopulaires (gel des allocations familiales, baisse du remboursement de certains soins, prorogation de la contribution exceptionnelle des organismes complémentaires) qui doivent être votées par le Parlement. Les forces en présence sont le gouvernement Lecornu, qui cherche à réduire le déficit, et les oppositions (gauche, syndicats) qui dénoncent une austérité. L'enjeu pour un lecteur français est direct : ses prestations sociales et ses cotisations peuvent être modifiées.",
+          "angle": null,
+          "a_verifier": "Montant exact du déficit visé, date du vote final, et réactions des syndicats et des oppositions.",
+          "mots_cles": [
+            "PLFSS 2027",
+            "déficit Sécurité sociale",
+            "gel allocations familiales",
+            "baisse remboursement soins",
+            "contribution complémentaires",
+            "gouvernement Lecornu"
+          ],
+          "scenarios": {
+            "favorable": "Le texte est adopté sans amendements majeurs, le déficit de la Sécurité sociale est réduit de 2 milliards d'euros d'ici 2028, et les mesures sont acceptées par la population.",
+            "stable": "Le texte est adopté avec des amendements, le déficit reste stable à 5 % du PIB, et des concessions sont faites (ex. maintien des allocations pour les bas revenus).",
+            "degrade": "Le texte est rejeté ou provoque une motion de censure, le gouvernement tombe, et le déficit de la Sécurité sociale se creuse, avec un risque de crise politique et sociale."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Vie-publique — Projet de loi de financement de la sécurité sociale pour 2027",
+              "url": "https://www.vie-publique.fr/loi/305082-projet-de-loi-de-financement-de-la-securite-sociale-pour-plfss-2027?egn-publisher=dila_vp&egn-name=informer_rss_lois"
+            },
+            {
+              "titre": "MarketWatch — ‘I have no financial safety net’: I’m 66, rely on Social Security and have just $500 in savings. What hope do I have?",
+              "url": "https://www.marketwatch.com/story/i-have-no-financial-safety-net-im-66-rely-on-social-security-and-have-500-in-savings-what-politician-speaks-for-me-be2126cb?mod=mw_rss_topstories"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-31 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : MarketWatch, Vie-publique. Pays : FR, US. Registre de veille : france. Score de priorité 68/100 (rang 36). Titre d'origine : « Projet de loi de financement de la sécurité sociale pour 2027 ». Articles de départ : https://www.vie-publique.fr/loi/305082-projet-de-loi-de-financement-de-la-securite-sociale-pour-plfss-2027?egn-publisher=dila_vp&egn-name=informer_rss_lois | https://www.marketwatch.com/story/i-have-no-financial-safety-net-im-66-rely-on-social-security-and-have-500-in-savings-what-politician-speaks-for-me-be2126cb?mod=mw_rss_topstories. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-31",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
           "id": "actualite-francaise-face-aux-cyberattaques-massives-le-gouvernement",
           "titre": "Face aux cyberattaques massives, le gouvernement va-t-il devoir couper régulièrement des services publics ?",
           "question": "La stratégie de Sébastien Lecornu, annoncée le 30 décembre 2026, consistant à accepter des interruptions temporaires de services de l'État face aux cyberattaques, peut-elle protéger efficacement les données et services publics français ?",
@@ -10187,7 +10282,7 @@
           "question": "Édouard Philippe et Gabriel Attal parviendront-ils à se démarquer du bilan d'Emmanuel Macron pour devenir des candidats crédibles à la présidentielle de 2027 ?",
           "tag": "Actu. française",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 16 décembre 2026, Le Monde analyse la situation d'Édouard Philippe et Gabriel Attal, tous deux anciens Premiers ministres d'Emmanuel Macron, en vue de la présidentielle de 2027. Ils sont décrits comme 'lestés par leur statut d'héritiers', sans parvenir à trouver la bonne posture vis-à-vis du bilan du chef de l'État ni à susciter l'enthousiasme. Gabriel Attal a présenté un programme sur l'Europe souveraine.",
           "rationnel": "La question : Édouard Philippe et Gabriel Attal parviendront-ils à se démarquer du bilan d'Emmanuel Macron pour devenir des candidats crédibles à la présidentielle de 2027 ? L'issue est ouverte car les deux anciens premiers ministres peinent à trouver une posture vis-à-vis du bilan macroniste et à susciter l'enthousiasme. L'enjeu pour un lecteur français est l'offre politique pour 2027, notamment la capacité du camp présidentiel à présenter un candidat compétitif.",
           "angle": null,
@@ -10216,7 +10311,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Le Monde, Toute l'Europe. Pays : EU, FR. Registre de veille : france. Score de priorité 68/100 (rang 26). Titre d'origine : « Présidentielle 2027 : Edouard Philippe et Gabriel Attal lestés par leur statut d’héritiers d’Emmanuel Macron ». Articles de départ : https://www.lemonde.fr/politique/article/2026/12/16/presidentielle-2027-edouard-philippe-et-gabriel-attal-lestes-par-leur-statut-d-heritiers-d-emmanuel-macron_6822128_823448.html | https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-souveraine-dans-le-programme-de-gabriel-attal/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Le Monde, Toute l'Europe. Pays : EU, FR. Registre de veille : france. Score de priorité 68/100 (rang 26). Titre d'origine : « Présidentielle 2027 : Edouard Philippe et Gabriel Attal lestés par leur statut d’héritiers d’Emmanuel Macron ». Articles de départ : https://www.lemonde.fr/politique/article/2026/12/16/presidentielle-2027-edouard-philippe-et-gabriel-attal-lestes-par-leur-statut-d-heritiers-d-emmanuel-macron_6822128_823448.html | https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-souveraine-dans-le-programme-de-gabriel-attal/. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-31 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-16",
           "publie_le": null,
@@ -10230,7 +10325,7 @@
           "question": "La Cour de cassation va-t-elle confirmer l'inéligibilité de Marine Le Pen, l'écartant de la présidentielle 2027, ou son recours aboutira-t-il à un nouveau procès ?",
           "tag": "Actu. française",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 16 décembre 2026, la Cour de cassation examine le recours de Marine Le Pen contre sa condamnation pour détournement de fonds européens, qui inclut une peine d'inéligibilité. La Cour doit décider si les QPC soulevées sont « nouvelles ou sérieuses ». Si non, l'audience au fond est fixée au 4 mars 2027. Marine Le Pen est candidate déclarée à la présidentielle d'avril-mai 2027. Les sondages la donnent en tête au premier tour.",
           "rationnel": "La question : La Cour de cassation va-t-elle confirmer l'inéligibilité de Marine Le Pen, l'écartant de la présidentielle 2027, ou son recours aboutira-t-il à un nouveau procès ? L'issue est ouverte car la Cour examine le 16 décembre 2026 le sérieux des questions prioritaires de constitutionnalité (QPC) soulevées par la défense. Si les QPC sont jugées non sérieuses, la Cour fixera l'audience au fond au 4 mars 2027, soit deux mois avant le premier tour. Si elles sont sérieuses, un renvoi au Conseil constitutionnel retarderait la décision. Pour un lecteur français, l'enjeu est l'éligibilité de la candidate du RN, donnée favorite des sondages, et donc l'équilibre de la présidentielle.",
           "angle": null,
@@ -10269,7 +10364,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 4 média(s) : 20 Minutes, France Culture, France Info, Libération. Pays : FR. Registre de veille : france. Score de priorité 65/100 (rang 50). Titre d'origine : « Marine Le Pen menacée par l’inéligibilité : la Cour de cassation se penche sur le recours de la candidate ». Articles de départ : https://www.liberation.fr/politique/elections/marine-le-pen-menacee-par-lineligibilite-la-cour-de-cassation-se-penche-sur-le-recours-de-la-candidate-20261215_QPQRI7NYMVD6DK2TPAWH5R6K5Y/ | https://www.franceinfo.fr/politique/front-national/affaire-des-assistants-fn-au-parlement-europeen/si-l-examen-du-pourvoi-en-cassation-de-marine-le-pen-se-tient-le-4-mars-2027-que-peut-il-se-passer-pour-la-candidate-du-rn-a-la-presidentielle_8325306.html#xtor=RSS-3-[lestitres] | https://www.20minutes.fr/justice/4270446-20261216-marine-pen-incertitude-etape-judiciaire-cruciale-candidate-rn-devant-cour-cassation?at_medium=display&at_campaign=149 | https://www.radiofrance.fr/franceculture/podcasts/journal-de-12h30/journal-de-12h30-du-mercredi-16-decembre-2026-3926510. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 4 média(s) : 20 Minutes, France Culture, France Info, Libération. Pays : FR. Registre de veille : france. Score de priorité 65/100 (rang 50). Titre d'origine : « Marine Le Pen menacée par l’inéligibilité : la Cour de cassation se penche sur le recours de la candidate ». Articles de départ : https://www.liberation.fr/politique/elections/marine-le-pen-menacee-par-lineligibilite-la-cour-de-cassation-se-penche-sur-le-recours-de-la-candidate-20261215_QPQRI7NYMVD6DK2TPAWH5R6K5Y/ | https://www.franceinfo.fr/politique/front-national/affaire-des-assistants-fn-au-parlement-europeen/si-l-examen-du-pourvoi-en-cassation-de-marine-le-pen-se-tient-le-4-mars-2027-que-peut-il-se-passer-pour-la-candidate-du-rn-a-la-presidentielle_8325306.html#xtor=RSS-3-[lestitres] | https://www.20minutes.fr/justice/4270446-20261216-marine-pen-incertitude-etape-judiciaire-cruciale-candidate-rn-devant-cour-cassation?at_medium=display&at_campaign=149 | https://www.radiofrance.fr/franceculture/podcasts/journal-de-12h30/journal-de-12h30-du-mercredi-16-decembre-2026-3926510. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-31 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-16",
           "publie_le": null,
@@ -10283,7 +10378,7 @@
           "question": "Le modèle français des filières à responsabilité élargie du producteur (REP) sera-t-il refondu d'ici 2028 pour résoudre les conflits d'intérêts et le manque d'efficacité pointés par l'Autorité de la concurrence ?",
           "tag": "Actu. française",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "L'Autorité de la concurrence a rendu un avis le 16 décembre 2026 alertant sur les « conflits d'intérêts » et le « manque d'efficacité » du modèle français de gestion des déchets, notamment les filières à responsabilité élargie du producteur (REP). Le régulateur appelle à une refonte en profondeur du système. La France compte 343 centres de données et projette d'en construire 82 nouveaux, selon une enquête du Monde.",
           "rationnel": "La question : Le modèle français des filières à responsabilité élargie du producteur (REP) sera-t-il refondu d'ici 2028 pour résoudre les conflits d'intérêts et le manque d'efficacité pointés par l'Autorité de la concurrence ? L'issue est ouverte car l'avis du régulateur, rendu le 16 décembre 2026, appelle à une refonte en profondeur, mais les filières REP impliquent des acteurs économiques puissants (producteurs, éco-organismes) qui peuvent résister au changement. Le gouvernement devra arbitrer entre le statu quo, une réforme partielle ou une refonte complète. L'enjeu pour un lecteur français est direct : le coût et l'efficacité du recyclage et du traitement des déchets, qui pèsent sur les finances publiques et l'environnement.",
           "angle": null,
@@ -10314,7 +10409,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Acrimed, Le Monde. Pays : FR. Registre de veille : france. Score de priorité 66/100 (rang 39). Titre d'origine : « « Conflits d’intérêts », « manque d’efficacité » : l’Autorité de la concurrence alerte sur les défaillances du modèle français de gestion de ». Articles de départ : https://www.lemonde.fr/planete/article/2026/12/16/conflits-d-interets-manque-d-efficacite-l-autorite-de-la-concurrence-alerte-sur-les-defaillances-du-modele-francais-de-gestion-des-dechets_6822179_3244.html | https://www.acrimed.org/A-France-Inter-la-moderation-a-sens-unique. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Acrimed, Le Monde. Pays : FR. Registre de veille : france. Score de priorité 66/100 (rang 39). Titre d'origine : « « Conflits d’intérêts », « manque d’efficacité » : l’Autorité de la concurrence alerte sur les défaillances du modèle français de gestion de ». Articles de départ : https://www.lemonde.fr/planete/article/2026/12/16/conflits-d-interets-manque-d-efficacite-l-autorite-de-la-concurrence-alerte-sur-les-defaillances-du-modele-francais-de-gestion-des-dechets_6822179_3244.html | https://www.acrimed.org/A-France-Inter-la-moderation-a-sens-unique. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-31 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-16",
           "publie_le": null,
@@ -12888,7 +12983,7 @@
           "question": "La France parviendra-t-elle à concilier la construction de 82 nouveaux data centers d'ici 2030 avec ses objectifs climatiques, malgré leur consommation énergétique et en eau croissante ?",
           "tag": "Sciences",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "La France compte 343 centres de données et projette d'en faire construire 82 nouveaux, d'après une enquête du Monde menée avec Investigate Europe, Hubblo et Data for Good. Les data centers sont de gros consommateurs d'énergie et d'eau, et leur impact écologique est croissant. Le New York Times rapporte des défis de financement pour les entreprises d'IA, dites « neoclouds ».",
           "rationnel": "La question : La France parviendra-t-elle à concilier la construction de 82 nouveaux data centers d'ici 2030 avec ses objectifs climatiques, malgré leur consommation énergétique et en eau croissante ? L'issue est ouverte car la France compte déjà 343 centres de données et projette d'en construire 82 nouveaux, selon une enquête du Monde. Les data centers sont de gros consommateurs d'électricité et d'eau, ce qui entre en conflit avec les objectifs de réduction des émissions de CO2. Le gouvernement devra arbitrer entre développement numérique, transition écologique et acceptabilité locale. L'enjeu pour un lecteur français est la soutenabilité du numérique et l'impact sur sa facture d'électricité.",
           "angle": null,
@@ -12920,7 +13015,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Le Monde, New York Times. Pays : FR, US. Registre de veille : sciences. Score de priorité 63/100 (rang 49). Titre d'origine : « Quel est l’impact écologique des data centers ? Comprendre en trois minutes ». Articles de départ : https://www.lemonde.fr/comprendre-en-3-minutes/video/2026/12/04/quel-est-l-impact-ecologique-des-data-centers-comprendre-en-trois-minutes_6818182_6176283.html | https://www.nytimes.com/2026/12/14/technology/ai-data-center-companies-financing.html. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Le Monde, New York Times. Pays : FR, US. Registre de veille : sciences. Score de priorité 63/100 (rang 49). Titre d'origine : « Quel est l’impact écologique des data centers ? Comprendre en trois minutes ». Articles de départ : https://www.lemonde.fr/comprendre-en-3-minutes/video/2026/12/04/quel-est-l-impact-ecologique-des-data-centers-comprendre-en-trois-minutes_6818182_6176283.html | https://www.nytimes.com/2026/12/14/technology/ai-data-center-companies-financing.html. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-31 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-16",
           "publie_le": null,
@@ -12934,7 +13029,7 @@
           "question": "Le lancement de Muse en Inde et les décisions réglementaires au Royaume-Uni et dans l'UE vont-ils permettre à Meta de verrouiller WhatsApp aux seuls agents IA autorisés, ou les régulateurs imposeront-ils une ouverture à la concurrence d'ici fin 2027 ?",
           "tag": "Sciences",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 16 décembre 2026, Meta a lancé son agent IA Muse en Inde, disponible uniquement sur iOS. Quelques jours plus tôt, Meta avait forcé l'agent rival Instinct hors de WhatsApp. Le Royaume-Uni a ordonné à Meta de permettre des agents IA rivaux sur WhatsApp, utilisant un pouvoir intérimaire similaire à une action déjà menée dans l'UE.",
           "rationnel": "La question : Le lancement de Muse en Inde et les décisions réglementaires au Royaume-Uni et dans l'UE vont-ils permettre à Meta de verrouiller WhatsApp aux seuls agents IA autorisés, ou les régulateurs imposeront-ils une ouverture à la concurrence d'ici fin 2027 ? L'issue est ouverte car Meta a lancé Muse en Inde après avoir forcé l'agent rival Instinct hors de WhatsApp, tandis que le Royaume-Uni a ordonné à Meta de permettre des agents rivaux, suivant l'exemple de l'UE. L'enjeu pour un lecteur français est de savoir si les messageries deviendront des plateformes fermées dominées par un seul acteur ou resteront ouvertes à l'innovation concurrente.",
           "angle": null,
@@ -12974,7 +13069,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 4 média(s) : Channel NewsAsia, Euractiv, Investing.com, TechCrunch. Pays : EU, SG, US. Registre de veille : sciences. Score de priorité 64/100 (rang 59). Titre d'origine : « Meta launches Muse AI agent in India, days after booting rival agents off WhatsApp ». Articles de départ : https://www.investing.com/news/stock-market-news/meta-launches-muse-ai-agent-in-india-days-after-booting-rival-agents-off-whatsapp-5088938 | https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/ | https://www.rapporteur.com/news/uk-orders-meta-to-allow-rival-ai-agents-on-whatsapp/ | https://www.channelnewsasia.com/business/meta-launches-muse-ai-agent-in-india-days-after-booting-rival-agents-whatsapp-6719701. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 4 média(s) : Channel NewsAsia, Euractiv, Investing.com, TechCrunch. Pays : EU, SG, US. Registre de veille : sciences. Score de priorité 64/100 (rang 59). Titre d'origine : « Meta launches Muse AI agent in India, days after booting rival agents off WhatsApp ». Articles de départ : https://www.investing.com/news/stock-market-news/meta-launches-muse-ai-agent-in-india-days-after-booting-rival-agents-off-whatsapp-5088938 | https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/ | https://www.rapporteur.com/news/uk-orders-meta-to-allow-rival-ai-agents-on-whatsapp/ | https://www.channelnewsasia.com/business/meta-launches-muse-ai-agent-in-india-days-after-booting-rival-agents-whatsapp-6719701. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-31 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-16",
           "publie_le": null,
@@ -12988,7 +13083,7 @@
           "question": "L'approbation par les États membres de l'ESA, le 15 décembre 2026, de travaux préparatoires pour un vol spatial habité autonome va-t-elle aboutir à un programme opérationnel d'ici 2035, ou rester au stade des études ?",
           "tag": "Sciences",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 15 décembre 2026, à Rome, les États membres de l'ESA ont approuvé le lancement immédiat de travaux préparatoires pour un vol spatial habité autonome. Une première enveloppe a été débloquée. La décision finale d'aller vers un programme opérationnel n'est pas encore prise. Le contexte est marqué par la fin annoncée des moyens américains actuels de transport spatial.",
           "rationnel": "La question : l'approbation par les États membres de l'ESA, le 15 décembre 2026, de travaux préparatoires pour un vol spatial habité autonome va-t-elle aboutir à un programme opérationnel d'ici 2035, ou rester au stade des études ? L'issue est ouverte car la décision finale n'est pas prise, le financement n'est que partiel, et des divergences entre États membres persistent. L'enjeu pour un lecteur français est l'indépendance spatiale de l'Europe, avec des implications technologiques, industrielles et de souveraineté.",
           "angle": null,
@@ -13022,7 +13117,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Le Monde, RTS. Pays : CH, FR. Registre de veille : sciences. Score de priorité 68/100 (rang 33). Titre d'origine : « L’Agence spatiale européenne met le cap sur le vol spatial habité autonome ». Articles de départ : https://www.lemonde.fr/sciences/article/2026/12/15/l-agence-spatiale-europeenne-met-le-cap-sur-le-vol-spatial-habite-autonome_6821898_1650684.html | https://www.rts.ch/info/monde/2026/article/espace-l-europe-lance-son-projet-de-vols-habites-29448981.html?rts_source=rss_t | https://news.google.com/rss/articles/CBMi3wFBVV95cUxOU1Q4YzJNOTA2Y2ZCUTdfNnY2S0xsdm9CU1ZyMlNCU3Y3MGJtOElpZTlXS0N6U3NOWFUtVUMxc1ZCTUh3dEhqaENwUkZGTDdBcUs5eUQyWHpOX05UREFtUTltaEdIRklzandCVXN4TXdWQzZsS0t3VUR0YUo0ZFRPajhYdmtDSDA4V2VSZDFBQWRKYzVwS1NRVVR6UXAyejU0OGZ3VGdmY0RRR3hPUjcxaWxhVFZYSHFFQXVLc2VYdW5HZkxJX0VKeUI1WGlmenFWQ0o0NFFOQ1l6bXlPd29j?oc=5. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Le Monde, RTS. Pays : CH, FR. Registre de veille : sciences. Score de priorité 68/100 (rang 33). Titre d'origine : « L’Agence spatiale européenne met le cap sur le vol spatial habité autonome ». Articles de départ : https://www.lemonde.fr/sciences/article/2026/12/15/l-agence-spatiale-europeenne-met-le-cap-sur-le-vol-spatial-habite-autonome_6821898_1650684.html | https://www.rts.ch/info/monde/2026/article/espace-l-europe-lance-son-projet-de-vols-habites-29448981.html?rts_source=rss_t | https://news.google.com/rss/articles/CBMi3wFBVV95cUxOU1Q4YzJNOTA2Y2ZCUTdfNnY2S0xsdm9CU1ZyMlNCU3Y3MGJtOElpZTlXS0N6U3NOWFUtVUMxc1ZCTUh3dEhqaENwUkZGTDdBcUs5eUQyWHpOX05UREFtUTltaEdIRklzandCVXN4TXdWQzZsS0t3VUR0YUo0ZFRPajhYdmtDSDA4V2VSZDFBQWRKYzVwS1NRVVR6UXAyejU0OGZ3VGdmY0RRR3hPUjcxaWxhVFZYSHFFQXVLc2VYdW5HZkxJX0VKeUI1WGlmenFWQ0o0NFFOQ1l6bXlPd29j?oc=5. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-31 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-16",
           "publie_le": null,
@@ -16912,7 +17007,7 @@
           "question": "Les mesures de relance de la consommation en Chine parviendront-elles à inverser la tendance de la demande intérieure d'ici 2028, ou la stagnation persistera-t-elle ?",
           "tag": "Économie & finance",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 16 décembre 2026, le New York Times et The Economist rapportent que les consommateurs chinois continuent de limiter leurs dépenses malgré les subventions gouvernementales. Les effets des mesures de relance s'estompent, exposant la profondeur des difficultés économiques intérieures. La Chine cherche à réorienter son modèle vers la consommation intérieure.",
           "rationnel": "La question : les mesures de relance de la consommation en Chine parviendront-elles à inverser la tendance de la demande intérieure d'ici 2028, ou la stagnation persistera-t-elle ? L'issue est ouverte car les subventions gouvernementales montrent des effets limités, et les consommateurs chinois restent prudents face aux incertitudes économiques. L'enjeu pour un lecteur français est l'impact sur la croissance mondiale et les exportations françaises vers la Chine.",
           "angle": null,
@@ -16941,7 +17036,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : New York Times, The Economist. Pays : GB, US. Registre de veille : economie. Score de priorité 68/100 (rang 24). Titre d'origine : « China Wants to Encourage Spending, but Consumers Are Holding Back ». Articles de départ : https://www.nytimes.com/2026/12/14/business/china-retail-sales-slump.html | https://www.economist.com/finance-and-economics/2026/12/16/how-the-grinch-stole-chinas-consumer-spending. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-16 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : New York Times, The Economist. Pays : GB, US. Registre de veille : economie. Score de priorité 68/100 (rang 24). Titre d'origine : « China Wants to Encourage Spending, but Consumers Are Holding Back ». Articles de départ : https://www.nytimes.com/2026/12/14/business/china-retail-sales-slump.html | https://www.economist.com/finance-and-economics/2026/12/16/how-the-grinch-stole-chinas-consumer-spending. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2026-12-31 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-16",
           "publie_le": null,
