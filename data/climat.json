@@ -893,56 +893,56 @@
    "variation": 1
   },
   "2026-12-29": {
-   "score": 34,
+   "score": 35,
    "etiquette": "Inquiétant",
-   "nb": 71,
+   "nb": 68,
    "cote": "off",
    "facteurs": [
-    {
-     "id": "frappes-americaines-sur-cuba-donald-trump-veut-imposer-son-t",
-     "titre": "Les avions de ligne n'ont plus le droit de survoler Cuba",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 6
-    },
     {
      "id": "palestine-le-bilan-des-morts-a-gaza-atteint-les-75-000-perso",
      "titre": "75 000 morts à Gaza, selon les autorités locales",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 4
+     "part": 5
+    },
+    {
+     "id": "cuba-severs-diplomatic-ties-with-u-s-after-completely-unjust",
+     "titre": "Cuba rompt ses relations avec les États-Unis",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 2
     },
     {
      "id": "la-grece-interdira-les-reseaux-sociaux-aux-enfants-de-moins-",
-     "titre": "Grèce : réseaux sociaux interdits aux moins de 15 ans le 1er janvier",
+     "titre": "La Grèce va interdire les réseaux sociaux aux moins de 15 ans",
      "sens": "on",
      "facteur": "avis du modèle",
-     "part": 2
+     "part": 3
     }
    ],
    "cotes": {
     "off": [
-     "Les avions de ligne n'ont plus le droit de survoler Cuba",
      "75 000 morts à Gaza, selon les autorités locales",
-     "Cuba rompt ses relations avec les États-Unis"
+     "Cuba rompt ses relations avec les États-Unis",
+     "Au moins 34 personnes ont été tuées dans l'attaque d'une église au Mozambique"
     ],
     "on": [
-     "Grèce : réseaux sociaux interdits aux moins de 15 ans le 1er janvier",
+     "La Grèce va interdire les réseaux sociaux aux moins de 15 ans",
      "Le paracétamol fabriqué en France arrivera en pharmacie en juillet, sans coûter plus cher aux patients",
      "Le Royaume-Uni refuse de soutenir les frappes américaines contre Cuba"
     ]
    },
    "sur": 10,
-   "inquietent": 45,
+   "inquietent": 43,
    "rassurent": 5,
    "temps": [
-    6,
-    39,
-    21,
+    5,
+    38,
+    20,
     5,
     0
    ],
-   "variation": 4
+   "variation": 5
   },
   "2026-12-30": {
    "score": 35,
@@ -994,17 +994,17 @@
     8,
     0
    ],
-   "variation": 1
+   "variation": 0
   },
   "2026-12-31": {
    "score": 37,
    "etiquette": "Inquiétant",
-   "nb": 100,
+   "nb": 104,
    "cote": "off",
    "facteurs": [
     {
-     "id": "frappes-americaines-sur-cuba-donald-trump-veut-imposer-son-t",
-     "titre": "Les avions de ligne n'ont plus le droit de survoler Cuba",
+     "id": "le-president-americain-donald-trump-envisagerait-une-nouvell",
+     "titre": "Menace de frappes américaines en Iran : le pétrole bondit de 5 %",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 3
@@ -1018,7 +1018,7 @@
     },
     {
      "id": "debut-de-la-treve-du-nouvel-an-entre-la-russie-et-l-ukraine-",
-     "titre": "Russie et Ukraine : une trêve de 48 heures débute",
+     "titre": "Guerre en Ukraine : une deuxième trêve de fin d'année a débuté",
      "sens": "on",
      "facteur": "avis du modèle",
      "part": 3
@@ -1026,24 +1026,24 @@
    ],
    "cotes": {
     "off": [
-     "Les avions de ligne n'ont plus le droit de survoler Cuba",
+     "Menace de frappes américaines en Iran : le pétrole bondit de 5 %",
      "Dix morts en Russie dans une frappe ukrainienne avant la trêve",
-     "Huit morts dans l'effondrement d'un immeuble à Leverkusen, un suspect grièvement blessé"
+     "Au moins 65 morts dans une avalanche au Cachemire"
     ],
     "on": [
-     "Russie et Ukraine : une trêve de 48 heures débute",
-     "Snapchat limite les ados à 90 minutes par jour",
-     "La France a son budget au 1er janvier, une première en deux ans"
+     "Guerre en Ukraine : une deuxième trêve de fin d'année a débuté",
+     "Snapchat paiera 350 millions de dollars pour addiction des ados",
+     "Budget et Sécu : le Conseil constitutionnel valide l'essentiel"
     ]
    },
    "sur": 10,
-   "inquietent": 66,
-   "rassurent": 19,
+   "inquietent": 70,
+   "rassurent": 21,
    "temps": [
-    19,
-    47,
-    15,
-    19,
+    20,
+    50,
+    13,
+    21,
     0
    ],
    "variation": 2

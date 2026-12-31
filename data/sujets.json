@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "8797b2da385a7bae05422ea94bb935fa32d39698abdadfba76ef5e05d0631381"
+    "md_sha256": "119be2b353ccad4b6183943f0658f95279cb845c9baabd3170bfaf2a7d469deb"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,59 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-la-chine-dit-pouvoir-produire-100-000-drones-d",
+          "titre": "La Chine dit pouvoir produire 100 000 drones d'attaque par an : l'équilibre militaire en Asie va-t-il basculer ?",
+          "question": "La capacité de production chinoise de 100 000 drones d'attaque par an, revendiquée fin 2026, va-t-elle modifier l'équilibre militaire dans l'Indo-Pacifique d'ici 2030 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Fin décembre 2026, des médias rapportent que la Chine revendique pouvoir construire 100 000 drones d'attaque par an. Les drones présentés au salon de Zhuhai sont décrits comme inspirés de l'expérience ukrainienne, mais conçus pour l'Indo-Pacifique. Aucune confirmation indépendante de ce chiffre n'est disponible.",
+          "rationnel": "La question : la capacité de production chinoise de 100 000 drones d'attaque par an, revendiquée fin 2026, va-t-elle modifier l'équilibre militaire dans l'Indo-Pacifique d'ici 2030 ? L'issue est ouverte car cette capacité, si elle se confirme, pourrait dissuader ou submerger les défenses adverses, mais dépend des contre-mesures (brouillage, laser) et des alliances régionales. Pour un lecteur français, l'enjeu est la stabilité en Asie et les implications pour les engagements de la France dans la région.",
+          "angle": null,
+          "a_verifier": "Chiffre réel de production vérifié par des sources indépendantes ; capacité opérationnelle des drones ; réactions des États-Unis et de Taïwan.",
+          "mots_cles": [
+            "Chine",
+            "100 000 drones",
+            "attaque",
+            "Zhuhai",
+            "Indo-Pacifique",
+            "production",
+            "équilibre militaire"
+          ],
+          "scenarios": {
+            "favorable": "La capacité chinoise est exagérée ou contrecarrée par des défenses antiaériennes avancées, l'équilibre reste stable.",
+            "stable": "La Chine atteint une production de 50 000 à 70 000 drones par an, augmentant sa capacité de nuisance sans renverser l'équilibre.",
+            "degrade": "La Chine produit 100 000 drones opérationnels par an, submergeant les défenses de Taïwan et des alliés, provoquant une course aux armements."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "The Interpreter (Lowy) — China claims it can build 100,000 attack drones a year",
+              "url": "https://www.lowyinstitute.org/the-interpreter/china-claims-it-can-build-100-000-attack-drones-a-year"
+            },
+            {
+              "titre": "Kyiv Independent — Russian drone attack critically injures 12-day-old baby in Kherson hours before New Year's ceasefire",
+              "url": "https://kyivindependent.com/russian-drone-attack-critically-injures-12-day-old-baby-in-kherson-hours-before-new-years-ceasefire/"
+            },
+            {
+              "titre": "Channel NewsAsia (Singapour) — Xi says China attains year's major economic goals, expects growth of about 4.6%",
+              "url": "https://www.channelnewsasia.com/asia/xi-says-china-attains-major-economic-goals-6744661"
+            },
+            {
+              "titre": "Foreign Policy — Our Most Read Stories of 2026",
+              "url": "https://foreignpolicy.com/2026/12/30/us-trump-foreign-policy-iran-war-diplomacy-news-top-stories/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-31 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : Channel NewsAsia, Foreign Policy, Kyiv Independent, The Interpreter, Wall Street Journal. Pays : AU, SG, UA, US. Registre de veille : geopolitique. Score de priorité 86/100 (rang 13). Titre d'origine : « China claims it can build 100,000 attack drones a year ». Articles de départ : https://www.lowyinstitute.org/the-interpreter/china-claims-it-can-build-100-000-attack-drones-a-year | https://kyivindependent.com/russian-drone-attack-critically-injures-12-day-old-baby-in-kherson-hours-before-new-years-ceasefire/ | https://www.channelnewsasia.com/asia/xi-says-china-attains-major-economic-goals-6744661 | https://foreignpolicy.com/2026/12/30/us-trump-foreign-policy-iran-war-diplomacy-news-top-stories/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-31",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
@@ -9346,6 +9399,109 @@
       "entrees": [
         {
           "type": "sujet",
+          "id": "actualite-francaise-les-derniers-v-ux-de-macron-va-t-il-annoncer-sa",
+          "titre": "Les derniers vœux de Macron : va-t-il annoncer sa candidature à un troisième mandat ?",
+          "question": "Lors de ses derniers vœux du 31 décembre 2026, Emmanuel Macron va-t-il annoncer sa candidature à un troisième mandat présidentiel, ou laisser planer le doute jusqu'à la date limite de dépôt des candidatures ?",
+          "tag": "Actu. française",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 31 décembre 2026, Emmanuel Macron adresse ses derniers vœux à la nation en tant que président de la République. Selon Le Monde, il n'exclut pas de se porter candidat à un troisième mandat, bien que la Constitution limite à deux mandats consécutifs. France Info précise que ce sera l'occasion pour lui de dresser un bilan après deux quinquennats. La question d'une éventuelle candidature divise la classe politique.",
+          "rationnel": "La question : lors de ses derniers vœux du 31 décembre 2026, Emmanuel Macron va-t-il annoncer sa candidature à un troisième mandat présidentiel, ou laisser planer le doute jusqu'à la date limite de dépôt des candidatures ? L'issue est ouverte car le président sortant n'a pas exclu de se représenter, mais la Constitution limite à deux mandats consécutifs, ce qui rend une troisième candidature juridiquement contestée. L'enjeu pour un lecteur français est de savoir si le paysage politique bascule immédiatement ou reste en suspens.",
+          "angle": null,
+          "a_verifier": "Texte exact des vœux ; réactions des partis ; avis du Conseil constitutionnel sur un troisième mandat.",
+          "mots_cles": [
+            "Emmanuel Macron vœux 2026",
+            "troisième mandat Macron",
+            "présidentielle 2027",
+            "candidature Macron"
+          ],
+          "scenarios": {
+            "favorable": "Macron annonce qu'il ne se représente pas, ouvrant la voie à une primaire ouverte à droite et au centre.",
+            "stable": "Macron ne fait aucune annonce claire, laissant le suspense jusqu'à la date limite de dépôt des candidatures en mars 2027.",
+            "degrade": "Macron annonce sa candidature, provoquant une crise constitutionnelle et des recours devant le Conseil constitutionnel."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Monde — Les derniers vœux d’Emmanuel Macron, un président de la République en quête d’avenir",
+              "url": "https://www.lemonde.fr/politique/article/2026/12/31/les-derniers-v-ux-d-emmanuel-macron-un-president-en-quete-d-avenir_6826853_823448.html"
+            },
+            {
+              "titre": "France Info — Derniers vœux d'Emmanuel Macron : un discours à l'heure du bilan pour le président de la République",
+              "url": "https://www.franceinfo.fr/replay-jt/france-2/8-heures/derniers-v-ux-d-emmanuel-macron-un-discours-a-l-heure-du-bilan-pour-le-president-de-la-republique_8351150.html#xtor=RSS-3-%5Bpolitique%5D"
+            },
+            {
+              "titre": "Ouest-France — Dernière allocution du 31 décembre pour Emmanuel Macron : retour sur neuf années de vœux présidentiels loin d’avoir tous été exaucés",
+              "url": "https://www.ouest-france.fr/politique/emmanuel-macron/derniere-allocution-du-31-decembre-pour-emmanuel-macron-retour-sur-neuf-annees-de-vux-presidentiels-loin-davoir-tous-ete-exauces-74570f5c-0273-11f2-a58a-82dd8596aa49?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu"
+            },
+            {
+              "titre": "Google News — DECRYPTAGE. Derniers vœux d'Emmanuel Macron : après son ultime discours du 31 décembre aux Français, que va faire le Président de ses derniers mois à l'Élysée",
+              "url": "https://news.google.com/rss/articles/CBMinwJBVV95cUxPMUpLMWJSOE5oa05Sa3RJU0ZwblBuVFdZeHlBX3NOSHpDaVFkWUJwSnlnRVdfTVlNTHM2TWdMcUtwOGwzUDNNY1dIUGhZSDZOSS0zaEQyRl93OG1rZmdscUhXS0lncUtrcVZadUlEc3YzcGFBN3JEbTNySVJIbzJpZWRSTDhzWF8zQmxXbXFpTVI0X3dFZXBNTFN5U2VUdDZFbGctNHItRHhZRVVBYkN0TndGRC1lWm1oeWI0a09SRTdDMGd1cGpxV1ktU1dDZzBfNE5fOGcxeHZBTE5BOWpuN01GM1Y4bVNKWHkzWXNfUVRDTV9hdFhfQWl1SEJPcTU0NGVxYXhtNWU0OGJCbU8xRE9FU0wyME4zQ0hPM1E3Zw?oc=5"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-31 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 4 média(s) : France Info, Le Monde, Libération, Ouest-France. Pays : FR. Registre de veille : france. Score de priorité 45/100 (rang 960). Titre d'origine : « Les derniers vœux d’Emmanuel Macron, un président de la République en quête d’avenir ». Articles de départ : https://www.lemonde.fr/politique/article/2026/12/31/les-derniers-v-ux-d-emmanuel-macron-un-president-en-quete-d-avenir_6826853_823448.html | https://www.franceinfo.fr/replay-jt/france-2/8-heures/derniers-v-ux-d-emmanuel-macron-un-discours-a-l-heure-du-bilan-pour-le-president-de-la-republique_8351150.html#xtor=RSS-3-%5Bpolitique%5D | https://www.ouest-france.fr/politique/emmanuel-macron/derniere-allocution-du-31-decembre-pour-emmanuel-macron-retour-sur-neuf-annees-de-vux-presidentiels-loin-davoir-tous-ete-exauces-74570f5c-0273-11f2-a58a-82dd8596aa49?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu | https://news.google.com/rss/articles/CBMinwJBVV95cUxPMUpLMWJSOE5oa05Sa3RJU0ZwblBuVFdZeHlBX3NOSHpDaVFkWUJwSnlnRVdfTVlNTHM2TWdMcUtwOGwzUDNNY1dIUGhZSDZOSS0zaEQyRl93OG1rZmdscUhXS0lncUtrcVZadUlEc3YzcGFBN3JEbTNySVJIbzJpZWRSTDhzWF8zQmxXbXFpTVI0X3dFZXBNTFN5U2VUdDZFbGctNHItRHhZRVVBYkN0TndGRC1lWm1oeWI0a09SRTdDMGd1cGpxV1ktU1dDZzBfNE5fOGcxeHZBTE5BOWpuN01GM1Y4bVNKWHkzWXNfUVRDTV9hdFhfQWl1SEJPcTU0NGVxYXhtNWU0OGJCbU8xRE9FU0wyME4zQ0hPM1E3Zw?oc=5. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-31",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "actualite-francaise-les-urgentistes-en-greve-illimitee-a-partir-du",
+          "titre": "Les urgentistes en grève illimitée à partir du 4 janvier : le gouvernement va-t-il céder ?",
+          "question": "La grève nationale sans limitation de durée du Samu-Urgences de France à partir du 4 janvier 2027 va-t-elle obtenir des moyens supplémentaires du gouvernement avant la présidentielle ?",
+          "tag": "Actu. française",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 31 décembre 2026, le syndicat Samu-Urgences de France annonce une grève nationale « sans limitation de durée » à partir du 4 janvier 2027. Il dénonce « l'absence de réponses » du gouvernement à des difficultés récurrentes et estime que « la qualité, la sécurité comme la continuité des soins sont directement menacées ». Le mouvement intervient alors que l'épidémie de grippe reste à un fort niveau.",
+          "rationnel": "La question : la grève nationale sans limitation de durée du Samu-Urgences de France à partir du 4 janvier 2027 va-t-elle obtenir des moyens supplémentaires du gouvernement avant la présidentielle ? L'issue est ouverte car le gouvernement est sous pression électorale (présidentielle en 2027) mais doit aussi respecter des contraintes budgétaires. Les forces en présence incluent le syndicat Samu-Urgences de France, le ministère de la Santé, et les autres syndicats hospitaliers. L'enjeu pour un lecteur français est l'accès aux soins d'urgence, la sécurité sanitaire et la crédibilité du gouvernement en période pré-électorale.",
+          "angle": null,
+          "a_verifier": "Nombre d'urgentistes mobilisés ; impact sur les services ; réactions du ministère de la Santé et des autres syndicats.",
+          "mots_cles": [
+            "Samu-Urgences de France",
+            "grève",
+            "4 janvier 2027",
+            "urgentistes",
+            "moyens",
+            "gouvernement",
+            "hôpital"
+          ],
+          "scenarios": {
+            "favorable": "Le gouvernement annonce un plan d'urgence avant la présidentielle, avec des revalorisations salariales et des recrutements, la grève est suspendue après quelques jours.",
+            "stable": "Les négociations s'enlisent, la grève dure plusieurs semaines mais reste partielle, les services d'urgence fonctionnent au ralenti sans effondrement total.",
+            "degrade": "La grève s'étend à d'autres services hospitaliers, provoquant une crise sanitaire majeure en pleine épidémie de grippe, et devient un enjeu central de la campagne présidentielle."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Figaro — Le Samu-Urgences de France appelle à une grève nationale «sans limitation de durée» à partir du 4 janvier",
+              "url": "https://www.lefigaro.fr/social/le-samu-urgences-de-france-appelle-a-une-greve-nationale-sans-limitation-de-duree-a-partir-du-4-janvier-20261231"
+            },
+            {
+              "titre": "Google News — Le Samu-Urgences de France appelle à une grève nationale «sans limitation de durée» à partir du 4 janvier",
+              "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNTGxfNWY2MjV1Tml2VHFxeERqZmZoTjBMYnlpWjFDSlEzUFlQbHlnT3JaMUFBc1R3NzlRQzBCY3pMWjRKd3BKWXowWHhXNDNxSjJ0T3lNNVZCaWp1VUFmLWVDVG9XLWZDbkk2eS1WZ0c1OG9vQmxZcUNESWItcVNSdjdsckJSQ00zekt5Y090OVFjcm9Xb2s3YjllcG5sS1JrUUJLNXA2VDUtU0ZBczMyTkRHNm0wcFUxcGZTa1FnRXIwZVFzRzBTQlYzajBTM2xPT0ZmWmRDZFFTSDg?oc=5"
+            },
+            {
+              "titre": "Libération — Le Samu-Urgences de France appelle à une grève nationale dès le 4 janvier",
+              "url": "https://www.liberation.fr/societe/sante/le-samu-urgences-de-france-appelle-a-une-greve-nationale-des-le-4-janvier-20261231_OT2DH46GKVCMFF7MWZ66FTRYIM/"
+            },
+            {
+              "titre": "France Info — Le syndicat Samu-Urgences de France appelle à la grève à partir du 4 janvier pour obtenir plus de moyens",
+              "url": "https://www.franceinfo.fr/sante/hopital/urgences-et-samu/le-syndicat-samu-urgences-de-france-appelle-les-urgentistes-a-la-greve-a-partir-du-4-janvier-pour-obtenir-plus-de-moyens_8351060.html#xtor=RSS-3-[lestitres]"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-31 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 6 média(s) : 20 Minutes, France Info, Le Figaro, Le Monde, Libération, Sciences et Avenir. Pays : FR. Registre de veille : france. Score de priorité 72/100 (rang 33). Titre d'origine : « Le Samu-Urgences de France appelle à une grève nationale «sans limitation de durée» à partir du 4 janvier ». Articles de départ : https://www.lefigaro.fr/social/le-samu-urgences-de-france-appelle-a-une-greve-nationale-sans-limitation-de-duree-a-partir-du-4-janvier-20261231 | https://news.google.com/rss/articles/CBMi2wFBVV95cUxNTGxfNWY2MjV1Tml2VHFxeERqZmZoTjBMYnlpWjFDSlEzUFlQbHlnT3JaMUFBc1R3NzlRQzBCY3pMWjRKd3BKWXowWHhXNDNxSjJ0T3lNNVZCaWp1VUFmLWVDVG9XLWZDbkk2eS1WZ0c1OG9vQmxZcUNESWItcVNSdjdsckJSQ00zekt5Y090OVFjcm9Xb2s3YjllcG5sS1JrUUJLNXA2VDUtU0ZBczMyTkRHNm0wcFUxcGZTa1FnRXIwZVFzRzBTQlYzajBTM2xPT0ZmWmRDZFFTSDg?oc=5 | https://www.liberation.fr/societe/sante/le-samu-urgences-de-france-appelle-a-une-greve-nationale-des-le-4-janvier-20261231_OT2DH46GKVCMFF7MWZ66FTRYIM/ | https://www.franceinfo.fr/sante/hopital/urgences-et-samu/le-syndicat-samu-urgences-de-france-appelle-les-urgentistes-a-la-greve-a-partir-du-4-janvier-pour-obtenir-plus-de-moyens_8351060.html#xtor=RSS-3-[lestitres]. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-31",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
           "id": "actualite-francaise-la-tempete-eric-va-t-elle-causer-des-degats",
           "titre": "La tempête Eric va-t-elle causer des dégâts majeurs en France le 1er janvier 2027 ?",
           "question": "La tempête Eric, attendue le 1er janvier 2027 avec des rafales jusqu'à 130 km/h, va-t-elle provoquer des dégâts matériels et des perturbations durables dans les régions de l'Ouest de la France ?",
@@ -16303,6 +16459,59 @@
         {
           "type": "commentaire",
           "texte": "Faire tourner les sous-thèmes : marchés financiers, monnaies (dollar, or, bitcoin), dette et taux d'intérêt, matières premières (pétrole, énergie), entreprises et secteurs à l'échelle mondiale, inégalités, démographie économique, luxe et consommation… Nouveau registre créé le 12 août (retour utilisateur), scindé de l'ancien slot \"Géopolitique / international — lundi\" qui mélangeait géopolitique dure et économie mondiale — voir la note dans la section Géopolitique — lundi pour la règle de classement des sujets à cheval sur les deux."
+        },
+        {
+          "type": "sujet",
+          "id": "economie-trump-impose-15-de-droits-de-douane-sur-le",
+          "titre": "Trump impose 15 % de droits de douane sur le cuivre raffiné : les prix mondiaux vont-ils flamber ?",
+          "question": "Le prix mondial du cuivre raffiné va-t-il augmenter de plus de 15 % d'ici mars 2027 après l'imposition d'un droit de douane américain de 15 % à partir du 1er janvier 2027 ?",
+          "tag": "Économie & finance",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 31 décembre 2026, le président Donald Trump a imposé un droit de douane de 15 % sur les importations de cuivre raffiné, en vigueur à partir du 1er janvier 2027. Les prix mondiaux du cuivre ont immédiatement bondi. Le cuivre est un composant essentiel dans l'électronique et la construction.",
+          "rationnel": "La question : le prix mondial du cuivre raffiné va-t-il augmenter de plus de 15 % d'ici mars 2027 après l'imposition d'un droit de douane américain de 15 % à partir du 1er janvier 2027 ? L'issue est ouverte car le tarif réduit l'offre sur le marché américain, mais les producteurs peuvent rediriger leurs flux et les acheteurs américains peuvent absorber une partie du choc. Pour un lecteur français, l'enjeu est le coût des biens électroniques et de la construction, le cuivre étant un intrant clé.",
+          "angle": null,
+          "a_verifier": "Prix du cuivre au LME au 1er janvier 2027 ; volume des importations américaines de cuivre ; réaction des principaux producteurs (Chili, Pérou).",
+          "mots_cles": [
+            "Trump",
+            "cuivre raffiné",
+            "15%",
+            "tarif",
+            "prix du cuivre",
+            "1er janvier 2027",
+            "importations"
+          ],
+          "scenarios": {
+            "favorable": "Les prix du cuivre n'augmentent que de 5 à 10 %, les producteurs étrangers baissent leurs prix pour rester compétitifs sur le marché américain.",
+            "stable": "Les prix augmentent de 10 à 15 %, les coûts sont répercutés sur les consommateurs sans choc majeur.",
+            "degrade": "Les prix grimpent de plus de 20 %, provoquant des pénuries aux États-Unis et une flambée des coûts pour l'industrie électronique et automobile mondiale."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Japan Times — Trump hits refined copper imports with 15% import tariff",
+              "url": "https://www.japantimes.co.jp/business/2026/12/31/trump-refined-copper-imports-tariff/"
+            },
+            {
+              "titre": "Straits Times — Trump hits refined copper imports with 15% import tariff",
+              "url": "https://www.straitstimes.com/world/trump-imposes-15-import-duty-on-refined-copper-from-january-1"
+            },
+            {
+              "titre": "Channel NewsAsia (Singapour) — Trump hits refined copper imports with 15% tariff",
+              "url": "https://www.channelnewsasia.com/world/trump-15-cent-import-duty-refined-copper-jan-1-6744571"
+            },
+            {
+              "titre": "Hindustan Times — Trump administration to impose 15% tariff on refined copper imports from January 1",
+              "url": "https://www.hindustantimes.com/world-news/trump-administration-to-impose-15-tariff-on-refined-copper-imports-from-january-1-101798692051921.html"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2026-12-31 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 9 média(s) : Channel NewsAsia, Financial Times, Hindustan Times, Japan Times, New York Times, South China Morning Post, Straits Times, The Economist. Pays : GB, HK, IN, JP, SG, US. Registre de veille : economie. Score de priorité 86/100 (rang 14). Titre d'origine : « Trump hits refined copper imports with 15% import tariff ». Articles de départ : https://www.japantimes.co.jp/business/2026/12/31/trump-refined-copper-imports-tariff/ | https://www.straitstimes.com/world/trump-imposes-15-import-duty-on-refined-copper-from-january-1 | https://www.channelnewsasia.com/world/trump-15-cent-import-duty-refined-copper-jan-1-6744571 | https://www.hindustantimes.com/world-news/trump-administration-to-impose-15-tariff-on-refined-copper-imports-from-january-1-101798692051921.html. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2026-12-31",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
