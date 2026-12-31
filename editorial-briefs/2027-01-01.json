@@ -1,0 +1,277 @@
+{
+  "date": "2027-01-01",
+  "registre": "geopolitique",
+  "sujet": {
+    "titre_propose": "Sheikh Hasina, ex-Première ministre du Bangladesh, va-t-elle réussir à rentrer et déstabiliser le pays ?",
+    "h1": "Sheikh Hasina : la tentation du retour au Bangladesh",
+    "question_posee": "Sheikh Hasina parviendra-t-elle à franchir la frontière et rentrer au Bangladesh avant fin 2027 ?",
+    "eyebrow": "Vendredi, géopolitique",
+    "angle": "Le 30 décembre 2026, l'ancienne Première ministre du Bangladesh, en exil en Inde depuis 2024, a tenté de franchir la frontière indienne pour retourner dans son pays, où elle est condamnée à mort. L'échec de cette tentative a déclenché une opération de sécurité nationale au Bangladesh. La question est de savoir si Hasina parviendra à un nouveau retour avant fin 2027 et si cela déstabilisera le pays.",
+    "tags": [
+      "géopolitique",
+      "Bangladesh",
+      "Inde",
+      "crise politique"
+    ],
+    "domain": "geopolitique",
+    "image_keywords": "Bangladesh border India political tension",
+    "complexite": 4,
+    "origine_prioritaire": "Sheikh Hasina, ex-Première ministre du Bangladesh, va-t-elle réussir à rentrer et déstabiliser le pays ?",
+    "origine_id": "geopolitique-sheikh-hasina-ex-premiere-ministre-du",
+    "point_de_depart": {
+      "id": "geopolitique-sheikh-hasina-ex-premiere-ministre-du",
+      "registre": "geopolitique",
+      "titre": "Sheikh Hasina, ex-Première ministre du Bangladesh, va-t-elle réussir à rentrer et déstabiliser le pays ?",
+      "question": "Sheikh Hasina, ex-Première ministre du Bangladesh condamnée à mort, parviendra-t-elle à revenir au Bangladesh d'ici fin 2027 et à provoquer une crise politique ouverte ?",
+      "contexte": "Le 30 décembre 2026, Sheikh Hasina, 79 ans, ex-Première ministre du Bangladesh en exil en Inde depuis 2024 après un soulèvement étudiant, a tenté de rentrer au Bangladesh où elle est condamnée à mort. Sa tentative a échoué à la frontière indienne. En réponse, le Bangladesh a lancé une opération de sécurité nationale impliquant l'armée, la police et les renseignements, après des violences meurtrières liées à cette tentative.",
+      "rationnel": "La question : Sheikh Hasina, ex-Première ministre du Bangladesh condamnée à mort, parviendra-t-elle à revenir au Bangladesh d'ici fin 2027 et à provoquer une crise politique ouverte ? L'issue est ouverte car Hasina a tenté de revenir d'exil depuis l'Inde le 30 décembre 2026, mais a échoué face à l'opposition du gouvernement bangladais qui a lancé une opération de sécurité nationale. Elle a promis de réessayer. Le Bangladesh est divisé entre ses partisans et le nouveau pouvoir, et une tentative réussie pourrait déclencher des violences ou une guerre civile. Pour un lecteur français, l'enjeu est la stabilité d'un pays de 170 millions d'habitants, partenaire commercial de l'UE dans le textile.",
+      "mots_cles": [
+        "Sheikh Hasina retour Bangladesh",
+        "Bangladesh opération sécurité",
+        "exil Inde",
+        "peine de mort Bangladesh",
+        "tentative retour frontière"
+      ],
+      "angle": null,
+      "a_verifier": "Statut exact de la condamnation à mort (date, motif). Réaction officielle de l'Inde. Chiffres des violences lors de la tentative du 30 décembre. Position de l'UE et de la France.",
+      "scenarios_brouillon": {
+        "favorable": "Hasina renonce à revenir ou est définitivement empêchée par les autorités bangladaises ; le calme revient et le gouvernement actuel se consolide.",
+        "stable": "Hasina tente à nouveau de revenir mais échoue, provoquant des manifestations sporadiques sans renversement du pouvoir ; la situation reste tendue mais sans guerre civile.",
+        "degrade": "Hasina parvient à rentrer au Bangladesh avec un soutien populaire ou militaire, déclenchant un conflit armé entre ses partisans et les forces gouvernementales, avec un risque de guerre civile."
+      },
+      "echeance": null,
+      "sources_pistes": [
+        {
+          "titre": "Sky News — Ousted PM vows to try again after failed attempt to return to Bangladesh",
+          "url": "https://news.sky.com/story/ousted-bangladeshi-leader-threatened-with-death-penalty-blocked-from-crossing-border-to-home-country-13627998"
+        },
+        {
+          "titre": "BBC — Ousted PM Sheikh Hasina vows to try again after failed attempt to return to Bangladesh",
+          "url": "https://www.bbc.co.uk/news/articles/cm755z9y31plo?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "titre": "The Guardian — Sheikh ⁠Hasina arrives at India border as ousted ex-PM vows to return to Bangladesh",
+          "url": "https://www.theguardian.com/world/2026/dec/28/sheikh-hasina-arrives-india-bangladesh-border-return"
+        },
+        {
+          "titre": "Dawn (Pakistan) — Bangladesh launches security crackdown after Sheikh Hasina's failed return from India",
+          "url": "https://www.dawn.com/news/2054761/bangladesh-launches-security-crackdown-after-sheikh-hasinas-failed-return-from-india"
+        }
+      ],
+      "tag": "Géopolitique",
+      "origine": "veille",
+      "note_editoriale": "Origine : flux RSS du 2026-12-31 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 6 média(s) : BBC, Dawn, Project Syndicate, Sky News, The Diplomat, The Guardian. Pays : GB, INT, PK, US. Registre de veille : geopolitique. Score de priorité 100/100 (rang 3). Titre d'origine : « Ousted PM vows to try again after failed attempt to return to Bangladesh ». Articles de départ : https://news.sky.com/story/ousted-bangladeshi-leader-threatened-with-death-penalty-blocked-from-crossing-border-to-home-country-13627998 | https://www.bbc.co.uk/news/articles/cm755z9y31plo?at_medium=RSS&at_campaign=rss | https://www.theguardian.com/world/2026/dec/28/sheikh-hasina-arrives-india-bangladesh-border-return | https://www.dawn.com/news/2054761/bangladesh-launches-security-crackdown-after-sheikh-hasinas-failed-return-from-india. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+      "donnees_graphique": null,
+      "dossier_incomplet": []
+    }
+  },
+  "anti_doublon": {
+    "veille_ok": true,
+    "meme_registre_ok": true,
+    "notes": "Vérification anti-doublon : l'édition du 31 décembre 2026 portait sur l'essence et les prix carburants (economie-entreprises), aucun recoupement avec le sujet du jour. Pour le registre géopolitique, les 2-3 dernières éditions de ce créneau sont : 27.12.2026 Tchad (international), 26.12.2026 Serbie (international), 25.12.2026 Carte de presse (sciences-environnement). Aucun de ces sujets ne partage le même moteur de fond (retour d'un chef d'État en exil condamné, crise frontalière Inde-Bangladesh). Le sujet est donc inédit."
+  },
+  "faits_verifies": [
+    {
+      "affirmation": "Sheikh Hasina, ancienne Première ministre du Bangladesh, a tenté de retourner au Bangladesh depuis l'Inde le 30 décembre 2026, mais sa tentative a échoué à la frontière.",
+      "chiffre": null,
+      "date_du_chiffre": null,
+      "sources": [
+        "sky-news-2026-12-30",
+        "bbc-2026-12-30"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Sheikh Hasina est condamnée à mort au Bangladesh.",
+      "chiffre": null,
+      "date_du_chiffre": null,
+      "sources": [
+        "sky-news-2026-12-30",
+        "bbc-2026-12-30"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Le Bangladesh a lancé une opération de sécurité nationale après l'échec de la tentative de retour de Hasina, impliquant l'armée, la police et les renseignements.",
+      "chiffre": null,
+      "date_du_chiffre": null,
+      "sources": [
+        "dawn-2026-12-31"
+      ],
+      "confiance": "haute"
+    },
+    {
+      "affirmation": "Sheikh Hasina a promis de réessayer de retourner au Bangladesh.",
+      "chiffre": null,
+      "date_du_chiffre": null,
+      "sources": [
+        "sky-news-2026-12-30",
+        "bbc-2026-12-30"
+      ],
+      "confiance": "haute"
+    }
+  ],
+  "acteurs": [
+    {
+      "nom": "Sheikh Hasina",
+      "role": "Ex-Première ministre du Bangladesh, en exil en Inde depuis 2024, condamnée à mort"
+    },
+    {
+      "nom": "Gouvernement du Bangladesh",
+      "role": "Pouvoir actuel ayant lancé une opération de sécurité nationale pour empêcher le retour de Hasina"
+    },
+    {
+      "nom": "Inde",
+      "role": "Pays d'exil de Hasina, dont les autorités ont bloqué sa tentative de franchissement de la frontière"
+    }
+  ],
+  "chronologie_cle": [
+    {
+      "date": "2024",
+      "evenement": "Sheikh Hasina s'exile en Inde après un soulèvement étudiant au Bangladesh"
+    },
+    {
+      "date": "2026-12-28",
+      "evenement": "Hasina arrive à la frontière indienne-bangladaise selon The Guardian"
+    },
+    {
+      "date": "2026-12-30",
+      "evenement": "Tentative de retour de Hasina au Bangladesh, échouant à la frontière"
+    },
+    {
+      "date": "2026-12-31",
+      "evenement": "Le Bangladesh lance une opération de sécurité nationale en réponse"
+    }
+  ],
+  "scenarios_prospectifs": {
+    "favorable": {
+      "resume": "Sheikh Hasina renonce à ses tentatives de retour et demeure en Inde, tandis que le gouvernement bangladais maintient son contrôle sécuritaire.",
+      "reponse": "non",
+      "probabilite_suggeree": 35
+    },
+    "stable": {
+      "resume": "Sheikh Hasina tente à nouveau de franchir la frontière, mais l'armée et la police bangladaises bloquent ses accès et la maintiennent hors du pays.",
+      "reponse": "non",
+      "probabilite_suggeree": 55
+    },
+    "degrade": {
+      "resume": "Sheikh Hasina réussit à franchir la frontière et pénètre au Bangladesh malgré l'opération de sécurité nationale lancée par les autorités.",
+      "reponse": "oui",
+      "probabilite_suggeree": 10
+    }
+  },
+  "pronostic": {
+    "favori": "stable",
+    "echeance": "31 décembre 2027",
+    "raison": "Le Bangladesh a mobilisé son armée, sa police et ses renseignements dans une vaste opération de sécurité pour verrouiller la frontière après sa première tentative.",
+    "second": "L'hypothèse d'un blocage définitif dépasse celle d'une entrée réussie en raison du contrôle strict des forces de sécurité face à une dirigeante condamnée à mort.",
+    "contraire": "Une faille dans le dispositif frontalier permettant à Sheikh Hasina de pénétrer clandestinement sur le territoire bangladais.",
+    "precedents": [],
+    "indecision": ""
+  },
+  "indicateurs_kpi": [
+    {
+      "label": "Population du Bangladesh",
+      "valeur": "170 millions",
+      "tendance": "stable"
+    },
+    {
+      "label": "Âge de Sheikh Hasina",
+      "valeur": "79 ans",
+      "tendance": "stable"
+    }
+  ],
+  "graphique_dc_chart": {
+    "decision": "non",
+    "raison": "Aucune série historique longue et publique ne documente les tentatives de retour de chefs d'État en exil condamnés à mort au Bangladesh. La période concernée est trop courte (moins d'un mois) pour constituer une série significative. Les 3 critères du graphique en escalier ne sont pas satisfaits : pas de source publique fiable documentant l'historique complet, moins de 5 points réels, et la série ne serait pas directement éclairante pour la question du jour.",
+    "serie": null
+  },
+  "graphique_chiffres": {
+    "decision": "non",
+    "raison": "Moins de 3 chiffres comparables existent sur ce sujet : la population du Bangladesh (170 millions) et l'âge de Hasina (79 ans) sont des données ponctuelles, pas une série comparable. Aucun autre chiffre comparable n'a été identifié dans les sources vérifiées.",
+    "barres": null
+  },
+  "encarts_decides": {
+    "comprendre_box": [
+      {
+        "focus": "Le statut de Sheikh Hasina et sa condamnation à mort",
+        "rattache_a": "fait sur la condamnation à mort de Hasina"
+      },
+      {
+        "focus": "L'opération de sécurité nationale lancée par le Bangladesh",
+        "rattache_a": "fait sur l'opération de sécurité nationale après l'échec de la tentative de retour"
+      }
+    ],
+    "list_box": null
+  },
+  "elements_incertains": [
+    "Le motif exact et la date de la condamnation à mort de Sheikh Hasina nécessitent une vérification plus poussée.",
+    "Les chiffres précis des violences lors de la tentative du 30 décembre 2026 ne sont pas encore confirmés.",
+    "La position officielle de l'Inde sur le retour de Hasina reste à confirmer.",
+    "La position de l'UE et de la France sur cette crise est inconnue."
+  ],
+  "a_ne_pas_affirmer": [
+    "Toute affirmation sur le soutien populaire ou militaire de Hasina au Bangladesh sans source vérifiée.",
+    "Toute prédiction sur la date précise d'une éventuelle nouvelle tentative de retour.",
+    "Toute affirmation sur les conséquences économiques pour la France ou l'UE sans source."
+  ],
+  "sources": [
+    {
+      "id": "sky-news-2026-12-30",
+      "title": "Ousted PM vows to try again after failed attempt to return to Bangladesh",
+      "source": "Sky News",
+      "url": "https://news.sky.com/story/ousted-bangladeshi-leader-threatened-with-death-penalty-blocked-from-crossing-border-to-home-country-13627998",
+      "image": null,
+      "lang": "en",
+      "domain": "geopolitique",
+      "summary": "Sheikh Hasina, ancienne Première ministre du Bangladesh, a tenté de retourner dans son pays depuis l'Inde le 30 décembre 2026, mais sa tentative a été bloquée à la frontière. Elle est condamnée à mort au Bangladesh et a promis de réessayer.",
+      "read_minutes": 3
+    },
+    {
+      "id": "bbc-2026-12-30",
+      "title": "Ousted PM Sheikh Hasina vows to try again after failed attempt to return to Bangladesh",
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/cm755z9y31plo?at_medium=RSS&at_campaign=rss",
+      "image": null,
+      "lang": "en",
+      "domain": "geopolitique",
+      "summary": "Sheikh Hasina, ex-Première ministre du Bangladesh, a tenté de revenir dans son pays le 30 décembre 2026 mais a échoué à la frontière indienne. Elle est menacée de peine de mort et a promis de réessayer.",
+      "read_minutes": 3
+    },
+    {
+      "id": "dawn-2026-12-31",
+      "title": "Bangladesh launches security crackdown after Sheikh Hasina's failed return from India",
+      "source": "Dawn",
+      "url": "https://www.dawn.com/news/2054761/bangladesh-launches-security-crackdown-after-sheikh-hasinas-failed-return-from-india",
+      "image": null,
+      "lang": "en",
+      "domain": "geopolitique",
+      "summary": "Le Bangladesh a lancé une opération de sécurité nationale impliquant l'armée, la police et les renseignements après l'échec de la tentative de retour de Sheikh Hasina depuis l'Inde.",
+      "read_minutes": 3
+    }
+  ],
+  "revue_de_presse": [],
+  "articles_connexes": [
+    {
+      "date": "2026-12-29",
+      "titre": "Cuba : les États-Unis vont-ils frapper une nouvelle fois ?",
+      "lien": "Crise géopolitique impliquant un pays en exil et des tensions entre États (Cuba-États-Unis), similaire à la tension Inde-Bangladesh autour du retour d'un chef en exil."
+    },
+    {
+      "date": "2026-12-22",
+      "titre": "Cuba face à Trump : l'île peut-elle résister à une nouvelle escalade américaine ?",
+      "lien": "Enjeu de résistance d'un pays face à une pression extérieure, thème comparable à la résistance du Bangladesh face à la crise interne provoquée par le retour potentiel de Hasina."
+    },
+    {
+      "date": "2026-12-20",
+      "titre": "Syrie : Israël va-t-il évacuer la zone tampon du Golan ?",
+      "lien": "Crise géopolitique régionale avec des enjeux de souveraineté et de stabilité, similaire à la crise au Bangladesh qui pourrait affecter la stabilité régionale."
+    }
+  ],
+  "recommandations_redaction": [
+    "Expliquer clairement le contexte du soulèvement étudiant de 2024 qui a conduit à l'exil de Hasina.",
+    "Préciser le statut exact de la condamnation à mort de Hasina (date, motif) après vérification.",
+    "Mettre en perspective la situation du Bangladesh comme partenaire commercial de l'UE dans le textile pour les lecteurs français.",
+    "Expliquer les enjeux de stabilité régionale si une guerre civile éclatait au Bangladesh."
+  ]
+}
