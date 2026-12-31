@@ -43,6 +43,7 @@ def main(dossier: Path) -> int:
     note = {"jour": fiche["jour"], "duree": round(duree), "credits": credits[1] if credits else ""}
     if film:
         import culture
+        note["jour"] = min(note["jour"], build_html.dates_texte.aujourdhui().isoformat())          # confié la veille : il se lit tout de suite sur le site, sans trou
         culture.FILM.write_text(json.dumps(note | {"fichier": nom, "titre": fiche.get("titre") or ""}, ensure_ascii=False) + "\n", encoding="utf-8")
         culture.ecrire(json.loads(culture.a.HISTORIQUE.read_text(encoding="utf-8")))
     else:
