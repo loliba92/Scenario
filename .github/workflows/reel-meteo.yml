@@ -4,7 +4,7 @@ name: Reel météo
 # À la main, en deux temps :
 #   1. sans « fabrique » : la vidéo est fabriquée et gardée en pièce jointe du passage, rien n'est envoyé ;
 #   2. avec « fabrique » (le numéro du premier passage, une fois la vidéo contrôlée) : ce fichier-là part vers Buffer.
-# Avec « film » : « La semaine en huit verbes », le film du dimanche (scripts/social/film.py), lancé le samedi par hot-topics.yml.
+# Avec « film » : « La semaine en six verbes », le film du dimanche (scripts/social/film.py), lancé le samedi par hot-topics.yml.
 # Un film qui ne passe pas ses contrôles n'est pas envoyé : le passage échoue et l'alerte paraît sur le tableau de bord.
 
 on:
@@ -100,7 +100,7 @@ jobs:
             git fetch origin main && git reset --hard origin/main
             cp /tmp/buffer.json data/buffer.json
             # La même vidéo, en version légère, sur le site. Jamais bloquant pour l'envoi.
-            python3 scripts/social/video_site.py "$DOSSIER" && git add assets/video data/video.json index.html actualite.html || { echo "::warning::Vidéo non posée sur le site"; git checkout -q -- .; cp /tmp/buffer.json data/buffer.json; }
+            python3 scripts/social/video_site.py "$DOSSIER" && git add assets/video data/video.json data/film.json index.html actualite.html culture.html sitemap.xml || { echo "::warning::Vidéo non posée sur le site"; git checkout -q -- .; cp /tmp/buffer.json data/buffer.json; }
             git add data/buffer.json
             git diff --cached --quiet && exit $code
             git commit -m "[reseaux] Reel météo confié à Buffer"

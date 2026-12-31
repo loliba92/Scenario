@@ -767,6 +767,8 @@ html.chrono-ouvert{overflow:hidden}
 }
 /* « Monde & Culture » (31 décembre 2026) : une grande nouvelle, puis des rangées de trois */
 .mc-tete{padding:26px 0 14px;border-bottom:3px solid var(--encre)}.mc-tete h1{font-weight:800;font-stretch:75%;font-size:36px;line-height:1.05;margin:0}.mc-tete p{color:var(--gris);font-size:16px;margin:6px 0 0}
+.mc-film{border-top:1px solid var(--fin);margin-top:14px;padding-top:13px}.mc-film a{display:block;color:inherit;text-decoration:none}.mc-film svg{float:left;width:26px;height:26px;margin:3px 10px 0 0;color:var(--gris)}.mc-film :is(strong,small){display:block;margin-left:36px}.mc-film strong{font-weight:800;font-stretch:75%;font-size:22px;line-height:1.15}.mc-film small{color:var(--gris);font-size:15px}.mc-film a:hover strong{text-decoration:underline;text-underline-offset:3px}
+@media(min-width:800px){.mc-tete:has(.mc-film){display:flex;justify-content:space-between;align-items:flex-end}.mc-film{border:0;border-left:1px solid var(--fin);margin:0;padding:2px 0 2px 24px}}
 .mc{list-style:none;margin:0;padding:0 0 30px}.mc a{display:block;color:inherit;text-decoration:none}.mc li{padding:20px 0;border-top:1px solid var(--fin)}.mc li:first-child{border:0}
 .mc .nw-fig{margin:0 0 10px;--cx:50%;--cy:42%}.mc img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.mc figcaption{color:var(--gris);font-size:12px;line-height:1.25;padding-top:4px}
 .mc h2{font-weight:800;font-stretch:75%;font-size:25px;line-height:1.1;margin:0;text-wrap:balance}.mc p{color:var(--gris);font-size:16px;line-height:1.45;margin:7px 0 0}.mc .une h2{font-size:31px}.mc a:hover h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
