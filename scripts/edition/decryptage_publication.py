@@ -134,6 +134,15 @@ def chercher_photo(requete: str, cle: str, deja: set | None = None) -> tuple[byt
     return ouvrir(src, {}), photo["photographer"], photo["id"]
 
 
+def tableau(t: dict | None) -> str:
+    """Une vue d'ensemble dans une partie d'article (facultatif) : {"entetes": [...], "lignes": [[...], ...]}, trois colonnes au plus pour le téléphone."""
+    if not t:
+        return ""
+    tete = "".join(f'<th scope="col">{e(c)}</th>' for c in t["entetes"])
+    lignes = "".join(f'<tr><th scope="row">{e(l[0])}</th>' + "".join(f"<td>{e(c)}</td>" for c in l[1:]) + "</tr>" for l in t["lignes"])
+    return f'<table class="art-tab"><thead><tr>{tete}</tr></thead><tbody>{lignes}</tbody></table>'
+
+
 def page(fiche: dict, precedents: list[dict] = ()) -> str:
     a, url = fiche["article"], SITE + fiche["chemin"]
     titre_page = a["titre"] + " — Scénario" if len(a["titre"]) <= 59 else couper(a["titre"], 70)
@@ -144,7 +153,7 @@ def page(fiche: dict, precedents: list[dict] = ()) -> str:
                "mainEntityOfPage": url, "author": {"@type": "Organization", "name": "Scénario", "url": SITE + "le-projet.html"},
                "publisher": {"@type": "Organization", "name": "Scénario", "logo": {"@type": "ImageObject", "url": SITE + "assets/logo.svg"}},
                "citation": fiche["sources"]}
-    corps = "".join(f"<h2>{e(s['intertitre'])}</h2>" + "".join(f"<p>{e(p['texte'])}</p>" for p in s["paragraphes"])
+    corps = "".join(f"<h2>{e(s['intertitre'])}</h2>" + "".join(f"<p>{e(p['texte'])}</p>" for p in s["paragraphes"]) + tableau(s.get("tableau"))
                     for s in a["sections"])
     lexique = "".join(f"<div><dt>{e(m['terme'])}</dt><dd>{e(m['definition'])}</dd></div>" for m in a.get("lexique", []))
     sources = ", ".join(f'<a href="{e(u)}" target="_blank" rel="noopener noreferrer">{e(urllib.parse.urlsplit(u).netloc.removeprefix("www."))}</a>'

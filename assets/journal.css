@@ -305,6 +305,7 @@ details[open]>summary .fl-ch::before,[aria-expanded=true] .fl-ch::before{content
 .art-corps{max-width:66ch}.art-corps>p{font-size:18px;line-height:1.52;margin-top:12px}
 .art-corps h2{font-size:26px;line-height:1.08;margin-top:26px}.art-corps .ap{margin:28px 0 6px}
 .art-corps>.art-src{font-size:14px;color:var(--gris);overflow-wrap:anywhere;margin:20px 0 8px}.art-src a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--fin)}
+.art-tab{width:100%;border-collapse:collapse;margin:16px 0 6px;font-size:16px;line-height:1.3}.art-tab :is(th,td){text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--fin);vertical-align:top}.art-tab tbody th{white-space:nowrap}.art-tab thead th{font-size:14px;color:var(--ocre);border-bottom:2px solid var(--encre)}.art-tab :is(th,td):last-child{padding-right:0}
 .art-mots div{border-bottom:1px solid var(--fin);padding:11px 0}.art-mots dt{font-weight:700}.art-mots dd{color:var(--gris);font-size:15px}
 .decs .fl-res{display:none}.decs .fl-grande .fl-res{display:block;margin-top:7px}
 
