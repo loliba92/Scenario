@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""« La semaine en huit verbes » : le film du dimanche, façon générique de cinéma (propriétaire, 31 décembre 2026).
-Chaque belle nouvelle de Monde & Culture devient un verbe, sur sa vraie photo, avec une légende d'une phrase.
+"""« La semaine en six verbes » : le film du dimanche, façon générique de cinéma (propriétaire, 31 décembre 2026).
+Chaque belle nouvelle de Monde & Culture devient un verbe : un geste filmé, en plein écran, puis la vraie photo et une légende d'une phrase.
+Les gestes (vidéos libres de Pexels) ont été choisis un par un ; ils ne portent ni lieu ni légende, pour que personne ne croie voir l'événement.
 
 Il part sans validation à la main, à condition de passer tous les contrôles (son accord du même jour) :
   1. la légende : comparée aux faits de la nouvelle par un second modèle ; ni drame, ni polémique, ni politique, ni date fausse ;
@@ -9,7 +10,7 @@ Il part sans validation à la main, à condition de passer tous les contrôles (
 Un sujet refusé laisse sa place au suivant. À moins de cinq sujets, il n'y a pas de film : le programme s'arrête et l'alerte paraît sur le tableau de bord.
 
 Usage : python3 scripts/social/film.py <dossier de sortie> [--fiche fiche.json]    → reel.mp4, reel.json, fiche.json, planche.jpg
-« --fiche » refait le film depuis la fiche corrigée à la main, dans le même dossier (ses photos sont à côté). Décors et musiques (domaine public) : assets/social/films/decor.json."""
+« --fiche » refait le film depuis la fiche corrigée à la main, dans le même dossier (ses photos sont à côté). Gestes et leurs verbes, décors, musiques (domaine public) : assets/social/films/decor.json."""
 import argparse
 import datetime as dt
 import json
@@ -32,9 +33,10 @@ from _chromium import chromium_launch_kwargs  # noqa: E402
 
 FILMS = ROOT / "assets" / "social" / "films"
 L, H, FPS, PHOTO = 1080, 1920, 30, 1090          # la photo occupe le haut de l'écran, sur PHOTO pixels
-MINIMUM, MAXIMUM, LEGENDE_MAX = 5, 8, 75
-NOMBRES = {5: "cinq", 6: "six", 7: "sept", 8: "huit"}
-VERBE = re.compile(r"(?:S[’']|Se )?[A-ZÀ-Ý]?[a-zà-ÿœ]*(?:er|ir|re)$")
+MINIMUM, MAXIMUM, LEGENDE_MAX = 5, 6, 75
+NOMBRES = {5: "cinq", 6: "six"}
+DECOR = json.loads((FILMS / "decor.json").read_text(encoding="utf-8"))
+GESTES = {v.lower(): n for n, g in enumerate(DECOR["gestes"]) for v in g["verbes"]}          # chaque verbe a son geste filmé
 STYLE = """*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;background:transparent;color:#fff;font-family:Archivo}
 .mid{position:absolute;inset:0;padding:0 70px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-shadow:0 2px 40px rgba(0,0,0,.6)}
 .logo{font-family:Fraunces;font-weight:700;font-size:176px;letter-spacing:.01em;line-height:1}.logo em{font-style:normal;color:#e0a040}
@@ -42,17 +44,17 @@ i{display:block;width:150px;height:3px;background:#C27C1D;margin:44px 0 40px}.pr
 .s1{font-size:82px;font-weight:700;font-stretch:88%}.s2{font-size:82px;font-weight:500;font-stretch:88%;margin-top:26px;line-height:1.12}.adr{font-size:44px;font-weight:500;margin-top:34px}
 .titre{position:absolute;left:0;right:0;top:1440px;text-align:center;font-weight:700;font-stretch:84%;font-size:86px;line-height:1.1}.titre small{display:block;font-size:50px;color:#e0a040;margin-bottom:18px}
 .v{position:absolute;left:72px;right:72px;top:1160px}.v small{display:block;font-size:46px;font-weight:700;color:#e0a040}
-.v b{display:block;width:max-content;font-size:190px;font-weight:800;font-stretch:78%;letter-spacing:-.02em;line-height:.98;margin:10px 0 26px}.v p{font-size:59px;font-weight:500;line-height:1.24;text-wrap:balance}"""
+.v b{display:block;width:max-content;font-size:190px;font-weight:800;font-stretch:78%;letter-spacing:-.02em;line-height:.98;margin:10px 0 26px}.g{text-shadow:0 3px 34px rgba(0,0,0,.55),0 0 6px rgba(0,0,0,.35)}.v p{font-size:59px;font-weight:500;line-height:1.24;text-wrap:balance}"""
 LOGO = '<strong class="logo">Scéna<em>rio</em></strong>'
 
 CONSIGNE = """Tu écris le film du dimanche d'un site d'actualité français : la semaine culturelle du monde, racontée en verbes. Chaque nouvelle devient un verbe, écrit en très grand sur sa photo, avec une légende dessous.
 
 Prends toutes les nouvelles qui conviennent, douze au plus, de la plus belle à la moins belle, puis pour chacune écris :
-- `verbe` : un seul verbe à l'infinitif, simple et humain, que tout le monde emploie (Réparer, Transmettre, Chanter, Croire, Partager, Accueillir…, jamais « Introniser »), qui dit ce que des gens font vraiment dans cette nouvelle. Jamais deux fois le même, jamais un verbe vague (Être, Faire, Découvrir) ;
+- `verbe` : un verbe de cette liste, et seulement de cette liste (chacun a son geste filmé), celui qui dit le mieux ce que des gens font vraiment dans cette nouvelle : VERBES. Jamais deux fois le même ;
 - `lieu` : le pays, sans sigle, ou « Monde » ;
 - `legende` : une phrase complète de 75 caractères au plus, au présent, comprise par un enfant de douze ans, qui dit le fait précis : qui, quoi, où. Un nom peu connu est expliqué en deux mots (« la peintre Marie Laurencin »). Pas de point à la fin. Rien qui ne soit écrit dans la nouvelle. Un chiffre dit toujours sa référence (« la meilleure année depuis 2019 »), sinon il ne s'écrit pas. Ni « hier » ni « demain » ni jour de la semaine : le film paraît dimanche.
 
-Le film est positif et poétique. Écarte : mort et disparition, guerre en cours, crime, accident, procès, politique d'aujourd'hui, militantisme ou mobilisation (même racontés par un musée ; les personnages de l'Histoire conviennent), polémique, sujet triste, sondage, publicité. Une réparation après un drame est la bienvenue. Écarte aussi ce qui ne se voit pas sur une photo, et ne garde qu'une nouvelle par affaire. Varie les pays et les domaines. S'il y en a moins de douze qui conviennent, donnes-en moins.
+Le film est positif et poétique. Écarte : mort et disparition, guerre en cours, crime, accident, procès, politique d'aujourd'hui, militantisme ou mobilisation (même racontés par un musée ; les personnages de l'Histoire conviennent), polémique, sujet triste, sondage, publicité. Une réparation après un drame est la bienvenue ; un désaccord cité en passant n'écarte pas une belle nouvelle (l'intronisation d'un enfant chef religieux est belle, même si un pays voisin s'en agace). Écarte aussi ce qui ne se voit pas sur une photo, et ne garde qu'une nouvelle par affaire. Varie les pays et les domaines. S'il y en a moins de douze qui conviennent, donnes-en moins.
 
 Réponds par un JSON : {"items": [{"id": "...", "verbe": "...", "lieu": "...", "legende": "..."}]}
 
@@ -61,14 +63,14 @@ VERIFICATION = """Tu contrôles les légendes d'un film diffusé sans autre rele
 - tout ce que dit la légende est écrit dans les faits, sans exagération ni raccourci qui change le sens (« va rouvrir » n'est pas « a rouvert ») ; le lieu est le bon ;
 - le verbe correspond vraiment à ce qui se passe ;
 - un chiffre qui mesure un succès ou une hausse dit sa référence (« la meilleure année depuis 2019 ») ;
-- le sujet n'est ni un décès, ni un drame, ni une polémique, et il ne touche ni à la politique, ni à un parti, ni à une mobilisation militante d'aujourd'hui (le patrimoine et les personnages de l'Histoire, comme la maison du général de Gaulle, conviennent) ;
+- le sujet de la légende n'est ni un décès, ni un drame, ni une polémique, et il ne touche ni à la politique, ni à un parti, ni à une mobilisation militante d'aujourd'hui (le patrimoine et les personnages de l'Histoire, comme la maison du général de Gaulle, conviennent) ;
 - un lecteur qui ne connaît rien au sujet comprend la phrase, écrite en bon français.
 Sinon `ok` est faux et `pourquoi` dit la faute en une phrase. Réponds par un JSON : {"items": [{"id": "...", "ok": true, "pourquoi": ""}]}
 
 """
 PLANCHE = """Ces photos numérotées pourraient illustrer cette nouvelle dans un film très soigné : « {legende} » ({lieu}). Elles sont montrées dans le cadre exact du film.
-Laquelle est la plus belle et la plus juste ? Elle doit montrer au moins un élément réel de la nouvelle (une des personnes, le lieu, l'œuvre, l'animal, l'objet ou la tradition dont on parle ; pas forcément tout à la fois), être nette et bien éclairée, sans tête ni sujet coupé, sans titre, bandeau, logo de média ni bande floutée ou brouillée ajoutés, sans violence, sans slogan, pancarte ni signe politique. Un corps qui dépasse un peu du cadre ne gêne pas si la tête est entière.
-Un objet ou un lieu sans rapport, un studio de radio ou un portrait de journaliste ne conviennent pas. Si aucune ne convient, réponds 0.
+Laquelle est la plus belle et la plus juste ? Elle doit montrer au moins un élément réel de la nouvelle (une des personnes, le lieu, l'œuvre, l'animal, l'objet ou la tradition dont on parle ; pas forcément tout à la fois : un gros plan de mains sur une pierre ancienne va très bien pour un musée qu'on restaure, une œuvre du peintre pour une nouvelle sur ce peintre), être nette et bien éclairée, sans tête ni sujet coupé, sans titre, bandeau, logo de média ni bande floutée ou brouillée ajoutés, sans violence, sans slogan, pancarte ni signe politique. Un corps qui dépasse un peu du cadre ne gêne pas si la tête est entière.
+Un objet ou un lieu sans rapport, un studio de radio ou un portrait de journaliste ne conviennent pas. Ne réponds 0 que si toutes ont un de ces défauts ; une photo simple mais juste convient.
 Réponds uniquement en JSON : {{"vu": "ce que montre chacune, en quelques mots", "numero": 0}}."""
 ECRAN = """Voici un écran d'un film soigné, tel que le public le verra : une photo en haut, un verbe et une légende sur fond noir en bas. Cherche seulement un vrai défaut :
 tête ou sujet principal coupé, photo floue ou très sombre, texte, logo de média ou bande floutée ajoutés sur la photo, slogan, pancarte ou signe politique visible, photo sans rapport avec la légende, texte coupé ou illisible, image choquante.
@@ -89,10 +91,10 @@ def candidates(donnees: dict, jour: dt.date) -> list[dict]:
 def defaut(x: dict, jour: dt.date, pris: set) -> str:
     """Ce qu'un programme peut vérifier seul, sans modèle."""
     import dates_texte
-    if not VERBE.match(x["verbe"]) or len(x["verbe"]) > 13:
-        return "le verbe doit être un seul infinitif, de 13 lettres au plus"
-    if x["verbe"].lower() in pris:
-        return "ce verbe est déjà pris"
+    if x["verbe"].lower() not in GESTES:
+        return "ce verbe n'est pas dans la liste"
+    if GESTES[x["verbe"].lower()] in pris:
+        return "ce geste est déjà pris par une autre nouvelle, choisis un autre verbe"
     if not 20 <= len(x["legende"]) <= LEGENDE_MAX:
         return f"la légende compte {len(x['legende'])} caractères ; il en faut 75 au plus"
     if not x["lieu"] or len(x["lieu"]) > 34:
@@ -110,7 +112,7 @@ def ecrire(sujets: list[dict], jour: dt.date, appel, controle) -> list[dict]:
     ordre: list[str] = []
     for _ in range(2):
         propres, refus = [], {}
-        for e in elements_reponse(appel(CONSIGNE + parution + texte)):
+        for e in elements_reponse(appel(CONSIGNE.replace("VERBES", ", ".join(v for n, g in enumerate(DECOR["gestes"]) if n not in pris for v in g["verbes"])) + parution + texte)):
             x = {k: " ".join(str(e.get(k) or "").split()) for k in ("id", "verbe", "lieu", "legende")}
             x["legende"], x["verbe"] = x["legende"].rstrip(" ."), x["verbe"][:1].upper() + x["verbe"][1:]
             if x["id"] not in par_id or x["id"] in {b["id"] for b in bons + propres}:
@@ -119,7 +121,7 @@ def ecrire(sujets: list[dict], jour: dt.date, appel, controle) -> list[dict]:
             if souci := defaut(x, jour, pris):
                 refus[x["id"]] = (x, souci)
             else:
-                pris.add(x["verbe"].lower())
+                pris.add(GESTES[x["verbe"].lower()])
                 propres.append(x)
         if propres:
             avis = {str(e.get("id")): e for e in elements_reponse(controle(VERIFICATION + parution + "\n".join(
@@ -128,13 +130,13 @@ def ecrire(sujets: list[dict], jour: dt.date, appel, controle) -> list[dict]:
                 if avis.get(x["id"], {}).get("ok") is True:          # sans réponse claire, la légende est refusée
                     bons.append(x)
                 else:
-                    pris.discard(x["verbe"].lower())
+                    pris.discard(GESTES[x["verbe"].lower()])
                     refus[x["id"]] = (x, str(avis.get(x["id"], {}).get("pourquoi") or "non vérifiée")[:200])
         for x, souci in refus.values():
             print(f"[film] légende refusée : {x['verbe']} — {x['legende']} : {souci}")
         if not refus:
             break
-        texte = (f"Réécris seulement ces nouvelles, en corrigeant la faute signalée ; si c'est impossible, ne la rends pas. Verbes déjà pris : {', '.join(sorted(pris)) or 'aucun'}.\n"
+        texte = (f"Réécris seulement ces nouvelles, en corrigeant la faute signalée ; si c'est impossible, ne la rends pas.\n"
                  + "\n".join(f'- id : {i}\n  {par_id[i]["faits"]}\n  REFUSÉ : {x["verbe"]} / {x["legende"]}\n  FAUTE : {souci}' for i, (x, souci) in refus.items()))
     return [par_id[x["id"]] | x for x in sorted(bons, key=lambda x: ordre.index(x["id"]))]
 
@@ -258,22 +260,27 @@ def monter(fiche: dict, sortie: Path) -> list[float]:
     """Fabrique reel.mp4 et renvoie le milieu de chaque verbe, en secondes. Un verbe par phrase musicale."""
     from typo_fr import fr
     travail, sujets = sortie / "travail", fiche["sujets"]
-    decor, semaine = json.loads((FILMS / "decor.json").read_text(encoding="utf-8")), dt.date.fromisoformat(fiche["jour"]).toordinal() // 7
+    semaine = dt.date.fromisoformat(fiche["jour"]).toordinal() // 7
     tour = lambda liste: liste[semaine % len(liste)]
-    musique, n = tour(decor["musiques"]), len(sujets)
-    coupes = musique["coupes"][:n + 1]
-    fin = coupes[-1] + 7
+    musique, n = tour(DECOR["musiques"]), len(sujets)
+    reperes = musique["coupes"][:2 * n + 1]                    # pour chaque verbe : le geste, puis la photo ; chaque moment tombe sur une note
+    gestes, photos_a, fin = reperes[:-1:2], reperes[1::2], reperes[-1] + 7
+    suites = gestes[1:] + reperes[-1:]
     fiche["musique"] = musique["credit"]
     textes = {"ouv": f'<div class="mid">{LOGO}<i></i><span class="pres">présente</span></div>',
               "titre": f'<div class="titre"><small>Monde &amp; Culture</small>La semaine<br>en {NOMBRES[n]} verbes</div>',
               "fin": f'<div class="mid"><p class="s1">Rien n’est écrit à l’avance</p><p class="s2">La suite, c’est à vous<br>de l’écrire</p><i></i>{LOGO}<span class="adr">lesscenarios.fr</span></div>'}
     ech = lambda s: fr(s).replace("&", "&amp;").replace("<", "&lt;")
-    textes |= {f"v{i}": f'<div class="v"><small>{ech(s["lieu"])}</small><b>{ech(s["verbe"])}</b><p>{ech(s["legende"])}</p></div>' for i, s in enumerate(sujets)}
+    ecran = lambda s, vu, cache: f'<div class="v"><small style="{vu}">{ech(s["lieu"])}</small><b style="{cache}">{ech(s["verbe"])}</b><p style="{vu}">{ech(s["legende"])}</p></div>'
+    for i, s in enumerate(sujets):          # le verbe reste en place quand le geste laisse place à la photo ; pays et légende n'arrivent qu'avec elle
+        textes |= {f"g{i}": ecran(s, "visibility:hidden", "").replace('"v"', '"v g"'), f"v{i}": ecran(s, "", "visibility:hidden")}
     images = photographier(textes, travail)
-    moments = [("ouv", .4, 3.4, .7), ("titre", 4.2, coupes[0] - .3, .6)] + [(f"v{i}", coupes[i] + .12, coupes[i + 1] - .12, .3) for i in range(n)] + [("fin", coupes[-1] + .3, fin - .5, .8)]
+    moments = [("ouv", .4, 3.4, .7), ("titre", 4.2, gestes[0] - .3, .6)] + [(f"g{i}", gestes[i] + .05, suites[i] - .1, .25) for i in range(n)]
+    moments += [(f"v{i}", photos_a[i] + .1, suites[i] - .1, .3) for i in range(n)] + [("fin", suites[-1] + .3, fin - .5, .8)]
     photos = [np.asarray(Image.open(sortie / s["photo"]).convert("RGB")) for s in sujets]
-    clips = [[tour(decor["debut"]), 3.5, 6.6], [tour(decor["titre"]), 6.3, coupes[0] + .3], [tour(decor["fin"]), coupes[-1] - .3, fin]]
-    with ThreadPoolExecutor(3) as fils:
+    clips = [(tour(DECOR["debut"]), 3.5, 6.6), (tour(DECOR["titre"]), 6.3, gestes[0] + .3), (tour(DECOR["fin"]), suites[-1] - .3, fin)]
+    clips += [(DECOR["gestes"][GESTES[s["verbe"].lower()]], gestes[i] - .15, photos_a[i] + .3) for i, s in enumerate(sujets)]
+    with ThreadPoolExecutor(6) as fils:
         videos = list(fils.map(lambda c: telecharger(c[0]["video"], travail), clips))
 
     def ouvrir(video: Path, c: dict, nombre: int):
@@ -281,7 +288,7 @@ def monter(fiche: dict, sortie: Path) -> list[float]:
         filtre = f"setpts=(PTS-STARTPTS)/{c['vitesse']},{lent}fps={FPS},scale={L}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={L}:{H},eq=contrast=1.05:saturation=1.06"
         return subprocess.Popen(["ffmpeg", "-v", "0", "-ss", str(c["debut"]), "-i", str(video), "-an", "-vf", filtre, "-frames:v", str(nombre), "-pix_fmt", "rgb24", "-f", "rawvideo", "-"],
                                 stdout=subprocess.PIPE, bufsize=L * H * 3)
-    lecteurs, dernieres = [ouvrir(v, c, int((z - a) * FPS) + 3) for v, (c, a, z) in zip(videos, clips)], {}
+    lecteurs, dernieres = {}, {}
     film = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{L}x{H}", "-r", str(FPS), "-i", "-", "-i", str(FILMS / musique["fichier"]),
                              "-t", str(fin), "-af", "afade=t=in:d=0.8,acompressor=threshold=-26dB:ratio=2:attack=80:release=900:makeup=4,loudnorm=I=-15:TP=-1.5:LRA=14,"
                              f"afade=t=out:st={fin - 3.2}:d=3.2", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-c:v", "libx264", "-preset", "fast", "-crf", "20",
@@ -290,23 +297,23 @@ def monter(fiche: dict, sortie: Path) -> list[float]:
         t, im = k / FPS, np.zeros((H, L, 3), np.uint8)
         for j, (_, a, z) in enumerate(clips):
             if a <= t < z:
+                if j not in lecteurs:
+                    lecteurs[j] = ouvrir(videos[j], clips[j][0], int((z - a) * FPS) + 3)
                 brut = lecteurs[j].stdout.read(L * H * 3)
                 if len(brut) == L * H * 3:
                     dernieres[j] = np.frombuffer(brut, np.uint8).reshape(H, L, 3)
                 elif j not in dernieres:
                     raise SystemExit(f"Décor illisible : {videos[j].name}")
-                vue, part = dernieres[j], doux((t - a) / (.4 if j else 1))
+                vue, part = dernieres[j], doux((t - a) / (.35 if j else 1))
                 if j < 2:                            # les deux premiers plans restent entre deux bandes noires
                     vue = vue.copy()
                     vue[:560] = vue[1360:] = 0
                 im = (im * (1 - part) + vue * part).astype(np.uint8)
         for i in range(n):
-            a, z = coupes[i] - .15, coupes[i + 1] + .2
+            a, z = photos_a[i] - .15, suites[i] + .2
             if a <= t < z:
-                photo, part, suite = cadrer(photos[i], sujets[i]["point"], (t - a) / (z - a)), doux((t - a) / .35), np.zeros_like(im)
-                demi = PHOTO // 2 if i else int(400 + (PHOTO // 2 - 400) * doux((t - a) / .9))       # la première s'ouvre comme un rideau
-                bande = slice(PHOTO // 2 - demi, PHOTO // 2 + demi)
-                suite[bande] = photo[bande]
+                part, suite = doux((t - a) / .4), np.zeros_like(im)
+                suite[:PHOTO] = cadrer(photos[i], sujets[i]["point"], (t - a) / (z - a))
                 im = (im * (1 - part) + suite * part).astype(np.uint8)
         for nom, a, z, fondu in moments:
             if a <= t < z:
@@ -321,7 +328,7 @@ def monter(fiche: dict, sortie: Path) -> list[float]:
     film.stdin.close()
     if film.wait():
         raise SystemExit("Le montage a échoué.")
-    return [(coupes[i] + coupes[i + 1]) / 2 for i in range(n)]
+    return [(photos_a[i] + suites[i]) / 2 for i in range(n)]
 
 
 # ---------------------------------------------------------------- le contrôle du film fini
@@ -358,7 +365,7 @@ def fiche_reseaux(fiche: dict) -> dict:
     """Le texte de la publication. Sa clé (« id ») la distingue du Reel du soir : elle part une seule fois, et le Synopsis du site ne change pas."""
     verbes, n = [s["verbe"].lower() for s in fiche["sujets"]], len(fiche["sujets"])
     credits = ", ".join(dict.fromkeys(s["credit"] for s in fiche["sujets"] if s["credit"]))
-    return {"id": f"film-{fiche['jour']}", "jour": fiche["jour"], "reseaux": ["instagram", "facebook", "threads"],
+    return {"id": f"film-{fiche['jour']}", "jour": fiche["jour"], "titre": f"La semaine en {NOMBRES[n]} verbes", "reseaux": ["instagram", "facebook", "threads"],
             "texte": f"La semaine en {NOMBRES[n]} verbes\u00a0: {', '.join(verbes[:-1])} et {verbes[-1]}.\n\n{NOMBRES[n].capitalize()} belles nouvelles du monde, à retrouver dans Monde & Culture.\n\n"
                      f"Musique\u00a0: {fiche['musique']}\nPhotos\u00a0: {credits}"}
 
@@ -390,7 +397,7 @@ def main() -> int:
     if souci := mesurer(o.sortie / "reel.mp4"):
         raise SystemExit(f"Pas de film : {souci}.")
     (o.sortie / "reel.json").write_text(json.dumps(fiche_reseaux(fiche), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(o.sortie / "reel.mp4"), "-vf", "fps=1/2.4,scale=210:-1,tile=8x3", "-frames:v", "1", str(o.sortie / "planche.jpg")], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(o.sortie / "reel.mp4"), "-vf", "fps=1/1.6,scale=180:-1,tile=12x3", "-frames:v", "1", str(o.sortie / "planche.jpg")], check=True)
     print("[film] tous les contrôles sont passés : " + ", ".join(s["verbe"] for s in fiche["sujets"]))
     return 0
 

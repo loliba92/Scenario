@@ -21,7 +21,7 @@ import actualite as a  # noqa: E402
 import dates_texte  # noqa: E402
 import page_journal  # noqa: E402
 
-ETAT, SORTIE = a.ROOT / "data" / "culture.json", a.ROOT / "culture.html"
+ETAT, SORTIE, FILM = a.ROOT / "data" / "culture.json", a.ROOT / "culture.html", a.ROOT / "data" / "film.json"
 URL = "https://lesscenarios.fr/culture.html"
 NOM, CHAPEAU = "Monde & Culture", "Œuvres, traditions et patrimoine, cette semaine"
 DESCRIPTION = "Œuvres, patrimoine, traditions, religions et langues : les nouvelles de la semaine qui font découvrir le monde."
@@ -223,7 +223,10 @@ def contenu(donnees: dict) -> str:
     notres = decryptages(donnees)
     liste = retenues(donnees, len(notres))
     cartes = "".join([carte(it, True) for it in liste[:1]] + [carte_decryptage(d) for d in notres] + [carte(it) for it in liste[1:]]) or "<li><p>Les nouvelles arrivent bientôt.</p></li>"
-    return (f'<div class="wrap"><div class="mc-tete"><h1>{a.e(NOM)}</h1><p>{CHAPEAU}</p></div><ul class="mc">{cartes}</ul></div>\n{a.JS_CADRAGE}')
+    from build_html import lien_video
+    film = lien_video(FILM, 7)                  # le film du dimanche, toute la semaine (propriétaire, 31 décembre 2026)
+    film = film and f'<div class="mc-film">{film}</div><script defer src="assets/video.js"></script>'
+    return (f'<div class="wrap"><div class="mc-tete"><div><h1>{a.e(NOM)}</h1><p>{CHAPEAU}</p></div>{film}</div><ul class="mc">{cartes}</ul></div>\n{a.JS_CADRAGE}')
 
 
 def bloc_accueil(donnees: dict) -> str:

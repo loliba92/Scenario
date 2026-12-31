@@ -19,7 +19,7 @@ class Film(unittest.TestCase):
     def test_defauts_vus_sans_modele(self):
         bon = X("a", "Réparer", "Le musée de Mossoul va bientôt rouvrir")
         self.assertEqual(film.defaut(bon, JOUR, set()), "")
-        self.assertTrue(film.defaut(bon, JOUR, {"réparer"}))
+        self.assertTrue(film.defaut(bon | {"verbe": "Restaurer"}, JOUR, {film.GESTES["réparer"]}))
         self.assertTrue(film.defaut(bon | {"verbe": "Le musée"}, JOUR, set()))
         self.assertTrue(film.defaut(bon | {"legende": "x" * 76}, JOUR, set()))
         self.assertTrue(film.defaut(bon | {"lieu": ""}, JOUR, set()))
@@ -40,6 +40,16 @@ class Film(unittest.TestCase):
     def test_texte_de_la_publication(self):
         f = film.fiche_reseaux({"jour": "2027-01-03", "musique": "M", "sujets": [{"verbe": v, "credit": "Le Monde"} for v in ("Croire", "Bâtir", "Rêver", "Aimer", "Chanter")]})
         self.assertEqual((f["id"], f["texte"].split("\n")[0]), ("film-2027-01-03", "La semaine en cinq verbes\u00a0: croire, bâtir, rêver, aimer et chanter."))
+
+
+class Reserve(unittest.TestCase):
+    def test_chaque_verbe_a_un_seul_geste_et_chaque_musique_ses_reperes(self):
+        verbes = [v.lower() for g in film.DECOR["gestes"] for v in g["verbes"]]
+        self.assertEqual(len(verbes), len(set(verbes)))
+        for m in film.DECOR["musiques"]:
+            self.assertTrue((film.FILMS / m["fichier"]).is_file())
+            self.assertEqual(len(m["coupes"]), 2 * film.MAXIMUM + 1)
+            self.assertEqual(m["coupes"], sorted(m["coupes"]))
 
 
 if __name__ == "__main__":
