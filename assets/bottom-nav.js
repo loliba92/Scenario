@@ -8,7 +8,7 @@
  * que depuis archives/, hebdo/ ou en/.
  *
  * 4 onglets directs en français (Accueil, Actualité, Scénarios, Météo) + « Plus » (5 éléments ; 4 onglets + « Plus » en anglais)
- * qui ouvre un petit panneau (Monde et culture, Décryptages, quiz, Glossaire, Le projet, Newsletter, Spotify, Soutenir).
+ * qui ouvre un petit panneau (Météo, Décryptages, quiz, Glossaire, Le projet, Newsletter, Spotify, Soutenir).
  * Sur mobile, le menu du haut est masqué pour éviter un double menu ;
  * sur ordinateur, en français, le menu du haut reprend les mêmes entrées.
  */
@@ -134,19 +134,20 @@
   else if (/\/decryptages(\/|$)/.test(path) && LANG === "fr") active = "decryptages";
   else if (file === "actualite.html" && LANG === "fr") active = "news";
   else if (file === "climat.html" && LANG === "fr" && !SIGNAUX) active = "climate";
-  else if (LANG === "fr" && (file === "culture.html" || file === "le-projet.html" || file === "glossaire.html" || file === "climat.html" || file === "quiz.html")) active = "more";
+  else if (LANG === "fr" && file === "culture.html") active = "culture";
+  else if (LANG === "fr" && (file === "le-projet.html" || file === "glossaire.html" || file === "climat.html" || file === "quiz.html")) active = "more";
   else if (file === "le-projet.html") active = "project";
   else if (file === "glossaire.html") active = "glossary";
   else if (file === "newsletter.html" || file === "contact.html" || file === "sources.html") active = "more";
 
-  // Français : 5 éléments (Accueil, Actualité, Scénarios, Météo, Plus) ; Glossaire et Le projet passent dans « Plus ».
+  // Français : 5 éléments (Accueil, Actualité, Scénarios, Monde et culture, Plus) ; Météo, Glossaire et Le projet passent dans « Plus ».
   // Anglais : pas de page « À venir », on garde les 4 onglets d'origine.
   var tabs = LANG === "fr"
     ? [
         { id: "home", href: root + "index.html", label: T.home },
         { id: "news", href: root + "actualite.html", label: T.news },
         { id: "archives", href: root + "archives.html", label: T.archives },
-        SIGNAUX ? { id: "upcoming", href: root + "a-venir.html", label: T.upcoming } : { id: "climate", href: root + "climat.html", label: T.climate }
+        SIGNAUX ? { id: "upcoming", href: root + "a-venir.html", label: T.upcoming } : { id: "culture", href: root + "culture.html", label: T.culture }
       ]
     : [
         { id: "home", href: root + "index.html", label: T.home },
@@ -155,8 +156,8 @@
         { id: "project", href: root + "le-projet.html", label: T.project }
       ];
   var more = [
-    LANG === "fr" && SIGNAUX ? { id: "climate", href: root + "climat.html", label: T.climate } : null,
-    LANG === "fr" ? { id: "culture", href: root + "culture.html", label: T.culture } : null,
+    LANG === "fr" && SIGNAUX ? { id: "culture", href: root + "culture.html", label: T.culture } : null,
+    LANG === "fr" ? { id: "climate", href: root + "climat.html", label: T.climate } : null,
     LANG === "fr" ? { id: "decryptages", href: root + "decryptages/", label: T.decryptages } : null,
     LANG === "fr" ? { id: "glossary", href: root + "glossaire.html", label: T.glossary } : null,
     LANG === "fr" ? { id: "project", href: root + "le-projet.html", label: T.project } : null,
@@ -168,7 +169,7 @@
     { id: "private", href: root + "dashboard.html", label: T.private },
     { id: "support", href: "https://buymeacoffee.com/scenario", label: T.support, external: true, gold: true }
   ].filter(Boolean);
-  // Pages « journal » (assets/journal.css) : « Monde et culture » ouvre « Plus », puis les décryptages et le quiz ; sur ordinateur, les pages principales restent visibles dans le menu.
+  // Pages « journal » (assets/journal.css) : la météo ouvre « Plus », puis les décryptages et le quiz ; sur ordinateur, les pages principales restent visibles dans le menu.
   var JOURNAL = document.documentElement.classList.contains("journal"), EN_VUE = 0;
   if (JOURNAL && LANG === "fr") { more.splice(2, 0, { id: "quiz", href: root + "quiz.html", label: "Le quiz" }); EN_VUE = window.innerWidth < 860 ? 5 : 6;   /* tablette étroite : « Newsletter » passe dans « Plus », jamais seul à la ligne */ }
   ICONS.culture = svg('<path d="M4 9.5 12 4.5l8 5zM6 9.5v8M10 9.5v8M14 9.5v8M18 9.5v8M4 19.5h16"/>'); ICONS.quiz = ""; ICONS.decryptages = ICONS.search;
@@ -203,7 +204,7 @@
     "box-shadow:0 10px 30px rgba(0,0,0,.55);font-family:inherit}" +
     "@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){" +
     "#bottom-nav{background:rgba(26,33,43,.82);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2)}}" +
-    "#bottom-nav a,#bottom-nav button{flex:1 1 0;min-width:0;height:54px;display:flex;flex-direction:column;" +
+    "#bottom-nav a,#bottom-nav button{flex:1 1 auto;min-width:0;height:54px;display:flex;flex-direction:column;" +
     "align-items:center;justify-content:center;gap:3px;position:relative;background:none;border:0;margin:0;" +
     "padding:0 2px;border-radius:999px;color:#a9a89c;text-decoration:none;font:inherit;cursor:pointer;" +
     "transition:background .2s,color .2s;-webkit-tap-highlight-color:transparent}" +
@@ -263,7 +264,7 @@
   nav.innerHTML =
     tabs.map(tabHtml).join("") +
     '<button type="button" id="bottom-nav-more" aria-haspopup="true" aria-expanded="false" aria-controls="bottom-nav-sheet"' +
-    (active === "more" || active === "decryptages" ? ' class="is-active"' : "") + ">" +
+    (active === "more" || active === "decryptages" || active === "climate" ? ' class="is-active"' : "") + ">" +
     ICONS.more + '<span class="bn-label">' + T.more + "</span></button>";
 
   var sheet = document.createElement("div");
