@@ -1572,7 +1572,7 @@ def jeux():
         + _dessin('<rect x="6.2" y="3" width="11.6" height="18" rx="2.2"/><path d="M10.5 9.2v5.6l4.3-2.8z"/>')
         + f'<strong>La vidéo</strong><small>L’essentiel</small></a>')
     return ('<div class="home-jeux"><a href="actualite.html?rembobine=1">' + _dessin('<path d="M4.2 9.2A8.4 8.4 0 1 1 3.6 12"/><path d="M3.8 4.6v4.8h4.8"/><path d="M12 7.6V12l3 1.9"/>')
-            + '<strong>On rembobine</strong><small>L’actualité, jour par jour</small></a>' + video
+            + '<strong>On rembobine</strong><small>L’actu jour après jour</small></a>' + video
             + '<a href="quiz.html">' + _dessin('<circle cx="12" cy="12" r="8.4"/><path d="M9.6 9.8a2.45 2.45 0 1 1 3.5 2.2c-.8.4-1.1.9-1.1 1.7"/><path d="M12 16.4v.05"/>') + '<strong>Le quiz</strong><small>10 questions</small></a>'
             + ('<script defer src="assets/video.js"></script>' if video else "") + '</div>')
 
