@@ -3,7 +3,7 @@
 Chaque belle nouvelle de Monde & Culture devient un verbe, sur sa vraie photo, avec une légende d'une phrase.
 
 Il part sans validation à la main, à condition de passer tous les contrôles (son accord du même jour) :
-  1. la légende : comparée aux faits de la nouvelle par un second modèle ; ni drame, ni polémique, ni date fausse ;
+  1. la légende : comparée aux faits de la nouvelle par un second modèle ; ni drame, ni polémique, ni politique, ni date fausse ;
   2. la photo : celle d'un article de la nouvelle, jugée dans le cadre exact du film (nette, sans texte ni logo, tête entière, en accord) ;
   3. le film fini : chaque écran est regardé une dernière fois, puis la durée et le son sont mesurés.
 Un sujet refusé laisse sa place au suivant. À moins de cinq sujets, il n'y a pas de film : le programme s'arrête et l'alerte paraît sur le tableau de bord.
@@ -47,12 +47,12 @@ LOGO = '<strong class="logo">Scéna<em>rio</em></strong>'
 
 CONSIGNE = """Tu écris le film du dimanche d'un site d'actualité français : la semaine culturelle du monde, racontée en verbes. Chaque nouvelle devient un verbe, écrit en très grand sur sa photo, avec une légende dessous.
 
-Choisis dans la liste les douze plus belles nouvelles au plus, de la plus belle à la moins belle, puis pour chacune écris :
+Prends toutes les nouvelles qui conviennent, douze au plus, de la plus belle à la moins belle, puis pour chacune écris :
 - `verbe` : un seul verbe à l'infinitif, simple et humain, que tout le monde emploie (Réparer, Transmettre, Chanter, Croire, Partager, Accueillir…, jamais « Introniser »), qui dit ce que des gens font vraiment dans cette nouvelle. Jamais deux fois le même, jamais un verbe vague (Être, Faire, Découvrir) ;
 - `lieu` : le pays, sans sigle, ou « Monde » ;
 - `legende` : une phrase complète de 75 caractères au plus, au présent, comprise par un enfant de douze ans, qui dit le fait précis : qui, quoi, où. Un nom peu connu est expliqué en deux mots (« la peintre Marie Laurencin »). Pas de point à la fin. Rien qui ne soit écrit dans la nouvelle. Un chiffre dit toujours sa référence (« la meilleure année depuis 2019 »), sinon il ne s'écrit pas. Ni « hier » ni « demain » ni jour de la semaine : le film paraît dimanche.
 
-Le film est positif et poétique. Écarte : mort et disparition, guerre en cours, crime, accident, procès, politique partisane, polémique, sujet triste, sondage, publicité. Une réparation après un drame est la bienvenue. Écarte aussi ce qui ne se voit pas sur une photo, et ne garde qu'une nouvelle par affaire. Varie les pays et les domaines. S'il y en a moins de douze qui conviennent, donnes-en moins.
+Le film est positif et poétique. Écarte : mort et disparition, guerre en cours, crime, accident, procès, politique, militantisme ou mobilisation (même racontés par un musée), polémique, sujet triste, sondage, publicité. Une réparation après un drame est la bienvenue. Écarte aussi ce qui ne se voit pas sur une photo, et ne garde qu'une nouvelle par affaire. Varie les pays et les domaines. S'il y en a moins de douze qui conviennent, donnes-en moins.
 
 Réponds par un JSON : {"items": [{"id": "...", "verbe": "...", "lieu": "...", "legende": "..."}]}
 
@@ -61,17 +61,17 @@ VERIFICATION = """Tu contrôles les légendes d'un film diffusé sans autre rele
 - tout ce que dit la légende est écrit dans les faits, sans exagération ni raccourci qui change le sens (« va rouvrir » n'est pas « a rouvert ») ; le lieu est le bon ;
 - le verbe correspond vraiment à ce qui se passe ;
 - un chiffre qui mesure un succès ou une hausse dit sa référence (« la meilleure année depuis 2019 ») ;
-- la nouvelle n'est ni un décès, ni un drame, ni une polémique, ni un parti pris ;
+- le sujet n'est ni un décès, ni un drame, ni une polémique, et il ne touche ni à la politique, ni à un parti, ni à une mobilisation militante ;
 - un lecteur qui ne connaît rien au sujet comprend la phrase, écrite en bon français.
 Sinon `ok` est faux et `pourquoi` dit la faute en une phrase. Réponds par un JSON : {"items": [{"id": "...", "ok": true, "pourquoi": ""}]}
 
 """
 PLANCHE = """Ces photos numérotées pourraient illustrer cette nouvelle dans un film très soigné : « {legende} » ({lieu}). Elles sont montrées dans le cadre exact du film.
-Laquelle est la plus belle et la plus juste ? Elle doit montrer le sujet lui-même (la personne, le lieu, l'œuvre, la tradition dont on parle), être nette et bien éclairée, sans tête ni sujet coupé, sans titre, bandeau, logo de média ni bande floutée ou brouillée ajoutés, sans violence. Un corps qui dépasse un peu du cadre ne gêne pas si la tête est entière.
-Une image d'illustration vague, un objet sans rapport, un studio de radio ou un simple portrait de journaliste ne conviennent pas. Si aucune ne convient, réponds 0.
+Laquelle est la plus belle et la plus juste ? Elle doit montrer au moins un élément réel de la nouvelle (une des personnes, le lieu, l'œuvre, l'animal, l'objet ou la tradition dont on parle ; pas forcément tout à la fois), être nette et bien éclairée, sans tête ni sujet coupé, sans titre, bandeau, logo de média ni bande floutée ou brouillée ajoutés, sans violence, sans slogan, pancarte ni signe politique. Un corps qui dépasse un peu du cadre ne gêne pas si la tête est entière.
+Un objet ou un lieu sans rapport, un studio de radio ou un portrait de journaliste ne conviennent pas. Si aucune ne convient, réponds 0.
 Réponds uniquement en JSON : {{"vu": "ce que montre chacune, en quelques mots", "numero": 0}}."""
 ECRAN = """Voici un écran d'un film soigné, tel que le public le verra : une photo en haut, un verbe et une légende sur fond noir en bas. Cherche seulement un vrai défaut :
-tête ou sujet principal coupé, photo floue ou très sombre, texte, logo de média ou bande floutée ajoutés sur la photo, photo sans rapport avec la légende, texte coupé ou illisible, image choquante.
+tête ou sujet principal coupé, photo floue ou très sombre, texte, logo de média ou bande floutée ajoutés sur la photo, slogan, pancarte ou signe politique visible, photo sans rapport avec la légende, texte coupé ou illisible, image choquante.
 Réponds uniquement en JSON : {"vu": "...", "defaut": "le défaut en une phrase, ou vide"}."""
 
 
@@ -154,6 +154,7 @@ def photos_de(sujet: dict, dossier: Path) -> list[tuple[Path, str]]:
     """Les photos des articles de la nouvelle, en grand, sans doublon : (fichier, journal)."""
     if sujet.get("photo"):
         return [(ROOT / sujet["photo"], sujet["credit"])]
+    import banque_photos
     import press_images
     import reseaux
     it, trouvees, vues = sujet["fiche"], [], []
@@ -174,10 +175,12 @@ def photos_de(sujet: dict, dossier: Path) -> list[tuple[Path, str]]:
                 assez = max(PHOTO / im.height, L / im.width) <= 2.2          # au-delà, l'agrandissement se voit
         except Exception:  # noqa: BLE001
             continue
-        if assez and not reseaux.floue(fichier) and all(np.abs(petite - v).mean() > 9 for v in vues):
+        if assez and all(np.abs(petite - v).mean() > 9 for v in vues):
             vues.append(petite)
             trouvees.append((fichier, source or ""))
-    return trouvees[:4]
+    with reseaux.VERROU_BANQUE:
+        libre = banque_photos.choisir(it["titre_fr"])          # notre photothèque, en dernier : le modèle dira si elle convient
+    return trouvees[:4] + ([(Path(libre[0]), libre[1])] if libre else [])
 
 
 def choisir_photo(sujet: dict, dossier: Path) -> dict | None:

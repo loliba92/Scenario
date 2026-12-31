@@ -1,4 +1,5 @@
 import datetime as dt
+import json
 import sys
 import tempfile
 import unittest
@@ -221,7 +222,6 @@ class EnvoiTest(unittest.TestCase):
         self.assertIn("xxx", b.message(e, "facebook"))
 
     def test_le_reel_part_une_seule_fois_sur_deux_reseaux(self):
-        import json
         import tempfile
         refus = []
 

@@ -85,7 +85,8 @@ def pour_titres(secours, journal=print, quoi: str = "titres"):
                 u = fin.get("usage") or {}
                 lus = sum(u.get(k) or 0 for k in ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"))
                 journal(f"[{quoi}] écrits par Sonnet, sur le forfait ({lus} jetons lus, {u.get('output_tokens') or 0} écrits)")
-                return lire_json_du_modele(str(fin.get("result") or ""))
+                texte = str(fin.get("result") or "")
+                return lire_json_du_modele(texte[max(texte.find("{"), 0):texte.rfind("}") + 1] or texte)          # une phrase avant ou après l'objet ne le rend pas illisible
             except InvalidModelJSON:
                 journal(f"[{quoi}] réponse de Sonnet illisible : ce lot passe par OpenRouter")
             except (RuntimeError, OSError, subprocess.TimeoutExpired) as err:
