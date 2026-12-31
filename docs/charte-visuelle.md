@@ -8,7 +8,7 @@ style, on change ce fichier, et tout suit.
 
 ## Les huit règles
 
-La première carte d'un scénario ou d'un décryptage a sa propre règle, plus bas.
+La première carte d'un scénario ou d'un décryptage, et les nouvelles, ont leur propre règle, plus bas.
 
 1. **Fond blanc**, comme le site. Ni crème, ni fond noir, ni dégradé, ni voile sombre sur la photo.
 2. **Une grande photo, bord à bord, tout en haut.** Rien n'est posé dessus. Elle prend toute la place que le texte laisse, donc jamais de vide. Un visage reste entier.
@@ -19,7 +19,7 @@ La première carte d'un scénario ou d'un décryptage a sa propre règle, plus b
 7. **La signature, en bas** : la date du jour à gauche, « Scénario » en grand à droite, puis la flèche ronde ocre s'il y a une carte après.
 8. **Ni source ni crédit sur l'image** (demande du propriétaire). Les auteurs des photos sont cités à la fin du texte de la publication.
 
-Jamais de texte écrit sur une photo (sauf la première carte), de cadre ni d'émoji.
+Jamais de texte écrit sur une photo (sauf la première carte et les nouvelles), de cadre ni d'émoji.
 
 ## La première carte (31 décembre 2026)
 
@@ -30,6 +30,12 @@ C'est **l'image unique** de l'édition : la lettre, le partage de la page et les
 (`generate_post_edition.generate_instagram_image`), puis reprise par `reseaux.ajouter_edition`. Ne jamais en refaire une autre à côté.
 
 Les cartes suivantes gardent le fond blanc, avec très peu à lire : un gros titre et **une seule phrase courte**.
+
+## Les nouvelles (31 décembre 2026)
+
+Le titre et son étiquette sont écrits **dans la photo**, en blanc, sur une ombre progressive ; dessous, sur blanc, l'explication seule (`charte.image(dedans=True)`).
+Vaut pour les nouvelles envoyées seules et celles des carrousels du soir et du dimanche. La photo garde au moins la moitié de sa hauteur sans texte, et un
+visage reste au-dessus du titre (`AJUSTER`). Un décès garde la présentation sobre : photo en noir et blanc, titre noir sur blanc. Les cartes explicatives aussi restent sur blanc.
 
 ## Les couleurs
 

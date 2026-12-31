@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Image 1080x1350 d'une actualité de la page « L'actualité » (réseaux sociaux, flux feed-reseaux.xml).
 
-Le style de Scénario (charte.py) : photo bord à bord, filet noir, étiquette ocre, titre et résumé sur fond blanc.
+Le style de Scénario (charte.py) : photo bord à bord avec le titre dedans, filet noir, résumé sur fond blanc.
 
 Usage :
     python3 scripts/social/generate_actualite_image.py --data a.json --output assets/social/actualite/ID.png [--photo photo.jpg]
@@ -68,7 +68,7 @@ def composer(data: dict, photo: Path | None) -> str:
     return charte.image(photo=donnees, foyer=foyer, rubrique="" if data.get("rubrique") == "L'actualité" else data.get("rubrique", ""), tag=data.get("tag", ""), suite_tag=ICONES.get(data.get("icone", ""), ""),
                         titre_html=charte.titre(data["title"]) if data.get("title") else "", resume_html=texte_resume(data.get("resume") or ""), reponse=data.get("reponse", ""),
                         suivant=bool(data.get("suivant")), avancement=data.get("avancement") or 0,
-                        mini=500, classe=" ".join(classes))
+                        mini=500, classe=" ".join(classes), dedans=data.get("style") == "actu" and not classes)          # une nouvelle ; ni une carte explicative, ni un décès
 
 
 def generer(data: dict, sortie: Path, photo: Path | None = None) -> Path:

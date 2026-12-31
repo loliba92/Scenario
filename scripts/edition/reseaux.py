@@ -38,6 +38,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import actualite as a  # noqa: E402
 import banque_photos  # noqa: E402
 import cartes_scenario  # noqa: E402
+import dates_texte  # noqa: E402
 import decryptage_publication  # noqa: E402
 import question_accueil  # noqa: E402
 import actualite_diffusion as diff  # noqa: E402
@@ -374,6 +375,11 @@ def importantes(donnees: dict, etat: dict) -> list[dict]:
     vues = {it["id"] for it in tete}
     out = [it for it in tete + [x for x in des_24h(donnees) if x["id"] not in vues]
            if it["id"] not in ids and not urls_de(it) & urls and importante(it) and not a.hors_actualite(it.get("titre_fr") or it["titre"])]
+    for it in list(out):                    # une date fausse ne part jamais : la nouvelle attend d'être réécrite (31 décembre 2026)
+        faux = dates_texte.defauts(f'{it.get("titre_fr") or it["titre"]}. {it.get("en_clair") or ""}')
+        if faux:
+            print(f"::warning::Réseaux : retenue, {faux[0]}")
+            out.remove(it)
     return sorted(out, key=lambda x: (-(x.get("note") or 0), -parle_au_public(x)))     # les notes 4 et 5 d'abord ; à note égale, ce qui parle le plus au public français
 
 

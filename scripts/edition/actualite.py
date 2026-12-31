@@ -39,6 +39,7 @@ import alertes_pipeline
 import decryptage_publication
 import pedagogie
 import climat
+import dates_texte
 import themes
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -739,10 +740,9 @@ def prompt_verification(lot: list[dict]) -> str:
         elif it.get("relu_seul"):
             titres = f"\nTitre (déjà relu, ne le juge pas) : {it['titre_fr']}"
         blocs.append(f"[{it['id']}]\nTitres de presse et extraits :\n{lignes}{titres}{clair}")
-    from zoneinfo import ZoneInfo
     return (
         "Tu es relecteur factuel. Pour chaque sujet, compare le titre et l'explication proposés aux titres de presse.\n"
-        f"Nous sommes le {jour_long(dt.datetime.now(ZoneInfo("Europe/Paris")).date())} : ok=false si un fait à venir est écrit comme déjà commencé (« en vigueur depuis le 1er janvier », écrit la veille).\n"
+        f"Nous sommes le {dates_texte.en_clair(dates_texte.aujourdhui())} : ok=false si un fait à venir est écrit comme déjà commencé (« en vigueur depuis le 1er janvier », écrit la veille).\n"
         "Réponds ok=true UNIQUEMENT si chaque fait (chiffre, nom, lieu, cause, auteur, comparaison) du titre et de l'explication "
         "figure dans les titres ou extraits de presse, ou en est une traduction fidèle. Réponds ok=false dès qu'un fait, un adjectif de "
         "jugement ou une comparaison n'y figure pas, ou si le sens est déformé (un « probablement », « soupçonné » ou « suspected » des sources disparu du titre), ou si l'explication parle d'un autre événement "
@@ -868,6 +868,7 @@ def _defaut_fixe(it: dict) -> str:
     if _marge_perdue(it["titre_fr"], sources):
         pb.append("Titre : les sources donnent ce nombre avec une marge (« plus de », « près de », « au moins »), garde-la.")
     for nom, cle in (("Titre", "titre_fr"), ("Sous-titre", "en_clair")):
+        pb += [f"{nom} : {d}" for d in dates_texte.defauts(it.get(cle) or "")]
         f = _fonction_inventee(it.get(cle) or "", f"{presse} {sources}")
         if f:
             pb.append(f"{nom} : aucune source n'écrit « {f} », elles parlent du Premier ministre.")
@@ -928,7 +929,7 @@ def relire_titres(donnees: dict, appel=None, journal=print, controle=None, appel
     # Aujourd'hui et hier, avec ou sans résumé (26 décembre 2026 : « Journal de 7 h », sans résumé, échappait à la relecture).
     hier = (date_iso(donnees["genere_le"]) - dt.timedelta(days=1)).isoformat()
     a_faire = [it for j in (donnees["genere_le"], hier) for it in donnees["jours"].get(j, []) if not it.get("incoherent")
-               and not it.get("doublon_de") and it.get("titre_relu") != marque(it)]
+               and not it.get("doublon_de") and (it.get("titre_relu") != marque(it) or (j == donnees["genere_le"] and dates_texte.defauts(f'{it.get("titre_fr") or it["titre"]}. {it.get("en_clair") or ""}')))]
     if not a_faire:
         return 0
     if appel is None:
@@ -1324,7 +1325,11 @@ def expliquer(donnees: dict, appel=None, appel_verif=None, journal=print) -> int
             propositions = []
             for it in lot:
                 e = par_id.get(it["id"])
-                if e and explication_valide(e) and not sans_sujet({"titre_fr": e["titre"], "en_clair": e["en_clair"]}):
+                fausses = dates_texte.defauts(f'{e.get("titre") or ""}. {e.get("en_clair") or ""}') if e else []
+                if fausses:                       # le calendrier tranche avant le relecteur
+                    retours[it["id"]] = " ".join(fausses)[:240]
+                    suivants.append(it)
+                elif e and explication_valide(e) and not sans_sujet({"titre_fr": e["titre"], "en_clair": e["en_clair"]}):
                     propositions.append((it, re.sub(r"\s+", " ", e["titre"]).strip(), re.sub(r"\s+", " ", e["en_clair"]).strip()))
             if not propositions:
                 continue
