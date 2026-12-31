@@ -4340,8 +4340,8 @@ def main(argv=None) -> int:
     histo_themes, registre_themes = classer_themes(donnees, avec_modele=not args.sans_modele and not args.dry_run, ecrire=not args.dry_run)
     if not args.dry_run:
         print(f"Photos ajoutées depuis les pages des articles : {completer_images(donnees)}")
-        import culture                       # « Monde et culture » : avant le contrôle des photos, qui regarde aussi les siennes
-        etape_sans_bloquer("Monde et culture", culture.choisir, donnees)
+        import culture                       # « Monde & Culture » : avant le contrôle des photos, qui regarde aussi les siennes
+        etape_sans_bloquer("Monde & Culture", culture.choisir, donnees)
         import photos_site
         etape_sans_bloquer("Texte sur les photos", photos_site.controler, donnees)
         try:

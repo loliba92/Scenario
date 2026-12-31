@@ -271,7 +271,7 @@ def longueur(article: dict) -> int:
 
 
 def candidats(items: list[dict], deja: set[str], jours: tuple = (), note: int = 4) -> list[dict]:
-    # Un événement culturel marquant (note 5 de « Monde et culture ») peut avoir son article, même s'il pèse moins que la politique (propriétaire, 31 décembre 2026).
+    # Un événement culturel marquant (note 5 de « Monde & Culture ») peut avoir son article, même s'il pèse moins que la politique (propriétaire, 31 décembre 2026).
     import culture
     marquants = {i for i, x in culture.lire().items() if x.get("interet") == 5} if note <= 4 else set()
     jours = jours or (max((x.get("date") or "" for x in items), default=""),)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""« Monde et culture » (nom choisi par le propriétaire, 31 décembre 2026) : œuvres, patrimoine, traditions, religions, langues et façons de vivre.
+"""« Monde & Culture » (nom choisi par le propriétaire, 31 décembre 2026) : œuvres, patrimoine, traditions, religions, langues et façons de vivre.
 Ces nouvelles, peu urgentes, se perdaient en bas de L'actualité ; elles y restent, et cette page réunit les meilleures de la semaine.
 
 À chaque passage de la veille, DeepSeek lit une seule fois chaque nouvelle récente et dit si elle fait découvrir quelque chose. Titre, résumé
@@ -23,20 +23,23 @@ import page_journal  # noqa: E402
 
 ETAT, SORTIE = a.ROOT / "data" / "culture.json", a.ROOT / "culture.html"
 URL = "https://lesscenarios.fr/culture.html"
-NOM, CHAPEAU = "Monde et culture", "Œuvres, traditions et patrimoine, cette semaine"
+NOM, CHAPEAU = "Monde & Culture", "Œuvres, traditions et patrimoine, cette semaine"
 DESCRIPTION = "Œuvres, patrimoine, traditions, religions et langues : les nouvelles de la semaine qui font découvrir le monde."
 START, END = "<!-- culture:start -->", "<!-- culture:end -->"
 DOMAINES = ("culture-divertissement", "societe", "sciences-environnement")
 LOT, PAR_JOUR, RANGEES = 25, 3, 6
+# Une disparition compte quel que soit son domaine (propriétaire, 31 décembre 2026) ; le modèle écarte ensuite les victimes de faits divers.
+DISPARITION = re.compile(r"(?i:\best (?:morte?|décédée?)\b|\bmeurt\b|[’']est éteinte?\b)|(?i:\b(?:mort|décès|disparition)) d(?:e |u |[’'])(?:l[’']ancien|[A-ZÀ-Ý])")
 PASSAGER = re.compile(r"\b(?:hier|demain|aujourd['’]hui|ce soir|cette nuit|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\b", re.I)
 
-CONSIGNE = """Tu choisis les nouvelles de la page « Monde et culture » d'un site français. Elle fait découvrir le monde : œuvres, patrimoine, musées, archéologie, traditions, religions, langues, littérature, musique, artisanat, cuisine, façons de vivre d'un peuple.
+CONSIGNE = """Tu choisis les nouvelles de la page « Monde & Culture » d'un site français. Elle fait découvrir le monde : œuvres, patrimoine, musées, archéologie, traditions, religions, langues, littérature, musique, artisanat, cuisine, façons de vivre d'un peuple.
 
 Pose-toi une question : cette nouvelle fait-elle découvrir ce que des peuples ont créé, transmis, cru ou parlé ? `interet` va de 0 à 5 :
 - 5 : événement culturel marquant et rare, qu'on a envie de raconter (un musée détruit par la guerre rouvre, un enfant intronisé chef religieux d'un pays)
 - 4 : le lecteur découvre une œuvre, un lieu, une tradition, une langue ou une page d'histoire
 - 3 : nouvelle plus modeste ou plus légère sur la culture ou la vie d'une société : ses rites, ses fêtes, ses institutions, ses usages (un chiot accueilli par le pape au Vatican, le débat sur le vrai pain au levain)
-- 0 : tout le reste, même si c'est curieux ou touchant. Notamment : fait divers et accident, même avec un animal ; animaux, fossiles et évolution sans rapport avec les hommes ; portrait ou anecdote d'une personne ; mort d'une célébrité ; politique, discours, guerre, justice ; vie des villes, transports, universités ; économie, classements et chiffres d'audience ; santé ; sport ; télévision, sortie de film, de série ou d'album ; polémique. Dans le doute, 0.
+- disparition d'une personnalité (artiste, écrivain, sportif, scientifique, dirigeant, figure de la télévision, doyenne des Français…) : 5 si elle est connue dans le monde entier ou de presque tous les Français, 4 si elle a marqué son domaine ou son pays, 3 sinon ; `theme` : « Disparition ». La victime d'un accident, d'un crime ou d'une guerre n'en est pas une, et un anniversaire de mort non plus : 0
+- 0 : tout le reste, même si c'est curieux ou touchant. Notamment : fait divers et accident, même avec un animal ; animaux, fossiles et évolution sans rapport avec les hommes ; portrait ou anecdote d'une personne ; politique, discours, guerre, justice ; vie des villes, transports, universités ; économie, classements et chiffres d'audience ; santé ; sport ; télévision, sortie de film, de série ou d'album ; polémique. Dans le doute, 0.
 `lieu` : le nom du pays, sans sigle (« Mongolie », « République démocratique du Congo »), ou « Monde ». `theme` : un seul mot simple (« Religion », « Patrimoine », « Musique »…).
 
 Réponds par un JSON, un élément par nouvelle, l'id recopié : {"items": [{"id": "...", "interet": 0, "lieu": "...", "theme": "..."}]}
@@ -50,7 +53,7 @@ def candidates(donnees: dict) -> list[dict]:
     vues, sortie = set(), []
     for jour in sorted(donnees["jours"], reverse=True):
         for it in donnees["jours"][jour]:
-            if (it["id"] in vues or it.get("domaine") not in DOMAINES or it.get("doublon_de") or it.get("incoherent") or it.get("depassee")
+            if (it["id"] in vues or not (it.get("domaine") in DOMAINES or DISPARITION.search(it.get("titre_fr") or "")) or it.get("doublon_de") or it.get("incoherent") or it.get("depassee")
                     or not (it.get("titre_fr") and it.get("en_clair") and it.get("liens"))):
                 continue
             vues.add(it["id"])
@@ -138,10 +141,12 @@ def retenues(donnees: dict, places: int = 0) -> list[dict]:
         mots = a._mots_forts(it["titre_fr"])
         if any(len(mots & m) >= .6 * min(len(mots), len(m)) for m in titres if mots and m):      # la même nouvelle, racontée par deux médias
             continue
-        if len(par_jour.setdefault(du, [])) < PAR_JOUR:
+        disparu = etat[it["id"]].get("theme") == "Disparition"        # une disparition ne prend la place de personne
+        du_jour = par_jour.setdefault(du, [])
+        if disparu or sum(etat[x["id"]].get("theme") != "Disparition" for x in du_jour) < PAR_JOUR:
             titres.append(mots)
             images.add(it["image"])
-            par_jour[du].append(it)
+            du_jour.append(it)
     if not par_jour:
         return []
     jours = sorted(par_jour, reverse=True)
@@ -175,7 +180,7 @@ def contenu(donnees: dict) -> str:
     notres = decryptages(donnees)
     liste = retenues(donnees, len(notres))
     cartes = "".join([carte(it, True) for it in liste[:1]] + [carte_decryptage(d) for d in notres] + [carte(it) for it in liste[1:]]) or "<li><p>Les nouvelles arrivent bientôt.</p></li>"
-    return (f'<div class="wrap"><div class="mc-tete"><h1>{NOM}</h1><p>{CHAPEAU}</p></div><ul class="mc">{cartes}</ul></div>\n{a.JS_CADRAGE}')
+    return (f'<div class="wrap"><div class="mc-tete"><h1>{a.e(NOM)}</h1><p>{CHAPEAU}</p></div><ul class="mc">{cartes}</ul></div>\n{a.JS_CADRAGE}')
 
 
 def bloc_accueil(donnees: dict) -> str:
@@ -185,8 +190,8 @@ def bloc_accueil(donnees: dict) -> str:
     libre = next((it for it in retenues(donnees) if it["id"] not in deja), None)
     if not libre:
         return f"{START}\n{END}"
-    return (f'{START}\n<section class="home-culture" aria-labelledby="t-mc"><div class="wrap"><div class="bloc-tete"><h2 id="t-mc">{NOM}</h2>'
-            f'<a class="suite" href="culture.html" aria-label="Tout voir\u00a0: {NOM}">Tout voir</a></div><ul class="mc">{carte(libre, True)}</ul></div></section>\n{END}')
+    return (f'{START}\n<section class="home-culture" aria-labelledby="t-mc"><div class="wrap"><div class="bloc-tete"><h2 id="t-mc">{a.e(NOM)}</h2>'
+            f'<a class="suite" href="culture.html" aria-label="Tout voir\u00a0: {a.e(NOM)}">Tout voir</a></div><ul class="mc">{carte(libre, True)}</ul></div></section>\n{END}')
 
 
 def bloc_depuis_fichier() -> str:

@@ -1898,11 +1898,11 @@ def assemble_home_page(shell, date_str, edition_number, repo_root, today_entry=N
         except Exception as e:  # noqa: BLE001
             print(f"[build_html] bloc « Les thèmes du moment » ignoré : {e}", file=sys.stderr)
         dernier_suivi = build_duo(actu, signaux, themes_home)
-        try:                                   # « Monde et culture » : une nouvelle, entre L'actualité et les scénarios précédents
+        try:                                   # « Monde & Culture » : une nouvelle, entre L'actualité et les scénarios précédents
             from culture import bloc_depuis_fichier as bloc_culture
             dernier_suivi += "\n\n" + bloc_culture()
         except Exception as e:  # noqa: BLE001
-            print(f"[build_html] « Monde et culture » ignoré : {e}", file=sys.stderr)
+            print(f"[build_html] « Monde & Culture » ignoré : {e}", file=sys.stderr)
             dernier_suivi += "\n\n<!-- culture:start -->\n<!-- culture:end -->"
     also_today = build_home_cards(
         other_today, lang, section_id="aussi-aujourdhui",

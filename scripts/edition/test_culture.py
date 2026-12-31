@@ -69,6 +69,13 @@ class TestCulture(unittest.TestCase):
         c.agrandir({"genere_le": "2026-12-31", "jours": {"2026-12-30": [it]}}, lambda u: "https://media.fr/1500x843/1.jpg")
         self.assertEqual(it["image"], "https://media.fr/1500x843/1.jpg")
 
+    def test_une_disparition_compte_quel_que_soit_son_domaine(self):
+        mort = fiche(1, titre_fr="L'ancien président Jean Exemple est mort à 91 ans", domaine="politique-institutions")
+        loi = fiche(2, domaine="politique-institutions")
+        guerre = fiche(3, titre_fr="Soudan\u00a0: trois morts à la frontière", domaine="politique-institutions")
+        self.assertEqual(c.candidates({"jours": {"2026-12-30": [mort, loi, guerre]}}), [mort])
+        self.assertTrue(c.DISPARITION.search("Mort de Jean Exemple, champion de cyclisme"))
+
     def test_la_meme_nouvelle_chez_deux_medias(self):
         self.noter(n1=5, n2=4)
         jours = {"2026-12-30": [fiche(1, titre_fr="À Goma, un Père Noël redonne le sourire aux enfants"), fiche(2, titre_fr="Un Père Noël redonne le sourire aux enfants de Goma")]}
