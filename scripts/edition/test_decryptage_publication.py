@@ -116,7 +116,33 @@ class Automatique(unittest.TestCase):
 
     def test_interrupteur_et_heure(self):
         self.assertEqual(self.lancer(actif=False)[0], "inactif")
-        self.assertEqual(self.lancer(quand=QUAND.replace(hour=7))[0], "rien à faire à ce passage")
+        self.assertEqual(self.lancer(quand=QUAND.replace(hour=5))[0], "rien à faire à ce passage")
+
+    def test_un_article_le_matin_un_second_sur_une_nouvelle_majeure(self):
+        """31 décembre 2026 : 11 h chaque jour, 17 h 30 seulement si le sujet le mérite."""
+        sujet = lambda i, titre, note, date="2026-12-24": {"id": i, "titre": titre, "date": date, "importance_note": note, "domaine_slug": "tech", "source": "A, B, C",
+                                                           "liens": [f"https://{m}.fr/{i}" for m in "abc"]}
+        (self.racine / "actualites.json").write_text(json.dumps([sujet("hier", "Puces électroniques interdites", 4, "2026-12-23"), sujet("jour", "Tarif ferroviaire augmenté", 4)]), encoding="utf-8")
+        paru = lambda h: [{"jour": "2026-12-24", "publie_le": f"2026-12-24T{h}:20:00+01:00", "sujet": "z", "titre": "Autre affaire"}]
+        def passage(heure, parus=(), reglage=None):
+            self.reglage.write_text(json.dumps({"actif": True, **(reglage or {})}), encoding="utf-8")
+            vus = []
+            with mock.patch.multiple(d, REGLAGE=self.reglage, ACTUALITES=self.racine / "actualites.json", APERCUS=self.racine, choisir=lambda liste, *_: liste[0],
+                                     classer=lambda liste, *_: liste, lire_sources=lambda liens: [{"url": u, "texte": "t"} for u in liens],
+                                     produire=lambda s, *_: vus.append(s["id"]) or {"statut": "refusé", "motif": "x"}), \
+                    mock.patch.object(p, "index", lambda *_: list(parus)), mock.patch.dict("os.environ", {"CLAUDE_CODE_OAUTH_TOKEN": "x"} if heure < 12 else {}):
+                d.automatique("k", QUAND.replace(hour=heure))
+            return vus
+        self.assertEqual(passage(7), ["hier", "jour"])                      # la veille au soir compte ; l'édition de demain n'est pas attendue
+        self.assertEqual(passage(9, paru("07")), [])                        # un seul par demi-journée
+        self.assertEqual(passage(15), ["jour"])                             # rien ce matin : comme avant
+        self.assertEqual(passage(15, paru("07")), [])                       # un article ce matin, aucune nouvelle majeure : pas de second
+        (self.racine / "actualites.json").write_text(json.dumps([sujet("fort", "Tarif ferroviaire augmenté", 5)]), encoding="utf-8")
+        self.assertEqual(passage(15, paru("07")), ["fort"])
+        self.assertEqual(passage(18, paru("07")), [])                       # trop tard pour 17 h 30
+        self.assertEqual(passage(15, paru("07") + paru("13")), [])
+        (self.racine / "2026-12-24.content.json").write_text('{"h1": "Le tarif ferroviaire va-t-il encore être augmenté ?"}', encoding="utf-8")
+        self.assertEqual(passage(7), [])                                    # déjà l'affaire du scénario de 9 h
 
     def test_refus_sans_publication(self):
         with mock.patch.object(p, "publier") as publier:
