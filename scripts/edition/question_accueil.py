@@ -113,6 +113,7 @@ def main() -> None:
     # sans réponse par oui ou par non, une question seule n'éclaire rien : l'accueil garde le titre
     faite = preparer(jour, question) if question and build_html.extract_reponse(page) else {}
     print(f"Question de l'accueil, {jour} : {faite.get('question') or 'titre de l’édition gardé'}")
+    cs.publier(jour, faite)                     # avant l'accueil, qui montre le lien « 30 secondes chrono »
     import refaire_accueil
     refaire_accueil.main()
 

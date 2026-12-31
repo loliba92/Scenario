@@ -3228,13 +3228,13 @@ def rendre_fil(donnees: dict, histo_climat: dict | None = None) -> str:
                 rang = decryptage_publication.place(d, par_jour[jour], toutes)                # au plus tard après les cinq premières : jamais replié
                 cartes.insert(min(rang, PLACE_FRANCE), carte_maison(d))
             if not h:                                       # téléphone : sous la nouvelle principale, comme sur l'accueil ; ordinateur : colonne de droite
-                cartes.insert(1, build_html.JEUX)
+                cartes.insert(1, build_html.jeux())
             h.append(f'<section class="fl-j" data-jour="{e(jour)}">' + entete_jour(jour, histo) + "".join(cartes) + "</section>")
     presentes = {r for x in re.findall(r' data-rub="([^"]*)"', "".join(h)) for r in x.split()}
     h.insert(0, '<main id="contenu" class="fil"><section class="hero actu-hero"><div class="wrap"><div class="fil-tete"><h1>L\'actualité</h1>'
              + choix_rubrique(presentes) + '</div></div></section>\n'
              '<div class="wrap fil-z"><p class="fil-theme" id="fil-theme" hidden>Thème : <strong></strong> <a href="actualite.html">Tout afficher</a></p><div class="fil-liste">')
-    h.append('</div><aside class="fil-fin">' + scenario_du_jour(derniere_edition(donnees["genere_le"][:10])) + build_html.JEUX + "</aside></div></main>")
+    h.append('</div><aside class="fil-fin">' + scenario_du_jour(derniere_edition(donnees["genere_le"][:10])) + build_html.jeux() + "</aside></div></main>")
     h.append(source_rembobine(donnees))
     h.append(climat_pour_lecteur(donnees=donnees))
     h.append(JS_FIL)

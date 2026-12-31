@@ -83,6 +83,8 @@ jobs:
           for attempt in 1 2 3; do
             git fetch origin main && git reset --hard origin/main
             cp /tmp/buffer.json data/buffer.json
+            # La même vidéo, en version légère, sur le site. Jamais bloquant pour l'envoi.
+            python3 scripts/social/video_site.py "$DOSSIER" && git add assets/video data/video.json index.html actualite.html || { echo "::warning::Vidéo non posée sur le site"; git checkout -q -- .; cp /tmp/buffer.json data/buffer.json; }
             git add data/buffer.json
             git diff --cached --quiet && exit $code
             git commit -m "[reseaux] Reel météo confié à Buffer"

@@ -38,6 +38,7 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
+import dates_texte
 import generate_seo_head
 
 MOIS_FR = [
@@ -1532,12 +1533,17 @@ def build_dernier_scenario(article, theme_link_base=None):
         question = f'\n      <p class="hs-q">{mots_entiers(fr_typo(q))}</p>' if q else ""
     if q and r:
         question += "\n      " + eventail(r)
+    page = Path(__file__).resolve().parents[2] / lien
+    if page.is_file() and 'id="chrono"' in page.read_text(encoding="utf-8"):
+        chrono = f'<a class="suite" href="{lien}#30-secondes">30 secondes chrono</a>'
+    else:
+        chrono = ""
     return f'''<section class="featured-article" id="dernier-scenario">
   <div class="wrap hs-une">
     <a class="hs-img" href="{lien}" tabindex="-1" aria-hidden="true">{photo_du_jour(article["image_url"])}</a>
     <div class="hs-corps">
       <h2 class="hs-titre"><a href="{lien}">{mots_entiers(fr_typo(titre))}</a></h2>{question}
-      <div class="hs-actions"><a class="suite" href="{lien}">Lire le scénario</a><a class="suite" href="https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ" target="_blank" rel="noopener noreferrer">Écouter sur Spotify</a></div>
+      <div class="hs-actions"><a class="suite" href="{lien}">Lire le scénario</a>{chrono}<a class="suite" href="https://open.spotify.com/show/1eycE00I2egdNO50oqeDFQ" target="_blank" rel="noopener noreferrer" aria-label="Écouter sur Spotify">{"Écouter" if chrono else "Écouter sur Spotify"}</a></div>
     </div>
   </div>
 </section>'''
@@ -1550,9 +1556,25 @@ def _dessin(trait: str) -> str:
             f'stroke-linejoin="round">{trait}</svg>')
 
 
-JEUX = ('<div class="home-jeux"><a href="actualite.html?rembobine=1">' + _dessin('<path d="M4.2 9.2A8.4 8.4 0 1 1 3.6 12"/><path d="M3.8 4.6v4.8h4.8"/><path d="M12 7.6V12l3 1.9"/>')
-        + '<strong>On rembobine</strong><small>L’actualité, jour par jour</small></a>'
-        '<a href="quiz.html">' + _dessin('<circle cx="12" cy="12" r="8.4"/><path d="M9.6 9.8a2.45 2.45 0 1 1 3.5 2.2c-.8.4-1.1.9-1.1 1.7"/><path d="M12 16.4v.05"/>') + '<strong>Le quiz</strong><small>10 questions</small></a></div>')
+VIDEO = Path(__file__).resolve().parents[2] / "data" / "video.json"
+
+
+def jeux():
+    """« On rembobine », la dernière vidéo du soir (propriétaire, 31 décembre 2026) et le quiz. La vidéo n'apparaît que si elle a moins de quatre jours."""
+    try:
+        v = json.loads(VIDEO.read_text(encoding="utf-8"))
+        jour = date.fromisoformat(v["jour"])
+        recente = 0 <= (dates_texte.aujourdhui() - jour).days < 4
+    except (OSError, ValueError, KeyError):
+        recente = False
+    video = "" if not recente else (
+        f'<a class="jeu-video" href="assets/video/derniere.mp4?v={v["jour"]}" data-affiche="assets/video/derniere.jpg?v={v["jour"]}" data-credits="{html.escape(v.get("credits") or "")}">'
+        + _dessin('<rect x="6.2" y="3" width="11.6" height="18" rx="2.2"/><path d="M10.5 9.2v5.6l4.3-2.8z"/>')
+        + f'<strong>La vidéo</strong><small>{JOURS_FR[jour.weekday()].capitalize()}, en {v["duree"]} secondes</small></a>')
+    return ('<div class="home-jeux"><a href="actualite.html?rembobine=1">' + _dessin('<path d="M4.2 9.2A8.4 8.4 0 1 1 3.6 12"/><path d="M3.8 4.6v4.8h4.8"/><path d="M12 7.6V12l3 1.9"/>')
+            + '<strong>On rembobine</strong><small>L’actualité, jour par jour</small></a>' + video
+            + '<a href="quiz.html">' + _dessin('<circle cx="12" cy="12" r="8.4"/><path d="M9.6 9.8a2.45 2.45 0 1 1 3.5 2.2c-.8.4-1.1.9-1.1 1.7"/><path d="M12 16.4v.05"/>') + '<strong>Le quiz</strong><small>10 questions</small></a>'
+            + ('<script defer src="assets/video.js"></script>' if video else "") + '</div>')
 
 
 def build_duo(bloc_actualite, bloc_signaux, bloc_meteo=""):
@@ -1569,7 +1591,7 @@ def build_duo(bloc_actualite, bloc_signaux, bloc_meteo=""):
 <div class="home-duo-col home-cote">
 {signaux}
 {meteo}
-{JEUX}
+{jeux()}
 </div>
   </div>
 </section>'''
