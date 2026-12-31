@@ -534,7 +534,7 @@ footer .caveat{color:var(--gris);font-size:14px;margin-bottom:8px}
 @media (max-width:720px){
   html.journal.has-bottom-nav body{padding-bottom:calc(72px + var(--bn-safe,0px))}
   html.journal #bottom-nav{left:0;right:0;bottom:0;height:auto;padding:0 0 var(--bn-safe,0px);gap:0;border:0;border-top:1px solid var(--encre);border-radius:0;background:var(--fond);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;font-family:var(--police)}
-  html.journal #bottom-nav :is(a,button){flex:1 1 0;height:58px;gap:4px;border-radius:0;border-top:3px solid transparent;margin-top:-1px;padding:0;color:var(--gris);transition:none}
+  html.journal #bottom-nav :is(a,button){flex:1 1 auto;height:58px;gap:4px;border-radius:0;border-top:3px solid transparent;margin-top:-1px;padding:0;color:var(--gris);transition:none}
   html.journal #bottom-nav a svg,html.journal #bottom-nav button svg{width:23px;height:23px;margin:0}
   html.journal #bottom-nav .bn-label{font-size:12.5px;line-height:1;font-weight:600;letter-spacing:0;overflow:visible}
   html.journal #bottom-nav :is([aria-current="page"],button[aria-expanded="true"]){color:var(--ocre);border-top-color:var(--trait);background:none}
