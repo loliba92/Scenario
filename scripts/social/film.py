@@ -10,7 +10,7 @@ Il part sans validation à la main, à condition de passer tous les contrôles (
 Un sujet refusé laisse sa place au suivant. À moins de cinq sujets, il n'y a pas de film : le programme s'arrête et l'alerte paraît sur le tableau de bord.
 
 Usage : python3 scripts/social/film.py <dossier de sortie> [--fiche fiche.json]    → reel.mp4, reel.json, fiche.json, planche.jpg
-« --fiche » refait le film depuis la fiche corrigée à la main, dans le même dossier (ses photos sont à côté). Gestes et leurs verbes, décors, musiques (domaine public) : assets/social/films/decor.json."""
+« --fiche » refait le film depuis la fiche corrigée à la main, dans le même dossier (ses photos sont à côté). Gestes et leurs verbes, décors, musiques : assets/social/films/decor.json."""
 import argparse
 import datetime as dt
 import html
@@ -173,8 +173,8 @@ def ecrire(sujets: list[dict], jour: dt.date, appel, controle) -> list[dict]:
 
 
 # ---------------------------------------------------------------- les photos
-def cadrer(im: np.ndarray, point: list, u: float, sens: int = 1) -> np.ndarray:
-    """La photo dans le cadre du film, à l'avancement u (0 à 1) : un lent mouvement autour du sujet, et un zoom très doux."""
+def placer(im: np.ndarray, point: list, u: float, sens: int = 1) -> tuple[float, float, float]:
+    """L'échelle de la photo et le coin où commence le cadre, à l'avancement u (0 à 1) : un lent mouvement autour du sujet, et un zoom très doux."""
     h, l = im.shape[:2]
     k = max(PHOTO / h, L / l) * (1.03 + .07 * u)
     x = point[0] / 100 * l * k - L / 2 + (u - .5) * 200 * sens
@@ -182,6 +182,12 @@ def cadrer(im: np.ndarray, point: list, u: float, sens: int = 1) -> np.ndarray:
     if len(point) == 4:          # un visage : la tête entière, toujours
         y = min(y, point[2] / 100 * h * k - 24)
     x, y = min(max(x, 0), l * k - L), min(max(y, 0), h * k - PHOTO)
+    return k, x, y
+
+
+def cadrer(im: np.ndarray, point: list, u: float, sens: int = 1) -> np.ndarray:
+    """La photo dans le cadre du film (voir placer)."""
+    k, x, y = placer(im, point, u, sens)
     return cv2.warpAffine(im, np.float32([[k, 0, -x], [0, k, -y]]), (L, PHOTO), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
 
 
@@ -338,10 +344,10 @@ def fente(t: float, elan: float) -> tuple[int, int]:
     return int((FENTE[0] + entre) * (1 - o)), int((FENTE[1] - entre) + (H - FENTE[1]) * o)
 
 
-def encoder(musique: dict, fin: float, sortie: Path, depuis: float = 0, niveau: float = -15) -> subprocess.Popen:
-    """Le fichier vidéo, qui attend ses images une par une ; la musique part de `depuis` et s'éteint avec la dernière image."""
+def encoder(musique: dict, fin: float, sortie: Path, niveau: float = -15) -> subprocess.Popen:
+    """Le fichier vidéo, qui attend ses images une par une ; la musique s'éteint avec la dernière image."""
     son = FILMS / musique["fichier"]
-    return subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{L}x{H}", "-r", str(FPS), "-i", "-", "-ss", f"{depuis:.3f}", "-i", str(son),
+    return subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{L}x{H}", "-r", str(FPS), "-i", "-", "-i", str(son),
                              "-t", f"{fin:.3f}", "-af", f"afade=t=in:d=0.3,{DOUCEUR},volume={volume(son, niveau):.1f}dB,alimiter=limit=0.84:level=0,afade=t=out:st={fin - 3.2:.3f}:d=3.2",
                              "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(sortie)], stdin=subprocess.PIPE)
 

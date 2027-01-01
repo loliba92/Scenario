@@ -63,11 +63,13 @@ Décès : même image, photo en noir et blanc, les années à la place de l'éti
 
 ## Le Reel du soir
 
-Même style que le film du dimanche (demande du propriétaire, 1er janvier 2027 : l'ancien, avec ses battements et ses sauts, était « un peu trop agressif »). `generate_meteo_reel.py` ne contient que les textes et l'ordre ; montage, son et ombres viennent de `film.py`.
-- Ouverture de cinq secondes : un beau plan filmé, un par soir (`soir` dans `decor.json`), dans une fente de cinéma ; « Scénario présente », puis la date et « L'essentiel du jour » ; les bandes noires s'ouvrent sur l'élan de la musique. Jamais la photo d'un drame ni un ciel d'orage en ouverture.
-- Musique discrète et en mode mineur (demande du propriétaire, 1er janvier 2027) : cinq extraits classiques du domaine public, un par soir à tour de rôle (`musiques` dans `decor.json`), nettement moins forts que celle du film.
-- Quatre nouvelles de sept secondes : le titre en blanc dans la photo, l'explication dessous sur fond noir. La photo avance lentement : ni battement, ni saut, ni défilement.
-- Pour finir, la météo de l'actu et « Scénario ». La date et le nom sont dans l'ouverture et à la fin, pas sous chaque nouvelle. Quarante secondes en tout.
+Même style que le film du dimanche (demande du propriétaire, 1er janvier 2027 : l'ancien, avec ses battements et ses sauts, était « un peu trop agressif »). `generate_meteo_reel.py` contient le choix des nouvelles, les textes et l'ordre ; montage, son et ombres viennent de `film.py`.
+- Ouverture pas à pas (sa demande, 1er janvier 2027, revue par un agent monteur) : la photo floue de la nouvelle la plus forte remplit l'écran, « Scénario », « présente », la date ; les bandes noires forment une fente, la mise au point se fait et le titre paraît avant trois secondes, à sa place définitive ; les bandes s'ouvrent derrière lui sur l'élan de la musique. Quatre personnes sur cinq partaient avant le premier titre : il ne doit jamais arriver plus tard. Rien ne se déplace dans l'image, sauf les bandes.
+- Un visage trop grand pour la fente n'y est jamais coupé : la photo reste alors entière, le titre se lit dedans, sans bandes.
+- Une seule lumière pour des photos venues de partout (`etalonner`), des bords un peu plus sombres ; pas de grain, qui scintille une fois compressé.
+- Une seule musique chaque soir, choisie par le propriétaire (1er janvier 2027) : « Time and Space », de Scott Buckley, en mineur mais dynamique (« mineur ne veut pas dire mortifère » ; les classiques et les pianos lents ont été refusés). Licence CC BY 4.0 : l'auteur est cité dans le texte de la publication, sans quoi nous n'avons pas le droit de l'utiliser. Les bandes noires s'ouvrent quand l'orchestre part (`ouverture`), chaque nouvelle arrive sur un temps fort (`coupes`) : `musique_reel` dans `decor.json`.
+- Quatre nouvelles d'environ sept secondes : le titre en blanc dans la photo, l'explication dessous sur fond noir. La photo avance lentement ; entre deux nouvelles, un fondu bref posé sur un temps fort, jamais deux textes mêlés. Ni battement, ni saut, ni pictogramme.
+- Pour finir, des lanternes dans la nuit : « Le monde aujourd'hui », le mot du jour, sa note sur 10, « Scénario » ; les bandes se referment avec la musique. Trente-huit secondes en tout.
 
 ## Le film du dimanche : « La semaine en six verbes »
 
