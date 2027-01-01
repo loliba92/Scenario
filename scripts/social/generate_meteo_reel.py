@@ -103,7 +103,7 @@ def monter(c: dict, cartes: list, items: dict, musique: dict, plan: dict, sortie
     moments = [("ouv", .1, elan - .75, .35), ("titre", elan - .6, OUVRE - .05, .45), ("fin", t_[n] + .3, t_[-1], .6)] + [(f"n{i}", t_[i] + .25, t_[i + 1] - .02, .35) for i in range(n)]
     vue = np.zeros((film.H, film.L, 3), np.uint8)
     decor = film.ouvrir(film.telecharger(plan["video"], sortie), plan, int(OUVRE * film.FPS) + 3)
-    video = film.encoder(musique, t_[-1], sortie / "reel.mp4", depuis)
+    video = film.encoder(musique, t_[-1], sortie / "reel.mp4", depuis, niveau=-19)          # une musique discrète, qui accompagne la lecture
     for k in range(int(t_[-1] * film.FPS)):
         t = k / film.FPS
         im = np.zeros((film.H, film.L, 3), np.uint8)
