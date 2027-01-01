@@ -1,5 +1,5 @@
 {
-  "mis_a_jour": "2026-12-31",
+  "mis_a_jour": "2027-01-01",
   "pages": [
     {
       "url": "https://lesscenarios.fr/",
@@ -63,13 +63,13 @@
     },
     {
       "url": "https://lesscenarios.fr/culture.html",
-      "verdict": "NEUTRAL",
-      "etat": "Google ne reconnaît pas cette URL",
-      "derniere_exploration": null,
-      "canonique_google": null,
-      "canonique_declaree": null,
-      "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
-      "indexation": "INDEXING_STATE_UNSPECIFIED"
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-31T15:28:41Z",
+      "canonique_google": "https://lesscenarios.fr/culture.html",
+      "canonique_declaree": "https://lesscenarios.fr/culture.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
     },
     {
       "url": "https://lesscenarios.fr/glossaire.html",
@@ -293,13 +293,13 @@
     },
     {
       "url": "https://lesscenarios.fr/decryptages/2026-12-31-voitures-chinoises-washington-les-bannit-jusquen-2042.html",
-      "verdict": "NEUTRAL",
-      "etat": "Google ne reconnaît pas cette URL",
-      "derniere_exploration": null,
-      "canonique_google": null,
-      "canonique_declaree": null,
-      "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
-      "indexation": "INDEXING_STATE_UNSPECIFIED"
+      "verdict": "PASS",
+      "etat": "Envoyée et indexée",
+      "derniere_exploration": "2026-12-31T17:05:07Z",
+      "canonique_google": "https://lesscenarios.fr/decryptages/2026-12-31-voitures-chinoises-washington-les-bannit-jusquen-2042.html",
+      "canonique_declaree": "https://lesscenarios.fr/decryptages/2026-12-31-voitures-chinoises-washington-les-bannit-jusquen-2042.html",
+      "robots": "ALLOWED",
+      "indexation": "INDEXING_ALLOWED"
     },
     {
       "url": "https://lesscenarios.fr/decryptages/2026-12-31-enfants-et-reseaux-sociaux-quels-pays-les-interdisent-deja.html",
