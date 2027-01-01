@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "20361421ad8b987dbf4cdf736a1925f96b318b6e96d31e1eb68099b40a5fe21c"
+    "md_sha256": "bbe6bdae1b8bc3ecc376658bfec96678ad9232a95419153ab38f0cd69b04fe49"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -878,7 +878,7 @@
           "titre": "Sheikh Hasina, ex-Première ministre du Bangladesh, va-t-elle réussir à rentrer et déstabiliser le pays ?",
           "question": "Sheikh Hasina, ex-Première ministre du Bangladesh condamnée à mort, parviendra-t-elle à revenir au Bangladesh d'ici fin 2027 et à provoquer une crise politique ouverte ?",
           "tag": "Géopolitique",
-          "statut": "a_traiter",
+          "statut": "publie",
           "validation": "valide",
           "contexte": "Le 30 décembre 2026, Sheikh Hasina, 79 ans, ex-Première ministre du Bangladesh en exil en Inde depuis 2024 après un soulèvement étudiant, a tenté de rentrer au Bangladesh où elle est condamnée à mort. Sa tentative a échoué à la frontière indienne. En réponse, le Bangladesh a lancé une opération de sécurité nationale impliquant l'armée, la police et les renseignements, après des violences meurtrières liées à cette tentative.",
           "rationnel": "La question : Sheikh Hasina, ex-Première ministre du Bangladesh condamnée à mort, parviendra-t-elle à revenir au Bangladesh d'ici fin 2027 et à provoquer une crise politique ouverte ? L'issue est ouverte car Hasina a tenté de revenir d'exil depuis l'Inde le 30 décembre 2026, mais a échoué face à l'opposition du gouvernement bangladais qui a lancé une opération de sécurité nationale. Elle a promis de réessayer. Le Bangladesh est divisé entre ses partisans et le nouveau pouvoir, et une tentative réussie pourrait déclencher des violences ou une guerre civile. Pour un lecteur français, l'enjeu est la stabilité d'un pays de 170 millions d'habitants, partenaire commercial de l'UE dans le textile.",
@@ -919,8 +919,8 @@
           "note": "Origine : flux RSS du 2026-12-31 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 6 média(s) : BBC, Dawn, Project Syndicate, Sky News, The Diplomat, The Guardian. Pays : GB, INT, PK, US. Registre de veille : geopolitique. Score de priorité 100/100 (rang 3). Titre d'origine : « Ousted PM vows to try again after failed attempt to return to Bangladesh ». Articles de départ : https://news.sky.com/story/ousted-bangladeshi-leader-threatened-with-death-penalty-blocked-from-crossing-border-to-home-country-13627998 | https://www.bbc.co.uk/news/articles/cm755z9y31plo?at_medium=RSS&at_campaign=rss | https://www.theguardian.com/world/2026/dec/28/sheikh-hasina-arrives-india-bangladesh-border-return | https://www.dawn.com/news/2054761/bangladesh-launches-security-crackdown-after-sheikh-hasinas-failed-return-from-india. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
           "donnees": null,
           "ajoute_le": "2026-12-31",
-          "publie_le": null,
-          "edition": null,
+          "publie_le": "2027-01-01",
+          "edition": "2027-01-01",
           "enrichi_le": null
         },
         {
