@@ -352,7 +352,7 @@ def des_24h(donnees: dict) -> list[dict]:
     américaine sur les puces, note 5 et dix-huit médias, n'était jamais partie)."""
     import climat
     return [it for it in climat.dernieres_24h(donnees) if it.get("titre_fr") and it.get("en_clair") and not it.get("doublon_de") and not a.sans_sujet(it)
-            and not it.get("titre_a_revoir")]          # titre encore douteux après tous les essais : la nouvelle ne part pas (27 décembre 2026)
+            and a.texte_relu(it)]          # titre douteux, ou jamais contrôlé avec son sous-titre : la nouvelle ne part pas (27 décembre 2026, 1er janvier 2027)
 
 
 MODELE_NOUVEAU = "deepseek/deepseek-v4-flash"      # choix du propriétaire, 29 décembre 2026 (docs/modeles-openrouter.md)

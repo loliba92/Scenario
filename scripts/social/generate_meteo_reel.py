@@ -46,7 +46,7 @@ Réponds en JSON : {"ordre":[{"n":12,"raison":"dix mots au plus"}]}"""
 
 def importantes(donnees: dict) -> list[dict]:
     """Les nouvelles notées 4 ou 5 des deux derniers jours, avec un texte sûr et une date juste, les plus fortes d'abord."""
-    liste = [it for it in climat.dernieres_24h(donnees, HEURES) if (it.get("note") or 0) >= 4 and it.get("titre_fr") and it.get("en_clair") and not it.get("titre_a_revoir")
+    liste = [it for it in climat.dernieres_24h(donnees, HEURES) if (it.get("note") or 0) >= 4 and it.get("titre_fr") and it.get("en_clair") and reseaux.a.texte_relu(it)
              and not reseaux.a.sans_sujet(it) and not reseaux.a.hors_actualite(it["titre_fr"]) and not reseaux.dates_texte.defauts(f'{it["titre_fr"]}. {it["en_clair"]}')]
     return sorted(liste, key=lambda it: (-it["note"], -reseaux.parle_au_public(it)))
 
