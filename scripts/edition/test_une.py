@@ -60,5 +60,13 @@ class Une(unittest.TestCase):
         self.assertIn(" · Hier", jour)
 
 
+class AnciennesAdressesTest(unittest.TestCase):
+    def test_le_lien_d_une_nouvelle_reunie_mene_a_celle_qui_reste(self):
+        from unittest import mock
+        d = {"jours": {"2027-01-01": [{"id": "a", "doublon_de": "b"}, {"id": "b", "doublon_de": "c"}, {"id": "c"}, {"id": "x", "doublon_de": "c"}]}}
+        with mock.patch.object(une, "_publiees", return_value=[{"id": "a"}, {"id": "c"}]):
+            self.assertEqual(une.anciennes_adresses(d), {"c": ["a"]})          # de proche en proche ; « x » n'a jamais été envoyée
+
+
 if __name__ == "__main__":
     unittest.main()

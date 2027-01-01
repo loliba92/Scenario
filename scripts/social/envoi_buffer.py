@@ -98,8 +98,8 @@ def invitation(e: dict) -> str:
 
 def message(e: dict, reseau: str, credit: str = "", suite: str = "", carrousel: bool = False) -> str:
     """Le texte de la publication. `suite` : la liste des nouvelles de la météo, sur Instagram et Facebook (trop longue pour Threads). Le crédit des photos n'est jamais sur l'image : il ferme le texte, sur sa propre ligne."""
-    fin = {"facebook": f"Lire\u00a0: {e['lien']}", "instagram": "Lien en bio pour tout lire sur lesscenarios.fr",
-           "threads": "lesscenarios.fr"}[reseau]
+    # Threads rend les adresses cliquables : on mène à la page dont on parle, pas à l'accueil (propriétaire, 1er janvier 2027). Instagram, non.
+    fin = "Lien en bio pour tout lire sur lesscenarios.fr" if reseau == "instagram" else f"{'Écouter' if 'spotify' in e['lien'] else 'Lire'}\u00a0: {e['lien']}"
     if credit:
         fin += "\n\n" + couper(f"Photos\u00a0: {credit}", 160 if reseau == "threads" else 600)
     # La météo du soir ouvre sur ses nouvelles : son titre est déjà dans le texte, on ne l'écrit pas deux fois.

@@ -3246,10 +3246,12 @@ def rendre_fil(donnees: dict, histo_climat: dict | None = None) -> str:
     h, toutes = [], [dict(it, date=date_de(it) or j) for j, l in donnees["jours"].items() for it in l]
     import build_html
     articles = decryptage_publication.index()
+    avant = une.anciennes_adresses(donnees)
+    adresses = lambda it, carte: carte.replace("</article>", "".join(f'<span id="n-{e(i)}"></span>' for i in avant.get(it["id"], [])) + "</article>")    # noqa: E731
     for jour in sorted(par_jour, reverse=True):
         trouves = {it["id"]: decryptage_publication.article_du_sujet(dict(it, date=date_de(it) or jour), articles) for it in par_jour[jour]}
         notre = lambda it: d if (d := trouves[it["id"]]) and d["jour"] != jour else None      # celui du jour a déjà sa propre carte dans cette journée
-        cartes = [c for c in (carte_fil(it, aujourdhui, grande=(k == 0), haut=it["id"] in haut, notre=notre(it)) for k, it in enumerate(par_jour[jour])) if c]
+        cartes = [adresses(it, c) for it, c in ((it, carte_fil(it, aujourdhui, grande=(k == 0), haut=it["id"] in haut, notre=notre(it))) for k, it in enumerate(par_jour[jour])) if c]
         if cartes:
             for d in (d for d in articles if d["jour"] == jour):      # à sa place, selon son importance
                 rang = decryptage_publication.place(d, par_jour[jour], toutes)                # au plus tard après les cinq premières : jamais replié
@@ -3363,6 +3365,7 @@ JS_FIL = """<script>
   function manuel(oui) { if ('scrollRestoration' in history) history.scrollRestoration = oui ? 'manual' : 'auto'; }
   var ici = location.pathname + location.search, etat = history.state && history.state.fil ? history.state : null;
   var ancre = /^#n-/.test(location.hash) ? decodeURIComponent(location.hash.slice(1)) : '', cible = ancre && document.getElementById(ancre);
+  if (cible) { cible = cible.closest('.fl') || cible; ancre = cible.id; }          // adresse d'une nouvelle réunie depuis avec une autre
   deplier((etat ? etat.base.concat(etat.fil) : []).concat(cible ? [ancre] : []));
   var base = etat ? etat.base : ouverts();       // nouvelles déjà dépliées à l'arrivée
   if (cible) { manuel(true); placer(cible); addEventListener('load', function () { placer(cible); }, { once: true }); }
