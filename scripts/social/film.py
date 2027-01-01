@@ -173,8 +173,8 @@ def ecrire(sujets: list[dict], jour: dt.date, appel, controle) -> list[dict]:
 
 
 # ---------------------------------------------------------------- les photos
-def cadrer(im: np.ndarray, point: list, u: float, sens: int = 1) -> np.ndarray:
-    """La photo dans le cadre du film, à l'avancement u (0 à 1) : un lent mouvement autour du sujet, et un zoom très doux."""
+def placer(im: np.ndarray, point: list, u: float, sens: int = 1) -> tuple[float, float, float]:
+    """L'échelle de la photo et le coin où commence le cadre, à l'avancement u (0 à 1) : un lent mouvement autour du sujet, et un zoom très doux."""
     h, l = im.shape[:2]
     k = max(PHOTO / h, L / l) * (1.03 + .07 * u)
     x = point[0] / 100 * l * k - L / 2 + (u - .5) * 200 * sens
@@ -182,6 +182,12 @@ def cadrer(im: np.ndarray, point: list, u: float, sens: int = 1) -> np.ndarray:
     if len(point) == 4:          # un visage : la tête entière, toujours
         y = min(y, point[2] / 100 * h * k - 24)
     x, y = min(max(x, 0), l * k - L), min(max(y, 0), h * k - PHOTO)
+    return k, x, y
+
+
+def cadrer(im: np.ndarray, point: list, u: float, sens: int = 1) -> np.ndarray:
+    """La photo dans le cadre du film (voir placer)."""
+    k, x, y = placer(im, point, u, sens)
     return cv2.warpAffine(im, np.float32([[k, 0, -x], [0, k, -y]]), (L, PHOTO), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
 
 

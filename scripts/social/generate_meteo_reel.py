@@ -113,6 +113,12 @@ def reperes(musique: dict, n_cartes: int = CARTES) -> tuple[float, list[float]]:
     return depuis, [0] + [round(t - depuis, 2) for t in notes] + [round(notes[-1] - depuis + FIN, 2)]
 
 
+def ombre(texte: int) -> np.ndarray:
+    """L'ombre progressive derrière le titre, qui commence à la hauteur `texte` : l'étiquette ocre se lit même sur une photo blanche."""
+    ligne = np.interp(np.arange(film.PHOTO), [texte - 260, texte - 110, texte, film.PHOTO], [1, .75, .35, .28])
+    return cv2.merge([np.repeat((ligne * 255).astype(np.uint8)[:, None], film.L, 1)] * 3)
+
+
 def flouter(im: np.ndarray, force: float) -> np.ndarray:
     """Un flou d'objectif ; un grand flou se calcule sur une image réduite, sans différence à l'œil."""
     k = 4 if force > 10 else 2 if force > 5 else 1
@@ -131,8 +137,14 @@ def monter(c: dict, cartes: list, items: dict, musique: dict, sortie: Path) -> l
     vues = [etalonner(np.asarray(Image.open(io.BytesIO(x)).convert("RGB"))) for x in sources]
     foyers = [charte.foyer(t["photo"]) for _, t in cartes]
     bords = vignettage()
+    lumieres = [cv2.multiply(bords, ombre(int(images[f"n{i}"][0])), scale=1 / 255) for i in range(n)]
     elan = musique["ouverture"] - depuis          # le moment où les bandes noires s'ouvrent
-    fente = (130, int(images["n0"][0]) - 40)      # la photo s'arrête au-dessus du titre, qui naît à sa place
+    fente, s_ouvre = (130, int(images["n0"][0]) - 40), (elan, 1.8)      # la photo s'arrête au-dessus du titre, qui naît à sa place
+    if len(foyers[0]) == 4:          # un visage trop grand pour la fente n'y est jamais coupé : la photo reste entière, le titre se lit dedans
+        k, _, y = film.placer(vues[0], foyers[0], .5, 0)
+        crane, menton = (foyers[0][j] / 100 * vues[0].shape[0] * k - y for j in (2, 3))
+        if crane - 24 < fente[0] or menton + 30 > fente[1]:
+            fente, s_ouvre = (0, film.PHOTO), (1.7, .7)
     milieu = film.H // 2 - 40
     for nom, y in [("nom", milieu - 130), ("date", milieu + 150)] + [(f"pres{k}", milieu + 50) for k in range(LETTRES)]:
         haut, bas, *calque = images[nom]
@@ -143,8 +155,13 @@ def monter(c: dict, cartes: list, items: dict, musique: dict, sortie: Path) -> l
     moments = [m for m in moments if m[0] in images or m[0] == "pres"] + [("fin1", t_[n] + .5, t_[-1] - .3, .6), ("fin2", t_[n] + 1.4, t_[-1] - .3, .6), ("fin3", t_[n] + 2.4, t_[-1] - .3, .6)]
     plan = film.DECOR["fin"][0]
     decor = film.ouvrir(film.telecharger(plan["video"], sortie), plan, int((t_[-1] - t_[n] + 1) * film.FPS))
+    reflet = cv2.merge([np.repeat([[255 * (1 - doux(y / 300))] for y in range(film.H - film.PHOTO)], film.L, 1).astype(np.uint8)] * 3)          # le bas se perd dans le noir
     noir = np.zeros((film.H, film.L, 3), np.uint8)
     vue = [noir]
+
+    def lumiere(i: int, t: float) -> np.ndarray:          # sur la première photo, l'ombre vient avec le titre
+        o = 1 if i else doux((t - s_ouvre[0]) / s_ouvre[1])
+        return lumieres[i] if o >= 1 else cv2.addWeighted(lumieres[i], o, bords, 1 - o, 0)
 
     def plan_de(i: int, t: float) -> np.ndarray:
         im = noir.copy()
@@ -153,15 +170,13 @@ def monter(c: dict, cartes: list, items: dict, musique: dict, sortie: Path) -> l
             if len(brut) == im.size:
                 vue[0] = cv2.convertScaleAbs(np.frombuffer(brut, np.uint8).reshape(im.shape), alpha=.5)
             return vue[0].copy()
-        im[:film.PHOTO] = cv2.multiply(film.cadrer(vues[i], foyers[i], (t - t_[i] + .5) / (t_[i + 1] - t_[i] + 1), 0), bords, scale=1 / 255)
-        pur = im[:film.PHOTO].copy() if not i and t < elan + 1.8 else None
-        film.ombrer(im, int(images[f"n{i}"][0]))
-        if pur is not None:
-            o = doux((t - elan) / 1.8)
-            im[:film.PHOTO] = cv2.addWeighted(im[:film.PHOTO], o, pur, 1 - o, 0)          # l'ombre vient avec le titre
+        im[:film.PHOTO] = cv2.multiply(film.cadrer(vues[i], foyers[i], (t - t_[i] + .5) / (t_[i + 1] - t_[i] + 1), 0), lumiere(i, t), scale=1 / 255)
+        if not i and t < elan + 1.8:
+            o = doux((t - s_ouvre[0]) / s_ouvre[1])
             net, serre = doux((t - 1.9) / 1.2), doux((t - 1.5) / 1.1)
             if serre < 1:          # au tout début, la photo floue remplit l'écran ; puis les bandes noires viennent former la fente
                 im = cv2.copyMakeBorder(im[:film.PHOTO], 0, film.H - film.PHOTO, 0, 0, cv2.BORDER_REFLECT)
+                im[film.PHOTO:] = cv2.multiply(im[film.PHOTO:], reflet, scale=1 / 255)
             if net < 1:
                 im = cv2.convertScaleAbs(flouter(im, 28 * (1 - net)), alpha=.45 + .55 * net)
             im[:int(fente[0] * serre * (1 - o))] = 0
