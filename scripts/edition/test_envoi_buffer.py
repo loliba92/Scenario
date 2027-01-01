@@ -107,26 +107,38 @@ class EnvoiTest(unittest.TestCase):
         liste.append({**self.entree("reseaux-s", self.MATIN), "categorie": b.EDITION, "titre": "Journalistes : que devient le vol de fichiers ?"})
         etat, faux = {"depuis": self.MATIN.isoformat()}, FauxBuffer()
         b.envoyer(etat, liste, faux, self.MATIN, fiches)
-        self.assertEqual([g for g in etat["envois"] if "#2026" in g], ["reseaux-a#2026-12-24-11h15", "reseaux-e#2026-12-24-12h30"])       # dès le matin : aucun passage sûr avant midi
+        self.assertEqual([g for g in etat["envois"] if "#2026" in g], ["reseaux-a#2026-12-24-11h15"])       # dès le matin : aucun passage sûr avant midi
         b.envoyer(etat, liste, faux, dix, fiches)
         b.envoyer(etat, liste, faux, quinze, fiches)
         b.envoyer(etat, liste, faux, quinze, fiches)
         choisies = {g: f for g, f in etat["envois"].items() if "#2026" in g}
-        self.assertEqual({g.split("#")[0]: f["quand"][11:16] for g, f in choisies.items()}, {"reseaux-a": "10:15", "reseaux-e": "11:30"})      # d : le scénario ; b : même sujet ; plus rien d'inédit à 17 h 30
+        self.assertEqual({g.split("#")[0]: f["quand"][11:16] for g, f in choisies.items()}, {"reseaux-a": "10:15", "reseaux-e": "16:30"})      # d : le scénario ; b : même sujet
         self.assertTrue(all(set(f["reseaux"]) == {"facebook", "instagram"} for f in choisies.values()))
         self.assertEqual(sum(r == "instagram" for r, _ in faux.partis), 6)              # le scénario, deux actualités, trois stories
 
     def test_une_actualite_manquee_est_rattrapee_au_passage_suivant(self):
-        """26 décembre 2026 : aucun passage entre 7 h et 13 h, rien n'était parti à 12 h 30."""
+        """26 décembre 2026 : aucun passage entre 7 h et 13 h, rien n'était parti de la matinée."""
         treize, seize = (dt.datetime(2026, 12, 24, h, 5, tzinfo=dt.timezone.utc) for h in (12, 15))
         liste, fiches = [self.entree("reseaux-a", self.MATIN)], {"a": {"creneau": "matin", "rang": 0, "phare": True, "poids": [4, 9]}}
         etat, faux = {"depuis": self.MATIN.isoformat()}, FauxBuffer()
         b.envoyer(etat, liste, faux, treize, fiches)
-        fiche = etat["envois"]["reseaux-a#2026-12-24-12h30"]
+        fiche = etat["envois"]["reseaux-a#2026-12-24-11h15"]
         self.assertEqual(set(fiche["reseaux"]), {"facebook", "instagram"})
         self.assertGreater(fiche["quand"], "2026-12-24T12:05:00Z")
         self.assertEqual(b.envoyer(etat, liste, faux, treize, fiches), 0)            # une seule fois
-        self.assertFalse(b.vitrine({}, liste, fiches, seize) and "12h30" in b.vitrine({}, liste, fiches, seize)[0]["guid"])      # trop tard : on n'insiste pas
+        self.assertFalse(b.vitrine({}, liste, fiches, seize) and "11h15" in b.vitrine({}, liste, fiches, seize)[0]["guid"])      # trop tard : on n'insiste pas
+
+    def test_une_nouvelle_sur_deux_parle_de_la_france(self):
+        """1er janvier 2027 : en cinq jours, quatre nouvelles françaises sur dix-sept ; la grève du Samu et l'alerte au cadastre n'étaient allées que sur Threads."""
+        titres = {"a": "Trump menace l'Iran de nouvelles frappes", "b": "Séisme majeur au Chili", "c": "Les urgentistes du Samu en grève le 4 janvier"}
+        liste = [{**self.entree(f"reseaux-{k}", self.MATIN), "titre": x} for k, x in titres.items()]
+        fiches = {k: {"rang": n, "phare": True, "france": k == "c", "poids": [5 - n // 2, 20 - n]} for n, k in enumerate(titres)}
+        choix = lambda envois, h: [e["guid"] for e in b.vitrine(envois, liste, fiches, self.MATIN.replace(hour=h))]
+        self.assertEqual(choix({}, 8), ["reseaux-a#2026-12-24-11h15"])
+        deja = {"reseaux-a#2026-12-24-11h15": {"quand": "2026-12-24T10:15:00Z", "reseaux": {"instagram": "1", "facebook": "2"}}}
+        self.assertEqual(choix(deja, 14)[-1], "reseaux-c#2026-12-24-17h30")          # la première était étrangère
+        fiches["a"]["france"] = True
+        self.assertEqual(choix(deja, 14)[-1], "reseaux-b#2026-12-24-17h30")          # la première était française : la plus importante
 
     def test_les_stories_montrent_ce_que_la_page_n_a_pas_eu(self):
         etat, faux = {"depuis": self.MATIN.isoformat()}, FauxBuffer()
@@ -139,15 +151,15 @@ class EnvoiTest(unittest.TestCase):
         story = lambda: {g.split("#")[0]: (f["quand"][11:16], list(f["reseaux"])) for g, f in etat["envois"].items() if "#story-" in g}
         self.assertEqual(story(), {"reseaux-s": ("09:10", ["facebook", "instagram"])})                    # 10 h 10 : le scénario
         b.envoyer(etat, liste, faux, self.MATIN.replace(hour=12), fiches)
-        self.assertEqual(story()["reseaux-c"], ("13:10", ["facebook", "instagram"]))                      # « a » et « b » sont déjà sur la page à 11 h 15 et 12 h 30
+        self.assertEqual(story()["reseaux-b"], ("13:10", ["facebook", "instagram"]))                      # « a » est déjà sur la page à 11 h 15
         b.envoyer(etat, liste, faux, self.MATIN.replace(hour=14), fiches)
-        self.assertNotIn("reseaux-c#2026-12-24-17h30", etat["envois"])                       # montrée en story : pas reprise sur la page
+        self.assertNotIn("reseaux-b#2026-12-24-17h30", etat["envois"])                       # montrée en story : pas reprise sur la page
         self.assertEqual(sum(g.startswith("reseaux-a#") for g in etat["envois"]), 1)
         self.assertEqual(len(story()), 2)                                                    # plus rien d'inédit à 16 h 40
-        cle = next(g for g in etat["envois"] if g.startswith("reseaux-c#story-"))
+        cle = next(g for g in etat["envois"] if g.startswith("reseaux-b#story-"))
         etat["envois"][cle]["reseaux"] = {}                                                  # retirée pour être remplacée (27 décembre 2026 : elle ne revenait pas)
         b.envoyer(etat, liste, faux, self.MATIN.replace(hour=12, minute=0), fiches)
-        self.assertEqual(story()["reseaux-c"], ("13:10", ["facebook", "instagram"]))                      # même nouvelle, même heure
+        self.assertEqual(story()["reseaux-b"], ("13:10", ["facebook", "instagram"]))                      # même nouvelle, même heure
         etat["envois"][cle]["reseaux"].pop("instagram")
         n = len(faux.partis)
         b.envoyer(etat, liste, faux, self.MATIN.replace(hour=13, minute=20), fiches)
@@ -178,7 +190,7 @@ class EnvoiTest(unittest.TestCase):
         treize = dt.datetime(2026, 12, 24, 12, 5, tzinfo=dt.timezone.utc)
         envois = {"x": {"quand": "2026-12-24T13:00:00Z", "reseaux": {"instagram": "1"}}}
         self.assertEqual(b.heure_annonce(treize, envois), "2026-12-24T14:00:00Z")          # à une heure de 14 h et de 17 h 30
-        self.assertEqual(b.heure_annonce(treize.replace(hour=16), envois), "2026-12-24T21:00:00Z")      # jamais collé à la météo du soir, ni à l'actualité de 21 h
+        self.assertEqual(b.heure_annonce(treize.replace(hour=16), envois), "2026-12-24T20:00:00Z")      # jamais collé au Reel du soir
 
     def test_le_decryptage_a_11_h_et_17_h_30_remplace_la_nouvelle(self):
         etat, faux = {"depuis": self.MATIN.isoformat()}, FauxBuffer()
@@ -190,12 +202,12 @@ class EnvoiTest(unittest.TestCase):
         liste.append(explique("x", "Pourquoi le blé russe devient plus cher", self.MATIN))
         b.envoyer(etat, liste, faux, self.MATIN, fiches)
         page = lambda: {g.split("#")[0]: f["quand"][11:16] for g, f in etat["envois"].items() if "instagram" in f["reseaux"] and "#story" not in g}
-        self.assertEqual(page(), {"reseaux-x": "10:00", "reseaux-a": "11:30"})          # 11 h à Paris, et plus rien à 11 h 15
+        self.assertEqual(page(), {"reseaux-x": "10:00"})          # 11 h à Paris, et plus rien à 11 h 15
         self.assertEqual(set(etat["envois"]["reseaux-x"]["reseaux"]), set(b.RESEAUX))
         quinze = self.MATIN.replace(hour=14, minute=5)
         liste.append(explique("y", "Comment marche le nouveau vaccin", quinze))
         b.envoyer(etat, liste, faux, quinze, fiches)
-        self.assertEqual(page(), {"reseaux-x": "10:00", "reseaux-a": "11:30", "reseaux-y": "16:30"})
+        self.assertEqual(page(), {"reseaux-x": "10:00", "reseaux-y": "16:30"})
         self.assertNotIn("2026-12-24T10:00:00Z", [f["quand"] for g, f in etat["envois"].items() if g != "reseaux-x"])
 
     def test_threads_garde_tout(self):

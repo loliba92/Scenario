@@ -41,6 +41,9 @@ class PhotoGrandeTest(unittest.TestCase):
 class FluxTest(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
+        quatre = mock.patch.dict(r.NB_PAR_CRENEAU, {"matin": 4, "midi": 3, "apres-midi": 3, "soir": 4})          # le tri se vérifie avec assez de places ; le vrai nombre est un réglage
+        quatre.start()
+        self.addCleanup(quatre.stop)
         r.DOSSIER = self.tmp / "img"
         r.FLUX = self.tmp / "feed.xml"
         r.ETAT = self.tmp / "etat.json"
