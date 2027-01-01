@@ -3160,9 +3160,10 @@ def carte_fil(it: dict, aujourdhui: dt.date, grande: bool = False, haut: bool = 
     deplie = bool(it.get("en_clair")) and not l.get("interne")
     ligne = (f'<p class="fl-src"><b>{e(source)}</b>' + (f'<span class="fl-plus"> et {autres}\u00a0autre{"s" if autres > 1 else ""}</span>' if autres else ""))
     # Notre décryptage du même sujet, comme sur l'accueil (propriétaire, 1er janvier 2027 : « quand je clique je ne tombe pas sur mon décryptage »)
-    decryptage = f'<a class="suite fl-dec" href="{e(notre["chemin"])}">Lire notre décryptage</a>' if notre and deplie else ""
+    # et avec le fond doré de nos décryptages, même quand il a paru un autre jour (« pas en fond marron, pourquoi ? »).
+    decryptage = f'<span class="fl-nos"><a class="suite fl-dec" href="{e(notre["chemin"])}">Lire le décryptage</a>{lien_chrono(notre)}</span>' if notre and deplie else ""
     texte = lambda fin: f'{fig}<div class="fl-txt"><p class="fl-tag">{e(nom_domaine(it))}{hier}</p><h3 class="fl-t">{build_html.mots_entiers(typo(guillemets(titre)))}</h3>{ligne}{fin}</p>{decryptage}</div>'
-    tete = (f'<article class="fl{" fl-grande" if grande else ""}" id="n-{e(it["id"])}" data-date="{e(date_de(it))}"{theme}{" data-haut" if haut else ""} '
+    tete = (f'<article class="fl{" fl-grande" if grande else ""}{" fl-notre" if decryptage else ""}" id="n-{e(it["id"])}" data-date="{e(date_de(it))}"{theme}{" data-haut" if haut else ""} '
             f'data-rub="{"france" if zone_de(it) == "france" else "monde"} {e(it["domaine"])}">')
     if l.get("interne"):
         return f'{tete}<a class="fl-a" href="{e(l["url"])}" aria-label="{e(titre)}, l’édition de Scénario">{texte("")}</a></article>'
@@ -3187,6 +3188,15 @@ def entete_jour(jour: str, histo: dict) -> str:
     return f'<h2 class="fl-jour"><span class="fl-jour-d">{e(jour_long(d)[0].upper() + jour_long(d)[1:])}</span>{meteo}</h2>'
 
 
+def lien_chrono(d: dict) -> str:
+    """« 30 secondes chrono », quand la page du décryptage a ses cartes."""
+    try:
+        a_ses_cartes = 'id="chrono"' in (ROOT / d["chemin"]).read_text(encoding="utf-8")
+    except OSError:
+        return ""
+    return f'<a class="fl-chrono" href="{e(d["chemin"])}#30-secondes">30 secondes chrono</a>' if a_ses_cartes else ""
+
+
 def carte_maison(d: dict) -> str:
     """L'article de Scénario dans le fil : fond teinté, grande photo et chapeau, haut dans sa journée (propriétaire, 24 et 28 décembre 2026)."""
     import build_html
@@ -3197,7 +3207,7 @@ def carte_maison(d: dict) -> str:
     except OSError:
         texte = ""
     duree = re.search(r"\d+ min de lecture", texte)
-    droite = f'<a class="fl-chrono" href="{e(d["chemin"])}#30-secondes">30 secondes chrono</a>' if 'id="chrono"' in texte else duree[0] if duree else ""
+    droite = lien_chrono(d) or (duree[0] if duree else "")
     domaine = DOMAINES.get(d.get("domaine"), d.get("domaine") or "")
     return (f'<article class="fl fl-maison" id="n-dc-{e(d["nom"])}" data-date="{e(d["jour"])}"{theme} data-rub="{rub}">'
             f'<div class="fl-a"><figure class="nw-fig"><img src="{e(d["image"])}" alt="{e(d["titre"])}" loading="lazy" decoding="async">'
