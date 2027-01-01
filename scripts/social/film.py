@@ -167,7 +167,7 @@ def ecrire(sujets: list[dict], jour: dt.date, appel, controle) -> list[dict]:
             print(f"[film] légende refusée : {x['verbe']} — {x['legende']} : {souci}")
         if not refus:
             break
-        texte = (f"Réécris seulement ces nouvelles, en corrigeant la faute signalée ; si c'est impossible, ne la rends pas.\n"
+        texte = ("Réécris seulement ces nouvelles, en corrigeant la faute signalée ; si c'est impossible, ne la rends pas.\n"
                  + "\n".join(f'- id : {i}\n  {par_id[i]["faits"]}\n  REFUSÉ : {x["verbe"]} / {x["legende"]}\n  FAUTE : {souci}' for i, (x, souci) in refus.items()))
     return [par_id[x["id"]] | x for x in sorted(bons, key=lambda x: ordre.index(x["id"]))]
 
@@ -302,10 +302,10 @@ def fenetre(vue: np.ndarray, y: float, haut: int, bas: int, zoom: float = 1) -> 
 DOUCEUR = "acompressor=threshold=-26dB:ratio=1.4:attack=80:release=900"          # à peine : les passages doux restent doux, l'élan se sent
 
 
-def volume(musique: Path) -> float:
-    """Le gain qui amène le morceau au volume des réseaux, sans écraser ses élans."""
+def volume(musique: Path, niveau: float = -15) -> float:
+    """Le gain qui amène le morceau au volume voulu (-15 : celui des réseaux), sans écraser ses élans."""
     mesure = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(musique), "-t", "60", "-af", DOUCEUR + ",ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
-    return -15 - float(re.findall(r"I:\s+(-?[\d.]+) LUFS", mesure)[-1])
+    return niveau - float(re.findall(r"I:\s+(-?[\d.]+) LUFS", mesure)[-1])
 
 
 def doux(x: float) -> float:
@@ -338,11 +338,11 @@ def fente(t: float, elan: float) -> tuple[int, int]:
     return int((FENTE[0] + entre) * (1 - o)), int((FENTE[1] - entre) + (H - FENTE[1]) * o)
 
 
-def encoder(musique: dict, fin: float, sortie: Path, depuis: float = 0) -> subprocess.Popen:
+def encoder(musique: dict, fin: float, sortie: Path, depuis: float = 0, niveau: float = -15) -> subprocess.Popen:
     """Le fichier vidéo, qui attend ses images une par une ; la musique part de `depuis` et s'éteint avec la dernière image."""
     son = FILMS / musique["fichier"]
     return subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{L}x{H}", "-r", str(FPS), "-i", "-", "-ss", f"{depuis:.3f}", "-i", str(son),
-                             "-t", f"{fin:.3f}", "-af", f"afade=t=in:d=0.3,{DOUCEUR},volume={volume(son):.1f}dB,alimiter=limit=0.84:level=0,afade=t=out:st={fin - 3.2:.3f}:d=3.2",
+                             "-t", f"{fin:.3f}", "-af", f"afade=t=in:d=0.3,{DOUCEUR},volume={volume(son, niveau):.1f}dB,alimiter=limit=0.84:level=0,afade=t=out:st={fin - 3.2:.3f}:d=3.2",
                              "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(sortie)], stdin=subprocess.PIPE)
 
 
@@ -369,7 +369,7 @@ def monter(fiche: dict, sortie: Path) -> list[tuple]:
     travail, sujets = sortie / "travail", fiche["sujets"]
     semaine = dt.date.fromisoformat(fiche["jour"]).toordinal() // 7
     tour = lambda liste: liste[semaine % len(liste)]
-    musique, n = tour(DECOR["musiques"]), len(sujets)
+    musique, n = DECOR["musique_film"], len(sujets)
     reperes = musique["coupes"][:2 * n + 1]                    # pour chaque verbe : le geste, puis la photo ; chaque moment tombe sur une note
     gestes, photos_a, fin = reperes[:-1:2], reperes[1::2], reperes[-1] + 7
     suites = gestes[1:] + reperes[-1:]
