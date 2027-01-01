@@ -96,33 +96,9 @@ def a_l_heure(choix: list[dict], quand: str, appel=None, verif=None) -> list[dic
     return garde
 
 
-REGARD = """Cette photo remplira l'écran d'une courte vidéo, pour cette nouvelle :
-« {titre} »
-{resume}
-Réponds dans l'ordre.
-« vu » : ce que la photo montre, dix mots au plus.
-« ecrit » : les mots en grandes lettres lisibles au premier regard (décor d'un congrès, nom d'un forum, d'une marque, d'une ville), ou « rien ».
-« parasite » : true si ces mots attirent l'œil et n'ont aucun rapport avec la nouvelle. Un petit écriteau, une plaque ou un drapeau : false.
-« parle » : true si un spectateur qui lit le titre comprend tout de suite pourquoi cette photo est là : la personne nommée, le lieu, la scène, l'objet, ou un symbole évident du sujet. false pour un décor quelconque qui irait à n'importe quelle nouvelle (un arbre, un coucher de soleil, une rue sans rien de reconnaissable).
-Réponds uniquement en JSON : {{"vu": "…", "ecrit": "…", "parasite": true ou false, "parle": true ou false}}."""
-
-
-def photo_juste(photo: Path, it: dict) -> bool:
-    """La photo dans le cadre exact de la vidéo : ni grand mot étranger derrière la personne, ni décor quelconque (1er janvier 2027 : « Davos » derrière
-    Donald Trump, un arbre pour une trêve). Sans réponse, la photo est gardée : elle a déjà passé les autres contrôles."""
-    import point_focal
-    try:
-        with tempfile.NamedTemporaryFile(suffix=".jpg") as f:
-            foyer = charte.foyer(g._data(photo, "image/jpeg"))
-            Image.fromarray(film.cadrer(np.asarray(Image.open(photo).convert("RGB")), foyer, .5)).save(f.name, quality=88)
-            rep = point_focal._interroger(f.name, REGARD.format(titre=it["titre_fr"], resume=it.get("en_clair") or ""), None) or {}
-    except Exception as err:  # noqa: BLE001
-        print(f"::warning::Reel : photo non regardée ({type(err).__name__})")
-        return True
-    bonne = rep.get("parasite") is not True and rep.get("parle") is not False
-    if not bonne:
-        print(f"Reel : photo refusée pour « {it['titre_fr']} » : {rep.get('vu')} ; écrit : {rep.get('ecrit')}")
-    return bonne
+def cadre(im: Image.Image, foyer: tuple) -> Image.Image:
+    """La photo telle que la vidéo la montre."""
+    return Image.fromarray(film.cadrer(np.asarray(im), foyer, .5))
 
 
 def photos(cartes: list, items: dict, prises: set) -> list:
@@ -131,7 +107,7 @@ def photos(cartes: list, items: dict, prises: set) -> list:
         def chercher(n):
             t = cartes[n][1]
             it = copy.deepcopy(items[t["id"]])
-            f = reseaux.meilleure_photo(it, Path(d) / f"{n}.photo", prises=prises, juge=lambda p: photo_juste(p, it))
+            f = reseaux.meilleure_photo(it, Path(d) / f"{n}.photo", prises=prises, juge=lambda p: reseaux.photo_juste(p, it, cadre=cadre))
             if f:
                 t["photo"], t["source"] = g._data(f, "image/jpeg"), it.get("image_source") or t["source"]
         bonnes: list = []

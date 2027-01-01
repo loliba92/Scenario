@@ -517,11 +517,51 @@ def photo_refusee(it: dict):
     return lambda photo: bool(morts and portrait(photo)) or point_focal.texte_incruste(photo) or rassurante and point_focal.scene_dure(photo)
 
 
+REGARD = """Cette photo illustre cette nouvelle sur les réseaux, telle que le lecteur la verra :
+« {titre} »
+{resume}
+Réponds dans l'ordre.
+« vu » : ce que la photo montre, dix mots au plus.
+« ecrit » : les mots en grandes lettres lisibles au premier regard (décor d'un congrès, nom d'un forum, d'une marque, d'une ville), ou « rien ».
+« parasite » : true si ces mots attirent l'œil et n'ont aucun rapport avec la nouvelle. Un petit écriteau, une plaque ou un drapeau : false.
+{personne}« parle » : true si un lecteur qui lit le titre comprend tout de suite pourquoi cette photo est là : la scène, le lieu, l'objet, ou un symbole évident du sujet. false pour un décor quelconque qui irait à n'importe quelle nouvelle (un arbre, un coucher de soleil, une rue sans rien de reconnaissable).
+« coupe » : true si la tête de la personne la mieux visible est coupée par le bord, ou si l'on ne voit que des corps sans visage ou un objet tronqué au point de ne plus le reconnaître.
+Réponds uniquement en JSON : {{"vu": "…", "ecrit": "…", "parasite": true ou false, "personne": "…", "visage": true ou false, "parle": true ou false, "coupe": true ou false}}."""
+
+
+def cadre_carte(im, foyer: tuple):
+    """La photo telle que nos cartes la montrent : bord à bord, le sujet au-dessus du titre."""
+    return banque_photos.recadrer(im, 1080 / 1000, foyer, cy=.2)[0]
+
+
+def photo_juste(photo: Path, it: dict, repere=None, cadre=cadre_carte) -> bool:
+    """La photo regardée dans son cadre exact, avec le titre, avant tout envoi (cartes et Reel) : ni grand mot étranger derrière la personne (« Davos »), ni décor
+    quelconque (un arbre pour une trêve), ni tête coupée (des soldats sans visage pour une phrase du Premier ministre, 1er janvier 2027).
+    Une personnalité dans le titre : c'est elle que l'on montre, jamais seulement le lieu (propriétaire, 1er janvier 2027).
+    Sans réponse du modèle, la photo est gardée : elle a déjà passé les autres contrôles."""
+    import tempfile
+    import charte
+    import point_focal
+    from PIL import Image
+    try:
+        with tempfile.NamedTemporaryFile(suffix=".jpg") as f, Image.open(photo) as im:
+            cadre(im.convert("RGB"), charte.foyer(Path(photo), repere)).save(f.name, quality=88)
+            rep = point_focal._interroger(f.name, REGARD.format(personne=point_focal.PERSONNE.lstrip(), titre=it.get("titre_fr") or it.get("titre") or "", resume=it.get("en_clair") or ""), None) or {}
+    except Exception as err:  # noqa: BLE001
+        print(f"::warning::Réseaux : photo non regardée ({type(err).__name__})")
+        return True
+    absente = point_focal.personne_absente(rep)
+    bonne = not absente and rep.get("parasite") is not True and rep.get("coupe") is not True and rep.get("parle") is not False
+    if not bonne:
+        print(f"[reseaux] photo refusée pour « {it.get('titre_fr') or it.get('titre')} » : {rep.get('vu')} ; écrit : {rep.get('ecrit')}{' ; coupée' if rep.get('coupe') else ''}{f' ; on ne voit pas {absente}' if absente else ''}")
+    return bonne
+
+
 def meilleure_photo(it: dict, dest: Path, telecharger=None, lire=None, seule=une_seule_personne, prises: set | None = None, juge=None) -> Path | None:
     """La photo la plus nette parmi celles des articles de la fiche. Celle de l'article le plus proche du titre est gardée
     si elle est assez grande ; sinon on regarde les autres, et le crédit suit la photo choisie.
     Avant tout cela : la photo libre de la banque, si le titre nomme un de ses sujets (jamais pour un décès).
-    `juge` : un regard de plus sur chaque photo, la nôtre comme celle des journaux (le Reel) ; une photo refusée laisse la place à la suivante."""
+    `juge` : un regard de plus sur chaque photo, la nôtre comme celle des journaux (`photo_juste`) ; une photo refusée laisse la place à la suivante."""
     libre, vues = None, set()
     for _ in range(0 if est_hommage(it) else 3 if juge else 1):
         with VERROU_BANQUE:                                   # `prises` : photos déjà montrées dans la même publication
@@ -589,7 +629,7 @@ def generer_images(donnees: dict, generer=None, etat: dict | None = None, crenea
         fichier = DOSSIER / nom_image(jour, it)
         if not fichier.exists():
             tmp = DOSSIER / (fichier.stem + ".photo")
-            photo = meilleure_photo(it, tmp)
+            photo = meilleure_photo(it, tmp, juge=lambda p: photo_juste(p, it, point_focal_de(it)))
             if not photo:
                 print(f"[reseaux] sans photo exploitable, non diffusée (retentée au prochain passage) : {it['id'][:50]}")
                 continue

@@ -272,6 +272,15 @@ def calculer(src: str, cle: str | None = None, lire=telecharger, demander=demand
     return [p[0], p[1], "auto"]
 
 
+def retenir(points: dict) -> None:
+    """Garde les positions données par le modèle qui vient de regarder ces photos (photos_site) : il voit un visage de profil, pas le calcul local
+    (Sébastien Lecornu coupé, le sac d'un soldat au milieu de la carte, 1er janvier 2027)."""
+    bons = {src: [*p, "modele"] for src, (x, y) in points.items() if (p := _valide(x, y)) and p != (0, 0)}
+    if bons:
+        charger().update(bons)
+        CACHE.write_text(json.dumps(charger(), ensure_ascii=False, indent=0, sort_keys=True) + "\n", encoding="utf-8")
+
+
 def completer(sources: list[str], limite: int = 60, cle: str | None = None, **kw) -> int:
     """Calcule le point focal des images qui n'en ont pas (ou seulement un point de repli, si une clé est disponible)
     et écrit le cache. Renvoie le nombre d'images traitées."""
@@ -332,8 +341,22 @@ def archive_sure(chemin, titre: str, resume: str = "", legende: str = "", cle: s
     return rep["sur"] and rep.get("beau") is True if isinstance(rep.get("sur"), bool) else None
 
 
+# Une personnalité dans le titre : c'est elle que l'on montre, avant le lieu (propriétaire, 1er janvier 2027 : des soldats en Guyane pour une phrase de Sébastien Lecornu).
+PERSONNE = """
+« personne » : la personnalité dont parle d'abord la nouvelle, parce que le titre rapporte ses mots, sa visite, sa santé, son procès, sa candidature ou son portrait. Si le titre parle surtout d'une chose que l'on peut montrer (des voitures interdites, une frappe, une loi, un pays), ou si personne n'est nommé : « aucune ».
+« visage » : true si une personne seule ou nettement au centre, visage bien visible, peut être cette personne. false si l'on voit le lieu, des anonymes, des gens de dos ou un bâtiment.
+"""
+
+
+def personne_absente(rep: dict) -> str:
+    """La personnalité du titre que la photo ne montre pas ; vide si tout va bien."""
+    nom = str(rep.get("personne") or "").strip()
+    return nom if rep.get("visage") is False and nom.lower() not in ("", "aucune", "rien") else ""
+
+
 def accord_photo(chemin, titre: str, resume: str = "", cle: str | None = None) -> dict:
     """La photo va-t-elle avec la nouvelle, et porte-t-elle du texte ajouté ? Un seul regard pour les deux (30 décembre 2026 : Donald Trump
     illustrait une nouvelle du Bangladesh, prise à une émission de radio qui parlait des deux). Vide sans réponse."""
-    question = PROMPT_ACCORD.format(titre=titre, resume=resume) + PROMPT_TEXTE.split(" Seconde question")[0] + ' Réponds uniquement en JSON : {"vu": "…", "lien": "…", "accord": true ou false, "texte": true ou false}.'
+    question = PROMPT_ACCORD.format(titre=titre, resume=resume) + PROMPT_TEXTE.split(" Seconde question")[0] + PERSONNE + \
+        "« x », « y » : le centre du visage de la personne principale, à défaut le centre du sujet, en pourcentage de la largeur et de la hauteur (0 à 100)." + ' Réponds uniquement en JSON : {"vu": "…", "lien": "…", "accord": true ou false, "personne": "…", "visage": true ou false, "texte": true ou false, "x": nombre, "y": nombre}.'
     return _interroger(chemin, question, cle) or {}

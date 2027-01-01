@@ -54,6 +54,21 @@ class PhotosSiteTest(unittest.TestCase):
         self.assertEqual(f[0]["image"], a.PHOTOTHEQUE + "cuba-1.jpg")
         self.assertFalse(f[1].get("image"))
 
+    def test_la_personnalite_du_titre_passe_avant_le_lieu(self):
+        """1er janvier 2027 : des soldats en Guyane au-dessus d'une phrase de Sébastien Lecornu."""
+        absente = {"texte": False, "accord": False, "seule": True}
+        f = [fiche("a", "https://m.fr/soldats.jpg"), fiche("b", "https://m.fr/soldats2.jpg")]
+        etat = self.passer(f, lambda u: absente if "soldats" in u else False, lire=lambda u: "https://autre.fr/lecornu.jpg" if u.endswith("a") else "")
+        self.assertEqual(f[0]["image"], "https://autre.fr/lecornu.jpg")
+        self.assertEqual(f[1]["image"], "https://m.fr/soldats2.jpg")          # aucune photo de lui : celle du lieu reste, plutôt qu'un trou
+        self.assertTrue(etat["accord"]["b https://m.fr/soldats2.jpg"])
+
+    def test_la_position_du_visage_est_gardee_pour_le_cadrage(self):
+        pf = p.point_focal
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(pf, "CACHE", Path(d) / "c.json"), mock.patch.object(pf, "_memoire", {"https://m.fr/x.jpg": [78, 85, "auto"]}):
+            self.passer([fiche("a", "https://m.fr/x.jpg"), fiche("b", "https://m.fr/y.jpg")], lambda u: {"texte": False, "accord": True, "point": (34, 30) if "x.jpg" in u else (None, 3)})
+            self.assertEqual(json.loads(pf.CACHE.read_text()), {"https://m.fr/x.jpg": [34, 30, "modele"]})
+
     def test_sans_reponse_la_photo_reste(self):
         f = [fiche("a", "https://m.fr/x.jpg")]
         self.assertEqual(self.passer(f, lambda u: None)["texte"], {})
