@@ -517,14 +517,21 @@ def photo_refusee(it: dict):
     return lambda photo: bool(morts and portrait(photo)) or point_focal.texte_incruste(photo) or rassurante and point_focal.scene_dure(photo)
 
 
-def meilleure_photo(it: dict, dest: Path, telecharger=None, lire=None, seule=une_seule_personne, prises: set | None = None) -> Path | None:
+def meilleure_photo(it: dict, dest: Path, telecharger=None, lire=None, seule=une_seule_personne, prises: set | None = None, juge=None) -> Path | None:
     """La photo la plus nette parmi celles des articles de la fiche. Celle de l'article le plus proche du titre est gardée
     si elle est assez grande ; sinon on regarde les autres, et le crédit suit la photo choisie.
-    Avant tout cela : la photo libre de la banque, si le titre nomme un de ses sujets (jamais pour un décès)."""
-    with VERROU_BANQUE:                                       # `prises` : photos déjà montrées dans la même publication
-        libre = None if est_hommage(it) else banque_photos.choisir(it.get("titre_fr") or it["titre"], exclues=prises or ())
-        if libre and prises is not None:
-            prises.add(libre[0].name)
+    Avant tout cela : la photo libre de la banque, si le titre nomme un de ses sujets (jamais pour un décès).
+    `juge` : un regard de plus sur chaque photo, la nôtre comme celle des journaux (le Reel) ; une photo refusée laisse la place à la suivante."""
+    libre, vues = None, set()
+    for _ in range(0 if est_hommage(it) else 3 if juge else 1):
+        with VERROU_BANQUE:                                   # `prises` : photos déjà montrées dans la même publication
+            libre = banque_photos.choisir(it.get("titre_fr") or it["titre"], exclues=(prises or set()) | vues)
+            if libre and prises is not None:
+                prises.add(libre[0].name)
+        if not libre or juge is None or juge(libre[0]):
+            break
+        vues.add(libre[0].name)
+        libre = None
     if libre:
         dest.write_bytes(libre[0].read_bytes())
         it["image"], it["image_source"] = "", libre[1]          # le point focal de la photo du média ne vaut plus
@@ -538,7 +545,8 @@ def meilleure_photo(it: dict, dest: Path, telecharger=None, lire=None, seule=une
             lire = lambda u: ""                              # noqa: E731
     hommage = est_hommage(it)                                # décès : une seule personne sur la photo, sinon pas de photo
     retenue = telecharger(photo_grande(photo_de(it)), dest)
-    refusee = photo_refusee(it)
+    interdite = photo_refusee(it)
+    refusee = lambda photo: interdite(photo) or juge is not None and not juge(photo)    # noqa: E731
     if retenue and (refusee(dest) or hommage and not seule(dest)):
         retenue = None
         dest.unlink(missing_ok=True)

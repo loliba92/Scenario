@@ -11,6 +11,7 @@ import copy
 import datetime as dt
 import io
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -43,17 +44,103 @@ def nouvelles(donnees: dict, deja: list[str]) -> list[dict]:
     return choix
 
 
+A_L_HEURE = """Tu es secrétaire de rédaction. Une courte vidéo d'actualité paraîtra {quand}. Chaque nouvelle ci-dessous a été écrite plus tôt, le jour même ou la veille : dis si son titre et son texte seront encore exacts à cette heure-là.
+Commence par « moment » : ce que la nouvelle annonce ou décrit, et quand cela se passe (le texte, la date d'écriture et les titres des journaux te le disent).
+Puis « avis » :
+- « corriger » : le titre reste juste, mais le texte annonce comme à venir ce qui devait avoir lieu plus tôt dans la journée ou la veille (une tempête du vendredi dont les vents « sont attendus », lue le vendredi soir), ou parle comme en cours d'une chose qui s'achève. Récris alors « texte », sans le titre : mêmes faits, même longueur ; seuls changent les temps et les repères de jour. N'affirme jamais qu'un événement annoncé s'est produit : écris « étaient annoncés aujourd'hui », « était prévu ». Une fin se calcule seulement si le début et la durée sont donnés (« doit s'achever ce soir »). Ce qui reste vrai garde son temps.
+- « retirer » : le titre lui-même sera faux ou sans intérêt à cette heure-là (il annonce pour plus tard ce qui est déjà passé).
+- « ok » : tout le reste, dont les lois, les prix, les décisions et les faits déjà accomplis.
+Réponds uniquement en JSON : {{"nouvelles": [{{"n": 1, "moment": "quinze mots au plus", "avis": "ok", "texte": ""}}]}}, une entrée par nouvelle."""
+FIDELE = """Une vidéo d'actualité paraît {quand}. Voici des textes récrits pour être justes à cette heure-là. Refuse un texte qui ajoute un fait absent de l'original, change un chiffre, un lieu ou un nom, affirme qu'un événement seulement annoncé a eu lieu, ou se trompe de jour. Un changement de temps (« sont attendus » devenu « étaient annoncés ») et une fin calculée d'après un début et une durée donnés sont acceptés.
+Réponds uniquement en JSON : {{"textes": [{{"n": 1, "raison": "douze mots au plus", "fidele": true}}]}}, une entrée par texte."""
+
+
+def parution(jour: dt.date) -> str:
+    """Le moment où la vidéo est vue : 19 h 30, et 20 h le dimanche."""
+    return f"{reseaux.a.jour_long(jour)} {jour.year} à {'20 h' if jour.weekday() == 6 else '19 h 30'}"
+
+
+def a_l_heure(choix: list[dict], quand: str, appel=None, verif=None) -> list[dict]:
+    """Les nouvelles encore justes à l'heure de parution (accord du propriétaire, 1er janvier 2027 : des vents « attendus » le soir de leur passage).
+    DeepSeek relit, Gemini vérifie chaque texte récrit ; une nouvelle dépassée, ou dont la correction est refusée, laisse sa place. Sans réponse, rien ne change."""
+    a = reseaux.a
+    journaux = lambda it: " / ".join(l["titre"] for l in (it.get("liens") or [])[:3] if isinstance(l, dict) and l.get("titre"))    # noqa: E731
+    fiche = lambda n, it: f"{n}. écrite le {a.date_de(it)}\n   TITRE : {it['titre_fr']}\n   TEXTE : {it['en_clair']}\n   JOURNAUX : {journaux(it)}"    # noqa: E731
+    try:
+        cle = os.environ.get("OPENROUTER_API_KEY", "")
+        appel, verif = appel or a._appel_modele(une.MODELE, cle), verif or a._appel_modele(a.MODELE_TITRES, cle)
+        rep = appel(A_L_HEURE.format(quand=quand) + "\n\n" + "\n".join(fiche(n, it) for n, it in enumerate(choix, 1)))
+        avis = {x["n"]: x for x in rep["nouvelles"]}
+    except Exception as err:  # noqa: BLE001 — un modèle muet n'arrête pas le Reel
+        print(f"::warning::Reel : heure de parution non relue ({type(err).__name__})")
+        return choix
+    corriges = {n: x["texte"].strip() for n, x in avis.items() if x.get("avis") == "corriger" and 0 < n <= len(choix) and (x.get("texte") or "").strip()
+                and not x["texte"].strip().startswith(choix[n - 1]["titre_fr"])}
+    surs = set()
+    if corriges:
+        try:
+            rep = verif(FIDELE.format(quand=quand) + "\n\n" + "\n".join(f"{fiche(n, choix[n - 1])}\n   RÉCRIT : {t}" for n, t in corriges.items()))
+            surs = {x["n"] for x in rep["textes"] if x.get("fidele") is True}
+        except Exception as err:  # noqa: BLE001
+            print(f"::warning::Reel : textes récrits non vérifiés ({type(err).__name__})")
+    garde = []
+    for n, it in enumerate(choix, 1):
+        x = avis.get(n) or {}
+        if x.get("avis") == "retirer" or x.get("avis") == "corriger" and n not in surs:
+            print(f"Reel : nouvelle écartée, {it['titre_fr']} ({x.get('moment')})")
+            continue
+        if n in surs:
+            print(f"Reel : texte mis à l'heure, {it['titre_fr']} : {corriges[n]}")
+            it = dict(it, en_clair=corriges[n])
+        garde.append(it)
+    return garde
+
+
+REGARD = """Cette photo remplira l'écran d'une courte vidéo, pour cette nouvelle :
+« {titre} »
+{resume}
+Réponds dans l'ordre.
+« vu » : ce que la photo montre, dix mots au plus.
+« ecrit » : les mots en grandes lettres lisibles au premier regard (décor d'un congrès, nom d'un forum, d'une marque, d'une ville), ou « rien ».
+« parasite » : true si ces mots attirent l'œil et n'ont aucun rapport avec la nouvelle. Un petit écriteau, une plaque ou un drapeau : false.
+« parle » : true si un spectateur qui lit le titre comprend tout de suite pourquoi cette photo est là : la personne nommée, le lieu, la scène, l'objet, ou un symbole évident du sujet. false pour un décor quelconque qui irait à n'importe quelle nouvelle (un arbre, un coucher de soleil, une rue sans rien de reconnaissable).
+Réponds uniquement en JSON : {{"vu": "…", "ecrit": "…", "parasite": true ou false, "parle": true ou false}}."""
+
+
+def photo_juste(photo: Path, it: dict) -> bool:
+    """La photo dans le cadre exact de la vidéo : ni grand mot étranger derrière la personne, ni décor quelconque (1er janvier 2027 : « Davos » derrière
+    Donald Trump, un arbre pour une trêve). Sans réponse, la photo est gardée : elle a déjà passé les autres contrôles."""
+    import point_focal
+    try:
+        with tempfile.NamedTemporaryFile(suffix=".jpg") as f:
+            foyer = charte.foyer(g._data(photo, "image/jpeg"))
+            Image.fromarray(film.cadrer(np.asarray(Image.open(photo).convert("RGB")), foyer, .5)).save(f.name, quality=88)
+            rep = point_focal._interroger(f.name, REGARD.format(titre=it["titre_fr"], resume=it.get("en_clair") or ""), None) or {}
+    except Exception as err:  # noqa: BLE001
+        print(f"::warning::Reel : photo non regardée ({type(err).__name__})")
+        return True
+    bonne = rep.get("parasite") is not True and rep.get("parle") is not False
+    if not bonne:
+        print(f"Reel : photo refusée pour « {it['titre_fr']} » : {rep.get('vu')} ; écrit : {rep.get('ecrit')}")
+    return bonne
+
+
 def photos(cartes: list, items: dict, prises: set) -> list:
-    """Ajoute à chaque carte sa meilleure photo ; une carte sans photo utilisable est retirée. `prises` : une photo ne sert qu'une fois par vidéo."""
-    with tempfile.TemporaryDirectory() as d, ThreadPoolExecutor(6) as fils:
-        def une(n):
+    """Les premières cartes qui ont une bonne photo, CARTES au plus ; une carte sans photo juste laisse sa place à la suivante. `prises` : une photo ne sert qu'une fois par vidéo."""
+    with tempfile.TemporaryDirectory() as d, ThreadPoolExecutor(CARTES) as fils:
+        def chercher(n):
             t = cartes[n][1]
             it = copy.deepcopy(items[t["id"]])
-            f = reseaux.meilleure_photo(it, Path(d) / f"{n}.photo", prises=prises)
+            f = reseaux.meilleure_photo(it, Path(d) / f"{n}.photo", prises=prises, juge=lambda p: photo_juste(p, it))
             if f:
                 t["photo"], t["source"] = g._data(f, "image/jpeg"), it.get("image_source") or t["source"]
-        list(fils.map(une, range(len(cartes))))
-    return [(x, t) for x, t in cartes if t.get("photo")]
+        bonnes: list = []
+        for k in range(0, len(cartes), CARTES):          # par petits groupes : on ne paie pas le regard sur des photos inutiles
+            list(fils.map(chercher, range(k, min(k + CARTES, len(cartes)))))
+            bonnes += [(x, t) for x, t in cartes[k:k + CARTES] if t.get("photo")]
+            if len(bonnes) >= CARTES:
+                break
+    return bonnes[:CARTES]
 
 
 STYLE = """.n{position:absolute;left:72px;right:72px;bottom:696px;text-shadow:0 2px 26px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:20px}.n .tag{display:flex;align-items:center;gap:30px;font-size:44px;font-weight:700;color:#f0b557}
@@ -207,14 +294,16 @@ def main(sortie: Path) -> int:
         return 1
     items = {it["id"]: it for liste in donnees["jours"].values() for it in liste}
     deja = json.loads((ROOT / "data" / "video.json").read_text(encoding="utf-8")).get("nouvelles") or []
-    choix = [({"nom": it.get("zone")}, {"id": it["id"], "titre": climat.titre_lisible(it), "source": it.get("image_source") or ""}) for it in nouvelles(donnees, deja)]
-    cartes = photos(choix, items, set())[:CARTES]
+    jour = dt.date.fromisoformat(donnees["genere_le"])
+    retenues = a_l_heure(nouvelles(donnees, deja), parution(jour))
+    items |= {it["id"]: it for it in retenues}          # leur texte, mis à l'heure de la vidéo
+    choix = [({"nom": it.get("zone")}, {"id": it["id"], "titre": climat.titre_lisible(it), "source": it.get("image_source") or ""}) for it in retenues]
+    cartes = photos(choix, items, set())
     if len(cartes) < CARTES:
         print("Reel : pas assez d'actualités avec une photo.")
         return 1
     sortie = sortie.resolve()
     sortie.mkdir(parents=True, exist_ok=True)
-    jour = dt.date.fromisoformat(donnees["genere_le"])
     with tempfile.TemporaryDirectory() as d:
         travail = Path(d)
         temps = monter(c, cartes, items, travail)
