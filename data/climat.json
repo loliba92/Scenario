@@ -945,61 +945,61 @@
    "variation": 5
   },
   "2026-12-30": {
-   "score": 36,
+   "score": 35,
    "etiquette": "Inquiétant",
-   "nb": 63,
+   "nb": 60,
    "cote": "off",
    "facteurs": [
-    {
-     "id": "trump-calls-u-s-military-strikes-on-cuba-a-complete-success",
-     "titre": "Frappes sur Cuba : Trump notifie le Congrès d'une attaque limitée",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 6
-    },
     {
      "id": "guerre-en-ukraine-au-moins-quatre-morts-dans-une-frappe-russ",
      "titre": "Une frappe russe à Barvinkove fait au moins quatre morts",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 4
+     "part": 5
     },
     {
-     "id": "echange-de-1400-prisonniers-russes-et-ukrainiens-prevu-les-3",
-     "titre": "1 400 prisonniers russes et ukrainiens doivent être échangés",
+     "id": "after-cuba-north-korea-s-nuclear-renewal-raises-us-deterrenc",
+     "titre": "Cuba frappée, la Corée du Nord promet encore plus d'armes nucléaires",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 3
+    },
+    {
+     "id": "les-etats-unis-en-pourparlers-avec-cuba-apres-les-frappes-af",
+     "titre": "Cuba frappée, Trump vante des discussions « extrêmement bonnes »",
      "sens": "on",
      "facteur": "avis du modèle",
-     "part": 6
+     "part": 7
     }
    ],
    "cotes": {
     "off": [
-     "Frappes sur Cuba : Trump notifie le Congrès d'une attaque limitée",
      "Une frappe russe à Barvinkove fait au moins quatre morts",
-     "Cuba frappée, la Corée du Nord promet encore plus d'armes nucléaires"
+     "Cuba frappée, la Corée du Nord promet encore plus d'armes nucléaires",
+     "Plus de 5 700 migrants morts vers l'Espagne cette année, selon une ONG"
     ],
     "on": [
-     "1 400 prisonniers russes et ukrainiens doivent être échangés",
      "Cuba frappée, Trump vante des discussions « extrêmement bonnes »",
-     "Un juge : Trump n'a sans doute pas le droit de vendre ses messages"
+     "Un juge : Trump n'a sans doute pas le droit de vendre ses messages",
+     "La Turquie dit avoir retiré ses missiles russes de son territoire"
     ]
    },
    "sur": 10,
-   "inquietent": 43,
-   "rassurent": 7,
+   "inquietent": 41,
+   "rassurent": 6,
    "temps": [
-    14,
-    29,
     13,
-    7,
+    28,
+    13,
+    6,
     0
    ],
-   "variation": 1
+   "variation": 0
   },
   "2026-12-31": {
-   "score": 36,
+   "score": 34,
    "etiquette": "Inquiétant",
-   "nb": 71,
+   "nb": 70,
    "cote": "off",
    "facteurs": [
     {
@@ -1007,7 +1007,7 @@
      "titre": "Ukraine et Russie entament une trêve de 48 heures pour le Nouvel An",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 6
+     "part": 7
     },
     {
      "id": "avalanche-dans-le-cachemire-au-moins-65-personnes-sont-morte",
@@ -1021,7 +1021,7 @@
      "titre": "Snapchat limitera l'accès des ados à 90 minutes par jour",
      "sens": "on",
      "facteur": "avis du modèle",
-     "part": 4
+     "part": 5
     }
    ],
    "cotes": {
@@ -1038,64 +1038,64 @@
    },
    "sur": 10,
    "inquietent": 43,
-   "rassurent": 12,
+   "rassurent": 11,
    "temps": [
     10,
     33,
     16,
-    12,
+    11,
     0
    ],
-   "variation": 0
+   "variation": -1
   },
   "2027-01-01": {
-   "score": 36,
+   "score": 34,
    "etiquette": "Inquiétant",
    "nb": 75,
    "cote": "off",
    "facteurs": [
     {
-     "id": "incendie-de-crans-montana-vous-avez-droit-a-la-justice-assur",
-     "titre": "Incendie en Suisse : le président promet justice aux familles",
+     "id": "gaza-15-morts-dont-deux-enfants-dans-des-frappes-et-tirs-isr",
+     "titre": "Gaza : des tirs et frappes israéliens tuent 15 personnes",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 3
     },
     {
-     "id": "donald-trump-impose-15-de-droits-de-douane-sur-le-cuivre-a-p",
-     "titre": "Trump taxe le cuivre importé à 15 % dès le 1er janvier",
+     "id": "frappes-americaines-a-cuba-ce-que-revelent-les-images-prises",
+     "titre": "Frappes américaines : le président cubain refuse de se rendre",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 4
+     "part": 2
     },
     {
-     "id": "le-president-americain-donald-trump-envisagerait-une-nouvell",
-     "titre": "Trump écarte des frappes imminentes contre l'Iran",
-     "sens": "on",
+     "id": "l-iran-dement-toute-aide-militaire-a-cuba-contrairement-a-ce",
+     "titre": "L'Iran dément toute aide militaire à Cuba après les accusations américaines",
+     "sens": "n",
      "facteur": "avis du modèle",
      "part": 5
     }
    ],
    "cotes": {
     "off": [
-     "Incendie en Suisse : le président promet justice aux familles",
-     "Trump taxe le cuivre importé à 15 % dès le 1er janvier",
-     "Un car de touristes se tue en Turquie : 23 morts et 25 blessés"
+     "Gaza : des tirs et frappes israéliens tuent 15 personnes",
+     "Frappes américaines : le président cubain refuse de se rendre",
+     "La Californie frappée par des tempêtes qui perturbent le Nouvel An"
     ],
     "on": [
-     "Trump écarte des frappes imminentes contre l'Iran",
-     "Le monde accueille 2027 avec des feux d'artifice",
-     "Cuba se dit prêt à discuter avec les États-Unis"
+     "Le monde accueille 2027 avec des feux d'artifice et espoirs de paix",
+     "Californie : les réseaux sociaux bridés pour les moins de 16 ans",
+     "Londres interdit le tabac à vie aux personnes nées dès 2009"
     ]
    },
    "sur": 10,
-   "inquietent": 42,
-   "rassurent": 9,
+   "inquietent": 40,
+   "rassurent": 8,
    "temps": [
-    13,
+    11,
     29,
-    24,
-    9,
+    27,
+    8,
     0
    ],
    "variation": 0
