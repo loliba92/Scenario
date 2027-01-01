@@ -2,18 +2,18 @@
 
 Site `sc-domain:lesscenarios.fr` · données Google du 2026-12-02 au 2026-12-29 · synchronisé le 2027-01-01 (les chiffres de Google ont ~3 jours de retard).
 
-**Verdict : CRITIQUE** — 1 édition de plus de 7 jours est inconnue de Google (sur 59 pages inspectées). Demander l'indexation dans Search Console, vérifier un lien interne depuis une page déjà indexée, patienter si la page a moins de 7 jours.
+**Verdict : CRITIQUE** — 1 édition de plus de 7 jours est inconnue de Google (sur 60 pages inspectées). Demander l'indexation dans Search Console, vérifier un lien interne depuis une page déjà indexée, patienter si la page a moins de 7 jours.
 
 ## Chiffres (28 jours)
 
 - 2 clics, 298 impressions, taux de clic 0,7 %, position moyenne 16,0.
-- Pages indexées : 54 sur 59 inspectées ; éditions inconnues de Google : 5 (dont 1 de plus de 7 jours).
+- Pages indexées : 54 sur 60 inspectées ; éditions inconnues de Google : 6 (dont 1 de plus de 7 jours).
 - Requêtes : 24 (dont 8 avec le nom du site).
 - Tendance (14 jours, jusqu'au 2026-12-29) : impressions 177 contre 121, clics 1 contre 1.
 
 ## À résoudre — critique
 
-- 1 édition de plus de 7 jours est inconnue de Google (sur 59 pages inspectées). **Action** : Demander l'indexation dans Search Console, vérifier un lien interne depuis une page déjà indexée, patienter si la page a moins de 7 jours. **Agent à envoyer** : seo-technical + seo-sitemap. **Mission** : Diagnostiquer pourquoi ces éditions restent inconnues de Google : profondeur de clics depuis l'accueil, liens internes vers les éditions récentes, structure et dates du plan du site, robots.txt, vitesse. Rendre un plan correctif chiffré, classé par impact.
+- 1 édition de plus de 7 jours est inconnue de Google (sur 60 pages inspectées). **Action** : Demander l'indexation dans Search Console, vérifier un lien interne depuis une page déjà indexée, patienter si la page a moins de 7 jours. **Agent à envoyer** : seo-technical + seo-sitemap. **Mission** : Diagnostiquer pourquoi ces éditions restent inconnues de Google : profondeur de clics depuis l'accueil, liens internes vers les éditions récentes, structure et dates du plan du site, robots.txt, vitesse. Rendre un plan correctif chiffré, classé par impact.
 
 ## À résoudre — important
 
@@ -28,8 +28,8 @@ Site `sc-domain:lesscenarios.fr` · données Google du 2026-12-02 au 2026-12-29 
 - Visibilité en hausse : 177 impressions sur les 14 derniers jours contre 121 avant.
 - 39 pages principales indexées : `/`, `/archives.html`, `/actualite.html`, `/climat.html`, `/guide-pedagogique.html`, `/le-projet.html`.
 - 15 éditions indexées par Google.
-- Plan du site `/sitemap.xml` lu par Google sans erreur (241 adresses envoyées).
-- Plan du site `/sitemap-news.xml` lu par Google sans erreur (5 adresses envoyées).
+- Plan du site `/sitemap.xml` lu par Google sans erreur (243 adresses envoyées).
+- Plan du site `/sitemap-news.xml` lu par Google sans erreur (6 adresses envoyées).
 
 ## Ce qui ne fonctionne pas
 
@@ -160,6 +160,7 @@ Prochain contrôle : 2026-12-28.
 - `/archives/2026-12-13.html` : ok, publiée il y a 19 j
 - `/archives/2026-12-12.html` : ok, publiée il y a 20 j
 - `/decryptages/` : ok
+- `/decryptages/2027-01-01-budget-2027-plus-dimpot-pour-des-retraites-et-des-licencies.html` : inconnue (Google ne reconnaît pas cette URL)
 - `/decryptages/2026-12-31-voitures-chinoises-washington-les-bannit-jusquen-2042.html` : ok
 - `/decryptages/2026-12-31-enfants-et-reseaux-sociaux-quels-pays-les-interdisent-deja.html` : ok
 - `/decryptages/2026-12-30-cinema-dou-viennent-30-millions-dentrees-de-plus.html` : ok
