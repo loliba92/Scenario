@@ -1540,8 +1540,9 @@ def prompt_doublons(lot: list[dict]) -> str:
 
 def _se_recoupent(x: dict, y: dict) -> bool:
     """Garde sur les groupes du modèle : deux mots en commun dans les titres, ou un seul et quatre avec les résumés. Les mots sont comparés
-    par leurs six premières lettres : « défenestrés » et « défenestrée » sont le même mot (deux fiches sur Pantin, 25 décembre 2026)."""
-    mots = lambda texte: {m[:6] for m in norm(texte).split() if len(m) >= 4 and m not in MOTS_VIDES}
+    par leurs six premières lettres : « défenestrés » et « défenestrée » sont le même mot (deux fiches sur Pantin, 25 décembre 2026) ;
+    « vœux » reste un mot entier (sans cela, deux nouvelles sur les vœux de Macron semblaient sans rapport, 1er janvier 2027)."""
+    mots = lambda texte: {m[:6] for m in norm(texte.lower().replace("œ", "oe")).split() if len(m) >= 4 and m not in MOTS_VIDES}
     titre = lambda it: it.get("titre_fr") or it["titre"]
     entier = lambda it: f"{titre(it)} {it.get('en_clair') or ''}"
     communs = len(mots(titre(x)) & mots(titre(y)))
@@ -1628,29 +1629,34 @@ def regrouper_doublons(donnees: dict, appel=None, journal=print) -> int:
     return fusionnees + evidents
 
 
-def prompt_depassees(lot: list[dict]) -> str:
-    lignes = "\n".join(f"- {it['id']} | {(it.get('recent') or it.get('date') or '')[:16]} | {it.get('titre_fr') or it['titre']} | "
+def prompt_depassees(lot: list[dict], maintenant: str = "") -> str:
+    lignes = "\n".join(f"- {it['id']} | {(it.get('texte_du') or it.get('recent') or it.get('date') or '')[:16]} | {it.get('titre_fr') or it['titre']} | "
                        + re.sub(r"\s+", " ", it.get("en_clair") or "")[:220] for it in lot)
     return (
-        "Voici les nouvelles affichées en ce moment sur un site d'actualité, de la plus ancienne à la plus récente, avec leur heure. "
+        f"Nous sommes le {maintenant}. Voici les nouvelles affichées en ce moment sur un site d'actualité, de la plus ancienne à la plus récente, avec l'heure où leur texte a été écrit. "
         "Trouve celles qui ne sont PLUS VRAIES : leur titre décrit une situation qu'une nouvelle plus récente de la liste dit terminée, démentie ou "
         "remplacée. Le lecteur qui verrait les deux titres côte à côte les trouverait contradictoires. "
         "Exemples : « La trêve commence » ou « La trêve tient malgré des violations », puis « Des frappes juste après la fin de la trêve » ; « La grève se poursuit », puis « La grève "
         "est levée » ; « Untel favori pour le poste », puis « Un autre est nommé » ; « Un bilan de 12 morts », puis « Le bilan passe à 30 morts ». "
         "Une même nouvelle récente peut en dépasser plusieurs : signale-les toutes, y compris celle qui annonçait le début d'une situation désormais finie. "
+        "Signale AUSSI une nouvelle écrite avant un événement qu'elle annonce ou commente d'avance (discours, vote, match, réunion, échéance), si cet événement a eu lieu depuis : "
+        "« Le président adresse ses vœux ce soir et doit défendre son bilan », lu le lendemain. « recente » est alors la nouvelle qui raconte ce qui s'est passé, ou \"\" si aucune de la liste ne le raconte. "
+        "Un événement encore à venir, ou une mesure annoncée qui s'applique maintenant comme prévu, n'est pas dépassé.\n"
         "Ne signale PAS : un fait passé qui reste vrai (une loi votée, une déclaration, un accident), une réaction, un appel ou une demande, une "
         "conséquence, un simple rapprochement de sujet. Au moindre doute, ne signale rien.\n\n"
         'Réponds par un JSON : {"depassees": [{"ancienne": "id", "recente": "id", "pourquoi": "ce qui n\'est plus vrai, en quelques mots"}]}, '
         'les id recopiés à l\'identique ; {"depassees": []} s\'il n\'y en a pas.\n\nNOUVELLES :\n' + lignes)
 
 
-def retirer_depassees(donnees: dict, appel=None, journal=print) -> int:
+def retirer_depassees(donnees: dict, appel=None, journal=print, maintenant: dt.datetime | None = None) -> int:
     """Une nouvelle qu'une plus récente rend fausse quitte tous les écrans (26 décembre 2026 : « La trêve de Noël tient » était affichée sous
     « Des frappes de missiles à Kiev juste après la trêve »). Ce n'est pas un doublon, la recherche de doublons ne la voit donc pas. Elle est
     marquée `doublon_de` la nouvelle récente, sans lui donner ses articles. Un appel par passage au plus, aucun si rien n'a changé."""
-    suivies = lambda: [it for it in climat.dernieres_24h(donnees) if (it.get("note") or 0) >= 3]      # celles qui montent sur l'accueil et les réseaux
+    suivies = lambda: [it for it in climat.dernieres_24h(donnees, 48) if (it.get("note") or 0) >= 3]      # celles qui montent sur l'accueil et les réseaux
     cible = sorted(suivies(), key=lambda it: _instant(it.get("recent")) or dt.datetime.min.replace(tzinfo=dt.timezone.utc))
-    if len(cible) < 2 or donnees.get("depassees_vues") == empreinte_doublons(cible):
+    maintenant = maintenant or dt.datetime.now(decryptage_publication.PARIS)
+    empreinte = lambda lot: f"{empreinte_doublons(lot)} {maintenant.date()}"          # chaque jour, la question se repose : un événement annoncé a pu avoir lieu
+    if len(cible) < 2 or donnees.get("depassees_vues") == empreinte(cible):
         return 0
     if appel is None:
         cle = os.environ.get("OPENROUTER_API_KEY")
@@ -1659,7 +1665,7 @@ def retirer_depassees(donnees: dict, appel=None, journal=print) -> int:
         import redaction_claude
         appel = redaction_claude.pour_titres(_appel_modele(MODELE_DEPASSEES, cle), journal, "nouvelles dépassées")
     try:
-        rep = appel(prompt_depassees(cible)) or {}
+        rep = appel(prompt_depassees(cible, f"{dates_texte.en_clair(maintenant.date())}, {maintenant:%H h %M}")) or {}
     except Exception as err:        # noqa: BLE001 — jamais bloquant, repris au passage suivant
         journal(f"Nouvelles dépassées : contrôle ignoré ({type(err).__name__}: {str(err)[:80]})")
         return 0
@@ -1668,13 +1674,18 @@ def retirer_depassees(donnees: dict, appel=None, journal=print) -> int:
         if not isinstance(paire, dict):
             continue
         vieille, neuve = par_id.get(str(paire.get("ancienne"))), par_id.get(str(paire.get("recente")))
+        if vieille and not paire.get("recente") and not vieille.get("doublon_de") and (ecrit := _instant(vieille.get("texte_du") or vieille.get("recent"))) \
+                and ecrit.astimezone(decryptage_publication.PARIS).date() < maintenant.date():
+            vieille["annonce_passee"] = marque_titre(vieille)          # personne ne raconte la suite : ni une ni réseaux, tant que le texte n'est pas réécrit
+            journal(f"Annonce passée, hors de la une et des réseaux : {(vieille.get('titre_fr') or vieille['titre'])[:70]} ({str(paire.get('pourquoi') or '')[:80]})")
+            continue
         # Gardes : deux fiches connues, la bonne chronologie, le même sujet, et jamais au profit d'une fiche elle-même retirée.
         if not vieille or not neuve or vieille.get("doublon_de") or neuve.get("doublon_de") or not _texte_plus_recent(neuve, vieille) or not _se_recoupent(vieille, neuve):
             continue
         vieille["doublon_de"], vieille["depassee"] = neuve["id"], True
         n += 1
         journal(f"Dépassée, retirée : {(vieille.get('titre_fr') or vieille['titre'])[:70]} → {(neuve.get('titre_fr') or neuve['titre'])[:70]} ({str(paire.get('pourquoi') or '')[:80]})")
-    donnees["depassees_vues"] = empreinte_doublons(suivies())
+    donnees["depassees_vues"] = empreinte(suivies())
     journal(f"Nouvelles dépassées : {n} retirée(s) sur {len(cible)}")
     return n
 
