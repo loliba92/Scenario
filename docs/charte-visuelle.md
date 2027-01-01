@@ -63,7 +63,7 @@ Décès : même image, photo en noir et blanc, les années à la place de l'éti
 
 ## Le Reel du soir
 
-Même style que le film du dimanche (demande du propriétaire, 1er janvier 2027 : l'ancien, avec ses battements et ses sauts, était « un peu trop agressif »). `generate_meteo_reel.py` ne contient que les textes et l'ordre ; montage, son et ombres viennent de `film.py`.
+Même style que le film du dimanche (demande du propriétaire, 1er janvier 2027 : l'ancien, avec ses battements et ses sauts, était « un peu trop agressif »). `generate_meteo_reel.py` contient le choix des nouvelles, les textes et l'ordre ; montage, son et ombres viennent de `film.py`.
 - Ouverture pas à pas (sa demande, 1er janvier 2027, revue par un agent monteur) : la photo floue de la nouvelle la plus forte remplit l'écran, « Scénario », « présente », la date ; les bandes noires forment une fente, la mise au point se fait et le titre paraît avant trois secondes, à sa place définitive ; les bandes s'ouvrent derrière lui sur l'élan de la musique. Quatre personnes sur cinq partaient avant le premier titre : il ne doit jamais arriver plus tard. Rien ne se déplace dans l'image, sauf les bandes.
 - Un visage trop grand pour la fente n'y est jamais coupé : la photo reste alors entière, le titre se lit dedans, sans bandes.
 - Une seule lumière pour des photos venues de partout (`etalonner`), des bords un peu plus sombres ; pas de grain, qui scintille une fois compressé.

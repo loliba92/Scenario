@@ -47,6 +47,7 @@ def main(dossier: Path) -> int:
         culture.FILM.write_text(json.dumps(note | {"fichier": nom, "titre": fiche.get("titre") or ""}, ensure_ascii=False) + "\n", encoding="utf-8")
         culture.ecrire(json.loads(culture.a.HISTORIQUE.read_text(encoding="utf-8")))
     else:
+        note["nouvelles"] = fiche.get("nouvelles") or []          # le prochain Reel n'y revient pas
         FICHE.write_text(json.dumps(note, ensure_ascii=False) + "\n", encoding="utf-8")
         poser()
     print(f"Vidéo du {fiche['jour']} sur le site : {(DOSSIER / f'{nom}.mp4').stat().st_size / 1e6:.1f} Mo, {round(duree)} secondes.")

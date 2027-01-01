@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Le Reel du soir, « L'essentiel du jour » : quatre nouvelles en vidéo verticale de trente-huit secondes, dans le style du film du dimanche.
 
-Mêmes chiffres et mêmes titres que les images météo (generate_meteo_pub.contenu). Aucun modèle n'écrit ici. Le montage et l'encodage sont ceux de film.py ;
+Les quatre nouvelles les plus importantes des deux derniers jours, choisies par DeepSeek (`CONSIGNE`) ; titres et textes sont ceux du site, jamais réécrits. Le montage et l'encodage sont ceux de film.py ;
 la musique et ses temps forts sont dans assets/social/films/decor.json (`musique_reel`).
 
 Usage : python3 scripts/social/generate_meteo_reel.py <dossier de sortie>    → reel.mp4, reel.json (texte et date), planche.jpg
@@ -11,11 +11,11 @@ import copy
 import datetime as dt
 import io
 import json
+import os
 import subprocess
 import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
-from itertools import zip_longest
 from pathlib import Path
 
 import cv2
@@ -34,18 +34,45 @@ from typo_fr import fr  # noqa: E402
 CARTES = 4                         # propriétaire, 31 décembre 2026 : quatre nouvelles qu'on a le temps de lire, plutôt que cinq
 
 
-def nouvelles(items: dict, jour: str, chemin: Path | None = None) -> list[tuple[dict, dict]]:
-    """Les nouvelles de la météo de ce soir (data/meteo-pub.json), et elles seules : Instagram, Facebook et Threads racontent la même soirée (propriétaire,
-    30 décembre 2026). France et monde en alternance, la plus importante de chaque côté d'abord ; la plus forte des deux ouvre la vidéo.
-    Retrouvées par leur identifiant : un titre peut être réécrit entre les deux."""
-    fiche = json.loads((chemin or reseaux.METEO_JSON).read_text(encoding="utf-8"))
-    if fiche["date"] != jour:
-        return []
-    note = lambda it: -(it.get("note") or 0)
-    liste = sorted((items[i] for i in fiche.get("ids", []) if i in items), key=note)
-    zones = sorted(([it for it in liste if (it.get("zone") == "france") == france] for france in (True, False)), key=lambda z: note(z[0]) if z else 0)
-    return [({"nom": it.get("zone")}, {"id": it["id"], "titre": climat.titre_lisible(it), "sens": it["climat"]["sens"], "source": it.get("image_source") or ""})
-            for paire in zip_longest(*zones) for it in paire if it]
+HEURES = 48                        # les deux derniers jours : mieux vaut une nouvelle majeure d'hier qu'une petite d'aujourd'hui (propriétaire, 1er janvier 2027)
+CONSIGNE = """Tu choisis les nouvelles de la vidéo du soir d'un journal français : quatre, les plus importantes des deux derniers jours. Quelqu'un qui n'a rien suivi doit, en la regardant, savoir l'essentiel.
+Une nouvelle importante change la vie de beaucoup de gens, ou restera dans les mémoires : guerre ou paix, décision qui s'applique à des millions de personnes, prix, santé, sécurité, catastrophe, mort d'une personnalité connue de tous.
+Écarte : une tribune, une opinion, une réaction, une déclaration sans effet, un bilan ou une rétrospective, un procès entre riches, une étude encore incertaine, une mesure locale, une nouvelle dépassée par une plus récente de la liste.
+- Une seule nouvelle par affaire (un pays en crise, un conflit, un homme politique) : la plus récente et la plus concrète. Ce qui suit « DÉJÀ MONTRÉ » n'y revient que pour un vrai tournant.
+- Au moins une qui touche directement les Français, dans les quatre premières, s'il y en a une vraiment importante.
+Donne huit numéros, du plus important au moins important : les quatre premiers sont la vidéo, les suivants servent si une photo manque.
+Réponds en JSON : {"ordre":[{"n":12,"raison":"dix mots au plus"}]}"""
+
+
+def importantes(donnees: dict) -> list[dict]:
+    """Les nouvelles notées 4 ou 5 des deux derniers jours, avec un texte sûr et une date juste, les plus fortes d'abord."""
+    liste = [it for it in climat.dernieres_24h(donnees, HEURES) if (it.get("note") or 0) >= 4 and it.get("titre_fr") and it.get("en_clair") and not it.get("titre_a_revoir")
+             and not reseaux.a.sans_sujet(it) and not reseaux.a.hors_actualite(it["titre_fr"]) and not reseaux.dates_texte.defauts(f'{it["titre_fr"]}. {it["en_clair"]}')]
+    return sorted(liste, key=lambda it: (-it["note"], -reseaux.parle_au_public(it)))
+
+
+def nouvelles(donnees: dict, deja: list[str], appel=None) -> list[dict]:
+    """Le choix de la vidéo, de la plus à la moins importante (propriétaire, 1er janvier 2027 : « des nouvelles vraiment importantes »). Elle prenait ce qui restait après
+    les publications de la journée : une tribune le soir où dix-sept nouvelles étaient notées 5. Si le modèle ne répond pas, les notes décident, une nouvelle par affaire."""
+    liste = importantes(donnees)
+    try:
+        appel = appel or reseaux.a._appel_modele(reseaux.MODELE_NOUVEAU, os.environ["OPENROUTER_API_KEY"])
+        rep = appel(CONSIGNE + f"\n\nAUJOURD'HUI : {donnees['genere_le']}\n\nDÉJÀ MONTRÉ\n" + "\n".join(f"- {t}" for t in deja) + "\n\nNOUVELLES\n"
+                    + "\n".join(f"{n}. ({reseaux.a.date_de(it)}, {it.get('zone')}) {it['titre_fr']} — {it['en_clair'][:220]}" for n, it in enumerate(liste, 1)))
+        ordre = list({x["n"]: x for x in rep["ordre"] if 1 <= x["n"] <= len(liste)}.values())
+        if len(ordre) < CARTES:
+            raise ValueError("réponse incomplète")
+        for x in ordre:
+            print(f"[reel] {liste[x['n'] - 1]['titre_fr']} ({x.get('raison', '')})")
+        return [liste[x["n"] - 1] for x in ordre]
+    except Exception as err:  # noqa: BLE001 — un modèle muet n'arrête pas la vidéo
+        print(f"::warning::Reel : le modèle n'a pas choisi ({type(err).__name__}), les notes décident")
+    choix, vus = [], list(deja)
+    for it in liste:
+        if not any(reseaux.meme_affaire(it["titre_fr"], t) for t in vus):
+            choix.append(it)
+            vus.append(it["titre_fr"])
+    return choix[:2 * CARTES]
 
 
 def photos(cartes: list, items: dict, prises: set) -> list:
@@ -81,7 +108,8 @@ def ecrans(c: dict, cartes: list, items: dict) -> dict:
     for n, (_, t) in enumerate(cartes):
         it = items[t["id"]]
         textes[f"n{n}"] = f'<div class="n"><p class="tag"><b>{charte.e(reseaux.a.nom_domaine(it))}</b></p><h3>{charte.titre(t["titre"])}</h3></div>'
-        if resume := charte.titre(charte.resume(it.get("en_clair") or "")):
+        clair = it.get("en_clair") or ""
+        if resume := charte.titre(charte.resume(clair) or charte.resume(clair, 170)):          # une première phrase un peu longue plutôt que rien
             textes[f"r{n}"] = f'<p class="r">{resume}</p>'
     return textes
 
@@ -195,12 +223,12 @@ def monter(c: dict, cartes: list, items: dict, sortie: Path) -> list[float]:
 
 
 def texte(c: dict, cartes: list, items: dict) -> str:
-    """Le texte sous la vidéo : la règle en une phrase, les actualités montrées et l'origine des photos."""
+    """Le texte sous la vidéo : les nouvelles montrées, la météo du jour, l'auteur de la musique et l'origine des photos."""
     zones = {x["nom"]: x for x in c["tuiles"]}
     lignes = "\n".join(f"• {t['titre']}" for _, t in cartes)
     sources = ", ".join(dict.fromkeys(t["source"] for _, t in cartes))
-    return fr(f"La météo de l'actu, {c['jour']} : {zones['Monde']['g']}/10 dans le monde, {zones['France']['g']}/10 en France\n\n"
-                f"{c['raison']}\n\n{g.REGLE}\n\n{lignes}\n\nMusique : {film.DECOR['musique_reel']['credit']}\nPhotos : {sources}").replace("'", "’")
+    return fr(f"L'essentiel du {c['jour']}\n\n{lignes}\n\nLa météo de l'actu : {zones['Monde']['g']}/10 dans le monde, {zones['France']['g']}/10 en France (sous 5, les nouvelles inquiètent ; au-dessus, elles rassurent)\n\n"
+              f"Musique : {film.DECOR['musique_reel']['credit']}\nPhotos : {sources}").replace("'", "’")
 
 
 def main(sortie: Path) -> int:
@@ -210,7 +238,9 @@ def main(sortie: Path) -> int:
         print("Reel : pas assez de matière aujourd'hui.")
         return 1
     items = {it["id"]: it for liste in donnees["jours"].values() for it in liste}
-    cartes = photos(nouvelles(items, dt.date.fromisoformat(donnees["genere_le"]).isoformat()), items, set())[:CARTES]
+    deja = json.loads((ROOT / "data" / "video.json").read_text(encoding="utf-8")).get("nouvelles") or []
+    choix = [({"nom": it.get("zone")}, {"id": it["id"], "titre": climat.titre_lisible(it), "source": it.get("image_source") or ""}) for it in nouvelles(donnees, deja)]
+    cartes = photos(choix, items, set())[:CARTES]
     if len(cartes) < CARTES:
         print("Reel : pas assez d'actualités avec une photo.")
         return 1
@@ -227,7 +257,7 @@ def main(sortie: Path) -> int:
     # Planche de contrôle : chaque écran juste avant qu'il change.
     vues = "+".join(f"eq(n\\,{round(t * film.FPS) - 15})" for t in temps)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(sortie / "reel.mp4"), "-vf", f"select='{vues}',scale=360:-1,tile=3x2", "-frames:v", "1", str(sortie / "planche.jpg")], check=True)
-    (sortie / "reel.json").write_text(json.dumps({"jour": jour.isoformat(), "texte": texte(c, cartes, items)}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (sortie / "reel.json").write_text(json.dumps({"jour": jour.isoformat(), "texte": texte(c, cartes, items), "nouvelles": [t["titre"] for _, t in cartes]}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"Reel : {len(cartes)} actualités, {temps[-1]} secondes.")
     return 0
 

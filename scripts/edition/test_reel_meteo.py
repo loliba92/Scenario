@@ -1,8 +1,7 @@
-import json
 import sys
-import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "social"))
 import generate_meteo_reel as r  # noqa: E402
@@ -24,14 +23,18 @@ class ReelTest(unittest.TestCase):
         self.assertEqual(r.charte.resume("Une phrase courte. " + "Une autre bien trop longue " * 6 + "."), "Une phrase courte.")
         self.assertEqual(r.charte.resume(""), "")
 
-    def test_les_nouvelles_du_carrousel_et_elles_seules(self):
-        items = {k: {"id": k, "titre_fr": f"Nouvelle {k}", "titre": k, "zone": z, "note": n, "climat": {"sens": "off"}} for k, z, n in
-                 [("f1", "france", 2), ("f2", "france", 3), ("m1", "international", 4), ("m2", "international", 2), ("m3", "international", 3), ("x", "france", 5)]}
-        with tempfile.TemporaryDirectory() as d:
-            f = Path(d) / "carrousel.json"
-            f.write_text(json.dumps({"date": "2026-12-30", "titres": ["titre réécrit depuis"] * 5, "ids": ["f1", "f2", "m1", "m2", "m3"]}), encoding="utf-8")
-            self.assertEqual([t["id"] for _, t in r.nouvelles(items, "2026-12-30", f)], ["m1", "f2", "m3", "f1", "m2"])
-            self.assertEqual(r.nouvelles(items, "2026-12-31", f), [])          # carrousel de la veille : pas de Reel
+    def test_les_plus_importantes_une_par_affaire(self):
+        def it(k, note, titre, **x):
+            return {"id": k, "titre": titre, "titre_fr": titre, "en_clair": "Un fait.", "note": note, "zone": "international", "date": "2027-01-01T10:00:00+00:00", "medias": []} | x
+        fiches = [it("a", 5, "La Russie bombarde Kiev"), it("b", 5, "La Russie bombarde encore Kiev"), it("c", 4, "Les prix du pétrole bondissent"), it("d", 3, "Une petite nouvelle"),
+                  it("e", 4, "Grève des urgences en France"), it("f", 4, "Un acteur célèbre meurt"), it("g", 5, "Titre douteux", titre_a_revoir="x")]
+        with mock.patch.object(r.climat, "dernieres_24h", lambda d, h: fiches):
+            d = {"genere_le": "2027-01-01"}
+            self.assertEqual({x["id"] for x in r.importantes(d)}, {"a", "b", "c", "e", "f"})
+            self.assertEqual([x["id"] for x in r.nouvelles(d, [], lambda p: {"ordre": [{"n": n} for n in (3, 1, 3, 4, 5, 99)]})], [r.importantes(d)[n]["id"] for n in (2, 0, 3, 4)])
+            secours = [x["id"] for x in r.nouvelles(d, ["Un acteur célèbre meurt"], lambda p: {})]          # modèle muet : les notes, une par affaire, rien de déjà montré
+            self.assertEqual(len({"a", "b"} & set(secours)), 1)
+            self.assertNotIn("f", secours)
 
 
 if __name__ == "__main__":

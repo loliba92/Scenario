@@ -470,8 +470,8 @@ def _instant(it: dict) -> dt.datetime | None:
     return d if d.tzinfo else d.replace(tzinfo=dt.timezone.utc)
 
 
-def dernieres_24h(donnees: dict) -> list[dict]:
-    """Les actualités datées des 24 heures qui précèdent la plus récente (question du propriétaire, 24 décembre 2026 : par jour
+def dernieres_24h(donnees: dict, heures: int = 24) -> list[dict]:
+    """Les actualités datées des 24 heures (ou de `heures`) qui précèdent la plus récente (question du propriétaire, 24 décembre 2026 : par jour
     calendaire, le matin ne reposait que sur la nuit et la France passait à 35°). Liste vide si les fiches n'ont pas d'heure."""
     par_id = {it["id"]: it for j in sorted(donnees.get("jours") or {}) for it in donnees["jours"][j]}
     datees = [(t, it) for it in par_id.values() if not it.get("incoherent") and not it.get("doublon_de") and (t := _instant(it))]
@@ -481,7 +481,7 @@ def dernieres_24h(donnees: dict) -> list[dict]:
     limite = str(donnees.get("genere_le") or "9999")[:10]
     datees = [(t, it) for t, it in datees if t.date().isoformat() <= limite] or datees
     fin = max(t for t, _ in datees)
-    return [it for t, it in datees if fin - t <= dt.timedelta(hours=24)]
+    return [it for t, it in datees if fin - t <= dt.timedelta(hours=heures)]
 
 
 def _fenetre(donnees: dict, jour: str) -> list[dict]:
