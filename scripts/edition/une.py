@@ -86,11 +86,28 @@ def la_une(donnees: dict) -> list[dict]:
     return [par_id[i] for i in dict.fromkeys(ids) if i in par_id and not par_id[i].get("doublon_de") and not par_id[i].get("incoherent")]
 
 
+def _publiees() -> list[dict]:
+    try:
+        return list(json.loads((a.ROOT / "data" / "reseaux.json").read_text(encoding="utf-8")).values())
+    except (OSError, ValueError):
+        return []
+
+
+def anciennes_adresses(donnees: dict) -> dict[str, list[str]]:
+    """Une nouvelle envoyée sur les réseaux, puis réunie avec une autre : son lien doit mener à celle qui reste (1er janvier 2027, deux liens sur douze
+    arrivaient en haut de la page). {nouvelle gardée : adresses d'avant}."""
+    vers = {it["id"]: it["doublon_de"] for l in donnees["jours"].values() for it in l if it.get("doublon_de")}
+    sortie: dict[str, list[str]] = {}
+    for i in sorted({e["id"] for e in _publiees() if e.get("id") in vers}):
+        garde, vus = i, set()
+        while garde in vers and garde not in vus:
+            vus.add(garde)
+            garde = vers[garde]
+        sortie.setdefault(garde, []).append(i)
+    return sortie
+
+
 def envoyees(donnees: dict) -> set[str]:
     """Les nouvelles parties sur les réseaux aujourd'hui : elles restent visibles dans L'actualité toute la journée (propriétaire, 1er janvier 2027)."""
-    try:
-        etat = json.loads((a.ROOT / "data" / "reseaux.json").read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return set()
-    ids = {e.get("id") for e in etat.values() if e.get("jour") == donnees.get("genere_le")}
+    ids = {e.get("id") for e in _publiees() if e.get("jour") == donnees.get("genere_le")}
     return ids | {it["doublon_de"] for l in donnees["jours"].values() for it in l if it["id"] in ids and it.get("doublon_de")}
