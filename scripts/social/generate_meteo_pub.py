@@ -114,11 +114,30 @@ def telecharger(c: dict, dossier: Path) -> None:
             titres[n]["focus"] = reseaux.point_focal_de(titres[n].get("fiche") or {}) if not f.name.endswith("-autre.photo") else None
     with ThreadPoolExecutor(6) as fils:
         list(fils.map(une, range(len(titres))))
-    for x in c["tuiles"]:                   # chaque page est complétée à quatre : les nouvelles illustrées d'abord
-        if x.get("reserve"):
-            x["titres"] = completer(x["titres"] + x.pop("reserve"))
-    for x in c["tuiles"]:                   # jamais de carte sans photo (propriétaire, 26 décembre 2026) : la réserve a pris la place
-        x["titres"] = [t for t in x["titres"] if t.get("photo")]
+    def regarder(t):
+        """La photo choisie, dans son cadre et avec le titre ; refusée, une autre est cherchée, sinon la nouvelle laisse sa place."""
+        t["vue"] = True
+        it = copy.deepcopy(t["fiche"])
+        f = dossier / f"{id(t)}.jpg"
+        f.write_bytes(base64.b64decode(t["photo"].split(",")[1]))
+        juste = reseaux.photo_juste(f, it, t.get("focus"))
+        f.unlink()
+        if juste:
+            return
+        it["image"], t["photo"], t["focus"] = "", "", None
+        f = reseaux.meilleure_photo(it, f.with_suffix(".photo"), prises=prises, juge=lambda p: reseaux.photo_juste(p, it))
+        if f and en_grand(f, it.get("image") or ""):
+            t["photo"], t["source"] = _data(f, "image/jpeg"), it.get("image_source") or t.get("source", "")
+
+    zones = [(x, x["titres"] + x.pop("reserve", [])) for x in c["tuiles"]]
+    while True:                             # seules les nouvelles qui seront montrées sont regardées ; une place libérée revient à la suivante
+        for x, candidates in zones:         # quatre par zone, jamais de carte sans photo (propriétaire, 26 décembre 2026)
+            x["titres"] = [t for t in completer(candidates) if t.get("photo")]
+        a_voir = [t for _, t in a_montrer(c) if t.get("fiche") and not t.get("vue")]
+        if not a_voir:
+            break
+        with ThreadPoolExecutor(6) as fils:
+            list(fils.map(regarder, a_voir))
 
 
 # Un crime ou une disparition : le plus repris suffit par zone, sinon le compte ressemble à une page de faits divers (agent réseaux sociaux, 26 décembre 2026).

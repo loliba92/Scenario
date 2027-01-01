@@ -42,16 +42,6 @@ class ReelTest(unittest.TestCase):
         self.assertEqual(r.a_l_heure(choix, "ce soir", panne, verif), choix)
         self.assertEqual(r.parution(r.dt.date(2027, 1, 3))[-4:], "20 h")
 
-    def test_ni_grand_mot_etranger_ni_decor_quelconque(self):
-        import tempfile
-        import point_focal
-        with tempfile.TemporaryDirectory() as d:
-            p = Path(d) / "x.jpg"
-            r.Image.new("RGB", (1500, 1200), "gray").save(p)
-            for rep, attendu in (({"parasite": True, "parle": True}, False), ({"parasite": False, "parle": False}, False), ({"parasite": False, "parle": True}, True), (None, True)):
-                with mock.patch.object(point_focal, "_interroger", return_value=rep):
-                    self.assertEqual(r.photo_juste(p, {"titre_fr": "Une trêve", "en_clair": ""}), attendu)
-
 
 if __name__ == "__main__":
     unittest.main()

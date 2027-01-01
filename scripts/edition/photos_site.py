@@ -51,7 +51,8 @@ def regarder(url: str, titre: str = "", resume: str = "") -> dict | None:
             f.write(point_focal.telecharger(url))
             f.flush()
             rep = point_focal.accord_photo(f.name, titre, resume) or point_focal.accord_photo(f.name, titre, resume)      # une réponse illisible arrive : second essai
-        return {"texte": rep["texte"], "accord": rep.get("accord") is not False, "vu": str(rep.get("vu") or "")[:90]} if isinstance(rep.get("texte"), bool) else None
+        absente = point_focal.personne_absente(rep)
+        return {"texte": rep["texte"], "accord": rep.get("accord") is not False and not absente, "seule": bool(absente) and rep.get("accord") is not False and not rep["texte"], "vu": str(rep.get("vu") or "")[:90], "point": (rep.get("x"), rep.get("y"))} if isinstance(rep.get("texte"), bool) else None
     except Exception:  # noqa: BLE001 — photo illisible ou refusée par le média
         return None
 
@@ -113,11 +114,17 @@ def controler(donnees: dict, voir=regarder, lire=None, chemin: Path = ETAT, choi
     texte, choix, accord, reste = etat["texte"], etat["choix"], etat["accord"], MAX_REGARDS
     titre = lambda it: it.get("titre_fr") or it["titre"]
     marque = lambda it, url: f'{it["id"]} {url}'
+    points: dict[str, tuple] = {}        # où est le visage ou le sujet : le cadrage du site et des cartes s'en sert
+    passables: set[str] = set()          # seul défaut : la personnalité du titre n'y est pas ; gardée si l'on ne trouve pas de photo d'elle
 
     def retenir(it: dict, url: str, r: dict | None) -> None:
         if r is not None:
+            if r.get("point"):
+                points[url] = r["point"]
             texte[url] = r["texte"]
             accord[marque(it, url)] = r["accord"]
+            if r.get("seule"):
+                passables.add(marque(it, url))
             if not r["accord"]:
                 journal(f"Photo sans rapport avec le titre : {titre(it)[:70]} | on y voit : {r.get('vu', '')}")
 
@@ -162,9 +169,12 @@ def controler(donnees: dict, voir=regarder, lire=None, chemin: Path = ETAT, choi
                     if autre and autre != url and a.image_valable(autre) and bonne(it, autre):
                         c.update(image=autre, image_source=lien.get("source") or "")
                         break
-            if not c["image"] and not climat.bilan_morts(c["titre"]) and (libre := choisir(c["titre"], exclues=prises, decor=True, large=True)):
+            if not c["image"] and marque(it, url) not in passables and not climat.bilan_morts(c["titre"]) and (libre := choisir(c["titre"], exclues=prises, decor=True, large=True)):
                 prises.add(libre[0].name)                # mieux vaut une vue du pays qu'un trou ; jamais pour des morts
                 c.update(image=SITE + "assets/banque/" + libre[0].name, image_source=libre[1])
+            if marque(it, url) in passables and not c["image"]:
+                accord[marque(it, url)] = True
+                continue
             choix[it["id"]] = c
         if not url and not c["image"]:
             continue
@@ -179,5 +189,6 @@ def controler(donnees: dict, voir=regarder, lire=None, chemin: Path = ETAT, choi
     etat = {"texte": {u: r for u, r in texte.items() if r or u in vues}, "choix": {i: c for i, c in choix.items() if i in ids},
             "accord": {k: r for k, r in accord.items() if k.split(" ")[0] in ids},
             "archives": {i: r for i, r in archives.items() if i in ids}}
+    point_focal.retenir(points)
     chemin.write_text(json.dumps(etat, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     return changees

@@ -434,7 +434,10 @@ def enrichir(banque: dict, refus: dict, titres: list[str], dossier: Path, ajoute
             if urllib.parse.unquote(f["origine"]) in connues or not acceptable(f, dt.date.today()):
                 continue
             try:
-                bonne = ajouter(banque, nom, f, lire_image(f["image"]), dossier, large=larges > 0 or libres <= 0)
+                octets = lire_image(f["image"])
+                bonne = ajouter(banque, nom, f, octets, dossier, large=larges > 0 or libres <= 0)
+                if bonne is None and libres > 0:          # un portrait serré vaut mieux que rien (Sébastien Lecornu : sept photos trouvées, aucune gardée, 1er janvier 2027)
+                    bonne = ajouter(banque, nom, f, octets, dossier)
             except Exception as err:  # noqa: BLE001 — image non servie : on réessaiera demain
                 print(f"  photo non lue ({type(err).__name__}) : {f['nom'][:70]}")
                 non_lues += 1
@@ -443,7 +446,7 @@ def enrichir(banque: dict, refus: dict, titres: list[str], dossier: Path, ajoute
                 ajoutees.append(f["nom"])
                 if f["nom"] in retenues:
                     retenues.remove(f["nom"])
-                place -= 1
+                place, libres = place - 1, libres - 1
                 print(f"  + {f['nom'][:80]} · {credit(f)}")
             elif bonne is False:
                 refus[f["nom"]] = f"{nom} : pas un visage seul, déjà vue, ou un texte sur la photo"

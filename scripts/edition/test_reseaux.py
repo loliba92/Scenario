@@ -173,7 +173,7 @@ class FluxTest(unittest.TestCase):
         fiche = lambda n, note, theme="": {"id": f"f{n}", "titre": sujets[n], "note": note, "domaine": "international", "theme": theme, "medias": list("ABCDEFGH")}
         large = [fiche(5, 5), fiche(1, 4), fiche(2, 4, "Proche-Orient"), fiche(3, 4, "Proche-Orient"), fiche(4, 3)]
         with tempfile.TemporaryDirectory() as t, mock.patch.object(r, "DOSSIER", r.Path(t)), mock.patch.object(r.une, "la_une", lambda d: large), \
-                mock.patch.object(r, "meilleure_photo", lambda it, dest: dest), mock.patch.object(r, "donnees_image", lambda it: {}), \
+                mock.patch.object(r, "meilleure_photo", lambda it, dest, **k: dest), mock.patch.object(r, "donnees_image", lambda it: {}), \
                 mock.patch.object(r.a, "proche", lambda *_: False):
             images = r.generer_images({"genere_le": "2026-12-24", "jours": {}}, lambda d, f, p: f.write_bytes(b"x"), {}, "midi")
         self.assertEqual([it["id"] for _, it, _ in images], ["f5", "f1", "f2"])
@@ -587,6 +587,20 @@ class AnneesDecesTest(unittest.TestCase):
 
 
 class MeilleurePhotoTest(unittest.TestCase):
+    def test_ni_grand_mot_etranger_ni_decor_quelconque_ni_tete_coupee_et_la_personnalite_d_abord(self):
+        import point_focal
+        import tempfile
+        from PIL import Image
+        from unittest import mock
+        bien = {"parasite": False, "parle": True, "coupe": False}
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "x.jpg"
+            Image.new("RGB", (1500, 1200), "gray").save(p)
+            for rep, attendu in ((bien | {"parasite": True}, False), (bien | {"parle": False}, False), (bien | {"coupe": True}, False),
+                                 (bien | {"personne": "Sébastien Lecornu", "visage": False}, False), (bien | {"personne": "Sébastien Lecornu", "visage": True}, True), (bien | {"personne": "aucune", "visage": False}, True), (bien, True), (None, True)):
+                with mock.patch.object(point_focal, "_interroger", return_value=rep):
+                    self.assertEqual(r.photo_juste(p, {"titre_fr": "Une trêve", "en_clair": ""}), attendu)
+
     def test_une_photo_trop_petite_laisse_la_place_a_une_plus_grande_et_le_credit_suit(self):
         import tempfile
         from PIL import Image
