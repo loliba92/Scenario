@@ -88,18 +88,22 @@ def couper(texte: str, maxi: int) -> str:
     return court[:point + 1] if point > maxi // 2 else court[:court.rfind(" ")].rstrip(",;:") + "…"
 
 
-def invitation(e: dict) -> str:
-    """Le lien en tête du texte sur Facebook, quand la suite des cartes se lit sur le site : « 30 secondes chrono » s'il existe pour cet article."""
+# Ce que le lecteur trouvera en cliquant (propriétaire, 1er janvier 2027 : « donner envie d'aller sur le site et Spotify »).
+INVITATIONS = {"/decryptages/": "Tout comprendre dans notre décryptage", "/archives/": "Nos trois scénarios expliqués", "spotify.com": "Écoutez l'épisode du jour, c'est gratuit",
+               "climat.html": "Toutes les notes du jour", "actualite.html": "Les détails et les sources"}
+
+
+def invitation(e: dict, chrono: bool = False) -> str:
+    """Une raison de cliquer, puis le lien de la page dont on parle. `chrono` : une seule carte a été envoyée (Facebook), la suite se lit en « 30 secondes chrono »."""
     page = ROOT / e["lien"].removeprefix(SITE)
-    if e["categorie"] in (DECRYPTAGE, EDITION) and page.is_file() and 'id="chrono"' in page.read_text(encoding="utf-8"):
+    if chrono and e["categorie"] in (DECRYPTAGE, EDITION) and page.is_file() and 'id="chrono"' in page.read_text(encoding="utf-8"):
         return f"À lire en 30 secondes chrono\u00a0: {e['lien']}#30-secondes"
-    return f"La suite à lire ici\u00a0: {e['lien']}"
+    return f"{next((fr(x) for k, x in INVITATIONS.items() if k in e['lien']), 'La suite à lire ici')}\u00a0: {e['lien']}"
 
 
 def message(e: dict, reseau: str, credit: str = "", suite: str = "", carrousel: bool = False) -> str:
     """Le texte de la publication. `suite` : la liste des nouvelles de la météo, sur Instagram et Facebook (trop longue pour Threads). Le crédit des photos n'est jamais sur l'image : il ferme le texte, sur sa propre ligne."""
-    # Threads rend les adresses cliquables : on mène à la page dont on parle, pas à l'accueil (propriétaire, 1er janvier 2027). Instagram, non.
-    fin = "Lien en bio pour tout lire sur lesscenarios.fr" if reseau == "instagram" else f"{'Écouter' if 'spotify' in e['lien'] else 'Lire'}\u00a0: {e['lien']}"
+    fin = "Lien en bio pour tout lire sur lesscenarios.fr" if reseau == "instagram" else invitation(e)          # Instagram ne rend pas les adresses cliquables
     if credit:
         fin += "\n\n" + couper(f"Photos\u00a0: {credit}", 160 if reseau == "threads" else 600)
     # La météo du soir ouvre sur ses nouvelles : son titre est déjà dans le texte, on ne l'écrit pas deux fois.
@@ -109,8 +113,7 @@ def message(e: dict, reseau: str, credit: str = "", suite: str = "", carrousel: 
     if e["categorie"] == EDITION and len(corps) + len(fin) + 2 > LIMITES[reseau]:        # Threads : les trois suites se lisent sur les images
         corps = "\n\n".join(p for p in corps.split("\n\n") if not p.startswith(("Trois suites possibles", "Les trois suites possibles")))
     if carrousel and reseau == "facebook":            # une seule carte y part : le lien d'abord, sinon Facebook le cache derrière « plus »
-        lien = f"Lire\u00a0: {e['lien']}"
-        return "\n\n".join(x for x in (invitation(e), couper(corps, 4000), fin.removeprefix(lien).strip()) if x)
+        return "\n\n".join(x for x in (invitation(e, chrono=True), couper(corps, 4000), fin.removeprefix(invitation(e)).strip()) if x)
     return f"{couper(corps, LIMITES[reseau] - len(fin) - 2)}\n\n{fin}"
 
 
