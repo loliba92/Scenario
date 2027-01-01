@@ -56,9 +56,9 @@ class FluxTest(unittest.TestCase):
         self._pf = r.point_focal_de
         r.point_focal_de = lambda it: None                     # pas de réseau non plus pour le point focal
         self.addCleanup(lambda: setattr(r, "point_focal_de", self._pf))
-        self._choix = r.diff.choix_du_jour
-        r.diff.choix_du_jour = lambda donnees, nb, aujourdhui=None: list(donnees["jours"]["2026-12-12"])[:nb]
-        self.addCleanup(lambda: setattr(r.diff, "choix_du_jour", self._choix))
+        une = mock.patch.object(r.une, "la_une", lambda donnees: list(donnees["jours"]["2026-12-12"]))
+        une.start()
+        self.addCleanup(une.stop)
 
         def faux(donnees, sortie, photo=None):
             self.appels.append((donnees["title"], photo))
@@ -96,10 +96,7 @@ class FluxTest(unittest.TestCase):
         ids = [it["id"] for _, it, _ in r.generer_images(self.donnees, self.faux, etat)]
         self.assertEqual(ids, ["autre"])
 
-    def test_places_par_creneau_et_note_minimale(self):
-        self.donnees["jours"]["2026-12-12"] = [item("loto", n=1), item("a"), item("b"), item("c"), item("d")]
-        ids = [it["id"] for _, it, _ in r.generer_images(self.donnees, self.faux, {}, "soir")]
-        self.assertEqual(ids, ["a", "b", "c", "d"])                 # le Loto (note 1) est écarté, puis 4 au plus
+    def test_places_par_creneau(self):
         self.donnees["jours"]["2026-12-12"] = [item(c) for c in "abcde"]
         ids = [it["id"] for _, it, _ in r.generer_images(self.donnees, self.faux, {}, "matin")]
         self.assertEqual(ids, ["a", "b", "c", "d"])            # le matin aussi : 4
@@ -169,14 +166,13 @@ class FluxTest(unittest.TestCase):
             [f] = r.ajouter_decryptage(etat, quand, lambda _d, f, _p: f.write_bytes(b"jpg"), [d])
         self.assertEqual(etat[f.name]["reseaux"], ["facebook", "threads", "instagram"])
 
-    def test_elargit_aux_importantes_et_un_seul_sujet_par_creneau(self):
+    def test_suit_la_une_et_un_seul_sujet_par_creneau(self):
         import tempfile
         from unittest import mock
         sujets = {1: "Séisme au Japon", 2: "Beyrouth sous les bombes", 3: "Nouvelles bombes sur Beyrouth", 4: "Marché de Lyon", 5: "Accord climatique signé"}
         fiche = lambda n, note, theme="": {"id": f"f{n}", "titre": sujets[n], "note": note, "domaine": "international", "theme": theme, "medias": list("ABCDEFGH")}
-        tete, large = [fiche(1, 4)], [fiche(1, 4), fiche(2, 4, "Proche-Orient"), fiche(3, 4, "Proche-Orient"), fiche(4, 3), fiche(5, 5)]
-        with tempfile.TemporaryDirectory() as t, mock.patch.object(r, "DOSSIER", r.Path(t)), mock.patch.object(r.diff, "choix_du_jour", lambda d, nb: tete), \
-                mock.patch.object(r, "des_24h", lambda d: large), \
+        large = [fiche(5, 5), fiche(1, 4), fiche(2, 4, "Proche-Orient"), fiche(3, 4, "Proche-Orient"), fiche(4, 3)]
+        with tempfile.TemporaryDirectory() as t, mock.patch.object(r, "DOSSIER", r.Path(t)), mock.patch.object(r.une, "la_une", lambda d: large), \
                 mock.patch.object(r, "meilleure_photo", lambda it, dest: dest), mock.patch.object(r, "donnees_image", lambda it: {}), \
                 mock.patch.object(r.a, "proche", lambda *_: False):
             images = r.generer_images({"genere_le": "2026-12-24", "jours": {}}, lambda d, f, p: f.write_bytes(b"x"), {}, "midi")
@@ -294,9 +290,8 @@ class FluxTest(unittest.TestCase):
         def appel(prompt):
             lus.append(prompt)
             num = {t: int(l.split(".")[0]) for l in prompt.split("CANDIDATES")[-1].splitlines() for t in ("Royaume", "rompt", "séisme") if t in l}
-            return {"avis": [{"n": num["Royaume"], "avis": "repetition"}, {"n": num["rompt"], "avis": "nouveau"}, {"n": num["séisme"], "avis": "nouveau"}],
-                    "ordre": [num["séisme"], num["rompt"]]}
-        self.assertEqual([it["id"] for it in r.candidates(self.donnees, etat, appel)], ["seisme", "rupture"])
+            return {"avis": [{"n": num["Royaume"], "avis": "repetition"}, {"n": num["rompt"], "avis": "nouveau"}, {"n": num["séisme"], "avis": "nouveau"}]}
+        self.assertEqual([it["id"] for it in r.candidates(self.donnees, etat, appel)], ["rupture", "seisme"])
         self.assertIn("Les États-Unis mènent des frappes sur Cuba", lus[0])
 
         def panne(prompt):
@@ -311,7 +306,7 @@ class FluxTest(unittest.TestCase):
 
         def appel(prompt):
             demandes.append(prompt)
-            return {"avis": [{"n": 1, "avis": "nouveau" if len(demandes) > 1 else "repetition"}, {"n": 2, "avis": "nouveau"}], "ordre": [2, 1]}
+            return {"avis": [{"n": 1, "avis": "nouveau" if len(demandes) > 1 else "repetition"}, {"n": 2, "avis": "nouveau"}]}
         with mock.patch.dict(r.os.environ, {"OPENROUTER_API_KEY": "x"}), mock.patch.dict(r._juge, clear=True), \
                 mock.patch.object(r.a, "_appel_modele", return_value=appel):
             self.assertEqual([[it["id"] for it in r.candidates(self.donnees, {})] for _ in range(2)], [["b"], ["b"]])
@@ -737,30 +732,11 @@ if __name__ == "__main__":
 
 
 class TitresEtPrioriteTest(unittest.TestCase):
-    def test_les_notes_hautes_passent_avant_les_notes_moyennes(self):
-        donnees = {"genere_le": "2026-12-12"}
-        etat = {}
-        import actualite_diffusion as diff
-        lot = [item("a", n=4), item("b", n=5), item("c", n=5), item("d", n=3)]
-        ancien = diff.choix_du_jour
-        diff.choix_du_jour = lambda d, nb: lot
-        try:
-            ordre = [it["id"] for it in r.candidates(donnees, etat)]
-        finally:
-            diff.choix_du_jour = ancien
-        self.assertEqual(ordre, ["b", "c", "a"])          # note moyenne : reste sur le site
-
-    def test_seules_partent_les_nouvelles_incontestables(self):
-        i = lambda titre, note, medias, dom="international": {"titre": titre, "titre_fr": titre, "note": note, "domaine": dom, "medias": list("ABCDEFGHIJKLMNO")[:medias]}
-        self.assertTrue(r.incontestable(i("Le Congrès américain limite les ventes de puces", 5, 2)))
-        self.assertTrue(r.incontestable(i("Trêve commerciale entre Pékin et Washington", 4, 8)))
-        self.assertFalse(r.incontestable(i("Le roi de Malaisie ordonne aux ministres de rester", 4, 4)))
-        self.assertTrue(r.incontestable(i("La France emprunte un montant record", 4, 3)))
-        self.assertTrue(r.importante(i("Le roi de Malaisie ordonne aux ministres de rester", 4, 5)))          # Threads : cinq médias
-        self.assertFalse(r.importante(i("Le roi de Malaisie ordonne aux ministres de rester", 4, 4)))
-        self.assertFalse(r.importante(i("Une enquête anticorruption ouverte au Sénégal", 3, 15)))
-        self.assertFalse(r.incontestable(i("Une enquête anticorruption ouverte au Sénégal", 3, 15)))
-        self.assertGreater(r.parle_au_public(i("La France rouvre son consulat à Benghazi", 4, 3)), r.parle_au_public(i("Un remaniement en Malaisie", 4, 9)))
+    def test_les_reseaux_suivent_la_une_sans_ce_qui_est_parti(self):
+        from unittest import mock
+        with mock.patch.object(r.une, "la_une", return_value=[item("b", "Un séisme au Chili"), item("a", "La Poste ferme des bureaux"), item("c", "Trêve en Ukraine")]):
+            ordre = r.candidates({"genere_le": "2026-12-12"}, {"x.jpg": {"id": "a", "urls": []}})
+        self.assertEqual([(it["id"], it["rang_une"]) for it in ordre], [("b", 1), ("c", 3)])
 
     def test_un_intitule_d_emission_n_est_pas_diffuse(self):
         import actualite as a

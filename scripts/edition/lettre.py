@@ -5,7 +5,6 @@ Buttondown envoie tel quel le champ <description> du dernier article de feed.xml
 Uniquement des balises simples (img, br, strong, a), les seules dont le rendu est éprouvé dans ses emails."""
 from __future__ import annotations
 
-import datetime as dt
 import json
 import re
 import sys
@@ -29,24 +28,13 @@ def deja_envoyees(flux: str) -> tuple[set[str], list[str]]:
     return {i for i, _ in trouves}, [html.unescape(t).replace("\u00a0", " ") for _, t in trouves]
 
 
-def _premiere_date(it: dict, donnees: dict) -> str:
-    """Première apparition de la nouvelle, doublons absorbés compris : une affaire de plusieurs jours n'est plus une nouvelle."""
-    dates = [d for d in [a.date_de(it)] + [a.date_de(x) or j for j, l in donnees["jours"].items() for x in l if x.get("doublon_de") == it["id"]] if d]
-    return min(dates, default="")
-
-
 def nouvelles(donnees: dict, flux: str = "", sujet: str = "") -> list[dict]:
-    """Les principales actualités des dernières 24 heures, sans le sujet du scénario, sans répétition entre elles ni avec les dernières lettres."""
+    """Les premières nouvelles de la une, sans le sujet du scénario, sans répétition entre elles ni avec les dernières lettres."""
     import reseaux
     ids, vus = deja_envoyees(flux)
     vus = vus + ([sujet] if sujet else [])
     out = []
-    importance = lambda x: (-(x.get("note") or 0), -reseaux.parle_au_public(x))
-    tete = a.tete_du_jour(donnees, a.NB_TOP)              # celles de l'accueil d'abord : les plus fraîches
-    pris = {it["id"] for it in tete}
-    veille = (a.date_iso(donnees["genere_le"]) - dt.timedelta(days=1)).isoformat()
-    suite = [it for it in reseaux.des_24h(donnees) if it["id"] not in pris and _premiere_date(it, donnees) >= veille]
-    for it in sorted(tete, key=importance) + sorted(suite, key=importance):
+    for it in a.tete_du_jour(donnees):                    # la une, comme le site et les réseaux
         titre = it.get("titre_fr") or ""
         if (not titre or not it.get("en_clair") or (it.get("note") or 0) < NOTE_MIN or it["id"] in ids or a.hors_actualite(titre)
                 or any(reseaux.meme_affaire(titre, t) or reseaux.meme_sujet(titre, t, 2) for t in vus)):      # deux mots porteurs communs : même sujet

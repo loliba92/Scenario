@@ -38,11 +38,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import actualite as a  # noqa: E402
 import banque_photos  # noqa: E402
 import cartes_scenario  # noqa: E402
-import dates_texte  # noqa: E402
 import decryptage_publication  # noqa: E402
 import question_accueil  # noqa: E402
 import actualite_diffusion as diff  # noqa: E402
 import themes  # noqa: E402
+import une  # noqa: E402
 
 ROOT = a.ROOT
 FLUX = ROOT / "feed-reseaux.xml"
@@ -323,38 +323,6 @@ def meme_recit(titre: str, texte: str, autre: str, autre_texte: str, communs: in
                 and len(mots_sujet(f"{titre} {texte}") & mots_sujet(f"{autre} {autre_texte}")) >= communs)
 
 
-def parle_au_public(it: dict) -> int:
-    """De quoi départager deux actualités de même note (demande du propriétaire, 25 décembre 2026) : le nombre de médias, avec une avance
-    pour ce qui concerne la France."""
-    from climat_page import concerne_france
-    return len(it.get("medias") or []) + (10 if concerne_france(it) else 0)
-
-
-MEDIAS_IMPORTANTE, MEDIAS_FRANCE = 8, 3          # Instagram et Facebook : importance qui ne se discute pas
-MEDIAS_THREADS, MEDIAS_THREADS_FRANCE = 5, 2     # Threads, où le rythme est plus soutenu (demande du propriétaire, 25 décembre 2026)
-
-
-def incontestable(it: dict) -> bool:
-    """Seules partent sur Instagram et Facebook les nouvelles dont l'importance ne se discute pas (demande du propriétaire, 25 décembre 2026) :
-    majeures (note 5), ou importantes (note 4) et confirmées par la presse : huit médias, ou trois si elles concernent la France."""
-    return importante(it, MEDIAS_IMPORTANTE, MEDIAS_FRANCE)
-
-
-def importante(it: dict, medias_monde: int = MEDIAS_THREADS, medias_france: int = MEDIAS_THREADS_FRANCE) -> bool:
-    """Ce qui peut partir sur Threads : la même importance (note 4 au moins), confirmée par un peu moins de médias."""
-    from climat_page import concerne_france
-    note, medias = it.get("note") or 0, len(it.get("medias") or [])
-    return note >= 5 or note == 4 and medias >= (medias_france if concerne_france(it) else medias_monde)
-
-
-def des_24h(donnees: dict) -> list[dict]:
-    """Toutes les fiches complètes des dernières 24 heures : une nouvelle majeure peut manquer dans la tête de la page (25 décembre 2026 : la loi
-    américaine sur les puces, note 5 et dix-huit médias, n'était jamais partie)."""
-    import climat
-    return [it for it in climat.dernieres_24h(donnees) if it.get("titre_fr") and it.get("en_clair") and not it.get("doublon_de") and not a.sans_sujet(it)
-            and a.texte_relu(it)]          # titre douteux, ou jamais contrôlé avec son sous-titre : la nouvelle ne part pas (27 décembre 2026, 1er janvier 2027)
-
-
 MODELE_NOUVEAU = "deepseek/deepseek-v4-flash"      # choix du propriétaire, 29 décembre 2026 (docs/modeles-openrouter.md)
 JOURS_LUS = 5                # publications des cinq derniers jours, relues avec les candidates
 CONSIGNE_NOUVEAU = """Tu choisis les nouvelles qu'un journal français envoie sur Threads. Le lecteur a déjà lu les publications de la liste DÉJÀ PUBLIÉ.
@@ -363,35 +331,25 @@ Pour chaque nouvelle de la liste CANDIDATES, une seule question : apprend-elle �
 - "repetition" : le même événement raconté autrement, même avec un détail ou un chiffre de plus ; et toujours, dans une affaire déjà racontée : une réaction, une condamnation, un soutien, une déclaration, une menace, une justification, une manifestation, une analyse, un rappel.
 - Trop, c'est trop : une affaire (un pays en crise, un conflit, un procès) qui a déjà deux publications à la date d'aujourd'hui donne "repetition", sauf un tournant que tout le monde retiendra (une attaque, la mort d'un dirigeant, un accord signé). Dans les candidates aussi : deux au plus par affaire.
 Si plusieurs candidates racontent le même fait, une seule est "nouveau", la plus claire.
-Dans "ordre", classe les "nouveau" : d'abord l'effet sur la vie des gens et le nombre de personnes touchées, la France à égalité devant ; alterne les affaires, jamais deux de suite sur la même.
-Réponds en JSON : {"avis":[{"n":1,"avis":"nouveau"|"repetition","raison":"dix mots au plus"}],"ordre":[numéros]}"""
+Réponds en JSON : {"avis":[{"n":1,"avis":"nouveau"|"repetition","raison":"dix mots au plus"}]}"""
 
 
-def importantes(donnees: dict, etat: dict) -> list[dict]:
-    """Les nouvelles assez importantes dont ni la fiche ni les articles ne sont déjà partis, de la plus à la moins importante."""
+def restantes(donnees: dict, etat: dict) -> list[dict]:
+    """Les nouvelles de la une (une.py) dont ni la fiche ni les articles ne sont déjà partis, dans son ordre : les réseaux disent la même chose que le site."""
     principale = fiche_principale(donnees)
     ids = {i for e in etat.values() for i in (e["id"], principale.get(e["id"], e["id"]))}      # une fiche regroupée depuis compte aussi
     urls = set().union(*(set(e.get("urls") or ()) for e in etat.values())) if etat else set()
-    tete = diff.choix_du_jour(donnees, a.NB_TOP)
-    vues = {it["id"] for it in tete}
-    out = [it for it in tete + [x for x in des_24h(donnees) if x["id"] not in vues]
-           if it["id"] not in ids and not urls_de(it) & urls and importante(it) and not a.hors_actualite(it.get("titre_fr") or it["titre"])]
-    for it in list(out):                    # une date fausse ne part jamais : la nouvelle attend d'être réécrite (31 décembre 2026)
-        faux = dates_texte.defauts(f'{it.get("titre_fr") or it["titre"]}. {it.get("en_clair") or ""}')
-        if faux:
-            print(f"::warning::Réseaux : retenue, {faux[0]}")
-            out.remove(it)
-    return sorted(out, key=lambda x: (-(x.get("note") or 0), -parle_au_public(x)))     # les notes 4 et 5 d'abord ; à note égale, ce qui parle le plus au public français
+    return [{**it, "rang_une": n} for n, it in enumerate(une.la_une(donnees), 1) if it["id"] not in ids and not urls_de(it) & urls]
 
 
 _juge: dict = {}          # le choix du passage : {"passage", "ids" jugés, "ordre" retenu}
 
 
 def candidates(donnees: dict, etat: dict, appel=None) -> list[dict]:
-    """Les actualités à envoyer, dans l'ordre. Une seule règle (propriétaire, 29 décembre 2026) : la nouvelle apprend-elle un fait nouveau par rapport
+    """Les actualités à envoyer, dans l'ordre de la une. Une seule règle (propriétaire, 29 décembre 2026) : la nouvelle apprend-elle un fait nouveau par rapport
     à ce que nous avons publié ? Le modèle lit les textes ; comparer des mots bloquait de vraies nouvelles et demandait sans cesse une exception.
     S'il ne répond pas, la comparaison de mots sert de secours : les réseaux ne s'arrêtent pas."""
-    liste = importantes(donnees, etat)
+    liste = restantes(donnees, etat)
     if appel is None and os.environ.get("OPENROUTER_API_KEY"):
         # La question n'est posée qu'une fois par passage : posée deux fois, la seconde réponse a laissé passer une répétition (29 décembre 2026).
         par_id = {it["id"]: it for it in liste}
@@ -418,9 +376,7 @@ def faits_nouveaux(liste: list[dict], donnees: dict, etat: dict, appel) -> list[
     avis = {x["n"]: x for x in rep["avis"] if isinstance(x.get("n"), int) and 1 <= x["n"] <= len(liste)}
     if len(avis) < len(liste) / 2:
         raise ValueError("réponse incomplète")
-    nouvelles = [n for n, x in avis.items() if x.get("avis") == "nouveau"]
-    ordre = [n for n in dict.fromkeys(rep.get("ordre") or []) if n in nouvelles]
-    ordre += [n for n in sorted(nouvelles) if n not in ordre]
+    ordre = sorted(n for n, x in avis.items() if x.get("avis") == "nouveau")
     for n, x in sorted(avis.items()):
         print(f"[reseaux] {'fait nouveau' if n in ordre else 'répétition'} : {(liste[n - 1].get('titre_fr') or liste[n - 1]['titre'])[:90]} ({x.get('raison', '')})")
     return [liste[n - 1] for n in ordre]
@@ -449,7 +405,7 @@ def places(etat: dict, jour: str, creneau: str) -> int:
 
 
 def retenues(donnees: dict, etat: dict, jour: str, creneau: str) -> list[dict]:
-    """Les actualités à ajouter à ce créneau (avant contrôle de la photo) : les plus importantes, au plus `places`."""
+    """Les actualités à ajouter à ce créneau (avant contrôle de la photo) : dans l'ordre de la une, au plus `places`."""
     return candidates(donnees, etat)[:max(places(etat, jour, creneau), 0)]
 
 
@@ -990,7 +946,7 @@ def fiche_de(it: dict) -> dict:
     from climat_page import concerne_france
     titre = it.get("titre_fr") or it["titre"]
     return {"titre": titre, "texte": sans_redite(titre, it.get("en_clair") or ""),
-            "phare": incontestable(it), "france": concerne_france(it), "poids": [it.get("note") or 0, parle_au_public(it)],      # Instagram et Facebook (envoi_buffer.py)
+            "france": concerne_france(it), "rang_une": it.get("rang_une"),      # Instagram et Facebook (envoi_buffer.py)
             "categorie": a.DOMAINES.get(it.get("domaine"), ""), "sujet": etiquette_de(it), "lien": a.URL + "#n-" + it["id"],
             "urls": sorted(urls_de(it)), "credit": it.get("image_source") or ""}
 

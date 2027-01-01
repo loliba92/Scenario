@@ -2535,6 +2535,7 @@ def tri_jour(items: list[dict]) -> list[dict]:
     return sorted(tri_chrono(items), key=lambda x: (-(x.get("note") or 0), x.get("couverture", {}).get("etat") in ("non", "ancien")))
 
 
+NB_UNE = 12                      # nouvelles de la une (une.py)
 NB_TOP = 9                       # « Les 9 du jour » et « Les 9 de la semaine » : une grande carte puis 4 rangées de 2 (l'accueil en montre 3)
 MIN_JOUR = 5                     # moins d'actualités ce jour-là : le bloc du jour est complété avec celles d'hier
 JOURS_SEMAINE = 7                # fenêtre glissante : aujourd'hui et les 6 jours précédents
@@ -2606,8 +2607,6 @@ def _ages(donnees: dict) -> dict[str, int]:
 
 MAX_SUIVIS = 2            # affaires déjà montrées un jour précédent admises dans « Les 9 du jour »
 MIN_MEDIAS_SUIVI = 5      # …et seulement si elles sont reprises par au moins 5 médias, ou notées 4 et plus par la veille
-NOTE_TETE = 2             # en dessous, une nouvelle du jour ne passe pas devant une nouvelle importante de la nuit
-NOTE_SUIVI_ACCUEIL = 5    # sur l'accueil, une suite n'entre qu'avec la note maximale
 
 
 def _rangs_suite(donnees: dict) -> dict[str, int]:
@@ -2778,10 +2777,10 @@ def _noms(it: dict) -> tuple[set[str], set[str]]:
     return {debut(m) for m in mots if m[0].isupper()} - NOMS_COURANTS, {debut(m) for m in mots}
 
 
-def _affaire_complete(it: dict, tete: list[dict]) -> bool:
-    """La tête compte déjà deux cartes sur la même affaire que celle-ci."""
+def _affaire_complete(it: dict, tete: list[dict], maxi: int = MEME_AFFAIRE_MAX) -> bool:
+    """La tête compte déjà `maxi` cartes (deux) sur la même affaire que celle-ci."""
     noms, mots = _noms(it)
-    return any(sum(n in _noms(x)[1] for x in tete) >= MEME_AFFAIRE_MAX for n in noms | mots & set().union(*(_noms(x)[0] for x in tete)))
+    return any(sum(n in _noms(x)[1] for x in tete) >= maxi for n in noms | mots & set().union(*(_noms(x)[0] for x in tete)))
 
 
 def varier_fil(liste: list[dict], accueil: frozenset | set = frozenset()) -> list[dict]:
@@ -2824,19 +2823,12 @@ def varier(ordre: list[dict], jour: str | None) -> list[dict]:
     return sorted(suite[:PLACE_FRANCE], key=lambda it: rang[id(it)]) + suite[PLACE_FRANCE:]
 
 
-def tete_du_jour(donnees: dict, nb: int = NB_TOP) -> list[dict]:
-    """Les `nb` premières actualités du jour, dans l'ordre où TOUS les écrans les montrent : accueil, fil, « On rembobine », réseaux.
-    Les nouvelles du jour passent avant celles d'hier (demande du propriétaire, 26 décembre 2026 : un veto de Trump annoncé l'avant-veille tenait la
-    3e place) : d'abord celles parues aujourd'hui, puis celles de la nuit ou de la veille au soir que le site montre pour la première fois, et
-    seulement ensuite, s'il manque des cartes, les affaires déjà montrées un autre jour. Sans article ni édition, pas de carte."""
-    rangs, ages, jour = _rangs_suite(donnees), _ages(donnees), donnees.get("genere_le")
-    base = les_du_jour(donnees, max(nb, NB_TOP))[0]
-    if not base:
-        return []
-    neuves = _classees([it for it in _eligibles(donnees) if not est_suite(it, rangs) and ages.get(it["id"], 0) == 0], jour, ages)
-    du_jour = [it for it in neuves if date_de(it) == jour and (it.get("une") or (it.get("note") or 0) >= NOTE_TETE)]
-    suites = [it for it in base if not est_suite(it, rangs) or (it.get("note") or 0) >= NOTE_SUIVI_ACCUEIL]
-    ordre = list({it["id"]: it for it in du_jour + neuves + suites if it.get("liens") or edition_de(it)}.values())
+def tete_du_jour(donnees: dict, nb: int = NB_UNE) -> list[dict]:
+    """Les premières nouvelles de TOUS les écrans : la une (une.py), la même pour l'accueil, L'actualité, « On rembobine », les réseaux, le Reel et la lettre
+    (1er janvier 2027). S'il manque des cartes, les plus importantes du jour la complètent."""
+    import une
+    ordre = list({it["id"]: it for it in une.la_une(donnees) + les_du_jour(donnees)[0] if it.get("liens") or edition_de(it)}.values())
+    jour = donnees.get("genere_le")
     return varier(place_france(sans_repetition(ordre), jour), jour)[:nb]
 
 
@@ -3144,7 +3136,7 @@ def points_de(it: dict) -> str:
     return f'<ul class="fl-points">{lignes}</ul>' if lignes else ""
 
 
-def carte_fil(it: dict, aujourdhui: dt.date, grande: bool = False) -> str:
+def carte_fil(it: dict, aujourdhui: dt.date, grande: bool = False, haut: bool = False) -> str:
     """Une carte du fil : photo, titre, média. Elle se déplie : résumé, scénario lié, article à lire. Sans résumé, elle mène
     à l'article ; sans article, à l'édition de Scénario qui a traité le sujet ; sinon pas de carte."""
     vus, uniques = set(), []
@@ -3160,13 +3152,14 @@ def carte_fil(it: dict, aujourdhui: dt.date, grande: bool = False) -> str:
     titre, source, c = it.get("titre_fr") or it["titre"], l.get("source") or "le site du média", verdict(it, aujourdhui)
     theme = f' data-theme="{themes.slug(it["theme"])}"' if it.get("theme") else ""
     autres = len(uniques) - 1
+    hier = " · Hier" if haut and date_de(it) == (aujourdhui - dt.timedelta(days=1)).isoformat() else ""      # en tête de la page, mais parue la veille
     fig = photo(it, c, alt=titre)
     # Sans photo, le titre reste seul ; une photo qui ne se charge pas disparaît avec sa légende.
     fig = "" if "<img" not in fig else re.sub(r'onerror="[^"]*"', 'onerror="this.parentNode.remove()"', re.sub(r'<span class="nw-repli".*?</span>', "", fig, flags=re.S))
     deplie = bool(it.get("en_clair")) and not l.get("interne")
     ligne = (f'<p class="fl-src"><b>{e(source)}</b>' + (f'<span class="fl-plus"> et {autres}\u00a0autre{"s" if autres > 1 else ""}</span>' if autres else ""))
-    texte = lambda fin: f'{fig}<div class="fl-txt"><p class="fl-tag">{e(nom_domaine(it))}</p><h3 class="fl-t">{typo(guillemets(titre))}</h3>{ligne}{fin}</p></div>'
-    tete = (f'<article class="fl{" fl-grande" if grande else ""}" id="n-{e(it["id"])}" data-date="{e(date_de(it))}"{theme} '
+    texte = lambda fin: f'{fig}<div class="fl-txt"><p class="fl-tag">{e(nom_domaine(it))}{hier}</p><h3 class="fl-t">{typo(guillemets(titre))}</h3>{ligne}{fin}</p></div>'
+    tete = (f'<article class="fl{" fl-grande" if grande else ""}" id="n-{e(it["id"])}" data-date="{e(date_de(it))}"{theme}{" data-haut" if haut else ""} '
             f'data-rub="{"france" if zone_de(it) == "france" else "monde"} {e(it["domaine"])}">')
     if l.get("interne"):
         return f'{tete}<a class="fl-a" href="{e(l["url"])}" aria-label="{e(titre)}, l’édition de Scénario">{texte("")}</a></article>'
@@ -3231,12 +3224,16 @@ def rendre_fil(donnees: dict, histo_climat: dict | None = None) -> str:
     aujourdhui = date_iso(donnees["genere_le"])
     histo = histo_climat if histo_climat is not None else climat.charger()
     par_jour: dict[str, list[dict]] = {}
-    for it in semaine_affichee(donnees)[0]:            # même ordre que l'accueil et « On rembobine »
-        par_jour.setdefault(date_de(it) or donnees["genere_le"], []).append(it)
+    ordre, tete, _ = semaine_affichee(donnees)         # même ordre que l'accueil et « On rembobine »
+    import une                                         # en haut, sans rien ouvrir, même datées d'hier : la une, puis ce que les réseaux ont reçu aujourd'hui
+    envoyees, jour_meme = une.envoyees(donnees), donnees["genere_le"]
+    haut = {it["id"] for it in ordre if it["id"] in tete | envoyees or it.get("choisie") and date_de(it) == jour_meme}
+    for it in sorted(ordre, key=lambda it: 0 if it["id"] in tete or it.get("choisie") else 1 if it["id"] in envoyees else 2):
+        par_jour.setdefault(jour_meme if it["id"] in haut else date_de(it) or jour_meme, []).append(it)
     h, toutes = [], [dict(it, date=date_de(it) or j) for j, l in donnees["jours"].items() for it in l]
     import build_html
     for jour in sorted(par_jour, reverse=True):
-        cartes = [c for c in (carte_fil(it, aujourdhui, grande=(k == 0)) for k, it in enumerate(par_jour[jour])) if c]
+        cartes = [c for c in (carte_fil(it, aujourdhui, grande=(k == 0), haut=it["id"] in haut) for k, it in enumerate(par_jour[jour])) if c]
         if cartes:
             for d in (d for d in decryptage_publication.index() if d["jour"] == jour):      # à sa place, selon son importance
                 rang = decryptage_publication.place(d, par_jour[jour], toutes)                # au plus tard après les cinq premières : jamais replié
@@ -3310,17 +3307,18 @@ JS_FIL = """<script>
     }
     j.p = document.createElement('button'); j.p.type = 'button'; j.p.className = 'fl-suite';
     j.p.addEventListener('click', function () {
-      var v = visibles(j)[PAS]; j.tout = true; rendre();
+      var v = visibles(j)[pas(visibles(j))]; j.tout = true; rendre();
       var f = v && v.querySelector('summary,a'); if (f) f.focus({ preventScroll: true });
     });
     s.appendChild(j.p);
     return j;
   });
+  function pas(v) { return Math.max(PAS, v.filter(function (c) { return c.hasAttribute('data-haut'); }).length); }      // la une et les nouvelles envoyées sur les réseaux restent visibles
   function garde(c) { return (!rub || (' ' + (c.getAttribute('data-rub') || '') + ' ').indexOf(' ' + rub + ' ') >= 0) && (!th || c.getAttribute('data-theme') === th); }
   function visibles(j) { return j.cartes.filter(garde); }
   function rendre() {
     jours.forEach(function (j) {
-      var v = visibles(j), n = !j.ouvert ? 0 : j.tout ? v.length : v.length <= PAS + 2 ? v.length : PAS;
+      var v = visibles(j), p = pas(v), n = !j.ouvert ? 0 : j.tout || v.length <= p + 2 ? v.length : p;
       j.cartes.forEach(function (c) { var i = v.indexOf(c); c.hidden = i < 0 || i >= n; });
       j.s.hidden = !v.length;
       j.p.hidden = !j.ouvert || n >= v.length;
@@ -3341,7 +3339,7 @@ JS_FIL = """<script>
     ids.forEach(function (id) {
       var c = document.getElementById(id); if (!c) return;
       var j = jours.filter(function (x) { return x.cartes.indexOf(c) >= 0; })[0];
-      if (j) { j.ouvert = true; if (visibles(j).indexOf(c) >= PAS) j.tout = true; }
+      if (j) { j.ouvert = true; if (visibles(j).indexOf(c) >= pas(visibles(j))) j.tout = true; }
       if (detail(id)) detail(id).open = true;
     });
     rendre();
@@ -3420,7 +3418,7 @@ def export_plat(donnees: dict) -> list[dict]:
 def json_ld(donnees: dict) -> str:
     """Liste des actualités les plus importantes (ordre de la page), chacune avec son ancre sur la page : le lecteur arrive sur la carte."""
     items = []
-    for n, it in enumerate(les_du_jour(donnees)[0], 1):
+    for n, it in enumerate(tete_du_jour(donnees), 1):
         items.append({"@type": "ListItem", "position": n, "name": it.get("titre_fr") or it["titre"], "url": f"{URL}#n-{it['id']}"})
     page = {"@type": "CollectionPage", "name": "L'actualité — Scénario", "url": URL, "inLanguage": "fr",
             "dateModified": donnees["genere_le"],
@@ -4344,6 +4342,9 @@ def main(argv=None) -> int:
     etape_sans_bloquer("Contrôle fixe", controle_fixe, donnees)
     rattacher_scenarios(donnees)
     toujours_un_resume(donnees)
+    if not args.dry_run and not args.sans_modele:
+        import une                           # la une, avant tout ce qui s'en sert : météo, pages, réseaux, Reel
+        etape_sans_bloquer("La une", une.choisir, donnees)
     if not args.dry_run:
         for it in (it for liste in donnees["jours"].values() for it in liste):
             if it.get("titre_fr"):
