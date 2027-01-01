@@ -53,6 +53,9 @@ def controler(accueil: str, fil: str, climat: str) -> list[str]:
     for page, h in (("Accueil", accueil), ("Climat", climat)):
         perdus = {x for x in re.findall(r'href="actualite\.html#(n-[^"]+)"', h) if x not in ancres}
         ecarts += [f"{page} : lien vers une actualité absente du fil ({x[:60]})" for x in sorted(perdus)]
+    # Nos décryptages : proposés sur l'accueil, ils le sont aussi dans L'actualité (1er janvier 2027 : le propriétaire cliquait sans y arriver).
+    decryptages = lambda h: set(re.findall(r'href="(decryptages/[^"#]+)', h))
+    ecarts += [f"L'actualité : il manque le lien vers notre décryptage proposé sur l'accueil ({x[12:72]})" for x in sorted(decryptages(bloc.group(1) if bloc else "") - decryptages(fil))]
     tete = [u.partition("#n-")[2] for u, _ in cartes if "#n-" in u]          # une carte peut mener à notre décryptage : hors comparaison
     # 2. Le fil commence par les actualités de l'accueil, dans le même ordre.
     ids_fil = re.findall(r'<article class="fl(?! fl-maison)[^>]*\bid="n-([^"]+)"', fil)
@@ -110,7 +113,9 @@ def controler(accueil: str, fil: str, climat: str) -> list[str]:
 
 
 def des_fichiers(racine: Path = ROOT) -> list[str]:
-    return controler(*((racine / f).read_text(encoding="utf-8") for f in ("index.html", "actualite.html", "climat.html")))
+    accueil, fil, climat = ((racine / f).read_text(encoding="utf-8") for f in ("index.html", "actualite.html", "climat.html"))
+    morts = {x for x in re.findall(r'href="((?:decryptages|archives|dossiers)/[^"#?]+\.html)', accueil + fil) if not (racine / x).exists()}
+    return controler(accueil, fil, climat) + [f"Lien vers une page qui n'existe pas ({x})" for x in sorted(morts)]
 
 
 if __name__ == "__main__":
