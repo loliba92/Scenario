@@ -1422,6 +1422,21 @@ class DoublonsTest(unittest.TestCase):
         self.assertFalse(a.est_suite(y, a._rangs_suite({"jours": {"2026-12-25": [x], "2026-12-26": [y]}})))      # elle garde sa place de nouveauté
         self.assertEqual((a.retirer_depassees(d, reponse, lambda *_: None), len(appels)), (0, 1))      # rien de nouveau : pas de second appel payant
 
+    def test_une_annonce_dont_l_evenement_est_passe_ne_part_plus(self):
+        import une
+        f = lambda i, titre, quand: {"id": i, "titre": titre, "titre_fr": titre, "en_clair": "Il doit défendre son bilan.", "note": 4, "date": quand[:10], "recent": quand, "texte_du": quand,
+                                     "medias": ["A", "B"], "liens": [{"source": "A", "titre": titre, "url": f"https://a.fr/{i}"}]}
+        for recente in ("bilan", ""):
+            x, y = f("avant", "Macron présente ses derniers vœux", "2026-12-31T10:00:00+00:00"), f("bilan", "Vœux : Macron admet n'avoir pas tout réussi", "2026-12-31T20:10:00+00:00")
+            d = {"genere_le": "2027-01-01", "jours": {"2026-12-31": [x, y]}}
+            for it in (x, y):
+                it["titre_relu"] = a.marque_titre(it)
+            rep = lambda p: {"depassees": [{"ancienne": "avant", "recente": recente}]}
+            a.retirer_depassees(d, rep, lambda *_: None, dt.datetime(2026, 12, 31, 18, 0, tzinfo=a.decryptage_publication.PARIS)) if not recente else None
+            self.assertNotIn("annonce_passee", x)                                   # le jour même : l'événement est peut-être encore à venir
+            a.retirer_depassees(d, rep, lambda *_: None, dt.datetime(2027, 1, 1, 7, 0, tzinfo=a.decryptage_publication.PARIS))
+            self.assertEqual([it["id"] for it in une.eligibles(d)], ["bilan"])
+
     def test_la_photo_suit_le_titre(self):
         gardee = {"id": "photo-pape", "titre_fr": "Le pape prie", "image": "https://a.fr/pape.jpg", "recent": "2026-12-25T10:00:00+00:00"}
         neuf = {"id": "n", "titre_fr": "La trêve tient", "en_clair": "Elle tient.", "image": "https://b.fr/front.jpg", "image_source": "B", "recent": "2026-12-26T02:00:00+00:00"}

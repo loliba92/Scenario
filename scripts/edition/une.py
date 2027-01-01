@@ -38,7 +38,7 @@ def parle_au_public(it: dict) -> int:
 def eligibles(donnees: dict) -> list[dict]:
     """Les nouvelles assez importantes des deux derniers jours, au texte relu et à la date juste, les mieux notées d'abord."""
     liste = [it for it in climat.dernieres_24h(donnees, HEURES) if (it.get("note") or 0) >= NOTE_MIN and len(it.get("medias") or []) >= MEDIAS_MIN and it.get("liens")
-             and it.get("titre_fr") and it.get("en_clair") and a.texte_relu(it) and not a.sans_sujet(it) and not a.hors_actualite(it["titre_fr"])
+             and it.get("titre_fr") and it.get("en_clair") and a.texte_relu(it) and it.get("annonce_passee") != a.marque_titre(it) and not a.sans_sujet(it) and not a.hors_actualite(it["titre_fr"])
              and not dates_texte.defauts(f'{it["titre_fr"]}. {it["en_clair"]}')]
     return sorted(liste, key=lambda it: (-it["note"], -parle_au_public(it)))
 
