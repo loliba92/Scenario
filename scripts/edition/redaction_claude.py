@@ -29,16 +29,21 @@ MODELE_REDACTION = "sonnet"     # rédaction de l'édition et des décryptages ;
 _ferme = [False]                      # après un refus ou une panne, le reste du passage va directement au secours
 
 
+def refus(part) -> str:
+    """Vide si Claude peut servir ; sinon la limite atteinte, jamais le chiffre : le journal est public."""
+    ok, motif = dossier.peut_relire(*part, dt.datetime.now(dossier.PARIS))
+    return "" if ok else ("part du forfait illisible" if "illisible" in motif else
+                          "forfait à préserver (limite des cinq heures)" if "cinq heures" in motif else "forfait à préserver (limite de la semaine)")
+
+
 def ecrire(prompt: str, limite: str = LIMITE_EDITION, quoi: str = "Édition", modele: str = MODELE_REDACTION):
     """(texte de la réponse, usage), ou None s'il faut passer par OpenRouter. Ne lève jamais, sauf en essai (SANS_SECOURS)."""
     if _ferme[0] or not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN", "").strip():
         return None
     try:
         part = rc.fenetres(rc.claude("Réponds seulement : OK", rc.MODELE_SONDE, "--tools", "", delai=120))
-        ok, motif = dossier.peut_relire(*part, dt.datetime.now(dossier.PARIS))
-        if not ok:      # la limite atteinte, jamais le chiffre : le journal est public
-            raise RuntimeError("part du forfait illisible" if "illisible" in motif else
-                               "forfait à préserver (limite des cinq heures)" if "cinq heures" in motif else "forfait à préserver (limite de la semaine)")
+        if motif := refus(part):
+            raise RuntimeError(motif)
         fin = next(e for e in reversed(rc.claude(prompt + FRANCAIS.replace("{limite}", limite), modele, "--tools", "")) if e.get("type") == "result")
         texte = str(fin.get("result") or "")
         if not texte.strip():
@@ -76,8 +81,8 @@ def pour_titres(secours, journal=print, quoi: str = "titres"):
             try:
                 if etat["part"] is None:
                     etat["part"] = rc.fenetres(rc.claude("Réponds seulement : OK", rc.MODELE_SONDE, "--tools", "", delai=60))
-                if not dossier.peut_relire(*etat["part"], dt.datetime.now(dossier.PARIS))[0]:      # jamais le chiffre : le journal est public
-                    fermer("forfait à préserver")
+                if motif := refus(etat["part"]):
+                    fermer(motif)
                     return secours(prompt)
                 evenements = rc.claude(prompt, MODELE_TITRES, "--tools", "", "--system-prompt", "Tu réponds uniquement par l'objet JSON demandé.", delai=180)
                 etat["part"] = tuple(neuf if neuf is not None else ancien for neuf, ancien in zip(rc.fenetres(evenements), etat["part"]))
