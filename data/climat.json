@@ -945,17 +945,17 @@
    "variation": 5
   },
   "2026-12-30": {
-   "score": 35,
+   "score": 36,
    "etiquette": "Inquiétant",
-   "nb": 67,
+   "nb": 63,
    "cote": "off",
    "facteurs": [
     {
-     "id": "trump-cites-cuba-s-weapons-development-in-defending-u-s-stri",
-     "titre": "Trump justifie ses frappes sur Cuba, La Havane nie posséder ces armes",
+     "id": "trump-calls-u-s-military-strikes-on-cuba-a-complete-success",
+     "titre": "Frappes sur Cuba : Trump notifie le Congrès d'une attaque limitée",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 4
+     "part": 6
     },
     {
      "id": "guerre-en-ukraine-au-moins-quatre-morts-dans-une-frappe-russ",
@@ -974,9 +974,9 @@
    ],
    "cotes": {
     "off": [
-     "Trump justifie ses frappes sur Cuba, La Havane nie posséder ces armes",
+     "Frappes sur Cuba : Trump notifie le Congrès d'une attaque limitée",
      "Une frappe russe à Barvinkove fait au moins quatre morts",
-     "Après ses frappes, Trump met Cuba en garde contre toute riposte"
+     "Cuba frappée, la Corée du Nord promet encore plus d'armes nucléaires"
     ],
     "on": [
      "1 400 prisonniers russes et ukrainiens doivent être échangés",
@@ -985,36 +985,36 @@
     ]
    },
    "sur": 10,
-   "inquietent": 47,
+   "inquietent": 43,
    "rassurent": 7,
    "temps": [
-    17,
-    30,
+    14,
+    29,
     13,
     7,
     0
    ],
-   "variation": 0
+   "variation": 1
   },
   "2026-12-31": {
-   "score": 32,
+   "score": 36,
    "etiquette": "Inquiétant",
-   "nb": 78,
+   "nb": 71,
    "cote": "off",
    "facteurs": [
     {
      "id": "debut-de-la-treve-du-nouvel-an-entre-l-ukraine-et-la-russie-",
-     "titre": "Un adolescent tué par un drone russe à Kharkiv pendant la trêve",
+     "titre": "Ukraine et Russie entament une trêve de 48 heures pour le Nouvel An",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 6
     },
     {
-     "id": "frappes-meurtrieres-entre-l-ukraine-et-la-russie-a-quelques-",
-     "titre": "Dix morts en Russie dans une frappe ukrainienne avant la trêve",
+     "id": "avalanche-dans-le-cachemire-au-moins-65-personnes-sont-morte",
+     "titre": "Au moins 65 morts dans une avalanche au Cachemire",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 4
+     "part": 5
     },
     {
      "id": "snapchat-will-add-a-90-minute-time-limit-for-teens-as-part-o",
@@ -1026,79 +1026,79 @@
    ],
    "cotes": {
     "off": [
-     "Un adolescent tué par un drone russe à Kharkiv pendant la trêve",
-     "Dix morts en Russie dans une frappe ukrainienne avant la trêve",
-     "Au moins 65 morts dans une avalanche au Cachemire"
+     "Ukraine et Russie entament une trêve de 48 heures pour le Nouvel An",
+     "Au moins 65 morts dans une avalanche au Cachemire",
+     "Dix morts en Russie dans une frappe ukrainienne avant la trêve"
     ],
     "on": [
      "Snapchat limitera l'accès des ados à 90 minutes par jour",
      "Forêts : l'UE interdit d'importer café et cacao issus du déboisement",
-     "Cuba : le renseignement américain n'a pas trouvé de missiles"
+     "Actions Hermès : l'héritier Nicolas Puech et LVMH arrêtent les procès"
     ]
    },
    "sur": 10,
-   "inquietent": 50,
+   "inquietent": 43,
    "rassurent": 12,
    "temps": [
-    14,
-    36,
+    10,
+    33,
     16,
     12,
     0
    ],
-   "variation": -3
+   "variation": 0
   },
   "2027-01-01": {
-   "score": 37,
+   "score": 36,
    "etiquette": "Inquiétant",
-   "nb": 87,
+   "nb": 75,
    "cote": "off",
    "facteurs": [
     {
-     "id": "le-president-americain-donald-trump-envisagerait-une-nouvell",
-     "titre": "L'Iran se dit prêt à la guerre face aux projets de frappes de Trump",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 4
-    },
-    {
-     "id": "donald-trump-impose-15-de-droits-de-douane-sur-le-cuivre-a-p",
-     "titre": "Trump taxe le cuivre raffiné importé à 15 % dès le 1er janvier",
+     "id": "incendie-de-crans-montana-vous-avez-droit-a-la-justice-assur",
+     "titre": "Incendie en Suisse : le président promet justice aux familles",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 3
     },
     {
-     "id": "world-welcomes-2027-with-fireworks-and-hopes-for-peace",
-     "titre": "Le monde accueille 2027 avec des feux d'artifice et l'espoir de paix",
+     "id": "donald-trump-impose-15-de-droits-de-douane-sur-le-cuivre-a-p",
+     "titre": "Trump taxe le cuivre importé à 15 % dès le 1er janvier",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 4
+    },
+    {
+     "id": "le-president-americain-donald-trump-envisagerait-une-nouvell",
+     "titre": "Trump écarte des frappes imminentes contre l'Iran",
      "sens": "on",
      "facteur": "avis du modèle",
-     "part": 2
+     "part": 5
     }
    ],
    "cotes": {
     "off": [
-     "L'Iran se dit prêt à la guerre face aux projets de frappes de Trump",
-     "Trump taxe le cuivre raffiné importé à 15 % dès le 1er janvier",
-     "Au moins 65 morts dans une avalanche au Cachemire"
+     "Incendie en Suisse : le président promet justice aux familles",
+     "Trump taxe le cuivre importé à 15 % dès le 1er janvier",
+     "Un car de touristes se tue en Turquie : 23 morts et 25 blessés"
     ],
     "on": [
-     "Le monde accueille 2027 avec des feux d'artifice et l'espoir de paix",
-     "Californie : les réseaux sociaux bridés pour les moins de 16 ans",
-     "Cuba : le renseignement américain n'a pas trouvé de missiles"
+     "Trump écarte des frappes imminentes contre l'Iran",
+     "Le monde accueille 2027 avec des feux d'artifice",
+     "Cuba se dit prêt à discuter avec les États-Unis"
     ]
    },
    "sur": 10,
-   "inquietent": 47,
-   "rassurent": 13,
+   "inquietent": 42,
+   "rassurent": 9,
    "temps": [
-    14,
-    33,
-    27,
     13,
+    29,
+    24,
+    9,
     0
    ],
-   "variation": 5
+   "variation": 0
   }
  }
 }
