@@ -38,6 +38,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 import coherence
+import openrouter
 import pronostic
 import build_html
 import pedagogie
@@ -691,13 +692,13 @@ def call_openrouter(prompt, model, api_key, temperature=0.45, max_tokens=12000, 
         "Content-Type": "application/json",
     })
 
-    last_err = None
+    last_err, appelant = None, openrouter.service()
     for attempt in range(2):  # 1 essai + 1 retry réseau court, jamais plus (voir MAX_RETRIES pour le retry de validation, distinct)
         result_box = {}
 
         def worker():
             try:
-                with urllib.request.urlopen(req, timeout=timeout) as resp:
+                with openrouter.ouvrir(req, timeout, appelant) as resp:
                     result_box["data"] = json.loads(resp.read())
             except Exception as e:  # noqa: BLE001 — capturé puis re-levé dans le thread appelant
                 result_box["error"] = e

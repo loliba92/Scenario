@@ -56,6 +56,7 @@ from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "edition"))
 import build_html  # noqa: E402
+import openrouter  # noqa: E402
 import page_journal  # noqa: E402
 import pedagogie  # noqa: E402
 
@@ -333,7 +334,7 @@ def call_openrouter_json(prompt, model, api_key, timeout=90):
     req = urllib.request.Request(OPENROUTER_URL, method="POST", data=body, headers={
         "Authorization": f"Bearer {api_key}", "Content-Type": "application/json",
     })
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
+    with openrouter.ouvrir(req, timeout) as resp:
         data = json.loads(resp.read())
     if "choices" not in data:
         raise HebdoError(f"réponse OpenRouter sans 'choices' : {data}")

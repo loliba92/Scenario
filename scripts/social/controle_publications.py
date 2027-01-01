@@ -207,7 +207,9 @@ def regarder(chemin: Path, titres: list[str], cle: str) -> list[dict] | None:
     try:
         r = urllib.request.Request("https://openrouter.ai/api/v1/chat/completions", data=json.dumps(corps).encode(),
                                    headers={"Content-Type": "application/json", "Authorization": f"Bearer {cle}"})
-        with urllib.request.urlopen(r, timeout=60) as f:
+        sys.path.insert(0, str(ROOT / "scripts" / "edition"))
+        import openrouter
+        with openrouter.ouvrir(r) as f:
             rep = json.load(f)
         print(f"[openrouter] appel — modèle {MODELE} · coût ≈ {(rep.get('usage') or {}).get('cost', '?')} $")
         return [d for d in json.loads(rep["choices"][0]["message"]["content"])["defauts"] if d.get("type") in ("logo", "hors_sujet", "texte", "choquante", "vide")]

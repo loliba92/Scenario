@@ -23,6 +23,8 @@ import sys
 import urllib.request
 from pathlib import Path
 
+import openrouter
+
 ROOT = Path(__file__).resolve().parents[2]
 CACHE = ROOT / "data" / "points-focaux.json"
 MODELE = os.environ.get("OPENROUTER_MODEL_FOCAL", "google/gemini-3.7-flash")
@@ -189,7 +191,7 @@ def _interroger(chemin, consigne: str, cle: str | None) -> dict | None:
                      {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()}}]}]}
         req = urllib.request.Request(URL_API, data=json.dumps(corps).encode(),
                                      headers={"Content-Type": "application/json", "Authorization": f"Bearer {cle}"})
-        with urllib.request.urlopen(req, timeout=60) as r:
+        with openrouter.ouvrir(req) as r:
             rep = json.load(r)
         noter_cout(rep)
         res = json.loads(rep["choices"][0]["message"]["content"])
@@ -236,7 +238,7 @@ def demander_au_modele(im, cle: str) -> tuple[int, int] | None:
                  {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()}}]}]}
     req = urllib.request.Request(URL_API, data=json.dumps(corps).encode(),
                                  headers={"Content-Type": "application/json", "Authorization": f"Bearer {cle}"})
-    with urllib.request.urlopen(req, timeout=60) as r:
+    with openrouter.ouvrir(req) as r:
         rep = json.load(r)
     noter_cout(rep)
     res = json.loads(rep["choices"][0]["message"]["content"])

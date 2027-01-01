@@ -112,6 +112,7 @@ Toute modification visuelle se vérifie à l'écran avant de la livrer, pas seul
 - Textes demandés par le propriétaire en conversation (correction, réécriture, décryptage à la demande) : Claude les écrit et les vérifie lui-même. OpenRouter seulement pour essayer un programme qui en dépend, avec le moins d'essais possible.
 - Les titres de L'actualité (note 3 et plus) sont écrits par Claude Sonnet sur le forfait, Gemini en secours (29 décembre 2026) ; le reste de L'actualité, les réseaux et le podcast automatiques restent sur OpenRouter.
 - Budget OpenRouter : **moins de 50 centimes par jour, toutes tâches comprises** (29 décembre 2026 ; c'était 1 €), puisqu'une partie du travail passe sur le forfait. Annoncer le coût avant tout essai de plus de 10 centimes.
+- **Un seul passage vers OpenRouter : `scripts/edition/openrouter.py`** (1er janvier 2027, le tarif courant de Gemini a doublé ce jour-là). Il demande le tarif « flex » de Google (même modèle, moitié prix), revient au tarif courant en cas de refus, écrit « [dépense] programme.fonction » dans le journal, et refuse tout modèle Claude : Claude passe toujours par le jeton du forfait.
 - Tout appel à OpenRouter note son coût dans le journal : « [openrouter] appel — modèle … · coût ≈ … $ » (`point_focal.noter_cout`).
 
 ## Podcast
