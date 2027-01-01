@@ -37,6 +37,13 @@ class Film(unittest.TestCase):
         self.assertIn("FAUTE : « va rouvrir »", demandes[1])
         self.assertEqual(film.ecrire(SUJETS, JOUR, appel, lambda t: None), [])          # le contrôle ne répond pas : rien ne passe
 
+    def test_la_tete_reste_entiere_du_debut_a_la_fin(self):
+        im = film.np.zeros((800, 1200, 3), film.np.uint8)
+        im[200:240] = 255          # le haut de la tête, à 25 % de la hauteur
+        for u in (0, 1):
+            self.assertTrue((film.cadrer(im, [50, 60, 25, 70], u).max(axis=(1, 2)) > 200).any())
+        self.assertEqual(film.cadrer(im, [50, 60], .5).shape, (film.PHOTO, film.L, 3))
+
     def test_article_lu_sans_les_menus(self):
         page = "<nav><p>" + "Menu " * 30 + ".</p></nav><p>Accueil</p><p>Des experts assemblent depuis sept ans les milliers de fragments d'un lion de <b>3 000</b> ans, au musée.</p>"
         self.assertEqual(film.lire_article(page), "Des experts assemblent depuis sept ans les milliers de fragments d'un lion de 3 000 ans, au musée.")

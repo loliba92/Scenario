@@ -179,7 +179,7 @@ def cadrer(im: np.ndarray, point: list, u: float, sens: int = 1) -> np.ndarray:
     k = max(PHOTO / h, L / l) * (1.03 + .07 * u)
     x = point[0] / 100 * l * k - L / 2 + (u - .5) * 200 * sens
     y = point[1] / 100 * h * k - PHOTO * .38
-    if len(point) > 2:          # un visage : la tête entière, toujours
+    if len(point) == 4:          # un visage : la tête entière, toujours
         y = min(y, point[2] / 100 * h * k - 24)
     x, y = min(max(x, 0), l * k - L), min(max(y, 0), h * k - PHOTO)
     return cv2.warpAffine(im, np.float32([[k, 0, -x], [0, k, -y]]), (L, PHOTO), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
@@ -224,7 +224,8 @@ def choisir_photo(sujet: dict, dossier: Path) -> dict | None:
     options = []
     for fichier, source in photos_de(sujet, dossier):
         point = point_focal.calculer(str(fichier), os.environ.get("OPENROUTER_API_KEY"), lire=lambda f: Path(f).read_bytes()) or [50, 42]
-        options.append((fichier, source, point[:2], np.hstack([cadrer(np.asarray(Image.open(fichier).convert("RGB")), point, u) for u in (0, 1)])))
+        point = list(charte.foyer(Path(fichier), tuple(point[:2])))          # un visage trouvé : sa tête restera entière
+        options.append((fichier, source, point, np.hstack([cadrer(np.asarray(Image.open(fichier).convert("RGB")), point, u) for u in (0, 1)])))
     if not options:
         return None
     planche = Image.new("RGB", (len(options) * 1100 - 20, 600))
