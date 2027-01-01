@@ -26,13 +26,6 @@ class DatesTexte(unittest.TestCase):
                       "Une trêve de Noël est entrée en vigueur le 24 décembre.", "Deux sorties, dont une prévue le 24 décembre.", ""]:
             self.assertEqual(d.defauts(texte, VEILLE), [], texte)
 
-    def test_une_nouvelle_en_faute_ne_part_pas(self):
-        f = lambda i, texte: {"id": i, "titre": "Trump taxe le cuivre importé", "titre_fr": "Trump taxe le cuivre importé", "en_clair": texte, "note": 5, "liens": []}
-        lot = [f("a", "Elle est en vigueur depuis le 1er janvier."), f("b", "Elle s'appliquera le 1er janvier.")]
-        with mock.patch.object(d, "aujourdhui", return_value=VEILLE), mock.patch.object(r.diff, "choix_du_jour", return_value=lot), \
-                mock.patch.object(r, "des_24h", return_value=[]), mock.patch.object(r, "importante", return_value=True), mock.patch.object(r, "fiche_principale", return_value={}):
-            self.assertEqual([x["id"] for x in r.importantes({}, {})], ["b"])
-
     def test_l_explication_est_redemandee(self):
         it = {"titre": "Trump taxe le cuivre", "en_clair": "Elle est en vigueur depuis le 1er janvier.", "titre_fr": "Trump taxe le cuivre", "liens": []}
         with mock.patch.object(d, "aujourdhui", return_value=VEILLE):

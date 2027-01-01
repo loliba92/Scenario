@@ -11,7 +11,6 @@ import copy
 import datetime as dt
 import io
 import json
-import os
 import subprocess
 import sys
 import tempfile
@@ -29,50 +28,19 @@ import climat  # noqa: E402
 import film  # noqa: E402
 import generate_meteo_pub as g  # noqa: E402
 import reseaux  # noqa: E402
+import une  # noqa: E402
 from typo_fr import fr  # noqa: E402
 
 CARTES = 4                         # propriétaire, 31 décembre 2026 : quatre nouvelles qu'on a le temps de lire, plutôt que cinq
 
 
-HEURES = 48                        # les deux derniers jours : mieux vaut une nouvelle majeure d'hier qu'une petite d'aujourd'hui (propriétaire, 1er janvier 2027)
-CONSIGNE = """Tu choisis les nouvelles de la vidéo du soir d'un journal français : quatre, les plus importantes des deux derniers jours. Quelqu'un qui n'a rien suivi doit, en la regardant, savoir l'essentiel.
-Une nouvelle importante change la vie de beaucoup de gens, ou restera dans les mémoires : guerre ou paix, décision qui s'applique à des millions de personnes, prix, santé, sécurité, catastrophe, mort d'une personnalité connue de tous.
-Écarte : une tribune, une opinion, une réaction, une déclaration sans effet, un bilan ou une rétrospective, un procès entre riches, une étude encore incertaine, une mesure locale, une nouvelle dépassée par une plus récente de la liste.
-- Une seule nouvelle par affaire (un pays en crise, un conflit, un homme politique) : la plus récente et la plus concrète. Ce qui suit « DÉJÀ MONTRÉ » n'y revient que pour un vrai tournant.
-- Au moins une qui touche directement les Français, dans les quatre premières, s'il y en a une vraiment importante.
-Donne huit numéros, du plus important au moins important : les quatre premiers sont la vidéo, les suivants servent si une photo manque.
-Réponds en JSON : {"ordre":[{"n":12,"raison":"dix mots au plus"}]}"""
-
-
-def importantes(donnees: dict) -> list[dict]:
-    """Les nouvelles notées 4 ou 5 des deux derniers jours, avec un texte sûr et une date juste, les plus fortes d'abord."""
-    liste = [it for it in climat.dernieres_24h(donnees, HEURES) if (it.get("note") or 0) >= 4 and it.get("titre_fr") and it.get("en_clair") and reseaux.a.texte_relu(it)
-             and not reseaux.a.sans_sujet(it) and not reseaux.a.hors_actualite(it["titre_fr"]) and not reseaux.dates_texte.defauts(f'{it["titre_fr"]}. {it["en_clair"]}')]
-    return sorted(liste, key=lambda it: (-it["note"], -reseaux.parle_au_public(it)))
-
-
-def nouvelles(donnees: dict, deja: list[str], appel=None) -> list[dict]:
-    """Le choix de la vidéo, de la plus à la moins importante (propriétaire, 1er janvier 2027 : « des nouvelles vraiment importantes »). Elle prenait ce qui restait après
-    les publications de la journée : une tribune le soir où dix-sept nouvelles étaient notées 5. Si le modèle ne répond pas, les notes décident, une nouvelle par affaire."""
-    liste = importantes(donnees)
-    try:
-        appel = appel or reseaux.a._appel_modele(reseaux.MODELE_NOUVEAU, os.environ["OPENROUTER_API_KEY"])
-        rep = appel(CONSIGNE + f"\n\nAUJOURD'HUI : {donnees['genere_le']}\n\nDÉJÀ MONTRÉ\n" + "\n".join(f"- {t}" for t in deja) + "\n\nNOUVELLES\n"
-                    + "\n".join(f"{n}. ({reseaux.a.date_de(it)}, {it.get('zone')}) {it['titre_fr']} — {it['en_clair'][:220]}" for n, it in enumerate(liste, 1)))
-        ordre = list({x["n"]: x for x in rep["ordre"] if 1 <= x["n"] <= len(liste)}.values())
-        if len(ordre) < CARTES:
-            raise ValueError("réponse incomplète")
-        for x in ordre:
-            print(f"[reel] {liste[x['n'] - 1]['titre_fr']} ({x.get('raison', '')})")
-        return [liste[x["n"] - 1] for x in ordre]
-    except Exception as err:  # noqa: BLE001 — un modèle muet n'arrête pas la vidéo
-        print(f"::warning::Reel : le modèle n'a pas choisi ({type(err).__name__}), les notes décident")
-    choix, vus = [], list(deja)
-    for it in liste:
-        if not any(reseaux.meme_affaire(it["titre_fr"], t) for t in vus):
+def nouvelles(donnees: dict, deja: list[str]) -> list[dict]:
+    """Les premières nouvelles de la une (une.py), une par affaire, sans celles du Reel précédent : la vidéo montre ce que le site met en tête (1er janvier 2027)."""
+    choix: list[dict] = []
+    for it in une.la_une(donnees):
+        if not any(reseaux.meme_affaire(it["titre_fr"], t) for t in deja) and not reseaux.a._affaire_complete(it, choix, 1):
             choix.append(it)
-            vus.append(it["titre_fr"])
-    return choix[:2 * CARTES]
+    return choix
 
 
 def photos(cartes: list, items: dict, prises: set) -> list:

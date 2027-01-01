@@ -17,8 +17,7 @@ def fiche(i, titre, note=5):
 
 class Lettre(unittest.TestCase):
     def choisir(self, fiches, flux="", sujet=""):
-        with mock.patch.object(lettre.a, "tete_du_jour", return_value=fiches), mock.patch("reseaux.des_24h", return_value=[]), \
-                mock.patch("reseaux.parle_au_public", return_value=0):
+        with mock.patch.object(lettre.a, "tete_du_jour", return_value=fiches):
             return [it["id"] for it in lettre.nouvelles({"genere_le": "2030-01-02", "jours": {}}, flux, sujet)]
 
     F = [fiche("un", "Le parlement japonais adopte son budget militaire"), fiche("deux", "Un séisme frappe la capitale chilienne"),

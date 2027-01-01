@@ -308,10 +308,15 @@ def devenues_doublons(envois: dict, fiches: dict, principale: dict, maintenant: 
     return doublons
 
 
+def rang_une(fiche: dict) -> int:
+    """La place de la nouvelle dans la une (une.py) quand elle est partie : c'est elle qui dit laquelle compte le plus."""
+    return fiche.get("rang_une") or 99
+
+
 def vitrine(envois: dict, liste: list[dict], fiches: dict, maintenant: dt.datetime) -> list[dict]:
     """Les actualités du jour pour Instagram et Facebook : à chaque heure de VITRINE, la plus importante de celles déjà envoyées à Threads.
-    Jamais deux fois la même, jamais deux sur le même sujet, jamais celui du scénario ; sans nouvelle indiscutable, rien ne part. La
-    première est la plus importante du jour ; si elle est étrangère, la seconde est française dès qu'une nouvelle indiscutable le permet."""
+    Jamais deux fois la même, jamais deux sur le même sujet, jamais celui du scénario. La
+    première est la mieux placée dans la une ; si elle est étrangère, la seconde est française dès que possible."""
     from reseaux import meme_affaire
     local = maintenant.astimezone(PARIS)
     fiche_de = lambda e: fiches.get(e["guid"].removeprefix("reseaux-"), {})
@@ -329,13 +334,13 @@ def vitrine(envois: dict, liste: list[dict], fiches: dict, maintenant: dt.dateti
         elif any(abs(heure - i) < dt.timedelta(hours=1) for i in expliques):      # le décryptage prend cette place
             continue
         elif -RETARD <= heure - local <= AVANCE[(h, m)] and not any((h, m) < x <= (local.hour, local.minute) for x in VITRINE):      # deux heures manquées : une seule rattrapée
-            libres = [e for e in liste if fiche_de(e).get("phare") and e["quand"].astimezone(PARIS).date() == local.date()
+            libres = [e for e in liste if "rang" in fiche_de(e) and e["quand"].astimezone(PARIS).date() == local.date()
                       and not any(e["guid"] == p["guid"] or fiche_de(e).get("sujet") and fiche_de(e).get("sujet") == fiche_de(p).get("sujet")
                                   or meme_affaire(e["titre"], p["titre"]) for p in prises)
                       and not any(meme_affaire(e["titre"], t) for t in scenario)]
             france = not any(fiche_de(p).get("france") for p in prises)          # une nouvelle sur deux, au moins, parle de la vie en France
             tard = (h, m) == VITRINE[-1]
-            e = max(libres, key=lambda e: (tard and france and bool(fiche_de(e).get("france")), fiche_de(e).get("poids") or [0, 0]), default=None)
+            e = min(libres, key=lambda e: (not (tard and france and fiche_de(e).get("france")), rang_une(fiche_de(e))), default=None)
         else:
             continue
         if e:
@@ -367,9 +372,10 @@ def stories(envois: dict, liste: list[dict], fiches: dict, maintenant: dt.dateti
             continue
         if i == 0:
             e = next((e for e in jour if e["categorie"] == EDITION), None)
-        else:                                  # d'abord celles qui n'iront pas sur la page ; après la dernière nouvelle de la page, la plus importante
+        else:                                  # avant la dernière nouvelle de la page, la deuxième de la une : la première est gardée pour elle
             libres = [e for e in jour if "rang" in fiche_de(e) and not any(meme_affaire(e["titre"], t) for t in vues)]
-            e = max(libres, key=lambda e: ((h, m) < VITRINE[-1] and not fiche_de(e).get("phare"), fiche_de(e).get("poids") or [0, 0]), default=None)
+            libres.sort(key=lambda e: rang_une(fiche_de(e)))
+            e = libres[1 if len(libres) > 1 and (h, m) < VITRINE[-1] else 0] if libres else None
         if e:
             vues.append(e["titre"])
             quand = max(heure, local + 2 * MARGE)
