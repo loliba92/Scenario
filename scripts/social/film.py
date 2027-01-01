@@ -21,6 +21,7 @@ import subprocess
 import sys
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
 from pathlib import Path
 
 import cv2
@@ -33,7 +34,8 @@ import charte  # noqa: E402
 from _chromium import chromium_launch_kwargs  # noqa: E402
 
 FILMS = ROOT / "assets" / "social" / "films"
-L, H, FPS, PHOTO = 1080, 1920, 30, 1090          # la photo occupe le haut de l'écran, sur PHOTO pixels
+L, H, FPS, PHOTO = 1080, 1920, 30, 1260          # la photo occupe le haut de l'écran, sur PHOTO pixels ; le titre est écrit dedans (propriétaire, 1er janvier 2027)
+FENTE = (560, 1120)          # l'ouverture du film : l'image large d'un cinéma, entre deux bandes noires
 MINIMUM, MAXIMUM, LEGENDE_MAX = 5, 6, 105
 NOMBRES = {5: "cinq", 6: "six"}
 DECOR = json.loads((FILMS / "decor.json").read_text(encoding="utf-8"))
@@ -43,10 +45,13 @@ STYLE = """*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;back
 .logo{font-family:Fraunces;font-weight:700;font-size:176px;letter-spacing:.01em;line-height:1}.logo em{font-style:normal;color:#e0a040}
 i{display:block;width:150px;height:3px;background:#C27C1D;margin:44px 0 40px}.pres{font-stretch:112%;font-size:60px;letter-spacing:.4em;padding-left:.4em}
 .s1{font-size:82px;font-weight:700;font-stretch:88%}.s2{font-size:82px;font-weight:500;font-stretch:88%;margin-top:26px;line-height:1.12}.adr{font-size:44px;font-weight:500;margin-top:34px}
-.titre{position:absolute;left:0;right:0;top:1440px;text-align:center;font-weight:700;font-stretch:84%;font-size:86px;line-height:1.1}.titre small{display:block;font-size:50px;color:#e0a040;margin-bottom:18px}
-.v{position:absolute;left:72px;right:72px;top:1130px}.v small{display:block;font-size:46px;font-weight:700;color:#e0a040}
-.v b{display:block;width:max-content;font-size:190px;font-weight:800;font-stretch:78%;letter-spacing:-.02em;line-height:.98;margin:10px 0 26px}.g{text-shadow:0 3px 34px rgba(0,0,0,.55),0 0 6px rgba(0,0,0,.35)}.v p{font-size:59px;font-weight:500;line-height:1.24;text-wrap:balance}"""
+.haut{inset:1190px 0 auto;justify-content:flex-start}.haut i{margin:26px 0 24px}.titre{position:absolute;left:0;right:0;top:1190px;text-align:center;font-weight:800;font-stretch:80%;font-size:128px;line-height:1.02;text-shadow:0 3px 34px rgba(0,0,0,.5)}.titre small{display:block;font-size:54px;color:#e0a040;margin-bottom:18px}
+.v{position:absolute;left:72px;right:72px;top:985px}.v small{display:block;font-size:48px;font-weight:700;color:#f0b557}
+.v b{display:block;width:max-content;font-size:190px;font-weight:800;font-stretch:78%;letter-spacing:-.02em;line-height:.98;margin:10px 0 62px}.v small,.v b{text-shadow:0 2px 26px rgba(0,0,0,.45)}.g{text-shadow:0 3px 34px rgba(0,0,0,.55),0 0 6px rgba(0,0,0,.35)}.v p{font-size:59px;font-weight:500;line-height:1.24;text-wrap:balance}"""
 LOGO = '<strong class="logo">Scéna<em>rio</em></strong>'
+
+FIN = ["<p class='s1'>Rien n’est écrit à l’avance</p>", "<p class='s2'>La suite, c’est à vous<br>de l’écrire</p>",          # la fin arrive en trois temps
+       f"<div><i style='margin:44px auto 40px'></i>{LOGO}<div class='adr'>lesscenarios.fr</div></div>"]
 
 CONSIGNE = """Tu écris le film du dimanche d'un site d'actualité français : la semaine culturelle du monde, racontée en verbes. Chaque nouvelle devient un verbe, écrit en très grand sur sa photo, avec une légende dessous.
 
@@ -70,12 +75,12 @@ VERIFICATION = """Tu contrôles les légendes d'un film diffusé sans autre rele
 Sinon `ok` est faux et `pourquoi` dit la faute en une phrase. Réponds par un JSON : {"items": [{"id": "...", "ok": true, "pourquoi": ""}]}
 
 """
-PLANCHE = """Ces photos numérotées pourraient illustrer cette nouvelle dans un film très soigné : « {legende} » ({lieu}). Elles sont montrées dans le cadre exact du film.
+PLANCHE = """Ces photos numérotées pourraient illustrer cette nouvelle dans un film très soigné : « {legende} » ({lieu}). Chacune est montrée deux fois sous son numéro, dans le cadre exact du film : au début, puis à la fin de son lent mouvement. Un logo ou un mot coupé au bord, visible une seule des deux fois, suffit à l'écarter.
 Laquelle est la plus belle et la plus juste ? Elle doit montrer au moins un élément réel de la nouvelle (une des personnes, le lieu, l'œuvre, l'animal, l'objet ou la tradition dont on parle ; pas forcément tout à la fois : un gros plan de mains sur une pierre ancienne va très bien pour un musée qu'on restaure, une œuvre du peintre pour une nouvelle sur ce peintre), être nette et bien éclairée, sans tête ni sujet coupé, sans titre, bandeau, logo de média ni bande floutée ou brouillée ajoutés, sans violence, sans slogan, pancarte ni signe politique. Un corps qui dépasse un peu du cadre ne gêne pas si la tête est entière.
 Un objet ou un lieu sans rapport, un studio de radio ou un portrait de journaliste ne conviennent pas. Ne réponds 0 que si toutes ont un de ces défauts ; une photo simple mais juste convient.
 Réponds uniquement en JSON : {{"vu": "ce que montre chacune, en quelques mots", "numero": 0}}."""
-ECRAN = """Voici un écran d'un film soigné, tel que le public le verra : une photo en haut, un verbe et une légende sur fond noir en bas. Cherche seulement un vrai défaut :
-tête ou sujet principal coupé, photo floue ou très sombre, texte, logo de média ou bande floutée ajoutés sur la photo, slogan, pancarte ou signe politique visible, photo sans rapport avec la légende, texte coupé ou illisible, image choquante.
+ECRAN = """Voici le même écran d'un film soigné, au début puis à la fin, tel que le public le verra : une photo en haut, avec un verbe écrit en blanc dans le bas de la photo, et une légende dessous sur fond noir. Ce verbe et le pays sont les nôtres, à leur place. Cherche seulement un vrai défaut :
+tête ou sujet principal coupé, photo floue ou très sombre, texte, logo de média (même coupé, au bord, d'un seul côté) ou bande floutée ajoutés sur la photo, slogan, pancarte ou signe politique visible, photo sans rapport avec la légende (une main, un corps ou un décor qui dépasse du cadre n'est pas un défaut si la tête est entière), texte coupé ou illisible, image choquante.
 Réponds uniquement en JSON : {"vu": "...", "defaut": "le défaut en une phrase, ou vide"}."""
 
 
@@ -168,12 +173,14 @@ def ecrire(sujets: list[dict], jour: dt.date, appel, controle) -> list[dict]:
 
 
 # ---------------------------------------------------------------- les photos
-def cadrer(im: np.ndarray, point: list, u: float) -> np.ndarray:
+def cadrer(im: np.ndarray, point: list, u: float, sens: int = 1) -> np.ndarray:
     """La photo dans le cadre du film, à l'avancement u (0 à 1) : un lent mouvement autour du sujet, et un zoom très doux."""
     h, l = im.shape[:2]
     k = max(PHOTO / h, L / l) * (1.03 + .07 * u)
-    x = point[0] / 100 * l * k - L / 2 + (u - .5) * 200
-    y = point[1] / 100 * h * k - PHOTO * .42
+    x = point[0] / 100 * l * k - L / 2 + (u - .5) * 200 * sens
+    y = point[1] / 100 * h * k - PHOTO * .38
+    if len(point) > 2:          # un visage : la tête entière, toujours
+        y = min(y, point[2] / 100 * h * k - 24)
     x, y = min(max(x, 0), l * k - L), min(max(y, 0), h * k - PHOTO)
     return cv2.warpAffine(im, np.float32([[k, 0, -x], [0, k, -y]]), (L, PHOTO), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
 
@@ -217,13 +224,13 @@ def choisir_photo(sujet: dict, dossier: Path) -> dict | None:
     options = []
     for fichier, source in photos_de(sujet, dossier):
         point = point_focal.calculer(str(fichier), os.environ.get("OPENROUTER_API_KEY"), lire=lambda f: Path(f).read_bytes()) or [50, 42]
-        options.append((fichier, source, point[:2], cadrer(np.asarray(Image.open(fichier).convert("RGB")), point, .5)))
+        options.append((fichier, source, point[:2], np.hstack([cadrer(np.asarray(Image.open(fichier).convert("RGB")), point, u) for u in (0, 1)])))
     if not options:
         return None
-    planche = Image.new("RGB", (len(options) * 560 - 20, 600))
+    planche = Image.new("RGB", (len(options) * 1100 - 20, 600))
     for n, (*_, vue) in enumerate(options):
-        planche.paste(Image.fromarray(vue).resize((540, 545)), (n * 560, 55))
-        ImageDraw.Draw(planche).text((n * 560 + 8, 6), str(n + 1), fill="white", font_size=40)
+        planche.paste(Image.fromarray(vue).resize((1080, 545)), (n * 1100, 55))
+        ImageDraw.Draw(planche).text((n * 1100 + 8, 6), str(n + 1), fill="white", font_size=40)
     feuille = dossier / f"choix-{options[0][0].stem}.jpg"
     planche.save(feuille, quality=88)
     rep = point_focal._interroger(feuille, PLANCHE.format(**{k: sujet[k] for k in ("legende", "lieu")}), None) or {}
@@ -249,19 +256,19 @@ def preparer(sortie: Path, jour: dt.date) -> dict:
 
 
 # ---------------------------------------------------------------- le montage
-def photographier(textes: dict, dossier: Path) -> dict:
+def photographier(textes: dict, dossier: Path, style: str = "") -> dict:
     from playwright.sync_api import sync_playwright
     images = {}
     with sync_playwright() as p:
         nav = p.chromium.launch(**chromium_launch_kwargs())
         vue = nav.new_page(viewport={"width": L, "height": H})
         for nom, contenu in textes.items():
-            vue.set_content(f"<style>{charte.polices()}{STYLE}</style>{contenu}")
-            vue.evaluate("document.fonts.ready.then(()=>{const b=document.querySelector('.v b');if(b&&b.offsetWidth>930)b.style.fontSize=190*930/b.offsetWidth+'px'})")
+            vue.set_content(f"<style>{charte.polices()}{STYLE}{style}</style>{contenu}")
+            vue.evaluate("document.fonts.ready.then(()=>{const b=document.querySelector('.v b');if(b&&b.offsetWidth>930)b.style.fontSize=190*930/b.offsetWidth+'px';const v=document.querySelector('.n'),h=document.querySelector('.n h3');if(v)for(let x=parseFloat(getComputedStyle(h).fontSize);v.offsetHeight>470&&x>70;)h.style.fontSize=--x+'px'})")
             vue.screenshot(path=str(dossier / f"{nom}.png"), omit_background=True)
             k = np.asarray(Image.open(dossier / f"{nom}.png").convert("RGBA")).astype(np.uint16)
             lignes, colonnes = np.where(k[..., 3].any(1))[0], np.where(k[..., 3].any(0))[0]
-            if colonnes[0] < 20 or colonnes[-1] > L - 20 or nom != "fin" and lignes[-1] > H - 200:
+            if colonnes[0] < 20 or colonnes[-1] > L - 20 or not nom.startswith("fin") and lignes[-1] > H - 200:
                 raise SystemExit(f"Texte trop grand pour l'écran : {nom}")
             y0, y1 = lignes[0], lignes[-1] + 1
             images[nom] = (y0, y1, k[y0:y1, :, :3], k[y0:y1, :, 3:])
@@ -277,13 +284,86 @@ def telecharger(adresse: str, dossier: Path) -> Path:
     return fichier
 
 
+def fenetre(vue: np.ndarray, y: float, haut: int, bas: int, zoom: float = 1) -> np.ndarray:
+    """Un plan filmé, vu entre deux bandes noires : les lignes haut à bas, autour de la hauteur y (en %) tant que la fenêtre est petite. Grande ouverte, c'est tout le plan."""
+    ferme = 1 - (bas - haut) / H
+    k = zoom + .0001
+    decale = (y / 100 * H - (haut + bas) / 2) * min(1, ferme * 1.6)
+    decale = min(max(decale, -haut), H - bas)
+    m = np.float32([[k, 0, L / 2 * (1 - k)], [0, k, H / 2 * (1 - k) - decale * k]])
+    sortie = np.zeros_like(vue)
+    if bas > haut:
+        m[1, 2] -= haut
+        sortie[haut:bas] = cv2.warpAffine(vue, m, (L, bas - haut), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    return sortie
+
+
+DOUCEUR = "acompressor=threshold=-26dB:ratio=1.4:attack=80:release=900"          # à peine : les passages doux restent doux, l'élan se sent
+
+
+def volume(musique: Path) -> float:
+    """Le gain qui amène le morceau au volume des réseaux, sans écraser ses élans."""
+    mesure = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(musique), "-t", "60", "-af", DOUCEUR + ",ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+    return -15 - float(re.findall(r"I:\s+(-?[\d.]+) LUFS", mesure)[-1])
+
+
 def doux(x: float) -> float:
     x = max(0, min(1, x))
     return x * x * (3 - 2 * x)
 
 
-def monter(fiche: dict, sortie: Path) -> list[float]:
-    """Fabrique reel.mp4 et renvoie le milieu de chaque verbe, en secondes. Un verbe par phrase musicale."""
+@lru_cache
+def ombre(texte: int, fond: float) -> tuple[int, np.ndarray]:
+    return texte - 260, np.interp(np.arange(texte - 260, H), [texte - 260, texte - 130, texte + 20, PHOTO], [1, .85, fond + .2, fond]).astype(np.float32)[:, None, None]
+
+
+def ombrer(im: np.ndarray, texte: int, fond: float = .3) -> None:
+    """Une ombre progressive derrière le titre, qui commence à la hauteur `texte` : du blanc se lit sur n'importe quelle photo."""
+    debut, voile = ombre(texte, fond)
+    im[debut:] = (im[debut:] * voile).astype(np.uint8)
+
+
+def ouvrir(video: Path, c: dict, nombre: int) -> subprocess.Popen:
+    """Un plan filmé, image par image, au format de l'écran."""
+    lent = "minterpolate=fps=30:mi_mode=blend," if c["vitesse"] < .5 else ""
+    filtre = f"setpts=(PTS-STARTPTS)/{c['vitesse']},{lent}fps={FPS},scale={L}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={L}:{H},eq=contrast=1.05:saturation=1.06"
+    return subprocess.Popen(["ffmpeg", "-v", "0", "-ss", str(c["debut"]), "-i", str(video), "-an", "-vf", filtre, "-frames:v", str(nombre), "-pix_fmt", "rgb24", "-f", "rawvideo", "-"],
+                            stdout=subprocess.PIPE, bufsize=L * H * 3)
+
+
+def fente(t: float, elan: float) -> tuple[int, int]:
+    """L'ouverture : dès la première image, une fente de cinéma qui s'élargit ; puis, sur l'élan de la musique, les bandes noires s'ouvrent jusqu'au plein écran."""
+    entre, o = 150 * (1 - doux(t / 1.6)), doux((t - elan) / 1.3)
+    return int((FENTE[0] + entre) * (1 - o)), int((FENTE[1] - entre) + (H - FENTE[1]) * o)
+
+
+def encoder(musique: dict, fin: float, sortie: Path, depuis: float = 0) -> subprocess.Popen:
+    """Le fichier vidéo, qui attend ses images une par une ; la musique part de `depuis` et s'éteint avec la dernière image."""
+    son = FILMS / musique["fichier"]
+    return subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{L}x{H}", "-r", str(FPS), "-i", "-", "-ss", f"{depuis:.3f}", "-i", str(son),
+                             "-t", f"{fin:.3f}", "-af", f"afade=t=in:d=0.3,{DOUCEUR},volume={volume(son):.1f}dB,alimiter=limit=0.84:level=0,afade=t=out:st={fin - 3.2:.3f}:d=3.2",
+                             "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(sortie)], stdin=subprocess.PIPE)
+
+
+def ecrire_sur(im: np.ndarray, moments: list[tuple], images: dict, t: float) -> np.ndarray:
+    """Pose sur l'image les textes du moment : (nom, début, fin, durée du fondu)."""
+    for nom, a, z, fondu in moments:
+        if a <= t < z:
+            part = int(256 * doux(min((t - a) / fondu, (z - t) / fondu)))
+            y0, y1, couleur, alpha = images[nom]
+            if nom in ("ouv", "titre"):          # le titre du film avance à peine vers nous, comme un vrai générique
+                k = 1 + .045 * (t - a) / (z - a)
+                m = np.float32([[k, 0, L / 2 * (1 - k)], [0, k, (y1 - y0) / 2 * (1 - k) + 14]])
+                couleur, alpha = (cv2.warpAffine(x.astype(np.uint8), m, (L, y1 - y0 + 28), flags=cv2.INTER_LINEAR).reshape(y1 - y0 + 28, L, -1).astype(np.uint16) for x in (couleur * (alpha > 0), alpha))
+                y0, y1 = y0 - 14, y1 + 14
+            im = (im * (1 - .42 * part / 256)).astype(np.uint8) if nom == "fin0" else im.copy()
+            alpha = alpha * part // 256
+            im[y0:y1] = ((im[y0:y1].astype(np.uint16) * (255 - alpha) + couleur * alpha) // 255).astype(np.uint8)
+    return im
+
+
+def monter(fiche: dict, sortie: Path) -> list[tuple]:
+    """Fabrique reel.mp4 et renvoie le début et la fin de chaque photo, en secondes. Un verbe par phrase musicale."""
     from typo_fr import fr
     travail, sujets = sortie / "travail", fiche["sujets"]
     semaine = dt.date.fromisoformat(fiche["jour"]).toordinal() // 7
@@ -293,32 +373,37 @@ def monter(fiche: dict, sortie: Path) -> list[float]:
     gestes, photos_a, fin = reperes[:-1:2], reperes[1::2], reperes[-1] + 7
     suites = gestes[1:] + reperes[-1:]
     fiche["musique"] = musique["credit"]
-    textes = {"ouv": f'<div class="mid">{LOGO}<i></i><span class="pres">présente</span></div>',
+    textes = {"ouv": f'<div class="mid haut">{LOGO}<i></i><span class="pres">présente</span></div>',
               "titre": f'<div class="titre"><small>Monde &amp; Culture</small>La semaine<br>en {NOMBRES[n]} verbes</div>',
-              "fin": f'<div class="mid"><p class="s1">Rien n’est écrit à l’avance</p><p class="s2">La suite, c’est à vous<br>de l’écrire</p><i></i>{LOGO}<span class="adr">lesscenarios.fr</span></div>'}
+              **{f"fin{k}": f'<div class="mid">{"".join(x if j == k else x.replace(">", " style=\'visibility:hidden\'>", 1) for j, x in enumerate(FIN))}</div>' for k in range(3)}}
     ech = lambda s: fr(s).replace("'", "’").replace("&", "&amp;").replace("<", "&lt;")
     ecran = lambda s, vu, cache: f'<div class="v"><small style="{vu}">{ech(s["lieu"])}</small><b style="{cache}">{ech(s["verbe"])}</b><p style="{vu}">{ech(s["legende"])}</p></div>'
     for i, s in enumerate(sujets):          # le verbe reste en place quand le geste laisse place à la photo ; pays et légende n'arrivent qu'avec elle
         textes |= {f"g{i}": ecran(s, "visibility:hidden", "").replace('"v"', '"v g"'), f"v{i}": ecran(s, "", "visibility:hidden")}
     images = photographier(textes, travail)
-    moments = [("ouv", .4, 3.4, .7), ("titre", 4.2, gestes[0] - .3, .6)] + [(f"g{i}", gestes[i] + .05, suites[i] - .1, .25) for i in range(n)]
-    moments += [(f"v{i}", photos_a[i] + .1, suites[i] - .1, .3) for i in range(n)] + [("fin", suites[-1] + .3, fin - .5, .8)]
+    ouverture, coupe = musique["ouverture"], [0, 2.4, 3.3, 4.2]          # la fente de cinéma, puis les bandes s'ouvrent sur l'élan de la musique
+    moments = [("ouv", .15, 2.35, .3), ("titre", 4.4, gestes[0] - .1, .5)] + [(f"g{i}", gestes[i], suites[i] - .02, .01) for i in range(n)]
+    moments += [(f"v{i}", photos_a[i] + .1, suites[i] - .02, .3) for i in range(n)] + [(f"fin{k}", suites[-1] + d, fin, .6) for k, d in enumerate((.5, 1.7, 3))]
     photos = [np.asarray(Image.open(sortie / s["photo"]).convert("RGB")) for s in sujets]
-    clips = [(tour(DECOR["debut"]), 3.5, 6.6), (tour(DECOR["titre"]), 6.3, gestes[0] + .3), (tour(DECOR["fin"]), suites[-1] - .3, fin)]
-    clips += [(DECOR["gestes"][GESTES[s["verbe"].lower()]], gestes[i] - .15, photos_a[i] + .3) for i, s in enumerate(sujets)]
+    geste = lambda i: DECOR["gestes"][GESTES[sujets[i]["verbe"].lower()]]
+    clips = [(tour(DECOR["debut"]), coupe[0], coupe[1]), (geste(1), coupe[1], coupe[2]), (geste(3), coupe[2], coupe[3]), (tour(DECOR["titre"]), coupe[3], gestes[0])]
+    clips += [(geste(i), gestes[i], photos_a[i]) for i in range(n)] + [(tour(DECOR["fin"]), suites[-1], fin)]
+
+    def bandes(j: int, t: float) -> tuple[int, int]:
+        """Haut et bas de l'image au moment t : la même idée du début à la fin, des bandes noires qui s'ouvrent et se ferment."""
+        a, z = clips[j][1:]
+        if j < 4:
+            return fente(t, ouverture)
+        bas = PHOTO + (H - PHOTO) * (doux((t - a) / .45) if j > 4 else 1)
+        if j == 4 + n:
+            f = doux((t - (fin - 1.5)) / 1.1)
+            return int(H / 2 * f), int(bas - H / 2 * f)
+        return 0, int(min(bas, PHOTO + (H - PHOTO) * doux((z - t) / .45)))
     with ThreadPoolExecutor(6) as fils:
         videos = list(fils.map(lambda c: telecharger(c[0]["video"], travail), clips))
 
-    def ouvrir(video: Path, c: dict, nombre: int):
-        lent = "minterpolate=fps=30:mi_mode=blend," if c["vitesse"] < .5 else ""
-        filtre = f"setpts=(PTS-STARTPTS)/{c['vitesse']},{lent}fps={FPS},scale={L}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={L}:{H},eq=contrast=1.05:saturation=1.06"
-        return subprocess.Popen(["ffmpeg", "-v", "0", "-ss", str(c["debut"]), "-i", str(video), "-an", "-vf", filtre, "-frames:v", str(nombre), "-pix_fmt", "rgb24", "-f", "rawvideo", "-"],
-                                stdout=subprocess.PIPE, bufsize=L * H * 3)
     lecteurs, dernieres = {}, {}
-    film = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{L}x{H}", "-r", str(FPS), "-i", "-", "-i", str(FILMS / musique["fichier"]),
-                             "-t", str(fin), "-af", "afade=t=in:d=0.8,acompressor=threshold=-26dB:ratio=2:attack=80:release=900:makeup=4,loudnorm=I=-15:TP=-1.5:LRA=14,"
-                             f"afade=t=out:st={fin - 3.2}:d=3.2", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-c:v", "libx264", "-preset", "fast", "-crf", "20",
-                             "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(sortie / "reel.mp4")], stdin=subprocess.PIPE)
+    film = encoder(musique, fin, sortie / "reel.mp4")
     for k in range(int(fin * FPS)):
         t, im = k / FPS, np.zeros((H, L, 3), np.uint8)
         for j, (_, a, z) in enumerate(clips):
@@ -330,45 +415,36 @@ def monter(fiche: dict, sortie: Path) -> list[float]:
                     dernieres[j] = np.frombuffer(brut, np.uint8).reshape(H, L, 3)
                 elif j not in dernieres:
                     raise SystemExit(f"Décor illisible : {videos[j].name}")
-                vue, part = dernieres[j], doux((t - a) / (.35 if j else 1))
-                if j < 2:                            # les deux premiers plans restent entre deux bandes noires
-                    vue = vue.copy()
-                    vue[:560] = vue[1360:] = 0
-                im = (im * (1 - part) + vue * part).astype(np.uint8)
+                haut, bas = bandes(j, t)
+                im = fenetre(dernieres[j], clips[j][0].get("y", 50), haut, bas, 1 + .05 * (t - a) / (z - a))
+                if 3 <= j < 4 + n:          # une ombre en bas, pour lire le titre ou le verbe sur l'image
+                    ombrer(im, int(images["titre" if j == 3 else f"v{j - 4}"][0]), .45)
         for i in range(n):
-            a, z = photos_a[i] - .15, suites[i] + .2
-            if a <= t < z:
-                part, suite = doux((t - a) / .4), np.zeros_like(im)
-                suite[:PHOTO] = cadrer(photos[i], sujets[i]["point"], (t - a) / (z - a))
-                im = (im * (1 - part) + suite * part).astype(np.uint8)
-        for nom, a, z, fondu in moments:
-            if a <= t < z:
-                part = int(256 * doux(min((t - a) / fondu, (z - t) / fondu)))
-                y0, y1, couleur, alpha = images[nom]
-                im = (im * (1 - .42 * part / 256)).astype(np.uint8) if nom == "fin" else im.copy()
-                alpha = alpha * part // 256
-                im[y0:y1] = ((im[y0:y1].astype(np.uint16) * (255 - alpha) + couleur * alpha) // 255).astype(np.uint8)
-        if fin - t < .6:
-            im = (im * doux((fin - t) / .6)).astype(np.uint8)
-        film.stdin.write(im.tobytes())
+            a, z = photos_a[i], suites[i]
+            if a <= t < z:          # coupe franche, sur la note
+                im = np.zeros((H, L, 3), np.uint8)
+                im[:PHOTO] = cadrer(photos[i], sujets[i]["point"], (t - a) / (z - a), 1 if i % 2 else -1)
+                ombrer(im, int(images[f"v{i}"][0]))
+        film.stdin.write(ecrire_sur(im, moments, images, t).tobytes())
     film.stdin.close()
     if film.wait():
         raise SystemExit("Le montage a échoué.")
-    return [(photos_a[i] + suites[i]) / 2 for i in range(n)]
+    return [(photos_a[i] + .5, suites[i] - .5) for i in range(n)]
 
 
 # ---------------------------------------------------------------- le contrôle du film fini
-def regarder(sortie: Path, milieux: list[float], sujets: list[dict]) -> list[int]:
+def regarder(sortie: Path, instants: list[tuple], sujets: list[dict]) -> list[int]:
     """Chaque écran du film fini, vu une dernière fois. Renvoie les numéros des écrans à retirer ; sans réponse, l'écran est retiré."""
     import point_focal
 
     def voir(i: int) -> str:
         image = sortie / "travail" / f"ecran{i}.jpg"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{milieux[i]:.2f}", "-i", str(sortie / "reel.mp4"), "-frames:v", "1", "-vf", "scale=720:-1", str(image)], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", *[x for t in instants[i] for x in ("-ss", f"{t:.2f}", "-i", str(sortie / "reel.mp4"))], "-filter_complex",
+                        "[0]scale=720:-1[a];[1]scale=720:-1[b];[a][b]hstack", "-frames:v", "1", str(image)], check=True)
         rep = point_focal._interroger(image, ECRAN, None)
         return "sans réponse" if rep is None else str(rep.get("defaut") or "")
     with ThreadPoolExecutor(4) as fils:
-        defauts = list(fils.map(voir, range(len(milieux))))
+        defauts = list(fils.map(voir, range(len(instants))))
     for s, d in zip(sujets, defauts):
         if d:
             print(f"[film] écran retiré : {s['verbe']} : {d[:200]}")
@@ -412,9 +488,9 @@ def main() -> int:
         fiche["sujets"] = reserve[:MAXIMUM]
         if len(fiche["sujets"]) < MINIMUM:
             raise SystemExit(f"Pas de film : {len(reserve)} sujet(s) seulement ont passé les contrôles, il en faut {MINIMUM}.")
-        milieux = monter(fiche, o.sortie)
+        instants = monter(fiche, o.sortie)
         (o.sortie / "fiche.json").write_text(json.dumps(fiche | {"sujets": reserve}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        mauvais = regarder(o.sortie, milieux, fiche["sujets"])
+        mauvais = regarder(o.sortie, instants, fiche["sujets"])
         if not mauvais:
             break
         reserve = [s for i, s in enumerate(reserve) if i not in mauvais]

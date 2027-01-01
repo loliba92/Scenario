@@ -1,39 +1,37 @@
 #!/usr/bin/env python3
-"""« La météo de l'actu » en vidéo verticale de 33 secondes (Reel Instagram et Facebook) : une actualité par carte pleine.
+"""Le Reel du soir, « L'essentiel du jour » : quatre nouvelles en vidéo verticale de quarante secondes, dans le style du film du dimanche.
 
-Mêmes chiffres et mêmes titres que les images météo (generate_meteo_pub.contenu). Aucun modèle, aucun coût : une page HTML est
-photographiée image par image par Chromium, puis assemblée par ffmpeg avec la musique de Scénario. Les changements d'image et
-les battements tombent sur le rythme du morceau (128 battements par minute).
+Mêmes chiffres et mêmes titres que les images météo (generate_meteo_pub.contenu). Aucun modèle n'écrit ici. Le montage, l'encodage et les musiques
+(domaine public, assets/social/films/decor.json) sont ceux de film.py.
 
 Usage : python3 scripts/social/generate_meteo_reel.py <dossier de sortie>    → reel.mp4, reel.json (texte et date), planche.jpg
 """
+import base64
 import copy
 import datetime as dt
+import io
 import json
 import subprocess
 import sys
 import tempfile
-from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor
 from itertools import zip_longest
 from pathlib import Path
+
+import numpy as np
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "scripts" / "social"), str(ROOT / "scripts" / "edition")]
 import charte  # noqa: E402
 import climat  # noqa: E402
 import climat_page  # noqa: E402
+import film  # noqa: E402
 import generate_meteo_pub as g  # noqa: E402
 import reseaux  # noqa: E402
-from _chromium import chromium_launch_kwargs  # noqa: E402
 from typo_fr import fr  # noqa: E402
 
-FPS = 30
-TEMPS = 60 / 128                  # un battement de la musique, en secondes
-MUSIQUE = ROOT / "assets" / "social" / "musique-reel.mp3"      # morceau choisi par le propriétaire (29 décembre 2026)
-PHRASE, FIN, MORCEAU = 16, 6, 62    # en battements : quatre mesures par nouvelle (7,5 s, pour lire sans effort : propriétaire, 31 décembre 2026), puis l'accord final
-OUVRE, BOUM, REPRISE = 4, 8, 48    # les bandes noires s'ouvrent ; le « boum » le mieux isolé du morceau ; la mesure d'où l'on reprend le rythme quand la vidéo est plus longue
-
-
+OUVRE, FIN = 5.2, 5.6             # en secondes : la durée de l'ouverture filmée, puis celle du dernier écran
 CARTES = 4                         # propriétaire, 31 décembre 2026 : quatre nouvelles qu'on a le temps de lire, plutôt que cinq
 
 
@@ -64,106 +62,92 @@ def photos(cartes: list, items: dict, prises: set) -> list:
     return [(x, t) for x, t in cartes if t.get("photo")]
 
 
-def carte(x: dict, t: dict, it: dict, jour: str = "") -> str:
-    """Une nouvelle, présentée comme sur le site : la photo, l'étiquette ocre, le temps qu'il fait, le titre, puis la date et « Scénario » en bas."""
-    rang = g.rang_du_temps(climat.note_montree(it, t["sens"]) * 10)          # le temps de CETTE nouvelle, avec le mot de la légende
-    return (f'<section><div class="w"><div class="photo" data-mini="740" data-res="54"><div class="ph"><img src="{t["photo"]}" data-foyer="{",".join(map(str, charte.foyer(t["photo"])))}"></div></div><div class="fil"><i></i></div>'
-            f'<div class="corps"><p class="tag a"><b>{charte.e(reseaux.a.nom_domaine(it))}</b>{charte.temps(rang)}</p>'
-            f'<h3 class="a2">{charte.titre(t["titre"])}</h3><p class="res a3">{charte.titre(charte.resume(it.get("en_clair") or ""))}</p></div>{charte.signature(jour)}</div></section>')
+STYLE = """.n{position:absolute;left:72px;right:72px;bottom:696px;text-shadow:0 2px 26px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:20px}.n .tag{display:flex;align-items:center;gap:30px;font-size:44px;font-weight:700;color:#f0b557}
+.tps{display:flex;align-items:center;gap:12px;font-weight:600;color:#fff}.tps svg{width:58px;height:58px;color:#fff}.n h3{font-size:104px;font-weight:800;font-stretch:78%;letter-spacing:-.01em;line-height:1;text-wrap:balance}.r{position:absolute;left:72px;right:72px;top:1306px;font-size:57px;font-weight:500;line-height:1.24;color:#ececec;text-wrap:pretty}
+.m{position:absolute;inset:0;padding:0 72px 200px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.m .l{font-size:46px;font-weight:700;color:#e0a040}.m h3{font-size:104px;font-weight:800;font-stretch:78%;line-height:1;margin-top:16px}
+.deg{display:flex;align-items:center;gap:44px;font-size:280px;font-weight:800;line-height:1;letter-spacing:-.04em;margin:44px 0 34px}.deg small{font-size:84px;letter-spacing:0;margin-left:14px;color:#a8a8a8}.deg svg{width:230px;height:230px;color:#fff}
+.m .s{font-size:54px;font-weight:500;line-height:1.3}.m .logo{font-size:120px;margin-top:80px}.nb{white-space:nowrap}"""
 
 
-# Les couleurs, les polices et les éléments communs viennent de charte.py (le style de Scénario, docs/charte-visuelle.md) ; ici, seulement la place de chaque chose.
-STYLE = charte.BASE + """body{width:1080px;height:1920px;background:#000}section{position:absolute;inset:0;overflow:hidden;background:var(--papier)}.w{position:absolute;left:0;right:0;top:0;height:1920px;display:flex;flex-direction:column}
-.ph{position:absolute;inset:0;transform-origin:50% 38%}.fil{height:12px}.corps{padding:36px 72px 0;gap:22px}.tag{font-size:40px}.tps svg{width:62px;height:62px}.res{font-size:58px}.pied{margin:34px 0 0;padding:0 72px 130px;height:226px;border:0;background:var(--encre);color:#fff;font-size:32px}.pied strong{font-size:64px;color:#fff}.pied b{color:#e0a040}
-h3{font:800 112px/1 Archivo;font-stretch:78%;letter-spacing:-1px;word-spacing:.05em;text-wrap:balance}
-.noir{position:absolute;left:0;right:0;z-index:5;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center}
-#haut{top:0;height:500px;justify-content:flex-end;padding-bottom:70px}#haut b{font:700 172px/1 Fraunces;letter-spacing:.01em}#haut em{font-style:normal;color:#e0a040}#haut p{font:500 58px/1 Archivo;letter-spacing:.38em;margin:34px 0 0 .38em}
-#bas{bottom:0;height:1000px;padding-top:64px}#bas p{font:700 78px/1.1 Archivo;font-stretch:84%}#bas small{font:500 44px Archivo;color:#d6d6d6;margin-top:20px}
-.c~.pied{margin-top:0}.c{flex:1;padding:300px 72px 0}.c .l{font:700 40px Archivo;color:var(--ocre)}.c h2{font:800 124px/1 Archivo;font-stretch:78%;letter-spacing:-2px;margin-top:12px}
-.deg{display:flex;align-items:center;gap:44px;font:800 330px/1 Archivo;letter-spacing:-14px;margin:40px 0 30px}.deg small{font:700 .3em Archivo;letter-spacing:0;margin-left:14px;color:var(--gris)}.deg svg{width:270px;height:270px}
-.s{font:500 48px/1.35 Archivo}.pill{display:inline-block;background:var(--encre);color:#fff;font:700 52px Archivo;padding:22px 40px;margin-top:60px}"""
-
-# Comme un film (propriétaire, 31 décembre 2026) : « Scénario présente », la photo de la première nouvelle entre deux bandes noires, qui s'ouvrent sur le
-# premier « boum », avant deux secondes. La photo est là dès la première image : c'est elle que les réseaux gardent comme vignette. Ensuite, une nouvelle par page.
-SCRIPT = """const S=[...document.querySelectorAll('section')],Q=x=>document.getElementById(x);
-const z=x=>Math.max(0,Math.min(1,x)),o=x=>1-Math.pow(1-z(x),3);
-function E(s,q,t,d){s.querySelectorAll(q).forEach(e=>{const p=o((t-d)/.18);e.style.opacity=p;e.style.transform=`translateY(${(1-p)*60}px)`})}
-function R(t){const n=T.length-1,u0=o((t-B*O+.12)/(B*1.5)),b=t/B+1e-6,f=b%1,kick=Math.floor(b)+(f>.8),vague=(1+Math.cos(Math.PI*(f>.8?(1-f)/.2:f/.8)))/2,coup=vague*(kick%P==0||kick==O?.08:.04);      // la photo respire à chaque kick, un peu plus quand l'image change ; montée douce, jamais un saut : elle scintillait (propriétaire, 30 décembre 2026)
-
-Q('haut').style.transform=`translateY(${-100*u0}%)`;Q('bas').style.transform=`translateY(${101*u0}%)`;Q('bas').style.height=1420-S[0].querySelector('.photo').offsetHeight+'px';
-S.forEach((s,i)=>{const u=t-T[i];s.style.visibility=u<-1e-6||t>T[i+1]+.3?'hidden':'visible';if(u<-1e-6)return;
-if(i)s.style.transform=`translateX(${(1-o(u/.16))*1080}px)`;else s.style.transform=`translateY(${(1-u0)*500}px)`;
-s.querySelectorAll('.ph').forEach(e=>{e.style.transform=`scale(${1.02+u*.0135+coup})`});s.querySelectorAll('.fil i').forEach(e=>{e.style.width=100*t/T[n]+'%'});const w=i?u:9;      // le texte arrive avec le boum
-E(s,'.a',w,-.04);E(s,'.a2',w,-.02);E(s,'.a3',w,.06)})}"""
-
-
-def reperes(n_cartes: int) -> list[float]:
-    """Le début de chaque écran, en secondes, puis la fin de la vidéo."""
-    t = [0.0]
-    for battements in [PHRASE] * n_cartes + [FIN]:
-        t.append(round(t[-1] + battements * TEMPS, 2))
-    return t
-
-
-def page(c: dict, cartes: list, items: dict, temps: list[float]) -> str:
+def ecrans(c: dict, cartes: list, items: dict) -> dict:
+    """Les textes, sur fond transparent : l'ouverture, chaque nouvelle (domaine et temps qu'il fait, titre, une phrase), puis la météo de l'actu."""
     monde = next(x for x in c["tuiles"] if x["nom"] == "Monde")
     _, dessin, mot, _ = climat.METEO[g.rang_du_temps(monde["s"])]
-    ouverture = ('<div class="noir" id="haut"><b>Scéna<em>rio</em></b><p>présente</p></div>'
-                 f'<div class="noir" id="bas"><p>L’essentiel du jour</p><small>{charte.e(c["jour"]).capitalize()}</small></div>')
-    fin = (f'<section><div class="w"><div class="c"><p class="l a">La météo de l’actu</p><h2 class="a">Le monde aujourd’hui{chr(160)}: {mot.lower()}</h2>'
-           f'<div class="deg a"><span>{monde["g"]}<small>/10</small></span>{climat_page.dessin_temps(dessin)}</div>'
-           '<p class="s a2">Sous 5, les nouvelles inquiètent.<br>Au-dessus, elles rassurent.</p><p class="pill a2">lesscenarios.fr</p></div><div class="fil"><i></i></div>' + charte.signature(c["jour"]) + '</div></section>')
-    return (f'<!doctype html><meta charset="utf-8"><style>{charte.polices()}{STYLE}</style>'
-            f'{"".join(carte(x, t, items[t["id"]], c["jour"]) for x, t in cartes)}{fin}{ouverture}<script>const T={json.dumps(temps)},B={TEMPS},P={PHRASE},O={OUVRE};{SCRIPT}</script>')
+    textes = {"ouv": f'<div class="mid haut">{film.LOGO}<i></i><span class="pres">présente</span></div>',
+              "titre": f'<div class="titre"><small>{charte.e(c["jour"]).capitalize()}</small>L’essentiel<br>du jour</div>',
+              "fin": f'<div class="m"><p class="l">La météo de l’actu</p><h3>Le monde aujourd’hui{chr(160)}: {mot.lower()}</h3><div class="deg"><span>{monde["g"]}<small>/10</small></span>{climat_page.dessin_temps(dessin)}</div>'
+                     f'<p class="s">Sous 5, les nouvelles inquiètent<br>Au-dessus, elles rassurent</p>{film.LOGO}<span class="adr">lesscenarios.fr</span></div>'}
+    for n, (_, t) in enumerate(cartes):
+        it = items[t["id"]]
+        rang = g.rang_du_temps(climat.note_montree(it, t["sens"]) * 10)          # le temps de CETTE nouvelle, avec le mot de la légende
+        resume = charte.titre(charte.resume(it.get("en_clair") or ""))
+        textes[f"n{n}"] = f'<div class="n"><p class="tag"><b>{charte.e(reseaux.a.nom_domaine(it))}</b>{charte.temps(rang)}</p><h3>{charte.titre(t["titre"])}</h3></div>' + (f'<p class="r">{resume}</p>' if resume else "")
+    return textes
 
 
-def texte(c: dict, cartes: list, items: dict) -> str:
+def reperes(musique: dict, n_cartes: int = CARTES) -> tuple[float, list[float]]:
+    """D'où part la musique, et le début de chaque nouvelle puis de la fin, puis la fin de la vidéo : chaque changement tombe sur une note, comme dans le film."""
+    depuis, notes = musique["coupes"][0] - OUVRE, musique["coupes"][:2 * n_cartes + 1:2]
+    return depuis, [round(t - depuis, 2) for t in notes] + [round(notes[-1] - depuis + FIN, 2)]
+
+
+def monter(c: dict, cartes: list, items: dict, musique: dict, plan: dict, sortie: Path) -> list[float]:
+    """Comme le film du dimanche (propriétaire, 1er janvier 2027 : « notre style actuel est un peu trop agressif ») : un beau plan filmé dans une
+    fente de cinéma, les bandes noires s'ouvrent sur l'élan de la musique, puis chaque photo avance lentement, son titre écrit dedans. Ni battement, ni saut, ni défilement."""
+    n = len(cartes)
+    depuis, t_ = reperes(musique, n)
+    images = film.photographier(ecrans(c, cartes, items), sortie, STYLE)
+    vues = [np.asarray(Image.open(io.BytesIO(base64.b64decode(t["photo"].split(",")[1]))).convert("RGB")) for _, t in cartes]
+    foyers = [charte.foyer(t["photo"]) for _, t in cartes]
+    elan = musique["ouverture"] - depuis          # le moment où les bandes noires s'ouvrent
+    moments = [("ouv", .1, elan - .75, .35), ("titre", elan - .6, OUVRE - .05, .45), ("fin", t_[n] + .3, t_[-1], .6)] + [(f"n{i}", t_[i] + .25, t_[i + 1] - .02, .35) for i in range(n)]
+    vue = np.zeros((film.H, film.L, 3), np.uint8)
+    decor = film.ouvrir(film.telecharger(plan["video"], sortie), plan, int(OUVRE * film.FPS) + 3)
+    video = film.encoder(musique, t_[-1], sortie / "reel.mp4", depuis)
+    for k in range(int(t_[-1] * film.FPS)):
+        t = k / film.FPS
+        im = np.zeros((film.H, film.L, 3), np.uint8)
+        i = sum(t >= x for x in t_[:-1]) - 1
+        if i < 0:
+            brut = decor.stdout.read(im.size)
+            vue = np.frombuffer(brut, np.uint8).reshape(im.shape) if len(brut) == im.size else vue
+            haut, bas = film.fente(t, elan)
+            im = film.fenetre(vue, plan["y"], haut, bas, 1 + .05 * t / OUVRE)
+            film.ombrer(im, int(images["titre"][0]), .45)
+        elif i < n:
+            u = t - t_[i]
+            im[:film.PHOTO] = film.cadrer(vues[i], foyers[i], u / (t_[i + 1] - t_[i]), 1 if i % 2 else -1)
+            o = film.doux(u / .6) if i else 1          # chaque photo s'ouvre comme un regard
+            im = film.fenetre(im, film.PHOTO * .38 / film.H * 100, int(film.PHOTO * .25 * (1 - o)), int(film.PHOTO * (.62 + .38 * o)))
+            film.ombrer(im, int(images[f"n{i}"][0]))
+        video.stdin.write(film.ecrire_sur(im, moments, images, t).tobytes())
+    decor.kill()
+    video.stdin.close()
+    if video.wait():
+        raise SystemExit("Le montage du Reel a échoué.")
+    return t_
+
+
+def texte(c: dict, cartes: list, items: dict, musique: str) -> str:
     """Le texte sous la vidéo : la règle en une phrase, les actualités montrées et l'origine des photos."""
     zones = {x["nom"]: x for x in c["tuiles"]}
     lignes = "\n".join(f"• {t['titre']}" for _, t in cartes)
     sources = ", ".join(dict.fromkeys(t["source"] for _, t in cartes))
     return fr(f"La météo de l'actu, {c['jour']} : {zones['Monde']['g']}/10 dans le monde, {zones['France']['g']}/10 en France\n\n"
-                f"{c['raison']}\n\n{g.REGLE}\n\n{lignes}\n\nPhotos : {sources}").replace("'", "’")
+                f"{c['raison']}\n\n{g.REGLE}\n\n{lignes}\n\nMusique : {musique}\nPhotos : {sources}").replace("'", "’")
 
 
-def bande_son(n_cartes: int, sortie: Path) -> None:
-    """Le morceau depuis son début, puis son accord final sur le dernier écran ; et son propre « boum » (BOUM, isolé)
-    à chaque changement d'image, plus court et plus léger sur les autres temps : chaque zoom de la photo s'entend (propriétaire, 30 décembre 2026)."""
-    import numpy as np
-    lire = ["ffmpeg", "-loglevel", "error", "-i", str(MUSIQUE)]
-    brut = lambda *filtre: np.frombuffer(subprocess.run(lire + [*filtre, "-ac", "2", "-ar", "48000", "-f", "f32le", "-"], capture_output=True, check=True).stdout, "f4").reshape(-1, 2)
-    piste, grave = brut(), brut("-af", "lowpass=f=220")
-    ici = lambda temps: round(temps * TEMPS * 48000)
-    corps, lien = n_cartes * PHRASE, 960              # toujours un nombre entier de mesures ; 20 ms de fondu à chaque jonction
-    morceau, pente = piste[:ici(min(corps, REPRISE))].copy(), np.linspace(0, 1, lien)[:, None]
-    for debut, bout in [(2 * REPRISE - corps, REPRISE)] * (corps > REPRISE) + [(MORCEAU - FIN, MORCEAU)]:
-        morceau[-lien:] = morceau[-lien:] * (1 - pente) + piste[ici(debut) - lien:ici(debut)] * pente
-        morceau = np.concatenate([morceau, piste[ici(debut):ici(bout)]])
-    calme = np.interp(np.arange(len(morceau)), [ici(1), ici(2), ici(7.8), ici(8)], [1, 2.2, 2.2, 1])[:, None]      # l'introduction est très douce : on la monte
-    morceau *= calme
-    coup = grave[ici(BOUM) - 480:ici(BOUM + 1.7)].copy()              # 10 ms avant le temps : l'attaque entière
-    coup *= (np.linspace(1, 0, len(coup)) ** 1.5)[:, None] * .75 / np.abs(coup).max()
-    bref = coup[:ici(.9)] * (np.linspace(1, 0, ici(.9)) ** 1.5)[:, None] * .6
-    for temps in range(corps + 1):
-        a, c = max(0, ici(temps) - 480), coup if temps % PHRASE == 0 or temps == OUVRE else bref
-        morceau[a:a + len(c)] += c[:len(morceau) - a]
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", "48000", "-ac", "2", "-i", "-", "-af", "alimiter=limit=0.89:level=false", str(sortie)],
-                   input=(morceau * 1.15).astype("f4").tobytes(), check=True)
-
-
-def _images(lot: tuple) -> None:
-    from playwright.sync_api import sync_playwright
-    dossier, depart, total = lot
-    with sync_playwright() as p:
-        nav = p.chromium.launch(**chromium_launch_kwargs())
-        vue = nav.new_page(viewport={"width": 1080, "height": 1920})
-        vue.goto((dossier / "page.html").as_uri())
-        vue.evaluate("document.fonts.ready.then(()=>true)")
-        vue.evaluate(charte.AJUSTER)
-        for i in range(depart, total, 4):
-            vue.evaluate(f"R({i / FPS})")
-            vue.screenshot(path=str(dossier / f"{i:04d}.jpg"), type="jpeg", quality=90)
-        nav.close()
+def plan_du_soir(jour: dt.date, dossier: Path) -> dict:
+    """Le plan filmé qui ouvre la vidéo, un par soir à tour de rôle ; s'il ne se télécharge pas, le suivant."""
+    plans = film.DECOR["soir"]
+    for k in range(len(plans)):
+        plan = plans[(jour.toordinal() + k) % len(plans)]
+        try:
+            film.telecharger(plan["video"], dossier)
+            return plan
+        except OSError as err:
+            print(f"Reel : plan filmé indisponible ({err}).")
+    raise SystemExit("Reel : aucun plan filmé disponible.")
 
 
 def main(sortie: Path) -> int:
@@ -177,26 +161,23 @@ def main(sortie: Path) -> int:
     if len(cartes) < CARTES:
         print("Reel : pas assez d'actualités avec une photo.")
         return 1
-    temps, sortie = reperes(len(cartes)), sortie.resolve()
+    sortie = sortie.resolve()
     sortie.mkdir(parents=True, exist_ok=True)
+    jour = dt.date.fromisoformat(donnees["genere_le"])
+    musique = film.DECOR["musiques"][jour.toordinal() % len(film.DECOR["musiques"])]          # une musique par soir, à tour de rôle
     with tempfile.TemporaryDirectory() as d:
-        dossier = Path(d)
-        (dossier / "page.html").write_text(page(c, cartes, items, temps), encoding="utf-8")
-        total = round(temps[-1] * FPS)
-        with ProcessPoolExecutor(4) as fils:
-            list(fils.map(_images, [(dossier, k, total) for k in range(4)]))
-        bande_son(len(cartes), dossier / "son.wav")
-        ff = ["ffmpeg", "-y", "-loglevel", "error"]
-        subprocess.run(ff + ["-framerate", str(FPS), "-i", str(dossier / "%04d.jpg"), "-i", str(dossier / "son.wav"), "-t", str(temps[-1]),
-                             "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p", "-ar", "48000", "-c:a", "aac",
-                             "-b:a", "192k", "-movflags", "+faststart", str(sortie / "reel.mp4")], check=True)
-        # Planche de contrôle : chaque écran juste avant qu'il change.
-        vues = "+".join(f"eq(n\\,{round(t * FPS) - 3})" for t in temps[1:])
-        subprocess.run(ff + ["-i", str(sortie / "reel.mp4"), "-vf", f"select='{vues}',scale=360:-1,tile=4x{-(-(len(temps) - 1) // 4)}", "-frames:v", "1",
-                             str(sortie / "planche.jpg")], check=True)
-    (sortie / "reel.json").write_text(json.dumps({"jour": dt.date.fromisoformat(donnees["genere_le"]).isoformat(), "texte": texte(c, cartes, items)},
-                                                 ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"Reel : {len(cartes)} actualités, {temps[-1]} secondes.")
+        travail = Path(d)
+        plan = plan_du_soir(jour, travail)
+        temps = monter(c, cartes, items, musique, plan, travail)
+        (sortie / "reel.mp4").write_bytes((travail / "reel.mp4").read_bytes())
+    if souci := film.mesurer(sortie / "reel.mp4"):
+        print(f"Reel : {souci}.")
+        return 1
+    # Planche de contrôle : chaque écran juste avant qu'il change.
+    vues = "+".join(f"eq(n\\,{round(t * film.FPS) - 15})" for t in temps)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(sortie / "reel.mp4"), "-vf", f"select='{vues}',scale=360:-1,tile=3x2", "-frames:v", "1", str(sortie / "planche.jpg")], check=True)
+    (sortie / "reel.json").write_text(json.dumps({"jour": jour.isoformat(), "texte": texte(c, cartes, items, musique["credit"])}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"Reel : {len(cartes)} actualités, {temps[-1]} secondes, {musique['credit']}.")
     return 0
 
 
