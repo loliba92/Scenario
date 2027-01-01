@@ -13,6 +13,7 @@ Usage : python3 scripts/social/film.py <dossier de sortie> [--fiche fiche.json] 
 « --fiche » refait le film depuis la fiche corrigée à la main, dans le même dossier (ses photos sont à côté). Gestes et leurs verbes, décors, musiques (domaine public) : assets/social/films/decor.json."""
 import argparse
 import datetime as dt
+import html
 import json
 import os
 import re
@@ -33,7 +34,7 @@ from _chromium import chromium_launch_kwargs  # noqa: E402
 
 FILMS = ROOT / "assets" / "social" / "films"
 L, H, FPS, PHOTO = 1080, 1920, 30, 1090          # la photo occupe le haut de l'écran, sur PHOTO pixels
-MINIMUM, MAXIMUM, LEGENDE_MAX = 5, 6, 75
+MINIMUM, MAXIMUM, LEGENDE_MAX = 5, 6, 105
 NOMBRES = {5: "cinq", 6: "six"}
 DECOR = json.loads((FILMS / "decor.json").read_text(encoding="utf-8"))
 GESTES = {v.lower(): n for n, g in enumerate(DECOR["gestes"]) for v in g["verbes"]}          # chaque verbe a son geste filmé
@@ -43,7 +44,7 @@ STYLE = """*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;back
 i{display:block;width:150px;height:3px;background:#C27C1D;margin:44px 0 40px}.pres{font-stretch:112%;font-size:60px;letter-spacing:.4em;padding-left:.4em}
 .s1{font-size:82px;font-weight:700;font-stretch:88%}.s2{font-size:82px;font-weight:500;font-stretch:88%;margin-top:26px;line-height:1.12}.adr{font-size:44px;font-weight:500;margin-top:34px}
 .titre{position:absolute;left:0;right:0;top:1440px;text-align:center;font-weight:700;font-stretch:84%;font-size:86px;line-height:1.1}.titre small{display:block;font-size:50px;color:#e0a040;margin-bottom:18px}
-.v{position:absolute;left:72px;right:72px;top:1160px}.v small{display:block;font-size:46px;font-weight:700;color:#e0a040}
+.v{position:absolute;left:72px;right:72px;top:1130px}.v small{display:block;font-size:46px;font-weight:700;color:#e0a040}
 .v b{display:block;width:max-content;font-size:190px;font-weight:800;font-stretch:78%;letter-spacing:-.02em;line-height:.98;margin:10px 0 26px}.g{text-shadow:0 3px 34px rgba(0,0,0,.55),0 0 6px rgba(0,0,0,.35)}.v p{font-size:59px;font-weight:500;line-height:1.24;text-wrap:balance}"""
 LOGO = '<strong class="logo">Scéna<em>rio</em></strong>'
 
@@ -52,7 +53,7 @@ CONSIGNE = """Tu écris le film du dimanche d'un site d'actualité français : l
 Prends toutes les nouvelles qui conviennent, douze au plus, de la plus belle à la moins belle, puis pour chacune écris :
 - `verbe` : un verbe de cette liste, et seulement de cette liste (chacun a son geste filmé), celui qui dit le mieux ce que des gens font vraiment dans cette nouvelle : VERBES. Jamais deux fois le même ;
 - `lieu` : le pays, sans sigle, ou « Monde » ;
-- `legende` : une phrase complète de 75 caractères au plus, au présent, comprise par un enfant de douze ans, qui dit le fait précis : qui, quoi, où. Un nom peu connu est expliqué en deux mots (« la peintre Marie Laurencin »). Pas de point à la fin. Rien qui ne soit écrit dans la nouvelle. Un chiffre dit toujours sa référence (« la meilleure année depuis 2019 »), sinon il ne s'écrit pas. Ni « hier » ni « demain » ni jour de la semaine : le film paraît dimanche.
+- `legende` : une phrase complète de 70 à 105 caractères, au présent, comprise par un enfant de douze ans, qui apprend quelque chose : le détail le plus parlant de l'article (un âge, une date, un nombre, un objet, un geste), jamais une généralité. Trop vague : « Des experts réparent les trésors du musée de Mossoul ». Bien : « À Mossoul, Français et Irakiens recollent un lion de pierre de 3 000 ans, brisé par Daesh ». Le mot exact : une dent retrouvée n'est pas une tombe, un chien offert au pape mais confié à ses secrétaires n'est pas son chien. Un nom peu connu est expliqué en deux mots (« la peintre Marie Laurencin »). Pas de point à la fin. Rien qui ne soit écrit dans la nouvelle. Un chiffre dit toujours sa référence (« la meilleure année depuis 2019 »), sinon il ne s'écrit pas. Ni « hier » ni « demain » ni jour de la semaine : le film paraît dimanche.
 
 Le film est positif et poétique. Écarte : mort et disparition, guerre en cours, crime, accident, procès, politique d'aujourd'hui, militantisme ou mobilisation (même racontés par un musée ; les personnages de l'Histoire conviennent), polémique, sujet triste, sondage, publicité. Une réparation après un drame est la bienvenue ; un désaccord cité en passant n'écarte pas une belle nouvelle (l'intronisation d'un enfant chef religieux est belle, même si un pays voisin s'en agace). Écarte aussi ce qui ne se voit pas sur une photo, et ne garde qu'une nouvelle par affaire. Varie les pays et les domaines. S'il y en a moins de douze qui conviennent, donnes-en moins.
 
@@ -61,6 +62,7 @@ Réponds par un JSON : {"items": [{"id": "...", "verbe": "...", "lieu": "...", "
 """
 VERIFICATION = """Tu contrôles les légendes d'un film diffusé sans autre relecture. Compare chacune aux FAITS de sa nouvelle. `ok` est vrai seulement si :
 - tout ce que dit la légende est écrit dans les faits, sans exagération ni raccourci qui change le sens (« va rouvrir » n'est pas « a rouvert ») ; le lieu est le bon ;
+- chaque mot est exact (une dent n'est pas une tombe, une intronisation n'est pas une élection) et la phrase apprend au moins un détail précis, pas une généralité ;
 - le verbe correspond vraiment à ce qui se passe ;
 - un chiffre qui mesure un succès ou une hausse dit sa référence (« la meilleure année depuis 2019 ») ;
 - le sujet de la légende n'est ni un décès, ni un drame, ni une polémique, et il ne touche ni à la politique, ni à un parti, ni à une mobilisation militante d'aujourd'hui (le patrimoine et les personnages de l'Histoire, comme la maison du général de Gaulle, conviennent) ;
@@ -78,14 +80,38 @@ Réponds uniquement en JSON : {"vu": "...", "defaut": "le défaut en une phrase,
 
 
 # ---------------------------------------------------------------- les sujets
+def lire_article(page: str, signes: int = 1800) -> str:
+    """Les premiers paragraphes d'une page. Sans eux, la légende n'avait que deux lignes d'extrait : vague, et deux fois inexacte (1er janvier 2027)."""
+    page = re.sub(r"(?s)<(script|style|header|nav|footer|aside)\b.*?</\1>", "", page)
+    paras = (" ".join(html.unescape(re.sub(r"<[^>]+>", "", x)).split()) for x in re.findall(r"(?s)<p\b[^>]*>(.*?)</p>", page))
+    return " ".join(x for x in paras if len(x) > 80 and re.search(r"[.!?…»\"”]$", x))[:signes]
+
+
+def faits_en_plus(it: dict, lus: int = 2) -> str:
+    """Le texte des deux articles les plus proches qui se laissent lire ; un site qui refuse est laissé de côté."""
+    import reseaux
+    textes = []
+    for lien in [l for l in reseaux.liens_par_proximite(it) if not reseaux.est_revue_de_presse(l)][:4]:
+        try:
+            r = urllib.request.Request(lien["url"], headers={"User-Agent": "NewsImageLookup/1.0 (low volume)"})
+            textes.append(lire_article(urllib.request.urlopen(r, timeout=8).read(3_000_000).decode("utf-8", "ignore")))
+        except Exception:  # noqa: BLE001
+            continue
+        if sum(map(bool, textes)) == lus:
+            break
+    return " ".join(filter(None, textes))
+
+
 def candidates(donnees: dict, jour: dt.date) -> list[dict]:
     """Les nouvelles de Monde & Culture des sept derniers jours et nos décryptages de culture ; jamais une disparition."""
     import culture
     etat = culture.lire()
     liste = [it for it in culture.a_regarder(donnees) if etat[it["id"]].get("theme") != "Disparition" and not culture.DISPARITION.search(it["titre_fr"])
              and it.get("date") and (jour - dt.date.fromisoformat(it["date"])).days <= 7]
-    sujets = [{"id": it["id"], "faits": f'{it["titre_fr"]}. {it["en_clair"]} ' + " ".join(x[:300] for x in (it.get("extraits") or [])[:3]), "fiche": it} for it in liste]
-    return sujets + [{"id": d["nom"], "faits": f'{d["titre"]}. {d["chapeau"]}', "photo": d["image"], "credit": d["credit"]} for d in culture.decryptages(donnees) if d["domaine"] in ("Culture", "culture-divertissement")]
+    with ThreadPoolExecutor(8) as fils:
+        plus = list(fils.map(faits_en_plus, liste))
+    sujets = [{"id": it["id"], "faits": f'{it["titre_fr"]}. {it["en_clair"]} ' + " ".join(x[:300] for x in (it.get("extraits") or [])[:3]) + f" ARTICLE : {texte}", "fiche": it} for it, texte in zip(liste, plus)]
+    return sujets + [{"id": d["nom"], "faits": f'{d["titre"]}. {d["chapeau"]} ARTICLE : ' + lire_article((ROOT / "decryptages" / f'{d["nom"]}.html').read_text(encoding="utf-8")), "photo": d["image"], "credit": d["credit"]} for d in culture.decryptages(donnees) if d["domaine"] in ("Culture", "culture-divertissement")]
 
 
 def defaut(x: dict, jour: dt.date, pris: set) -> str:
@@ -96,7 +122,7 @@ def defaut(x: dict, jour: dt.date, pris: set) -> str:
     if GESTES[x["verbe"].lower()] in pris:
         return "ce geste est déjà pris par une autre nouvelle, choisis un autre verbe"
     if not 20 <= len(x["legende"]) <= LEGENDE_MAX:
-        return f"la légende compte {len(x['legende'])} caractères ; il en faut 75 au plus"
+        return f"la légende compte {len(x['legende'])} caractères ; il en faut {LEGENDE_MAX} au plus"
     if not x["lieu"] or len(x["lieu"]) > 34:
         return "le lieu manque ou est trop long"
     return " ".join(dates_texte.defauts(x["legende"], jour))
@@ -270,7 +296,7 @@ def monter(fiche: dict, sortie: Path) -> list[float]:
     textes = {"ouv": f'<div class="mid">{LOGO}<i></i><span class="pres">présente</span></div>',
               "titre": f'<div class="titre"><small>Monde &amp; Culture</small>La semaine<br>en {NOMBRES[n]} verbes</div>',
               "fin": f'<div class="mid"><p class="s1">Rien n’est écrit à l’avance</p><p class="s2">La suite, c’est à vous<br>de l’écrire</p><i></i>{LOGO}<span class="adr">lesscenarios.fr</span></div>'}
-    ech = lambda s: fr(s).replace("&", "&amp;").replace("<", "&lt;")
+    ech = lambda s: fr(s).replace("'", "’").replace("&", "&amp;").replace("<", "&lt;")
     ecran = lambda s, vu, cache: f'<div class="v"><small style="{vu}">{ech(s["lieu"])}</small><b style="{cache}">{ech(s["verbe"])}</b><p style="{vu}">{ech(s["legende"])}</p></div>'
     for i, s in enumerate(sujets):          # le verbe reste en place quand le geste laisse place à la photo ; pays et légende n'arrivent qu'avec elle
         textes |= {f"g{i}": ecran(s, "visibility:hidden", "").replace('"v"', '"v g"'), f"v{i}": ecran(s, "", "visibility:hidden")}
@@ -354,7 +380,7 @@ def mesurer(film: Path) -> str:
     infos = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(film), "-af", "volumedetect", "-vf", "blackdetect=d=1.5:pix_th=0.06", "-f", "null", "-"], capture_output=True, text=True).stderr
     h, m, s = map(float, re.search(r"Duration: (\d+):(\d+):([\d.]+)", infos).groups())
     volume, noir = float(re.search(r"mean_volume: (-?[\d.]+)", infos)[1]), [float(x) for x in re.findall(r"black_start:([\d.]+)", infos)]
-    if not 35 <= h * 3600 + m * 60 + s <= 60:
+    if not 35 <= h * 3600 + m * 60 + s <= 62:
         return "durée anormale"
     if not -26 <= volume <= -10:
         return f"son anormal ({volume} dB)"
