@@ -3136,9 +3136,10 @@ def points_de(it: dict) -> str:
     return f'<ul class="fl-points">{lignes}</ul>' if lignes else ""
 
 
-def carte_fil(it: dict, aujourdhui: dt.date, grande: bool = False, haut: bool = False) -> str:
+def carte_fil(it: dict, aujourdhui: dt.date, grande: bool = False, haut: bool = False, notre: dict | None = None) -> str:
     """Une carte du fil : photo, titre, média. Elle se déplie : résumé, scénario lié, article à lire. Sans résumé, elle mène
     à l'article ; sans article, à l'édition de Scénario qui a traité le sujet ; sinon pas de carte."""
+    import build_html
     vus, uniques = set(), []
     for l in it.get("liens") or []:
         if isinstance(l, dict) and l.get("url") and l.get("source") not in vus:
@@ -3158,7 +3159,9 @@ def carte_fil(it: dict, aujourdhui: dt.date, grande: bool = False, haut: bool = 
     fig = "" if "<img" not in fig else re.sub(r'onerror="[^"]*"', 'onerror="this.parentNode.remove()"', re.sub(r'<span class="nw-repli".*?</span>', "", fig, flags=re.S))
     deplie = bool(it.get("en_clair")) and not l.get("interne")
     ligne = (f'<p class="fl-src"><b>{e(source)}</b>' + (f'<span class="fl-plus"> et {autres}\u00a0autre{"s" if autres > 1 else ""}</span>' if autres else ""))
-    texte = lambda fin: f'{fig}<div class="fl-txt"><p class="fl-tag">{e(nom_domaine(it))}{hier}</p><h3 class="fl-t">{typo(guillemets(titre))}</h3>{ligne}{fin}</p></div>'
+    # Notre décryptage du même sujet, comme sur l'accueil (propriétaire, 1er janvier 2027 : « quand je clique je ne tombe pas sur mon décryptage »)
+    decryptage = f'<a class="suite fl-dec" href="{e(notre["chemin"])}">Lire notre décryptage</a>' if notre and deplie else ""
+    texte = lambda fin: f'{fig}<div class="fl-txt"><p class="fl-tag">{e(nom_domaine(it))}{hier}</p><h3 class="fl-t">{build_html.mots_entiers(typo(guillemets(titre)))}</h3>{ligne}{fin}</p>{decryptage}</div>'
     tete = (f'<article class="fl{" fl-grande" if grande else ""}" id="n-{e(it["id"])}" data-date="{e(date_de(it))}"{theme}{" data-haut" if haut else ""} '
             f'data-rub="{"france" if zone_de(it) == "france" else "monde"} {e(it["domaine"])}">')
     if l.get("interne"):
@@ -3232,10 +3235,13 @@ def rendre_fil(donnees: dict, histo_climat: dict | None = None) -> str:
         par_jour.setdefault(jour_meme if it["id"] in haut else date_de(it) or jour_meme, []).append(it)
     h, toutes = [], [dict(it, date=date_de(it) or j) for j, l in donnees["jours"].items() for it in l]
     import build_html
+    articles = decryptage_publication.index()
     for jour in sorted(par_jour, reverse=True):
-        cartes = [c for c in (carte_fil(it, aujourdhui, grande=(k == 0), haut=it["id"] in haut) for k, it in enumerate(par_jour[jour])) if c]
+        trouves = {it["id"]: decryptage_publication.article_du_sujet(dict(it, date=date_de(it) or jour), articles) for it in par_jour[jour]}
+        notre = lambda it: d if (d := trouves[it["id"]]) and d["jour"] != jour else None      # celui du jour a déjà sa propre carte dans cette journée
+        cartes = [c for c in (carte_fil(it, aujourdhui, grande=(k == 0), haut=it["id"] in haut, notre=notre(it)) for k, it in enumerate(par_jour[jour])) if c]
         if cartes:
-            for d in (d for d in decryptage_publication.index() if d["jour"] == jour):      # à sa place, selon son importance
+            for d in (d for d in articles if d["jour"] == jour):      # à sa place, selon son importance
                 rang = decryptage_publication.place(d, par_jour[jour], toutes)                # au plus tard après les cinq premières : jamais replié
                 cartes.insert(min(rang, PLACE_FRANCE), carte_maison(d))
             if not h:                                       # téléphone : sous la nouvelle principale, comme sur l'accueil ; ordinateur : colonne de droite

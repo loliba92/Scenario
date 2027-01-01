@@ -232,6 +232,8 @@ class ArticleDuSujetTest(unittest.TestCase):
         self.assertIsNone(f())
         self.assertIsNone(f(titre="SpaceX réussit un vol de Starship"))
         self.assertIsNone(f(titre="SpaceX reconnaît avoir limité Starlink en Ukraine", date="2026-11-01"))
+        vague = [{"sujet": "z", "sujet_titre": "Budget : ce qui change en France depuis janvier pour les retraités", "jour": "2026-12-24", "liens": []}]
+        self.assertIsNone(p.article_du_sujet({"id": "t", "titre": "Des boîtes de thon vendues en France depuis janvier rappelées", "date": "2026-12-24"}, vague))      # 1er janvier 2027
 
 
 class Tableau(unittest.TestCase):

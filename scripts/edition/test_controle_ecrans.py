@@ -22,6 +22,10 @@ REDITE = ("d", "Le pape espère la paix pour Noël")
 class ControleEcransTest(unittest.TestCase):
     def test_ecrans_d_accord(self):
         self.assertEqual(c.controler(accueil(A, B), fil(A, B), CLIMAT), [])
+        lien = '<a class="ach-dl" href="decryptages/x.html">Lire notre décryptage</a>'
+        avec = accueil(A, B).replace("</li>", lien + "</li>", 1)
+        self.assertTrue(any("décryptage" in x for x in c.controler(avec, fil(A, B), CLIMAT)))
+        self.assertEqual(c.controler(avec, fil(A, B) + lien, CLIMAT), [])
 
     def test_chaque_desaccord_est_signale(self):
         for attendu, args in (("même histoire deux fois", (accueil(A, REDITE), fil(A, REDITE), CLIMAT)),

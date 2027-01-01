@@ -394,6 +394,9 @@ class RenduTest(unittest.TestCase):
         self.assertIn(f'href="{it["liens"][0]["url"]}" target="_blank" rel="noopener noreferrer"', carte)
         self.assertLess(carte.index("<summary"), carte.index('class="fl-res"'))     # le résumé d'abord, l'article ensuite
         self.assertLess(carte.index('class="fl-res"'), carte.index('class="fl-lire"'))
+        notre = a.carte_fil(it, a.dt.date(2026, 12, 6), notre={"chemin": "decryptages/x.html"})
+        self.assertIn('href="decryptages/x.html">Lire notre décryptage</a>', notre.partition("</summary>")[0])      # visible sans déplier, comme sur l'accueil
+        self.assertNotIn("Lire notre décryptage", carte)
         self.assertIn("(nouvel onglet)", carte)                 # annoncé aux lecteurs d'écran, pas affiché
         self.assertEqual(a.carte_fil(dict(it, liens=[], couverture={"etat": "non"}), a.dt.date(2026, 12, 6)), "")   # sans article ni édition, pas de carte
         traite = a.carte_fil(dict(it, liens=[], couverture={"etat": "traite", "date": "2026-12-02", "titre": "x"}), a.dt.date(2026, 12, 6))

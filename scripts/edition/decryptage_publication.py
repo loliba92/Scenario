@@ -49,10 +49,21 @@ def mots_du_titre(x: dict) -> set[str]:
     return {m[:6] for m in re.findall(r"\w+", normaliser(x.get("titre", ""))) if len(m) >= 5 or m.isdigit()}
 
 
+# Mots qui ne disent pas de quoi on parle : des boîtes de thon étaient reliées au budget par « depuis », « France » et « janvier » (1er janvier 2027).
+BANALS = {m[:6] for m in """depuis france français française premier première après avant contre selon entre toute toutes leurs encore moins année années
+          janvier février mars avril juillet septembre octobre novembre décembre""".split()}
+
+
+def mots_du_sujet(titre: str) -> set[str]:
+    return {m for m in mots_du_titre({"titre": titre}) if not m.isdigit()} - BANALS
+
+
 def article_du_sujet(it: dict, publies: list[dict]) -> dict | None:
-    """Notre article sur cette actualité, s'il existe : même fiche, une source en commun, ou titres très proches à trois jours près."""
+    """Notre article sur cette actualité, s'il existe : même fiche, une source en commun, ou trois mots du sujet en commun à trois jours près.
+    Si plusieurs conviennent, le plus proche, pas le plus récent."""
     liens = {x.get("url") if isinstance(x, dict) else x for x in it.get("liens") or []}
-    mots, jour = mots_du_titre(it), it.get("date") or it.get("recent") or ""
+    mots, jour = mots_du_sujet(it.get("titre") or ""), it.get("date") or it.get("recent") or ""
+    meilleur, score = None, 2
     for p in reversed(publies):
         if p["sujet"] == it["id"] or liens & set(p.get("liens") or []):
             return p
@@ -60,9 +71,10 @@ def article_du_sujet(it: dict, publies: list[dict]) -> dict | None:
             ecart = abs((dt.date.fromisoformat(jour[:10]) - dt.date.fromisoformat(p["jour"])).days)
         except ValueError:
             continue
-        if ecart <= 3 and len(mots & mots_du_titre({"titre": p["sujet_titre"]})) >= 3:
-            return p
-    return None
+        communs = len(mots & mots_du_sujet(p["sujet_titre"]))
+        if ecart <= 3 and communs > score:
+            meilleur, score = p, communs
+    return meilleur
 
 
 def place(d: dict, items: list[dict], toutes: list[dict]) -> int:
