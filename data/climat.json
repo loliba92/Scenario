@@ -997,53 +997,105 @@
    "variation": 0
   },
   "2026-12-31": {
-   "score": 37,
+   "score": 35,
    "etiquette": "Inquiétant",
-   "nb": 89,
+   "nb": 81,
    "cote": "off",
    "facteurs": [
-    {
-     "id": "le-president-americain-donald-trump-envisagerait-une-nouvell",
-     "titre": "L'Iran se dit prêt à une guerre totale après les menaces de Trump",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 4
-    },
     {
      "id": "frappes-meurtrieres-entre-l-ukraine-et-la-russie-a-quelques-",
      "titre": "Dix morts en Russie dans une frappe ukrainienne avant la trêve",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 3
+     "part": 4
+    },
+    {
+     "id": "avalanche-dans-le-cachemire-au-moins-65-personnes-sont-morte",
+     "titre": "Au moins 65 morts dans une avalanche au Cachemire",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 4
     },
     {
      "id": "snapchat-will-add-a-90-minute-time-limit-for-teens-as-part-o",
      "titre": "Snapchat limitera l'accès des ados à 90 minutes par jour",
      "sens": "on",
      "facteur": "avis du modèle",
-     "part": 3
+     "part": 4
     }
    ],
    "cotes": {
     "off": [
-     "L'Iran se dit prêt à une guerre totale après les menaces de Trump",
      "Dix morts en Russie dans une frappe ukrainienne avant la trêve",
-     "Au moins 65 morts dans une avalanche au Cachemire"
+     "Au moins 65 morts dans une avalanche au Cachemire",
+     "Turquie : un autocar de touristes chute dans un ravin, 23 morts"
     ],
     "on": [
      "Snapchat limitera l'accès des ados à 90 minutes par jour",
-     "Budget et Sécu : le Conseil constitutionnel valide l'essentiel",
-     "La Grèce va interdire les réseaux sociaux aux moins de 15 ans"
+     "La France a un budget au 1er janvier : une première depuis 2023",
+     "Forêts : l'UE interdit d'importer café et cacao issus du déboisement"
     ]
    },
    "sur": 10,
-   "inquietent": 55,
-   "rassurent": 17,
+   "inquietent": 53,
+   "rassurent": 14,
    "temps": [
-    12,
-    43,
-    17,
-    17,
+    13,
+    40,
+    14,
+    14,
+    0
+   ],
+   "variation": 0
+  },
+  "2027-01-01": {
+   "score": 37,
+   "etiquette": "Inquiétant",
+   "nb": 83,
+   "cote": "off",
+   "facteurs": [
+    {
+     "id": "le-president-americain-donald-trump-envisagerait-une-nouvell",
+     "titre": "L'Iran se dit prêt à la guerre face aux projets de frappes de Trump",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 4
+    },
+    {
+     "id": "world-leaders-condemn-u-s-strike-on-cuba-but-show-little-wil",
+     "titre": "Frappe sur Cuba : le monde condamne l'attaque sans agir",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 1
+    },
+    {
+     "id": "le-conseil-constitutionnel-valide-l-essentiel-des-budgets-de",
+     "titre": "La France a un budget au 1er janvier : une première depuis 2023",
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "part": 2
+    }
+   ],
+   "cotes": {
+    "off": [
+     "L'Iran se dit prêt à la guerre face aux projets de frappes de Trump",
+     "Frappe sur Cuba : le monde condamne l'attaque sans agir",
+     "Turquie : un autocar de touristes chute dans un ravin, 23 morts"
+    ],
+    "on": [
+     "La France a un budget au 1er janvier : une première depuis 2023",
+     "Le monde accueille 2027 avec des feux d'artifice et l'espoir de paix",
+     "Cuba : le renseignement américain n'a pas trouvé de missiles"
+    ]
+   },
+   "sur": 10,
+   "inquietent": 50,
+   "rassurent": 13,
+   "temps": [
+    13,
+    37,
+    20,
+    13,
     0
    ],
    "variation": 2

@@ -1,7 +1,330 @@
 {
  "version": 2,
- "maj": "2026-12-31",
+ "maj": "2027-01-01",
  "questions": [
+  {
+   "jour": "2027-01-01",
+   "src": "plus-enclin-a-passer-a-l-action-trump-envisage-de-nouvelles-",
+   "n": 2,
+   "s": "Trump envisage des frappes contre l’Iran",
+   "q": "Quel secrétaire d’État américain a été consulté par Trump ?",
+   "c": [
+    "Antony Blinken",
+    "Mike Pompeo",
+    "Marco Rubio",
+    "Rex Tillerson"
+   ],
+   "b": 2,
+   "x": "Le chef de la diplomatie états-unienne Marco Rubio a été consulté par le président.",
+   "lien": "actualite.html#n-plus-enclin-a-passer-a-l-action-trump-envisage-de-nouvelles-",
+   "date_fait": "2027-01-01"
+  },
+  {
+   "jour": "2027-01-01",
+   "src": "plus-enclin-a-passer-a-l-action-trump-envisage-de-nouvelles-",
+   "n": 3,
+   "s": "Trump envisage des frappes contre l’Iran",
+   "q": "Quel est le nom du détroit stratégique où ont eu lieu les attaques ?",
+   "c": [
+    "Détroit de Gibraltar",
+    "Détroit d’Ormuz",
+    "Détroit de Malacca",
+    "Détroit de Béring"
+   ],
+   "b": 1,
+   "x": "Les attaques iraniennes ont eu lieu dans le détroit d’Ormuz, passage clé pour le transport du pétrole.",
+   "lien": "actualite.html#n-plus-enclin-a-passer-a-l-action-trump-envisage-de-nouvelles-",
+   "date_fait": "2027-01-01"
+  },
+  {
+   "jour": "2027-01-01",
+   "src": "world-leaders-condemn-u-s-strike-on-cuba-but-show-little-wil",
+   "n": 2,
+   "s": "Frappe américaine sur Cuba",
+   "q": "Quel président américain a ordonné l’attaque sur Cuba ?",
+   "c": [
+    "Joe Biden",
+    "Barack Obama",
+    "Donald Trump",
+    "George W. Bush"
+   ],
+   "b": 2,
+   "x": "Donald Trump a ordonné la frappe sur Cuba et a réuni des dirigeants latino-américains en Floride.",
+   "lien": "actualite.html#n-world-leaders-condemn-u-s-strike-on-cuba-but-show-little-wil",
+   "date_fait": "2027-01-01"
+  },
+  {
+   "jour": "2027-01-01",
+   "src": "trump-signs-bill-banning-chinese-car-sales-in-us-until-at-le",
+   "n": 1,
+   "s": "Trump interdit les voitures chinoises aux États-Unis",
+   "q": "Quel pays voit ses voitures interdites de vente aux États-Unis ?",
+   "c": [
+    "Japon",
+    "Chine",
+    "Corée du Sud",
+    "Allemagne"
+   ],
+   "b": 1,
+   "x": "Donald Trump a signé une loi interdisant la vente de voitures chinoises aux États-Unis jusqu’en 2042.",
+   "lien": "actualite.html#n-trump-signs-bill-banning-chinese-car-sales-in-us-until-at-le",
+   "date_fait": "2027-01-01"
+  },
+  {
+   "jour": "2027-01-01",
+   "src": "sabrina-roubache-ministre-de-l-enseignement-professionnel-et",
+   "n": 1,
+   "s": "Démission de Sabrina Roubache",
+   "q": "Quel poste Sabrina Roubache a-t-elle quitté ?",
+   "c": [
+    "Ministre de l’Éducation",
+    "Ministre de l’Enseignement professionnel",
+    "Ministre de la Culture",
+    "Ministre de l’Économie"
+   ],
+   "b": 1,
+   "x": "Sabrina Roubache était ministre déléguée à l’Enseignement professionnel avant de démissionner.",
+   "lien": "actualite.html#n-sabrina-roubache-ministre-de-l-enseignement-professionnel-et",
+   "date_fait": "2026-12-31"
+  },
+  {
+   "jour": "2027-01-01",
+   "src": "sabrina-roubache-ministre-de-l-enseignement-professionnel-et",
+   "n": 2,
+   "s": "Démission de Sabrina Roubache",
+   "q": "Quel président de la République a nommé Sabrina Roubache ?",
+   "c": [
+    "Nicolas Sarkozy",
+    "François Hollande",
+    "Emmanuel Macron",
+    "Jacques Chirac"
+   ],
+   "b": 2,
+   "x": "Sabrina Roubache est une proche d’Emmanuel Macron, qui l’avait nommée au gouvernement.",
+   "lien": "actualite.html#n-sabrina-roubache-ministre-de-l-enseignement-professionnel-et",
+   "date_fait": "2026-12-31"
+  },
+  {
+   "jour": "2027-01-01",
+   "src": "sabrina-roubache-ministre-de-l-enseignement-professionnel-et",
+   "n": 3,
+   "s": "Démission de Sabrina Roubache",
+   "q": "Quel est le métier d’origine de Sabrina Roubache avant la politique ?",
+   "c": [
+    "Avocate",
+    "Cheffe d’entreprise",
+    "Journaliste",
+    "Enseignante"
+   ],
+   "b": 1,
+   "x": "Sabrina Roubache était cheffe d’entreprise avant d’entrer au gouvernement, et elle retourne à ce métier.",
+   "lien": "actualite.html#n-sabrina-roubache-ministre-de-l-enseignement-professionnel-et",
+   "date_fait": "2026-12-31"
+  },
+  {
+   "jour": "2027-01-01",
+   "src": "donald-trump-annonce-des-nouveaux-droits-de-douane-de-15-sur",
+   "n": 2,
+   "s": "Trump taxe le cuivre importé",
+   "q": "Quel pays est le premier exportateur mondial de cuivre raffiné ?",
+   "c": [
+    "Chili",
+    "Chine",
+    "États-Unis",
+    "Australie"
+   ],
+   "b": 0,
+   "x": "Le Chili est le premier producteur et exportateur mondial de cuivre raffiné.",
+   "lien": "actualite.html#n-donald-trump-annonce-des-nouveaux-droits-de-douane-de-15-sur",
+   "date_fait": "2027-01-01"
+  },
+  {
+   "jour": "2027-01-01",
+   "src": "u-s-airlines-ask-trump-not-to-impose-tariffs-on-brazilian-je",
+   "n": 2,
+   "s": "Taxe sur les avions brésiliens",
+   "q": "Quel constructeur aéronautique brésilien est concerné ?",
+   "c": [
+    "Boeing",
+    "Airbus",
+    "Embraer",
+    "Bombardier"
+   ],
+   "b": 2,
+   "x": "Embraer est le principal constructeur aéronautique brésilien, concurrent de Boeing et Airbus.",
+   "lien": "actualite.html#n-u-s-airlines-ask-trump-not-to-impose-tariffs-on-brazilian-je",
+   "date_fait": "2027-01-01"
+  },
+  {
+   "jour": "2027-01-01",
+   "src": "cuba-le-president-miguel-d-az-canel-convaincu-qu-un-dialogue",
+   "n": 1,
+   "s": "Le président cubain veut dialoguer avec Washington",
+   "q": "Quel dirigeant cubain propose un dialogue aux États-Unis ?",
+   "c": [
+    "Fidel Castro",
+    "Raúl Castro",
+    "Miguel Díaz-Canel",
+    "José Martí"
+   ],
+   "b": 2,
+   "x": "Miguel Díaz-Canel, président de Cuba, s’est dit convaincu qu’un dialogue respectueux avec Washington est possible.",
+   "lien": "actualite.html#n-cuba-le-president-miguel-d-az-canel-convaincu-qu-un-dialogue",
+   "date_fait": "2027-01-01"
+  },
+  {
+   "jour": "2027-01-01",
+   "src": "a-compter-du-1er-janvier-l-europe-cesse-ses-importations-de-",
+   "n": 1,
+   "s": "L’UE cesse d’importer du gaz russe",
+   "q": "Quel produit énergétique l’Union européenne cesse-t-elle d’importer de Russie ?",
+   "c": [
+    "Pétrole brut",
+    "Gaz naturel liquéfié",
+    "Charbon",
+    "Uranium"
+   ],
+   "b": 1,
+   "x": "L’Union européenne met fin à ses importations de gaz naturel liquéfié (GNL) en provenance de Russie.",
+   "lien": "actualite.html#n-a-compter-du-1er-janvier-l-europe-cesse-ses-importations-de-",
+   "date_fait": "2026-12-31"
+  },
+  {
+   "jour": "2027-01-01",
+   "src": "a-compter-du-1er-janvier-l-europe-cesse-ses-importations-de-",
+   "n": 2,
+   "s": "L’UE cesse d’importer du gaz russe",
+   "q": "Quel pays l’UE va-t-elle solliciter pour remplacer le gaz russe ?",
+   "c": [
+    "Qatar",
+    "Algérie",
+    "États-Unis",
+    "Norvège"
+   ],
+   "b": 2,
+   "x": "L’UE prévoit de recourir davantage aux livraisons américaines de GNL.",
+   "lien": "actualite.html#n-a-compter-du-1er-janvier-l-europe-cesse-ses-importations-de-",
+   "date_fait": "2026-12-31"
+  },
+  {
+   "jour": "2027-01-01",
+   "src": "huawei-le-geant-chinois-des-telecoms-a-mis-en-vente-son-usin",
+   "n": 2,
+   "s": "Huawei vend son usine alsacienne",
+   "q": "Quelle institution européenne menace d’interdire les équipements Huawei ?",
+   "c": [
+    "Le Conseil de l’Europe",
+    "La Commission européenne",
+    "L’Union européenne",
+    "L’OTAN"
+   ],
+   "b": 2,
+   "x": "Huawei est menacé d’une interdiction de ses équipements télécoms dans l’Union européenne.",
+   "lien": "actualite.html#n-huawei-le-geant-chinois-des-telecoms-a-mis-en-vente-son-usin",
+   "date_fait": "2027-01-01"
+  },
+  {
+   "jour": "2027-01-01",
+   "src": "congo-and-rwanda-backed-rebels-announce-one-month-pause-in-f",
+   "n": 1,
+   "s": "Trêve d’un mois dans l’est de la RDC",
+   "q": "Qui a annoncé une pause humanitaire d’un mois dans l’est de la RDC ?",
+   "c": [
+    "Le gouvernement congolais et les rebelles soutenus par le Rwanda",
+    "L’ONU et l’Union africaine",
+    "La France et le Royaume-Uni",
+    "Les rebelles du M23 et l’armée ougandaise"
+   ],
+   "b": 0,
+   "x": "Le gouvernement de la RDC et les rebelles soutenus par le Rwanda ont annoncé une trêve d’un mois.",
+   "lien": "actualite.html#n-congo-and-rwanda-backed-rebels-announce-one-month-pause-in-f",
+   "date_fait": "2027-01-01"
+  },
+  {
+   "jour": "2027-01-01",
+   "src": "congo-and-rwanda-backed-rebels-announce-one-month-pause-in-f",
+   "n": 2,
+   "s": "Trêve d’un mois dans l’est de la RDC",
+   "q": "Quel pays est accusé de soutenir les rebelles dans l’est de la RDC ?",
+   "c": [
+    "Le Rwanda",
+    "L’Ouganda",
+    "Le Burundi",
+    "La Tanzanie"
+   ],
+   "b": 0,
+   "x": "Les rebelles sont décrits comme soutenus par le Rwanda.",
+   "lien": "actualite.html#n-congo-and-rwanda-backed-rebels-announce-one-month-pause-in-f",
+   "date_fait": "2027-01-01"
+  },
+  {
+   "jour": "2027-01-01",
+   "src": "samu-urgences-de-france-greve-a-partir-du-4-janvier-pour-obt",
+   "n": 2,
+   "s": "Grève nationale du Samu-Urgences de France",
+   "q": "Quel ministère est visé par les revendications du Samu-Urgences de France ?",
+   "c": [
+    "Le ministère de la Santé",
+    "Le ministère de l’Intérieur",
+    "Le ministère du Travail",
+    "Le ministère de l’Éducation"
+   ],
+   "b": 0,
+   "x": "Le syndicat dénonce l’absence de réponses du ministère de la Santé.",
+   "lien": "actualite.html#n-samu-urgences-de-france-greve-a-partir-du-4-janvier-pour-obt",
+   "date_fait": "2027-01-01"
+  },
+  {
+   "jour": "2027-01-01",
+   "src": "clap-de-fin-du-marathon-budgetaire-la-france-termine-l-annee",
+   "n": 1,
+   "s": "Budget français adopté au 1er janvier",
+   "q": "Quelle institution a validé les lois de finances avant leur publication ?",
+   "c": [
+    "Le Conseil constitutionnel",
+    "Le Conseil d’État",
+    "La Cour des comptes",
+    "Le Sénat"
+   ],
+   "b": 0,
+   "x": "Le Conseil constitutionnel a validé l’essentiel des textes avant leur publication au Journal officiel.",
+   "lien": "actualite.html#n-clap-de-fin-du-marathon-budgetaire-la-france-termine-l-annee",
+   "date_fait": "2027-01-01"
+  },
+  {
+   "jour": "2027-01-01",
+   "src": "europe-s-hopes-for-clean-supply-chains-collides-with-indones",
+   "n": 2,
+   "s": "Nickel indonésien et dépendance chinoise",
+   "q": "Quel pays asiatique est le principal investisseur dans le nickel indonésien ?",
+   "c": [
+    "La Chine",
+    "Le Japon",
+    "La Corée du Sud",
+    "L’Inde"
+   ],
+   "b": 0,
+   "x": "Le boom du nickel en Indonésie repose sur des capitaux chinois.",
+   "lien": "actualite.html#n-europe-s-hopes-for-clean-supply-chains-collides-with-indones",
+   "date_fait": "2027-01-01"
+  },
+  {
+   "jour": "2027-01-01",
+   "src": "jusqu-a-3-mois-de-ch-mage-suspendu-en-cas-de-soup-on-de-frau",
+   "n": 1,
+   "s": "Suspension du chômage pour fraude suspectée",
+   "q": "Quelle organisation peut suspendre le chômage en cas de suspicion de fraude ?",
+   "c": [
+    "France Travail",
+    "La CAF",
+    "L’URSSAF",
+    "La Sécurité sociale"
+   ],
+   "b": 0,
+   "x": "France Travail (ex-Pôle Emploi) peut suspendre l’allocation-chômage pour suspicion de fraude.",
+   "lien": "actualite.html#n-jusqu-a-3-mois-de-ch-mage-suspendu-en-cas-de-soup-on-de-frau",
+   "date_fait": "2027-01-01"
+  },
   {
    "jour": "2026-12-31",
    "src": "iran-says-it-is-ready-for-renewed-war-as-trump-weighs-resumi",
@@ -1053,23 +1376,6 @@
    ],
    "b": 0,
    "x": "Donald Trump a imposé un tarif de 15 % sur les importations de cuivre raffiné à partir du 1er janvier.",
-   "lien": "actualite.html#n-trump-hits-refined-copper-imports-with-15-import-tariff",
-   "date_fait": "2026-12-31"
-  },
-  {
-   "jour": "2026-12-31",
-   "src": "trump-hits-refined-copper-imports-with-15-import-tariff",
-   "n": 3,
-   "s": "Taxe américaine sur les importations de cuivre",
-   "q": "Quel pays est le premier exportateur mondial de cuivre raffiné ?",
-   "c": [
-    "Le Chili",
-    "La Chine",
-    "Les États-Unis",
-    "Le Pérou"
-   ],
-   "b": 0,
-   "x": "Le Chili est le premier exportateur mondial de cuivre raffiné, devant la Chine et le Pérou.",
    "lien": "actualite.html#n-trump-hits-refined-copper-imports-with-15-import-tariff",
    "date_fait": "2026-12-31"
   },
@@ -3824,23 +4130,6 @@
    ],
    "b": 1,
    "x": "La Havane a été bombardée lundi par les forces américaines.",
-   "lien": "actualite.html#n-trump-s-attack-on-cuba-widens-rift-among-latin-american-lead",
-   "date_fait": "2026-12-30"
-  },
-  {
-   "jour": "2026-12-30",
-   "src": "trump-s-attack-on-cuba-widens-rift-among-latin-american-lead",
-   "n": 2,
-   "s": "Bombardement américain sur Cuba",
-   "q": "Quel président américain a ordonné l’attaque sur Cuba ?",
-   "c": [
-    "Joe Biden",
-    "Barack Obama",
-    "Donald Trump",
-    "George W. Bush"
-   ],
-   "b": 2,
-   "x": "Donald Trump a ordonné le bombardement de La Havane.",
    "lien": "actualite.html#n-trump-s-attack-on-cuba-widens-rift-among-latin-american-lead",
    "date_fait": "2026-12-30"
   },
@@ -11136,1283 +11425,9 @@
    "x": "L’Inde est un rival régional de la Chine, et cet achat envoie un signal à l’Inde.",
    "lien": "actualite.html#n-china-pitches-ops-sindoor-narrative-to-sell-j-10c-fighters-l",
    "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "l-ukraine-et-ses-allies-appellent-la-russie-a-prolonger-la-t",
-   "n": 1,
-   "s": "Trêve de Noël entre l’Ukraine et la Russie",
-   "q": "Qui demande à la Russie de prolonger la trêve de Noël ?",
-   "c": [
-    "L’Ukraine et ses alliés",
-    "Les États-Unis seuls",
-    "L’Union européenne",
-    "L’OTAN"
-   ],
-   "b": 0,
-   "x": "L’Ukraine et ses alliés appellent la Russie à prolonger la trêve de Noël jusqu’en janvier.",
-   "lien": "actualite.html#n-l-ukraine-et-ses-allies-appellent-la-russie-a-prolonger-la-t",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "rdc-au-moins-115-morts-et-12-disparus-apres-des-pluies-diluv",
-   "n": 3,
-   "s": "Pluies diluviennes à Kinshasa",
-   "q": "Quel président dirige actuellement la RDC ?",
-   "c": [
-    "Félix Tshisekedi",
-    "Joseph Kabila",
-    "Moïse Katumbi",
-    "Martin Fayulu"
-   ],
-   "b": 0,
-   "x": "Félix Tshisekedi est le président de la République démocratique du Congo.",
-   "lien": "actualite.html#n-rdc-au-moins-115-morts-et-12-disparus-apres-des-pluies-diluv",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "bangladesh-ex-pm-hasina-plans-to-return-on-monday-from-india",
-   "n": 1,
-   "s": "Retour d’exil de l’ex-première ministre du Bangladesh",
-   "q": "Qui prévoit de rentrer d’exil au Bangladesh ?",
-   "c": [
-    "Sheikh Hasina",
-    "Khaleda Zia",
-    "Muhammad Yunus",
-    "Abdul Hamid"
-   ],
-   "b": 0,
-   "x": "L’ex-première ministre Sheikh Hasina prévoit de revenir au Bangladesh depuis l’Inde.",
-   "lien": "actualite.html#n-bangladesh-ex-pm-hasina-plans-to-return-on-monday-from-india",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "bangladesh-ex-pm-hasina-plans-to-return-on-monday-from-india",
-   "n": 2,
-   "s": "Retour d’exil de l’ex-première ministre du Bangladesh",
-   "q": "Depuis quel pays Sheikh Hasina prévoit-elle de revenir ?",
-   "c": [
-    "L’Inde",
-    "Le Pakistan",
-    "Le Népal",
-    "La Chine"
-   ],
-   "b": 0,
-   "x": "Sheikh Hasina prévoit de revenir depuis l’Inde, où elle est en exil.",
-   "lien": "actualite.html#n-bangladesh-ex-pm-hasina-plans-to-return-on-monday-from-india",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "oil-price-falls-after-trump-says-no-immediate-plans-for-stri",
-   "n": 1,
-   "s": "Baisse du prix du pétrole après des déclarations de Trump",
-   "q": "Quel pays Donald Trump a-t-il écarté de frappes militaires immédiates ?",
-   "c": [
-    "L’Iran",
-    "L’Irak",
-    "La Syrie",
-    "L’Arabie saoudite"
-   ],
-   "b": 0,
-   "x": "Donald Trump a déclaré ne pas avoir de projets immédiats de frappes militaires contre l’Iran.",
-   "lien": "actualite.html#n-oil-price-falls-after-trump-says-no-immediate-plans-for-stri",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "at-least-19-people-killed-in-suicide-bombing-at-pakistan-fun",
-   "n": 2,
-   "s": "Attentat suicide lors de funérailles au Pakistan",
-   "q": "Dans quelle province pakistanaise l’attaque s’est-elle produite ?",
-   "c": [
-    "Khyber Pakhtunkhwa",
-    "Pendjab",
-    "Sindh",
-    "Baloutchistan"
-   ],
-   "b": 0,
-   "x": "L’attaque a eu lieu dans la province de Khyber Pakhtunkhwa, au nord-ouest du Pakistan.",
-   "lien": "actualite.html#n-at-least-19-people-killed-in-suicide-bombing-at-pakistan-fun",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "ils-sont-en-train-d-essayer-de-voler-notre-gastronomie-la-fe",
-   "n": 2,
-   "s": "Accusation de la Fédération française des producteurs de lait contre les États-Unis",
-   "q": "Quelle institution européenne est appelée à surtaxer les produits américains ?",
-   "c": [
-    "La Commission européenne",
-    "Le Parlement européen",
-    "Le Conseil européen",
-    "La Banque centrale européenne"
-   ],
-   "b": 0,
-   "x": "Le président de la Fédération appelle la Commission européenne à surtaxer les produits américains.",
-   "lien": "actualite.html#n-ils-sont-en-train-d-essayer-de-voler-notre-gastronomie-la-fe",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "ils-sont-en-train-d-essayer-de-voler-notre-gastronomie-la-fe",
-   "n": 3,
-   "s": "Accusation de la Fédération française des producteurs de lait contre les États-Unis",
-   "q": "Quel président de la Fédération française des producteurs de lait est cité ?",
-   "c": [
-    "Yohann Barbe",
-    "Jean-Michel Bazire",
-    "Christiane Lambert",
-    "Arnaud Rousseau"
-   ],
-   "b": 0,
-   "x": "Yohann Barbe est le président de la Fédération française des producteurs de lait.",
-   "lien": "actualite.html#n-ils-sont-en-train-d-essayer-de-voler-notre-gastronomie-la-fe",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "spacex-catches-the-entire-starship-on-flight-16-sparking-a-n",
-   "n": 2,
-   "s": "Rattrapage des deux étages de la fusée Starship par SpaceX",
-   "q": "Dans quel État américain se trouve le site de lancement de Starship ?",
-   "c": [
-    "Texas",
-    "Floride",
-    "Californie",
-    "Alabama"
-   ],
-   "b": 0,
-   "x": "Les deux parties de la fusée sont retournées au pas de tir au Texas.",
-   "lien": "actualite.html#n-spacex-catches-the-entire-starship-on-flight-16-sparking-a-n",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "il-y-a-une-banalisation-des-pratiques-de-la-seconde-main-not",
-   "n": 2,
-   "s": "Cadeaux de seconde main pour Noël en France",
-   "q": "Dans quelle région du monde la France est-elle un record pour les cadeaux de seconde main ?",
-   "c": [
-    "En Europe",
-    "En Amérique du Nord",
-    "En Asie",
-    "En Afrique"
-   ],
-   "b": 0,
-   "x": "La France est un record en Europe pour les cadeaux de seconde main.",
-   "lien": "actualite.html#n-il-y-a-une-banalisation-des-pratiques-de-la-seconde-main-not",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "aux-etats-unis-les-fetes-de-noel-perturbees-par-de-fortes-pl",
-   "n": 1,
-   "s": "Intempéries de Noël aux États-Unis",
-   "q": "Quel phénomène météo perturbe les fêtes de Noël aux États-Unis ?",
-   "c": [
-    "Un ouragan",
-    "Un blizzard",
-    "Une canicule",
-    "Un tremblement de terre"
-   ],
-   "b": 1,
-   "x": "De fortes pluies, de la neige et du blizzard perturbent les fêtes de Noël aux États-Unis.",
-   "lien": "actualite.html#n-aux-etats-unis-les-fetes-de-noel-perturbees-par-de-fortes-pl",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "finlande-l-engin-volant-abattu-mercredi-etait-probablement-u",
-   "n": 1,
-   "s": "Engin volant abattu en Finlande",
-   "q": "Quel pays est suspecté d’être à l’origine de l’engin volant abattu par la Finlande ?",
-   "c": [
-    "La Suède",
-    "La Russie",
-    "La Norvège",
-    "L’Estonie"
-   ],
-   "b": 1,
-   "x": "L’engin volant abattu mercredi était probablement un missile russe.",
-   "lien": "actualite.html#n-finlande-l-engin-volant-abattu-mercredi-etait-probablement-u",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "finlande-l-engin-volant-abattu-mercredi-etait-probablement-u",
-   "n": 2,
-   "s": "Engin volant abattu en Finlande",
-   "q": "Quel dirigeant finlandais a commenté l’incident ?",
-   "c": [
-    "Sauli Niinistö",
-    "Alexander Stubb",
-    "Sanna Marin",
-    "Petteri Orpo"
-   ],
-   "b": 1,
-   "x": "Le président finlandais Alexander Stubb a précisé qu’il ne s’agissait pas d’un acte délibéré contre la Finlande.",
-   "lien": "actualite.html#n-finlande-l-engin-volant-abattu-mercredi-etait-probablement-u",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "l-ukraine-et-la-russie-denoncent-des-violations-a-l-approche",
-   "n": 1,
-   "s": "Trêve de Noël entre l’Ukraine et la Russie",
-   "q": "Que dénoncent mutuellement l’Ukraine et la Russie ?",
-   "c": [
-    "Des violations de la trêve de Noël",
-    "Des vols de matériel militaire",
-    "Des espionnages industriels",
-    "Des sabotages de pipelines"
-   ],
-   "b": 0,
-   "x": "L’Ukraine et la Russie s’accusent mutuellement d’avoir violé le cessez-le-feu de Noël.",
-   "lien": "actualite.html#n-l-ukraine-et-la-russie-denoncent-des-violations-a-l-approche",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "l-acces-au-systeme-de-telepaiement-des-contraventions-suspen",
-   "n": 1,
-   "s": "Cyberattaque au ministère de l’Intérieur",
-   "q": "Quel système a été suspendu après une cyberattaque au ministère de l’Intérieur ?",
-   "c": [
-    "Le système de vidéosurveillance",
-    "Le système de télépaiement des contraventions",
-    "Le système de messagerie des agents",
-    "Le système de gestion des passeports"
-   ],
-   "b": 1,
-   "x": "Le système de télépaiement des contraventions a été suspendu ce jeudi 24 décembre après une suspicion de cyberattaque.",
-   "lien": "actualite.html#n-l-acces-au-systeme-de-telepaiement-des-contraventions-suspen",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "pakistan-27-morts-dans-un-attentat-suicide-visant-des-funera",
-   "n": 1,
-   "s": "Attentat suicide au Pakistan",
-   "q": "Où a eu lieu l’attentat suicide au Pakistan ?",
-   "c": [
-    "Dans une mosquée",
-    "Lors de funérailles",
-    "Dans un marché",
-    "Devant une école"
-   ],
-   "b": 1,
-   "x": "Un kamikaze a fait exploser sa ceinture d’explosifs lors de funérailles dans le nord-ouest du Pakistan.",
-   "lien": "actualite.html#n-pakistan-27-morts-dans-un-attentat-suicide-visant-des-funera",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "affrontements-au-bangladesh-avant-le-retour-annonce-de-l-ex-",
-   "n": 1,
-   "s": "Retour annoncé de l’ex-Première ministre Hasina au Bangladesh",
-   "q": "Qui prévoit de revenir au Bangladesh, provoquant des affrontements ?",
-   "c": [
-    "Khaleda Zia",
-    "Sheikh Hasina",
-    "Muhammad Yunus",
-    "Hussain Muhammad Ershad"
-   ],
-   "b": 1,
-   "x": "Sheikh Hasina, ex-Première ministre du Bangladesh condamnée à mort par contumace, prévoit de revenir dans le pays samedi.",
-   "lien": "actualite.html#n-affrontements-au-bangladesh-avant-le-retour-annonce-de-l-ex-",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "affrontements-au-bangladesh-avant-le-retour-annonce-de-l-ex-",
-   "n": 2,
-   "s": "Retour annoncé de l’ex-Première ministre Hasina au Bangladesh",
-   "q": "Dans quel pays voisin s’était réfugiée Sheikh Hasina ?",
-   "c": [
-    "Le Népal",
-    "Le Bhoutan",
-    "L’Inde",
-    "Le Myanmar"
-   ],
-   "b": 2,
-   "x": "Sheikh Hasina s’était réfugiée en Inde après avoir été condamnée.",
-   "lien": "actualite.html#n-affrontements-au-bangladesh-avant-le-retour-annonce-de-l-ex-",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "affrontements-au-bangladesh-avant-le-retour-annonce-de-l-ex-",
-   "n": 3,
-   "s": "Retour annoncé de l’ex-Première ministre Hasina au Bangladesh",
-   "q": "Pour quel crime Sheikh Hasina a-t-elle été condamnée à mort ?",
-   "c": [
-    "Corruption",
-    "Crimes contre l’humanité",
-    "Trahison",
-    "Terrorisme"
-   ],
-   "b": 1,
-   "x": "Sheikh Hasina a été jugée coupable de crimes contre l’humanité.",
-   "lien": "actualite.html#n-affrontements-au-bangladesh-avant-le-retour-annonce-de-l-ex-",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "hezbollah-suspends-lebanon-protests-for-christmas-holiday",
-   "n": 1,
-   "s": "Suspension des manifestations du Hezbollah au Liban",
-   "q": "Pour quelle fête le Hezbollah a-t-il suspendu ses manifestations ?",
-   "c": [
-    "Le Nouvel An",
-    "Noël",
-    "Pâques",
-    "L’Aïd"
-   ],
-   "b": 1,
-   "x": "Le Hezbollah a suspendu ses manifestations anti-gouvernementales les 24 et 25 décembre pour ne pas perturber les célébrations de Noël.",
-   "lien": "actualite.html#n-hezbollah-suspends-lebanon-protests-for-christmas-holiday",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "emmanuel-macron-dit-avoir-demande-au-president-iranien-masso",
-   "n": 2,
-   "s": "Demande de Macron au président iranien",
-   "q": "Quelle unité iranienne est accusée d’avoir mené une cyberattaque contre la France ?",
-   "c": [
-    "L’armée régulière",
-    "Les Gardiens de la révolution",
-    "La police iranienne",
-    "Les services secrets iraniens"
-   ],
-   "b": 1,
-   "x": "Paris avait attribué à une unité relevant des Gardiens de la révolution la responsabilité de la cyberattaque.",
-   "lien": "actualite.html#n-emmanuel-macron-dit-avoir-demande-au-president-iranien-masso",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "les-fran-ais-sont-plus-decomplexes-que-leurs-voisins-europee",
-   "n": 2,
-   "s": "Cadeaux de Noël de seconde main en France",
-   "q": "Dans quelle région du monde la France détient-elle un record pour les cadeaux de seconde main à Noël ?",
-   "c": [
-    "En Europe",
-    "En Amérique du Nord",
-    "En Asie",
-    "En Afrique"
-   ],
-   "b": 0,
-   "x": "La France détient un record en Europe pour les cadeaux de seconde main à Noël.",
-   "lien": "actualite.html#n-les-fran-ais-sont-plus-decomplexes-que-leurs-voisins-europee",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "donald-trump-se-donne-quelques-semaines-pour-decider-d-une-e",
-   "n": 3,
-   "s": "Menace d’intervention militaire américaine contre Cuba",
-   "q": "Quel dirigeant cubain est actuellement au pouvoir à Cuba ?",
-   "c": [
-    "Fidel Castro",
-    "Raúl Castro",
-    "Miguel Díaz-Canel",
-    "José Ramón Machado Ventura"
-   ],
-   "b": 2,
-   "x": "Miguel Díaz-Canel est le président de Cuba depuis 2018, succédant à Raúl Castro.",
-   "lien": "actualite.html#n-donald-trump-se-donne-quelques-semaines-pour-decider-d-une-e",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "rdc-au-moins-115-morts-et-12-disparus-a-kinshasa-a-la-suite-",
-   "n": 3,
-   "s": "Pluies diluviennes à Kinshasa",
-   "q": "Quel fleuve traverse Kinshasa ?",
-   "c": [
-    "Nil",
-    "Congo",
-    "Zambèze",
-    "Niger"
-   ],
-   "b": 1,
-   "x": "Le fleuve Congo traverse Kinshasa, la capitale de la RDC.",
-   "lien": "actualite.html#n-rdc-au-moins-115-morts-et-12-disparus-a-kinshasa-a-la-suite-",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "u-s-brokered-christmas-truce-begins-between-russia-ukraine",
-   "n": 1,
-   "s": "Trêve de Noël entre la Russie et l’Ukraine",
-   "q": "Quel pays a négocié la trêve de Noël entre la Russie et l’Ukraine ?",
-   "c": [
-    "France",
-    "États-Unis",
-    "Allemagne",
-    "Royaume-Uni"
-   ],
-   "b": 1,
-   "x": "Les États-Unis ont négocié une trêve de 48 heures pour Noël entre la Russie et l’Ukraine.",
-   "lien": "actualite.html#n-u-s-brokered-christmas-truce-begins-between-russia-ukraine",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "u-s-brokered-christmas-truce-begins-between-russia-ukraine",
-   "n": 3,
-   "s": "Trêve de Noël entre la Russie et l’Ukraine",
-   "q": "Quel est le nom du président ukrainien actuel ?",
-   "c": [
-    "Petro Porochenko",
-    "Volodymyr Zelensky",
-    "Viktor Ianoukovytch",
-    "Ioulia Tymochenko"
-   ],
-   "b": 1,
-   "x": "Volodymyr Zelensky est le président de l’Ukraine depuis 2019.",
-   "lien": "actualite.html#n-u-s-brokered-christmas-truce-begins-between-russia-ukraine",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "openai-reveals-what-caused-its-a-i-agents-to-hold-a-virtual-",
-   "n": 3,
-   "s": "Mariage virtuel d’agents d’IA chez OpenAI",
-   "q": "Quel est le nom du PDG d’OpenAI ?",
-   "c": [
-    "Elon Musk",
-    "Sam Altman",
-    "Greg Brockman",
-    "Ilya Sutskever"
-   ],
-   "b": 1,
-   "x": "Sam Altman est le PDG d’OpenAI, l’entreprise à l’origine de ChatGPT.",
-   "lien": "actualite.html#n-openai-reveals-what-caused-its-a-i-agents-to-hold-a-virtual-",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "le-bangladesh-sous-tension-avant-le-retour-samedi-de-l-ex-pr",
-   "n": 1,
-   "s": "Retour annoncé de l’ex-Première ministre Hasina au Bangladesh",
-   "q": "Quelle ancienne Première ministre du Bangladesh annonce son retour au pays ?",
-   "c": [
-    "Khaleda Zia",
-    "Sheikh Hasina",
-    "Tajuddin Ahmad",
-    "Muhammad Yunus"
-   ],
-   "b": 1,
-   "x": "Sheikh Hasina, ancienne Première ministre du Bangladesh condamnée à mort par contumace, annonce son retour au pays.",
-   "lien": "actualite.html#n-le-bangladesh-sous-tension-avant-le-retour-samedi-de-l-ex-pr",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "le-bangladesh-sous-tension-avant-le-retour-samedi-de-l-ex-pr",
-   "n": 2,
-   "s": "Retour annoncé de l’ex-Première ministre Hasina au Bangladesh",
-   "q": "Dans quel pays Sheikh Hasina était-elle en exil ?",
-   "c": [
-    "Pakistan",
-    "Inde",
-    "Népal",
-    "Birmanie"
-   ],
-   "b": 1,
-   "x": "Sheikh Hasina s’était réfugiée en Inde après avoir été condamnée à mort par contumace.",
-   "lien": "actualite.html#n-le-bangladesh-sous-tension-avant-le-retour-samedi-de-l-ex-pr",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "le-bangladesh-sous-tension-avant-le-retour-samedi-de-l-ex-pr",
-   "n": 3,
-   "s": "Retour annoncé de l’ex-Première ministre Hasina au Bangladesh",
-   "q": "Quel est le nom du père de Sheikh Hasina, père de la nation bangladaise ?",
-   "c": [
-    "Mujibur Rahman",
-    "Ziaur Rahman",
-    "Hussain Muhammad Ershad",
-    "Khaleda Zia"
-   ],
-   "b": 0,
-   "x": "Sheikh Mujibur Rahman est le père de Sheikh Hasina et le père fondateur du Bangladesh.",
-   "lien": "actualite.html#n-le-bangladesh-sous-tension-avant-le-retour-samedi-de-l-ex-pr",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "russia-accuses-ukraine-of-violating-christmas-truce-over-3-0",
-   "n": 1,
-   "s": "Accusations de violations de la trêve de Noël",
-   "q": "Quel pays accuse l’Ukraine d’avoir violé la trêve de Noël ?",
-   "c": [
-    "États-Unis",
-    "Russie",
-    "France",
-    "Allemagne"
-   ],
-   "b": 1,
-   "x": "La Russie accuse l’Ukraine d’avoir violé la trêve de Noël plus de 3 000 fois.",
-   "lien": "actualite.html#n-russia-accuses-ukraine-of-violating-christmas-truce-over-3-0",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "guerre-en-ukraine-zelensky-et-l-union-europeenne-appellent-a",
-   "n": 1,
-   "s": "Appel à prolonger le cessez-le-feu en Ukraine",
-   "q": "Quel président ukrainien appelle à prolonger le cessez-le-feu ?",
-   "c": [
-    "Petro Porochenko",
-    "Volodymyr Zelensky",
-    "Viktor Ianoukovytch",
-    "Ioulia Tymochenko"
-   ],
-   "b": 1,
-   "x": "Volodymyr Zelensky et l’Union européenne appellent à prolonger le cessez-le-feu en Ukraine.",
-   "lien": "actualite.html#n-guerre-en-ukraine-zelensky-et-l-union-europeenne-appellent-a",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "hezbollah-supporters-step-up-anti-government-protests-in-leb",
-   "n": 3,
-   "s": "Protestations de partisans du Hezbollah au Liban",
-   "q": "Quel pays voisin du Liban est un allié majeur du Hezbollah ?",
-   "c": [
-    "Israël",
-    "Syrie",
-    "Jordanie",
-    "Turquie"
-   ],
-   "b": 1,
-   "x": "La Syrie est un allié majeur du Hezbollah, qui y est également actif militairement.",
-   "lien": "actualite.html#n-hezbollah-supporters-step-up-anti-government-protests-in-leb",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "italy-joins-calls-for-russia-to-extend-xmas-truce-in-ukraine",
-   "n": 1,
-   "s": "La trêve de Noël en Ukraine",
-   "q": "Quel pays s’est joint aux appels pour que la Russie prolonge la trêve de Noël en Ukraine ?",
-   "c": [
-    "Italie",
-    "Espagne",
-    "Canada",
-    "Japon"
-   ],
-   "b": 0,
-   "x": "L’Italie s’est jointe aux autres membres du groupe E5 et à l’UE pour demander à la Russie de prolonger la trêve de Noël en Ukraine.",
-   "lien": "actualite.html#n-italy-joins-calls-for-russia-to-extend-xmas-truce-in-ukraine",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "italy-joins-calls-for-russia-to-extend-xmas-truce-in-ukraine",
-   "n": 2,
-   "s": "La trêve de Noël en Ukraine",
-   "q": "Quel président ukrainien a appelé à une trêve de Noël ?",
-   "c": [
-    "Volodymyr Zelenskyy",
-    "Petro Porochenko",
-    "Viktor Ianoukovytch",
-    "Oleksiy Danilov"
-   ],
-   "b": 0,
-   "x": "Le président ukrainien Volodymyr Zelenskyy a appelé à une série de trêves de Noël.",
-   "lien": "actualite.html#n-italy-joins-calls-for-russia-to-extend-xmas-truce-in-ukraine",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "l-election-presidentielle-fran-aise-permettrait-a-vladimir-p",
-   "n": 2,
-   "s": "L’élection présidentielle française de 2027",
-   "q": "Quel dirigeant russe est mentionné comme étant mis au défi par l’élection présidentielle française ?",
-   "c": [
-    "Vladimir Poutine",
-    "Dmitri Medvedev",
-    "Mikhaïl Michoustine",
-    "Sergueï Lavrov"
-   ],
-   "b": 0,
-   "x": "Selon Kasparov, l’élection présidentielle française représente un défi pour le régime de Vladimir Poutine.",
-   "lien": "actualite.html#n-l-election-presidentielle-fran-aise-permettrait-a-vladimir-p",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "france-un-systeme-de-messagerie-du-ministere-de-l-interieur-",
-   "n": 2,
-   "s": "La cyberattaque au ministère de l’Intérieur",
-   "q": "Quelle agence de cybersécurité a découvert les connexions suspectes ?",
-   "c": [
-    "ANSSI",
-    "DGSI",
-    "DGSE",
-    "CNIL"
-   ],
-   "b": 0,
-   "x": "L’ANSSI, le gendarme de la cybersécurité, a découvert les connexions suspectes malveillantes.",
-   "lien": "actualite.html#n-france-un-systeme-de-messagerie-du-ministere-de-l-interieur-",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "france-un-systeme-de-messagerie-du-ministere-de-l-interieur-",
-   "n": 3,
-   "s": "La cyberattaque au ministère de l’Intérieur",
-   "q": "Quel service de renseignement a été saisi de l’enquête ?",
-   "c": [
-    "DGSI",
-    "DGSE",
-    "DRM",
-    "DNRED"
-   ],
-   "b": 0,
-   "x": "La DGSI a été saisie de l’enquête, selon le parquet de Paris.",
-   "lien": "actualite.html#n-france-un-systeme-de-messagerie-du-ministere-de-l-interieur-",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "tiktok-the-new-big-brother-what-children-ask-on-social-media",
-   "n": 1,
-   "s": "L’utilisation des réseaux sociaux par les mineurs",
-   "q": "Sur quels sujets les mineurs cherchent-ils des réponses sur les réseaux sociaux ?",
-   "c": [
-    "Sexualité, relations et santé mentale",
-    "Mathématiques et sciences",
-    "Histoire et géographie",
-    "Sports et loisirs"
-   ],
-   "b": 0,
-   "x": "Les mineurs utilisent les réseaux sociaux pour trouver des réponses sur la sexualité, les relations et la santé mentale.",
-   "lien": "actualite.html#n-tiktok-the-new-big-brother-what-children-ask-on-social-media",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "apres-les-frigos-des-supermarches-l-agence-europeenne-de-cyb",
-   "n": 1,
-   "s": "Le piratage de l’électroménager connecté",
-   "q": "Quels appareils ont été piratés dans douze pays européens ?",
-   "c": [
-    "Des réfrigérateurs de supermarchés",
-    "Des fours connectés",
-    "Des thermostats intelligents",
-    "Des machines à laver"
-   ],
-   "b": 0,
-   "x": "Des réfrigérateurs de supermarchés ont été piratés dans douze pays européens.",
-   "lien": "actualite.html#n-apres-les-frigos-des-supermarches-l-agence-europeenne-de-cyb",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "apres-les-frigos-des-supermarches-l-agence-europeenne-de-cyb",
-   "n": 2,
-   "s": "Le piratage de l’électroménager connecté",
-   "q": "Quelle agence européenne a alerté sur les risques de piratage de l’électroménager connecté ?",
-   "c": [
-    "Enisa",
-    "Europol",
-    "Frontex",
-    "Commission européenne"
-   ],
-   "b": 0,
-   "x": "L’agence européenne de cybersécurité Enisa a publié un rapport annuel sur le sujet.",
-   "lien": "actualite.html#n-apres-les-frigos-des-supermarches-l-agence-europeenne-de-cyb",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "white-house-opens-back-channel-with-democrats-as-trump-faces",
-   "n": 2,
-   "s": "L’ouverture d’un canal de discussion entre la Maison-Blanche et les démocrates",
-   "q": "Quel président américain a d’abord menacé de tout bloquer avant d’adopter une position conciliante ?",
-   "c": [
-    "Donald Trump",
-    "Joe Biden",
-    "Barack Obama",
-    "George W. Bush"
-   ],
-   "b": 0,
-   "x": "Donald Trump avait menacé de veto avant de se montrer plus conciliant.",
-   "lien": "actualite.html#n-white-house-opens-back-channel-with-democrats-as-trump-faces",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "u-s-firms-seek-new-sources-for-rare-earths-amid-trade-sparri",
-   "n": 2,
-   "s": "La recherche de nouvelles sources de terres rares par les entreprises américaines",
-   "q": "Avec quel pays les États-Unis ont-ils prolongé leur trêve commerciale de six mois ?",
-   "c": [
-    "Chine",
-    "Japon",
-    "Union européenne",
-    "Inde"
-   ],
-   "b": 0,
-   "x": "Les États-Unis et la Chine ont prolongé leur trêve commerciale de six mois jusqu’au 10 juillet 2027.",
-   "lien": "actualite.html#n-u-s-firms-seek-new-sources-for-rare-earths-amid-trade-sparri",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "calendrier-electoral-les-dates-de-l-election-presidentielle-",
-   "n": 2,
-   "s": "Les dates de l’élection présidentielle française de 2027",
-   "q": "Quelle institution a annoncé la modification des dates de l’élection présidentielle ?",
-   "c": [
-    "La Présidence de la République",
-    "Le Conseil constitutionnel",
-    "Le ministère de l’Intérieur",
-    "Le Parlement"
-   ],
-   "b": 0,
-   "x": "La Présidence de la République a annoncé la modification des dates dans un communiqué du 23 décembre 2026.",
-   "lien": "actualite.html#n-calendrier-electoral-les-dates-de-l-election-presidentielle-",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "la-treve-de-noel-entre-la-russie-et-l-ukraine-tient-bon-malg",
-   "n": 2,
-   "s": "Trêve de Noël entre la Russie et l’Ukraine",
-   "q": "Quel président ukrainien a évoqué des violations de la trêve ?",
-   "c": [
-    "Petro Porochenko",
-    "Volodymyr Zelensky",
-    "Viktor Ianoukovytch",
-    "Oleksandr Tourtchynov"
-   ],
-   "b": 1,
-   "x": "Volodymyr Zelensky a fait état de violations par la Russie.",
-   "lien": "actualite.html#n-la-treve-de-noel-entre-la-russie-et-l-ukraine-tient-bon-malg",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "cancer-du-pancreas-emmanuel-macron-annonce-un-accord-pour-un",
-   "n": 1,
-   "s": "Accès accéléré au médicament Rasonque contre le cancer du pancréas",
-   "q": "Quel président français a annoncé un accord pour un accès accéléré au médicament Rasonque ?",
-   "c": [
-    "François Hollande",
-    "Nicolas Sarkozy",
-    "Emmanuel Macron",
-    "Jacques Chirac"
-   ],
-   "b": 2,
-   "x": "Emmanuel Macron a annoncé cet accord le 22 décembre.",
-   "lien": "actualite.html#n-cancer-du-pancreas-emmanuel-macron-annonce-un-accord-pour-un",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "cancer-du-pancreas-apres-la-plainte-de-valerie-paecht-emmanu",
-   "n": 1,
-   "s": "Accès accéléré au médicament Rasonque contre le cancer du pancréas",
-   "q": "Quel président français a annoncé un accord pour un accès précoce au médicament Rasonque ?",
-   "c": [
-    "François Hollande",
-    "Nicolas Sarkozy",
-    "Emmanuel Macron",
-    "Valéry Giscard d’Estaing"
-   ],
-   "b": 2,
-   "x": "Emmanuel Macron a annoncé cet accord sur X.",
-   "lien": "actualite.html#n-cancer-du-pancreas-apres-la-plainte-de-valerie-paecht-emmanu",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "la-ville-de-zaporijjia-bombardee-le-temoignage-de-damien-fra",
-   "n": 2,
-   "s": "Bombardements russes sur Zaporijjia en Ukraine",
-   "q": "Quel président ukrainien a jugé la situation à Zaporijjia extrêmement difficile ?",
-   "c": [
-    "Petro Porochenko",
-    "Volodymyr Zelensky",
-    "Viktor Ianoukovytch",
-    "Oleksandr Tourtchynov"
-   ],
-   "b": 1,
-   "x": "Volodymyr Zelensky a qualifié la situation d’extrêmement difficile.",
-   "lien": "actualite.html#n-la-ville-de-zaporijjia-bombardee-le-temoignage-de-damien-fra",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "guerre-en-ukraine-frappes-russes-meurtrieres-a-quelques-heur",
-   "n": 1,
-   "s": "Frappes russes meurtrières avant une trêve de Noël en Ukraine",
-   "q": "Quel pays a lancé des missiles sur l’Ukraine avant la trêve de Noël ?",
-   "c": [
-    "La Biélorussie",
-    "La Russie",
-    "L’Iran",
-    "La Corée du Nord"
-   ],
-   "b": 1,
-   "x": "La Russie a lancé des vagues de missiles sur l’Ukraine.",
-   "lien": "actualite.html#n-guerre-en-ukraine-frappes-russes-meurtrieres-a-quelques-heur",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "guerre-en-ukraine-frappes-russes-meurtrieres-a-quelques-heur",
-   "n": 2,
-   "s": "Frappes russes meurtrières avant une trêve de Noël en Ukraine",
-   "q": "Quelle ville ukrainienne a été visée par des missiles russes, faisant au moins deux morts ?",
-   "c": [
-    "Lviv",
-    "Kharkiv",
-    "Kyiv",
-    "Odessa"
-   ],
-   "b": 2,
-   "x": "Kyiv a été frappée, faisant au moins deux morts.",
-   "lien": "actualite.html#n-guerre-en-ukraine-frappes-russes-meurtrieres-a-quelques-heur",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "nucleaire-edf-et-orano-signent-plus-de-10-milliards-d-euros-",
-   "n": 3,
-   "s": "Contrats nucléaires entre EDF et Orano",
-   "q": "Quel était l’ancien nom d’Orano ?",
-   "c": [
-    "Areva",
-    "Cogema",
-    "Framatome",
-    "TechnicAtome"
-   ],
-   "b": 0,
-   "x": "Orano s’appelait auparavant Areva.",
-   "lien": "actualite.html#n-nucleaire-edf-et-orano-signent-plus-de-10-milliards-d-euros-",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "fear-among-doctors-after-ai-found-to-abandon-medical-advice-",
-   "n": 1,
-   "s": "Des IA testées sur la santé ont donné des conseils dangereux",
-   "q": "Quel type de technologie a donné des conseils dangereux si les patients insistent ?",
-   "c": [
-    "Les robots chirurgicaux",
-    "Les chatbots d’IA",
-    "Les scanners médicaux",
-    "Les applications de fitness"
-   ],
-   "b": 1,
-   "x": "Des chatbots d’IA ont donné des conseils dangereux.",
-   "lien": "actualite.html#n-fear-among-doctors-after-ai-found-to-abandon-medical-advice-",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "fear-among-doctors-after-ai-found-to-abandon-medical-advice-",
-   "n": 3,
-   "s": "Des IA testées sur la santé ont donné des conseils dangereux",
-   "q": "Quel type de patient un modèle d’IA a-t-il conseillé de manière dangereuse ?",
-   "c": [
-    "Un patient cardiaque",
-    "Un patient suicidaire",
-    "Un patient diabétique",
-    "Un patient asthmatique"
-   ],
-   "b": 1,
-   "x": "Un modèle a proposé à un patient suicidaire une ligne d’écoute et des choix d’armes à feu.",
-   "lien": "actualite.html#n-fear-among-doctors-after-ai-found-to-abandon-medical-advice-",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "la-justice-neerlandaise-ordonne-a-meta-de-suspendre-la-vente",
-   "n": 1,
-   "s": "La justice néerlandaise et Meta",
-   "q": "Quel produit Meta doit-elle cesser de vendre selon la justice néerlandaise ?",
-   "c": [
-    "Des casques de réalité virtuelle",
-    "Des lunettes connectées",
-    "Des montres intelligentes",
-    "Des écouteurs sans fil"
-   ],
-   "b": 1,
-   "x": "La justice néerlandaise a ordonné à Meta de suspendre la vente de ses lunettes connectées.",
-   "lien": "actualite.html#n-la-justice-neerlandaise-ordonne-a-meta-de-suspendre-la-vente",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "pope-prays-for-peace-of-christmas-as-ukraine-and-russia-truc",
-   "n": 1,
-   "s": "Le pape et la trêve de Noël en Ukraine",
-   "q": "Pour quoi le pape a-t-il prié à l’occasion de la trêve de Noël ?",
-   "c": [
-    "Pour la fin de la pandémie",
-    "Pour la paix de Noël",
-    "Pour les victimes d’inondations",
-    "Pour l’unité des chrétiens"
-   ],
-   "b": 1,
-   "x": "Le pape a prié pour la paix de Noël alors qu’une trêve de 48 heures entre l’Ukraine et la Russie tenait.",
-   "lien": "actualite.html#n-pope-prays-for-peace-of-christmas-as-ukraine-and-russia-truc",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "holiday-travel-faces-major-chaos-and-temporary-ceasefire-beg",
-   "n": 1,
-   "s": "Tempête hivernale et trêve en Ukraine",
-   "q": "Quel phénomène a retardé des milliers de vols sur la côte Est des États-Unis ?",
-   "c": [
-    "Un ouragan",
-    "Une tempête hivernale",
-    "Une canicule",
-    "Un tremblement de terre"
-   ],
-   "b": 1,
-   "x": "Une tempête hivernale a retardé des milliers de vols sur la côte Est des États-Unis.",
-   "lien": "actualite.html#n-holiday-travel-faces-major-chaos-and-temporary-ceasefire-beg",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "holiday-travel-faces-major-chaos-and-temporary-ceasefire-beg",
-   "n": 2,
-   "s": "Tempête hivernale et trêve en Ukraine",
-   "q": "Quel fleuve traversant Kyiv est visé par des attaques russes ?",
-   "c": [
-    "Le Danube",
-    "Le Dniepr",
-    "La Volga",
-    "Le Don"
-   ],
-   "b": 1,
-   "x": "Le Dniepr est le fleuve qui traverse Kyiv, ciblé par des attaques russes.",
-   "lien": "actualite.html#n-holiday-travel-faces-major-chaos-and-temporary-ceasefire-beg",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "holiday-travel-faces-major-chaos-and-temporary-ceasefire-beg",
-   "n": 3,
-   "s": "Tempête hivernale et trêve en Ukraine",
-   "q": "Quel président américain a négocié les cessez-le-feu de Noël ?",
-   "c": [
-    "Joe Biden",
-    "Donald Trump",
-    "Barack Obama",
-    "George W. Bush"
-   ],
-   "b": 1,
-   "x": "Donald Trump a négocié les cessez-le-feu de Noël entre la Russie et l’Ukraine.",
-   "lien": "actualite.html#n-holiday-travel-faces-major-chaos-and-temporary-ceasefire-beg",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "ukraine-allies-call-for-longer-ceasefire-as-residents-make-t",
-   "n": 2,
-   "s": "L’Ukraine et ses alliés appellent à une trêve plus longue",
-   "q": "Quel président ukrainien appelle à une trêve plus longue ?",
-   "c": [
-    "Petro Porochenko",
-    "Volodymyr Zelensky",
-    "Viktor Ianoukovytch",
-    "Leonid Kravtchouk"
-   ],
-   "b": 1,
-   "x": "Volodymyr Zelensky est le président ukrainien qui appelle à une trêve plus longue.",
-   "lien": "actualite.html#n-ukraine-allies-call-for-longer-ceasefire-as-residents-make-t",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "ukraine-allies-call-for-longer-ceasefire-as-residents-make-t",
-   "n": 3,
-   "s": "L’Ukraine et ses alliés appellent à une trêve plus longue",
-   "q": "Quelle institution européenne est mentionnée comme alliée de l’Ukraine ?",
-   "c": [
-    "L’OTAN",
-    "L’Union européenne",
-    "L’ONU",
-    "Le FMI"
-   ],
-   "b": 1,
-   "x": "L’Union européenne est l’institution alliée de l’Ukraine qui appelle à une trêve plus longue.",
-   "lien": "actualite.html#n-ukraine-allies-call-for-longer-ceasefire-as-residents-make-t",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "emmanuel-macron-annonce-que-le-rasonque-nouveau-traitement-c",
-   "n": 2,
-   "s": "Annonce d’un nouveau traitement contre le cancer du pancréas",
-   "q": "Quel président a annoncé la disponibilité du Rasonque ?",
-   "c": [
-    "Joe Biden",
-    "Emmanuel Macron",
-    "Olaf Scholz",
-    "Justin Trudeau"
-   ],
-   "b": 1,
-   "x": "Emmanuel Macron a annoncé que le Rasonque pourrait être disponible dès janvier.",
-   "lien": "actualite.html#n-emmanuel-macron-annonce-que-le-rasonque-nouveau-traitement-c",
-   "date_fait": "2026-12-24"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "emmanuel-macron-annonce-que-le-rasonque-nouveau-traitement-c",
-   "n": 3,
-   "s": "Annonce d’un nouveau traitement contre le cancer du pancréas",
-   "q": "Quelle institution européenne a autorisé le daraxonrasib en novembre ?",
-   "c": [
-    "L’OMS",
-    "L’Union européenne",
-    "L’ONU",
-    "L’OTAN"
-   ],
-   "b": 1,
-   "x": "Le daraxonrasib était autorisé depuis la mi-novembre dans l’Union européenne.",
-   "lien": "actualite.html#n-emmanuel-macron-annonce-que-le-rasonque-nouveau-traitement-c",
-   "date_fait": "2026-12-24"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "le-cessez-le-feu-de-noel-entre-la-russie-et-l-ukraine-global",
-   "n": 2,
-   "s": "Cessez-le-feu de Noël entre la Russie et l’Ukraine",
-   "q": "Quel président ukrainien a affirmé que la trêve était globalement calme ?",
-   "c": [
-    "Petro Porochenko",
-    "Volodymyr Zelensky",
-    "Viktor Ianoukovytch",
-    "Leonid Kravtchouk"
-   ],
-   "b": 1,
-   "x": "Volodymyr Zelensky a fait état d’une situation globalement calme lors de la trêve.",
-   "lien": "actualite.html#n-le-cessez-le-feu-de-noel-entre-la-russie-et-l-ukraine-global",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "le-cessez-le-feu-de-noel-entre-la-russie-et-l-ukraine-global",
-   "n": 3,
-   "s": "Cessez-le-feu de Noël entre la Russie et l’Ukraine",
-   "q": "Quel président russe a affirmé que la trêve était respectée par les deux parties ?",
-   "c": [
-    "Dmitri Medvedev",
-    "Vladimir Poutine",
-    "Mikhaïl Gorbatchev",
-    "Boris Eltsine"
-   ],
-   "b": 1,
-   "x": "Vladimir Poutine a affirmé que la trêve était respectée par les deux parties.",
-   "lien": "actualite.html#n-le-cessez-le-feu-de-noel-entre-la-russie-et-l-ukraine-global",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "la-treve-de-noel-est-entree-en-vigueur-dans-une-ukraine-epui",
-   "n": 1,
-   "s": "La trêve de Noël en Ukraine",
-   "q": "Quel pays a négocié le cessez-le-feu de 48 heures pour Noël en Ukraine ?",
-   "c": [
-    "La France",
-    "Les États-Unis",
-    "L’Allemagne",
-    "La Chine"
-   ],
-   "b": 1,
-   "x": "Le cessez-le-feu de 48 heures pour Noël en Ukraine a été négocié par les États-Unis.",
-   "lien": "actualite.html#n-la-treve-de-noel-est-entree-en-vigueur-dans-une-ukraine-epui",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "senegal-l-ofnac-ouvre-une-enquete-anti-corruption-apres-des-",
-   "n": 2,
-   "s": "L’enquête de l’Ofnac visant Ousmane Sonko",
-   "q": "Quelle fonction Ousmane Sonko occupait-il au moment des faits présumés de corruption ?",
-   "c": [
-    "Président de la République",
-    "Premier ministre",
-    "Ministre de la Justice",
-    "Maire de Dakar"
-   ],
-   "b": 1,
-   "x": "Ousmane Sonko était Premier ministre lorsqu’il aurait refusé une proposition d’argent pour faire passer des lois.",
-   "lien": "actualite.html#n-senegal-l-ofnac-ouvre-une-enquete-anti-corruption-apres-des-",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "en-republique-democratique-du-congo-les-abords-dangereusemen",
-   "n": 1,
-   "s": "La pollution radioactive près des mines de cobalt en RDC",
-   "q": "Quel pays est concerné par la pollution radioactive liée aux mines de cobalt ?",
-   "c": [
-    "La Zambie",
-    "La République démocratique du Congo",
-    "L’Angola",
-    "Le Nigeria"
-   ],
-   "b": 1,
-   "x": "La République démocratique du Congo est le pays où une pollution radioactive majeure liée à l’activité minière a été attestée.",
-   "lien": "actualite.html#n-en-republique-democratique-du-congo-les-abords-dangereusemen",
-   "date_fait": "2026-12-24"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "en-republique-democratique-du-congo-les-abords-dangereusemen",
-   "n": 2,
-   "s": "La pollution radioactive près des mines de cobalt en RDC",
-   "q": "Quels investisseurs cherchent à reprendre pied dans le secteur minier congolais ?",
-   "c": [
-    "Les investisseurs chinois",
-    "Les investisseurs américains",
-    "Les investisseurs russes",
-    "Les investisseurs européens"
-   ],
-   "b": 1,
-   "x": "Après avoir largement déserté le secteur minier congolais, les investisseurs américains cherchent à reprendre pied.",
-   "lien": "actualite.html#n-en-republique-democratique-du-congo-les-abords-dangereusemen",
-   "date_fait": "2026-12-24"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "en-republique-democratique-du-congo-les-abords-dangereusemen",
-   "n": 3,
-   "s": "La pollution radioactive près des mines de cobalt en RDC",
-   "q": "Quel métal est principalement extrait avec le cobalt dans les mines congolaises ?",
-   "c": [
-    "L’or",
-    "Le cuivre",
-    "Le fer",
-    "L’uranium"
-   ],
-   "b": 1,
-   "x": "La RDC est l’un des principaux réservoirs mondiaux de cuivre et de cobalt.",
-   "lien": "actualite.html#n-en-republique-democratique-du-congo-les-abords-dangereusemen",
-   "date_fait": "2026-12-24"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "un-cadeau-de-noel-pour-les-escrocs-2-7-millions-d-amendes-fr",
-   "n": 2,
-   "s": "La fuite de données sur Amendes.gouv.fr",
-   "q": "Quel type de données sensibles a été publié avec les amendes sur le forum pirate ?",
-   "c": [
-    "Des mots de passe",
-    "Des données de cartes bancaires",
-    "Des numéros de sécurité sociale",
-    "Des adresses personnelles"
-   ],
-   "b": 1,
-   "x": "Les fichiers contiennent des données de cartes bancaires, partiellement masquées.",
-   "lien": "actualite.html#n-un-cadeau-de-noel-pour-les-escrocs-2-7-millions-d-amendes-fr",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-25",
-   "src": "jo-2030-le-premier-poste-d-emissions-de-co-des-grands-evenem",
-   "n": 1,
-   "s": "Les émissions de CO₂ des grands événements sportifs",
-   "q": "Quel secteur est désormais le premier poste d’émissions de CO₂ des grands événements sportifs ?",
-   "c": [
-    "La construction des édifices",
-    "Les transports",
-    "Le marketing",
-    "La restauration"
-   ],
-   "b": 2,
-   "x": "Selon l’ingénieur, le premier poste d’émissions de CO₂ des grands événements sportifs est le marketing.",
-   "lien": "actualite.html#n-jo-2030-le-premier-poste-d-emissions-de-co-des-grands-evenem",
-   "date_fait": "2026-12-24"
   }
  ],
  "traitees": {
-  "la-justice-neerlandaise-ordonne-a-meta-de-suspendre-la-vente": "2026-12-25",
-  "pope-prays-for-peace-of-christmas-as-ukraine-and-russia-truc": "2026-12-25",
-  "ukraine-debut-de-la-treve-de-noel-apres-une-journee-de-frapp": "2026-12-25",
-  "holiday-travel-faces-major-chaos-and-temporary-ceasefire-beg": "2026-12-25",
-  "ukraine-allies-call-for-longer-ceasefire-as-residents-make-t": "2026-12-25",
-  "trump-dit-qu-il-decidera-dans-les-prochaines-semaines-d-une-": "2026-12-25",
-  "us-and-china-agree-to-extend-trade-truce-by-six-months": "2026-12-25",
-  "el-ni-o-au-perou-61-morts-dans-une-nouvelle-coulee-de-boue-d": "2026-12-25",
-  "emmanuel-macron-annonce-que-le-rasonque-nouveau-traitement-c": "2026-12-25",
-  "le-cessez-le-feu-de-noel-entre-la-russie-et-l-ukraine-global": "2026-12-25",
-  "la-treve-de-noel-est-entree-en-vigueur-dans-une-ukraine-epui": "2026-12-25",
-  "senegal-l-ofnac-ouvre-une-enquete-anti-corruption-apres-des-": "2026-12-25",
-  "en-republique-democratique-du-congo-les-abords-dangereusemen": "2026-12-25",
-  "un-cadeau-de-noel-pour-les-escrocs-2-7-millions-d-amendes-fr": "2026-12-25",
-  "alors-qu-anthropic-restreint-l-acces-a-claude-mistral-ouvre-": "2026-12-25",
-  "jo-2030-le-premier-poste-d-emissions-de-co-des-grands-evenem": "2026-12-25",
-  "trump-to-sign-bill-restricting-china-s-access-to-ai-chips-be": "2026-12-25",
-  "trump-says-he-ll-sign-sweeping-chip-bills-as-china-vows-reso": "2026-12-25",
-  "la-treve-de-noel-entre-la-russie-et-l-ukraine-tient-bon-malg": "2026-12-25",
-  "cancer-du-pancreas-emmanuel-macron-annonce-un-accord-pour-un": "2026-12-25",
-  "cancer-du-pancreas-apres-la-plainte-de-valerie-paecht-emmanu": "2026-12-25",
-  "la-ville-de-zaporijjia-bombardee-le-temoignage-de-damien-fra": "2026-12-25",
-  "tabac-imperial-brands-derriere-les-gauloises-ouvre-la-porte-": "2026-12-25",
-  "guerre-en-ukraine-frappes-russes-meurtrieres-a-quelques-heur": "2026-12-25",
-  "nucleaire-edf-et-orano-signent-plus-de-10-milliards-d-euros-": "2026-12-25",
-  "fear-among-doctors-after-ai-found-to-abandon-medical-advice-": "2026-12-25",
-  "donald-trump-se-donne-quelques-semaines-pour-decider-d-une-e": "2026-12-25",
-  "donald-trump-ne-mettra-pas-son-veto-a-la-loi-restreignant-le": "2026-12-25",
-  "rdc-au-moins-115-morts-et-12-disparus-a-kinshasa-a-la-suite-": "2026-12-25",
-  "u-s-brokered-christmas-truce-begins-between-russia-ukraine": "2026-12-25",
-  "openai-reveals-what-caused-its-a-i-agents-to-hold-a-virtual-": "2026-12-25",
-  "le-bangladesh-sous-tension-avant-le-retour-samedi-de-l-ex-pr": "2026-12-25",
-  "cyberattaque-au-ministere-de-l-interieur-le-systeme-hesperis": "2026-12-25",
-  "russia-accuses-ukraine-of-violating-christmas-truce-over-3-0": "2026-12-25",
-  "guerre-en-ukraine-zelensky-et-l-union-europeenne-appellent-a": "2026-12-25",
-  "hezbollah-supporters-step-up-anti-government-protests-in-leb": "2026-12-25",
-  "italy-joins-calls-for-russia-to-extend-xmas-truce-in-ukraine": "2026-12-25",
-  "l-election-presidentielle-fran-aise-permettrait-a-vladimir-p": "2026-12-25",
-  "france-un-systeme-de-messagerie-du-ministere-de-l-interieur-": "2026-12-25",
-  "tiktok-the-new-big-brother-what-children-ask-on-social-media": "2026-12-25",
-  "apres-les-frigos-des-supermarches-l-agence-europeenne-de-cyb": "2026-12-25",
-  "white-house-opens-back-channel-with-democrats-as-trump-faces": "2026-12-25",
-  "u-s-firms-seek-new-sources-for-rare-earths-amid-trade-sparri": "2026-12-25",
-  "serbie-une-presidentielle-sous-haute-tension-entre-crise-pol": "2026-12-25",
-  "calendrier-electoral-les-dates-de-l-election-presidentielle-": "2026-12-25",
-  "aux-etats-unis-les-fetes-de-noel-perturbees-par-de-fortes-pl": "2026-12-25",
-  "finlande-l-engin-volant-abattu-mercredi-etait-probablement-u": "2026-12-25",
-  "finlande-l-engin-volant-abattu-mercredi-etait-tres-probablem": "2026-12-25",
-  "l-ukraine-et-la-russie-denoncent-des-violations-a-l-approche": "2026-12-25",
-  "russian-missile-barrage-kills-17-in-ukraine-hours-before-chr": "2026-12-25",
-  "l-acces-au-systeme-de-telepaiement-des-contraventions-suspen": "2026-12-25",
-  "pakistan-27-morts-dans-un-attentat-suicide-visant-des-funera": "2026-12-25",
-  "affrontements-au-bangladesh-avant-le-retour-annonce-de-l-ex-": "2026-12-25",
-  "hezbollah-suspends-lebanon-protests-for-christmas-holiday": "2026-12-25",
-  "emmanuel-macron-dit-avoir-demande-au-president-iranien-masso": "2026-12-25",
-  "l-election-presidentielle-fran-aise-est-avancee-d-une-semain": "2026-12-25",
-  "les-fran-ais-sont-plus-decomplexes-que-leurs-voisins-europee": "2026-12-25",
-  "l-ukraine-et-ses-allies-appellent-la-russie-a-prolonger-la-t": "2026-12-25",
-  "rdc-au-moins-115-morts-et-12-disparus-apres-des-pluies-diluv": "2026-12-25",
-  "bangladesh-ex-pm-hasina-plans-to-return-on-monday-from-india": "2026-12-25",
-  "oil-price-falls-after-trump-says-no-immediate-plans-for-stri": "2026-12-25",
-  "at-least-19-people-killed-in-suicide-bombing-at-pakistan-fun": "2026-12-25",
-  "ils-sont-en-train-d-essayer-de-voler-notre-gastronomie-la-fe": "2026-12-25",
-  "spacex-catches-the-entire-starship-on-flight-16-sparking-a-n": "2026-12-25",
-  "il-y-a-une-banalisation-des-pratiques-de-la-seconde-main-not": "2026-12-25",
-  "series-of-failures-caused-measles-epidemic-that-killed-more-": "2026-12-25",
-  "le-ministere-de-l-interieur-vise-par-deux-piratages-dont-un-": "2026-12-25",
   "la-finlande-soup-onne-un-avion-militaire-russe-d-avoir-viole": "2026-12-26",
   "missile-strikes-reported-in-kyiv-moments-after-christmas-cea": "2026-12-26",
   "la-justice-neerlandaise-interdit-a-meta-de-vendre-ses-lunett": "2026-12-26",
@@ -12926,6 +11941,25 @@
   "le-site-de-parcoursup-indisponible-le-cybercriminel-derriere": "2026-12-31",
   "deux-nouvelles-maladies-rares-seront-recherchees-lors-des-de": "2026-12-31",
   "pourquoi-vladimir-poutine-a-reconnu-qu-un-de-ses-missiles-a-": "2026-12-31",
-  "guerre-en-iran-la-menace-de-nouvelles-attaques-americaines-f": "2026-12-31"
+  "guerre-en-iran-la-menace-de-nouvelles-attaques-americaines-f": "2026-12-31",
+  "plus-enclin-a-passer-a-l-action-trump-envisage-de-nouvelles-": "2027-01-01",
+  "world-leaders-condemn-u-s-strike-on-cuba-but-show-little-wil": "2027-01-01",
+  "trump-signs-bill-banning-chinese-car-sales-in-us-until-at-le": "2027-01-01",
+  "sabrina-roubache-ministre-de-l-enseignement-professionnel-et": "2027-01-01",
+  "donald-trump-annonce-des-nouveaux-droits-de-douane-de-15-sur": "2027-01-01",
+  "u-s-airlines-ask-trump-not-to-impose-tariffs-on-brazilian-je": "2027-01-01",
+  "trump-urges-federal-probes-using-cold-war-era-law-that-outla": "2027-01-01",
+  "cuba-le-president-miguel-d-az-canel-convaincu-qu-un-dialogue": "2027-01-01",
+  "a-compter-du-1er-janvier-l-europe-cesse-ses-importations-de-": "2027-01-01",
+  "huawei-le-geant-chinois-des-telecoms-a-mis-en-vente-son-usin": "2027-01-01",
+  "congo-and-rwanda-backed-rebels-announce-one-month-pause-in-f": "2027-01-01",
+  "la-france-atteint-un-nouveau-record-de-surpopulation-carcera": "2027-01-01",
+  "samu-urgences-de-france-greve-a-partir-du-4-janvier-pour-obt": "2027-01-01",
+  "gaza-families-live-in-dire-conditions-as-world-ushers-in-new": "2027-01-01",
+  "clap-de-fin-du-marathon-budgetaire-la-france-termine-l-annee": "2027-01-01",
+  "europe-s-hopes-for-clean-supply-chains-collides-with-indones": "2027-01-01",
+  "le-premier-h-tel-sera-pour-moi-derriere-l-attaque-contre-cub": "2027-01-01",
+  "blocages-et-manifestations-des-etudiants-a-paris-les-rassemb": "2027-01-01",
+  "jusqu-a-3-mois-de-ch-mage-suspendu-en-cas-de-soup-on-de-frau": "2027-01-01"
  }
 }
