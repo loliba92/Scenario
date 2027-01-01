@@ -69,7 +69,8 @@ Plus de ciel d'orage en ouverture : le 25 décembre, 82 % des gens partaient dè
 ## Le film du dimanche : « La semaine en six verbes »
 
 Chaque belle nouvelle de Monde & Culture devient un verbe (Réparer, Croire, Transmettre…), écrit en très grand : d'abord sur un geste filmé en plein écran, puis sous la vraie photo de la nouvelle, avec le pays et une légende d'une phrase. `scripts/social/film.py`, décors et musiques dans `assets/social/films/decor.json`.
-- « Scénario présente » sur fond noir, deux plans entre des bandes noires avec le titre, puis le premier geste remplit l'écran quand le grand thème de la musique commence. Par verbe : le geste pendant une seconde et demie, puis la nouvelle pendant près de cinq secondes ; chaque changement tombe sur une note.
+- « Scénario présente » sur fond noir, deux plans entre des bandes noires avec le titre, puis le premier geste remplit l'écran quand le grand thème de la musique commence. Par verbe : le geste pendant une seconde et demie, puis la nouvelle pendant cinq secondes et demie ; chaque changement tombe sur une note.
+- La légende apprend un détail précis (un âge, une date, un nombre, un objet), jamais une généralité : 105 caractères au plus, écrite d'après le texte des articles et non d'après leurs extraits (remarque du propriétaire, 1er janvier 2027).
 - Les gestes sont une réserve choisie à la main (`gestes` dans `decor.json`), chacun avec ses verbes ; Claude ne peut prendre que ces verbes. Pour en ajouter un : une vidéo verticale libre de Pexels, regardée au moment exact où elle sera montrée. Jamais de lieu ni de légende dessus : personne ne doit croire voir l'événement.
 - La photo occupe le haut de l'écran, avec un mouvement lent autour du sujet ; le pays et la légende sont toujours sur fond noir, jamais dans la photo.
 - Jamais de point à la fin. Pour finir : « Rien n'est écrit à l'avance / La suite, c'est à vous de l'écrire », Scénario, l'adresse du site.

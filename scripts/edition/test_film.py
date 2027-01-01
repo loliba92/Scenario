@@ -21,7 +21,7 @@ class Film(unittest.TestCase):
         self.assertEqual(film.defaut(bon, JOUR, set()), "")
         self.assertTrue(film.defaut(bon | {"verbe": "Restaurer"}, JOUR, {film.GESTES["réparer"]}))
         self.assertTrue(film.defaut(bon | {"verbe": "Le musée"}, JOUR, set()))
-        self.assertTrue(film.defaut(bon | {"legende": "x" * 76}, JOUR, set()))
+        self.assertTrue(film.defaut(bon | {"legende": "x" * 106}, JOUR, set()))
         self.assertTrue(film.defaut(bon | {"lieu": ""}, JOUR, set()))
 
     def test_une_legende_refusee_deux_fois_ou_non_verifiee_disparait(self):
@@ -36,6 +36,10 @@ class Film(unittest.TestCase):
         self.assertEqual(len(demandes), 2)
         self.assertIn("FAUTE : « va rouvrir »", demandes[1])
         self.assertEqual(film.ecrire(SUJETS, JOUR, appel, lambda t: None), [])          # le contrôle ne répond pas : rien ne passe
+
+    def test_article_lu_sans_les_menus(self):
+        page = "<nav><p>" + "Menu " * 30 + ".</p></nav><p>Accueil</p><p>Des experts assemblent depuis sept ans les milliers de fragments d'un lion de <b>3 000</b> ans, au musée.</p>"
+        self.assertEqual(film.lire_article(page), "Des experts assemblent depuis sept ans les milliers de fragments d'un lion de 3 000 ans, au musée.")
 
     def test_texte_de_la_publication(self):
         f = film.fiche_reseaux({"jour": "2027-01-03", "musique": "M", "sujets": [{"verbe": v, "credit": "Le Monde"} for v in ("Croire", "Bâtir", "Rêver", "Aimer", "Chanter")]})
