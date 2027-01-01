@@ -25,9 +25,10 @@ class ReelTest(unittest.TestCase):
 
     def test_les_plus_importantes_une_par_affaire(self):
         def it(k, note, titre, **x):
-            return {"id": k, "titre": titre, "titre_fr": titre, "en_clair": "Un fait.", "note": note, "zone": "international", "date": "2027-01-01T10:00:00+00:00", "medias": []} | x
+            fiche = {"id": k, "titre": titre, "titre_fr": titre, "en_clair": "Un fait.", "note": note, "zone": "international", "date": "2027-01-01T10:00:00+00:00", "medias": []}
+            return fiche | {"titre_relu": r.reseaux.a.marque_titre(fiche)} | x
         fiches = [it("a", 5, "La Russie bombarde Kiev"), it("b", 5, "La Russie bombarde encore Kiev"), it("c", 4, "Les prix du pétrole bondissent"), it("d", 3, "Une petite nouvelle"),
-                  it("e", 4, "Grève des urgences en France"), it("f", 4, "Un acteur célèbre meurt"), it("g", 5, "Titre douteux", titre_a_revoir="x")]
+                  it("e", 4, "Grève des urgences en France"), it("f", 4, "Un acteur célèbre meurt"), it("g", 5, "Titre douteux", titre_a_revoir="x"), it("h", 5, "Un titre jamais relu", titre_relu=None)]
         with mock.patch.object(r.climat, "dernieres_24h", lambda d, h: fiches):
             d = {"genere_le": "2027-01-01"}
             self.assertEqual({x["id"] for x in r.importantes(d)}, {"a", "b", "c", "e", "f"})

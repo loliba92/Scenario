@@ -910,14 +910,20 @@ def prompt_controle_titres(lot: list[dict]) -> str:
         "Ne signale que de vraies fautes : un détail omis, un synonyme exact ou une traduction fidèle n'en sont pas.\n\n"
         "À part, pour chaque nouvelle : « titre_parle_de » (qui et quel fait, dix mots au plus), « sous_titre_parle_de » (pareil, pour sa PREMIÈRE phrase seulement), puis « meme_histoire » : true si cette première phrase "
         "donne la cause, un détail, la suite ou la conséquence du fait du titre, ou présente la personne du titre ; false si elle passe à d'autres personnes et à un autre épisode de la même affaire "
-        "(titre : « 33 Français de passage se signalent », sous-titre : « Donald Trump s'est félicité des frappes » : false).\n\n"
+        "(titre : « 33 Français de passage se signalent », sous-titre : « Donald Trump s'est félicité des frappes » : false). Le même thème ne suffit pas : false aussi si les rôles s'inversent sans explication (titre : « Un adolescent tué par un drone russe pendant la trêve », sous-titre : « La Russie accuse l'Ukraine d'avoir violé la trêve » : false, rien sur la victime ni sur l'attaque du titre).\n\n"
         "Réponds par un JSON : {\"items\": [{\"id\": \"...\", \"titre_parle_de\": \"\", \"sous_titre_parle_de\": \"\", \"meme_histoire\": true, \"titre\": \"\", \"sous_titre\": \"\"}]}, l'id recopié à l'identique ; « titre » et « sous_titre » restent vides si tout est bon, "
         "sinon la faute et comment la corriger, en une phrase. N'écris jamais « le titre est correct » : laisse vide.\n\nNOUVELLES :\n" + blocs)
 
 
 def marque_titre(it: dict) -> str:
-    """Empreinte d'un titre déjà relu. À poser dans `titre_relu` après une correction à la main : sans elle, le modèle réécrivait par-dessus."""
-    return hashlib.sha1((it.get("titre_fr") or it["titre"]).encode()).hexdigest()[:10]
+    """Empreinte du titre et du sous-titre relus ensemble : si l'un change, le couple est relu (1er janvier 2027 : un sous-titre venu d'une autre fiche).
+    À poser dans `titre_relu` après une correction à la main : sans elle, le modèle réécrivait par-dessus."""
+    return hashlib.sha1(f'{it.get("titre_fr") or it["titre"]}|{it.get("en_clair") or ""}'.encode()).hexdigest()[:10]
+
+
+def texte_relu(it: dict) -> bool:
+    """Seul un titre contrôlé avec son sous-titre part sur les réseaux ; sans réponse du relecteur, la nouvelle attend le passage suivant."""
+    return it.get("titre_relu") == marque_titre(it) and not it.get("titre_a_revoir")
 
 
 def relire_titres(donnees: dict, appel=None, journal=print, controle=None, appel_mineures=None) -> int:
@@ -957,6 +963,7 @@ def relire_titres(donnees: dict, appel=None, journal=print, controle=None, appel
             for fiche in lot:
                 it, e = dict(fiche), par_id.get(fiche["id"])
                 if not e:
+                    encore.append(fiche)
                     continue
                 if tour == 0:
                     fiche.pop("sans_fait", None)
@@ -982,7 +989,10 @@ def relire_titres(donnees: dict, appel=None, journal=print, controle=None, appel
                 verdicts = {}
             for fiche in lot:
                 it, v = essais.get(fiche["id"]), verdicts.get(fiche["id"])
-                if not it or not v:
+                if not it:
+                    continue
+                if not v:                   # pas de réponse n'est pas un accord (1er janvier 2027) : la fiche est redemandée
+                    encore.append(fiche)
                     continue
                 v = {**v, "titre": _vraie_faute(v.get("titre")), "sous_titre": _vraie_faute(v.get("sous_titre"))}
                 if v.get("meme_histoire") is False and it["en_clair"]:      # 30 décembre 2026 : « 33 Français à Cuba », puis « Donald Trump s'est félicité »
@@ -1021,7 +1031,7 @@ def relire_titres(donnees: dict, appel=None, journal=print, controle=None, appel
         fiche["titre_a_revoir"] = refus[fiche["id"]][:200]      # tant qu'il est douteux, il ne part pas sur les réseaux (reseaux.py)
         fiche["titre_relu"] = marque(fiche)
         journal(f"Titre à revoir : {fiche['titre_fr'][:80]} — {refus[fiche['id']][:200]}")
-    journal(f"Titres relus : {len(a_faire)} (dont {sum(map(importante, a_faire))} de note {NOTE_TITRES} et plus), corrigés : {len(corriges)}, validés : {len(a_faire) - len(defauts)}, à revoir : {len(defauts)}")
+    journal(f"Titres relus : {len(a_faire)} (dont {sum(map(importante, a_faire))} de note {NOTE_TITRES} et plus), corrigés : {len(corriges)}, validés : {sum(map(texte_relu, a_faire))}, à revoir : {len(defauts)}")
     return len(corriges)
 
 
@@ -1860,6 +1870,10 @@ def _rafraichir_date(gardee: dict, it: dict) -> None:
             figees = {"titre", "titre_fr"} if gardee.get("id") in ids_diffuses() else set()
             for cle in ("titre", "titre_fr", "en_clair"):
                 if it.get(cle) and cle not in figees:
+                    gardee[cle] = it[cle]
+            for cle in ("titre_relu", "titre_a_revoir"):                 # l'avis du relecteur suit le texte
+                gardee.pop(cle, None)
+                if it.get(cle):
                     gardee[cle] = it[cle]
             if it.get("image") and "titre_fr" not in figees:             # la photo suit le titre (26 décembre 2026 : le pape illustrait la trêve en Ukraine)
                 gardee["image"], gardee["image_source"] = it["image"], it.get("image_source", "")
@@ -4324,6 +4338,7 @@ def main(argv=None) -> int:
     if not args.sans_modele and not args.dry_run:      # après les doublons : une fiche a pu recevoir le titre d'une autre
         import nouvelles_reunies             # toutes les nouvelles réunies sont lues : aucun détail important perdu (30 décembre 2026)
         etape_sans_bloquer("Nouvelles réunies", nouvelles_reunies.mettre_a_jour, donnees)
+        etape_sans_bloquer("Relecture des titres changés", relire_titres, donnees)      # seuls les couples changés par une fusion sont relus
         etape_sans_bloquer("Zone et domaine, titres changés", classer_nouvelles, donnees)
         etape_sans_bloquer("Contrôle des étiquettes", relire_etiquettes, donnees)
     etape_sans_bloquer("Contrôle fixe", controle_fixe, donnees)
@@ -4332,7 +4347,10 @@ def main(argv=None) -> int:
     if not args.dry_run:
         for it in (it for liste in donnees["jours"].values() for it in liste):
             if it.get("titre_fr"):
+                relu = it.get("titre_relu") == marque_titre(it)
                 it["titre_fr"] = titre_sans_piege(it["titre_fr"])
+                if relu:                                # simple mise en forme : le texte reste relu
+                    it["titre_relu"] = marque_titre(it)
         appel_climat = None
         if not args.sans_modele and os.environ.get("OPENROUTER_API_KEY"):
             appel_climat = _appel_modele(climat.MODELE, os.environ["OPENROUTER_API_KEY"])

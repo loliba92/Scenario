@@ -1382,6 +1382,25 @@ class DoublonsTest(unittest.TestCase):
         a.controle_fixe(d, lambda *_: None)
         self.assertEqual((x.get("incoherent"), y["incoherent"]), (None, "ne rapporte aucun fait"))      # y quitte le site
 
+    def test_un_titre_sans_reponse_du_relecteur_n_est_pas_valide(self):
+        """1er janvier 2027 : « Un adolescent tué par un drone russe », puis « La Russie accuse l'Ukraine » : jamais relu, compté comme validé, envoyé."""
+        titre = "Un adolescent tué par un drone russe à Kharkiv"
+        it = {"id": "k", "titre": titre, "titre_fr": titre, "en_clair": "La trêve du Nouvel An dure deux jours entre les deux pays.", "note": 5, "medias": ["A"],
+              "liens": [{"source": "A", "titre": titre, "url": "https://a.fr/k"}]}
+        bon, tours = {"items": [{"id": "k", "fait": True, "titre": "Un adolescent tué par un drone russe à Kharkiv", "sous_titre": "Chaque camp accuse l'autre d'avoir violé la trêve du Nouvel An."}]}, []
+        def controle(_):
+            tours.append(1)
+            return {"items": [] if len(tours) < reponse_au_tour else [{"id": "k", "titre": "", "sous_titre": ""}]}
+        d = {"genere_le": "2026-12-25", "jours": {"2026-12-25": [it]}}
+        reponse_au_tour = 99
+        a.relire_titres(d, lambda p: bon, lambda *_: None, controle)
+        self.assertFalse(a.texte_relu(it))
+        tours.clear(); reponse_au_tour = 2                                  # redemandé, puis validé
+        a.relire_titres(d, lambda p: bon, lambda *_: None, controle)
+        self.assertTrue(a.texte_relu(it))
+        it["en_clair"] = "La Russie accuse l'Ukraine d'avoir violé la trêve."      # sous-titre reçu d'une autre fiche
+        self.assertFalse(a.texte_relu(it))
+
     def test_une_nouvelle_dementie_par_une_plus_recente_est_retiree(self):
         f = lambda i, titre, h: {"id": i, "titre": titre, "titre_fr": titre, "note": 4, "date": "2026-12-26", "recent": f"2026-12-26T{h}:00:00+00:00",
                                  "medias": ["A"], "liens": [{"source": "A", "titre": titre, "url": f"https://a.fr/{i}"}]}
