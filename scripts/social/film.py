@@ -173,16 +173,17 @@ def ecrire(sujets: list[dict], jour: dt.date, appel, controle) -> list[dict]:
 
 
 # ---------------------------------------------------------------- les photos
-def cadrer(im: np.ndarray, point: list, u: float, sens: int = 1) -> np.ndarray:
-    """La photo dans le cadre du film, à l'avancement u (0 à 1) : un lent mouvement autour du sujet, et un zoom très doux."""
+def cadrer(im: np.ndarray, point: list, u: float, sens: int = 1, haute: int = PHOTO, place: float = .38) -> np.ndarray:
+    """La photo dans le cadre du film, à l'avancement u (0 à 1) : un lent mouvement autour du sujet, et un zoom très doux.
+    `haute` : la hauteur du cadre ; `place` : où s'y trouve le sujet, du haut (0) au bas (1)."""
     h, l = im.shape[:2]
-    k = max(PHOTO / h, L / l) * (1.03 + .07 * u)
+    k = max(haute / h, L / l) * (1.03 + .07 * u)
     x = point[0] / 100 * l * k - L / 2 + (u - .5) * 200 * sens
-    y = point[1] / 100 * h * k - PHOTO * .38
+    y = point[1] / 100 * h * k - haute * place
     if len(point) == 4:          # un visage : la tête entière, toujours
         y = min(y, point[2] / 100 * h * k - 24)
-    x, y = min(max(x, 0), l * k - L), min(max(y, 0), h * k - PHOTO)
-    return cv2.warpAffine(im, np.float32([[k, 0, -x], [0, k, -y]]), (L, PHOTO), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    x, y = min(max(x, 0), l * k - L), min(max(y, 0), h * k - haute)
+    return cv2.warpAffine(im, np.float32([[k, 0, -x], [0, k, -y]]), (L, haute), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
 
 
 def photos_de(sujet: dict, dossier: Path) -> list[tuple[Path, str]]:
@@ -265,7 +266,7 @@ def photographier(textes: dict, dossier: Path, style: str = "") -> dict:
         vue = nav.new_page(viewport={"width": L, "height": H})
         for nom, contenu in textes.items():
             vue.set_content(f"<style>{charte.polices()}{STYLE}{style}</style>{contenu}")
-            vue.evaluate("document.fonts.ready.then(()=>{const b=document.querySelector('.v b');if(b&&b.offsetWidth>930)b.style.fontSize=190*930/b.offsetWidth+'px';const v=document.querySelector('.n'),h=document.querySelector('.n h3');if(v)for(let x=parseFloat(getComputedStyle(h).fontSize);v.offsetHeight>470&&x>70;)h.style.fontSize=--x+'px'})")
+            vue.evaluate("document.fonts.ready.then(()=>{const b=document.querySelector('.v b');if(b&&b.offsetWidth>930)b.style.fontSize=190*930/b.offsetWidth+'px';const v=document.querySelector('.n'),h=document.querySelector('.n h3');if(v)for(let x=parseFloat(getComputedStyle(h).fontSize);v.offsetHeight>470&&x>70;)h.style.fontSize=--x+'px';const u=document.querySelector('.une');if(u)for(let x=100;u.getBoundingClientRect().bottom>1665&&x>60;)u.style.fontSize=--x+'px'})")
             vue.screenshot(path=str(dossier / f"{nom}.png"), omit_background=True)
             k = np.asarray(Image.open(dossier / f"{nom}.png").convert("RGBA")).astype(np.uint16)
             lignes, colonnes = np.where(k[..., 3].any(1))[0], np.where(k[..., 3].any(0))[0]
@@ -332,10 +333,10 @@ def ouvrir(video: Path, c: dict, nombre: int) -> subprocess.Popen:
                             stdout=subprocess.PIPE, bufsize=L * H * 3)
 
 
-def fente(t: float, elan: float) -> tuple[int, int]:
-    """L'ouverture : dès la première image, une fente de cinéma qui s'élargit ; puis, sur l'élan de la musique, les bandes noires s'ouvrent jusqu'au plein écran."""
-    entre, o = 150 * (1 - doux(t / 1.6)), doux((t - elan) / 1.3)
-    return int((FENTE[0] + entre) * (1 - o)), int((FENTE[1] - entre) + (H - FENTE[1]) * o)
+def fente(t: float, elan: float, bas: int = H, lignes: tuple = FENTE, serree: int = 150) -> tuple[int, int]:
+    """L'ouverture : dès la première image, une fente de cinéma qui s'élargit ; puis, sur l'élan de la musique, les bandes noires s'ouvrent, jusqu'à la ligne `bas`."""
+    entre, o = serree * (1 - doux(t / 1.6)), doux((t - elan) / 1.3)
+    return int((lignes[0] + entre) * (1 - o)), int((lignes[1] - entre) * (1 - o) + bas * o)
 
 
 def encoder(musique: dict, fin: float, sortie: Path, depuis: float = 0, niveau: float = -15) -> subprocess.Popen:
@@ -352,7 +353,7 @@ def ecrire_sur(im: np.ndarray, moments: list[tuple], images: dict, t: float) -> 
         if a <= t < z:
             part = int(256 * doux(min((t - a) / fondu, (z - t) / fondu)))
             y0, y1, couleur, alpha = images[nom]
-            if nom in ("ouv", "titre"):          # le titre du film avance à peine vers nous, comme un vrai générique
+            if nom in ("ouv", "pres", "titre"):          # le titre du film avance à peine vers nous, comme un vrai générique
                 k = 1 + .045 * (t - a) / (z - a)
                 m = np.float32([[k, 0, L / 2 * (1 - k)], [0, k, (y1 - y0) / 2 * (1 - k) + 14]])
                 couleur, alpha = (cv2.warpAffine(x.astype(np.uint8), m, (L, y1 - y0 + 28), flags=cv2.INTER_LINEAR).reshape(y1 - y0 + 28, L, -1).astype(np.uint16) for x in (couleur * (alpha > 0), alpha))
