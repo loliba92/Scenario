@@ -20,7 +20,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[2]
 PARIS = ZoneInfo("Europe/Paris")
 REMISE_A_ZERO = 10                                  # le forfait repart à zéro le lundi à 10 h
-RESTE_MIN = {0: 60, 1: 60, 2: 45, 3: 45, 4: 30, 5: 30, 6: 30}      # % de la semaine à garder pour le propriétaire, du lundi au dimanche
+PART_PAR_JOUR = 5                                   # % de la semaine laissés au propriétaire pour chaque jour restant (sa décision, 1er janvier 2027)
 TRANCHE_MAX = 50                                    # % utilisés de la tranche de cinq heures
 VIDES = {"cette", "leurs", "dans", "pour", "avec", "sont", "vont", "elle", "elles", "nouvelle", "fois", "plus", "entre", "après", "avant", "comment", "pourquoi"}
 
@@ -29,10 +29,8 @@ def peut_relire(semaine: float | None, tranche: float | None, quand: dt.datetime
     """Le forfait sert d'abord au propriétaire. Pourcentage illisible : on ne relit pas."""
     if semaine is None or tranche is None:
         return False, "pourcentage illisible"
-    if quand.weekday() == 0 and quand.hour < REMISE_A_ZERO:
-        mini = RESTE_MIN[6]
-    else:
-        mini = RESTE_MIN[quand.weekday()]
+    jours = 7 - quand.weekday() if quand.weekday() or quand.hour >= REMISE_A_ZERO else 1      # jusqu'au lundi, aujourd'hui compris
+    mini = PART_PAR_JOUR * jours
     reste = 100 - semaine
     if reste < mini:
         return False, f"il reste {reste:.0f} % de la semaine, il en faut {mini}"

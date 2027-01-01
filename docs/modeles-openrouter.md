@@ -326,3 +326,9 @@ propriétaire choisit Sonnet pour les titres et la rédaction de l'édition et d
 
 `deepseek/deepseek-v4-flash` (`reseaux.MODELE_NOUVEAU`), une question par passage. Choix du propriétaire, après essai sur dix passages du 27 au 29 décembre :
 environ 0,0006 $ par passage, moins d'un centime par jour. Remplace les comparaisons de mots, gardées en secours.
+
+## Le jeton Claude d'abord (1er janvier 2027)
+
+Décision du propriétaire : Claude sur le forfait, en lui laissant 5 % de la semaine par jour restant (`relecture_edition.PART_PAR_JOUR` ; avant, 30 à 60 % selon le jour,
+si bien que toute la rédaction du 1er janvier était passée par OpenRouter). Les doublons et les nouvelles dépassées de L'actualité passent aussi à Sonnet, Gemini en secours.
+Restent sur OpenRouter : les photos (Claude ne nomme pas une personne d'après son visage), les relectures indépendantes de ce que Claude écrit, la recherche des faits.
