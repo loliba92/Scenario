@@ -41,8 +41,8 @@ ANNONCE = "Nouveauté"
 CARROUSEL = ROOT / "carrousel.json"
 SITE = "https://lesscenarios.fr/"
 PARIS = ZoneInfo("Europe/Paris")
-VITRINE = [(11, 15), (12, 30), (17, 30), (21, 0)]      # Instagram et Facebook : une actualité à chacune de ces heures (deux le 25 décembre 2026, quatre à la demande du propriétaire le 27)
-AVANCE = {(11, 15): dt.timedelta(hours=5), (12, 30): dt.timedelta(hours=6), (17, 30): dt.timedelta(hours=3), (21, 0): dt.timedelta(hours=3, minutes=30)}      # choisie au passage de 7 h pour midi, de 15 h pour le soir (aucun passage sûr entre 7 h et 13 h)
+VITRINE = [(11, 15), (17, 30)]      # Instagram et Facebook : une actualité à chacune de ces heures (programme allégé, accord du propriétaire, 1er janvier 2027 ; quatre depuis le 27 décembre)
+AVANCE = {(11, 15): dt.timedelta(hours=5), (17, 30): dt.timedelta(hours=3)}      # choisie au passage de 7 h pour la fin de matinée, de 15 h pour la fin d'après-midi
 RETARD = dt.timedelta(hours=2)                   # rien de choisi à temps : le passage suivant la rattrape, à la prochaine heure libre (26 décembre 2026)
 ATTENTE_MAX = 10                                 # offre gratuite de Buffer : dix publications en attente par réseau
 QUOTA_BAS = 300                                  # et 3 000 appels sur trente jours : alerte quand il en reste moins
@@ -149,9 +149,8 @@ def images(e: dict) -> list[Path]:
 
 
 def reseaux_de(fiche: dict, jour: dt.date) -> tuple[str, ...]:
-    """Les réseaux où va une entrée. Threads reçoit tout ; Instagram et Facebook, trois ou quatre publications par jour : le scénario à
-    9 h, la météo le soir, et une ou deux actualités (`vitrine`) entre les deux (accord du
-    propriétaire, 25 décembre 2026). Une annonce ou l'article Décryptage du jour s'y ajoute (26 décembre 2026)."""
+    """Les réseaux où va une entrée. Threads reçoit tout ; Instagram et Facebook, quatre publications par jour : le scénario à 9 h,
+    deux actualités (`vitrine`) ou décryptages, et le Reel du soir (accord du propriétaire, 1er janvier 2027). Une annonce ou l'article Décryptage du jour s'y ajoute (26 décembre 2026)."""
     meteo = str(fiche.get("id", "")).startswith("meteo-")
     if fiche.get("reseaux"):                        # Décryptage : seulement les réseaux où le sujet n'est pas encore passé
         return tuple(r for r in RESEAUX if r in fiche["reseaux"])
@@ -311,7 +310,8 @@ def devenues_doublons(envois: dict, fiches: dict, principale: dict, maintenant: 
 
 def vitrine(envois: dict, liste: list[dict], fiches: dict, maintenant: dt.datetime) -> list[dict]:
     """Les actualités du jour pour Instagram et Facebook : à chaque heure de VITRINE, la plus importante de celles déjà envoyées à Threads.
-    Jamais deux fois la même, jamais deux sur le même sujet, jamais celui du scénario ; sans nouvelle indiscutable, rien ne part."""
+    Jamais deux fois la même, jamais deux sur le même sujet, jamais celui du scénario ; sans nouvelle indiscutable, rien ne part. La
+    première est la plus importante du jour ; si elle est étrangère, la seconde est française dès qu'une nouvelle indiscutable le permet."""
     from reseaux import meme_affaire
     local = maintenant.astimezone(PARIS)
     fiche_de = lambda e: fiches.get(e["guid"].removeprefix("reseaux-"), {})
@@ -333,7 +333,9 @@ def vitrine(envois: dict, liste: list[dict], fiches: dict, maintenant: dt.dateti
                       and not any(e["guid"] == p["guid"] or fiche_de(e).get("sujet") and fiche_de(e).get("sujet") == fiche_de(p).get("sujet")
                                   or meme_affaire(e["titre"], p["titre"]) for p in prises)
                       and not any(meme_affaire(e["titre"], t) for t in scenario)]
-            e = max(libres, key=lambda e: fiche_de(e).get("poids") or [0, 0], default=None)
+            france = not any(fiche_de(p).get("france") for p in prises)          # une nouvelle sur deux, au moins, parle de la vie en France
+            tard = (h, m) == VITRINE[-1]
+            e = max(libres, key=lambda e: (tard and france and bool(fiche_de(e).get("france")), fiche_de(e).get("poids") or [0, 0]), default=None)
         else:
             continue
         if e:
@@ -365,9 +367,9 @@ def stories(envois: dict, liste: list[dict], fiches: dict, maintenant: dt.dateti
             continue
         if i == 0:
             e = next((e for e in jour if e["categorie"] == EDITION), None)
-        else:                                  # d'abord celles qui n'iront pas sur la page, puis les plus importantes
+        else:                                  # d'abord celles qui n'iront pas sur la page ; après la dernière nouvelle de la page, la plus importante
             libres = [e for e in jour if "rang" in fiche_de(e) and not any(meme_affaire(e["titre"], t) for t in vues)]
-            e = max(libres, key=lambda e: (not fiche_de(e).get("phare"), fiche_de(e).get("poids") or [0, 0]), default=None)
+            e = max(libres, key=lambda e: ((h, m) < VITRINE[-1] and not fiche_de(e).get("phare"), fiche_de(e).get("poids") or [0, 0]), default=None)
         if e:
             vues.append(e["titre"])
             quand = max(heure, local + 2 * MARGE)

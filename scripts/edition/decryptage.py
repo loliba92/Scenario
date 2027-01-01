@@ -57,7 +57,7 @@ BROUILLONS = ROOT / "data" / "decryptages" / "brouillons"
 
 RELEVEUR = "deepseek/deepseek-v4-flash"          # choix du sujet et relevé des faits
 REDACTEUR = "google/gemini-3.7-flash"           # rédaction de secours (choix du 24 décembre 2026) : Claude écrit d'abord, sur le forfait (29 décembre 2026)
-ESSAIS_CLAUDE = 2                              # premier jet et une correction : au-delà, Gemini, pour ménager le forfait
+TOURS, RETOUCHES = 6, 2                        # relectures au plus ; les deux premières corrigent les phrases contestées, les suivantes les retirent (Claude : premier jet et première correction)
 HEURE_LIMITE = 17                              # l'édition de demain passe avant le décryptage, mais on ne l'attend pas au-delà
 CONTROLEUR = "google/gemini-3.7-flash"          # confirme les faits ; relit aussi l'article, après DeepSeek
 RELECTEURS = (RELEVEUR, CONTROLEUR)             # deux modèles différents : le rédacteur n'est jamais seul juge de son texte
@@ -204,12 +204,15 @@ def problemes_du_texte(article: dict, faits: list[dict], sources: list[dict]) ->
         blocs.append(("intertitre", s["intertitre"], tous))
         blocs += [("paragraphe", p["texte"], {i for i in p["faits"] if i in tous}) for p in s["paragraphes"]]
     blocs += [("lexique", f'{m["terme"]} {m["definition"]}', tous) for m in article.get("lexique", [])]
+    surs = prouves(faits)
     for s in article["sections"]:                 # un fait d'un seul média : la partie qui l'emploie nomme ce média
         partie = normaliser(s["intertitre"] + " " + " ".join(p["texte"] for p in s["paragraphes"]))
         for p in s["paragraphes"]:
             muets = sorted({par_id[i]["media"] for i in p["faits"] if i in tous and par_id[i].get("media")
                             and normaliser(par_id[i]["media"]) not in partie})
-            soucis_source += [f"{x} : média à nommer dans cette partie, « selon {m} »" for m in muets for x in phrases(p["texte"])]
+            for m in muets:          # seulement la phrase qui en dépend : au moins deux mots que ce média est seul à donner
+                propres = set().union(*(mots_pleins(par_id[i]["fait"]) for i in p["faits"] if i in tous and par_id[i].get("media") == m)) - surs - mots_pleins(m)
+                soucis_source += [f"{x} : média à nommer dans cette partie, « selon {m} »" for x in phrases(p["texte"]) if len(mots_pleins(x) & propres) >= 2]
     textes_sources = normaliser(" ".join(s["texte"] for s in sources))
     connus = set(re.findall(r"[^\W\d_]+(?:-[^\W\d_]+)*", normaliser(matiere(tous))))
     soucis = list(soucis_source)
@@ -237,13 +240,34 @@ def problemes_du_texte(article: dict, faits: list[dict], sources: list[dict]) ->
     return soucis
 
 
+def mots_pleins(texte: str) -> set[str]:
+    return {m[:6] for m in re.findall(r"[^\W_]{4,}|\d+", normaliser(texte))} - {"selon"}
+
+
+def prouves(faits: list[dict]) -> set[str]:
+    return set().union(*(mots_pleins(f["fait"]) for f in faits if not f.get("media")))
+
+
+def sans_redites(faits: list[dict]) -> list[dict]:
+    """Retire les faits d'un seul média que des faits recoupés disent déjà : en double, ils réclamaient un « selon X » inutile (1er janvier 2027)."""
+    surs = prouves(faits)
+    def redit(f):
+        siens = mots_pleins(f["fait"].removeprefix(f"Selon {f['media']} : ")) - mots_pleins(f["media"])
+        return len(siens & surs) >= .85 * len(siens)
+    return [dict(f, id=n) for n, f in enumerate((f for f in faits if not f.get("media") or not redit(f)), 1)]
+
+
+def rejets_de(soucis: list[str]) -> list[str]:
+    return [x for x in (normaliser(re.split(r" : (?!.* : )| - ", x)[0]).strip(' ."\'') for x in soucis) if len(x) >= 8]
+
+
 def elaguer(article: dict, soucis: list[str]) -> dict:
     """Dernier recours : retire les phrases et définitions contestées. Retirer ne peut rien inventer."""
-    rejets = [normaliser(re.split(r" : (?!.* : )| - ", x)[0]).strip(' ."\'') for x in soucis]
+    rejets = rejets_de(soucis)
 
     def conteste(texte):
         t = normaliser(texte).strip(' ."\'')
-        return any(r and (r in t or t in r) for r in rejets if len(r) >= 8)
+        return any(r in t or t in r for r in rejets)
 
     a = json.loads(json.dumps(article))
     if not structure_valable(a):
@@ -559,15 +583,74 @@ def rediger(sujet: dict, faits: list[dict], cle: str, journal: list, corrections
     return demander(prompt, modele, cle, temperature=0.5, journal=journal)
 
 
-def relire(article: dict, faits: list[dict], cle: str, journal: list, modele: str = CONTROLEUR) -> list[str]:
-    """Un avis par phrase (« juste » ou « fausse ») : sans verdict explicite, certains modèles listent aussi les phrases correctes."""
+def retoucher(article: dict, soucis: list[str], faits: list[dict], cle: str, journal: list, claude: bool = False) -> dict:
+    """Réécrit seulement les phrases contestées, à leur place (1er janvier 2027 : réécrire tout l'article à chaque objection coûtait cher et
+    faisait naître d'autres fautes ailleurs ; deux sujets payés, aucun article). Une phrase impossible à prouver est rendue vide : elle est retirée."""
+    a = json.loads(json.dumps(article))
+    raison_de = {}
+    for x in soucis:
+        morceaux = re.split(r" : (?!.* : )", x)
+        raison_de.setdefault(normaliser(morceaux[0]).strip(' ."\''), morceaux[-1])
+    lignes = []                                   # (phrase, où la remettre)
+    def voir(porteur: dict, champ: str, paragraphe: bool = False):
+        for x in phrases(porteur[champ]):
+            if raison := raison_de.get(normaliser(x).strip(' ."\'')):
+                lignes.append((x, raison, porteur, champ, paragraphe))
+    voir(a, "titre")
+    voir(a, "chapeau")
+    for sec in a["sections"]:
+        voir(sec, "intertitre")
+        for p in sec["paragraphes"]:
+            voir(p, "texte", True)
+    if not lignes:
+        return a
+    prompt = (
+        "Voici un article déjà écrit et la liste des seuls faits vérifiés. Quelques phrases ont été contestées à la relecture. Réécris SEULEMENT ces "
+        "phrases, avec ce que les faits disent vraiment, sans rien ajouter, dans un français simple qui s'enchaîne avec le reste. Le titre fait 70 "
+        "signes au plus. Raison « média à nommer » : écris « selon ce média » dans la phrase, ou retire-en ce que lui seul affirme. Si les faits ne permettent pas de dire la phrase, rends un texte vide (jamais pour le titre, le chapeau ou un intertitre). "
+        "Réponds en JSON {\"phrases\": [{\"n\": 0, \"texte\": \"...\", \"faits\": [numéros des faits qui la prouvent]}]}.\n\nFAITS\n"
+        + "\n".join(f"{f['id']}. {f['fait']}" for f in faits) + "\n\nARTICLE\n" + json.dumps(article, ensure_ascii=False)
+        + "\n\nPHRASES CONTESTÉES\n" + "\n".join(f"{n}. [{'paragraphe' if par else champ}] {x}\n   raison : {raison}" for n, (x, raison, _, champ, par) in enumerate(lignes)))
+    rep = None
+    if claude and (reponse := redaction_claude.ecrire(prompt, redaction_claude.LIMITE_DECRYPTAGE, "Décryptage")):
+        try:
+            rep = json.loads(strip_markdown_json_fence(reponse[0]))
+            journal.append({"modele": reponse[1]["model"], "cout": 0})
+        except ValueError:
+            pass
+    if not isinstance(rep, dict):
+        rep = demander(prompt, REDACTEUR, cle, journal=journal)
+    connus, media_de = {f["id"] for f in faits}, {f["id"]: f.get("media") for f in faits}
+    for v in rep.get("phrases") or []:
+        if not isinstance(v, dict) or v.get("n") not in range(len(lignes)) or not isinstance(v.get("texte"), str):
+            continue
+        x, _, porteur, champ, par = lignes[v["n"]]
+        neuf = v["texte"].strip()
+        if neuf or par:
+            porteur[champ] = re.sub(r"\s{2,}", " ", porteur[champ].replace(x, neuf, 1)).strip()
+        if par and neuf:
+            dit = normaliser(porteur["texte"])      # un fait d'un seul média, que la phrase réécrite n'emploie plus, ne réclame plus son nom
+            porteur["faits"] = list(dict.fromkeys([i for i in porteur["faits"] if normaliser(media_de.get(i) or "") in dit] + [i for i in v.get("faits") or [] if i in connus]))
+    for sec in a["sections"]:
+        sec["paragraphes"] = [p for p in sec["paragraphes"] if p["texte"]]
+    a["sections"] = [x for x in a["sections"] if x["paragraphes"]]
+    return a
+
+
+def relire(article: dict, faits: list[dict], cle: str, journal: list, modele: str = CONTROLEUR, valides: set | None = None) -> list[str]:
+    """Un avis par phrase (« juste » ou « fausse ») ; une phrase que ce relecteur a déjà validée, mot pour mot, n'est pas rejugée. Sans verdict explicite, certains modèles listent aussi les phrases correctes."""
     textes = phrases(article["titre"]) + phrases(article["chapeau"])
     for s in article["sections"]:
         textes += [s["intertitre"]] + [x for p in s["paragraphes"] for x in phrases(p["texte"])]
     textes += [f'{m["terme"]} {m["definition"]}' for m in article.get("lexique", [])]
     debut_lexique = len(textes) - len(article.get("lexique", []))
+    valides = set() if valides is None else valides
+    a_juger = [n for n, x in enumerate(textes) if x not in valides]
+    if not a_juger:
+        return []
     r = demander(
-        "Voici un article découpé en phrases numérotées, dans l'ordre, et les seuls faits vérifiés. Donne un verdict pour CHAQUE phrase. "
+        "Voici un article découpé en phrases numérotées, dans l'ordre, et les seuls faits vérifiés. Donne un verdict pour "
+        + ("CHAQUE phrase. " if len(a_juger) == len(textes) else f"chacune de ces phrases seulement : {', '.join(map(str, a_juger))} (les autres sont déjà vérifiées). ") +
         "« fausse » : elle affirme quelque chose que les faits ne disent pas ou contredisent (cause ajoutée, exagération, généralisation, "
         "prise de parti, propos attribué à la mauvaise personne, accusation présentée comme un fait), ou nomme une personne sans que l'article "
         f"ait dit qui elle est. À partir de la phrase {debut_lexique}, ce sont des définitions : « fausse » seulement si la définition est erronée. "
@@ -575,16 +658,21 @@ def relire(article: dict, faits: list[dict], cle: str, journal: list, modele: st
         "{\"verdicts\": [{\"numero\": 0, \"verdict\": \"juste\", \"raison\": \"\"}]} (raison courte, seulement si fausse).\n\nFAITS\n"
         + "\n".join(f"{f['id']}. {f['fait']}" for f in faits) + "\n\nPHRASES\n" + "\n".join(f"{n}. {x}" for n, x in enumerate(textes)),
         modele, cle, journal=journal)
-    avis = {v["numero"]: v for v in r.get("verdicts") or [] if isinstance(v, dict) and v.get("numero") in range(len(textes))}
-    if len(avis) < len(textes):                                  # une phrase sans avis n'est pas une phrase validée
-        raise ValueError(f"relecture incomplète : {len(avis)} avis pour {len(textes)} phrases")
+    avis = {v["numero"]: v for v in r.get("verdicts") or [] if isinstance(v, dict) and v.get("numero") in a_juger}
+    if len(avis) < len(a_juger):                                  # une phrase sans avis n'est pas une phrase validée
+        raise ValueError(f"relecture incomplète : {len(avis)} avis pour {len(a_juger)} phrases")
+    valides |= {textes[n] for n, v in avis.items() if v.get("verdict") == "juste"}
     return [f"{textes[n]} : {str(v.get('raison') or 'non prouvée').replace(' : ', ', ')}" for n, v in sorted(avis.items()) if v.get("verdict") != "juste"]
 
 
-def controler(article: dict, faits: list[dict], sources: list[dict], cle: str, journal: list) -> list[str]:
-    """Le programme d'abord ; s'il ne trouve rien, deux modèles différents relisent : une seule objection suffit."""
-    return (problemes_du_texte(article, faits, sources)
-            or relire(article, faits, cle, journal, RELECTEURS[0]) or relire(article, faits, cle, journal, RELECTEURS[1]))
+def controler(article: dict, faits: list[dict], sources: list[dict], cle: str, journal: list, valides: dict | None = None) -> list[str]:
+    """Le programme et les deux relecteurs, tous à chaque tour : leurs objections arrivent ensemble et se corrigent d'un seul coup. Une seule suffit."""
+    soucis = problemes_du_texte(article, faits, sources)
+    if not structure_valable(article):
+        return soucis
+    for m in RELECTEURS:
+        soucis += relire(article, faits, cle, journal, m, (valides or {}).get(m))
+    return soucis
 
 
 CARTES_MIN, CARTES_MAX = 2, 3                  # cartes explicatives des réseaux, après la couverture, pour chaque article (propriétaire, 30 décembre 2026)
@@ -772,6 +860,7 @@ def produire(sujet: dict, cle: str, sources: list[dict], journal: list | None = 
     for f in faits:
         if f.get("media"):
             f["fait"] = f"Selon {f['media']} : {f['fait']}"
+    faits = sans_redites(faits)
     fiche.update(faits=faits, faits_releves=[f["fait"] for f in releves])
     if recoupes() < FAITS_MIN:                    # la base de l'article reste recoupée par deux médias
         return dict(fiche, motif=f"{recoupes()} faits confirmés seulement (minimum {FAITS_MIN})")
@@ -786,17 +875,33 @@ def produire(sujet: dict, cle: str, sources: list[dict], journal: list | None = 
     faits += [dict(f, id=len(faits) + n, repere=True) for n, f in enumerate(aides, 1)]
     fiche["faits"] = faits
     fiche["sources"] = list(dict.fromkeys(sources[p["source"]]["url"] for f in faits for p in f["preuves"]))    # celles qui ont servi
-    soucis: list[str] = []
-    article: dict | None = None
-    for essai in range(4):                        # trois rédactions, puis retrait des phrases encore contestées
-        article = rediger(sujet, faits, cle, journal, soucis, avant=article, claude=essai < ESSAIS_CLAUDE) if essai < 3 else elaguer(article, soucis)
-        soucis = controler(article, faits, sources, cle, journal)
+    return ecrire_article(fiche, sujet, faits, sources, cle, journal)
+
+
+def ecrire_article(fiche: dict, sujet: dict, faits: list[dict], sources: list[dict], cle: str, journal: list) -> dict:
+    """La rédaction, à partir de faits déjà vérifiés (donc déjà payés) : elle doit aboutir, en ne reprenant que ce qui est contesté."""
+    article = rediger(sujet, faits, cle, journal, [], claude=True)
+    valides = {m: set() for m in RELECTEURS}      # une phrase finit toujours par avoir l'accord des deux relecteurs, ou par disparaître
+    for tour in range(TOURS):
+        soucis = controler(article, faits, sources, cle, journal, valides)
+        mots = longueur(article) if structure_valable(article) else 0
         fiche.update(article=article, problemes=soucis)
-        if not soucis and longueur(article) >= MOTS_MIN:
+        print(f"[decryptage] tour {tour + 1} : {mots} mots, {len(soucis)} objection(s)" + "".join(f"\n    - {x[:230]}" for x in soucis))
+        if not soucis and mots >= MOTS_MIN:
             return dict(fiche, statut="brouillon", cartes=cartes(article, cle, journal))
-        if not soucis:
-            soucis = [f"article trop court : {longueur(article)} mots, il en faut 500 à 750"]
-    return dict(fiche, motif="contrôle non passé après trois rédactions et retrait des phrases contestées")
+        if tour == TOURS - 1:
+            break
+        if not soucis or not mots:                # trop court ou incomplet : l'article entier est repris, une seule fois
+            if fiche.get("repris"):
+                break
+            fiche["repris"] = True
+            article = rediger(sujet, faits, cle, journal, soucis or [f"article trop court : {mots} mots, il en faut 500 à 750"], avant=article, claude=True)
+        elif tour < RETOUCHES:
+            article = retoucher(article, soucis, faits, cle, journal, claude=tour == 0)
+        else:                                     # encore contestées : ces phrases sont retirées ; titre, chapeau et intertitres, eux, sont réécrits
+            article = retoucher(elaguer(article, soucis), soucis, faits, cle, journal)
+    raison = f"reste contesté : {soucis[0][:200]}" if soucis else f"article trop court après retraits : {mots} mots"
+    return dict(fiche, motif=raison)
 
 
 def main() -> int:

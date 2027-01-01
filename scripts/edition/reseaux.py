@@ -6,7 +6,7 @@
 - Photo de l'article (grande version quand le média la propose) ; sans photo exploitable, l'image est quand même
   produite (fond sombre, même mise en page) : une entrée du flux a toujours une image.
 - Trois créneaux par jour alimentent le flux : le matin (passage de 7 h), le midi (passage de 13 h) et le soir (passage de 18 h). À chacun, les
-  NB_PAR_CRENEAU actualités (4 le matin, 3 à midi, 3 l'après-midi, 4 le soir) les plus importantes (voir `importante`) qui n'ont encore jamais été diffusées,
+  NB_PAR_CRENEAU actualités (2 le matin, 2 à midi, 1 l'après-midi, 2 le soir) les plus importantes (voir `importante`) qui n'ont encore jamais été diffusées,
   ni sous le même identifiant ni avec les mêmes articles sources (la page renomme parfois ses actualités), ni sur un sujet déjà publié
   dans les 3 derniers jours sous un autre titre (JOURS_MEMOIRE). Soit 8 par jour au plus depuis le 24 décembre 2026, plus l'édition.
   Le flux ne contient que les entrées du jour (heure de Paris) : rien de la veille ni d'avant n'est relu par Make, publié ou non.
@@ -49,7 +49,7 @@ FLUX = ROOT / "feed-reseaux.xml"
 FLUX_URL = "https://lesscenarios.fr/feed-reseaux.xml"
 ETAT = ROOT / "data" / "reseaux.json"
 DOSSIER = ROOT / "assets" / "social" / "actualite"
-NB_PAR_CRENEAU = {"matin": 4, "midi": 3, "apres-midi": 3, "soir": 4}    # actualités ajoutées au flux à chaque créneau : 14 par jour au plus sur Threads (demande du propriétaire, 25 décembre 2026 : plus présents, sans lasser), plus l’édition
+NB_PAR_CRENEAU = {"matin": 2, "midi": 2, "apres-midi": 1, "soir": 2}    # nouvelles ajoutées à chaque créneau : avec le scénario, le décryptage et la météo, dix publications par jour sur Threads (propriétaire, 1er janvier 2027 ; quatorze nouvelles avant)
 CRENEAUX = {"matin": range(7, 11), "midi": range(12, 15), "apres-midi": range(15, 17), "soir": range(17, 21)}    # heures de Paris des passages ; l'après-midi est facultatif (cron-job.org)
 PARIS = ZoneInfo("Europe/Paris")
 NB_FLUX = 20
@@ -361,6 +361,7 @@ CONSIGNE_NOUVEAU = """Tu choisis les nouvelles qu'un journal français envoie su
 Pour chaque nouvelle de la liste CANDIDATES, une seule question : apprend-elle à ce lecteur un fait nouveau et important ?
 - "nouveau" : un événement qu'aucune publication ne raconte, ou une étape concrète d'une affaire déjà racontée : une décision qui s'applique, une rupture, un vote, une arrestation, un bilan nettement plus lourd, une conséquence directe pour les gens.
 - "repetition" : le même événement raconté autrement, même avec un détail ou un chiffre de plus ; et toujours, dans une affaire déjà racontée : une réaction, une condamnation, un soutien, une déclaration, une menace, une justification, une manifestation, une analyse, un rappel.
+- Trop, c'est trop : une affaire (un pays en crise, un conflit, un procès) qui a déjà deux publications à la date d'aujourd'hui donne "repetition", sauf un tournant que tout le monde retiendra (une attaque, la mort d'un dirigeant, un accord signé). Dans les candidates aussi : deux au plus par affaire.
 Si plusieurs candidates racontent le même fait, une seule est "nouveau", la plus claire.
 Dans "ordre", classe les "nouveau" : d'abord l'effet sur la vie des gens et le nombre de personnes touchées, la France à égalité devant ; alterne les affaires, jamais deux de suite sur la même.
 Réponds en JSON : {"avis":[{"n":1,"avis":"nouveau"|"repetition","raison":"dix mots au plus"}],"ordre":[numéros]}"""
@@ -412,7 +413,7 @@ def faits_nouveaux(liste: list[dict], donnees: dict, etat: dict, appel) -> list[
     publies = [(date_paris(e), e["titre"], e.get("texte") or "") for e in etat.values()
                if e.get("titre") and e.get("vu") and date_paris(e) >= debut and not str(e.get("id", "")).startswith(("meteo-", "carrousel"))]
     publies += [(n["jour"], n["titre"], "") for n in nouvelles_meteo(debut)]
-    rep = appel(CONSIGNE_NOUVEAU + "\n\nDÉJÀ PUBLIÉ\n" + "\n".join(f"- ({j}) {t} — {x[:220]}" for j, t, x in sorted(publies))
+    rep = appel(CONSIGNE_NOUVEAU + f"\n\nAUJOURD'HUI : {a.date_iso(donnees['genere_le']).isoformat()}\n\nDÉJÀ PUBLIÉ\n" + "\n".join(f"- ({j}) {t} — {x[:220]}" for j, t, x in sorted(publies))
                 + "\n\nCANDIDATES\n" + "\n".join(f"{n}. {it.get('titre_fr') or it['titre']} — {(it.get('en_clair') or '')[:260]}" for n, it in enumerate(liste, 1)))
     avis = {x["n"]: x for x in rep["avis"] if isinstance(x.get("n"), int) and 1 <= x["n"] <= len(liste)}
     if len(avis) < len(liste) / 2:
@@ -986,9 +987,10 @@ def mettre_a_jour_etat(etat: dict, images: list[tuple[str, dict, Path]], quand: 
 def fiche_de(it: dict) -> dict:
     """Ce qu'il faut pour écrire l'entrée du flux, gardé avec l'image : la page regroupe et renomme parfois ses actualités
     d'un passage à l'autre (12 décembre) et l'entrée ne doit pas disparaître avec l'ancien identifiant."""
+    from climat_page import concerne_france
     titre = it.get("titre_fr") or it["titre"]
     return {"titre": titre, "texte": sans_redite(titre, it.get("en_clair") or ""),
-            "phare": incontestable(it), "poids": [it.get("note") or 0, parle_au_public(it)],      # Instagram et Facebook (envoi_buffer.py)
+            "phare": incontestable(it), "france": concerne_france(it), "poids": [it.get("note") or 0, parle_au_public(it)],      # Instagram et Facebook (envoi_buffer.py)
             "categorie": a.DOMAINES.get(it.get("domaine"), ""), "sujet": etiquette_de(it), "lien": a.URL + "#n-" + it["id"],
             "urls": sorted(urls_de(it)), "credit": it.get("image_source") or ""}
 

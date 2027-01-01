@@ -1,4 +1,5 @@
 import unittest
+import json
 import unittest.mock
 
 import decryptage as d
@@ -53,6 +54,27 @@ class ControleTest(unittest.TestCase):
     def test_nombres_comparables(self):
         self.assertEqual(d.nombres("1 500 et 1,5"), {"1500", "1.5"})
         self.assertEqual(d.nombres("1,500 and 1.5"), {"1500", "1.5"})
+
+    def test_une_objection_ne_fait_reecrire_que_sa_phrase(self):
+        """1er janvier 2027 : deux articles payés puis refusés, parce que chaque objection faisait réécrire tout le texte."""
+        long = " ".join(["Le budget est publié au Journal officiel."] * 60)
+        article = {"titre": "Le budget est publié", "chapeau": "Le budget est publié.", "lexique": [], "sections": [
+            {"intertitre": "Le budget est publié", "paragraphes": [{"texte": long + " La dette explosera demain.", "faits": [1]}]},
+            {"intertitre": "Le Journal officiel le publie", "paragraphes": [{"texte": long, "faits": [1]}]}]}
+        faits = [{"id": 1, "fait": "Le budget est publié au Journal officiel.", "preuves": [{"source": 0, "citation": "le budget est publié"}]}]
+        avis = lambda a, *_: ["La dette explosera demain. : non prouvé"] if "explosera" in json.dumps(a) else []
+        for reponse in ("Le budget est publié.", ""):                # corrigée, ou retirée quand rien ne la prouve
+            with unittest.mock.patch.object(d, "rediger", return_value=article) as ecrit, unittest.mock.patch.object(d, "relire", side_effect=avis), \
+                    unittest.mock.patch.object(d, "cartes", return_value=[]), \
+                    unittest.mock.patch.object(d, "demander", return_value={"phrases": [{"n": 0, "texte": reponse, "faits": [1]}]}):
+                fiche = d.ecrire_article({}, {"titre": "X"}, faits, [{"texte": "le budget est publié"}], "cle", [])
+            self.assertEqual((fiche["statut"], ecrit.call_count), ("brouillon", 1))
+            self.assertNotIn("explosera", json.dumps(fiche["article"]))
+
+    def test_un_fait_deja_recoupe_ne_demande_pas_de_media(self):
+        faits = [{"id": 1, "fait": "Le budget est publié au Journal officiel."}, {"id": 2, "media": "LCP", "fait": "Selon LCP : Le budget est publié."},
+                 {"id": 3, "media": "LCP", "fait": "Selon LCP : Des députés critiquent la taxe."}]
+        self.assertEqual([(f["id"], f["fait"][-5:]) for f in d.sans_redites(faits)], [(1, "ciel."), (2, "taxe.")])
 
     def test_les_phrases_contestees_sont_retirees(self):
         article = {"titre": "T", "chapeau": "C",
