@@ -33,6 +33,7 @@ import urllib.request
 from pathlib import Path
 
 import banque_photos as b
+import openrouter
 import point_focal
 
 ACTUALITE = b.ROOT / "data" / "actualite.json"
@@ -270,7 +271,7 @@ def demander(im, question: str) -> bool | None:
     try:
         r = urllib.request.Request("https://openrouter.ai/api/v1/chat/completions", data=json.dumps(corps).encode(),
                                    headers={"Content-Type": "application/json", "Authorization": f"Bearer {cle}"})
-        with urllib.request.urlopen(r, timeout=60) as f:
+        with openrouter.ouvrir(r) as f:
             rep = json.load(f)
             point_focal.noter_cout(rep, MODELE_THEME)
             avis = json.loads(rep["choices"][0]["message"]["content"])

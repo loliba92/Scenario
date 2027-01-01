@@ -22,7 +22,12 @@ import re
 import subprocess
 import time
 import unicodedata
+import sys
 import urllib.request
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "edition"))
+import openrouter  # noqa: E402
 
 SIMILARITE_MIN = 0.85
 RAPPORT_MIN, RAPPORT_MAX = 0.85, 1.15
@@ -90,7 +95,7 @@ def _transcrire_openrouter(audio: str, cle: str) -> tuple[str, str]:
         req = urllib.request.Request("https://openrouter.ai/api/v1/chat/completions", data=corps, method="POST",
                                      headers={"Content-Type": "application/json", "Authorization": f"Bearer {cle}"})
         try:
-            with urllib.request.urlopen(req, timeout=90) as r:
+            with openrouter.ouvrir(req, 90) as r:
                 rep = json.loads(r.read())
                 print(f"[openrouter] appel — modèle {MODELE_SECOURS} · coût ≈ {(rep.get('usage') or {}).get('cost', '?')} $")
                 return rep["choices"][0]["message"]["content"].strip(), MODELE_SECOURS

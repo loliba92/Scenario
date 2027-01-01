@@ -24,6 +24,7 @@ import tempfile
 import urllib.request
 from pathlib import Path
 
+import openrouter
 import pedagogie
 import point_focal
 import relecture_edition as dossier
@@ -100,7 +101,7 @@ def secours(consigne: str) -> dict:
              "response_format": {"type": "json_schema", "json_schema": {"name": "relecture", "schema": SCHEMA}}}
     req = urllib.request.Request(point_focal.URL_API, data=json.dumps(corps).encode(), headers={
         "Content-Type": "application/json", "Authorization": f"Bearer {os.environ.get('OPENROUTER_API_KEY', '')}"})
-    with urllib.request.urlopen(req, timeout=240) as r:
+    with openrouter.ouvrir(req, 240) as r:
         rep = json.load(r)
     point_focal.noter_cout(rep, MODELE_SECOURS)
     avis = json.loads(rep["choices"][0]["message"]["content"])
