@@ -1,15 +1,20 @@
 {
  "actif": true,
- "dernier_essai": "2026-12-31",
+ "dernier_essai": "2027-01-01",
  "bilan": [
-  "publié : decryptages/2026-12-31-voitures-chinoises-washington-les-bannit-jusquen-2042.html"
+  "refusé (contrôle non passé après trois rédactions et retrait des phrases contestées) : Trump taxe le cuivre raffiné importé à 15 % dès le 1er janvier",
+  "refusé (contrôle non passé après trois rédactions et retrait des phrases contestées) : La France a un budget au 1er janvier : une première depuis 2023"
  ],
  "erreurs": [],
- "cout": 0.0941,
+ "cout": 0.1432,
  "tentes": [
   {
-   "id": "interdites-aux-etats-unis-des-demain-et-jusqu-en-2042-les-vo",
-   "titre": "Voitures chinoises : les États-Unis les interdisent jusqu'en 2042"
+   "id": "donald-trump-annonce-des-nouveaux-droits-de-douane-de-15-sur",
+   "titre": "Trump taxe le cuivre raffiné importé à 15 % dès le 1er janvier"
+  },
+  {
+   "id": "clap-de-fin-du-marathon-budgetaire-la-france-termine-l-annee",
+   "titre": "La France a un budget au 1er janvier : une première depuis 2023"
   }
  ],
  "retire_le": "2026-12-29"
