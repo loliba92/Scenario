@@ -54,13 +54,13 @@ class Film(unittest.TestCase):
 
 
 class Reserve(unittest.TestCase):
-    def test_chaque_verbe_a_un_seul_geste_et_chaque_musique_ses_reperes(self):
+    def test_chaque_verbe_a_un_seul_geste_et_la_musique_ses_reperes(self):
         verbes = [v.lower() for g in film.DECOR["gestes"] for v in g["verbes"]]
         self.assertEqual(len(verbes), len(set(verbes)))
-        for m in [film.DECOR["musique_film"], *film.DECOR["musiques"]]:
-            self.assertTrue((film.FILMS / m["fichier"]).is_file())
-            self.assertEqual(len(m["coupes"]), 2 * film.MAXIMUM + 1)
-            self.assertEqual(m["coupes"], sorted(m["coupes"]))
+        m = film.DECOR["musique_film"]
+        self.assertTrue((film.FILMS / m["fichier"]).is_file())
+        self.assertEqual(len(m["coupes"]), 2 * film.MAXIMUM + 1)
+        self.assertEqual(m["coupes"], sorted(m["coupes"]))
 
 
 if __name__ == "__main__":

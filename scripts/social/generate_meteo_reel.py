@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Le Reel du soir, « L'essentiel du jour » : quatre nouvelles en vidéo verticale de trente-six secondes, dans le style du film du dimanche.
+"""Le Reel du soir, « L'essentiel du jour » : quatre nouvelles en vidéo verticale de trente-huit secondes, dans le style du film du dimanche.
 
-Mêmes chiffres et mêmes titres que les images météo (generate_meteo_pub.contenu). Aucun modèle n'écrit ici. Le montage, l'encodage et les musiques
-(domaine public, assets/social/films/decor.json) sont ceux de film.py.
+Mêmes chiffres et mêmes titres que les images météo (generate_meteo_pub.contenu). Aucun modèle n'écrit ici. Le montage et l'encodage sont ceux de film.py ;
+la musique et ses temps forts sont dans assets/social/films/decor.json (`musique_reel`).
 
 Usage : python3 scripts/social/generate_meteo_reel.py <dossier de sortie>    → reel.mp4, reel.json (texte et date), planche.jpg
 """
@@ -31,7 +31,6 @@ import generate_meteo_pub as g  # noqa: E402
 import reseaux  # noqa: E402
 from typo_fr import fr  # noqa: E402
 
-PREMIERE, FIN = 8.5, 5.6          # en secondes : la première nouvelle, ouverture comprise, puis le dernier écran
 CARTES = 4                         # propriétaire, 31 décembre 2026 : quatre nouvelles qu'on a le temps de lire, plutôt que cinq
 
 
@@ -106,13 +105,6 @@ def vignettage() -> np.ndarray:
     return cv2.merge([((1 - .22 * np.clip((rayon - .55) / .6, 0, 1) ** 1.5) * 255).astype(np.uint8)] * 3)
 
 
-def reperes(musique: dict, n_cartes: int = CARTES) -> tuple[float, list[float]]:
-    """D'où part la musique, et le début de chaque nouvelle puis de la fin, puis la fin de la vidéo : chaque changement tombe sur une note, comme dans le film."""
-    notes = musique["coupes"][1:2 * n_cartes:2]
-    depuis = notes[0] - PREMIERE
-    return depuis, [0] + [round(t - depuis, 2) for t in notes] + [round(notes[-1] - depuis + FIN, 2)]
-
-
 def ombre(texte: int) -> np.ndarray:
     """L'ombre progressive derrière le titre, qui commence à la hauteur `texte` : l'étiquette ocre se lit même sur une photo blanche."""
     ligne = np.interp(np.arange(film.PHOTO), [texte - 260, texte - 110, texte, film.PHOTO], [1, .75, .35, .28])
@@ -126,20 +118,20 @@ def flouter(im: np.ndarray, force: float) -> np.ndarray:
     return cv2.resize(cv2.GaussianBlur(petit, (0, 0), force / k + .01), im.shape[1::-1], interpolation=cv2.INTER_LINEAR)
 
 
-def monter(c: dict, cartes: list, items: dict, musique: dict, sortie: Path) -> list[float]:
+def monter(c: dict, cartes: list, items: dict, sortie: Path) -> list[float]:
     """Comme un film (propriétaire, 1er janvier 2027 : « quelque chose de plus cinéma », revu par un monteur). Rien ne se déplace : « Scénario », « présente »
     sur une image encore floue ; les bandes noires forment la fente, la mise au point se fait, le titre de la nouvelle la plus forte paraît avant trois secondes, à sa place
-    définitive ; les bandes noires s'ouvrent derrière lui sur l'élan de la musique. Ensuite, des fondus enchaînés posés sur les notes."""
+    définitive ; les bandes noires s'ouvrent derrière lui quand l'orchestre part. Ensuite, des fondus brefs posés sur les temps forts."""
     n, doux = len(cartes), film.doux
-    depuis, t_ = reperes(musique, n)
+    musique = film.DECOR["musique_reel"]
+    elan, t_ = musique["ouverture"], [0, *musique["coupes"], musique["fin"]]          # le départ de l'orchestre, puis le début de chaque écran et la fin
     images = film.photographier(ecrans(c, cartes, items), sortie, STYLE)
     sources = [base64.b64decode(t["photo"].split(",")[1]) for _, t in cartes]
     vues = [etalonner(np.asarray(Image.open(io.BytesIO(x)).convert("RGB"))) for x in sources]
     foyers = [charte.foyer(t["photo"]) for _, t in cartes]
     bords = vignettage()
     lumieres = [cv2.multiply(bords, ombre(int(images[f"n{i}"][0])), scale=1 / 255) for i in range(n)]
-    elan = musique["ouverture"] - depuis          # le moment où les bandes noires s'ouvrent
-    fente, s_ouvre = (130, int(images["n0"][0]) - 40), (elan, 1.8)      # la photo s'arrête au-dessus du titre, qui naît à sa place
+    fente, s_ouvre = (130, int(images["n0"][0]) - 40), (elan, 1.2)      # la photo s'arrête au-dessus du titre, qui naît à sa place
     if len(foyers[0]) == 4:          # un visage trop grand pour la fente n'y est jamais coupé : la photo reste entière, le titre se lit dedans
         k, _, y = film.placer(vues[0], foyers[0], .5, 0)
         crane, menton = (foyers[0][j] / 100 * vues[0].shape[0] * k - y for j in (2, 3))
@@ -171,7 +163,7 @@ def monter(c: dict, cartes: list, items: dict, musique: dict, sortie: Path) -> l
                 vue[0] = cv2.convertScaleAbs(np.frombuffer(brut, np.uint8).reshape(im.shape), alpha=.5)
             return vue[0].copy()
         im[:film.PHOTO] = cv2.multiply(film.cadrer(vues[i], foyers[i], (t - t_[i] + .5) / (t_[i + 1] - t_[i] + 1), 0), lumiere(i, t), scale=1 / 255)
-        if not i and t < elan + 1.8:
+        if not i and t < elan + 1.2:
             o = doux((t - s_ouvre[0]) / s_ouvre[1])
             net, serre = doux((t - 1.9) / 1.2), doux((t - 1.5) / 1.1)
             if serre < 1:          # au tout début, la photo floue remplit l'écran ; puis les bandes noires viennent former la fente
@@ -183,14 +175,14 @@ def monter(c: dict, cartes: list, items: dict, musique: dict, sortie: Path) -> l
             im[int(fente[1] + (film.H - fente[1]) * (1 - serre) + (film.PHOTO - fente[1]) * o):] = 0
         return im
 
-    video = film.encoder(musique, t_[-1], sortie / "reel.mp4", depuis, niveau=-19)          # une musique discrète, qui accompagne la lecture
+    video = film.encoder(musique, t_[-1], sortie / "reel.mp4", niveau=-17)
     for k in range(int(t_[-1] * film.FPS)):
         t = k / film.FPS
         images["pres"] = images[f"pres{min(max(int((t - .6) / 1.5 * LETTRES), 0), LETTRES - 1)}"]
-        i = min(sum(t >= x - .5 for x in t_[:-1]) - 1, n)
+        i = min(sum(t >= x - .3 for x in t_[:-1]) - 1, n)
         im = plan_de(i, t)
-        if i and t < t_[i] + .5:          # un fondu d'une seconde, centré sur la note ; les deux photos continuent d'avancer
-            o = doux(t - t_[i] + .5)
+        if i and t < t_[i] + .3:          # un fondu bref, centré sur le temps fort ; les deux photos continuent d'avancer
+            o = doux((t - t_[i] + .3) / .6)
             im = cv2.addWeighted(im, o, plan_de(i - 1, t), 1 - o, 0)
         if (ferme := doux((t - t_[-1] + 1.5) / 1.2)) > 0:          # la fin : les bandes se referment avec la musique
             im[:int(film.H / 2 * ferme)] = im[film.H - int(film.H / 2 * ferme):] = 0
@@ -202,13 +194,13 @@ def monter(c: dict, cartes: list, items: dict, musique: dict, sortie: Path) -> l
     return t_
 
 
-def texte(c: dict, cartes: list, items: dict, musique: str) -> str:
+def texte(c: dict, cartes: list, items: dict) -> str:
     """Le texte sous la vidéo : la règle en une phrase, les actualités montrées et l'origine des photos."""
     zones = {x["nom"]: x for x in c["tuiles"]}
     lignes = "\n".join(f"• {t['titre']}" for _, t in cartes)
     sources = ", ".join(dict.fromkeys(t["source"] for _, t in cartes))
     return fr(f"La météo de l'actu, {c['jour']} : {zones['Monde']['g']}/10 dans le monde, {zones['France']['g']}/10 en France\n\n"
-                f"{c['raison']}\n\n{g.REGLE}\n\n{lignes}\n\nMusique : {musique}\nPhotos : {sources}").replace("'", "’")
+                f"{c['raison']}\n\n{g.REGLE}\n\n{lignes}\n\nMusique : {film.DECOR['musique_reel']['credit']}\nPhotos : {sources}").replace("'", "’")
 
 
 def main(sortie: Path) -> int:
@@ -225,10 +217,9 @@ def main(sortie: Path) -> int:
     sortie = sortie.resolve()
     sortie.mkdir(parents=True, exist_ok=True)
     jour = dt.date.fromisoformat(donnees["genere_le"])
-    musique = film.DECOR["musiques"][jour.toordinal() % len(film.DECOR["musiques"])]          # une musique par soir, à tour de rôle
     with tempfile.TemporaryDirectory() as d:
         travail = Path(d)
-        temps = monter(c, cartes, items, musique, travail)
+        temps = monter(c, cartes, items, travail)
         (sortie / "reel.mp4").write_bytes((travail / "reel.mp4").read_bytes())
     if souci := film.mesurer(sortie / "reel.mp4"):
         print(f"Reel : {souci}.")
@@ -236,8 +227,8 @@ def main(sortie: Path) -> int:
     # Planche de contrôle : chaque écran juste avant qu'il change.
     vues = "+".join(f"eq(n\\,{round(t * film.FPS) - 15})" for t in temps)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(sortie / "reel.mp4"), "-vf", f"select='{vues}',scale=360:-1,tile=3x2", "-frames:v", "1", str(sortie / "planche.jpg")], check=True)
-    (sortie / "reel.json").write_text(json.dumps({"jour": jour.isoformat(), "texte": texte(c, cartes, items, musique["credit"])}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"Reel : {len(cartes)} actualités, {temps[-1]} secondes, {musique['credit']}.")
+    (sortie / "reel.json").write_text(json.dumps({"jour": jour.isoformat(), "texte": texte(c, cartes, items)}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"Reel : {len(cartes)} actualités, {temps[-1]} secondes.")
     return 0
 
 
