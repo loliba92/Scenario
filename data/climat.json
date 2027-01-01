@@ -988,8 +988,8 @@
    "inquietent": 41,
    "rassurent": 6,
    "temps": [
-    13,
-    28,
+    12,
+    29,
     13,
     6,
     0
@@ -997,61 +997,61 @@
    "variation": 0
   },
   "2026-12-31": {
-   "score": 34,
+   "score": 38,
    "etiquette": "Inquiétant",
-   "nb": 70,
+   "nb": 69,
    "cote": "off",
    "facteurs": [
     {
-     "id": "debut-de-la-treve-du-nouvel-an-entre-l-ukraine-et-la-russie-",
-     "titre": "Ukraine et Russie entament une trêve de 48 heures pour le Nouvel An",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 7
-    },
-    {
      "id": "avalanche-dans-le-cachemire-au-moins-65-personnes-sont-morte",
-     "titre": "Au moins 65 morts dans une avalanche au Cachemire",
+     "titre": "Plus de 40 morts dans une avalanche au Cachemire indien",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 5
     },
     {
-     "id": "snapchat-will-add-a-90-minute-time-limit-for-teens-as-part-o",
-     "titre": "Snapchat limitera l'accès des ados à 90 minutes par jour",
+     "id": "frappes-meurtrieres-entre-l-ukraine-et-la-russie-a-quelques-",
+     "titre": "Dix morts en Russie dans une frappe ukrainienne avant la trêve",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 5
+    },
+    {
+     "id": "debut-de-la-treve-du-nouvel-an-entre-l-ukraine-et-la-russie-",
+     "titre": "Ukraine et Russie : une trêve de 48 heures pour le Nouvel An",
      "sens": "on",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 7
     }
    ],
    "cotes": {
     "off": [
-     "Ukraine et Russie entament une trêve de 48 heures pour le Nouvel An",
-     "Au moins 65 morts dans une avalanche au Cachemire",
-     "Dix morts en Russie dans une frappe ukrainienne avant la trêve"
+     "Plus de 40 morts dans une avalanche au Cachemire indien",
+     "Dix morts en Russie dans une frappe ukrainienne avant la trêve",
+     "Turquie : un autocar chute dans un ravin, 23 morts"
     ],
     "on": [
+     "Ukraine et Russie : une trêve de 48 heures pour le Nouvel An",
      "Snapchat limitera l'accès des ados à 90 minutes par jour",
-     "Forêts : l'UE interdit d'importer café et cacao issus du déboisement",
-     "Actions Hermès : l'héritier Nicolas Puech et LVMH arrêtent les procès"
+     "Forêts : l'UE interdit d'importer café et cacao issus du déboisement"
     ]
    },
    "sur": 10,
-   "inquietent": 43,
-   "rassurent": 11,
+   "inquietent": 42,
+   "rassurent": 12,
    "temps": [
-    10,
+    9,
     33,
-    16,
-    11,
+    15,
+    12,
     0
    ],
-   "variation": -1
+   "variation": 3
   },
   "2027-01-01": {
-   "score": 34,
+   "score": 38,
    "etiquette": "Inquiétant",
-   "nb": 75,
+   "nb": 69,
    "cote": "off",
    "facteurs": [
     {
@@ -1059,14 +1059,14 @@
      "titre": "Gaza : des tirs et frappes israéliens tuent 15 personnes",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 3
+     "part": 4
     },
     {
      "id": "interdites-aux-etats-unis-des-demain-et-jusqu-en-2042-les-vo",
      "titre": "Trump bannit les voitures chinoises des États-Unis jusqu'en 2042",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 6
     },
     {
      "id": "world-welcomes-2027-with-fireworks-and-hopes-for-peace",
@@ -1080,20 +1080,20 @@
     "off": [
      "Gaza : des tirs et frappes israéliens tuent 15 personnes",
      "Trump bannit les voitures chinoises des États-Unis jusqu'en 2042",
-     "Frappes américaines : le président cubain refuse de se rendre"
+     "Explosion lors d'un feu de joie du Nouvel An dans l'Oise : plus de 20 blessés"
     ],
     "on": [
      "Le monde accueille 2027 avec des feux d'artifice et espoirs de paix",
-     "Californie : les réseaux sociaux bridés pour les moins de 16 ans",
-     "Londres interdit le tabac à vie aux personnes nées dès 2009"
+     "Londres interdit le tabac à vie aux personnes nées dès 2009",
+     "L'Union européenne interdit le gaz liquéfié venu de Russie"
     ]
    },
    "sur": 10,
-   "inquietent": 40,
+   "inquietent": 34,
    "rassurent": 8,
    "temps": [
-    11,
-    29,
+    7,
+    27,
     27,
     8,
     0

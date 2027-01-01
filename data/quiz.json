@@ -4,6 +4,176 @@
  "questions": [
   {
    "jour": "2027-01-01",
+   "src": "six-civils-ukrainiens-tues-par-des-frappes-russes-malgre-la-",
+   "n": 2,
+   "s": "Trêve du Nouvel An en Ukraine",
+   "q": "Quel pays est accusé par l’Ukraine d’avoir violé la trêve ?",
+   "c": [
+    "La Biélorussie",
+    "La Russie",
+    "La Chine",
+    "L’Iran"
+   ],
+   "b": 1,
+   "x": "L’Ukraine accuse la Russie d’avoir violé la trêve du Nouvel An.",
+   "lien": "actualite.html#n-six-civils-ukrainiens-tues-par-des-frappes-russes-malgre-la-",
+   "date_fait": "2027-01-01"
+  },
+  {
+   "jour": "2027-01-01",
+   "src": "canadian-auto-industry-battered-by-trump-tariffs-prepares-fo",
+   "n": 1,
+   "s": "Droits de douane américains sur les autos canadiennes",
+   "q": "Quel pays a augmenté les droits de douane sur les autos du Canada ?",
+   "c": [
+    "La Chine",
+    "Les États-Unis",
+    "L’Union européenne",
+    "Le Mexique"
+   ],
+   "b": 1,
+   "x": "Donald Trump a augmenté les droits de douane américains sur les autos du Canada.",
+   "lien": "actualite.html#n-canadian-auto-industry-battered-by-trump-tariffs-prepares-fo",
+   "date_fait": "2027-01-01"
+  },
+  {
+   "jour": "2027-01-01",
+   "src": "treize-morts-dont-deux-enfants-dans-des-frappes-israeliennes",
+   "n": 2,
+   "s": "Frappes israéliennes à Gaza",
+   "q": "Quel groupe palestinien est en conflit avec Israël ?",
+   "c": [
+    "Le Fatah",
+    "Le Hamas",
+    "Le Jihad islamique",
+    "L’OLP"
+   ],
+   "b": 1,
+   "x": "Le Hamas est le groupe palestinien en conflit avec Israël.",
+   "lien": "actualite.html#n-treize-morts-dont-deux-enfants-dans-des-frappes-israeliennes",
+   "date_fait": "2027-01-01"
+  },
+  {
+   "jour": "2027-01-01",
+   "src": "tempete-eric-des-vents-violents-et-de-fortes-precipitations-",
+   "n": 2,
+   "s": "Tempête Eric en France",
+   "q": "Quel organisme a émis les alertes météo ?",
+   "c": [
+    "Météo-France",
+    "La Protection civile",
+    "Le ministère de l’Intérieur",
+    "Vigicrues"
+   ],
+   "b": 0,
+   "x": "Météo-France a émis les alertes pour la tempête Eric.",
+   "lien": "actualite.html#n-tempete-eric-des-vents-violents-et-de-fortes-precipitations-",
+   "date_fait": "2027-01-01"
+  },
+  {
+   "jour": "2027-01-01",
+   "src": "info-radio-france-cyberattaques-le-site-des-imp-ts-suspendu-",
+   "n": 2,
+   "s": "Cyberattaques contre le site des impôts",
+   "q": "Quelle institution gère le site des impôts ?",
+   "c": [
+    "La Banque de France",
+    "La Direction générale des Finances publiques",
+    "Le ministère de l’Économie",
+    "L’Insee"
+   ],
+   "b": 1,
+   "x": "La Direction générale des Finances publiques gère le site des impôts.",
+   "lien": "actualite.html#n-info-radio-france-cyberattaques-le-site-des-imp-ts-suspendu-",
+   "date_fait": "2027-01-01"
+  },
+  {
+   "jour": "2027-01-01",
+   "src": "mort-a-77-ans-de-paula-jacques-romanciere-et-figure-historiq",
+   "n": 2,
+   "s": "Décès de la romancière Paula Jacques",
+   "q": "Quel prix littéraire a-t-elle remporté en 1991 ?",
+   "c": [
+    "Le prix Goncourt",
+    "Le prix Renaudot",
+    "Le prix Femina",
+    "Le prix Médicis"
+   ],
+   "b": 2,
+   "x": "Paula Jacques a remporté le prix Femina en 1991.",
+   "lien": "actualite.html#n-mort-a-77-ans-de-paula-jacques-romanciere-et-figure-historiq",
+   "date_fait": "2027-01-01"
+  },
+  {
+   "jour": "2027-01-01",
+   "src": "l-anssi-doit-reevaluer-la-securite-du-vote-electronique-avan",
+   "n": 2,
+   "s": "Réévaluation de la sécurité du vote électronique",
+   "q": "Quel organisme doit réévaluer la sécurité du vote électronique ?",
+   "c": [
+    "La CNIL",
+    "L’Anssi",
+    "Le Conseil constitutionnel",
+    "Le ministère de l’Intérieur"
+   ],
+   "b": 1,
+   "x": "L’Anssi doit réévaluer la sécurité du vote électronique.",
+   "lien": "actualite.html#n-l-anssi-doit-reevaluer-la-securite-du-vote-electronique-avan",
+   "date_fait": "2027-01-01"
+  },
+  {
+   "jour": "2027-01-01",
+   "src": "les-echecs-du-double-quinquennat-d-emmanuel-macron",
+   "n": 1,
+   "s": "Bilan des mandats d’Emmanuel Macron",
+   "q": "Quel journal a dressé le bilan des mandats d’Emmanuel Macron ?",
+   "c": [
+    "Le Figaro",
+    "Le Monde",
+    "Libération",
+    "Les Échos"
+   ],
+   "b": 1,
+   "x": "Le Monde a dressé le bilan des mandats d’Emmanuel Macron.",
+   "lien": "actualite.html#n-les-echecs-du-double-quinquennat-d-emmanuel-macron",
+   "date_fait": "2027-01-01"
+  },
+  {
+   "jour": "2027-01-01",
+   "src": "les-echecs-du-double-quinquennat-d-emmanuel-macron",
+   "n": 2,
+   "s": "Bilan des mandats d’Emmanuel Macron",
+   "q": "Quelle crise a été bien gérée selon le journal ?",
+   "c": [
+    "La crise des Gilets jaunes",
+    "La pandémie de Covid-19",
+    "La crise des migrants",
+    "La crise énergétique"
+   ],
+   "b": 1,
+   "x": "Le journal salue la gestion de la pandémie de Covid-19.",
+   "lien": "actualite.html#n-les-echecs-du-double-quinquennat-d-emmanuel-macron",
+   "date_fait": "2027-01-01"
+  },
+  {
+   "jour": "2027-01-01",
+   "src": "presidentielle-2027-sebastien-lecornu-avertit-qu-il-est-poss",
+   "n": 2,
+   "s": "Déclaration de Sébastien Lecornu en Guyane",
+   "q": "Quel président Sébastien Lecornu a-t-il défendu lors de son déplacement ?",
+   "c": [
+    "Nicolas Sarkozy",
+    "François Hollande",
+    "Emmanuel Macron",
+    "Jacques Chirac"
+   ],
+   "b": 2,
+   "x": "Lecornu a défendu le bilan d’Emmanuel Macron, à quatre mois de la présidentielle.",
+   "lien": "actualite.html#n-presidentielle-2027-sebastien-lecornu-avertit-qu-il-est-poss",
+   "date_fait": "2027-01-01"
+  },
+  {
+   "jour": "2027-01-01",
    "src": "russian-missiles-pound-kyiv-and-ukrainian-cities-hours-befor",
    "n": 1,
    "s": "Bombardements russes avant une trêve en Ukraine",
@@ -12661,6 +12831,17 @@
   "iran-to-host-regional-summit-as-u-s-weighs-new-attacks": "2027-01-01",
   "louie-perez-le-cofondateur-de-los-lobos-auteur-du-tube-la-ba": "2027-01-01",
   "palestinian-us-citizen-detained-by-israel-begins-hunger-stri": "2027-01-01",
-  "federal-reserve-board-announces-that-its-additional-capital-": "2027-01-01"
+  "federal-reserve-board-announces-that-its-additional-capital-": "2027-01-01",
+  "six-civils-ukrainiens-tues-par-des-frappes-russes-malgre-la-": "2027-01-01",
+  "canadian-auto-industry-battered-by-trump-tariffs-prepares-fo": "2027-01-01",
+  "treize-morts-dont-deux-enfants-dans-des-frappes-israeliennes": "2027-01-01",
+  "tempete-eric-des-vents-violents-et-de-fortes-precipitations-": "2027-01-01",
+  "la-grece-ferme-les-reseaux-sociaux-aux-moins-de-15-ans-des-d": "2027-01-01",
+  "info-radio-france-cyberattaques-le-site-des-imp-ts-suspendu-": "2027-01-01",
+  "mort-a-77-ans-de-paula-jacques-romanciere-et-figure-historiq": "2027-01-01",
+  "l-anssi-doit-reevaluer-la-securite-du-vote-electronique-avan": "2027-01-01",
+  "les-echecs-du-double-quinquennat-d-emmanuel-macron": "2027-01-01",
+  "le-marche-automobile-fran-ais-a-rebondi-en-2026-porte-par-l-": "2027-01-01",
+  "presidentielle-2027-sebastien-lecornu-avertit-qu-il-est-poss": "2027-01-01"
  }
 }

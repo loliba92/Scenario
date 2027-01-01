@@ -52,7 +52,7 @@
        "url": "https://www.lemonde.fr/international/article/2027/01/01/a-gaza-13-morts-dont-deux-enfants-de-4-et-15-ans-a-la-suite-de-bombardements-et-de-tirs-israeliens_6827287_3210.html"
       }
      ],
-     "medias": 14,
+     "medias": 16,
      "note": 3,
      "edition": null
     },
@@ -1494,6 +1494,25 @@
   "Présidentielle 2027": {
    "entrees": [
     {
+     "id": "l-anssi-doit-reevaluer-la-securite-du-vote-electronique-avan",
+     "date": "2027-01-01",
+     "titre": "Présidentielle : la sécurité du vote électronique sera réévaluée",
+     "en_clair": "Le Premier ministre Sébastien Lecornu réclame un avis rapide sur les machines de 63 communes et le vote en ligne des Français de l'étranger. L'élection se tiendra les 11 et 25 avril 2027.",
+     "liens": [
+      {
+       "source": "Clubic",
+       "url": "https://www.clubic.com/actualite-646420-anssi-vote-electronique-machines-a-voter-presidentielle-2027-cyberattaques.html"
+      },
+      {
+       "source": "Toute l'Europe",
+       "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-fin-des-incertitudes-sur-le-calendrier-le-scrutin-se-tiendra-les-11-et-25-avril/"
+      }
+     ],
+     "medias": 2,
+     "note": 4,
+     "edition": null
+    },
+    {
      "id": "inscription-sur-les-listes-electorales-dep-t-des-candidature",
      "date": "2027-01-01",
      "titre": "Présidentielle 2027 : le vote avancé aux 11 et 25 avril",
@@ -1506,6 +1525,25 @@
       {
        "source": "Toute l'Europe",
        "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-calendrier-dates-inscription-candidats-vote/"
+      }
+     ],
+     "medias": 2,
+     "note": 3,
+     "edition": null
+    },
+    {
+     "id": "presidentielle-2027-sebastien-lecornu-avertit-qu-il-est-poss",
+     "date": "2027-01-01",
+     "titre": "Lecornu : « Il est possible que le pire quinquennat de la Ve République soit le prochain »",
+     "en_clair": "Le Premier ministre s'est exprimé lors d'un déplacement en Guyane pour le réveillon. Il a aussi défendu le bilan d'Emmanuel Macron, à quatre mois de la présidentielle.",
+     "liens": [
+      {
+       "source": "Google News",
+       "url": "https://news.google.com/rss/articles/CBMiqwJBVV95cUxPakJ6Wkx0WXdEU0xxcjA2enhoV0ZzMGZlOVZSd3BhMVBvQ09sRVVsaUV6QUVodEI1c3FwdkNzOElwMzhzUGhZOW5keU1KZnN3TGVOR3dMWlpNZXk3SmNwZjdQZ2tmeWtyS21NSlFkc2Z5MlBHQ3BxRE1WQnZIMEJaZFNQOUlkU1pPMERFcXZvUmJad2t1RXVaX1dzbFhVWGxtTzNlNEhXTnhKNENxU2ZDUWR0SnhLQ1BqaVFuQ3Rlbm1heVZtbXlqck9jZ0RBd1Z4SFhSQktld2p4RkNUTkVKc195eURDdHlMbkFLWTI0OWRrLUpKOXY3V0xHSWVRUFhDVkVrbW1qR3FsWm5ZMlM1dlpJLTkydGtsVWJTM19OOFZjaWF2dlhwWDdadw?oc=5"
+      },
+      {
+       "source": "Le Figaro",
+       "url": "https://www.lefigaro.fr/politique/on-sait-ce-que-l-on-perd-pas-ce-que-l-on-gagne-en-guyane-sebastien-lecornu-defend-son-action-20270101"
       }
      ],
      "medias": 2,
@@ -2377,8 +2415,8 @@
     {
      "id": "ce-qu-il-faut-retenir-des-v-ux-d-emmanuel-macron-les-dernier",
      "date": "2027-01-01",
-     "titre": "Vœux du Nouvel An : Macron admet n'avoir « pas tout réussi »",
-     "en_clair": "Le président a évoqué la réforme des retraites et le redressement des comptes publics. Avant de quitter le pouvoir, il a appelé à l'unité et à « l'esprit de résistance ».",
+     "titre": "9,5 millions de téléspectateurs ont suivi les derniers vœux de Macron",
+     "en_clair": "Le président a défendu son bilan et admis n'avoir « pas tout réussi » lors de son ultime allocution du Nouvel An. L'audience est dans la moyenne de ses deux quinquennats.",
      "liens": [
       {
        "source": "Le Monde",
@@ -2389,8 +2427,8 @@
        "url": "https://www.franceinfo.fr/politique/emmanuel-macron/bilan-appel-a-l-unite-soutien-a-l-ukraine-ce-qu-il-faut-retenir-des-derniers-v-ux-du-nouvel-an-d-emmanuel-macron_8351798.html#xtor=RSS-3-[lestitres]"
       }
      ],
-     "medias": 9,
-     "note": 3,
+     "medias": 12,
+     "note": 4,
      "edition": null
     },
     {
@@ -2408,7 +2446,7 @@
        "url": "https://www.liberation.fr/economie/conso/ce-qui-change-au-1er-janvier-2027-prix-du-gaz-et-des-cigarettes-reduction-des-taux-de-remboursement-de-la-secu-calcul-du-dpe-erasmus-20261230_SZ7IFPELA5A37CEVLMTI7QWKGM/"
       }
      ],
-     "medias": 4,
+     "medias": 5,
      "note": 3,
      "edition": null
     },
@@ -3033,6 +3071,40 @@
   "Réseaux sociaux": {
    "entrees": [
     {
+     "id": "la-grece-ferme-les-reseaux-sociaux-aux-moins-de-15-ans-des-d",
+     "date": "2027-01-01",
+     "titre": "La Grèce interdit les réseaux sociaux aux moins de 15 ans",
+     "en_clair": "TikTok, Instagram et Snapchat leur sont fermés dès vendredi. Le pays, premier en Europe à prendre cette mesure, utilisera une application de vérification d'âge.",
+     "liens": [
+      {
+       "source": "Journal du Geek",
+       "url": "https://www.journaldugeek.com/2026/12/31/la-grece-ferme-les-reseaux-sociaux-aux-moins-de-15-ans-ce-vendredi-et-les-adultes-sont-aussi-concernes/"
+      },
+      {
+       "source": "France Info",
+       "url": "https://www.franceinfo.fr/internet/reseaux-sociaux/nous-allons-voir-si-c-est-efficace-la-grece-devient-le-premier-pays-europeen-a-interdire-les-reseaux-sociaux-au-moins-de-15-ans_8352503.html#xtor=RSS-3-[lestitres]"
+      }
+     ],
+     "medias": 4,
+     "note": 3,
+     "edition": null
+    },
+    {
+     "id": "nous-appelons-meta-tiktok-snapchat-youtube-x-et-les-autres-p",
+     "date": "2027-01-01",
+     "titre": "Des parents appellent les réseaux sociaux à mieux protéger les mineurs",
+     "en_clair": "Dans une tribune, un collectif dénonce l'engagement insuffisant des plateformes comme Meta ou TikTok. Ils demandent des protections intégrées dès la conception des services.",
+     "liens": [
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/idees/article/2027/01/01/nous-appelons-meta-tiktok-snapchat-youtube-x-et-les-autres-plateformes-a-appliquer-pour-les-mineurs-des-protections-natives_6827322_3232.html"
+      }
+     ],
+     "medias": 1,
+     "note": 2,
+     "edition": null
+    },
+    {
      "id": "snapchat-will-add-a-90-minute-time-limit-for-teens-as-part-o",
      "date": "2026-12-31",
      "titre": "Snapchat limitera l'accès des ados à 90 minutes par jour",
@@ -3498,14 +3570,18 @@
      "id": "canada-u-s-quiet-on-trade-talks-as-trump-s-auto-tariff-deadl",
      "date": "2027-01-01",
      "titre": "Canada et États-Unis discrets sur les négociations commerciales alors que la date limite des droits de douane de Trump sur l’automobile approche",
-     "en_clair": "Donald Trump a relevé les droits de douane sur les véhicules et pièces automobiles canadiens à 35 %, dans le cadre d'une escalade de la guerre commerciale.",
+     "en_clair": "Ces taxes pourraient paralyser l'industrie automobile nord-américaine, deuxième du monde derrière la Chine. La simple menace de ces droits de douane nuisait déjà aux affaires.",
      "liens": [
       {
        "source": "The Globe and Mail (Canada)",
        "url": "https://www.theglobeandmail.com/world/us-politics/article-canada-us-trade-talks-auto-tariff-deadline-january-1/"
+      },
+      {
+       "source": "New York Times",
+       "url": "https://www.nytimes.com/2026/12/31/world/canada/canada-auto-us-tariffs.html"
       }
      ],
-     "medias": 15,
+     "medias": 17,
      "note": 4,
      "edition": null
     },
@@ -7043,15 +7119,15 @@
        "url": "https://www.dw.com/en/can-japan-break-china-s-grip-on-rare-earths/a-80330758?maca=en-rss-en-all-1573-rdf"
       }
      ],
-     "medias": 4,
+     "medias": 2,
      "note": 4,
      "edition": null
     },
     {
      "id": "avalanche-dans-le-cachemire-au-moins-65-personnes-sont-morte",
      "date": "2027-01-01",
-     "titre": "Au moins 65 morts dans une avalanche au Cachemire",
-     "en_clair": "L'avalanche a frappé un village dimanche, mais les coupures de communication ont retardé l'alerte aux autorités indiennes. Une tempête frappe la région.",
+     "titre": "Plus de 40 morts dans une avalanche au Cachemire indien",
+     "en_clair": "Les secouristes ont retrouvé cinq survivants et plus de 40 corps dans un village enseveli. Des habitants accusent le gouvernement local d'avoir ignoré leurs demandes de construction de barrières de protection.",
      "liens": [
       {
        "source": "Le Monde",
@@ -7247,6 +7323,21 @@
       {
        "source": "Archaeology Magazine",
        "url": "https://archaeology.org/news/2026/12/31/new-dating-pinpoints-when-thousands-of-ancient-buddhist-texts-were-hidden/"
+      }
+     ],
+     "medias": 1,
+     "note": 1,
+     "edition": null
+    },
+    {
+     "id": "construction-of-dog-park-in-japan-may-have-harmed-paleolithi",
+     "date": "2026-12-31",
+     "titre": "Japon : un parc à chiens aurait endommagé un site paléolithique",
+     "en_clair": "Des outils vieux d'environ 42 300 ans y avaient été découverts. La construction du parc pourrait avoir abîmé ce site préhistorique.",
+     "liens": [
+      {
+       "source": "ARTnews",
+       "url": "https://www.artnews.com/art-news/news/dog-park-archaeological-site-japan-1234812412/"
       }
      ],
      "medias": 1,
@@ -9164,6 +9255,25 @@
   "Livres et théâtre": {
    "entrees": [
     {
+     "id": "mort-a-77-ans-de-paula-jacques-romanciere-et-figure-historiq",
+     "date": "2026-12-30",
+     "titre": "La romancière Paula Jacques est morte à l'âge de 77 ans",
+     "en_clair": "Lauréate du prix Femina en 1991 pour « Déborah et les anges dissipés », elle a longtemps animé des émissions sur France Inter.",
+     "liens": [
+      {
+       "source": "Libération",
+       "url": "https://www.liberation.fr/economie/medias/mort-a-77-ans-de-paula-jacques-romanciere-et-figure-historique-de-france-inter-20261230_W5WICDZKVZDXXGX2ZQAOVML5KA/"
+      },
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/culture/article/2026/12/30/paula-jacques-ecrivaine-et-ancienne-voix-de-france-inter-est-morte-a-l-age-de-77-ans_6826626_3246.html"
+      }
+     ],
+     "medias": 3,
+     "note": 3,
+     "edition": null
+    },
+    {
      "id": "la-fin-des-droits-d-auteurs-la-seconde-vie-des-uvres",
      "date": "2026-12-30",
      "titre": "Le 1er janvier, des milliers d'œuvres entrent dans le domaine public",
@@ -9578,6 +9688,25 @@
       }
      ],
      "medias": 5,
+     "note": 4,
+     "edition": null
+    },
+    {
+     "id": "le-marche-automobile-fran-ais-a-rebondi-en-2026-porte-par-l-",
+     "date": "2027-01-01",
+     "titre": "L'électrique a représenté 35 % des ventes de voitures en France",
+     "en_clair": "En 2026, les ventes de voitures neuves ont progressé de 6,55 %. Ce succès s'explique par la flambée des prix de l'essence liée à la guerre au Moyen-Orient.",
+     "liens": [
+      {
+       "source": "France Info",
+       "url": "https://www.franceinfo.fr/economie/le-marche-automobile-francais-a-rebondi-en-2026-porte-par-l-envolee-des-ventes-de-voitures-electrique_8352542.html#xtor=RSS-3-[lestitres]"
+      },
+      {
+       "source": "Le Figaro",
+       "url": "https://www.lefigaro.fr/societes/ce-rebond-profite-davantage-aux-constructeurs-etrangers-en-2026-les-ventes-de-voitures-neuves-ont-progresse-de-6-55-en-france-20270101"
+      }
+     ],
+     "medias": 2,
      "note": 4,
      "edition": null
     },
@@ -11926,6 +12055,25 @@
   "Cybersécurité": {
    "entrees": [
     {
+     "id": "cyberattaques-lecornu-previent-qu-il-va-falloir-accepter-des",
+     "date": "2027-01-01",
+     "titre": "Cyberattaques : des coupures de services à prévoir, selon Lecornu",
+     "en_clair": "La fermeture préventive durera jusqu'au 4 janvier. Le Premier ministre Sébastien Lecornu a prévenu que ces coupures visaient à éviter des dégâts plus importants.",
+     "liens": [
+      {
+       "source": "Libération",
+       "url": "https://www.liberation.fr/economie/economie-numerique/cyberattaques-lecornu-previent-quil-va-falloir-accepter-des-interruptions-temporaires-de-services-de-letat-20261230_EMFJOWPNRJBW7FERBW25ARW2UE/"
+      },
+      {
+       "source": "Le Monde",
+       "url": "https://www.lemonde.fr/pixels/article/2026/12/31/cyberattaques-le-site-des-impots-ferme-jusqu-au-4-janvier-a-titre-preventif_6826975_4408996.html"
+      }
+     ],
+     "medias": 21,
+     "note": 4,
+     "edition": null
+    },
+    {
      "id": "it-minister-reaffirms-need-for-urgent-and-coordinated-action",
      "date": "2027-01-01",
      "titre": "Cybermenaces : le Pakistan réclame une action urgente",
@@ -11956,25 +12104,6 @@
       }
      ],
      "medias": 31,
-     "note": 4,
-     "edition": null
-    },
-    {
-     "id": "cyberattaques-lecornu-previent-qu-il-va-falloir-accepter-des",
-     "date": "2026-12-31",
-     "titre": "Cyberattaques : des coupures de services à prévoir, selon Lecornu",
-     "en_clair": "La fermeture préventive durera jusqu'au 4 janvier. Le Premier ministre Sébastien Lecornu a prévenu que ces coupures visaient à éviter des dégâts plus importants.",
-     "liens": [
-      {
-       "source": "Libération",
-       "url": "https://www.liberation.fr/economie/economie-numerique/cyberattaques-lecornu-previent-quil-va-falloir-accepter-des-interruptions-temporaires-de-services-de-letat-20261230_EMFJOWPNRJBW7FERBW25ARW2UE/"
-      },
-      {
-       "source": "Le Monde",
-       "url": "https://www.lemonde.fr/pixels/article/2026/12/31/cyberattaques-le-site-des-impots-ferme-jusqu-au-4-janvier-a-titre-preventif_6826975_4408996.html"
-      }
-     ],
-     "medias": 20,
      "note": 4,
      "edition": null
     },
@@ -12963,6 +13092,25 @@
      "edition": null
     },
     {
+     "id": "l-ancien-chef-d-orchestre-du-capitole-dirige-le-concert-du-n",
+     "date": "2027-01-01",
+     "titre": "L'ancien chef du Capitole dirige le concert du Nouvel An à Vienne",
+     "en_clair": "Le rendez-vous annuel au Musikverein s'est déroulé malgré une controverse préalable. Ce concert est l'un des plus regardés au monde.",
+     "liens": [
+      {
+       "source": "Google News",
+       "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPR3FVUHFnTWNoUHIxc2xzNFZjWGx0Z1lZMXRNTmVVZHl1OVBybS1VODh4TmJwZm1PRmZwbkk2QVhRSEhuVk43Q1JDalpPR3BYbWQwUk5BYnhIUWlhOUpPdGVnal9mMTNlNHRMQzFGcExyTnJ2VkxiN3ZkNk0xS2hSWlp1TENIMkYwUkZ3SlNZUVNxVUwxVEF2YUNvcWtseEs0WTJ4ZHFFR3NkNGFxWm1yZnV4d3ZvR3pNZEQzS1VBSTE2bWNrZ3ZLbVVTOVFWWDFTOEIwNk1fdlZMb2g5ZmdLcEY3OEkwc1VxV1g3ZFdmLVU2LTQ?oc=5"
+      },
+      {
+       "source": "France Info",
+       "url": "https://www.franceinfo.fr/culture/musique/un-chef-russe-un-ballet-dans-l-academie-des-sciences-les-petites-chanteuses-de-vienne-voici-dix-instantanes-marquants-du-prestigieux-concert-du-nouvel-an-2027-a-vienne_8352389.html#xtor=RSS-3-[lestitres]"
+      }
+     ],
+     "medias": 4,
+     "note": 1,
+     "edition": null
+    },
+    {
      "id": "miles-davis-john-coltrane-deux-legendes-centenaires-au-somme",
      "date": "2026-12-31",
      "titre": "Miles Davis et John Coltrane : un coffret réédité pour leur centenaire",
@@ -12975,6 +13123,21 @@
      ],
      "medias": 1,
      "note": 1,
+     "edition": null
+    },
+    {
+     "id": "giant-of-northern-soul-russ-winstanley-dies",
+     "date": "2026-12-30",
+     "titre": "Russ Winstanley, pionnier de la Northern Soul, est mort",
+     "en_clair": "Il avait fondé en 1973 les nuits légendaires du Wigan Casino, temple de ce courant musical. La Northern Soul, musique soul rare et dansante des années 1960, doit beaucoup à son travail de programmateur.",
+     "liens": [
+      {
+       "source": "BBC",
+       "url": "https://www.bbc.co.uk/news/articles/cm1dd4z990keo?at_medium=RSS&at_campaign=rss"
+      }
+     ],
+     "medias": 1,
+     "note": 2,
      "edition": null
     },
     {
@@ -13293,8 +13456,8 @@
     {
      "id": "debut-de-la-treve-du-nouvel-an-entre-l-ukraine-et-la-russie-",
      "date": "2027-01-01",
-     "titre": "Ukraine et Russie entament une trêve de 48 heures pour le Nouvel An",
-     "en_clair": "L'Ukraine accuse la Russie d'avoir violé la trêve du Nouvel An, qui devait stopper les combats. Six civils ont été tués depuis son entrée en vigueur, selon l'armée ukrainienne.",
+     "titre": "Ukraine et Russie : une trêve de 48 heures pour le Nouvel An",
+     "en_clair": "L'accord négocié sous l'égide de Washington a débuté mercredi soir. Ce cessez-le-feu de deux jours intervient après de nouvelles frappes meurtrières.",
      "liens": [
       {
        "source": "France 24",
@@ -13305,7 +13468,7 @@
        "url": "https://www.bfmtv.com/international/europe/ukraine/la-treve-du-nouvel-an-entre-l-ukraine-et-la-russie-debute-apres-des-frappes-massives-ces-dernieres-heures_AD-202612300543.html"
       }
      ],
-     "medias": 41,
+     "medias": 43,
      "note": 4,
      "edition": null
     },
@@ -17031,8 +17194,8 @@
     {
      "id": "trains-supprimes-des-vents-jusqu-a-130-km-h-56-departements-",
      "date": "2027-01-01",
-     "titre": "Tempête Eric : deux départements en rouge et 66 en orange",
-     "en_clair": "Les Landes et la Gironde craignent des inondations exceptionnelles comparables à mai 2020. Des rafales de vent jusqu'à 130 km/h sont attendues.",
+     "titre": "Tempête Eric : 63 départements placés en vigilance orange",
+     "en_clair": "Des vents jusqu'à 130 km/h sont attendus sur les côtes bretonnes et normandes. Les trains sont supprimés sur plusieurs lignes.",
      "liens": [
       {
        "source": "Libération",
@@ -17043,15 +17206,15 @@
        "url": "https://www.franceinfo.fr/environnement/evenements-meteorologiques-extremes/tempetes/tempete-eric-six-departements-places-en-vigilance-orange-vendredi-pour-le-vent-ou-la-pluie-inondation_8350940.html#xtor=RSS-3-[lestitres]"
       }
      ],
-     "medias": 18,
+     "medias": 19,
      "note": 4,
      "edition": null
     },
     {
      "id": "crashes-floods-mudslides-new-year-s-storms-cause-chaos-acros",
      "date": "2027-01-01",
-     "titre": "La Californie frappée par des tempêtes qui perturbent le Nouvel An",
-     "en_clair": "Les services météo américains prévoient un risque élevé d'inondations soudaines vendredi. La parade des roses de Pasadena a été reportée pour la première fois de son histoire.",
+     "titre": "Tempête en Californie : une jetée historique s'effondre",
+     "en_clair": "Trente pieds d'une jetée de San Luis Obispo se sont effondrés dans la mer. Des crues soudaines et des glissements de terrain menacent encore l'État.",
      "liens": [
       {
        "source": "Hindustan Times",
@@ -17062,7 +17225,7 @@
        "url": "https://www.thehindu.com/news/international/floods-mudslides-and-tornado-in-california/article71878867.ece"
       }
      ],
-     "medias": 12,
+     "medias": 14,
      "note": 2,
      "edition": null
     },
@@ -18505,6 +18668,25 @@
   },
   "Mouvement lycéen": {
    "entrees": [
+    {
+     "id": "la-prefecture-de-police-de-paris-interdit-les-rassemblements",
+     "date": "2027-01-01",
+     "titre": "Paris interdit les rassemblements près des lycées et universités",
+     "en_clair": "La préfecture redoute des blocages lundi, jour de la rentrée. L'interdiction concerne 20 lycées et 15 sites universitaires jusqu'à vendredi.",
+     "liens": [
+      {
+       "source": "France Info",
+       "url": "https://www.franceinfo.fr/societe/education/blocage-des-lycees/face-a-la-persistance-de-debordements-et-de-blocages-la-prefecture-de-police-de-paris-interdit-les-rassemblements-pres-de-lycees-et-sites-universitaires-des-lundi_8352614.html#xtor=RSS-3-[lestitres]"
+      },
+      {
+       "source": "Libération",
+       "url": "https://www.liberation.fr/societe/education/blocages-et-manifestations-des-etudiants-a-paris-les-rassemblements-interdits-pres-des-lycees-et-universites-lors-de-la-rentree-20261231_LAZW777MT5B7HFYRLRVLPE2GKY/"
+      }
+     ],
+     "medias": 3,
+     "note": 3,
+     "edition": null
+    },
     {
      "id": "blocages-et-manifestations-des-etudiants-a-paris-les-rassemb",
      "date": "2026-12-31",
