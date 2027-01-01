@@ -57,7 +57,7 @@ MODELE_VERIF = MODELE                     # relecture sur DeepSeek aussi (choix 
 # La recherche de doublons reste sur Gemini : DeepSeek réunissait des nouvelles sans rapport (Yémen et Irak, 23 décembre 2026).
 MODELE_TITRES = "google/gemini-3.7-flash"         # secours : Sonnet écrit titres et sous-titres sur le forfait (redaction_claude.pour_titres, décision du propriétaire, 29 décembre 2026) ; leur contrôle reste sur MODELE_VERIF
 NOTE_TITRES = 3                                      # sous cette note, une nouvelle ne monte ni sur l'accueil ni sur les réseaux : son titre est écrit par MODELE (propriétaire, 27 décembre 2026)
-MODELE_DOUBLONS = "google/gemini-3.7-flash"
+MODELE_DOUBLONS = "google/gemini-3.7-flash"       # secours : Claude sur le forfait d'abord, comme pour les nouvelles dépassées (décision du propriétaire, 1er janvier 2027)
 MODELE_DEPASSEES = "google/gemini-3.7-flash"      # nouvelles démenties par une plus récente (DeepSeek essayé le 26 décembre : un oubli sur trois, une contradiction inventée)
 LOT = 12                                # sujets expliqués par appel
 TOURS_TITRES = 4                        # essais au plus pour un titre ou un sous-titre refusé
@@ -1583,7 +1583,8 @@ def regrouper_doublons(donnees: dict, appel=None, journal=print) -> int:
         if not cle:
             return evidents
         try:
-            appel = _appel_modele(MODELE_DOUBLONS, cle)
+            import redaction_claude
+            appel = redaction_claude.pour_titres(_appel_modele(MODELE_DOUBLONS, cle), journal, "doublons")
         except Exception as err:        # noqa: BLE001
             journal(f"Recherche de doublons ignorée ({type(err).__name__})")
             return evidents
@@ -1655,7 +1656,8 @@ def retirer_depassees(donnees: dict, appel=None, journal=print) -> int:
         cle = os.environ.get("OPENROUTER_API_KEY")
         if not cle:
             return 0
-        appel = _appel_modele(MODELE_DEPASSEES, cle)
+        import redaction_claude
+        appel = redaction_claude.pour_titres(_appel_modele(MODELE_DEPASSEES, cle), journal, "nouvelles dépassées")
     try:
         rep = appel(prompt_depassees(cible)) or {}
     except Exception as err:        # noqa: BLE001 — jamais bloquant, repris au passage suivant

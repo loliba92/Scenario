@@ -29,7 +29,7 @@ class TestRelectureClaude(unittest.TestCase):
         with mock.patch.dict(os.environ, {"CLAUDE_CODE_OAUTH_TOKEN": "x"}):
             with mock.patch.object(rc, "claude", side_effect=RuntimeError("Invalid auth token")):
                 self.assertEqual(rc.par_claude("", mardi)[::2], (None, True))         # jeton refusé : le propriétaire est prévenu
-            entame = [{"type": "rate_limit_event", "rate_limit_info": {"unifiedWindows": {"seven_day": {"utilization": .7}, "five_hour": {"utilization": .1}}}}]
+            entame = [{"type": "rate_limit_event", "rate_limit_info": {"unifiedWindows": {"seven_day": {"utilization": .97}, "five_hour": {"utilization": .1}}}}]
             with mock.patch.object(rc, "claude", return_value=entame) as appel:
                 self.assertEqual(rc.par_claude("", mardi), (None, "le forfait est à préserver", False))
                 self.assertEqual(appel.call_count, 1)
