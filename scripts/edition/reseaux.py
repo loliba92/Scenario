@@ -61,7 +61,7 @@ def photo_grande(url: str) -> str:
     """Adresse de la grande version quand le média la propose (BBC, Le Monde, Japan Times) ; sinon l'adresse telle quelle."""
     if not url:
         return ""
-    url = re.sub(r"(ichef\.bbci\.co\.uk/ace/standard/)\d+/", r"\g<1>1024/", url)
+    url = re.sub(r"(ichef\.bbci\.co\.uk/)(?:ace/standard/\d+|ace/branded_\w+/\d+|news/\d+/branded_\w+)/", r"\g<1>ace/standard/1024/", url)          # « branded » : la même photo, avec le logo de la BBC dessus
     if "img.lemde.fr" in url:
         url = re.sub(r"/\d+/\d+/60/0/", "/1288/644/60/0/", url)
     if "japantimes.co.jp" in url:       # la miniature (400 px) est trop petite : l'original est juste sans « /thumbs/400x400 »
