@@ -12,6 +12,8 @@ moins de quatre ans, 700 px de large au moins, rien qui dégrade la personne. Au
 Thèmes (Ukraine, IA, pétrole… : data/banque-themes.json) : la photo doit rester juste quelle que soit la nouvelle. On ne cherche que parmi les
 images reconnues pour leur qualité par Wikimedia Commons, en largeur, puis Gemini (sans connaître la suite) écarte ce qui n'est pas passe-partout.
 Une photo choisie à l'œil peut être inscrite d'avance dans « a_prendre » (fiche du sujet, nom du fichier Commons) : elle passe en premier.
+Chaque jour, la recherche part de ce qui manque (demande du propriétaire, 2 janvier 2027) : DeepSeek lit les titres importants pour lesquels nous n'avons
+rien et propose les thèmes absents (`proposer_themes`) ; puis les thèmes cités et encore vides sont cherchés (`themes_a_servir`), douze regards au plus.
 Un fichier refusé est noté dans data/banque-refus.json et n'est plus jamais réessayé : pour retirer une photo de la banque, y ajouter son nom.
 
 Usage : python3 scripts/edition/enrichir_banque.py [--essai]     (--essai : n'écrit rien dans le dépôt)
@@ -41,7 +43,9 @@ REFUS = b.ROOT / "data" / "banque-refus.json"
 RECHERCHES = b.ROOT / "data" / "banque-recherches.json"      # nom → jour à partir duquel on le recherche à nouveau
 UA = "NewsImageLookup/1.0 (low volume)"
 THEMES = b.ROOT / "data" / "banque-themes.json"
-THEMES_PAR_JOUR, PHOTOS_PAR_THEME, AGE_MAX_THEME = 6, 5, 15
+THEMES_PAR_JOUR, PHOTOS_PAR_THEME, AGE_MAX_THEME = 3, 5, 15
+NOUVEAUX_THEMES, REGARDS_PAR_JOUR = 3, 12         # plafonds de la routine : environ trois centimes par jour
+MODELE_MANQUES = os.environ.get("OPENROUTER_MODEL_MANQUES", "deepseek/deepseek-v4-flash")
 QUALITE = "haswbstatement:P6731=Q63348069"        # « Quality image » : jugée par les contributeurs de Commons
 ECARTES_THEME = re.compile(r"\b(map|carte|logo|diagram|plan|flag of|coat of arms|protest\w*|demonstration|war|ruins?|destroyed|memorial|cemetery|"
                            r"grave|funeral|military|soldiers?|tank|museum|model|painting|drawing|18\d\d|19\d\d)\b", re.I)
@@ -209,12 +213,59 @@ def fiches(fichiers: list[str], interroger=appel) -> list[dict]:
     return sortie
 
 
-def themes_a_servir(titres: list[str], banque: dict, themes: dict) -> list[str]:
-    """Les thèmes incomplets, les plus présents dans l'actualité de la semaine d'abord."""
+CONSIGNE_MANQUES = """Un site d'actualité range des photos libres de droits par thème. Voici des titres récents pour lesquels il n'a aucune photo :
+{titres}
+
+Thèmes déjà prévus : {connus}.
+
+Propose au plus {maxi} thèmes nouveaux, les plus utiles : des sujets généraux qui reviendront souvent dans l'actualité et qu'une même photo peut toujours illustrer (prison, emploi, poids lourds, vote…).
+Jamais un événement précis, une personne, une entreprise, une œuvre, ni un sujet voisin d'un thème déjà prévu, ni un accident, une manifestation, une attaque ou une intempérie (la photo du journal est gardée).
+Pour chacun :
+- « nom » : le thème en français, un à trois mots ;
+- « mots » : deux à huit mots français qui désignent ce thème sans ambiguïté, tels qu'ils apparaissent dans des titres (singulier et pluriel), dont un au moins figure dans un titre ci-dessus ; jamais un mot qui a un autre sens courant ;
+- « recherches » : trois recherches en anglais sur Wikimedia Commons, deux ou trois mots concrets chacune, qui montrent un lieu ou un objet reconnaissable, sans personne au premier plan (« prison corridor », « ballot box »).
+Rien d'utile : liste vide. Réponds uniquement en JSON : {{"themes": [{{"nom": "…", "mots": ["…"], "recherches": ["…"]}}]}}"""
+
+
+def titres_sans_photo(donnees: dict, banque: dict) -> list[str]:
+    """Les nouvelles importantes de la semaine pour lesquelles la banque n'a aucun sujet. Un événement précis (tempête, attaque…) garde la photo du journal."""
+    fiches_ = {it["id"]: it for j in sorted(donnees["jours"])[-7:] for it in donnees["jours"][j]}.values()
+    titres = [it.get("titre_fr") or it["titre"] for it in fiches_ if (it.get("note") or 0) >= 3 and not it.get("doublon_de") and not it.get("incoherent")]
+    return [t for t in dict.fromkeys(titres) if not b.EVENEMENT.search(t) and not b.sujet_de(t, banque)]
+
+
+def proposer_themes(manquants: list[str], banque: dict, themes: dict, appel_texte) -> dict[str, dict]:
+    """Les thèmes nouveaux proposés par le modèle, gardés seulement s'ils sont bien formés et servent au moins un titre."""
+    if not manquants:
+        return {}
+    try:
+        rep = appel_texte(CONSIGNE_MANQUES.format(titres="\n".join(f"- {t}" for t in manquants[:80]), connus=", ".join([*themes, *(n for n in banque if n not in themes)]), maxi=NOUVEAUX_THEMES))
+    except Exception as err:  # noqa: BLE001 — jamais bloquant : les thèmes connus sont servis quand même
+        print(f"Thèmes manquants : pas de réponse ({type(err).__name__})")
+        return {}
+    pris = {sans_accents(m) for t in themes.values() for m in t["mots"]} | {sans_accents(n) for n in [*themes, *banque]}
+    nouveaux: dict[str, dict] = {}
+    for t in (rep or {}).get("themes") or []:
+        nom = str(t.get("nom") or "").strip()
+        mots = [str(m).strip() for m in t.get("mots") or [] if len(str(m).strip()) >= 4 and not b.EVENEMENT.search(str(m)) and sans_accents(str(m).strip()) not in pris]
+        recherches = [str(q).strip().lstrip("+") for q in t.get("recherches") or [] if str(q).strip()][:3]
+        fiche = {"mots": mots[:8], "recherches": ["+" + q for q in recherches], "auto": dt.date.today().isoformat()}
+        if not nom or len(nom) > 30 or sans_accents(nom) in pris or not mots or not recherches \
+                or not any(b.sujet_de(x, {nom: {"type": "lieu", "photos": [], **fiche}}) for x in manquants):
+            continue
+        nouveaux[nom] = fiche
+        pris |= {sans_accents(nom), *map(sans_accents, mots)}
+        print(f"Thème manquant : {nom} ({', '.join(fiche['mots'])})")
+    return dict(list(nouveaux.items())[:NOUVEAUX_THEMES])
+
+
+def themes_a_servir(titres: list[str], banque: dict, themes: dict, recherches: dict | None = None) -> list[str]:
+    """Les thèmes cités cette semaine et incomplets : d'abord ceux qui ne peuvent pas encore servir (moins de trois photos), puis les plus cités."""
     essai = {n: {"type": "lieu", "photos": [], **t} for n, t in themes.items()}
-    citations = collections.Counter(b.sujet_de(t, essai) for t in titres if (b.sujet_de(t, banque) or "") in ("", *themes))
-    manque = [n for n in themes if len(banque.get(n, {}).get("photos", [])) < PHOTOS_PAR_THEME]
-    return sorted(manque, key=lambda n: (-citations[n], len(banque.get(n, {}).get("photos", []))))[:THEMES_PAR_JOUR]
+    citations = collections.Counter(b.sujet_de(t, essai) for t in titres if not b.EVENEMENT.search(t) and (b.sujet_de(t, banque) or "") in ("", *themes))
+    nb = lambda n: len(banque.get(n, {}).get("photos", []))     # noqa: E731
+    manque = [n for n in themes if citations[n] and nb(n) < PHOTOS_PAR_THEME and not en_pause(f"thème {n}", recherches or {})]
+    return sorted(manque, key=lambda n: (nb(n) >= b.THEME_MIN, -citations[n], nb(n)))[:THEMES_PAR_JOUR]
 
 
 def photos_de_theme(recherches: list[str], interroger=appel) -> list[list[str]]:
@@ -283,12 +334,12 @@ def demander(im, question: str) -> bool | None:
 
 
 def enrichir_themes(banque: dict, refus: dict, titres: list[str], themes: dict, dossier: Path, interroger=appel, lire_image=None, juger=passe_partout,
-                    maxi: int = PHOTOS_PAR_THEME, choisis: list[str] | None = None) -> int:
+                    maxi: int = PHOTOS_PAR_THEME, choisis: list[str] | None = None, recherches: dict | None = None, regards: int = 10 ** 6) -> int:
     from PIL import Image, ImageOps
     n, annee, echecs = 0, dt.date.today().year, 0
-    for nom in choisis or themes_a_servir(titres, banque, themes):
+    for nom in choisis or themes_a_servir(titres, banque, themes, recherches):
         fiche = banque.setdefault(nom, {"type": "theme", "photos": []})
-        fiche.update({k: v for k, v in themes[nom].items() if k != "recherches"})
+        fiche.update({k: v for k, v in themes[nom].items() if k not in ("recherches", "auto")})
         connues = {urllib.parse.unquote(p["origine"]) for p in fiche["photos"]}
         try:
             listes = photos_de_theme(themes[nom]["recherches"], interroger)
@@ -301,9 +352,9 @@ def enrichir_themes(banque: dict, refus: dict, titres: list[str], themes: dict, 
         ordre = [f for rang in range(25) for liste in listes for f in liste[rang:rang + 1] if f not in refus]      # une photo de chaque recherche, à tour de rôle
         infos = {f["nom"]: f for f in fiches(list(dict.fromkeys(ordre))[:40], interroger)}
         print(f"{nom} : {len(infos)} photo(s) à examiner")
-        essais = 0
+        essais, avant, non_lues = 0, n, 0
         for f in (infos[x] for x in dict.fromkeys(ordre) if x in infos):
-            if len(fiche["photos"]) >= maxi or essais >= 9:
+            if len(fiche["photos"]) >= maxi or essais >= 9 or regards <= 0:
                 break
             annees = [int(x) for x in re.findall(r"\b(20\d\d)\b", f["date"])]
             if urllib.parse.unquote(f["origine"]) in connues or not LICENCE.search(f["licence"]) or not f["auteur"] or f["largeur"] < 1200 \
@@ -314,9 +365,13 @@ def enrichir_themes(banque: dict, refus: dict, titres: list[str], themes: dict, 
                 im = ImageOps.exif_transpose(Image.open(io.BytesIO((lire_image or telecharger)(f["image"])))).convert("RGB")
             except Exception as err:  # noqa: BLE001
                 print(f"  photo non lue ({type(err).__name__}) : {f['nom'][:70]}")
+                non_lues += 1
                 continue
             print(f"  ? {f['nom'][:80]}")
-            avis = 0.7 <= im.width / im.height <= 2.2 and not deja_vue(im, [d / p["fichier"] for p in fiche["photos"] for d in {b.DOSSIER, dossier}]) and juger(im, nom)
+            avis = 0.7 <= im.width / im.height <= 2.2 and not deja_vue(im, [d / p["fichier"] for p in fiche["photos"] for d in {b.DOSSIER, dossier}])
+            if avis:
+                regards -= 1
+                avis = juger(im, nom)
             if avis is None:
                 continue
             if not avis:
@@ -324,6 +379,8 @@ def enrichir_themes(banque: dict, refus: dict, titres: list[str], themes: dict, 
                 continue
             enregistrer(im, banque, nom, f, dossier)
             n += 1
+        if n == avant and regards > 0 and not non_lues and recherches is not None:
+            mettre_en_pause(f"thème {nom}", recherches, PAUSE_VAINE)        # rien de bon : les autres thèmes ont leur tour
     return n
 
 
@@ -459,7 +516,8 @@ def main(argv: list[str]) -> int:
     essai = "--essai" in argv
     dossier = Path("/tmp/banque-essai") if essai else b.DOSSIER
     banque, refus, recherches = b._lire(b.BANQUE), b._lire(REFUS), b._lire(RECHERCHES)
-    titres = titres_recents(json.loads(ACTUALITE.read_text(encoding="utf-8")))
+    donnees = json.loads(ACTUALITE.read_text(encoding="utf-8"))
+    titres = titres_recents(donnees)
     ajoutees: list[str] = []
     themes = b._lire(THEMES)
     choisis = [n.strip() for n in os.environ.get("THEMES", "").split(",") if n.strip() in themes]      # demandés à la main : les portraits attendent
@@ -470,9 +528,12 @@ def main(argv: list[str]) -> int:
         print(f"Arrêt pour aujourd'hui, site saturé ({err}).")
     n_themes = 0
     try:
-        # Les thèmes ne se complètent qu'à la demande : la recherche automatique rapporte trop de hors-sujet (24 décembre 2026).
-        n_themes = 0 if not choisis else enrichir_themes(banque, refus, titres, themes, dossier, juger=(lambda im, nom: True) if essai else passe_partout,
-                                   maxi=PHOTOS_PAR_THEME + (3 if essai else 0), choisis=choisis)      # essai : gratuit, le tri se fait à l'œil
+        if not choisis and os.environ.get("OPENROUTER_API_KEY"):
+            import actualite
+            themes.update(proposer_themes(titres_sans_photo(donnees, banque), banque, themes, actualite._appel_modele(MODELE_MANQUES, os.environ["OPENROUTER_API_KEY"])))
+        n_themes = enrichir_themes(banque, refus, titres, themes, dossier, juger=(lambda im, nom: True) if essai else passe_partout,
+                                   maxi=PHOTOS_PAR_THEME + (3 if essai else 0), choisis=choisis, recherches=recherches,      # essai : gratuit, le tri se fait à l'œil
+                                   regards=10 ** 6 if choisis else REGARDS_PAR_JOUR)
     except Sature as err:
         print(f"Thèmes : arrêt pour aujourd'hui, site saturé ({err}).")
     banque = {n: s for n, s in banque.items() if s["photos"]}
@@ -481,6 +542,7 @@ def main(argv: list[str]) -> int:
         (dossier / "banque.json").write_text(json.dumps(banque, ensure_ascii=False, indent=1), encoding="utf-8")
         (dossier / "refus.json").write_text(json.dumps(refus, ensure_ascii=False, indent=1), encoding="utf-8")
     else:
+        THEMES.write_text("{\n" + ",\n".join(f" {json.dumps(n, ensure_ascii=False)}: {json.dumps(t, ensure_ascii=False)}" for n, t in themes.items()) + "\n}\n", encoding="utf-8")      # une ligne par thème
         b.BANQUE.write_text(json.dumps(banque, ensure_ascii=False, indent=1), encoding="utf-8")
         recherches = {n: j for n, j in recherches.items() if en_pause(n, recherches)}
         RECHERCHES.write_text(json.dumps(recherches, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
