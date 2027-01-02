@@ -997,21 +997,21 @@
    "variation": 1
   },
   "2026-12-31": {
-   "score": 37,
+   "score": 39,
    "etiquette": "Inquiétant",
-   "nb": 63,
+   "nb": 62,
    "cote": "off",
    "facteurs": [
     {
-     "id": "debut-de-la-treve-du-nouvel-an-entre-l-ukraine-et-la-russie-",
-     "titre": "Ukraine et Russie : une trêve de 48 heures pour le Nouvel An",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 8
-    },
-    {
      "id": "en-turquie-la-chute-d-un-autocar-de-tourisme-dans-un-ravin-f",
      "titre": "Turquie : un autocar chute dans un ravin, 23 morts",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 4
+    },
+    {
+     "id": "frappes-americaines-a-cuba-ce-que-revelent-les-images-prises",
+     "titre": "Frappes américaines : le président cubain refuse de se rendre",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 4
@@ -1021,14 +1021,14 @@
      "titre": "Snapchat limitera l'accès des ados à 90 minutes par jour",
      "sens": "on",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 6
     }
    ],
    "cotes": {
     "off": [
-     "Ukraine et Russie : une trêve de 48 heures pour le Nouvel An",
      "Turquie : un autocar chute dans un ravin, 23 morts",
-     "Frappes américaines : le président cubain refuse de se rendre"
+     "Frappes américaines : le président cubain refuse de se rendre",
+     "Soudan : un cameraman d'Al Jazeera tué dans l'attaque d'un hôtel"
     ],
     "on": [
      "Snapchat limitera l'accès des ados à 90 minutes par jour",
@@ -1037,36 +1037,36 @@
     ]
    },
    "sur": 10,
-   "inquietent": 37,
+   "inquietent": 36,
    "rassurent": 11,
    "temps": [
-    7,
+    6,
     30,
     15,
     11,
     0
    ],
-   "variation": 2
+   "variation": 4
   },
   "2027-01-01": {
-   "score": 38,
+   "score": 40,
    "etiquette": "Inquiétant",
-   "nb": 61,
+   "nb": 59,
    "cote": "off",
    "facteurs": [
-    {
-     "id": "trains-supprimes-des-vents-jusqu-a-130-km-h-56-departements-",
-     "titre": "La tempête Eric fait cinq blessés, dont deux graves",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 7
-    },
     {
      "id": "incendie-de-crans-montana-vous-avez-droit-a-la-justice-assur",
      "titre": "Un an après l'incendie de Crans-Montana, le président suisse promet justice",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 6
+     "part": 7
+    },
+    {
+     "id": "plus-de-vingt-personnes-blessees-dont-six-grievement-dans-un",
+     "titre": "Oise : l'explosion d'un feu de Nouvel An fait plus de vingt blessés",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 3
     },
     {
      "id": "world-welcomes-2027-with-fireworks-and-hopes-for-peace",
@@ -1078,9 +1078,9 @@
    ],
    "cotes": {
     "off": [
-     "La tempête Eric fait cinq blessés, dont deux graves",
      "Un an après l'incendie de Crans-Montana, le président suisse promet justice",
-     "Oise : l'explosion d'un feu de Nouvel An fait plus de vingt blessés"
+     "Oise : l'explosion d'un feu de Nouvel An fait plus de vingt blessés",
+     "Pakistan : 23 soldats et 45 combattants tués selon l'armée"
     ],
     "on": [
      "Le monde accueille 2027 avec des feux d'artifice et espoirs de paix",
@@ -1089,11 +1089,11 @@
     ]
    },
    "sur": 10,
-   "inquietent": 27,
+   "inquietent": 25,
    "rassurent": 7,
    "temps": [
-    6,
-    21,
+    5,
+    20,
     27,
     7,
     0
@@ -1101,21 +1101,21 @@
    "variation": 1
   },
   "2027-01-02": {
-   "score": 30,
+   "score": 32,
    "etiquette": "Inquiétant",
-   "nb": 61,
+   "nb": 58,
    "cote": "off",
    "facteurs": [
     {
-     "id": "iran-warns-us-and-israel-of-heavy-consequences-after-joint-s",
-     "titre": "Frappes sur l'Iran : le guide suprême a peut-être été tué, dit Trump",
+     "id": "us-israel-strike-iran-trump-cites-five-reasons-as-conflict-r",
+     "titre": "Iran : le site nucléaire de Natanz visé par de nouvelles frappes",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 6
     },
     {
      "id": "gaza-au-moins-18-morts-dont-quatre-enfants-dans-des-frappes-",
-     "titre": "Gaza : des frappes israéliennes font au moins 18 morts, dont deux enfants",
+     "titre": "Gaza : 20 Palestiniens tués lors de frappes israéliennes",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 5
@@ -1130,23 +1130,23 @@
    ],
    "cotes": {
     "off": [
-     "Frappes sur l'Iran : le guide suprême a peut-être été tué, dit Trump",
-     "Gaza : des frappes israéliennes font au moins 18 morts, dont deux enfants",
+     "Iran : le site nucléaire de Natanz visé par de nouvelles frappes",
+     "Gaza : 20 Palestiniens tués lors de frappes israéliennes",
      "Frappes sur Cuba : Taïwan craint que la Chine s'en serve contre elle"
     ],
     "on": [
      "Londres interdit le tabac à vie aux personnes nées dès 2009",
-     "L'Union européenne interdit le gaz liquéfié venu de Russie",
-     "Après des années de recul, les ventes de voitures neuves remontent"
+     "Les Casques bleus commencent leur retrait du Liban",
+     "L'Union européenne interdit le gaz liquéfié venu de Russie"
     ]
    },
    "sur": 10,
-   "inquietent": 31,
+   "inquietent": 32,
    "rassurent": 9,
    "temps": [
-    10,
-    21,
-    21,
+    9,
+    23,
+    17,
     9,
     0
    ],
