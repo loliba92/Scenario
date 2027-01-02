@@ -2,7 +2,7 @@
 """Le Reel du soir, « L'essentiel du jour » : quatre nouvelles en vidéo verticale de trente-huit secondes, dans le style du film du dimanche.
 
 Les quatre nouvelles les plus importantes des deux derniers jours, choisies par DeepSeek (`CONSIGNE`) ; titres et textes sont ceux du site, jamais réécrits. Le montage et l'encodage sont ceux de film.py ;
-la musique et ses temps forts sont dans assets/social/films/decor.json (`musique_reel`).
+les musiques et leurs temps forts sont dans assets/social/films/decor.json (`musiques_reel`), une différente chaque soir.
 
 Usage : python3 scripts/social/generate_meteo_reel.py <dossier de sortie>    → reel.mp4, reel.json (texte et date), planche.jpg
 """
@@ -177,12 +177,16 @@ def flouter(im: np.ndarray, force: float) -> np.ndarray:
     return cv2.resize(cv2.GaussianBlur(petit, (0, 0), force / k + .01), im.shape[1::-1], interpolation=cv2.INTER_LINEAR)
 
 
-def monter(c: dict, cartes: list, items: dict, sortie: Path) -> list[float]:
+def musique_du(jour: dt.date) -> dict:
+    """Une autre musique chaque soir : toute la liste, mélangée une fois pour toutes, passe avant que l'une revienne (propriétaire, 2 janvier 2027)."""
+    return film.DECOR["musiques_reel"][jour.toordinal() % len(film.DECOR["musiques_reel"])]
+
+
+def monter(c: dict, cartes: list, items: dict, sortie: Path, musique: dict) -> list[float]:
     """Comme un film (propriétaire, 1er janvier 2027 : « quelque chose de plus cinéma », revu par un monteur). Rien ne se déplace : « Scénario », « présente »
     sur une image encore floue ; les bandes noires forment la fente, la mise au point se fait, le titre de la nouvelle la plus forte paraît avant trois secondes, à sa place
     définitive ; les bandes noires s'ouvrent derrière lui quand l'orchestre part. Ensuite, des fondus brefs posés sur les temps forts."""
     n, doux = len(cartes), film.doux
-    musique = film.DECOR["musique_reel"]
     elan, t_ = musique["ouverture"], [0, *musique["coupes"], musique["fin"]]          # le départ de l'orchestre, puis le début de chaque écran et la fin
     images = film.photographier(ecrans(c, cartes, items), sortie, STYLE)
     sources = [base64.b64decode(t["photo"].split(",")[1]) for _, t in cartes]
@@ -253,13 +257,13 @@ def monter(c: dict, cartes: list, items: dict, sortie: Path) -> list[float]:
     return t_
 
 
-def texte(c: dict, cartes: list, items: dict) -> str:
+def texte(c: dict, cartes: list, items: dict, musique: dict) -> str:
     """Le texte sous la vidéo : les nouvelles montrées, la météo du jour, l'auteur de la musique et l'origine des photos."""
     zones = {x["nom"]: x for x in c["tuiles"]}
     lignes = "\n".join(f"• {t['titre']}" for _, t in cartes)
     sources = ", ".join(dict.fromkeys(t["source"] for _, t in cartes))
     return fr(f"L'essentiel du {c['jour']}\n\n{lignes}\n\nLa météo de l'actu : {zones['Monde']['g']}/10 dans le monde, {zones['France']['g']}/10 en France (sous 5, les nouvelles inquiètent ; au-dessus, elles rassurent)\n\n"
-              f"Musique : {film.DECOR['musique_reel']['credit']}\nPhotos : {sources}").replace("'", "’")
+              f"Musique : {musique['credit']}\nPhotos : {sources}").replace("'", "’")
 
 
 def main(sortie: Path) -> int:
@@ -271,6 +275,7 @@ def main(sortie: Path) -> int:
     items = {it["id"]: it for liste in donnees["jours"].values() for it in liste}
     deja = json.loads((ROOT / "data" / "video.json").read_text(encoding="utf-8")).get("nouvelles") or []
     jour = dt.date.fromisoformat(donnees["genere_le"])
+    musique = musique_du(jour)
     retenues = a_l_heure(nouvelles(donnees, deja), parution(jour))
     items |= {it["id"]: it for it in retenues}          # leur texte, mis à l'heure de la vidéo
     choix = [({"nom": it.get("zone")}, {"id": it["id"], "titre": climat.titre_lisible(it), "source": it.get("image_source") or ""}) for it in retenues]
@@ -282,7 +287,7 @@ def main(sortie: Path) -> int:
     sortie.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as d:
         travail = Path(d)
-        temps = monter(c, cartes, items, travail)
+        temps = monter(c, cartes, items, travail, musique)
         (sortie / "reel.mp4").write_bytes((travail / "reel.mp4").read_bytes())
     if souci := film.mesurer(sortie / "reel.mp4"):
         print(f"Reel : {souci}.")
@@ -290,7 +295,7 @@ def main(sortie: Path) -> int:
     # Planche de contrôle : chaque écran juste avant qu'il change.
     vues = "+".join(f"eq(n\\,{round(t * film.FPS) - 15})" for t in temps)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(sortie / "reel.mp4"), "-vf", f"select='{vues}',scale=360:-1,tile=3x2", "-frames:v", "1", str(sortie / "planche.jpg")], check=True)
-    (sortie / "reel.json").write_text(json.dumps({"jour": jour.isoformat(), "texte": texte(c, cartes, items), "nouvelles": [t["titre"] for _, t in cartes]}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (sortie / "reel.json").write_text(json.dumps({"jour": jour.isoformat(), "texte": texte(c, cartes, items, musique), "nouvelles": [t["titre"] for _, t in cartes]}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"Reel : {len(cartes)} actualités, {temps[-1]} secondes.")
     return 0
 
