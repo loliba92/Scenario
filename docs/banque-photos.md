@@ -28,7 +28,7 @@
 du matin part de ce qui manque :
 1. DeepSeek lit les titres importants de la semaine pour lesquels nous n'avons rien et propose trois thèmes nouveaux au plus (marqués « auto ») ;
 2. les thèmes cités et encore vides sont cherchés d'abord, trois par jour, douze regards de Gemini au plus (environ trois centimes par jour) ;
-3. un thème cherché en vain attend une semaine.
+3. chaque thème du jour a la même part des regards (quatre) ; un thème sans bonne photo laisse deux jours aux autres, puis les photos suivantes sont regardées.
 Le champ « themes » du passage force un thème précis. Règles :
 - seulement des images jugées « de qualité » par Wikimedia Commons, 1 200 px au moins ;
 - Gemini donne son avis sur chacune : reconnaissable, juste quelle que soit la nouvelle, sans événement précis ni personne au premier plan ;

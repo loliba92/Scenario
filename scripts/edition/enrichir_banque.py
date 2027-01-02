@@ -56,6 +56,7 @@ QUESTION_THEME = ("Un média veut une photo passe-partout pour illustrer n'impor
                   "l'image est sombre, démodée, touristique au point d'être déplacée, ou retouchée à l'excès. Réponds en JSON : {{\"convient\": true ou false, \"raison\": \"…\"}}.")
 PAR_JOUR, SUJETS_PAR_JOUR, NOUVEAUX_PAR_JOUR = 8, 15, 6
 MAX_PAR_SUJET, CITATIONS_NOUVEAU, LARGEUR_MIN, AGE_MAX_ANS = 8, 3, 700, 4
+PAUSE_THEME = 2        # un thème dont les quatre photos du jour ne vont pas laisse deux jours aux autres, puis on regarde les suivantes
 PAUSE_VAINE, PAUSE_PAS_UNE_PERSONNE = 7, 30        # jours avant de rechercher à nouveau un nom qui n'a rien donné : les suivants ont leur tour
 MODELE_THEME = os.environ.get("OPENROUTER_MODEL_THEME", "google/gemini-3.7-flash")
 WIKIS = ("fr", "en")
@@ -342,7 +343,9 @@ def enrichir_themes(banque: dict, refus: dict, titres: list[str], themes: dict, 
                     maxi: int = PHOTOS_PAR_THEME, choisis: list[str] | None = None, recherches: dict | None = None, regards: int = 10 ** 6) -> int:
     from PIL import Image, ImageOps
     n, annee, echecs = 0, dt.date.today().year, 0
-    for nom in choisis or themes_a_servir(titres, banque, themes, recherches):
+    a_faire = choisis or themes_a_servir(titres, banque, themes, recherches)
+    for rang, nom in enumerate(a_faire):
+        reserve = regards - regards // (len(a_faire) - rang)        # chacun sa part : la Russie avait pris neuf regards sur douze (2 janvier 2027)
         fiche = banque.setdefault(nom, {"type": "theme", "photos": []})
         fiche.update({k: v for k, v in themes[nom].items() if k not in ("recherches", "auto")})
         connues = {urllib.parse.unquote(p["origine"]) for p in fiche["photos"]}
@@ -359,7 +362,7 @@ def enrichir_themes(banque: dict, refus: dict, titres: list[str], themes: dict, 
         print(f"{nom} : {len(infos)} photo(s) à examiner")
         essais, avant, non_lues = 0, n, 0
         for f in (infos[x] for x in dict.fromkeys(ordre) if x in infos):
-            if len(fiche["photos"]) >= maxi or essais >= 9 or regards <= 0:
+            if len(fiche["photos"]) >= maxi or essais >= 9 or regards <= reserve:
                 break
             annees = [int(x) for x in re.findall(r"\b(20\d\d)\b", f["date"])]
             if urllib.parse.unquote(f["origine"]) in connues or not LICENCE.search(f["licence"]) or not f["auteur"] or f["largeur"] < 1200 \
@@ -384,8 +387,8 @@ def enrichir_themes(banque: dict, refus: dict, titres: list[str], themes: dict, 
                 continue
             enregistrer(im, banque, nom, f, dossier)
             n += 1
-        if n == avant and regards > 0 and not non_lues and recherches is not None:
-            mettre_en_pause(f"thème {nom}", recherches, PAUSE_VAINE)        # rien de bon : les autres thèmes ont leur tour
+        if n == avant and essais and not non_lues and recherches is not None:
+            mettre_en_pause(f"thème {nom}", recherches, PAUSE_THEME)        # rien de bon : les autres thèmes ont leur tour
     return n
 
 
