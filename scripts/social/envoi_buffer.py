@@ -210,8 +210,8 @@ def prochaine_heure(maintenant: dt.datetime, prises: set[str], heures: list = HE
 
 
 class Buffer:
-    def __init__(self, cle: str):
-        self.cle = cle
+    def __init__(self, cle: str, organisation: str = ""):
+        self.cle, self.organisation = cle, organisation          # l'organisation ne change jamais : la garder épargne un appel par passage
         self.reste = None                        # appels encore permis sur trente jours, lu dans chaque réponse
         self._canaux = None
 
@@ -235,7 +235,7 @@ class Buffer:
         return self._canaux
 
     def _lire_canaux(self) -> tuple[str, dict[str, str]]:
-        org = self.graphql("query { account { organizations { id } } }")["account"]["organizations"][0]["id"]
+        org = self.organisation = self.organisation or self.graphql("query { account { organizations { id } } }")["account"]["organizations"][0]["id"]
         liste = self.graphql("query C($input: ChannelsInput!) { channels(input: $input) { id service isDisconnected } }",
                              {"input": {"organizationId": org}})["channels"]
         return org, {c["service"]: c["id"] for c in liste if c["service"] in RESEAUX and not c["isDisconnected"]}
@@ -529,7 +529,7 @@ def main() -> int:
     try:
         if not cle:
             raise RuntimeError("clé BUFFER_API_KEY absente")
-        buffer = Buffer(cle)
+        buffer = Buffer(cle, etat.get("organisation", ""))
         if etat.get("actif"):
             for option in ("--retirer", "--remplacer"):
                 if option in sys.argv:
@@ -542,6 +542,7 @@ def main() -> int:
             print(f"Buffer : {envoyer(etat, entrees(FLUX.read_text(encoding='utf-8')), buffer, maintenant, fiches)} envoi(s) programmé(s)")
             minuit = maintenant.astimezone(PARIS).replace(hour=0, minute=0, second=0)
             suivre(etat, buffer.publications(buffer.canaux()[0], minuit), maintenant)
+            etat["organisation"] = buffer.organisation
             if buffer.reste is not None:
                 etat["quota"] = buffer.reste
                 if buffer.reste < QUOTA_BAS:
@@ -571,7 +572,7 @@ def main_reel(arguments: list[str]) -> int:
     p.add_argument("--heure", default="19:30")
     a = p.parse_args(arguments)
     etat = json.loads(ETAT.read_text(encoding="utf-8"))
-    code = envoyer_reel(etat, a.reel, a.heure, Buffer(os.environ["BUFFER_API_KEY"].strip()), dt.datetime.now(dt.timezone.utc).replace(microsecond=0))
+    code = envoyer_reel(etat, a.reel, a.heure, Buffer(os.environ["BUFFER_API_KEY"].strip(), etat.get("organisation", "")), dt.datetime.now(dt.timezone.utc).replace(microsecond=0))
     ETAT.write_text(json.dumps(etat, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return code
 

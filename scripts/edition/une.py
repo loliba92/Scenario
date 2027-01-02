@@ -14,10 +14,10 @@ import actualite as a
 import climat
 import dates_texte
 
-NB = 12                            # nouvelles de la une, toutes visibles dans L'actualité
+NB = 20                            # nouvelles de la une : le site en montre douze en tête (actualite.NB_UNE), les réseaux descendent plus bas pour tenir leurs douze du jour (2 janvier 2027)
 HEURES = 48                        # les deux derniers jours : mieux vaut une nouvelle majeure d'hier qu'une petite d'aujourd'hui
 NOTE_MIN, MEDIAS_MIN = 3, 2
-VOTES, DEMANDEES = 3, 16
+VOTES, DEMANDEES = 3, 24
 MODELE = "deepseek/deepseek-v4-flash"      # choix du propriétaire, 1er janvier 2027 (docs/modeles-openrouter.md)
 CONSIGNE = """Tu composes la une d'un journal français : les nouvelles les plus importantes des deux derniers jours, de la plus à la moins importante. Quelqu'un qui n'a rien suivi doit, en la lisant, savoir l'essentiel.
 Une nouvelle importante change la vie de beaucoup de gens, ou restera dans les mémoires : guerre ou paix, décision qui s'applique à des millions de personnes, prix, santé, sécurité, catastrophe, mort d'une personnalité connue de tous.
@@ -25,7 +25,7 @@ Une nouvelle importante change la vie de beaucoup de gens, ou restera dans les m
 - Une seule nouvelle par affaire (un pays en crise, un conflit, un homme politique) : celle qui raconte le fait ou sa conséquence la plus concrète, jamais ce que les autres en disent (« le monde condamne », « un dirigeant appelle à »).
 - Au moins une qui touche directement les Français dans les quatre premières, et trois en tout, s'il y en a de vraiment importantes.
 - À importance égale, celle d'aujourd'hui passe avant celle d'hier.
-Donne seize numéros.
+Donne vingt-quatre numéros.
 Réponds en JSON : {"ordre":[{"n":12,"raison":"dix mots au plus"}]}"""
 
 
