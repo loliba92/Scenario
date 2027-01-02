@@ -13,6 +13,7 @@ Usage : python3 scripts/social/film.py <dossier de sortie> [--fiche fiche.json] 
 « --fiche » refait le film depuis la fiche corrigée à la main, dans le même dossier (ses photos sont à côté). Gestes et leurs verbes, décors, musiques : assets/social/films/decor.json."""
 import argparse
 import datetime as dt
+import hashlib
 import html
 import json
 import os
@@ -191,6 +192,68 @@ def cadrer(im: np.ndarray, point: list, u: float, sens: int = 1) -> np.ndarray:
     """La photo dans le cadre du film (voir placer)."""
     k, x, y = placer(im, point, u, sens)
     return cv2.warpAffine(im, np.float32([[k, 0, -x], [0, k, -y]]), (L, PHOTO), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+
+
+RELIEF = ("https://github.com/fabio-sim/Depth-Anything-ONNX/releases/download/v2.0.0/depth_anything_v2_vits.onnx", "d2b11a11c1d4a12b47608fa65a17ee9a4c605b55ee1730c8e3b526304f2562be")
+
+
+@lru_cache
+def lecteur_de_relief():
+    """Le petit modèle libre (Depth Anything V2, licence Apache 2.0) qui dit ce qui est proche et ce qui est loin dans une photo. Il tourne ici, gratuitement, et ne crée aucune image."""
+    import onnxruntime
+    fichier = Path.home() / ".cache" / "scenario" / "relief.onnx"
+    if not fichier.exists():
+        fichier.parent.mkdir(parents=True, exist_ok=True)
+        telecharger(RELIEF[0], fichier.parent).rename(fichier)
+    if hashlib.sha256(fichier.read_bytes()).hexdigest() != RELIEF[1]:
+        fichier.unlink()
+        raise ValueError("fichier du modèle de relief inattendu")
+    return onnxruntime.InferenceSession(str(fichier), providers=["CPUExecutionProvider"])
+
+
+def relief(im: np.ndarray) -> np.ndarray:
+    """Pour chaque point de la photo, de 0 (au loin) à 1 (tout près)."""
+    x = (cv2.resize(im, (518, 518), interpolation=cv2.INTER_AREA).astype(np.float32) / 255 - np.float32([.485, .456, .406])) / np.float32([.229, .224, .225])
+    d = lecteur_de_relief().run(None, {"l_x_": x.transpose(2, 0, 1)[None]})[0][0]
+    a, b = np.percentile(d, (2, 98))
+    d = cv2.resize(np.clip((d - a) / max(b - a, 1e-6), 0, 1).astype(np.float32), im.shape[1::-1], interpolation=cv2.INTER_CUBIC)
+    k = max(3, int(im.shape[1] * .008)) | 1
+    return cv2.GaussianBlur(cv2.dilate(d, np.ones((k, k))), (0, 0), k * .6)          # les contours débordent un peu : ils ne se déchirent pas
+
+
+class Camera:
+    """Une photo filmée par une caméra qui se déplace (propriétaire, 2 janvier 2027 : « pas un clip de photos, un vrai film ») : le premier plan et le décor ne bougent
+    pas à la même vitesse, avec un mouvement différent à chaque photo. Sans le modèle de relief, le mouvement simple d'avant (`cadrer`) : la vidéo part toujours."""
+    MOUVEMENTS = [(30, 0, .15), (125, 0, .05), (0, -80, .12), (-115, 16, .05)]          # de côté et en hauteur (pixels), puis en avant (part)
+
+    def __init__(self, im: np.ndarray, point: list, numero: int):
+        self.im, self.point, self.sens = im, point, -1 if numero % 2 else 1
+        self.dx, self.dy, self.avance = self.MOUVEMENTS[numero % len(self.MOUVEMENTS)]
+        try:
+            d = relief(im)
+        except Exception as err:  # noqa: BLE001
+            print(f"::warning::Photo sans relief, mouvement simple : {err}")
+            self.proche = None
+            return
+        k, x, y = placer(im, point, .5, 0)
+        k, x, y = k * 1.05, x * 1.05 + L * .025, y * 1.05
+        m = np.float32([[k, 0, -x], [0, k, -y]])
+        self.vue = cv2.warpAffine(im, m, (L, PHOTO), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        self.proche = cv2.warpAffine(d, m, (L, PHOTO), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        self.centre = PHOTO * .42
+        if len(point) == 4:          # un visage : la caméra avance vers le haut de la tête, qui ne sort donc jamais du cadre
+            self.centre, self.dy = min(max(point[2] / 100 * im.shape[0] * k - y, 0), PHOTO * .42), 0
+        self.y, self.x = np.mgrid[0:PHOTO, 0:L].astype(np.float32)
+
+    def __call__(self, u: float) -> np.ndarray:
+        """L'image à l'avancement u (0 à 1)."""
+        if self.proche is None:
+            return cadrer(self.im, self.point, u, self.sens)
+        d, v = self.proche, u - .5
+        e = 1.03 * (1 + self.avance * u * (.25 + d))          # en avançant, ce qui est proche grandit plus que ce qui est loin
+        x = L / 2 + (self.x - L / 2) / e - self.dx * v * (d - .35)
+        y = self.centre + (self.y - self.centre) / e - self.dy * v * (d - .35)
+        return cv2.remap(self.vue, x.astype(np.float32), y.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
 
 
 def photos_de(sujet: dict, dossier: Path) -> list[tuple[Path, str]]:
@@ -402,7 +465,7 @@ def monter(fiche: dict, sortie: Path) -> list[tuple]:
     ouverture, coupe = musique["ouverture"], [0, 2.4, 3.3, 4.2]          # la fente de cinéma, puis les bandes s'ouvrent sur l'élan de la musique
     moments = [("titre", 4.4, gestes[0] - .1, .5)] + [(f"g{i}", gestes[i], suites[i] - .02, .01) for i in range(n)]
     moments += [(f"v{i}", photos_a[i] + .1, suites[i] - .02, .3) for i in range(n)] + [(f"fin{k}", suites[-1] + d, fin, .6) for k, d in enumerate((.5, 1.7, 3))]
-    photos = [np.asarray(Image.open(sortie / s["photo"]).convert("RGB")) for s in sujets]
+    cameras = [Camera(np.asarray(Image.open(sortie / s["photo"]).convert("RGB")), s["point"], i) for i, s in enumerate(sujets)]
     geste = lambda i: DECOR["gestes"][GESTES[sujets[i]["verbe"].lower()]]
     clips = [(tour(DECOR["debut"]), coupe[0], coupe[1]), (geste(1), coupe[1], coupe[2]), (geste(3), coupe[2], coupe[3]), (tour(DECOR["titre"]), coupe[3], gestes[0])]
     clips += [(geste(i), gestes[i], photos_a[i]) for i in range(n)] + [(tour(DECOR["fin"]), suites[-1], fin)]
@@ -443,7 +506,7 @@ def monter(fiche: dict, sortie: Path) -> list[tuple]:
             a, z = photos_a[i], suites[i]
             if a <= t < z:          # coupe franche, sur la note
                 im = np.zeros((H, L, 3), np.uint8)
-                im[:PHOTO] = cadrer(photos[i], sujets[i]["point"], (t - a) / (z - a), 1 if i % 2 else -1)
+                im[:PHOTO] = cameras[i]((t - a) / (z - a))
                 ombrer(im, int(images[f"v{i}"][0]))
         film.stdin.write(ecrire_sur(im, moments, images, t).tobytes())
     film.stdin.close()
