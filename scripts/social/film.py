@@ -23,7 +23,7 @@ import sys
 import tempfile
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from functools import lru_cache
+from functools import lru_cache, partial
 from pathlib import Path
 
 import cv2
@@ -33,6 +33,7 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "scripts" / "social"), str(ROOT / "scripts" / "edition")]
 import charte  # noqa: E402
+from pepite import faits_en_plus, lire_article  # noqa: E402
 from _chromium import chromium_launch_kwargs  # noqa: E402
 
 FILMS = ROOT / "assets" / "social" / "films"
@@ -88,28 +89,6 @@ Réponds uniquement en JSON : {"vu": "...", "defaut": "le défaut en une phrase,
 
 
 # ---------------------------------------------------------------- les sujets
-def lire_article(page: str, signes: int = 1800) -> str:
-    """Les premiers paragraphes d'une page. Sans eux, la légende n'avait que deux lignes d'extrait : vague, et deux fois inexacte (1er janvier 2027)."""
-    page = re.sub(r"(?s)<(script|style|header|nav|footer|aside)\b.*?</\1>", "", page)
-    paras = (" ".join(html.unescape(re.sub(r"<[^>]+>", "", x)).split()) for x in re.findall(r"(?s)<p\b[^>]*>(.*?)</p>", page))
-    return " ".join(x for x in paras if len(x) > 80 and re.search(r"[.!?…»\"”]$", x))[:signes]
-
-
-def faits_en_plus(it: dict, lus: int = 2) -> str:
-    """Le texte des deux articles les plus proches qui se laissent lire ; un site qui refuse est laissé de côté."""
-    import reseaux
-    textes = []
-    for lien in [l for l in reseaux.liens_par_proximite(it) if not reseaux.est_revue_de_presse(l)][:4]:
-        try:
-            r = urllib.request.Request(lien["url"], headers={"User-Agent": "NewsImageLookup/1.0 (low volume)"})
-            textes.append(lire_article(urllib.request.urlopen(r, timeout=8).read(3_000_000).decode("utf-8", "ignore")))
-        except Exception:  # noqa: BLE001
-            continue
-        if sum(map(bool, textes)) == lus:
-            break
-    return " ".join(filter(None, textes))
-
-
 def candidates(donnees: dict, jour: dt.date) -> list[dict]:
     """Les nouvelles de Monde & Culture des sept derniers jours et nos décryptages de culture ; jamais une disparition."""
     import culture
@@ -117,9 +96,9 @@ def candidates(donnees: dict, jour: dt.date) -> list[dict]:
     liste = [it for it in culture.a_regarder(donnees) if etat[it["id"]].get("theme") != "Disparition" and not culture.DISPARITION.search(it["titre_fr"])
              and it.get("date") and (jour - dt.date.fromisoformat(it["date"])).days <= 7]
     with ThreadPoolExecutor(8) as fils:
-        plus = list(fils.map(faits_en_plus, liste))
+        plus = list(fils.map(partial(faits_en_plus, signes=1800), liste))
     sujets = [{"id": it["id"], "faits": f'{it["titre_fr"]}. {it["en_clair"]} ' + " ".join(x[:300] for x in (it.get("extraits") or [])[:3]) + f" ARTICLE : {texte}", "fiche": it} for it, texte in zip(liste, plus)]
-    return sujets + [{"id": d["nom"], "faits": f'{d["titre"]}. {d["chapeau"]} ARTICLE : ' + lire_article((ROOT / "decryptages" / f'{d["nom"]}.html').read_text(encoding="utf-8")), "photo": d["image"], "credit": d["credit"]} for d in culture.decryptages(donnees) if d["domaine"] in ("Culture", "culture-divertissement")]
+    return sujets + [{"id": d["nom"], "faits": f'{d["titre"]}. {d["chapeau"]} ARTICLE : ' + lire_article((ROOT / "decryptages" / f'{d["nom"]}.html').read_text(encoding="utf-8"), 1800), "photo": d["image"], "credit": d["credit"]} for d in culture.decryptages(donnees) if d["domaine"] in ("Culture", "culture-divertissement")]
 
 
 def defaut(x: dict, jour: dt.date, pris: set) -> str:
