@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Le Reel du soir, « L'essentiel du jour » : quatre nouvelles en vidéo verticale de trente-huit secondes, dans le style du film du dimanche.
+"""Le Reel du soir, « L'essentiel du jour » : quatre nouvelles en vidéo verticale de quarante secondes, dans le style du film du dimanche.
 
 Les quatre nouvelles les plus importantes des deux derniers jours, choisies par DeepSeek (`CONSIGNE`) ; titres et textes sont ceux du site, jamais réécrits. Le montage et l'encodage sont ceux de film.py ;
 les musiques et leurs temps forts sont dans assets/social/films/decor.json (`musiques_reel`), une différente chaque soir.
@@ -122,20 +122,16 @@ def photos(cartes: list, items: dict, prises: set) -> list:
 STYLE = """.n{position:absolute;left:72px;right:72px;bottom:696px;text-shadow:0 2px 26px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:20px}.n .tag{display:flex;align-items:center;gap:30px;font-size:44px;font-weight:700;color:#f0b557}
 .tps{display:flex;align-items:center;gap:12px;font-weight:600;color:#fff}.tps svg{width:58px;height:58px;color:#fff}.n h3{font-size:104px;font-weight:800;font-stretch:78%;letter-spacing:-.01em;line-height:1;text-wrap:balance}.r{position:absolute;left:72px;right:72px;top:1306px;font-size:57px;font-weight:500;line-height:1.24;color:#ececec;text-wrap:pretty}
 .f{position:absolute;left:72px;right:72px;text-align:center;text-shadow:0 2px 30px rgba(0,0,0,.5)}.f small{display:block;font-size:54px;font-weight:600;color:#f0b557}.f b{display:block;font-size:170px;font-weight:800;font-stretch:78%;letter-spacing:-.01em;line-height:1.05}.f p{font-size:60px;font-weight:500}
-.f i{margin:0 auto 44px}.f .logo{display:block;font-size:130px}.f .adr{margin-top:22px}.g{position:absolute;left:0;right:0;top:0;text-align:center}.g .logo{font-size:164px}.g .pres{font-size:56px}.g .date{font-size:46px;font-weight:600;color:#f0b557}.nb{white-space:nowrap}"""
+.f i{margin:0 auto 44px}.f .logo{display:block;font-size:130px}.f .adr{margin-top:22px}.nb{white-space:nowrap}"""
 
-
-LETTRES = 30                       # « présente » : ses lettres s'écartent à peine, en autant d'images
 
 
 def ecrans(c: dict, cartes: list, items: dict) -> dict:
-    """Les textes, sur fond transparent : le générique, chaque nouvelle (domaine, titre, puis une phrase), et le mot du jour pour finir."""
+    """Les textes, sur fond transparent : chaque nouvelle (domaine, titre, puis une phrase), et le mot du jour pour finir."""
     monde = next(x for x in c["tuiles"] if x["nom"] == "Monde")
     mot = climat.METEO[g.rang_du_temps(monde["s"])][2]
-    textes = {"nom": f'<div class="g">{film.LOGO}</div>', "date": f'<div class="g"><span class="date">L’essentiel du {charte.e(c["jour"])}</span></div>',
-              "fin1": f'<div class="f" style="top:640px"><small>Le monde aujourd’hui</small><b>{mot}</b></div>', "fin2": f'<div class="f" style="top:930px"><p>{monde["g"]} sur 10</p></div>',
+    textes = {"fin1": f'<div class="f" style="top:640px"><small>Le monde aujourd’hui</small><b>{mot}</b></div>', "fin2": f'<div class="f" style="top:930px"><p>{monde["g"]} sur 10</p></div>',
               "fin3": f'<div class="f" style="top:1130px"><i></i>{film.LOGO}<div class="adr">lesscenarios.fr</div></div>'}
-    textes |= {f"pres{k}": f'<div class="g"><span class="pres" style="letter-spacing:{.28 + .12 * film.doux(k / (LETTRES - 1)):.4f}em;padding-left:{.28 + .12 * film.doux(k / (LETTRES - 1)):.4f}em">présente</span></div>' for k in range(LETTRES)}
     for n, (_, t) in enumerate(cartes):
         it = items[t["id"]]
         textes[f"n{n}"] = f'<div class="n"><p class="tag"><b>{charte.e(reseaux.a.nom_domaine(it))}</b></p><h3>{charte.titre(t["titre"])}</h3></div>'
@@ -170,22 +166,15 @@ def ombre(texte: int) -> np.ndarray:
     return cv2.merge([np.repeat((ligne * 255).astype(np.uint8)[:, None], film.L, 1)] * 3)
 
 
-def flouter(im: np.ndarray, force: float) -> np.ndarray:
-    """Un flou d'objectif ; un grand flou se calcule sur une image réduite, sans différence à l'œil."""
-    k = 4 if force > 10 else 2 if force > 5 else 1
-    petit = cv2.resize(im, None, fx=1 / k, fy=1 / k, interpolation=cv2.INTER_AREA) if k > 1 else im
-    return cv2.resize(cv2.GaussianBlur(petit, (0, 0), force / k + .01), im.shape[1::-1], interpolation=cv2.INTER_LINEAR)
-
-
 def musique_du(jour: dt.date) -> dict:
     """Une autre musique chaque soir : toute la liste, mélangée une fois pour toutes, passe avant que l'une revienne (propriétaire, 2 janvier 2027)."""
     return film.DECOR["musiques_reel"][jour.toordinal() % len(film.DECOR["musiques_reel"])]
 
 
 def monter(c: dict, cartes: list, items: dict, sortie: Path, musique: dict) -> list[float]:
-    """Comme un film (propriétaire, 1er janvier 2027 : « quelque chose de plus cinéma », revu par un monteur). Rien ne se déplace : « Scénario », « présente »
-    sur une image encore floue ; les bandes noires forment la fente, la mise au point se fait, le titre de la nouvelle la plus forte paraît avant trois secondes, à sa place
-    définitive ; les bandes noires s'ouvrent derrière lui quand l'orchestre part. Ensuite, des fondus brefs posés sur les temps forts."""
+    """Comme un film. Après la signature commune (film.encoder), la musique du soir et la photo de la nouvelle la plus forte sortent ensemble du noir, entre deux bandes ;
+    son titre paraît aussitôt, à sa place définitive ; les bandes noires s'ouvrent derrière lui quand l'orchestre part. Ensuite, des fondus brefs posés sur les temps forts.
+    Les temps sont comptés depuis le départ de la musique, sans la signature."""
     n, doux = len(cartes), film.doux
     elan, t_ = musique["ouverture"], [0, *musique["coupes"], musique["fin"]]          # le départ de l'orchestre, puis le début de chaque écran et la fin
     images = film.photographier(ecrans(c, cartes, items), sortie, STYLE)
@@ -199,18 +188,13 @@ def monter(c: dict, cartes: list, items: dict, sortie: Path, musique: dict) -> l
         k, _, y = film.placer(vues[0], foyers[0], .5, 0)
         crane, menton = (foyers[0][j] / 100 * vues[0].shape[0] * k - y for j in (2, 3))
         if crane - 24 < fente[0] or menton + 30 > fente[1]:
-            fente, s_ouvre = (0, film.PHOTO), (1.7, .7)
-    milieu = film.H // 2 - 40
-    for nom, y in [("nom", milieu - 130), ("date", milieu + 150)] + [(f"pres{k}", milieu + 50) for k in range(LETTRES)]:
-        haut, bas, *calque = images[nom]
-        images[nom] = (y, y + bas - haut, *calque)
-    moments = [("nom", -1, 2.3, .4), ("pres", .6, 2.3, .4), ("date", 1.1, 2.3, .4)]
+            fente, s_ouvre = (0, film.PHOTO), (0, .5)
+    moments = []
     for i in range(n):          # jamais deux textes l'un sur l'autre pendant un fondu
-        moments += [(f"n{i}", t_[i] + .3 if i else 2.5, t_[i + 1] - .5, .45), (f"r{i}", t_[i] + .7 if i else 3.4, t_[i + 1] - .5, .45)]
-    moments = [m for m in moments if m[0] in images or m[0] == "pres"] + [("fin1", t_[n] + .5, t_[-1] - .3, .6), ("fin2", t_[n] + 1.4, t_[-1] - .3, .6), ("fin3", t_[n] + 2.4, t_[-1] - .3, .6)]
+        moments += [(f"n{i}", t_[i] + .3 if i else .25, t_[i + 1] - .5, .45), (f"r{i}", t_[i] + .7 if i else 1.1, t_[i + 1] - .5, .45)]
+    moments = [m for m in moments if m[0] in images] + [("fin1", t_[n] + .5, t_[-1] - .3, .6), ("fin2", t_[n] + 1.4, t_[-1] - .3, .6), ("fin3", t_[n] + 2.4, t_[-1] - .3, .6)]
     plan = film.DECOR["fin"][0]
     decor = film.ouvrir(film.telecharger(plan["video"], sortie), plan, int((t_[-1] - t_[n] + 1) * film.FPS))
-    reflet = cv2.merge([np.repeat([[255 * (1 - doux(y / 300))] for y in range(film.H - film.PHOTO)], film.L, 1).astype(np.uint8)] * 3)          # le bas se perd dans le noir
     noir = np.zeros((film.H, film.L, 3), np.uint8)
     vue = [noir]
 
@@ -228,20 +212,13 @@ def monter(c: dict, cartes: list, items: dict, sortie: Path, musique: dict) -> l
         im[:film.PHOTO] = cv2.multiply(film.cadrer(vues[i], foyers[i], (t - t_[i] + .5) / (t_[i + 1] - t_[i] + 1), 0), lumiere(i, t), scale=1 / 255)
         if not i and t < elan + 1.2:
             o = doux((t - s_ouvre[0]) / s_ouvre[1])
-            net, serre = doux((t - 1.9) / 1.2), doux((t - 1.5) / 1.1)
-            if serre < 1:          # au tout début, la photo floue remplit l'écran ; puis les bandes noires viennent former la fente
-                im = cv2.copyMakeBorder(im[:film.PHOTO], 0, film.H - film.PHOTO, 0, 0, cv2.BORDER_REFLECT)
-                im[film.PHOTO:] = cv2.multiply(im[film.PHOTO:], reflet, scale=1 / 255)
-            if net < 1:
-                im = cv2.convertScaleAbs(flouter(im, 28 * (1 - net)), alpha=.45 + .55 * net)
-            im[:int(fente[0] * serre * (1 - o))] = 0
-            im[int(fente[1] + (film.H - fente[1]) * (1 - serre) + (film.PHOTO - fente[1]) * o):] = 0
+            im = cv2.convertScaleAbs(im, alpha=doux(t / .7))          # la photo sort du noir avec la musique, entre deux bandes noires
+            im[:int(fente[0] * (1 - o))] = im[int(fente[1] + (film.PHOTO - fente[1]) * o):] = 0
         return im
 
     video = film.encoder(musique, t_[-1], sortie / "reel.mp4", niveau=-17)
     for k in range(int(t_[-1] * film.FPS)):
         t = k / film.FPS
-        images["pres"] = images[f"pres{min(max(int((t - .6) / 1.5 * LETTRES), 0), LETTRES - 1)}"]
         i = min(sum(t >= x - .3 for x in t_[:-1]) - 1, n)
         im = plan_de(i, t)
         if i and t < t_[i] + .3:          # un fondu bref, centré sur le temps fort ; les deux photos continuent d'avancer
@@ -293,10 +270,10 @@ def main(sortie: Path) -> int:
         print(f"Reel : {souci}.")
         return 1
     # Planche de contrôle : chaque écran juste avant qu'il change.
-    vues = "+".join(f"eq(n\\,{round(t * film.FPS) - 15})" for t in temps)
+    vues = "+".join(f"eq(n\\,{round((film.SIGNATURE + t) * film.FPS) - 15})" for t in temps)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(sortie / "reel.mp4"), "-vf", f"select='{vues}',scale=360:-1,tile=3x2", "-frames:v", "1", str(sortie / "planche.jpg")], check=True)
     (sortie / "reel.json").write_text(json.dumps({"jour": jour.isoformat(), "texte": texte(c, cartes, items, musique), "nouvelles": [t["titre"] for _, t in cartes]}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"Reel : {len(cartes)} actualités, {temps[-1]} secondes.")
+    print(f"Reel : {len(cartes)} actualités, {film.SIGNATURE + temps[-1]:.1f} secondes.")
     return 0
 
 
