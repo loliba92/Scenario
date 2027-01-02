@@ -32,6 +32,11 @@ EVENEMENT = re.compile(r"séisme|tremblement|explosion|incendie|inondation|coul�
                        r"|\bmorts?\b|\btuée?s?\b|blessé|victime|\bfrapp|bombard|\battaqu|\bviol|décès|mortel|\bbombes?\b|pilonn|missile|\bdrones?\b|écras|abatt|accident|tempête|\bimages?\b|\bphotos?\b|dévoile", re.I)
 
 
+def motif(mot: str) -> str:
+    """« urgences » reconnaît aussi « Urgences : le Samu… » en tête de titre (2 janvier 2027) ; un nom propre garde sa majuscule (« Rome », pas « rome »)."""
+    return f"[{mot[0]}{mot[0].upper()}]{re.escape(mot[1:])}" if mot[:1].islower() else re.escape(mot)
+
+
 def sujet_de(titre: str, banque: dict, decor: bool = False) -> str | None:
     """`decor` : dernier recours, une vue du pays même pour un événement. Le sujet de la banque nommé dans le titre : une personne avant un lieu, un lieu avant un thème, puis le premier nommé. « sauf » écarte les homonymes."""
     titre = (titre or "").replace("’", "'").replace("\u00a0", " ")
@@ -41,7 +46,7 @@ def sujet_de(titre: str, banque: dict, decor: bool = False) -> str | None:
             continue
         if s.get("sauf") and re.search(s["sauf"], titre, re.I):
             continue
-        places = [m.start() for mot in s["mots"] for m in [re.search(rf"(?<!\w){re.escape(mot)}(?!\w)", titre)] if m]
+        places = [m.start() for mot in s["mots"] for m in [re.search(rf"(?<!\w){motif(mot)}(?!\w)", titre)] if m]
         # Un thème cité tard dans le titre n'est que le décor : une rue d'Ukraine ne dit rien de SpaceX ni de la prière du pape (25 décembre 2026).
         if places and (s["type"] != "theme" or min(places) <= len(titre) / 3):
             trouves.append((RANGS[s["type"]], min(places), nom))

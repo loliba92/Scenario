@@ -31,6 +31,11 @@ class BanqueTest(unittest.TestCase):
         self.assertEqual(b.sujet_de("L’Ukraine et ses alliés demandent une trêve plus longue", banque), "Ukraine")
         self.assertIsNone(b.sujet_de("SpaceX reconnaît avoir limité Starlink en Ukraine", banque))
 
+    def test_un_mot_commun_est_reconnu_en_tete_de_titre(self):
+        banque = {"Hôpital": {"type": "theme", "mots": ["urgences"], "photos": [1, 2, 3]}, "Italie": {"type": "lieu", "mots": ["Rome"], "photos": [1]}}
+        self.assertEqual(b.sujet_de("Urgences : le Samu appelle à une grève", banque), "Hôpital")
+        self.assertIsNone(b.sujet_de("Le fleuve rome ses digues", banque))
+
     def test_la_banque_du_depot_est_complete(self):
         banque = json.loads(b.BANQUE.read_text(encoding="utf-8"))
         for nom, s in banque.items():

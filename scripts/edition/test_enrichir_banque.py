@@ -156,6 +156,21 @@ class Enrichir(unittest.TestCase):
         with self.assertRaises(x.Sature):
             x.photos_de_theme(["Kyiv"], muet)
 
+    def test_la_recherche_part_de_ce_qui_manque(self):
+        banque = {"Cuba": {"type": "theme", "mots": ["Cuba"], "photos": [1, 2, 3]}}
+        nouvelles = [{"id": "a", "titre": "Prisons : 9 500 détenus dorment par terre", "note": 4}, {"id": "b", "titre": "Cuba se dit prêt à discuter", "note": 4},
+                     {"id": "c", "titre": "La tempête Eric prive la France de courant", "note": 5}, {"id": "d", "titre": "Une petite nouvelle", "note": 1}]
+        manquants = x.titres_sans_photo({"jours": {"2027-01-02": nouvelles}}, banque)
+        self.assertEqual(manquants, [nouvelles[0]["titre"]])                       # ni déjà servie, ni événement précis, ni mineure
+        propose = lambda _: {"themes": [{"nom": "Prison", "mots": ["prison", "prisons"], "recherches": ["prison corridor"]},      # noqa: E731
+                                        {"nom": "Tempêtes", "mots": ["tempête"], "recherches": ["storm"]},                        # la photo du journal est gardée
+                                        {"nom": "Cuba", "mots": ["cubain"], "recherches": ["Havana"]},                            # déjà prévu
+                                        {"nom": "Golf", "mots": ["golf"], "recherches": ["golf course"]}]}                        # ne sert aucun titre
+        nouveaux = x.proposer_themes(manquants, banque, {}, propose)
+        self.assertEqual(list(nouveaux), ["Prison"])
+        self.assertEqual(x.themes_a_servir(manquants, banque, nouveaux, {}), ["Prison"])
+        self.assertEqual(x.themes_a_servir(manquants, banque, nouveaux, {"thème Prison": "2999-01-01"}), [])      # cherché en vain : une semaine de pause
+
     def test_les_themes_du_depot_sont_bien_formes(self):
         for nom, t in x.b._lire(x.THEMES).items():
             self.assertTrue(t["mots"] and t["recherches"], nom)
