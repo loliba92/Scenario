@@ -1026,6 +1026,12 @@
     "facebook": "6b3941d885d68a419cf01bd8",
     "instagram": "6b3941d85491fab350e13fe5"
    }
+  },
+  "reseaux-2027-01-02-bangladesh-6-killed-in-gopalganj-clashes-home-minister-denie.jpg": {
+   "quand": "2027-01-02T20:30:00Z",
+   "reseaux": {
+    "threads": "6b394c4e5491fab350e69195"
+   }
   }
  },
  "erreurs": [],
@@ -1213,10 +1219,25 @@
    "lien": "https://www.threads.com/@scenarios.actu/post/Dhs6t07HLo-"
   },
   {
+   "quand": "2027-01-02T18:33:39.000Z",
+   "reseau": "facebook",
+   "titre": "L’essentiel du samedi 2 janvier",
+   "statut": "sent",
+   "lien": "https://www.facebook.com/reel/3766149643539994/"
+  },
+  {
+   "quand": "2027-01-02T18:33:39.000Z",
+   "reseau": "instagram",
+   "titre": "L’essentiel du samedi 2 janvier",
+   "statut": "sent",
+   "lien": "https://www.instagram.com/reel/DhtCMCeBU6B/"
+  },
+  {
    "quand": "2027-01-02T19:00:00.000Z",
    "reseau": "threads",
    "titre": "Attaqué, l'Iran riposte par des frappes contre sept pays",
-   "statut": "scheduled"
+   "statut": "sent",
+   "lien": "https://www.threads.com/@scenarios.actu/post/DhtFFFHCb-V"
   },
   {
    "quand": "2027-01-02T19:30:00.000Z",
@@ -1243,13 +1264,19 @@
    "statut": "scheduled"
   },
   {
+   "quand": "2027-01-02T20:30:00.000Z",
+   "reseau": "threads",
+   "titre": "Bangladesh : les tirs sur des manifestants font au moins 9 morts",
+   "statut": "scheduled"
+  },
+  {
    "quand": "2027-01-02T21:00:00.000Z",
    "reseau": "threads",
    "titre": "Le fabricant de pneus Michelin visé par une cyberattaque.",
    "statut": "scheduled"
   }
  ],
- "quota": 1766,
+ "quota": 1740,
  "republiees": [
   "reseaux-2026-12-29-etats-unis-trump-refuse-de-signer-les-contr-les-a-l-export-s.jpg",
   "reseaux-2026-12-29-etats-unis-trump-refuse-de-signer-les-contr-les-a-l-export-s.jpg#2026-12-29-11h15"
