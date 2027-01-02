@@ -999,19 +999,19 @@
   "2026-12-31": {
    "score": 39,
    "etiquette": "Inquiétant",
-   "nb": 62,
+   "nb": 61,
    "cote": "off",
    "facteurs": [
     {
-     "id": "en-turquie-la-chute-d-un-autocar-de-tourisme-dans-un-ravin-f",
-     "titre": "Turquie : un autocar chute dans un ravin, 23 morts",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 4
-    },
-    {
      "id": "frappes-americaines-a-cuba-ce-que-revelent-les-images-prises",
      "titre": "Frappes américaines : le président cubain refuse de se rendre",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 5
+    },
+    {
+     "id": "en-turquie-la-chute-d-un-autocar-de-tourisme-dans-un-ravin-f",
+     "titre": "Turquie : un autocar chute dans un ravin, 23 morts",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 4
@@ -1026,8 +1026,8 @@
    ],
    "cotes": {
     "off": [
-     "Turquie : un autocar chute dans un ravin, 23 morts",
      "Frappes américaines : le président cubain refuse de se rendre",
+     "Turquie : un autocar chute dans un ravin, 23 morts",
      "Soudan : un cameraman d'Al Jazeera tué dans l'attaque d'un hôtel"
     ],
     "on": [
@@ -1037,11 +1037,11 @@
     ]
    },
    "sur": 10,
-   "inquietent": 36,
+   "inquietent": 35,
    "rassurent": 11,
    "temps": [
     6,
-    30,
+    29,
     15,
     11,
     0
@@ -1101,28 +1101,28 @@
    "variation": -1
   },
   "2027-01-02": {
-   "score": 24,
+   "score": 22,
    "etiquette": "Inquiétant",
-   "nb": 57,
+   "nb": 61,
    "cote": "off",
    "facteurs": [
     {
      "id": "trump-annonce-que-la-guerre-se-poursuivra-jusqu-a-la-destruc",
-     "titre": "Frappes en Iran : au moins 161 morts selon un responsable médical",
+     "titre": "Trump veut détruire « la machine de guerre iranienne »",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 4
     },
     {
      "id": "us-and-israel-launch-strikes-against-iran-as-war-resumes-acr",
      "titre": "L'armée américaine dit avoir largué sa bombe la plus puissante en Iran",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 4
     },
     {
-     "id": "un-peacekeepers-begin-withdrawal-from-lebanon-amid-security-",
-     "titre": "Les Casques bleus commencent leur retrait du Liban",
+     "id": "en-2026-tesla-et-les-marques-chinoises-ont-profite-de-la-bas",
+     "titre": "Après des années de recul, les ventes de voitures neuves remontent",
      "sens": "on",
      "facteur": "avis du modèle",
      "part": 1
@@ -1130,27 +1130,27 @@
    ],
    "cotes": {
     "off": [
-     "Frappes en Iran : au moins 161 morts selon un responsable médical",
+     "Trump veut détruire « la machine de guerre iranienne »",
      "L'armée américaine dit avoir largué sa bombe la plus puissante en Iran",
      "Les États-Unis et Israël frappent massivement l'Iran"
     ],
     "on": [
-     "Les Casques bleus commencent leur retrait du Liban",
      "Après des années de recul, les ventes de voitures neuves remontent",
-     "Le trafic du RER B reprend samedi au sud de Paris"
+     "Tesla vend 1,83 million de voitures et bat son record",
+     "Lula réélu président du Brésil pour un nouveau mandat"
     ]
    },
    "sur": 10,
-   "inquietent": 43,
+   "inquietent": 46,
    "rassurent": 5,
    "temps": [
-    16,
-    27,
-    9,
+    24,
+    22,
+    10,
     5,
     0
    ],
-   "variation": -14
+   "variation": -16
   }
  }
 }
