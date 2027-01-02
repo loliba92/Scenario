@@ -41,6 +41,7 @@ import cartes_scenario  # noqa: E402
 import decryptage_publication  # noqa: E402
 import question_accueil  # noqa: E402
 import actualite_diffusion as diff  # noqa: E402
+import pepite  # noqa: E402
 import themes  # noqa: E402
 import une  # noqa: E402
 
@@ -1061,6 +1062,7 @@ def main(donnees: dict | None = None, generer=None, creneau_force: str | None = 
     creneau = creneau_force or creneau_de(quand)
     carrousel = ajouter_carrousel(etat, quand, creneau)         # avant les actualités : il prend une des places du soir
     ajouter_meteo(etat, quand, creneau)                        # idem
+    pepite.ajouter(donnees, etat, quand, creneau, generer)          # avant les actualités : elle prend une de leurs places
     images = generer_images(donnees, generer, etat, creneau) if creneau else []
     etat = mettre_a_jour_etat(etat, images, quand, creneau)
     try:

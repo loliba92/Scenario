@@ -98,6 +98,10 @@ Toute modification visuelle se vérifie à l'écran avant de la livrer, pas seul
 - Une nouvelle envoyée sur les réseaux aujourd'hui reste visible dans L'actualité toute la journée, sans rien ouvrir.
 - Si le choix est mauvais : corriger `une.CONSIGNE`, jamais ajouter un tri ou un seuil ailleurs.
 
+## La pépite (2 janvier 2027, « des informations croustillantes »)
+- Le détail étonnant caché dans les articles de la une, publié à part sur **Threads seul**, avec l'étiquette « La pépite » (`scripts/edition/pepite.py`) : au plus une à midi et une le soir, **à la place** d'une nouvelle.
+- Preuve recopiée de l'article, chiffres vérifiés par le programme, relecture par un second modèle ; jamais sur des morts ou des victimes ; une accusation garde son auteur. Au moindre doute, rien. Ne jamais retirer un de ces contrôles.
+
 ## Nouvelles sur les réseaux : une seule règle (29 décembre 2026)
 - **Combien par jour** (1er janvier 2027) : Facebook et Instagram reçoivent quatre publications (scénario 9 h, décryptage ou nouvelle vers 11 h, décryptage ou nouvelle à 17 h 30, Reel 19 h 30), dont une nouvelle sur deux parle de la France (`envoi_buffer.vitrine`) ; les autres nouvelles y passent en stories. Threads en reçoit quinze (sa décision, 2 janvier 2027 ; dix la veille), dont douze nouvelles (`reseaux.NB_PAR_CRENEAU`), toutes prises dans la une ; jamais plus de deux par jour sur la même affaire.
 - « La nouvelle apprend-elle un fait nouveau par rapport à ce que nous avons déjà publié ? » DeepSeek lit les textes et répond (`reseaux.candidates`, `CONSIGNE_NOUVEAU`). Ne plus empiler d'exceptions ni de comparaisons de mots : si le choix est mauvais, corriger cette consigne. Les mots ne servent que de secours, quand le modèle ne répond pas.
