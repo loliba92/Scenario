@@ -175,7 +175,7 @@ LEXIQUE (termes à expliquer en mots simples à leur première mention, voir PÉ
 {lexique}
 
 ARTICLE
-{gp.texte_source(ed)}{suite}
+{sans_probabilite(gp.texte_source(ed)) if ed.get("reponse") else gp.texte_source(ed)}{suite}
 
 SÉPARATEURS : entre les grandes parties (1 | 2 | 3 | 4 | 5 | 6 ci-dessus), écris une ligne qui contient uniquement trois tirets (---). Un jingle musical y sera placé. Pas d'autre séparateur ; à l'intérieur d'une partie, les paragraphes sont séparés par une ligne vide.
 
@@ -330,6 +330,24 @@ def controle_probabilites(texte: str, probas: list[int]) -> list[str]:
     return problemes
 
 
+AVEC_PROBABILITE = re.compile(r"\b([Aa])vec (?:\w+ ){0,5}?(?:\d+\s*% de (?:probabilité|chances?)|chances? sur \w+)(?: \w+)? (qu[e'’])\s*([^,.;]+),")
+
+
+def sans_probabilite(texte: str) -> str:
+    """« Avec 80 % de probabilité que les combats se poursuivent, » devient « Si les combats se poursuivent, » : la même idée, sans redire le chiffre."""
+    def si(m):
+        mot = "Si" if m[1] == "A" else "si"
+        return f"S'{m[3]}," if mot == "Si" and re.match(r"ils?\b", m[3]) else f"s'{m[3]}," if re.match(r"ils?\b", m[3]) else f"{mot} {m[3]},"
+    return AVEC_PROBABILITE.sub(si, texte)
+
+
+def probabilites_redites(texte: str) -> list[str]:
+    """Les phrases qui redisent une probabilité après le paragraphe du troisième scénario."""
+    debut = texte.lower().rfind("troisième scénario")
+    suite = re.split(r"\n\s*\n", texte[debut:])[1:] if debut >= 0 else []                 # les paragraphes d'après
+    return [ph.strip() for para in suite for ph in re.split(r"(?<=[.!?])\s+", para) if re.search(r"chances?\s+sur\s+\w+", ph, re.I)]
+
+
 def controle_reponse(texte: str, reponse: dict | None, question: str = "") -> list[str]:
     """L'épisode donne la même réponse que l'édition (25 décembre 2026)."""
     if not reponse:
@@ -341,10 +359,8 @@ def controle_reponse(texte: str, reponse: dict | None, question: str = "") -> li
         dites = [mots(q) for q in re.findall(r"[^.?!]+\?", bas[:bas.index("notre réponse")])]
         if not any(len(mots(question) & d) >= 0.6 * len(mots(question)) for d in dites):
             return [f"avant « Notre réponse », pose la question du jour en entier : « {question} »"]
-    apres = re.split(r"troisième scénario", texte.lower())[-1]                 # les paragraphes, donc avant de réunir les lignes
-    suite = " ".join(re.split(r"\n\s*\n", apres)[1:]) if "troisième scénario" in bas else ""
-    if re.search(r"chances?\s+sur\s+\w+", suite):
-        return ["après les trois scénarios, ne redis plus aucune probabilité (« une chance sur… »)"]
+    if redites := probabilites_redites(texte):
+        return ["après les trois scénarios, ne redis plus aucune probabilité : réécris sans « chance sur », en gardant l'idée, " + " ; ".join(f"« {ph} »" for ph in redites)]
     if re.search(r"réponse est (?:plutôt |assez )?(?:positive|négative)", bas):
         return ["ne dis pas que notre réponse est « positive » ou « négative » : c'est oui ou non"]
     return [] if "notre réponse" in bas and attendu in bas else [f"juste après la question du jour, dis la réponse de l'édition : « Notre réponse : {attendu}. »"]
@@ -538,9 +554,14 @@ def generer(ed: dict, modele: str, cle: str, essais: int = 4) -> str:
         refuses += [x for x in [*termes_hors_article(texte, source), *nombres_hors_article(texte, source)] if x not in refuses]
         if remarques and dernier:
             nettoye = retirer_phrases_inventees(texte, source)
+            if ed.get("reponse") and probabilites_redites(nettoye):      # 2 janvier 2027 : huit essais refusés pour la même phrase, aucun épisode
+                debut, fin = nettoye[:(k := nettoye.lower().rfind("troisième scénario"))], sans_probabilite(nettoye[k:])
+                for ph in probabilites_redites(fin):
+                    fin = fin.replace(ph, "", 1)
+                nettoye = debut + re.sub(r"(?m)^ +| +$", "", re.sub(r" {2,}", " ", fin))
             if nettoye != texte:
                 reste = verifier(nettoye, source, dernier_essai=True, probas=probas)
-                print(f"  dernier recours : phrases à contenu inventé retirées ({len(texte.split())} → {len(nettoye.split())} mots), "
+                print(f"  dernier recours : phrases refusées retirées ({len(texte.split())} → {len(nettoye.split())} mots), "
                       f"{'conforme' if not reste else '; '.join(reste)}", flush=True)
                 if not reste and not controle_reponse(nettoye, ed.get("reponse"), ed.get("question") or ""):
                     texte, remarques = nettoye, []
