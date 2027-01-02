@@ -301,5 +301,17 @@ class EnvoiTest(unittest.TestCase):
             self.assertIn("Photos\u00a0: Le Monde", avec.split("\n")[-1])        # le crédit ferme le texte
 
 
+class QuestionAuxLecteurs(unittest.TestCase):
+    def test_threads_demande_un_pronostic(self):
+        """La phrase vient de reseaux.texte_edition : si elle y change, ce test le dit."""
+        import reseaux
+        contenu = {"question_text": "Oui ?", "reponse": {"mot": "non", "pct": 80, "raison": "Car."}}
+        with mock.patch.object(reseaux, "contenu_edition", return_value=contenu):
+            texte = reseaux.texte_edition({"jour": "2027-01-02", "question": "Q"})
+        e = {"titre": "T", "lien": "https://lesscenarios.fr/archives/x.html", "categorie": b.EDITION, "texte": texte}
+        self.assertIn("oui ou non\u00a0? Donnez votre pronostic", b.message(e, "threads"))
+        self.assertIn("que répondez-vous", b.message(e, "facebook"))
+
+
 if __name__ == "__main__":
     unittest.main()

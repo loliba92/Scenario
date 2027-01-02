@@ -108,6 +108,8 @@ def message(e: dict, reseau: str, credit: str = "", suite: str = "", carrousel: 
         fin += "\n\n" + couper(f"Photos\u00a0: {credit}", 160 if reseau == "threads" else 600)
     # La météo du soir ouvre sur ses nouvelles : son titre est déjà dans le texte, on ne l'écrit pas deux fois.
     corps = fr(e["texte"] if f"\n{e['titre']}\u00a0:" in f"\n{e['texte']}" else f"{e['titre']}\n\n{e['texte']}".strip())
+    if reseau == "threads" and e["categorie"] == EDITION:          # une réponse en un mot, à donner sur place (accord du propriétaire, 2 janvier 2027)
+        corps = re.sub(r"Et vous, que répondez-vous\s\?", "Et vous, oui ou non\u00a0? Donnez votre pronostic en commentaire.", corps)
     if suite and reseau != "threads":
         corps += "\n\n" + fr(suite)
     if e["categorie"] == EDITION and len(corps) + len(fin) + 2 > LIMITES[reseau]:        # Threads : les trois suites se lisent sur les images
