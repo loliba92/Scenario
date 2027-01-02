@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "a3a0e8d71b86ef1703f595783286c5a6cdb836bbe13e86f86cec2db98f303b67"
+    "md_sha256": "e8e064d3e9adac7ea7e41bf5c16d0747e15296c56e76cf000a1e4f1ed44fc4e4"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,111 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-israel-bombarde-gaza-le-1er-janvier-2027-la",
+          "titre": "Israël bombarde Gaza le 1er janvier 2027 : la trêve de 2025 peut-elle survivre à cette escalade ?",
+          "question": "Les frappes israéliennes du 1er janvier 2027 à Gaza, qui ont fait 18 morts, vont-elles conduire à une reprise de la guerre généralisée d'ici fin 2027 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 1er janvier 2027, l'armée israélienne a mené des frappes et des tirs dans la bande de Gaza, tuant au moins 18 personnes dont deux enfants de 4 et 15 ans. L'armée a déclaré avoir 'éliminé plus de cinq terroristes'. Depuis la trêve d'octobre 2025, plus de 1 800 Gazaouis ont été tués. Ces frappes sont les pires depuis l'arrivée au pouvoir du Premier ministre Gadi Eisenkot.",
+          "rationnel": "La question : Les frappes israéliennes du 1er janvier 2027 à Gaza, qui ont fait 18 morts, vont-elles conduire à une reprise de la guerre généralisée d'ici fin 2027 ? L'issue est ouverte car ces frappes, les plus meurtrières depuis la trêve d'octobre 2025, surviennent dans un contexte de tensions régionales (frappes sur l'Iran) et de nouveau gouvernement israélien. La réaction du Hamas, la position d'Eisenkot et la pression internationale détermineront si la trêve tient ou si le conflit reprend. Pour un lecteur français, l'enjeu est une possible escalade au Proche-Orient affectant la sécurité et l'immigration.",
+          "angle": null,
+          "a_verifier": "Confirmer le bilan exact des victimes et les circonstances des frappes. Vérifier la réaction officielle du Hamas et d'Israël.",
+          "mots_cles": [
+            "frappes Gaza 1er janvier 2027",
+            "18 morts Gaza enfants",
+            "trêve octobre 2025 Gaza",
+            "Gadi Eisenkot Gaza",
+            "victimes Gaza 1800"
+          ],
+          "scenarios": {
+            "favorable": "Le Hamas ne riposte pas et les deux parties respectent la trêve, avec une médiation internationale aboutissant à une accalmie durable d'ici mi-2027.",
+            "stable": "Les violences restent sporadiques, avec des échanges de tirs limités, sans reprise de la guerre généralisée, jusqu'à fin 2027.",
+            "degrade": "Le Hamas riposte massivement, entraînant une nouvelle guerre israélo-palestinienne à grande échelle d'ici fin 2027."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "RTS (Suisse) — Au moins 18 morts, dont deux enfants, dans des frappes israéliennes dans la bande de Gaza",
+              "url": "https://www.rts.ch/info/monde/2027/article/gaza-18-morts-dont-2-enfants-dans-des-frappes-israeliennes-29463978.html?rts_source=rss_t"
+            },
+            {
+              "titre": "France Info — A Gaza, des frappes israéliennes font au moins 15 morts, dont deux enfants",
+              "url": "https://www.franceinfo.fr/monde/proche-orient/israel-palestine/a-gaza-des-frappes-israeliennes-font-15-morts-dont-deux-enfants_8352491.html#xtor=RSS-3-%5Bmonde%5D"
+            },
+            {
+              "titre": "Le Monde — A Gaza, au moins 18 morts, dont deux enfants de 4 et 15 ans, à la suite de bombardements et de tirs israéliens",
+              "url": "https://www.lemonde.fr/international/article/2027/01/01/a-gaza-13-morts-dont-deux-enfants-de-4-et-15-ans-a-la-suite-de-bombardements-et-de-tirs-israeliens_6827287_3210.html"
+            },
+            {
+              "titre": "Libération — Gaza : 18 morts dont deux enfants dans les pires frappes israéliennes depuis l’arrivée au pouvoir d’Eisenkot",
+              "url": "https://www.liberation.fr/international/moyen-orient/gaza-13-morts-dont-deux-enfants-dans-des-frappes-israeliennes-20270101_KRAQQJMUXVFRPPNBBT5SZXA6IM/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2027-01-02 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 14 média(s) : BBC, Deutsche Welle, Euronews, France 24, France Info, Hindustan Times, Kyiv Independent, Le Monde. Pays : CA, CH, DE, EU, FR, GB, IN, UA, US. Registre de veille : geopolitique. Score de priorité 73/100 (rang 25). Titre d'origine : « Au moins 18 morts, dont deux enfants, dans des frappes israéliennes dans la bande de Gaza ». Articles de départ : https://www.rts.ch/info/monde/2027/article/gaza-18-morts-dont-2-enfants-dans-des-frappes-israeliennes-29463978.html?rts_source=rss_t | https://www.franceinfo.fr/monde/proche-orient/israel-palestine/a-gaza-des-frappes-israeliennes-font-15-morts-dont-deux-enfants_8352491.html#xtor=RSS-3-%5Bmonde%5D | https://www.lemonde.fr/international/article/2027/01/01/a-gaza-13-morts-dont-deux-enfants-de-4-et-15-ans-a-la-suite-de-bombardements-et-de-tirs-israeliens_6827287_3210.html | https://www.liberation.fr/international/moyen-orient/gaza-13-morts-dont-deux-enfants-dans-des-frappes-israeliennes-20270101_KRAQQJMUXVFRPPNBBT5SZXA6IM/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2027-01-02",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-la-finlande-va-t-elle-renforcer-sa-defense",
+          "titre": "La Finlande va-t-elle renforcer sa défense aérienne après l'incursion d'un missile russe ?",
+          "question": "La Finlande va-t-elle adopter des mesures de défense aérienne supplémentaires d'ici fin 2027 pour contrer les menaces russes, après l'incursion d'un missile de croisière russe le 23 décembre 2026 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 23 décembre 2026, un missile de croisière russe a violé l'espace aérien finlandais et a été abattu. La Finlande partage plus de 1 300 kilomètres de frontière avec la Russie. Le président russe Vladimir Poutine a présenté ses excuses à son homologue finlandais Alexander Stubb, tout en démentant l'origine russe d'un drone écrasé en Pologne. Le gouvernement finlandais a annoncé l'achat d'un système de défense aérienne pour 'contrer toutes les menaces aériennes'.",
+          "rationnel": "La question : La Finlande va-t-elle adopter des mesures de défense aérienne supplémentaires d'ici fin 2027 pour contrer les menaces russes, après l'incursion d'un missile de croisière russe le 23 décembre 2026 ? L'issue est ouverte car le gouvernement finlandais a annoncé l'achat d'un système de défense aérienne, mais l'ampleur et le calendrier des mesures restent à définir, entre un renforcement modéré (scénario stable), une escalade avec des investissements massifs (favorable) ou un statu quo malgré les tensions (dégradé). L'enjeu pour un lecteur français est la sécurité de la frontière orientale de l'OTAN et les implications pour la défense européenne.",
+          "angle": null,
+          "a_verifier": "Montant exact de l'achat annoncé, calendrier de livraison, réaction officielle de la Russie, position des autres pays nordiques.",
+          "mots_cles": [
+            "Finlande",
+            "missile russe",
+            "défense aérienne",
+            "Poutine",
+            "Stubb",
+            "OTAN",
+            "espace aérien",
+            "incursion"
+          ],
+          "scenarios": {
+            "favorable": "La Finlande investit massivement dans la défense aérienne, avec un budget supplémentaire de plusieurs milliards d'euros d'ici fin 2027, et renforce sa coopération avec l'OTAN. Les tensions avec la Russie diminuent grâce à une dissuasion crédible.",
+            "stable": "La Finlande achète un système de défense aérienne modeste, sans changement majeur dans son budget ou sa posture. Les incursions russes restent rares et la situation reste sous contrôle.",
+            "degrade": "La Finlande ne renforce pas significativement sa défense aérienne, et de nouvelles incursions russes se produisent, augmentant les tensions avec l'OTAN et risquant une escalade militaire."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Libération — Après l’incursion d’un missile russe, la Finlande veut «contrer toutes les menaces aériennes»",
+              "url": "https://www.liberation.fr/international/europe/apres-lincursion-dun-missile-russe-la-finlande-veut-contrer-toutes-les-menaces-aeriennes-20261230_RZZ4FU2K4ZHRPC5K5F3KL7BAYU/"
+            },
+            {
+              "titre": "Le Monde — Pourquoi Vladimir Poutine ménage la Finlande après un tir de missile dans l’espace aérien du pays",
+              "url": "https://www.lemonde.fr/international/article/2026/12/31/pourquoi-vladimir-poutine-menage-la-finlande-apres-le-tir-de-missile-dans-son-espace-aerien_6827013_3210.html"
+            },
+            {
+              "titre": "Google News — Pourquoi Vladimir Poutine ménage la Finlande après un tir de missile dans l’espace aérien du pays",
+              "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPc0NHdTQyYWtvMkszNEJtUHJOQk0yYXAyQVA3VEY5V0xieUJKSTM5VUdtU19RSFJLYUN2TXJ0WE5QeW5SdTJXdTMxM2dUQnhLU1dnX29IcDE0aTBuY0lsYmJ4UFlJSXJiRTBhMjhTRTdVYkVMdFdPTG1jaEl6R3V4eTJWWFVXeExzTFZadUpsODlYNXpNMjMwYmVoTzNfbjRoY3c4S1FweGVSdWZQWG15U1ZUQmNOMW1Wai16WGtIajl4WlVrZlRkVlhkNnFxT3JEWm5LZzZGSTdoN014NFhoV19HZXZrYXZkajNlNHdXZlFuZmYzcFdlOA?oc=5"
+            },
+            {
+              "titre": "L'Express — Drones, missile russe : la Finlande renforce la surveillance de son espace aérien",
+              "url": "https://www.lexpress.fr/monde/europe/drones-missile-russe-la-finlande-renforce-la-surveillance-de-son-espace-aerien-NDL6OFWOD5DWPFTQKTCOANK7PQ/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2027-01-02 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 14 média(s) : BBC, Euractiv, Japan Times, Kyiv Independent, L'Express, Le Monde, Libération, RTE. Pays : CA, EU, FR, GB, HK, IE, JP, SG, UA. Registre de veille : geopolitique. Score de priorité 100/100 (rang 1). Titre d'origine : « Après l’incursion d’un missile russe, la Finlande veut «contrer toutes les menaces aériennes» ». Articles de départ : https://www.liberation.fr/international/europe/apres-lincursion-dun-missile-russe-la-finlande-veut-contrer-toutes-les-menaces-aeriennes-20261230_RZZ4FU2K4ZHRPC5K5F3KL7BAYU/ | https://www.lemonde.fr/international/article/2026/12/31/pourquoi-vladimir-poutine-menage-la-finlande-apres-le-tir-de-missile-dans-son-espace-aerien_6827013_3210.html | https://news.google.com/rss/articles/CBMi-AFBVV95cUxPc0NHdTQyYWtvMkszNEJtUHJOQk0yYXAyQVA3VEY5V0xieUJKSTM5VUdtU19RSFJLYUN2TXJ0WE5QeW5SdTJXdTMxM2dUQnhLU1dnX29IcDE0aTBuY0lsYmJ4UFlJSXJiRTBhMjhTRTdVYkVMdFdPTG1jaEl6R3V4eTJWWFVXeExzTFZadUpsODlYNXpNMjMwYmVoTzNfbjRoY3c4S1FweGVSdWZQWG15U1ZUQmNOMW1Wai16WGtIajl4WlVrZlRkVlhkNnFxT3JEWm5LZzZGSTdoN014NFhoV19HZXZrYXZkajNlNHdXZlFuZmYzcFdlOA?oc=5 | https://www.lexpress.fr/monde/europe/drones-missile-russe-la-finlande-renforce-la-surveillance-de-son-espace-aerien-NDL6OFWOD5DWPFTQKTCOANK7PQ/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2027-01-02",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",

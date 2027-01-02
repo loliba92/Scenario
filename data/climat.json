@@ -1049,24 +1049,24 @@
    "variation": 2
   },
   "2027-01-01": {
-   "score": 41,
+   "score": 38,
    "etiquette": "Inquiétant",
-   "nb": 62,
+   "nb": 61,
    "cote": "off",
    "facteurs": [
     {
-     "id": "plus-de-vingt-personnes-blessees-dont-six-grievement-dans-un",
-     "titre": "Oise : l'explosion d'un feu de Nouvel An fait plus de vingt blessés",
+     "id": "trains-supprimes-des-vents-jusqu-a-130-km-h-56-departements-",
+     "titre": "La tempête Eric fait cinq blessés, dont deux graves",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 3
+     "part": 7
     },
     {
-     "id": "23-soldiers-killed-45-terrorists-neutralised-in-security-ope",
-     "titre": "Pakistan : 23 soldats et 45 combattants tués selon l'armée",
+     "id": "incendie-de-crans-montana-vous-avez-droit-a-la-justice-assur",
+     "titre": "Un an après l'incendie de Crans-Montana, le président suisse promet justice",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 1
+     "part": 6
     },
     {
      "id": "world-welcomes-2027-with-fireworks-and-hopes-for-peace",
@@ -1078,9 +1078,9 @@
    ],
    "cotes": {
     "off": [
-     "Oise : l'explosion d'un feu de Nouvel An fait plus de vingt blessés",
-     "Pakistan : 23 soldats et 45 combattants tués selon l'armée",
-     "Des Cubains bloqués à l'étranger retrouvent La Havane après les frappes"
+     "La tempête Eric fait cinq blessés, dont deux graves",
+     "Un an après l'incendie de Crans-Montana, le président suisse promet justice",
+     "Oise : l'explosion d'un feu de Nouvel An fait plus de vingt blessés"
     ],
     "on": [
      "Le monde accueille 2027 avec des feux d'artifice et espoirs de paix",
@@ -1090,32 +1090,32 @@
    },
    "sur": 10,
    "inquietent": 27,
-   "rassurent": 8,
+   "rassurent": 7,
    "temps": [
-    4,
-    23,
+    6,
+    21,
     27,
-    8,
+    7,
     0
    ],
-   "variation": 4
+   "variation": 1
   },
   "2027-01-02": {
-   "score": 32,
+   "score": 30,
    "etiquette": "Inquiétant",
-   "nb": 59,
+   "nb": 61,
    "cote": "off",
    "facteurs": [
     {
      "id": "iran-warns-us-and-israel-of-heavy-consequences-after-joint-s",
-     "titre": "Les États-Unis et Israël relancent les grandes frappes contre l'Iran",
+     "titre": "Frappes sur l'Iran : le guide suprême a peut-être été tué, dit Trump",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 5
     },
     {
      "id": "gaza-au-moins-18-morts-dont-quatre-enfants-dans-des-frappes-",
-     "titre": "Gaza : au moins 18 morts, dont quatre enfants, dans des frappes israéliennes",
+     "titre": "Gaza : des frappes israéliennes font au moins 18 morts, dont deux enfants",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 5
@@ -1130,27 +1130,27 @@
    ],
    "cotes": {
     "off": [
-     "Les États-Unis et Israël relancent les grandes frappes contre l'Iran",
-     "Gaza : au moins 18 morts, dont quatre enfants, dans des frappes israéliennes",
+     "Frappes sur l'Iran : le guide suprême a peut-être été tué, dit Trump",
+     "Gaza : des frappes israéliennes font au moins 18 morts, dont deux enfants",
      "Frappes sur Cuba : Taïwan craint que la Chine s'en serve contre elle"
     ],
     "on": [
      "Londres interdit le tabac à vie aux personnes nées dès 2009",
      "L'Union européenne interdit le gaz liquéfié venu de Russie",
-     "Nouvelles règles bancaires : compensation en cas de fraude"
+     "Après des années de recul, les ventes de voitures neuves remontent"
     ]
    },
    "sur": 10,
-   "inquietent": 29,
-   "rassurent": 8,
+   "inquietent": 31,
+   "rassurent": 9,
    "temps": [
-    7,
-    22,
-    22,
-    8,
+    10,
+    21,
+    21,
+    9,
     0
    ],
-   "variation": -9
+   "variation": -8
   }
  }
 }
