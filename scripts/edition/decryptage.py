@@ -553,7 +553,8 @@ RIGUEUR
 - Une déclaration n'est pas une vérité établie : garde son auteur, tel qu'il figure dans le fait, et n'en ajoute aucun.
 - Pas de scénarios, de prévisions ni d'avis. Utilise tous les faits qui apprennent quelque chose, sans te répéter.
 - Écris les nombres en chiffres, tels qu'ils figurent dans les faits, avec leur unité. Espace avant « : ».
-- 500 à 750 mots, tant que les faits apportent du neuf ; plus court plutôt que du remplissage. Lexique de 3 à 5 termes employés dans l'article, définitions d'une phrase, sans chiffres.
+- 500 à 750 mots, tant que les faits apportent du neuf ; plus court plutôt que du remplissage. Lexique de 3 à 5 termes employés dans l'article, définitions d'une phrase, sans chiffres,
+  qui donnent le sens du mot dans CETTE histoire : le fentanyl que l'on accuse un pays de vouloir répandre est d'abord une drogue mortelle, pas « un produit médical ».
 
 """ + pedagogie.REGLE
 
