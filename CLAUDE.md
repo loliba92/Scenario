@@ -99,7 +99,7 @@ Toute modification visuelle se vérifie à l'écran avant de la livrer, pas seul
 - Si le choix est mauvais : corriger `une.CONSIGNE`, jamais ajouter un tri ou un seuil ailleurs.
 
 ## La pépite (2 janvier 2027, « des informations croustillantes »)
-- Le détail étonnant caché dans les articles de la une, publié à part sur **Threads seul**, avec l'étiquette « La pépite » (`scripts/edition/pepite.py`) : au plus une à midi et une le soir, **à la place** d'une nouvelle.
+- Le détail étonnant caché dans les articles de la une, publié à part sur **Threads**, avec l'étiquette « La pépite » (`scripts/edition/pepite.py`) : au plus une à midi et une le soir, **à la place** d'une nouvelle. Celle de midi va aussi sur **Instagram et Facebook**, à la place de la nouvelle de 17 h 30 (`envoi_buffer.vitrine`) ; un second décryptage garde la priorité.
 - Preuve recopiée de l'article, chiffres vérifiés par le programme, relecture par un second modèle ; jamais sur des morts ou des victimes ; une accusation garde son auteur. Au moindre doute, rien. Ne jamais retirer un de ces contrôles.
 
 ## Nouvelles sur les réseaux : une seule règle (29 décembre 2026)

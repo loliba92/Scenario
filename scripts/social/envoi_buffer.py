@@ -319,7 +319,8 @@ def rang_une(fiche: dict) -> int:
 
 
 def vitrine(envois: dict, liste: list[dict], fiches: dict, maintenant: dt.datetime) -> list[dict]:
-    """Les actualités du jour pour Instagram et Facebook : à chaque heure de VITRINE, la plus importante de celles déjà envoyées à Threads.
+    """Les actualités du jour pour Instagram et Facebook : à chaque heure de VITRINE, la plus importante de celles déjà envoyées à Threads ;
+    à la dernière, la pépite de midi passe devant, s'il y en a une (propriétaire, 2 janvier 2027).
     Jamais deux fois la même, jamais deux sur le même sujet, jamais celui du scénario. La
     première est la mieux placée dans la une ; si elle est étrangère, la seconde est française dès que possible."""
     from reseaux import meme_affaire
@@ -345,7 +346,9 @@ def vitrine(envois: dict, liste: list[dict], fiches: dict, maintenant: dt.dateti
                       and not any(meme_affaire(e["titre"], t) for t in scenario)]
             france = not any(fiche_de(p).get("france") for p in prises)          # une nouvelle sur deux, au moins, parle de la vie en France
             tard = (h, m) == VITRINE[-1]
-            e = min(libres, key=lambda e: (not (tard and france and fiche_de(e).get("france")), rang_une(fiche_de(e))), default=None)
+            pepite = next((e for e in liste if tard and str(fiche_de(e).get("id", "")).startswith("pepite-") and fiche_de(e).get("creneau") == "midi"
+                           and e["quand"].astimezone(PARIS).date() == local.date()), None)
+            e = pepite or min(libres, key=lambda e: (not (tard and france and fiche_de(e).get("france")), rang_une(fiche_de(e))), default=None)
         else:
             continue
         if e:

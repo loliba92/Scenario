@@ -1,7 +1,7 @@
 """La pépite : le détail étonnant caché dans les articles de la une, publié à part sur Threads (propriétaire, 2 janvier 2027 :
 « des informations croustillantes, profondément ancrées dans les résumés »).
 
-Au passage de midi et à celui du soir, au plus une : elle prend la place d'une nouvelle (les quinze publications du jour ne changent pas).
+Au passage de midi et à celui du soir, au plus une (celle de midi va aussi sur Instagram et Facebook, envoi_buffer.vitrine) : elle prend la place d'une nouvelle (les quinze publications du jour ne changent pas).
 Un modèle lit les articles et propose un détail avec la phrase qui le prouve ; le programme vérifie que cette phrase est bien dans l'article et
 que chaque chiffre y figure ; un second modèle relit. Au moindre doute, rien : une nouvelle ordinaire prend la place."""
 from __future__ import annotations
