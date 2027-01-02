@@ -33,7 +33,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install pillow numpy "opencv-python-headless<4.12"
+      - run: pip install beautifulsoup4 pillow numpy "opencv-python-headless<4.12"
       - name: Chercher et contrôler les photos
         env:
           ESSAI: ${{ inputs.essai }}

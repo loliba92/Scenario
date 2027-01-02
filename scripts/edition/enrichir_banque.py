@@ -234,7 +234,12 @@ def titres_sans_photo(donnees: dict, banque: dict) -> list[str]:
     return [t for t in dict.fromkeys(titres) if not b.EVENEMENT.search(t) and not b.sujet_de(t, banque)]
 
 
-def proposer_themes(manquants: list[str], banque: dict, themes: dict, appel_texte) -> dict[str, dict]:
+def demander_texte(question: str) -> dict:
+    import actualite
+    return actualite._appel_modele(MODELE_MANQUES, os.environ["OPENROUTER_API_KEY"])(question)
+
+
+def proposer_themes(manquants: list[str], banque: dict, themes: dict, appel_texte=demander_texte) -> dict[str, dict]:
     """Les thèmes nouveaux proposés par le modèle, gardés seulement s'ils sont bien formés et servent au moins un titre."""
     if not manquants:
         return {}
@@ -529,8 +534,7 @@ def main(argv: list[str]) -> int:
     n_themes = 0
     try:
         if not choisis and os.environ.get("OPENROUTER_API_KEY"):
-            import actualite
-            themes.update(proposer_themes(titres_sans_photo(donnees, banque), banque, themes, actualite._appel_modele(MODELE_MANQUES, os.environ["OPENROUTER_API_KEY"])))
+            themes.update(proposer_themes(titres_sans_photo(donnees, banque), banque, themes))
         n_themes = enrichir_themes(banque, refus, titres, themes, dossier, juger=(lambda im, nom: True) if essai else passe_partout,
                                    maxi=PHOTOS_PAR_THEME + (3 if essai else 0), choisis=choisis, recherches=recherches,      # essai : gratuit, le tri se fait à l'œil
                                    regards=10 ** 6 if choisis else REGARDS_PAR_JOUR)
