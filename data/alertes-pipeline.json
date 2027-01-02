@@ -1,4 +1,9 @@
 {
- "genere_le": "2027-01-02T17:11:56Z",
- "alertes": []
+ "genere_le": "2027-01-02T17:15:56Z",
+ "alertes": [
+  {
+   "etape": "Reel météo",
+   "detail": "le script s'est arrêté avant la fin (voir le journal du workflow hot-topics)"
+  }
+ ]
 }
