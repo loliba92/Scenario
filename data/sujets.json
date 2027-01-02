@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "ec1d6c6bfb65904612d2a9eaad871d7af77a9b17cfc3232c25760e93f594f88c"
+    "md_sha256": "22a16dc376ebe017988626f302cf868ed33b8be1fc7140082dfd40b23618c6ee"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,55 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-sept-elections-en-europe-en-2027-la-montee-des",
+          "titre": "Sept élections en Europe en 2027 : la montée des populismes va-t-elle redessiner l'UE ?",
+          "question": "D'ici fin 2027, les élections dans sept pays de l'UE (dont la France, l'Allemagne et la Pologne) vont-elles faire basculer la majorité des sièges au Parlement européen vers des partis populistes ou eurosceptiques ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 2 janvier 2027, plusieurs médias (RFI, Le Monde, L'Express) annoncent que sept pays de l'Union européenne tiendront des élections en 2027 : France (présidentielle et législatives), Allemagne (fédérales), Pologne (présidentielle), République tchèque (législatives), Finlande (présidentielle), Portugal (législatives) et Irlande (générales). Ce super-cycle électoral intervient après la montée des populismes et des tensions sociales. Les élections espagnoles de novembre 2026 ont déjà vu une poussée de la droite radicale.",
+          "rationnel": "La question : D'ici fin 2027, les élections dans sept pays de l'UE (dont la France, l'Allemagne et la Pologne) vont-elles faire basculer la majorité des sièges au Parlement européen vers des partis populistes ou eurosceptiques ? L'issue est ouverte car les sondages montrent une montée des populismes dans plusieurs États membres, mais les forces pro-européennes conservent des bastions et des mécanismes de coalition. Le scénario favorable verrait les partis traditionnels contenir la poussée populiste, le stable maintiendrait un équilibre sans majorité claire, le dégradé donnerait une majorité eurosceptique capable de bloquer les décisions. Pour un lecteur français, l'enjeu est direct : la France élit son président en 2027, et le résultat des autres scrutins influencera les politiques européennes sur la défense, le commerce et le climat.",
+          "angle": null,
+          "a_verifier": "Liste exacte des sept pays et dates des scrutins ; sondages récents dans chaque pays ; seuil de majorité au Parlement européen.",
+          "mots_cles": [
+            "élections 2027 Europe",
+            "populisme UE",
+            "super-cycle électoral 2027",
+            "France présidentielle 2027",
+            "Allemagne élections fédérales 2027",
+            "Pologne présidentielle 2027",
+            "Parlement européen majorité"
+          ],
+          "scenarios": {
+            "favorable": "Les partis pro-européens conservent la majorité dans au moins cinq des sept scrutins, permettant de maintenir les politiques actuelles de l'UE. Le Parlement européen reste dominé par les forces centristes.",
+            "stable": "Les populistes progressent dans trois ou quatre pays, mais sans majorité claire au Conseil européen ni au Parlement ; les coalitions obligent à des compromis. L'UE fonctionne au ralenti.",
+            "degrade": "Les populistes ou eurosceptiques remportent au moins cinq des sept élections, obtenant une majorité de blocage au Conseil et au Parlement. Les traités européens sont remis en cause."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "RFI — Les sept élections qui pourraient changer le visage de l'Europe en 2027",
+              "url": "https://www.rfi.fr/fr/europe/20270101-les-sept-%C3%A9lections-qui-pourraient-changer-le-visage-de-l-europe-en-2027"
+            },
+            {
+              "titre": "Le Monde — 2027, une année électorale qui pourrait changer radicalement le visage politique de l’Europe",
+              "url": "https://www.lemonde.fr/international/article/2027/01/01/2027-une-annee-electorale-qui-pourrait-changer-radicalement-le-visage-politique-de-l-europe_6827279_3210.html"
+            },
+            {
+              "titre": "L'Express — Pourquoi 2027 sera l’année de la défense européenne",
+              "url": "https://www.lexpress.fr/monde/europe/pourquoi-2027-sera-lannee-de-la-defense-europeenne-CLHGQJ7RDBGB7ESJEHLB3JRVS4/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2027-01-02 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 3 média(s) : L'Express, Le Monde, RFI. Pays : FR. Registre de veille : geopolitique. Score de priorité 66/100 (rang 43). Titre d'origine : « Les sept élections qui pourraient changer le visage de l'Europe en 2027 ». Articles de départ : https://www.rfi.fr/fr/europe/20270101-les-sept-%C3%A9lections-qui-pourraient-changer-le-visage-de-l-europe-en-2027 | https://www.lemonde.fr/international/article/2027/01/01/2027-une-annee-electorale-qui-pourrait-changer-radicalement-le-visage-politique-de-l-europe_6827279_3210.html | https://www.lexpress.fr/monde/europe/pourquoi-2027-sera-lannee-de-la-defense-europeenne-CLHGQJ7RDBGB7ESJEHLB3JRVS4/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2027-01-02",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
@@ -9898,6 +9947,100 @@
       "titre": "Actualité & politique française — mercredi",
       "jour": "mercredi",
       "entrees": [
+        {
+          "type": "sujet",
+          "id": "actualite-francaise-france-travail-peut-suspendre-3-mois-le-chomage",
+          "titre": "France Travail peut suspendre 3 mois le chômage pour fraude : combien d'économies ?",
+          "question": "La suspension de l'allocation-chômage pour soupçon de fraude, entrée en vigueur le 30 décembre 2026, va-t-elle permettre à France Travail de récupérer des millions d'euros d'ici fin 2027 ?",
+          "tag": "Actu. française",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "La loi permettant de suspendre temporairement l'allocation-chômage d'une personne suspectée de fraude est entrée en vigueur mercredi 30 décembre 2026. France Travail peut désormais suspendre le versement jusqu'à 3 mois en cas de soupçon de fraude. L'objectif affiché est de récupérer des millions d'euros.",
+          "rationnel": "La question : La suspension de l'allocation-chômage pour soupçon de fraude, entrée en vigueur le 30 décembre 2026, va-t-elle permettre à France Travail de récupérer des millions d'euros d'ici fin 2027 ? L'issue est ouverte car la mesure est nouvelle et son efficacité dépend du nombre de suspensions prononcées, des recours des allocataires et de la capacité de France Travail à détecter les fraudes. L'enjeu pour un lecteur français est direct : la mesure peut réduire les indus et améliorer les finances publiques, mais aussi priver des personnes de revenus sans jugement définitif.",
+          "angle": null,
+          "a_verifier": "Nombre de suspensions prononcées depuis le 30 décembre, montant des indus récupérés, nombre de recours.",
+          "mots_cles": [
+            "France Travail",
+            "suspension allocation chômage",
+            "fraude",
+            "30 décembre 2026",
+            "3 mois",
+            "économies"
+          ],
+          "scenarios": {
+            "favorable": "France Travail suspend massivement les allocations, les recours sont rares, et les économies atteignent plusieurs centaines de millions d'euros d'ici fin 2027.",
+            "stable": "Quelques milliers de suspensions sont prononcées, les recours aboutissent à une annulation dans 30 % des cas, et les économies restent modestes (quelques dizaines de millions).",
+            "degrade": "Les suspensions sont contestées en justice, la mesure est jugée disproportionnée, et France Travail doit rembourser les sommes retenues, sans gain net."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Challenges — Jusqu’à 3 mois de chômage suspendu en cas de soupçon de fraude : la nouvelle arme de France Travail pour récupérer des millions d’euros",
+              "url": "https://www.challenges.fr/economie/jusqua-3-mois-de-chomage-suspendu-en-cas-de-soupcon-de-fraude-la-nouvelle-arme-de-france-travail-pour-recuperer-des-millions-deuros_647860"
+            },
+            {
+              "titre": "01net — Firefox doit ses 8 millions de nouveaux utilisateurs européens au DMA",
+              "url": "https://www.01net.com/actualites/firefox-doit-ses-8-millions-de-nouveaux-utilisateurs-europeens-au-dma.html"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2027-01-02 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : 01net, Challenges. Pays : FR. Registre de veille : france. Score de priorité 46/100 (rang 1176). Titre d'origine : « Jusqu’à 3 mois de chômage suspendu en cas de soupçon de fraude : la nouvelle arme de France Travail pour récupérer des millions d’euros ». Articles de départ : https://www.challenges.fr/economie/jusqua-3-mois-de-chomage-suspendu-en-cas-de-soupcon-de-fraude-la-nouvelle-arme-de-france-travail-pour-recuperer-des-millions-deuros_647860 | https://www.01net.com/actualites/firefox-doit-ses-8-millions-de-nouveaux-utilisateurs-europeens-au-dma.html. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2027-01-02",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "actualite-francaise-tempete-eric-400-000-foyers-sans-electricite",
+          "titre": "Tempête Éric : 400 000 foyers sans électricité, les réseaux vont-ils tenir ?",
+          "question": "D'ici le 5 janvier 2027, le réseau électrique français pourra-t-il être rétabli à 95 % après le passage de la tempête Éric ?",
+          "tag": "Actu. française",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "La tempête Éric a balayé la France depuis le 1er janvier 2027, avec des rafales de vent à 140 km/h sur la côte atlantique et des cumuls de pluie de 70 à 100 mm. Le 2 janvier à midi, 290 000 foyers étaient privés d'électricité, un chiffre monté à 400 000 selon Mediapart. 63 départements ont été placés en vigilance orange, et deux (Landes, Gironde) en rouge pour pluie-inondation. Plusieurs blessés ont été recensés.",
+          "rationnel": "La question : d'ici le 5 janvier 2027, le réseau électrique français pourra-t-il être rétabli à 95 % après le passage de la tempête Éric ? L'issue est ouverte car Enedis doit mobiliser des équipes et prioriser les réparations sur 400 000 foyers coupés, avec des vents encore violents et des routes encombrées. Le scénario favorable serait un retour à la normale en 48 heures, le stable en 72 heures, le dégradé au-delà de 5 jours. L'enjeu pour un lecteur français est direct : la durée de la coupure affecte la vie quotidienne, la sécurité et l'économie locale.",
+          "angle": null,
+          "a_verifier": "Nombre exact de foyers coupés au 2 janvier (290 000 ou 400 000) ; date de retour à la normale annoncée par Enedis ; bilan actualisé des blessés.",
+          "mots_cles": [
+            "tempête Éric",
+            "coupure électricité",
+            "Enedis",
+            "vigilance rouge",
+            "rafales 140 km/h",
+            "Landes",
+            "Gironde",
+            "foyers sans courant"
+          ],
+          "scenarios": {
+            "favorable": "Enedis rétablit le courant pour 95 % des foyers avant le 4 janvier, grâce à l'accalmie météo et à la mobilisation de renforts. Les dégâts sont limités aux lignes aériennes locales.",
+            "stable": "Le courant est rétabli pour 95 % des foyers le 5 janvier, après 72 heures de travail. Les zones les plus touchées (Landes, Gironde) restent partiellement privées jusqu'au 6 janvier.",
+            "degrade": "Le rétablissement atteint seulement 80 % des foyers le 5 janvier, en raison de nouvelles rafales et de l'effondrement de pylônes. Des milliers de foyers restent sans électricité plus d'une semaine."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "BFM TV — Tempête Éric: la France balayée par des vents violents et des pluies diluviennes, plusieurs blessés recensés",
+              "url": "https://www.bfmtv.com/meteo/intemperies/tempete-eric-la-france-balayee-par-des-vents-violents-et-des-pluies-diluviennes-plusieurs-blesses-recenses_AD-202701020222.html"
+            },
+            {
+              "titre": "Le Monde — La tempête Eric va balayer une grande partie de la France, 63 départements placés en vigilance orange vendredi pour vent ou pluie-inondation",
+              "url": "https://www.lemonde.fr/planete/article/2026/12/31/la-tempete-eric-va-balayer-une-grande-partie-de-la-france-63-departements-places-en-vigilance-orange-vendredi-pour-vent-ou-pluie-inondation_6826948_3245.html"
+            },
+            {
+              "titre": "Mediapart — La tempête Éric balaie la France, 400 000 foyers sans électricité",
+              "url": "https://www.mediapart.fr/journal/ecologie/010127/la-tempete-eric-balaie-la-france-400-000-foyers-sans-electricite"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2027-01-02 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 17 média(s) : 20 Minutes, BFM, BFM TV, Challenges, Euronews, France Info, La Tribune, Le Figaro. Pays : CA, EU, FR. Registre de veille : france. Score de priorité 78/100 (rang 19). Titre d'origine : « Tempête Éric: la France balayée par des vents violents et des pluies diluviennes, plusieurs blessés recensés ». Articles de départ : https://www.bfmtv.com/meteo/intemperies/tempete-eric-la-france-balayee-par-des-vents-violents-et-des-pluies-diluviennes-plusieurs-blesses-recenses_AD-202701020222.html | https://www.lemonde.fr/planete/article/2026/12/31/la-tempete-eric-va-balayer-une-grande-partie-de-la-france-63-departements-places-en-vigilance-orange-vendredi-pour-vent-ou-pluie-inondation_6826948_3245.html | https://www.mediapart.fr/journal/ecologie/010127/la-tempete-eric-balaie-la-france-400-000-foyers-sans-electricite. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2027-01-02",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
         {
           "type": "sujet",
           "id": "actualite-francaise-la-surpopulation-carcerale-record-en-france-le",

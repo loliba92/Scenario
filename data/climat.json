@@ -1101,56 +1101,56 @@
    "variation": -1
   },
   "2027-01-02": {
-   "score": 28,
+   "score": 24,
    "etiquette": "Inquiétant",
-   "nb": 60,
+   "nb": 57,
    "cote": "off",
    "facteurs": [
     {
-     "id": "us-and-israel-launch-strikes-against-iran-as-war-resumes-acr",
-     "titre": "Frappes en Iran : l'armée américaine a largué sa bombe géante",
+     "id": "trump-annonce-que-la-guerre-se-poursuivra-jusqu-a-la-destruc",
+     "titre": "Frappes en Iran : au moins 161 morts selon un responsable médical",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 5
     },
     {
-     "id": "apres-avoir-attaque-cuba-trump-abandonne-t-il-ta-wan-a-xi-ji",
-     "titre": "Frappes sur Cuba : Taïwan craint que la Chine s'en serve contre elle",
+     "id": "us-and-israel-launch-strikes-against-iran-as-war-resumes-acr",
+     "titre": "L'armée américaine dit avoir largué sa bombe la plus puissante en Iran",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 4
+     "part": 5
     },
     {
-     "id": "au-royaume-uni-une-loi-interdisant-a-vie-la-vente-de-cigaret",
-     "titre": "Londres interdit le tabac à vie aux personnes nées dès 2009",
+     "id": "un-peacekeepers-begin-withdrawal-from-lebanon-amid-security-",
+     "titre": "Les Casques bleus commencent leur retrait du Liban",
      "sens": "on",
      "facteur": "avis du modèle",
-     "part": 2
+     "part": 1
     }
    ],
    "cotes": {
     "off": [
-     "Frappes en Iran : l'armée américaine a largué sa bombe géante",
-     "Frappes sur Cuba : Taïwan craint que la Chine s'en serve contre elle",
-     "Cachemire indien : au moins 72 morts dans des avalanches"
+     "Frappes en Iran : au moins 161 morts selon un responsable médical",
+     "L'armée américaine dit avoir largué sa bombe la plus puissante en Iran",
+     "Les États-Unis et Israël frappent massivement l'Iran"
     ],
     "on": [
-     "Londres interdit le tabac à vie aux personnes nées dès 2009",
      "Les Casques bleus commencent leur retrait du Liban",
+     "Après des années de recul, les ventes de voitures neuves remontent",
      "Le trafic du RER B reprend samedi au sud de Paris"
     ]
    },
    "sur": 10,
-   "inquietent": 41,
-   "rassurent": 7,
+   "inquietent": 43,
+   "rassurent": 5,
    "temps": [
-    13,
-    28,
-    12,
-    7,
+    16,
+    27,
+    9,
+    5,
     0
    ],
-   "variation": -10
+   "variation": -14
   }
  }
 }
