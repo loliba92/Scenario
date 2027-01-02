@@ -1,6 +1,17 @@
 {
  "musique_film": {"fichier": "moldau.mp3", "credit": "La Moldau, de Smetana", "coupes": [9.4, 11.01, 16.62, 18.23, 23.85, 25.45, 31.07, 32.68, 38.3, 39.9, 45.52, 47.13, 52.75], "ouverture": 7.4},
- "musique_reel": {"fichier": "time-and-space.mp3", "credit": "« Time and Space » (extrait), de Scott Buckley, CC BY 4.0, www.scottbuckley.com.au", "ouverture": 3.1, "coupes": [10.49, 17.88, 25.27, 32.66], "fin": 38.2},
+ "musiques_reel": [
+  {"fichier": "time-and-space.mp3", "credit": "« Time and Space » (extrait), de Scott Buckley, CC BY 4.0, www.scottbuckley.com.au", "ouverture": 3.1, "coupes": [10.49, 17.88, 25.27, 32.66], "fin": 38.2},
+  {"fichier": "solstice.mp3", "credit": "« Solstice » (extrait), de Scott Buckley, CC BY 4.0, www.scottbuckley.com.au", "ouverture": 3.1, "coupes": [10.8, 18.25, 25.45, 32.65], "fin": 38.15},
+  {"fichier": "catalyst.mp3", "credit": "« Catalyst » (extrait), de Scott Buckley, CC BY 4.0, www.scottbuckley.com.au", "ouverture": 3.1, "coupes": [10.55, 18.0, 25.55, 33.1], "fin": 38.6},
+  {"fichier": "bring-me-the-sky.mp3", "credit": "« Bring Me The Sky » (extrait), de Scott Buckley, CC BY 4.0, www.scottbuckley.com.au", "ouverture": 3.1, "coupes": [10.35, 17.95, 25.35, 32.6], "fin": 38.1},
+  {"fichier": "the-call.mp3", "credit": "« The Call » (extrait), de Scott Buckley, CC BY 4.0, www.scottbuckley.com.au", "ouverture": 3.1, "coupes": [10.6, 17.75, 25.25, 32.4], "fin": 37.9},
+  {"fichier": "katabasis-ii.mp3", "credit": "« Katabasis II » (extrait), de Scott Buckley, CC BY 4.0, www.scottbuckley.com.au", "ouverture": 3.1, "coupes": [10.6, 17.75, 25.25, 32.75], "fin": 38.25},
+  {"fichier": "machinery-of-the-stars.mp3", "credit": "« Machinery of the Stars » (extrait), de Scott Buckley, CC BY 4.0, www.scottbuckley.com.au", "ouverture": 3.1, "coupes": [10.6, 18.1, 25.1, 32.6], "fin": 38.1},
+  {"fichier": "the-exodus.mp3", "credit": "« The Exodus » (extrait), de Scott Buckley, CC BY 4.0, www.scottbuckley.com.au", "ouverture": 3.1, "coupes": [10.35, 17.85, 25.35, 32.35], "fin": 37.85},
+  {"fichier": "starfire.mp3", "credit": "« Starfire » (extrait), de Scott Buckley, CC BY 4.0, www.scottbuckley.com.au", "ouverture": 3.1, "coupes": [10.4, 18.1, 25.6, 33.3], "fin": 38.8},
+  {"fichier": "the-climb.mp3", "credit": "« The Climb » (extrait), de Scott Buckley, CC BY 4.0, www.scottbuckley.com.au", "ouverture": 3.1, "coupes": [10.1, 17.5, 25.1, 32.65], "fin": 38.15}
+ ],
  "debut": [
   {"video": "https://videos.pexels.com/video-files/37345734/15818259_1080_1920_25fps.mp4", "debut": 1, "vitesse": 0.8, "y": 38},
   {"video": "https://videos.pexels.com/video-files/7685291/7685291-hd_1080_1920_30fps.mp4", "debut": 1, "vitesse": 0.8, "y": 55}
