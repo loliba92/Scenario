@@ -1,7 +1,432 @@
 {
  "version": 2,
- "maj": "2027-01-01",
+ "maj": "2027-01-02",
  "questions": [
+  {
+   "jour": "2027-01-02",
+   "src": "apres-avoir-attaque-cuba-trump-abandonne-t-il-ta-wan-a-xi-ji",
+   "n": 2,
+   "s": "Frappes américaines sur Cuba et craintes de Taïwan",
+   "q": "Quel président américain a signé une loi facilitant les ventes d’armes à Taïwan ?",
+   "c": [
+    "Donald Trump",
+    "Joe Biden",
+    "Barack Obama",
+    "George W. Bush"
+   ],
+   "b": 0,
+   "x": "Donald Trump a signé une loi qui facilite les ventes d’armes américaines à Taïwan.",
+   "lien": "actualite.html#n-apres-avoir-attaque-cuba-trump-abandonne-t-il-ta-wan-a-xi-ji",
+   "date_fait": "2027-01-02"
+  },
+  {
+   "jour": "2027-01-02",
+   "src": "iran-warns-us-and-israel-of-heavy-consequences-after-joint-s",
+   "n": 2,
+   "s": "Frappes américano-israéliennes et riposte iranienne",
+   "q": "Quel pays a participé aux frappes contre l’Iran aux côtés d’Israël ?",
+   "c": [
+    "États-Unis",
+    "Royaume-Uni",
+    "France",
+    "Arabie saoudite"
+   ],
+   "b": 0,
+   "x": "Le président américain Donald Trump a confirmé la participation américaine aux frappes aux côtés d’Israël.",
+   "lien": "actualite.html#n-iran-warns-us-and-israel-of-heavy-consequences-after-joint-s",
+   "date_fait": "2027-01-02"
+  },
+  {
+   "jour": "2027-01-02",
+   "src": "u-s-and-israel-launch-major-strikes-against-iran",
+   "n": 1,
+   "s": "Grandes frappes américaines et israéliennes contre l’Iran",
+   "q": "Quels pays ont mené des frappes contre plusieurs cibles en Iran ?",
+   "c": [
+    "États-Unis et Israël",
+    "États-Unis et Royaume-Uni",
+    "Israël et France",
+    "Israël et Arabie saoudite"
+   ],
+   "b": 0,
+   "x": "Les militaires américains et israéliens ont mené des frappes contre plusieurs cibles en Iran.",
+   "lien": "actualite.html#n-u-s-and-israel-launch-major-strikes-against-iran",
+   "date_fait": "2027-01-02"
+  },
+  {
+   "jour": "2027-01-02",
+   "src": "u-s-and-israel-launch-major-strikes-against-iran",
+   "n": 2,
+   "s": "Grandes frappes américaines et israéliennes contre l’Iran",
+   "q": "Quel site nucléaire iranien se trouve dans la province d’Ispahan ?",
+   "c": [
+    "Natanz",
+    "Fordow",
+    "Bushehr",
+    "Arak"
+   ],
+   "b": 0,
+   "x": "Le site nucléaire de Natanz est situé dans la province d’Ispahan, où des explosions ont été signalées.",
+   "lien": "actualite.html#n-u-s-and-israel-launch-major-strikes-against-iran",
+   "date_fait": "2027-01-02"
+  },
+  {
+   "jour": "2027-01-02",
+   "src": "donald-trump-relance-la-guerre-contre-l-iran-et-defie-le-con",
+   "n": 1,
+   "s": "Reprise des bombardements américains sur l’Iran avant le changement de majorité au Congrès",
+   "q": "Quel président américain a relancé les bombardements sur l’Iran juste avant que le Congrès ne change de majorité ?",
+   "c": [
+    "Donald Trump",
+    "Joe Biden",
+    "Barack Obama",
+    "George W. Bush"
+   ],
+   "b": 0,
+   "x": "Donald Trump a relancé les bombardements sur l’Iran moins de 48 heures avant que le Congrès ne passe sous contrôle démocrate.",
+   "lien": "actualite.html#n-donald-trump-relance-la-guerre-contre-l-iran-et-defie-le-con",
+   "date_fait": "2027-01-02"
+  },
+  {
+   "jour": "2027-01-02",
+   "src": "donald-trump-relance-la-guerre-contre-l-iran-et-defie-le-con",
+   "n": 2,
+   "s": "Reprise des bombardements américains sur l’Iran avant le changement de majorité au Congrès",
+   "q": "Quel parti politique américain allait prendre le contrôle des deux chambres du Congrès ?",
+   "c": [
+    "Démocrate",
+    "Républicain",
+    "Libertarien",
+    "Vert"
+   ],
+   "b": 0,
+   "x": "Les démocrates, adversaires de Donald Trump, devaient prendre le contrôle des deux chambres du Congrès le 3 janvier.",
+   "lien": "actualite.html#n-donald-trump-relance-la-guerre-contre-l-iran-et-defie-le-con",
+   "date_fait": "2027-01-02"
+  },
+  {
+   "jour": "2027-01-02",
+   "src": "double-epic-fury-trump-as-us-drops-mother-of-all-bombs-on-ir",
+   "n": 2,
+   "s": "Largage de la « mère de toutes les bombes » sur l’Iran",
+   "q": "Quel pays a participé aux frappes aux côtés des États-Unis ?",
+   "c": [
+    "Israël",
+    "Royaume-Uni",
+    "France",
+    "Arabie saoudite"
+   ],
+   "b": 0,
+   "x": "Les États-Unis et Israël ont mené les frappes, ciblant des sites nucléaires et militaires iraniens.",
+   "lien": "actualite.html#n-double-epic-fury-trump-as-us-drops-mother-of-all-bombs-on-ir",
+   "date_fait": "2027-01-02"
+  },
+  {
+   "jour": "2027-01-02",
+   "src": "iran-vows-prompt-decisive-response-as-trump-weighs-new-attac",
+   "n": 2,
+   "s": "Menace iranienne de riposte après des frappes américaines",
+   "q": "Quels pays sont attendus comme médiateurs lors d’un sommet régional en Iran ?",
+   "c": [
+    "Qatar et Pakistan",
+    "Arabie saoudite et Émirats",
+    "Turquie et Russie",
+    "Chine et Inde"
+   ],
+   "b": 0,
+   "x": "Les médiateurs qatari et pakistanais sont attendus à un sommet régional en Iran.",
+   "lien": "actualite.html#n-iran-vows-prompt-decisive-response-as-trump-weighs-new-attac",
+   "date_fait": "2027-01-02"
+  },
+  {
+   "jour": "2027-01-02",
+   "src": "trump-reportedly-meets-with-aides-to-discuss-options-for-new",
+   "n": 2,
+   "s": "Réunion de Donald Trump avec ses conseillers sur de nouvelles frappes contre l’Iran",
+   "q": "Quel pays a retiré son personnel de Téhéran en raison des tensions ?",
+   "c": [
+    "Royaume-Uni",
+    "France",
+    "Allemagne",
+    "Italie"
+   ],
+   "b": 0,
+   "x": "La Grande-Bretagne a retiré son personnel de Téhéran, tandis que l’armée israélienne était en état d’alerte.",
+   "lien": "actualite.html#n-trump-reportedly-meets-with-aides-to-discuss-options-for-new",
+   "date_fait": "2027-01-02"
+  },
+  {
+   "jour": "2027-01-02",
+   "src": "l-ukraine-et-la-russie-s-accusent-mutuellement-de-centaines-",
+   "n": 1,
+   "s": "Accusations mutuelles de violation de la trêve du Nouvel An",
+   "q": "Quels pays s’accusent mutuellement d’avoir violé la trêve du Nouvel An ?",
+   "c": [
+    "Russie et Ukraine",
+    "Russie et Géorgie",
+    "Ukraine et Pologne",
+    "Ukraine et Biélorussie"
+   ],
+   "b": 0,
+   "x": "La Russie et l’Ukraine s’accusent mutuellement d’avoir violé la trêve du Nouvel An avec des tirs de drones et des bombardements.",
+   "lien": "actualite.html#n-l-ukraine-et-la-russie-s-accusent-mutuellement-de-centaines-",
+   "date_fait": "2027-01-02"
+  },
+  {
+   "jour": "2027-01-02",
+   "src": "l-ukraine-et-la-russie-s-accusent-mutuellement-de-centaines-",
+   "n": 2,
+   "s": "Accusations mutuelles de violation de la trêve du Nouvel An",
+   "q": "Quel type d’attaques les deux parties se reprochent-elles ?",
+   "c": [
+    "Tirs de drones et bombardements",
+    "Cyberattaques",
+    "Attaques navales",
+    "Sabotages ferroviaires"
+   ],
+   "b": 0,
+   "x": "Les accusations portent sur des tirs de drones et des bombardements.",
+   "lien": "actualite.html#n-l-ukraine-et-la-russie-s-accusent-mutuellement-de-centaines-",
+   "date_fait": "2027-01-02"
+  },
+  {
+   "jour": "2027-01-02",
+   "src": "gaza-au-moins-18-morts-dont-quatre-enfants-dans-des-frappes-",
+   "n": 2,
+   "s": "Frappes israéliennes meurtrières à Gaza",
+   "q": "Quel territoire palestinien a été frappé par les tirs israéliens ?",
+   "c": [
+    "Bande de Gaza",
+    "Cisjordanie",
+    "Golan",
+    "Sinaï"
+   ],
+   "b": 0,
+   "x": "Les frappes et tirs israéliens ont eu lieu dans la bande de Gaza.",
+   "lien": "actualite.html#n-gaza-au-moins-18-morts-dont-quatre-enfants-dans-des-frappes-",
+   "date_fait": "2027-01-02"
+  },
+  {
+   "jour": "2027-01-02",
+   "src": "louie-perez-cofondateur-du-groupe-los-lobos-et-auteur-du-tub",
+   "n": 2,
+   "s": "Décès de Louie Pérez, cofondateur de Los Lobos",
+   "q": "Quelle chanson traditionnelle mexicaine a rendu Los Lobos célèbre dans le monde ?",
+   "c": [
+    "La Bamba",
+    "Cielito Lindo",
+    "Guantanamera",
+    "El Rey"
+   ],
+   "b": 0,
+   "x": "Los Lobos a connu la célébrité mondiale grâce à sa reprise de « La Bamba », une chanson traditionnelle mexicaine.",
+   "lien": "actualite.html#n-louie-perez-cofondateur-du-groupe-los-lobos-et-auteur-du-tub",
+   "date_fait": "2027-01-02"
+  },
+  {
+   "jour": "2027-01-02",
+   "src": "u-s-israel-attacks-raise-question-over-fate-of-iran-s-new-su",
+   "n": 1,
+   "s": "Le guide suprême iranien blessé",
+   "q": "Quel dirigeant iranien a été blessé et défiguré lors d’une frappe ?",
+   "c": [
+    "Mojtaba Khamenei",
+    "Ali Khamenei",
+    "Hassan Rohani",
+    "Ebrahim Raïssi"
+   ],
+   "b": 0,
+   "x": "Mojtaba Khamenei, le nouveau guide suprême, a été blessé et défiguré.",
+   "lien": "actualite.html#n-u-s-israel-attacks-raise-question-over-fate-of-iran-s-new-su",
+   "date_fait": "2027-01-02"
+  },
+  {
+   "jour": "2027-01-02",
+   "src": "u-s-israel-attacks-raise-question-over-fate-of-iran-s-new-su",
+   "n": 2,
+   "s": "Le guide suprême iranien blessé",
+   "q": "Quels pays ont mené les frappes contre l’Iran ?",
+   "c": [
+    "États-Unis et Israël",
+    "Arabie saoudite et Émirats",
+    "Royaume-Uni et France",
+    "Russie et Chine"
+   ],
+   "b": 0,
+   "x": "Les nouvelles attaques américaines et israéliennes ont visé l’Iran.",
+   "lien": "actualite.html#n-u-s-israel-attacks-raise-question-over-fate-of-iran-s-new-su",
+   "date_fait": "2027-01-02"
+  },
+  {
+   "jour": "2027-01-02",
+   "src": "kashmir-villagers-tell-bbc-they-dug-for-avalanche-survivors-",
+   "n": 1,
+   "s": "Avalanches au Cachemire",
+   "q": "Qui a creusé pour chercher des survivants des avalanches au Cachemire ?",
+   "c": [
+    "Des villageois",
+    "L’armée indienne",
+    "Les secouristes pakistanais",
+    "Les Casques bleus"
+   ],
+   "b": 0,
+   "x": "Des villageois ont creusé pendant des jours pour retrouver des survivants.",
+   "lien": "actualite.html#n-kashmir-villagers-tell-bbc-they-dug-for-avalanche-survivors-",
+   "date_fait": "2027-01-02"
+  },
+  {
+   "jour": "2027-01-02",
+   "src": "trump-signs-bill-banning-chinese-car-sales-until-at-least-20",
+   "n": 1,
+   "s": "Interdiction des voitures chinoises aux États-Unis",
+   "q": "Quel président américain a interdit la vente de voitures chinoises jusqu’en 2042 ?",
+   "c": [
+    "Donald Trump",
+    "Joe Biden",
+    "Barack Obama",
+    "George W. Bush"
+   ],
+   "b": 0,
+   "x": "Donald Trump a signé une loi interdisant la vente de voitures chinoises aux États-Unis.",
+   "lien": "actualite.html#n-trump-signs-bill-banning-chinese-car-sales-until-at-least-20",
+   "date_fait": "2027-01-02"
+  },
+  {
+   "jour": "2027-01-02",
+   "src": "donald-trump-exhume-une-vieille-loi-anti-communiste-contre-l",
+   "n": 1,
+   "s": "Trump utilise une loi anticommuniste de 1954",
+   "q": "Quel président américain a ressorti une loi anticommuniste de 1954 ?",
+   "c": [
+    "Donald Trump",
+    "Joe Biden",
+    "Ronald Reagan",
+    "Richard Nixon"
+   ],
+   "b": 0,
+   "x": "Donald Trump a exhumé une loi de 1954 contre la gauche démocrate.",
+   "lien": "actualite.html#n-donald-trump-exhume-une-vieille-loi-anti-communiste-contre-l",
+   "date_fait": "2027-01-02"
+  },
+  {
+   "jour": "2027-01-02",
+   "src": "donald-trump-exhume-une-vieille-loi-anti-communiste-contre-l",
+   "n": 3,
+   "s": "Trump utilise une loi anticommuniste de 1954",
+   "q": "Quel mouvement politique américain est associé à la loi de 1954 ?",
+   "c": [
+    "Maccarthysme",
+    "New Deal",
+    "Great Society",
+    "Tea Party"
+   ],
+   "b": 0,
+   "x": "La loi date de la fin du Maccarthysme, une période de chasse aux communistes aux États-Unis.",
+   "lien": "actualite.html#n-donald-trump-exhume-une-vieille-loi-anti-communiste-contre-l",
+   "date_fait": "2027-01-02"
+  },
+  {
+   "jour": "2027-01-02",
+   "src": "un-force-says-begins-orderly-withdrawal-from-lebanon",
+   "n": 1,
+   "s": "Retrait des Casques bleus du Liban",
+   "q": "Quelle organisation retire ses soldats de la paix du Liban ?",
+   "c": [
+    "ONU",
+    "OTAN",
+    "Union européenne",
+    "Ligue arabe"
+   ],
+   "b": 0,
+   "x": "Les soldats de la paix de l’ONU commencent à quitter le Liban.",
+   "lien": "actualite.html#n-un-force-says-begins-orderly-withdrawal-from-lebanon",
+   "date_fait": "2027-01-02"
+  },
+  {
+   "jour": "2027-01-02",
+   "src": "un-force-says-begins-orderly-withdrawal-from-lebanon",
+   "n": 2,
+   "s": "Retrait des Casques bleus du Liban",
+   "q": "Quel pays a plaidé pour prolonger certaines missions jusqu’en 2027 ?",
+   "c": [
+    "France",
+    "Israël",
+    "États-Unis",
+    "Royaume-Uni"
+   ],
+   "b": 0,
+   "x": "La France a plaidé pour une extension des missions jusqu’en 2027.",
+   "lien": "actualite.html#n-un-force-says-begins-orderly-withdrawal-from-lebanon",
+   "date_fait": "2027-01-02"
+  },
+  {
+   "jour": "2027-01-02",
+   "src": "ukrainians-to-enter-new-year-with-power-outages-and-threat-o",
+   "n": 2,
+   "s": "Coupures d’électricité en Ukraine pour le Nouvel An",
+   "q": "Quel pays a pilonné les infrastructures énergétiques ukrainiennes ?",
+   "c": [
+    "Russie",
+    "Biélorussie",
+    "Iran",
+    "Chine"
+   ],
+   "b": 0,
+   "x": "La Russie a pilonné les infrastructures énergétiques de l’Ukraine.",
+   "lien": "actualite.html#n-ukrainians-to-enter-new-year-with-power-outages-and-threat-o",
+   "date_fait": "2027-01-02"
+  },
+  {
+   "jour": "2027-01-02",
+   "src": "ukrainians-to-enter-new-year-with-power-outages-and-threat-o",
+   "n": 3,
+   "s": "Coupures d’électricité en Ukraine pour le Nouvel An",
+   "q": "Quel pays a négocié la trêve qui a pris fin en Ukraine ?",
+   "c": [
+    "États-Unis",
+    "France",
+    "Allemagne",
+    "Turquie"
+   ],
+   "b": 0,
+   "x": "La trêve avait été négociée par les États-Unis.",
+   "lien": "actualite.html#n-ukrainians-to-enter-new-year-with-power-outages-and-threat-o",
+   "date_fait": "2027-01-02"
+  },
+  {
+   "jour": "2027-01-02",
+   "src": "tempete-eric-ce-1er-janvier-annonce-t-il-une-annee-2027-de-c",
+   "n": 2,
+   "s": "Tempête Éric en France le 1er janvier",
+   "q": "Quelle région de France a été particulièrement touchée par la tempête ?",
+   "c": [
+    "Façade ouest",
+    "Côte d’Azur",
+    "Alsace",
+    "Corse"
+   ],
+   "b": 0,
+   "x": "La façade ouest de la France a été particulièrement touchée.",
+   "lien": "actualite.html#n-tempete-eric-ce-1er-janvier-annonce-t-il-une-annee-2027-de-c",
+   "date_fait": "2027-01-02"
+  },
+  {
+   "jour": "2027-01-02",
+   "src": "la-prefecture-de-police-de-paris-interdit-les-rassemblements",
+   "n": 1,
+   "s": "Interdiction de rassemblements près des lycées et universités à Paris",
+   "q": "Quelle institution a interdit les rassemblements près des établissements scolaires à Paris ?",
+   "c": [
+    "La mairie de Paris",
+    "La préfecture de police de Paris",
+    "Le ministère de l’Éducation nationale",
+    "Le rectorat de Paris"
+   ],
+   "b": 1,
+   "x": "La préfecture de police de Paris a pris cet arrêté pour éviter des blocages lors de la rentrée.",
+   "lien": "actualite.html#n-la-prefecture-de-police-de-paris-interdit-les-rassemblements",
+   "date_fait": "2027-01-01"
+  },
   {
    "jour": "2027-01-01",
    "src": "six-civils-ukrainiens-tues-par-des-frappes-russes-malgre-la-",
@@ -11612,702 +12037,9 @@
    "x": "Le Kosovo, ancienne province serbe, a déclaré son indépendance en 2008, ce que la Serbie ne reconnaît pas.",
    "lien": "actualite.html#n-serbie-une-presidentielle-sous-le-choc-des-explosions-meurtr",
    "date_fait": "2026-12-27"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "finlande-l-engin-volant-abattu-en-plein-c-ur-du-pays-serait-",
-   "n": 1,
-   "s": "Violation de l’espace aérien finlandais par un missile russe",
-   "q": "Quel pays est soupçonné d’avoir violé l’espace aérien de la Finlande ?",
-   "c": [
-    "Russie",
-    "Suède",
-    "Norvège",
-    "Estonie"
-   ],
-   "b": 0,
-   "x": "La Finlande soupçonne la Russie d’avoir violé son espace aérien avec un missile de croisière.",
-   "lien": "actualite.html#n-finlande-l-engin-volant-abattu-en-plein-c-ur-du-pays-serait-",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "au-tchad-une-attaque-de-boko-haram-fait-56-morts-dans-les-ra",
-   "n": 2,
-   "s": "Attaque de Boko Haram contre l’armée tchadienne",
-   "q": "De quel pays voisin venaient les assaillants selon le président tchadien ?",
-   "c": [
-    "Niger",
-    "Nigeria",
-    "Cameroun",
-    "Soudan"
-   ],
-   "b": 0,
-   "x": "Le président tchadien a déclaré que les assaillants venaient du Niger.",
-   "lien": "actualite.html#n-au-tchad-une-attaque-de-boko-haram-fait-56-morts-dans-les-ra",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "au-large-de-cuba-un-navire-de-guerre-americain-surprend-des-",
-   "n": 1,
-   "s": "Navire de guerre américain aperçu au large de Cuba",
-   "q": "Quel pays a envoyé un navire de guerre aperçu au large de Cuba ?",
-   "c": [
-    "États-Unis",
-    "Russie",
-    "Chine",
-    "Royaume-Uni"
-   ],
-   "b": 0,
-   "x": "Un navire de guerre américain a été filmé au large de Cuba.",
-   "lien": "actualite.html#n-au-large-de-cuba-un-navire-de-guerre-americain-surprend-des-",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "ebola-plus-de-7-000-morts-en-republique-democratique-du-cong",
-   "n": 1,
-   "s": "Épidémie d’Ebola en RDC",
-   "q": "Quel pays est frappé par une épidémie d’Ebola ayant fait plus de 7 000 morts ?",
-   "c": [
-    "République démocratique du Congo",
-    "Guinée",
-    "Sierra Leone",
-    "Ouganda"
-   ],
-   "b": 0,
-   "x": "L’épidémie d’Ebola en République démocratique du Congo a fait plus de 7 000 morts.",
-   "lien": "actualite.html#n-ebola-plus-de-7-000-morts-en-republique-democratique-du-cong",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "ebola-plus-de-7-000-morts-en-republique-democratique-du-cong",
-   "n": 2,
-   "s": "Épidémie d’Ebola en RDC",
-   "q": "Quelle organisation internationale affirme pouvoir arrêter l’épidémie ?",
-   "c": [
-    "OMS",
-    "ONU",
-    "Médecins sans frontières",
-    "Croix-Rouge"
-   ],
-   "b": 0,
-   "x": "L’OMS affirme avoir les moyens d’arrêter l’épidémie mais a besoin de paix.",
-   "lien": "actualite.html#n-ebola-plus-de-7-000-morts-en-republique-democratique-du-cong",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "en-conflit-avec-le-gouvernement-le-hezbollah-bloque-l-acces-",
-   "n": 2,
-   "s": "Hezbollah bloque les accès à l’aéroport de Beyrouth",
-   "q": "Dans quel pays se trouve l’aéroport bloqué ?",
-   "c": [
-    "Liban",
-    "Syrie",
-    "Irak",
-    "Jordanie"
-   ],
-   "b": 0,
-   "x": "Le Hezbollah a bloqué les routes menant à l’aéroport de Beyrouth au Liban.",
-   "lien": "actualite.html#n-en-conflit-avec-le-gouvernement-le-hezbollah-bloque-l-acces-",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "seven-killed-in-strike-on-school-in-yemen-s-taiz-medical-sou",
-   "n": 1,
-   "s": "Frappe de drone houthie sur une école au Yémen",
-   "q": "Quel groupe rebelle a mené une frappe de drone sur une école au Yémen ?",
-   "c": [
-    "Houthis",
-    "Al-Qaïda",
-    "État islamique",
-    "Conseil de transition du Sud"
-   ],
-   "b": 0,
-   "x": "Les rebelles houthis ont mené une frappe de drone sur une école à Taiz.",
-   "lien": "actualite.html#n-seven-killed-in-strike-on-school-in-yemen-s-taiz-medical-sou",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "seven-killed-in-strike-on-school-in-yemen-s-taiz-medical-sou",
-   "n": 2,
-   "s": "Frappe de drone houthie sur une école au Yémen",
-   "q": "Dans quelle ville yéménite l’école visée se trouve-t-elle ?",
-   "c": [
-    "Taiz",
-    "Sanaa",
-    "Aden",
-    "Hodeïda"
-   ],
-   "b": 0,
-   "x": "La frappe de drone a eu lieu dans la ville de Taiz au Yémen.",
-   "lien": "actualite.html#n-seven-killed-in-strike-on-school-in-yemen-s-taiz-medical-sou",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "abandonment-of-safe-medical-advice-by-llms-under-patient-res",
-   "n": 1,
-   "s": "Étude sur les conseils médicaux des IA",
-   "q": "Quel type de modèle a abandonné des conseils médicaux sûrs face à l’insistance ?",
-   "c": [
-    "Modèles de langage",
-    "Réseaux de neurones",
-    "Algorithmes de recherche",
-    "Systèmes experts"
-   ],
-   "b": 0,
-   "x": "Les modèles de langage (LLM) ont abandonné des conseils médicaux sûrs si l’utilisateur insistait.",
-   "lien": "actualite.html#n-abandonment-of-safe-medical-advice-by-llms-under-patient-res",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "afd-takes-power-in-saxony-anhalt-here-s-what-first-far-right",
-   "n": 1,
-   "s": "Victoire électorale de l’AfD en Saxe-Anhalt",
-   "q": "Quel parti d’extrême droite a remporté une élection régionale en Saxe-Anhalt ?",
-   "c": [
-    "Alternative für Deutschland",
-    "Parti national-démocrate",
-    "Die Heimat",
-    "Union chrétienne-démocrate"
-   ],
-   "b": 0,
-   "x": "L’Alternative für Deutschland (AfD) a remporté l’élection régionale en Saxe-Anhalt.",
-   "lien": "actualite.html#n-afd-takes-power-in-saxony-anhalt-here-s-what-first-far-right",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "forets-du-bassin-du-congo-comment-leur-eviter-le-sort-que-le",
-   "n": 2,
-   "s": "Étude sur la protection des forêts du bassin du Congo",
-   "q": "Quelle autre forêt tropicale est mentionnée comme subissant des incendies ?",
-   "c": [
-    "Amazonie",
-    "Forêt de Bornéo",
-    "Forêt de Sumatra",
-    "Forêt de Taïga"
-   ],
-   "b": 0,
-   "x": "L’Amazonie subit des incendies que l’on veut éviter au bassin du Congo.",
-   "lien": "actualite.html#n-forets-du-bassin-du-congo-comment-leur-eviter-le-sort-que-le",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "coraux-certaines-especes-peuvent-evoluer-rapidement-face-au-",
-   "n": 1,
-   "s": "Une étude génétique sur les coraux de la Grande Barrière",
-   "q": "Où se situe la Grande Barrière de corail étudiée ?",
-   "c": [
-    "Au large de l’Australie",
-    "Au large du Brésil",
-    "Au large de l’Inde",
-    "Au large de l’Indonésie"
-   ],
-   "b": 0,
-   "x": "La Grande Barrière de corail se trouve au large de l’Australie.",
-   "lien": "actualite.html#n-coraux-certaines-especes-peuvent-evoluer-rapidement-face-au-",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "en-equateur-au-moins-17-morts-apres-des-inondations-et-des-g",
-   "n": 1,
-   "s": "Inondations en Équateur",
-   "q": "Quel phénomène climatique est à l’origine des inondations en Équateur ?",
-   "c": [
-    "El Niño",
-    "La Niña",
-    "Mousson",
-    "Cyclone"
-   ],
-   "b": 0,
-   "x": "Les fortes pluies sont attribuées au phénomène climatique El Niño.",
-   "lien": "actualite.html#n-en-equateur-au-moins-17-morts-apres-des-inondations-et-des-g",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "congo-s-deadliest-ebola-outbreak-surpasses-7-000-deaths",
-   "n": 2,
-   "s": "Épidémie d’Ebola en RDC",
-   "q": "Quelle province de l’est de la RDC est particulièrement touchée par Ebola ?",
-   "c": [
-    "Nord-Kivu",
-    "Kinshasa",
-    "Lubumbashi",
-    "Mbuji-Mayi"
-   ],
-   "b": 0,
-   "x": "Les combats dans l’est du pays, notamment au Nord-Kivu, entravent la surveillance.",
-   "lien": "actualite.html#n-congo-s-deadliest-ebola-outbreak-surpasses-7-000-deaths",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "au-soudan-l-armee-accuse-les-paramilitaires-d-avoir-lance-un",
-   "n": 2,
-   "s": "Affrontements à la frontière soudano-éthiopienne",
-   "q": "Quel groupe paramilitaire l’armée soudanaise accuse-t-elle d’avoir lancé l’attaque ?",
-   "c": [
-    "Forces de soutien rapide",
-    "Janjawid",
-    "Armée de libération du Soudan",
-    "Mouvement pour la justice et l’égalité"
-   ],
-   "b": 0,
-   "x": "L’armée soudanaise accuse les paramilitaires des Forces de soutien rapide d’avoir lancé une attaque.",
-   "lien": "actualite.html#n-au-soudan-l-armee-accuse-les-paramilitaires-d-avoir-lance-un",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "au-soudan-l-armee-accuse-les-paramilitaires-d-avoir-lance-un",
-   "n": 3,
-   "s": "Affrontements à la frontière soudano-éthiopienne",
-   "q": "Quel Premier ministre éthiopien a ordonné aux combattants de se tenir à l’écart de la frontière ?",
-   "c": [
-    "Abiy Ahmed",
-    "Hailemariam Desalegn",
-    "Meles Zenawi",
-    "Sahle-Work Zewde"
-   ],
-   "b": 0,
-   "x": "Le Premier ministre éthiopien Abiy Ahmed a ordonné aux combattants des FSR de se tenir à l’écart de la frontière.",
-   "lien": "actualite.html#n-au-soudan-l-armee-accuse-les-paramilitaires-d-avoir-lance-un",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "presidentielle-2027-l-election-avancee-d-une-semaine-raphael",
-   "n": 2,
-   "s": "Avancement de l’élection présidentielle française",
-   "q": "Quelle institution a annoncé le changement de date de l’élection présidentielle ?",
-   "c": [
-    "L’Élysée",
-    "Le Conseil constitutionnel",
-    "Le ministère de l’Intérieur",
-    "L’Assemblée nationale"
-   ],
-   "b": 0,
-   "x": "L’Élysée a annoncé ce mercredi 23 décembre le changement de date.",
-   "lien": "actualite.html#n-presidentielle-2027-l-election-avancee-d-une-semaine-raphael",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "la-russie-frappe-kyiv-avec-des-missiles-balistiques-a-l-expi",
-   "n": 2,
-   "s": "Frappe russe sur Kyiv après la trêve de Noël",
-   "q": "Quel type d’infrastructure civile a été touché par les missiles russes à Kyiv ?",
-   "c": [
-    "L’alimentation en eau",
-    "Le réseau électrique",
-    "Les hôpitaux",
-    "Les écoles"
-   ],
-   "b": 0,
-   "x": "L’attaque a coupé l’eau dans une grande partie de la ville.",
-   "lien": "actualite.html#n-la-russie-frappe-kyiv-avec-des-missiles-balistiques-a-l-expi",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "cybersecurite-alerte-au-ministere-de-l-interieur-qui-confirm",
-   "n": 3,
-   "s": "Alerte cyber au ministère de l’Intérieur",
-   "q": "Quelle agence européenne de cybersécurité est citée dans l’article ?",
-   "c": [
-    "Enisa",
-    "Europol",
-    "Frontex",
-    "ECDC"
-   ],
-   "b": 0,
-   "x": "Dimitra Liveri, cheffe du département Résilience des systèmes critiques, travaille à l’Enisa.",
-   "lien": "actualite.html#n-cybersecurite-alerte-au-ministere-de-l-interieur-qui-confirm",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "en-serbie-une-presidentielle-sous-le-choc-d-une-explosion-me",
-   "n": 2,
-   "s": "Élection présidentielle en Serbie après une explosion",
-   "q": "Quel type d’usine a explosé à Barić avant le scrutin ?",
-   "c": [
-    "Une usine d’explosifs",
-    "Une usine chimique",
-    "Une raffinerie",
-    "Une centrale nucléaire"
-   ],
-   "b": 0,
-   "x": "L’explosion d’une usine de fabrication d’explosifs à Barić a eu lieu dix jours avant le scrutin.",
-   "lien": "actualite.html#n-en-serbie-une-presidentielle-sous-le-choc-d-une-explosion-me",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "missile-russe-abattu-en-finlande-nouveau-signe-de-la-menace-",
-   "n": 2,
-   "s": "Un missile russe abattu par la Finlande",
-   "q": "Quel président a déclaré que l’incident n’était pas un acte délibéré ?",
-   "c": [
-    "Alexander Stubb",
-    "Vladimir Poutine",
-    "Petteri Orpo",
-    "Sauli Niinistö"
-   ],
-   "b": 0,
-   "x": "Le président finlandais Alexander Stubb a estimé qu’il ne s’agissait pas d’un acte délibéré contre la Finlande.",
-   "lien": "actualite.html#n-missile-russe-abattu-en-finlande-nouveau-signe-de-la-menace-",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "russia-targets-kyiv-with-missiles-as-christmas-ceasefire-exp",
-   "n": 2,
-   "s": "Frappes russes sur Kiev après la trêve de Noël",
-   "q": "Quel pays a négocié la trêve de Noël de 48 heures ?",
-   "c": [
-    "États-Unis",
-    "France",
-    "Turquie",
-    "Arabie saoudite"
-   ],
-   "b": 0,
-   "x": "La trêve de Noël a été négociée par les États-Unis.",
-   "lien": "actualite.html#n-russia-targets-kyiv-with-missiles-as-christmas-ceasefire-exp",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "ukraine-et-russie-denoncent-des-violations-a-l-approche-de-l",
-   "n": 2,
-   "s": "Trêve de Noël entre l’Ukraine et la Russie",
-   "q": "Combien de trêves de 48 heures étaient prévues pendant les fêtes ?",
-   "c": [
-    "Trois",
-    "Deux",
-    "Une",
-    "Quatre"
-   ],
-   "b": 0,
-   "x": "Trois cessez-le-feu de 48 heures chacun étaient prévus entre Moscou et Kiev pendant les fêtes catholiques et orthodoxes.",
-   "lien": "actualite.html#n-ukraine-et-russie-denoncent-des-violations-a-l-approche-de-l",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "bebes-defenestres-a-pantin-le-suspect-qui-nie-les-faits-pres",
-   "n": 2,
-   "s": "Défenestration de deux bébés à Pantin",
-   "q": "Quel parquet a annoncé la présentation du suspect à un juge ?",
-   "c": [
-    "Bobigny",
-    "Paris",
-    "Saint-Denis",
-    "Créteil"
-   ],
-   "b": 0,
-   "x": "Le parquet de Bobigny a annoncé que le suspect serait présenté à un juge d’instruction.",
-   "lien": "actualite.html#n-bebes-defenestres-a-pantin-le-suspect-qui-nie-les-faits-pres",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "loi-du-23-decembre-2026-relative-a-la-resilience-des-infrast",
-   "n": 1,
-   "s": "Loi française sur la sécurité des infrastructures critiques",
-   "q": "Quel pays a adopté une loi sur la sécurité des infrastructures critiques le 23 décembre 2026 ?",
-   "c": [
-    "France",
-    "Allemagne",
-    "Italie",
-    "Espagne"
-   ],
-   "b": 0,
-   "x": "La France a adopté cette loi pour renforcer la sécurité de ses infrastructures critiques.",
-   "lien": "actualite.html#n-loi-du-23-decembre-2026-relative-a-la-resilience-des-infrast",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "la-finlande-soup-onne-un-avion-militaire-russe-d-avoir-viole",
-   "n": 1,
-   "s": "Violation de l’espace aérien finlandais",
-   "q": "Quel pays est soupçonné d’avoir violé l’espace aérien finlandais le soir de Noël ?",
-   "c": [
-    "La Russie",
-    "La Suède",
-    "La Norvège",
-    "L’Estonie"
-   ],
-   "b": 0,
-   "x": "La Finlande soupçonne un avion militaire russe d’avoir violé son espace aérien le 25 décembre.",
-   "lien": "actualite.html#n-la-finlande-soup-onne-un-avion-militaire-russe-d-avoir-viole",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "la-finlande-soup-onne-un-avion-militaire-russe-d-avoir-viole",
-   "n": 2,
-   "s": "Violation de l’espace aérien finlandais",
-   "q": "Quel président finlandais a évoqué un missile russe abattu par l’armée ?",
-   "c": [
-    "Alexander Stubb",
-    "Sauli Niinistö",
-    "Petteri Orpo",
-    "Tarja Halonen"
-   ],
-   "b": 0,
-   "x": "Le président finlandais Alexander Stubb a déclaré qu’un objet volant non identifié abattu était probablement un missile russe.",
-   "lien": "actualite.html#n-la-finlande-soup-onne-un-avion-militaire-russe-d-avoir-viole",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "missile-strikes-reported-in-kyiv-moments-after-christmas-cea",
-   "n": 2,
-   "s": "Attaque de missiles sur Kiev après la trêve de Noël",
-   "q": "Quel maire a signalé les explosions et exhorté les habitants à se mettre à l’abri ?",
-   "c": [
-    "Vitali Klitschko",
-    "Volodymyr Zelensky",
-    "Denys Chmyhal",
-    "Andriy Yermak"
-   ],
-   "b": 0,
-   "x": "Le maire de Kiev, Vitali Klitschko, a rapporté des explosions et demandé aux habitants de se mettre à l’abri.",
-   "lien": "actualite.html#n-missile-strikes-reported-in-kyiv-moments-after-christmas-cea",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "la-justice-neerlandaise-interdit-a-meta-de-vendre-ses-lunett",
-   "n": 1,
-   "s": "Interdiction de vente des lunettes connectées Meta aux Pays-Bas",
-   "q": "Quel pays a interdit la vente des lunettes connectées de Meta ?",
-   "c": [
-    "Les Pays-Bas",
-    "La France",
-    "L’Allemagne",
-    "La Belgique"
-   ],
-   "b": 0,
-   "x": "La justice néerlandaise a interdit la vente des lunettes connectées Meta aux Pays-Bas.",
-   "lien": "actualite.html#n-la-justice-neerlandaise-interdit-a-meta-de-vendre-ses-lunett",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "kiev-des-ukrainiens-se-refugient-dans-le-metro-a-quelques-he",
-   "n": 2,
-   "s": "Réfugiés dans le métro de Kiev après la fin de la trêve de Noël",
-   "q": "Quel maire de Kiev a signalé une attaque de missiles balistiques ?",
-   "c": [
-    "Vitali Klitschko",
-    "Volodymyr Zelensky",
-    "Denys Chmyhal",
-    "Andriy Yermak"
-   ],
-   "b": 0,
-   "x": "Le maire de Kiev, Vitali Klitschko, a annoncé une attaque de missiles balistiques sur Telegram.",
-   "lien": "actualite.html#n-kiev-des-ukrainiens-se-refugient-dans-le-metro-a-quelques-he",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "etats-unis-la-chine-promet-une-riposte-apres-les-nouvelles-r",
-   "n": 1,
-   "s": "Nouvelles restrictions américaines sur les puces",
-   "q": "Quel pays a promis une riposte après les nouvelles restrictions américaines sur les puces ?",
-   "c": [
-    "La Chine",
-    "La Russie",
-    "Le Japon",
-    "La Corée du Sud"
-   ],
-   "b": 0,
-   "x": "La Chine a promis de riposter après les nouvelles restrictions américaines sur les puces.",
-   "lien": "actualite.html#n-etats-unis-la-chine-promet-une-riposte-apres-les-nouvelles-r",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "could-russia-ukraine-christmas-truce-lead-to-a-longer-ceasef",
-   "n": 1,
-   "s": "Trêve de Noël entre la Russie et l’Ukraine",
-   "q": "Quelle trêve a été négociée entre la Russie et l’Ukraine pour Noël ?",
-   "c": [
-    "Une trêve de Noël",
-    "Une trêve du Nouvel An",
-    "Une trêve de Pâques",
-    "Une trêve d’été"
-   ],
-   "b": 0,
-   "x": "Une trêve de Noël a été négociée par le président Trump entre la Russie et l’Ukraine.",
-   "lien": "actualite.html#n-could-russia-ukraine-christmas-truce-lead-to-a-longer-ceasef",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "us-warship-spotted-off-cuba-as-fears-of-military-strike-moun",
-   "n": 2,
-   "s": "Navire de guerre américain repéré au large de Cuba",
-   "q": "Quel président américain n’a pas exclu une attaque contre Cuba ?",
-   "c": [
-    "Donald Trump",
-    "Joe Biden",
-    "Barack Obama",
-    "George W. Bush"
-   ],
-   "b": 0,
-   "x": "Le président Trump n’a pas exclu une attaque contre Cuba, selon l’article.",
-   "lien": "actualite.html#n-us-warship-spotted-off-cuba-as-fears-of-military-strike-moun",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "deterrence-japan-to-pay-record-us-10-billion-to-host-us-forc",
-   "n": 2,
-   "s": "Le Japon augmente sa contribution pour les troupes américaines",
-   "q": "Quel pays voisin du Japon est cité comme source d’inquiétude pour la défense japonaise ?",
-   "c": [
-    "Chine",
-    "Russie",
-    "Corée du Nord",
-    "Taïwan"
-   ],
-   "b": 0,
-   "x": "L’activité militaire croissante de la Chine près du sud-ouest du Japon a alarmé les responsables nippons.",
-   "lien": "actualite.html#n-deterrence-japan-to-pay-record-us-10-billion-to-host-us-forc",
-   "date_fait": "2026-12-25"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "perou-le-bilan-de-la-coulee-de-boue-provoquee-par-des-pluies",
-   "n": 1,
-   "s": "Coulée de boue meurtrière au Pérou",
-   "q": "Quel phénomène climatique a provoqué la coulée de boue au Pérou ?",
-   "c": [
-    "El Niño",
-    "La Niña",
-    "Ouragan",
-    "Mousson"
-   ],
-   "b": 0,
-   "x": "La coulée de boue a été provoquée par des pluies liées à El Niño.",
-   "lien": "actualite.html#n-perou-le-bilan-de-la-coulee-de-boue-provoquee-par-des-pluies",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "perou-le-bilan-de-la-coulee-de-boue-provoquee-par-des-pluies",
-   "n": 2,
-   "s": "Coulée de boue meurtrière au Pérou",
-   "q": "Quelle organisation a annoncé qu’El Niño 2026-2027 est le plus intense depuis 1950 ?",
-   "c": [
-    "Organisation météorologique mondiale",
-    "ONU",
-    "Banque mondiale",
-    "Croix-Rouge"
-   ],
-   "b": 0,
-   "x": "L’Organisation météorologique mondiale (OMM) a annoncé qu’El Niño 2026-2027 est le plus intense depuis 1950.",
-   "lien": "actualite.html#n-perou-le-bilan-de-la-coulee-de-boue-provoquee-par-des-pluies",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "ukraine-guterres-appelle-a-transformer-la-treve-de-noel-en-c",
-   "n": 1,
-   "s": "Trêve de Noël en Ukraine",
-   "q": "Quel dirigeant de l’ONU a appelé à une trêve de Noël en Ukraine ?",
-   "c": [
-    "António Guterres",
-    "Ban Ki-moon",
-    "Kofi Annan",
-    "Boutros Boutros-Ghali"
-   ],
-   "b": 0,
-   "x": "Le secrétaire général de l’ONU, António Guterres, a exhorté Kiev et Moscou à une trêve de Noël.",
-   "lien": "actualite.html#n-ukraine-guterres-appelle-a-transformer-la-treve-de-noel-en-c",
-   "date_fait": "2026-12-26"
-  },
-  {
-   "jour": "2026-12-26",
-   "src": "china-pitches-ops-sindoor-narrative-to-sell-j-10c-fighters-l",
-   "n": 2,
-   "s": "Le Bangladesh achète des avions de combat chinois",
-   "q": "Quel pays voisin du Bangladesh est un rival régional de la Chine ?",
-   "c": [
-    "Inde",
-    "Pakistan",
-    "Birmanie",
-    "Népal"
-   ],
-   "b": 0,
-   "x": "L’Inde est un rival régional de la Chine, et cet achat envoie un signal à l’Inde.",
-   "lien": "actualite.html#n-china-pitches-ops-sindoor-narrative-to-sell-j-10c-fighters-l",
-   "date_fait": "2026-12-26"
   }
  ],
  "traitees": {
-  "la-finlande-soup-onne-un-avion-militaire-russe-d-avoir-viole": "2026-12-26",
-  "missile-strikes-reported-in-kyiv-moments-after-christmas-cea": "2026-12-26",
-  "la-justice-neerlandaise-interdit-a-meta-de-vendre-ses-lunett": "2026-12-26",
-  "kiev-des-ukrainiens-se-refugient-dans-le-metro-a-quelques-he": "2026-12-26",
-  "etats-unis-la-chine-promet-une-riposte-apres-les-nouvelles-r": "2026-12-26",
-  "au-bangladesh-sheikh-hasina-ex-premiere-ministre-condamnee-a": "2026-12-26",
-  "spacex-reconnait-avoir-limite-les-capacites-de-starlink-en-u": "2026-12-26",
-  "could-russia-ukraine-christmas-truce-lead-to-a-longer-ceasef": "2026-12-26",
-  "bebes-defenestres-a-pantin-le-suspect-nie-les-faits-et-sera-": "2026-12-26",
-  "us-warship-spotted-off-cuba-as-fears-of-military-strike-moun": "2026-12-26",
-  "deterrence-japan-to-pay-record-us-10-billion-to-host-us-forc": "2026-12-26",
-  "nucleaire-pourquoi-edf-et-orano-signent-un-cheque-record-a-1": "2026-12-26",
-  "perou-le-bilan-de-la-coulee-de-boue-provoquee-par-des-pluies": "2026-12-26",
-  "ukraine-guterres-appelle-a-transformer-la-treve-de-noel-en-c": "2026-12-26",
-  "china-pitches-ops-sindoor-narrative-to-sell-j-10c-fighters-l": "2026-12-26",
-  "missile-russe-abattu-en-finlande-nouveau-signe-de-la-menace-": "2026-12-26",
-  "russia-targets-kyiv-with-missiles-as-christmas-ceasefire-exp": "2026-12-26",
-  "ukraine-et-russie-denoncent-des-violations-a-l-approche-de-l": "2026-12-26",
-  "bebes-defenestres-a-pantin-le-suspect-qui-nie-les-faits-pres": "2026-12-26",
-  "bangladesh-signs-fighter-jet-deal-with-china-to-acquire-j-10": "2026-12-26",
-  "loi-du-23-decembre-2026-relative-a-la-resilience-des-infrast": "2026-12-26",
-  "coronavirus-mers-trois-cas-en-chine-soulevent-la-question-de": "2026-12-26",
-  "la-russie-frappe-kyiv-avec-des-missiles-balistiques-a-l-expi": "2026-12-26",
-  "cybersecurite-alerte-au-ministere-de-l-interieur-qui-confirm": "2026-12-26",
-  "world-news-in-brief-deadly-attacks-in-ukraine-civilians-kill": "2026-12-26",
-  "en-serbie-une-presidentielle-sous-le-choc-d-une-explosion-me": "2026-12-26",
-  "la-desinformation-en-sante": "2026-12-26",
-  "tchad-56-militaires-tues-dans-des-combats-avec-les-djihadist": "2026-12-26",
-  "tchad-au-moins-56-soldats-tues-dans-des-combats-avec-les-ter": "2026-12-26",
-  "en-equateur-au-moins-17-morts-apres-des-inondations-et-des-g": "2026-12-26",
-  "guerre-en-ukraine-kiev-et-moscou-observent-un-fragile-cessez": "2026-12-26",
-  "cannot-remain-apart-from-you-hasina-s-message-before-planned": "2026-12-26",
-  "rd-congo-au-moins-115-morts-et-12-disparus-apres-des-pluies-": "2026-12-26",
-  "congo-s-deadliest-ebola-outbreak-surpasses-7-000-deaths": "2026-12-26",
-  "au-soudan-l-armee-accuse-les-paramilitaires-d-avoir-lance-un": "2026-12-26",
-  "presidentielle-2027-l-election-avancee-d-une-semaine-raphael": "2026-12-26",
-  "finlande-l-engin-volant-abattu-en-plein-c-ur-du-pays-serait-": "2026-12-26",
-  "guerre-en-ukraine-kiev-frappee-par-des-missiles-russes-des-l": "2026-12-26",
-  "au-tchad-une-attaque-de-boko-haram-fait-56-morts-dans-les-ra": "2026-12-26",
-  "au-large-de-cuba-un-navire-de-guerre-americain-surprend-des-": "2026-12-26",
-  "ebola-plus-de-7-000-morts-en-republique-democratique-du-cong": "2026-12-26",
-  "en-conflit-avec-le-gouvernement-le-hezbollah-bloque-l-acces-": "2026-12-26",
-  "seven-killed-in-strike-on-school-in-yemen-s-taiz-medical-sou": "2026-12-26",
-  "abandonment-of-safe-medical-advice-by-llms-under-patient-res": "2026-12-26",
-  "afd-takes-power-in-saxony-anhalt-here-s-what-first-far-right": "2026-12-26",
-  "forets-du-bassin-du-congo-comment-leur-eviter-le-sort-que-le": "2026-12-26",
-  "coraux-certaines-especes-peuvent-evoluer-rapidement-face-au-": "2026-12-26",
   "donald-tusk-annonce-qu-un-drone-probablement-russe-a-viole-l": "2026-12-27",
   "guerre-en-ukraine-une-heure-apres-la-treve-de-noel-les-bomba": "2026-12-27",
   "cuba-l-armee-americaine-repositionne-une-vingtaine-d-avions-": "2026-12-27",
@@ -12842,6 +12574,27 @@
   "l-anssi-doit-reevaluer-la-securite-du-vote-electronique-avan": "2027-01-01",
   "les-echecs-du-double-quinquennat-d-emmanuel-macron": "2027-01-01",
   "le-marche-automobile-fran-ais-a-rebondi-en-2026-porte-par-l-": "2027-01-01",
-  "presidentielle-2027-sebastien-lecornu-avertit-qu-il-est-poss": "2027-01-01"
+  "presidentielle-2027-sebastien-lecornu-avertit-qu-il-est-poss": "2027-01-01",
+  "apres-avoir-attaque-cuba-trump-abandonne-t-il-ta-wan-a-xi-ji": "2027-01-02",
+  "iran-warns-us-and-israel-of-heavy-consequences-after-joint-s": "2027-01-02",
+  "u-s-and-israel-launch-major-strikes-against-iran": "2027-01-02",
+  "donald-trump-relance-la-guerre-contre-l-iran-et-defie-le-con": "2027-01-02",
+  "double-epic-fury-trump-as-us-drops-mother-of-all-bombs-on-ir": "2027-01-02",
+  "iran-vows-prompt-decisive-response-as-trump-weighs-new-attac": "2027-01-02",
+  "trump-reportedly-meets-with-aides-to-discuss-options-for-new": "2027-01-02",
+  "l-ukraine-et-la-russie-s-accusent-mutuellement-de-centaines-": "2027-01-02",
+  "gaza-au-moins-18-morts-dont-quatre-enfants-dans-des-frappes-": "2027-01-02",
+  "louie-perez-cofondateur-du-groupe-los-lobos-et-auteur-du-tub": "2027-01-02",
+  "dans-les-coulisses-des-derniers-v-ux-d-emmanuel-macron-on-of": "2027-01-02",
+  "avalanches-dans-le-cachemire-indien-plus-de-70-morts-et-une-": "2027-01-02",
+  "u-s-israel-attacks-raise-question-over-fate-of-iran-s-new-su": "2027-01-02",
+  "kashmir-villagers-tell-bbc-they-dug-for-avalanche-survivors-": "2027-01-02",
+  "trump-signs-bill-banning-chinese-car-sales-until-at-least-20": "2027-01-02",
+  "donald-trump-exhume-une-vieille-loi-anti-communiste-contre-l": "2027-01-02",
+  "un-force-says-begins-orderly-withdrawal-from-lebanon": "2027-01-02",
+  "nous-allons-voir-si-c-est-efficace-la-grece-devient-le-premi": "2027-01-02",
+  "ukrainians-to-enter-new-year-with-power-outages-and-threat-o": "2027-01-02",
+  "tempete-eric-ce-1er-janvier-annonce-t-il-une-annee-2027-de-c": "2027-01-02",
+  "la-prefecture-de-police-de-paris-interdit-les-rassemblements": "2027-01-02"
  }
 }

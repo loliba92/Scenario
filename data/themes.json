@@ -1,6 +1,6 @@
 {
  "version": 1,
- "genere_le": "2027-01-01",
+ "genere_le": "2027-01-02",
  "jours": {
   "2026-11-26": {
    "total": 1,
@@ -242,93 +242,73 @@
    }
   },
   "2026-12-24": {
-   "total": 2,
+   "total": 1,
    "themes": {
-    "Trump et États-Unis": 1,
-    "Épidémie Ebola en RDC": 1
+    "Trump et États-Unis": 1
    },
    "medias": {
-    "Trump et États-Unis": 3,
-    "Épidémie Ebola en RDC": 2
+    "Trump et États-Unis": 3
    }
   },
   "2026-12-25": {
-   "total": 9,
-   "themes": {
-    "Réseaux sociaux": 1,
-    "Intelligence artificielle": 1,
-    "Cybersécurité": 1,
-    "Asie": 2,
-    "Climat et météo": 1,
-    "Autres sports": 1
-   },
-   "medias": {
-    "Réseaux sociaux": 2,
-    "Intelligence artificielle": 6,
-    "Cybersécurité": 2,
-    "Asie": 3,
-    "Climat et météo": 1,
-    "Autres sports": 4
-   }
+   "total": 1,
+   "themes": {},
+   "medias": {}
   },
   "2026-12-26": {
-   "total": 35,
+   "total": 13,
    "themes": {
     "Intelligence artificielle": 1,
     "Espace et astronomie": 1,
     "Musique": 1,
-    "Cybersécurité": 4,
-    "Cinéma et séries": 3,
+    "Cybersécurité": 1,
+    "Cinéma et séries": 1,
     "Extrême droite en Europe": 1,
     "Trump et États-Unis": 1,
-    "Proche-Orient": 1,
-    "Asie": 3,
-    "Climat et météo": 2
+    "Proche-Orient": 1
    },
    "medias": {
     "Intelligence artificielle": 3,
     "Espace et astronomie": 2,
     "Musique": 3,
-    "Cybersécurité": 10,
-    "Cinéma et séries": 6,
+    "Cybersécurité": 4,
+    "Cinéma et séries": 3,
     "Extrême droite en Europe": 5,
     "Trump et États-Unis": 3,
-    "Proche-Orient": 6,
-    "Asie": 11,
-    "Climat et météo": 2
+    "Proche-Orient": 6
    }
   },
   "2026-12-27": {
-   "total": 40,
+   "total": 36,
    "themes": {
     "Ukraine et Russie": 4,
     "Intelligence artificielle": 1,
     "Climat et météo": 2,
-    "Présidentielle 2027": 2,
+    "Présidentielle 2027": 1,
     "Trump et États-Unis": 4,
     "Asie": 3,
     "Budget de la France": 1,
     "Extrême droite en Europe": 1,
     "Espace et astronomie": 1,
-    "Proche-Orient": 3,
+    "Proche-Orient": 2,
     "Cybersécurité": 1
    },
    "medias": {
     "Ukraine et Russie": 47,
     "Intelligence artificielle": 2,
     "Climat et météo": 5,
-    "Présidentielle 2027": 15,
+    "Présidentielle 2027": 6,
     "Trump et États-Unis": 24,
     "Asie": 11,
     "Budget de la France": 1,
     "Extrême droite en Europe": 1,
     "Espace et astronomie": 14,
-    "Proche-Orient": 34,
+    "Proche-Orient": 24,
     "Cybersécurité": 4
    }
   },
   "2026-12-28": {
-   "total": 54,
+   "total": 52,
    "themes": {
     "Ukraine et Russie": 4,
     "Cybersécurité": 3,
@@ -394,15 +374,15 @@
    }
   },
   "2026-12-30": {
-   "total": 76,
+   "total": 74,
    "themes": {
     "Livres et théâtre": 2,
     "Musique": 2,
-    "Ukraine et Russie": 9,
     "Budget de la France": 3,
     "Football": 1,
     "Cybersécurité": 2,
-    "Trump et États-Unis": 17,
+    "Ukraine et Russie": 8,
+    "Trump et États-Unis": 15,
     "Asie": 6,
     "Réseaux sociaux": 2,
     "Climat et météo": 3,
@@ -414,11 +394,11 @@
    "medias": {
     "Livres et théâtre": 4,
     "Musique": 2,
-    "Ukraine et Russie": 56,
     "Budget de la France": 8,
     "Football": 2,
     "Cybersécurité": 11,
-    "Trump et États-Unis": 131,
+    "Ukraine et Russie": 52,
+    "Trump et États-Unis": 125,
     "Asie": 51,
     "Réseaux sociaux": 6,
     "Climat et météo": 6,
@@ -429,13 +409,13 @@
    }
   },
   "2026-12-31": {
-   "total": 79,
+   "total": 77,
    "themes": {
     "Asie": 6,
     "Proche-Orient": 1,
-    "Ukraine et Russie": 3,
-    "Réseaux sociaux": 3,
-    "Trump et États-Unis": 7,
+    "Ukraine et Russie": 2,
+    "Réseaux sociaux": 2,
+    "Trump et États-Unis": 6,
     "Épidémie Ebola en RDC": 1,
     "Mouvement lycéen": 3,
     "Musique": 1,
@@ -453,9 +433,9 @@
    "medias": {
     "Asie": 16,
     "Proche-Orient": 4,
-    "Ukraine et Russie": 20,
-    "Réseaux sociaux": 36,
-    "Trump et États-Unis": 29,
+    "Ukraine et Russie": 2,
+    "Réseaux sociaux": 26,
+    "Trump et États-Unis": 26,
     "Épidémie Ebola en RDC": 2,
     "Mouvement lycéen": 9,
     "Musique": 1,
@@ -472,44 +452,55 @@
    }
   },
   "2027-01-01": {
-   "total": 70,
+   "total": 71,
    "themes": {
-    "Réseaux sociaux": 2,
-    "Proche-Orient": 3,
+    "Trump et États-Unis": 11,
+    "Musique": 3,
+    "Proche-Orient": 2,
+    "Jeux vidéo": 2,
     "Présidentielle 2027": 3,
-    "Asie": 8,
-    "Trump et États-Unis": 10,
-    "Musique": 2,
+    "Asie": 7,
+    "Réseaux sociaux": 1,
     "Budget de la France": 3,
     "Mouvement lycéen": 1,
-    "Énergie et nucléaire": 3,
+    "Énergie et nucléaire": 2,
     "Autres sports": 1,
-    "Jeux vidéo": 1,
-    "Cinéma et séries": 1,
     "Cybersécurité": 2,
-    "Climat et météo": 2,
+    "Climat et météo": 1,
     "Épidémie Ebola en RDC": 1,
-    "Ukraine et Russie": 1,
     "Télévision": 1
    },
    "medias": {
-    "Réseaux sociaux": 5,
-    "Proche-Orient": 48,
+    "Trump et États-Unis": 135,
+    "Musique": 22,
+    "Proche-Orient": 33,
+    "Jeux vidéo": 4,
     "Présidentielle 2027": 6,
-    "Asie": 47,
-    "Trump et États-Unis": 99,
-    "Musique": 8,
-    "Budget de la France": 20,
+    "Asie": 27,
+    "Réseaux sociaux": 1,
+    "Budget de la France": 22,
     "Mouvement lycéen": 3,
-    "Énergie et nucléaire": 19,
+    "Énergie et nucléaire": 7,
     "Autres sports": 2,
-    "Jeux vidéo": 2,
-    "Cinéma et séries": 2,
     "Cybersécurité": 23,
-    "Climat et météo": 33,
+    "Climat et météo": 21,
     "Épidémie Ebola en RDC": 4,
-    "Ukraine et Russie": 43,
     "Télévision": 5
+   }
+  },
+  "2027-01-02": {
+   "total": 7,
+   "themes": {
+    "Asie": 1,
+    "Réseaux sociaux": 1,
+    "Proche-Orient": 3,
+    "Ukraine et Russie": 1
+   },
+   "medias": {
+    "Asie": 17,
+    "Réseaux sociaux": 5,
+    "Proche-Orient": 61,
+    "Ukraine et Russie": 45
    }
   }
  }

@@ -893,9 +893,9 @@
    "variation": 1
   },
   "2026-12-29": {
-   "score": 35,
+   "score": 34,
    "etiquette": "Inquiétant",
-   "nb": 67,
+   "nb": 66,
    "cote": "off",
    "facteurs": [
     {
@@ -903,7 +903,7 @@
      "titre": "75 000 morts à Gaza, selon les autorités locales",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 5
+     "part": 6
     },
     {
      "id": "cuba-severs-diplomatic-ties-with-u-s-after-completely-unjust",
@@ -913,8 +913,8 @@
      "part": 2
     },
     {
-     "id": "la-grece-interdira-les-reseaux-sociaux-aux-enfants-de-moins-",
-     "titre": "La Grèce va interdire les réseaux sociaux aux moins de 15 ans",
+     "id": "paracetamol-made-in-france-les-premieres-bo-tes-arriveront-d",
+     "titre": "Le paracétamol fabriqué en France arrivera en pharmacie en juillet, sans coûter plus cher aux patients",
      "sens": "on",
      "facteur": "avis du modèle",
      "part": 3
@@ -927,22 +927,22 @@
      "Au moins 34 personnes ont été tuées dans l'attaque d'une église au Mozambique"
     ],
     "on": [
-     "La Grèce va interdire les réseaux sociaux aux moins de 15 ans",
      "Le paracétamol fabriqué en France arrivera en pharmacie en juillet, sans coûter plus cher aux patients",
-     "Le Royaume-Uni refuse de soutenir les frappes américaines contre Cuba"
+     "Le Royaume-Uni refuse de soutenir les frappes américaines contre Cuba",
+     "Les victimes de violences sexuelles seront systématiquement informées de la sortie de prison de leur agresseur"
     ]
    },
    "sur": 10,
    "inquietent": 43,
-   "rassurent": 5,
+   "rassurent": 4,
    "temps": [
     5,
     38,
     19,
-    5,
+    4,
     0
    ],
-   "variation": 5
+   "variation": 4
   },
   "2026-12-30": {
    "score": 35,
@@ -994,111 +994,163 @@
     6,
     0
    ],
-   "variation": 0
+   "variation": 1
   },
   "2026-12-31": {
-   "score": 38,
+   "score": 37,
    "etiquette": "Inquiétant",
-   "nb": 69,
+   "nb": 63,
    "cote": "off",
    "facteurs": [
-    {
-     "id": "avalanche-dans-le-cachemire-au-moins-65-personnes-sont-morte",
-     "titre": "Plus de 40 morts dans une avalanche au Cachemire indien",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 5
-    },
-    {
-     "id": "frappes-meurtrieres-entre-l-ukraine-et-la-russie-a-quelques-",
-     "titre": "Dix morts en Russie dans une frappe ukrainienne avant la trêve",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 5
-    },
     {
      "id": "debut-de-la-treve-du-nouvel-an-entre-l-ukraine-et-la-russie-",
      "titre": "Ukraine et Russie : une trêve de 48 heures pour le Nouvel An",
-     "sens": "on",
+     "sens": "off",
      "facteur": "avis du modèle",
-     "part": 7
-    }
-   ],
-   "cotes": {
-    "off": [
-     "Plus de 40 morts dans une avalanche au Cachemire indien",
-     "Dix morts en Russie dans une frappe ukrainienne avant la trêve",
-     "Turquie : un autocar chute dans un ravin, 23 morts"
-    ],
-    "on": [
-     "Ukraine et Russie : une trêve de 48 heures pour le Nouvel An",
-     "Snapchat limitera l'accès des ados à 90 minutes par jour",
-     "Forêts : l'UE interdit d'importer café et cacao issus du déboisement"
-    ]
-   },
-   "sur": 10,
-   "inquietent": 42,
-   "rassurent": 12,
-   "temps": [
-    9,
-    33,
-    15,
-    12,
-    0
-   ],
-   "variation": 3
-  },
-  "2027-01-01": {
-   "score": 38,
-   "etiquette": "Inquiétant",
-   "nb": 69,
-   "cote": "off",
-   "facteurs": [
+     "part": 8
+    },
     {
-     "id": "gaza-15-morts-dont-deux-enfants-dans-des-frappes-et-tirs-isr",
-     "titre": "Gaza : des tirs et frappes israéliens tuent 15 personnes",
+     "id": "en-turquie-la-chute-d-un-autocar-de-tourisme-dans-un-ravin-f",
+     "titre": "Turquie : un autocar chute dans un ravin, 23 morts",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 4
     },
     {
-     "id": "interdites-aux-etats-unis-des-demain-et-jusqu-en-2042-les-vo",
-     "titre": "Trump bannit les voitures chinoises des États-Unis jusqu'en 2042",
+     "id": "snapchat-will-add-a-90-minute-time-limit-for-teens-as-part-o",
+     "titre": "Snapchat limitera l'accès des ados à 90 minutes par jour",
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "part": 5
+    }
+   ],
+   "cotes": {
+    "off": [
+     "Ukraine et Russie : une trêve de 48 heures pour le Nouvel An",
+     "Turquie : un autocar chute dans un ravin, 23 morts",
+     "Frappes américaines : le président cubain refuse de se rendre"
+    ],
+    "on": [
+     "Snapchat limitera l'accès des ados à 90 minutes par jour",
+     "Forêts : l'UE interdit d'importer café et cacao issus du déboisement",
+     "Actions Hermès : l'héritier Nicolas Puech et LVMH arrêtent les procès"
+    ]
+   },
+   "sur": 10,
+   "inquietent": 37,
+   "rassurent": 11,
+   "temps": [
+    7,
+    30,
+    15,
+    11,
+    0
+   ],
+   "variation": 2
+  },
+  "2027-01-01": {
+   "score": 41,
+   "etiquette": "Inquiétant",
+   "nb": 62,
+   "cote": "off",
+   "facteurs": [
+    {
+     "id": "plus-de-vingt-personnes-blessees-dont-six-grievement-dans-un",
+     "titre": "Oise : l'explosion d'un feu de Nouvel An fait plus de vingt blessés",
      "sens": "off",
      "facteur": "avis du modèle",
-     "part": 6
+     "part": 3
+    },
+    {
+     "id": "23-soldiers-killed-45-terrorists-neutralised-in-security-ope",
+     "titre": "Pakistan : 23 soldats et 45 combattants tués selon l'armée",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 1
     },
     {
      "id": "world-welcomes-2027-with-fireworks-and-hopes-for-peace",
      "titre": "Le monde accueille 2027 avec des feux d'artifice et espoirs de paix",
      "sens": "on",
      "facteur": "avis du modèle",
-     "part": 3
+     "part": 4
     }
    ],
    "cotes": {
     "off": [
-     "Gaza : des tirs et frappes israéliens tuent 15 personnes",
-     "Trump bannit les voitures chinoises des États-Unis jusqu'en 2042",
-     "Explosion lors d'un feu de joie du Nouvel An dans l'Oise : plus de 20 blessés"
+     "Oise : l'explosion d'un feu de Nouvel An fait plus de vingt blessés",
+     "Pakistan : 23 soldats et 45 combattants tués selon l'armée",
+     "Des Cubains bloqués à l'étranger retrouvent La Havane après les frappes"
     ],
     "on": [
      "Le monde accueille 2027 avec des feux d'artifice et espoirs de paix",
      "Londres interdit le tabac à vie aux personnes nées dès 2009",
-     "L'Union européenne interdit le gaz liquéfié venu de Russie"
+     "Californie : les réseaux sociaux bridés pour les moins de 16 ans"
     ]
    },
    "sur": 10,
-   "inquietent": 34,
+   "inquietent": 27,
    "rassurent": 8,
    "temps": [
-    7,
-    27,
+    4,
+    23,
     27,
     8,
     0
    ],
-   "variation": 0
+   "variation": 4
+  },
+  "2027-01-02": {
+   "score": 32,
+   "etiquette": "Inquiétant",
+   "nb": 59,
+   "cote": "off",
+   "facteurs": [
+    {
+     "id": "iran-warns-us-and-israel-of-heavy-consequences-after-joint-s",
+     "titre": "Les États-Unis et Israël relancent les grandes frappes contre l'Iran",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 5
+    },
+    {
+     "id": "gaza-au-moins-18-morts-dont-quatre-enfants-dans-des-frappes-",
+     "titre": "Gaza : au moins 18 morts, dont quatre enfants, dans des frappes israéliennes",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 5
+    },
+    {
+     "id": "au-royaume-uni-une-loi-interdisant-a-vie-la-vente-de-cigaret",
+     "titre": "Londres interdit le tabac à vie aux personnes nées dès 2009",
+     "sens": "on",
+     "facteur": "avis du modèle",
+     "part": 2
+    }
+   ],
+   "cotes": {
+    "off": [
+     "Les États-Unis et Israël relancent les grandes frappes contre l'Iran",
+     "Gaza : au moins 18 morts, dont quatre enfants, dans des frappes israéliennes",
+     "Frappes sur Cuba : Taïwan craint que la Chine s'en serve contre elle"
+    ],
+    "on": [
+     "Londres interdit le tabac à vie aux personnes nées dès 2009",
+     "L'Union européenne interdit le gaz liquéfié venu de Russie",
+     "Nouvelles règles bancaires : compensation en cas de fraude"
+    ]
+   },
+   "sur": 10,
+   "inquietent": 29,
+   "rassurent": 8,
+   "temps": [
+    7,
+    22,
+    22,
+    8,
+    0
+   ],
+   "variation": -9
   }
  }
 }

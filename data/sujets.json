@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "b90cd789d255d885a532ff8356ce8b1784dda171e3eb74dc4e1f161e16ef00f2"
+    "md_sha256": "1529d6f814ff0d71c9e3c38dd3de2bfacd6fc6f86bc8356d55fc9747b86c9b81"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -730,6 +730,114 @@
         {
           "type": "commentaire",
           "texte": "Registre scindé le 12 août (retour utilisateur) : la géopolitique dure (conflits, diplomatie, États) et l'économie mondiale (marchés, monnaies, dette, matières premières) partageaient jusque-là le même slot du lundi, ce qui tassait deux blocs très différents dans une seule file. L'économie mondiale a sa propre section dimanche (voir plus bas) — la case libérée vient de la fusion des deux jours culture (française + internationale) en un seul, samedi. **Règle de classement pour les sujets à cheval sur les deux** (ex. guerres commerciales, tarifs douaniers) : si l'enjeu central est un rapport de force entre États (qui menace qui, qui négocie quoi) → géopolitique/lundi ; si l'enjeu central est un indicateur chiffré ou un marché (prix, taux, dette, cours) → économie/dimanche. Cas tranchés le 12 août à titre d'exemple : \"Guerre commerciale USA-Chine\" reste ici (framing État contre État, guerre froide) ; \"Droits de douane de Trump\" part en économie (contenu réel = batailles judiciaires et chiffres de recettes tarifaires, pas un rapport de force diplomatique). Les vieilles éditions déjà publiées gardent leur tag d'origine (`geopolitique`), jamais retaggées rétroactivement — voir docs/tags.md."
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-le-nouveau-guide-supreme-iranien-blesse-et",
+          "titre": "Le nouveau guide suprême iranien blessé et invisible : l'Iran peut-il garder sa stabilité ?",
+          "question": "L'absence prolongée du guide suprême iranien Mojtaba Khamenei, blessé depuis le début de la guerre, va-t-elle provoquer une crise de succession ou une instabilité politique en Iran d'ici fin 2027 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Mojtaba Khamenei a été nommé guide suprême il y a 10 mois après la mort de son père Ali Khamenei lors d'une frappe le premier jour de la guerre. Il a été gravement blessé lors de cette même frappe et n'est plus apparu en public depuis, même en photo ou audio. Les frappes du 2 janvier 2027 relancent les questions sur sa capacité à gouverner.",
+          "rationnel": "La question : l'absence prolongée du guide suprême iranien Mojtaba Khamenei, blessé depuis le début de la guerre, va-t-elle provoquer une crise de succession ou une instabilité politique en Iran d'ici fin 2027 ? L'issue est ouverte car Khamenei n'est pas apparu en public depuis 10 mois, ce qui alimente les spéculations sur son état de santé et la vacance du pouvoir. Des factions pourraient émerger pour lui succéder, tandis que le régime tente de maintenir l'unité face aux frappes. L'enjeu pour un lecteur français est géopolitique : un Iran instable pourrait affecter les négociations régionales et la sécurité énergétique.",
+          "angle": null,
+          "a_verifier": "Vérifier les informations sur l'état de santé de Mojtaba Khamenei et les éventuelles apparitions publiques. Recouper les analyses sur les factions au sein du régime iranien.",
+          "mots_cles": [
+            "Mojtaba Khamenei",
+            "guide suprême",
+            "Iran",
+            "succession",
+            "blessure",
+            "instabilité politique",
+            "frappes",
+            "régime"
+          ],
+          "scenarios": {
+            "favorable": "Mojtaba Khamenei réapparaît publiquement d'ici mars 2027, rassurant sur sa santé et consolidant le régime iranien face aux frappes.",
+            "stable": "Khamenei reste invisible mais le régime maintient l'unité via un conseil de direction, sans crise ouverte jusqu'à fin 2027.",
+            "degrade": "L'absence prolongée de Khamenei provoque une lutte de pouvoir entre factions, menant à une instabilité politique ou une guerre civile en Iran d'ici fin 2027."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Japan Times — U.S.-Israel attacks raise question over fate of Iran’s new supreme leader",
+              "url": "https://www.japantimes.co.jp/news/2027/01/02/world/us-israel-attacks-iran-supreme-leader/"
+            },
+            {
+              "titre": "The Hindu — U.S.-Israel attacks raise question over fate of Iran’s new supreme leader",
+              "url": "https://www.thehindu.com/news/international/us-israel-attacks-raise-question-over-fate-of-irans-new-supreme-leader/article71882518.ece"
+            },
+            {
+              "titre": "Straits Times — Fresh US-Israel attacks raise question over fate of Iran’s new supreme leader",
+              "url": "https://www.straitstimes.com/world/middle-east/us-israel-attacks-raise-question-over-fate-of-irans-new-supreme-leader"
+            },
+            {
+              "titre": "Rappler (Philippines) — US-Israel attacks raise question over fate of Iran’s new supreme leader",
+              "url": "https://www.rappler.com/world/middle-east/us-israel-attacks-question-fate-iran-supreme-leader-mojtaba-khamenei-january-2-2027/"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2027-01-02 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 10 média(s) : Al Jazeera, Hindustan Times, Japan Times, NDTV, Rappler, South China Morning Post, Straits Times, Sydney Morning Herald. Pays : AU, HK, IN, JP, PH, QA, SG. Registre de veille : geopolitique. Score de priorité 73/100 (rang 23). Titre d'origine : « U.S.-Israel attacks raise question over fate of Iran’s new supreme leader ». Articles de départ : https://www.japantimes.co.jp/news/2027/01/02/world/us-israel-attacks-iran-supreme-leader/ | https://www.thehindu.com/news/international/us-israel-attacks-raise-question-over-fate-of-irans-new-supreme-leader/article71882518.ece | https://www.straitstimes.com/world/middle-east/us-israel-attacks-raise-question-over-fate-of-irans-new-supreme-leader | https://www.rappler.com/world/middle-east/us-israel-attacks-question-fate-iran-supreme-leader-mojtaba-khamenei-january-2-2027/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2027-01-02",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
+        },
+        {
+          "type": "sujet",
+          "id": "geopolitique-trump-relance-les-bombardements-sur-l-iran-a",
+          "titre": "Trump relance les bombardements sur l'Iran à deux jours du Congrès démocrate : la guerre va-t-elle s'étendre ?",
+          "question": "Le Congrès américain, désormais à majorité démocrate, peut-il contraindre Trump à cesser les frappes sur l'Iran d'ici le 31 janvier 2027 ?",
+          "tag": "Géopolitique",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 2 janvier 2027, Donald Trump a relancé les bombardements sur l'Iran, défiant le Congrès qui passe sous contrôle démocrate le 3 janvier. Les démocrates, menés par Chuck Schumer, ont promis de restreindre l'usage de la force militaire par Trump. La guerre, lancée en février 2026, est très impopulaire aux États-Unis. Les frappes américaines et israéliennes ont visé des sites nucléaires et militaires iraniens.",
+          "rationnel": "La question : Le Congrès américain, désormais à majorité démocrate, peut-il contraindre Trump à cesser les frappes sur l'Iran d'ici le 31 janvier 2027 ? L'issue est ouverte car Trump a relancé les bombardements moins de 48 heures avant que le Congrès ne passe sous contrôle démocrate, et les démocrates ont promis d'utiliser tous les outils constitutionnels pour le limiter. La guerre en Iran est impopulaire, mais Trump peut invoquer ses prérogatives de commandant en chef. L'enjeu pour un lecteur français est l'escalade régionale, les prix du pétrole et la sécurité des ressortissants français au Moyen-Orient.",
+          "angle": null,
+          "a_verifier": "Date exacte du passage du Congrès sous contrôle démocrate, texte des résolutions envisagées, réaction de l'Iran.",
+          "mots_cles": [
+            "Trump",
+            "Iran",
+            "bombardements",
+            "Congrès démocrate",
+            "Chuck Schumer",
+            "guerre Iran",
+            "frappes américaines",
+            "3 janvier 2027"
+          ],
+          "scenarios": {
+            "favorable": "Le Congrès démocrate vote une résolution limitant les fonds pour les opérations en Iran, forçant Trump à un cessez-le-feu d'ici fin janvier.",
+            "stable": "Trump et le Congrès s'affrontent sans issue claire, les frappes continuent à un rythme réduit, sans escalade majeure.",
+            "degrade": "Trump ignore les restrictions du Congrès et intensifie les frappes, provoquant une escalade régionale avec l'Iran et ses alliés."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "Le Figaro — Donald Trump relance la guerre contre l’Iran et défie le Congrès démocrate",
+              "url": "https://www.lefigaro.fr/international/donald-trump-relance-la-guerre-contre-l-iran-et-defie-le-congres-democrate-20270102"
+            },
+            {
+              "titre": "Straits Times — Trump’s renewed Iran attack sets up clash with Democratic Congress",
+              "url": "https://www.straitstimes.com/world/united-states/trumps-renewed-iran-attack-sets-up-clash-with-democratic-congress"
+            },
+            {
+              "titre": "The Hindu — Trump’s renewed Iran attack sets up clash with Democratic Congress",
+              "url": "https://www.thehindu.com/news/international/trumps-renewed-iran-attack-sets-up-clash-with-democratic-congress/article71882538.ece"
+            },
+            {
+              "titre": "New York Times — Congressional Democrats Vow to Curb Trump’s Use of Military Force",
+              "url": "https://www.nytimes.com/2027/01/01/world/middleeast/congressional-democrats-vow-to-curb-trumps-use-of-military-force.html"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2027-01-02 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : Haaretz, Le Figaro, New York Times, Straits Times, The Hindu. Pays : FR, IL, IN, SG, US. Registre de veille : geopolitique. Score de priorité 66/100 (rang 36). Titre d'origine : « Donald Trump relance la guerre contre l’Iran et défie le Congrès démocrate ». Articles de départ : https://www.lefigaro.fr/international/donald-trump-relance-la-guerre-contre-l-iran-et-defie-le-congres-democrate-20270102 | https://www.straitstimes.com/world/united-states/trumps-renewed-iran-attack-sets-up-clash-with-democratic-congress | https://www.thehindu.com/news/international/trumps-renewed-iran-attack-sets-up-clash-with-democratic-congress/article71882538.ece | https://www.nytimes.com/2027/01/01/world/middleeast/congressional-democrats-vow-to-curb-trumps-use-of-military-force.html. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2027-01-02",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
@@ -4143,7 +4251,7 @@
           "question": "D'ici 2030, l'Ukraine et la Moldavie parviendront-elles à finaliser les négociations d'adhésion à l'UE, ou le processus restera-t-il bloqué par les réformes internes et les vetos ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 18 décembre 2026, l'Ukraine et la Moldavie ont obtenu l'ouverture de l'ensemble des chapitres de négociation en vue de leur adhésion à l'UE. Les Vingt-Sept donnent des gages à Kiev, mais de nombreux obstacles demeurent. Le processus d'adhésion débute lorsque les États membres accordent le statut de candidat.",
           "rationnel": "La question : D'ici 2030, l'Ukraine et la Moldavie parviendront-elles à finaliser les négociations d'adhésion à l'UE, ou le processus restera-t-il bloqué par les réformes internes et les vetos ? L'issue est ouverte car l'ouverture de tous les chapitres de négociation est une étape clé, mais de nombreux obstacles demeurent : réformes judiciaires, corruption, guerre en Ukraine, vetos potentiels (Hongrie, Slovaquie). L'enjeu pour un lecteur français : l'élargissement de l'UE modifie les équilibres politiques et budgétaires, et l'ancrage de l'Ukraine à l'UE est crucial pour la sécurité européenne.",
           "angle": null,
@@ -4180,7 +4288,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-18 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 3 média(s) : France 24, Le Figaro, Toute l'Europe. Pays : EU, FR. Registre de veille : geopolitique. Score de priorité 68/100 (rang 45). Titre d'origine : « Adhésion à l'Union européenne : l'Ukraine et la Moldavie franchissent une étape clé ». Articles de départ : https://www.lefigaro.fr/international/l-union-europeenne-ouvre-un-peu-plus-la-porte-a-l-adhesion-de-l-ukraine-20261217 | https://www.france24.com/fr/europe/20261218-adh%C3%A9sion-ue-union-europ%C3%A9enne-ukraine-moldavie-franchissent-%C3%A9tape-cl%C3%A9 | https://www.touteleurope.eu/fonctionnement-de-l-ue/turquie-montenegro-ukraine-quels-pays-sont-les-plus-avances-pour-rejoindre-l-union-europeenne/ | https://news.google.com/rss/articles/CBMiugFBVV95cUxNWThuckhOclM2NlhEOWhiYVVrUEZjM3JXM0pDT1FOQUZzZzJacFVMLWt5RHJzeGRxOEFMd2daQUhXbWZYS2ZMNU9pam5Tcm1kQ1Zvcm5yRkRyN0NneU5oU1RXV1lsSDBfZURoSzZxTUJncUZMbF83cWoyX21OZlNxR3VQbFVmSzYxRC1hdXhHRVVIenktU29uSGdwT1ZEYmN0QzhwMTNfNHJIU1p0TnFXc25ZZmg4QlBiekE?oc=5. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-18 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 3 média(s) : France 24, Le Figaro, Toute l'Europe. Pays : EU, FR. Registre de veille : geopolitique. Score de priorité 68/100 (rang 45). Titre d'origine : « Adhésion à l'Union européenne : l'Ukraine et la Moldavie franchissent une étape clé ». Articles de départ : https://www.lefigaro.fr/international/l-union-europeenne-ouvre-un-peu-plus-la-porte-a-l-adhesion-de-l-ukraine-20261217 | https://www.france24.com/fr/europe/20261218-adh%C3%A9sion-ue-union-europ%C3%A9enne-ukraine-moldavie-franchissent-%C3%A9tape-cl%C3%A9 | https://www.touteleurope.eu/fonctionnement-de-l-ue/turquie-montenegro-ukraine-quels-pays-sont-les-plus-avances-pour-rejoindre-l-union-europeenne/ | https://news.google.com/rss/articles/CBMiugFBVV95cUxNWThuckhOclM2NlhEOWhiYVVrUEZjM3JXM0pDT1FOQUZzZzJacFVMLWt5RHJzeGRxOEFMd2daQUhXbWZYS2ZMNU9pam5Tcm1kQ1Zvcm5yRkRyN0NneU5oU1RXV1lsSDBfZURoSzZxTUJncUZMbF83cWoyX21OZlNxR3VQbFVmSzYxRC1hdXhHRVVIenktU29uSGdwT1ZEYmN0QzhwMTNfNHJIU1p0TnFXc25ZZmg4QlBiekE?oc=5. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2027-01-02 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-18",
           "publie_le": null,
@@ -4194,7 +4302,7 @@
           "question": "L'approbation de 3 000 logements et la légalisation de trois avant-postes en Cisjordanie par le gouvernement Eisenkot vont-elles entraîner une accélération de la colonisation, un statu quo sous pression internationale, ou un recul sous sanctions ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 18 décembre 2026, le gouvernement israélien dirigé par Gadi Eisenkot a approuvé la construction de 3 000 logements dans les colonies de Cisjordanie occupée et a accordé un statut officiel à trois avant-postes jusqu'alors illégaux. Cette décision intervient après que le nouveau gouvernement avait promis d'améliorer la position internationale d'Israël. Les colonies sont considérées comme illégales par l'ONU, l'UE et la plupart des pays, et la Pakistan a averti au Conseil de sécurité qu'elles rendent la solution à deux États « géographiquement impossible ».",
           "rationnel": "La question : l'approbation de 3 000 logements et la légalisation de trois avant-postes en Cisjordanie par le gouvernement Eisenkot vont-elles entraîner une accélération de la colonisation, un statu quo sous pression internationale, ou un recul sous sanctions ? L'issue est ouverte car le nouveau gouvernement israélien, dirigé par Gadi Eisenkot, a fait des promesses d'amélioration des relations internationales, mais a immédiatement approuvé des milliers de logements et officialisé des avant-postes illégaux. La pression de l'UE, des États-Unis et de l'ONU (qui considèrent les colonies comme illégales) pourrait contraindre Israël à ralentir, tandis que la droite israélienne pousse à l'expansion. L'enjeu pour un lecteur français est la stabilité régionale et le respect du droit international, avec des conséquences sur la politique étrangère française et européenne.",
           "angle": null,
@@ -4234,7 +4342,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-18 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : Dawn, RTE, Sky News, The Globe and Mail, The Guardian. Pays : CA, GB, IE, PK. Registre de veille : geopolitique. Score de priorité 66/100 (rang 45). Titre d'origine : « Israel approves advancement of plans for new settlements in occupied West Bank ». Articles de départ : https://www.theguardian.com/world/2026/dec/16/israel-settlement-expansion-west-bank-eisenkot-government | https://news.sky.com/story/israel-approves-new-west-bank-settler-plans-but-also-orders-illegal-homes-evacuation-13625105 | https://www.rte.ie/news/middle-east/2026/1217/1603287-west-bank/ | https://www.dawn.com/news/2052110/at-unsc-pakistan-warns-israeli-settlements-in-west-bank-are-making-two-state-solution-a-geographical-impossibility. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-18 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : Dawn, RTE, Sky News, The Globe and Mail, The Guardian. Pays : CA, GB, IE, PK. Registre de veille : geopolitique. Score de priorité 66/100 (rang 45). Titre d'origine : « Israel approves advancement of plans for new settlements in occupied West Bank ». Articles de départ : https://www.theguardian.com/world/2026/dec/16/israel-settlement-expansion-west-bank-eisenkot-government | https://news.sky.com/story/israel-approves-new-west-bank-settler-plans-but-also-orders-illegal-homes-evacuation-13625105 | https://www.rte.ie/news/middle-east/2026/1217/1603287-west-bank/ | https://www.dawn.com/news/2052110/at-unsc-pakistan-warns-israeli-settlements-in-west-bank-are-making-two-state-solution-a-geographical-impossibility. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2027-01-02 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-18",
           "publie_le": null,
@@ -4248,7 +4356,7 @@
           "question": "La frappe ukrainienne du 18 décembre 2026 sur le pont de Crimée peut-elle rendre le pont inutilisable à long terme et couper la logistique russe vers la Crimée ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 18 décembre 2026, l'Ukraine a frappé le pont de Crimée (pont de Kertch), qui relie la Russie à la Crimée annexée. Les services ferroviaires ont été temporairement suspendus. L'étendue des dégâts n'est pas claire, et Kiev n'a pas revendiqué l'attaque. La Russie a intercepté 341 drones ukrainiens la même nuit.",
           "rationnel": "La question : la frappe ukrainienne du 18 décembre 2026 sur le pont de Crimée peut-elle rendre le pont inutilisable à long terme et couper la logistique russe vers la Crimée ? L'issue est ouverte car l'étendue des dégâts n'est pas encore connue, la Russie peut réparer rapidement ou renforcer ses défenses, et l'Ukraine peut multiplier les frappes. Les forces en présence sont les capacités de réparation russes, les défenses aériennes, et la disponibilité de missiles ukrainiens. L'enjeu pour un lecteur français est la possibilité d'un changement stratégique dans la guerre en Ukraine, affectant la sécurité européenne.",
           "angle": null,
@@ -4287,7 +4395,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-18 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 7 média(s) : ABC Australie, Al Jazeera, BBC, Euractiv, Hindustan Times, Straits Times, Stuff. Pays : AU, EU, GB, IN, NZ, QA, SG. Registre de veille : geopolitique. Score de priorité 73/100 (rang 20). Titre d'origine : « Ukraine strikes Russian bridge to Crimea, Moscow-installed official says ». Articles de départ : https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_medium=RSS&at_campaign=rss | https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_medium=RSS&at_campaign=rss | https://www.aljazeera.com/news/2026/12/18/ukraine-strikes-key-bridge-that-connects-russia-with-crimea?traffic_source=rss | https://www.straitstimes.com/world/europe/ukraine-attacks-crimean-bridge-moscow-installed-official-says. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-18 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 7 média(s) : ABC Australie, Al Jazeera, BBC, Euractiv, Hindustan Times, Straits Times, Stuff. Pays : AU, EU, GB, IN, NZ, QA, SG. Registre de veille : geopolitique. Score de priorité 73/100 (rang 20). Titre d'origine : « Ukraine strikes Russian bridge to Crimea, Moscow-installed official says ». Articles de départ : https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_medium=RSS&at_campaign=rss | https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_medium=RSS&at_campaign=rss | https://www.aljazeera.com/news/2026/12/18/ukraine-strikes-key-bridge-that-connects-russia-with-crimea?traffic_source=rss | https://www.straitstimes.com/world/europe/ukraine-attacks-crimean-bridge-moscow-installed-official-says. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2027-01-02 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-18",
           "publie_le": null,
@@ -4301,7 +4409,7 @@
           "question": "La position américaine sur les garde-fous de l'IA, conditionnée par Trump aux actions de la Chine lors du G20 de Miami, peut-elle aboutir à un cadre de régulation bilatéral ou mondial d'ici fin 2027 ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 15 décembre 2026, en marge du G20 de Miami, Donald Trump déclare que l'attitude des États-Unis envers les garde-fous de l'IA dépendra des actions de la Chine. Il rencontre Xi Jinping en clôture du sommet. Trump s'est montré hostile à la régulation globale de l'IA mais ouvert à une approche légère menée par Washington et Pékin.",
           "rationnel": "La question : La position américaine sur les garde-fous de l'IA, conditionnée par Trump aux actions de la Chine lors du G20 de Miami, peut-elle aboutir à un cadre de régulation bilatéral ou mondial d'ici fin 2027 ? L'issue est ouverte car Trump a montré une hostilité à la régulation globale mais une ouverture à un accord léger USA-Chine, tandis que Pékin peut choisir de coopérer ou de poursuivre son propre développement sans contraintes. Le scénario favorable verrait un accord USA-Chine sur des normes minimales de sécurité de l'IA d'ici 2027, le stable verrait des discussions sans accord contraignant, le dégradé verrait une fragmentation réglementaire avec des risques de course aux armements en IA. L'enjeu pour un lecteur français est l'impact sur la sécurité des systèmes d'IA utilisés en Europe et la position de l'UE dans ce rapport de force.",
           "angle": null,
@@ -4332,7 +4440,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-18 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Asia Times, The Guardian. Pays : GB, HK. Registre de veille : geopolitique. Score de priorité 62/100 (rang 55). Titre d'origine : « Trump says US attitude to AI guardrails depends on China as he meets Xi at close of G20 ». Articles de départ : https://www.theguardian.com/world/2026/dec/16/trump-xi-g20-miami-ai-safety-guardrails-china | https://asiatimes.com/2026/12/as-xi-and-trump-meet-again-china-exports-to-the-world-are-up-30/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-18 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Asia Times, The Guardian. Pays : GB, HK. Registre de veille : geopolitique. Score de priorité 62/100 (rang 55). Titre d'origine : « Trump says US attitude to AI guardrails depends on China as he meets Xi at close of G20 ». Articles de départ : https://www.theguardian.com/world/2026/dec/16/trump-xi-g20-miami-ai-safety-guardrails-china | https://asiatimes.com/2026/12/as-xi-and-trump-meet-again-china-exports-to-the-world-are-up-30/. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2027-01-02 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-18",
           "publie_le": null,
@@ -4346,7 +4454,7 @@
           "question": "L'interdiction par le Congrès américain de l'importation de voitures chinoises, votée le 18 décembre 2026, va-t-elle provoquer des représailles chinoises majeures, rester une mesure symbolique sans effet, ou accélérer le déploiement de l'industrie automobile chinoise hors des États-Unis d'ici 2028 ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 18 décembre 2026, le Congrès américain vote une loi interdisant l'importation de voitures chinoises. Les véhicules chinois étaient déjà de facto exclus du marché américain en raison de droits de douane élevés. La Chine est le premier producteur mondial d'automobiles et exporte massivement vers l'Europe et l'Asie.",
           "rationnel": "La question : l'interdiction par le Congrès américain de l'importation de voitures chinoises, votée le 18 décembre 2026, va-t-elle provoquer des représailles chinoises majeures, rester une mesure symbolique sans effet, ou accélérer le déploiement de l'industrie automobile chinoise hors des États-Unis d'ici 2028 ? L'issue est ouverte car les voitures chinoises étaient déjà exclues du marché américain par des droits de douane prohibitifs, mais cette interdiction formelle pourrait durcir les tensions. L'enjeu pour un lecteur français est l'impact sur les constructeurs européens et la guerre commerciale USA-Chine.",
           "angle": null,
@@ -4375,7 +4483,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-18 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : La Libre, Le Monde, Ouest-France, Presse-Citron, RTS. Pays : BE, CH, FR. Registre de veille : geopolitique. Score de priorité 64/100 (rang 57). Titre d'origine : « Le Congrès américain interdit l’importation de voitures chinoises ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/17/le-congres-americain-interdit-l-importation-de-voitures-chinoises_6822625_3210.html | https://www.ouest-france.fr/economie/transports/aux-etats-unis-la-chambre-des-representants-adopte-une-loi-pour-interdire-les-importations-de-vehicules-chinois-5ae51582-fa76-11f1-bc35-f5b0b2963f67?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-18 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : La Libre, Le Monde, Ouest-France, Presse-Citron, RTS. Pays : BE, CH, FR. Registre de veille : geopolitique. Score de priorité 64/100 (rang 57). Titre d'origine : « Le Congrès américain interdit l’importation de voitures chinoises ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/17/le-congres-americain-interdit-l-importation-de-voitures-chinoises_6822625_3210.html | https://www.ouest-france.fr/economie/transports/aux-etats-unis-la-chambre-des-representants-adopte-une-loi-pour-interdire-les-importations-de-vehicules-chinois-5ae51582-fa76-11f1-bc35-f5b0b2963f67?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2027-01-02 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-18",
           "publie_le": null,
@@ -4389,7 +4497,7 @@
           "question": "La succession d'Antonio Guterres au poste de secrétaire général de l'ONU aboutira-t-elle à une candidate consensuelle, à un blocage prolongé, ou à une élection sous pression des grandes puissances d'ici fin 2027 ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Depuis juillet 2026, les 15 membres du Conseil de sécurité de l'ONU ont tenu onze tours de scrutin sans désigner de successeur à Antonio Guterres, dont le mandat expire fin 2027. Deux candidates se dégagent, mais les divisions sur le multilatéralisme et les conflits en cours bloquent l'accord. La France, membre permanent, pèse dans le processus.",
           "rationnel": "La question : la succession d'Antonio Guterres au poste de secrétaire général de l'ONU aboutira-t-elle à une candidate consensuelle, à un blocage prolongé, ou à une élection sous pression des grandes puissances d'ici fin 2027 ? L'issue est ouverte car le Conseil de sécurité n'est pas parvenu à s'entendre après onze tours de scrutin depuis juillet 2026, avec deux candidates en lice mais des veto potentiels de membres permanents (Russie, Chine, États-Unis). L'enjeu pour un lecteur français est la capacité de l'ONU à rester un forum de coopération face aux crises mondiales (Ukraine, climat, commerce).",
           "angle": null,
@@ -4418,7 +4526,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-18 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Le Monde, The Conversation. Pays : FR. Registre de veille : geopolitique. Score de priorité 66/100 (rang 51). Titre d'origine : « ONU : la bataille pour la succession d’Antonio Guterres sur fond de crise du multilatéralisme ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/16/l-onu-face-a-une-crise-inedite-faute-de-successeur-designe-a-antonio-guterres_6822281_3210.html | https://theconversation.com/onu-la-bataille-pour-la-succession-dantonio-guterres-sur-fond-de-crise-du-multilateralisme-299153. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-18 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : Le Monde, The Conversation. Pays : FR. Registre de veille : geopolitique. Score de priorité 66/100 (rang 51). Titre d'origine : « ONU : la bataille pour la succession d’Antonio Guterres sur fond de crise du multilatéralisme ». Articles de départ : https://www.lemonde.fr/international/article/2026/12/16/l-onu-face-a-une-crise-inedite-faute-de-successeur-designe-a-antonio-guterres_6822281_3210.html | https://theconversation.com/onu-la-bataille-pour-la-succession-dantonio-guterres-sur-fond-de-crise-du-multilateralisme-299153. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2027-01-02 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-18",
           "publie_le": null,
@@ -4432,7 +4540,7 @@
           "question": "Les arrestations des deux officiers vénézuéliens visés par des mandats d'arrêt de la CPI pour crimes contre l'humanité peuvent-elles avoir lieu d'ici 2028, compte tenu de leur maintien au sein du gouvernement de Delcy Rodríguez ?",
           "tag": "Géopolitique",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 17 décembre 2026, la CPI a dévoilé des mandats d'arrêt émis en 2025 contre deux hauts responsables de la sécurité vénézuélienne, accusés de torture, viol et persécution politique sous le gouvernement de Nicolás Maduro. Les deux hommes occupent toujours des postes dans le gouvernement de Delcy Rodríguez, qui a succédé à Maduro après une opération militaire américaine.",
           "rationnel": "La question : Les arrestations des deux officiers vénézuéliens visés par des mandats d'arrêt de la CPI pour crimes contre l'humanité peuvent-elles avoir lieu d'ici 2028, compte tenu de leur maintien au sein du gouvernement de Delcy Rodríguez ? L'issue est ouverte car les deux hommes occupent encore des postes de responsabilité et le gouvernement vénézuélien ne coopère pas avec la CPI. Un scénario favorable verrait leur arrestation et extradition ; un scénario stable les verrait rester en poste sans procès ; un scénario dégradé verrait la CPI incapable d'agir, affaiblissant sa crédibilité. L'enjeu pour un lecteur français est la crédibilité de la justice pénale internationale.",
           "angle": null,
@@ -4469,7 +4577,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-18 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : Euronews, New York Times, The Guardian, Wall Street Journal, Washington Post. Pays : EU, GB, US. Registre de veille : geopolitique. Score de priorité 71/100 (rang 27). Titre d'origine : « ICC seeks Venezuelan military officials over alleged crimes against humanity ». Articles de départ : https://www.euronews.com/2026/12/17/icc-unseals-arrest-warrants-for-venezuelan-officials-over-alleged-crimes-against-humanity | https://www.theguardian.com/world/2026/dec/17/icc-warrants-venezuela | https://www.nytimes.com/2026/12/17/world/americas/icc-arrest-warrants-venezuela.html | https://www.washingtonpost.com/world/2026/12/17/icc-seeks-venezuelan-military-officials-over-alleged-crimes-against-humanity/. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-18 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 5 média(s) : Euronews, New York Times, The Guardian, Wall Street Journal, Washington Post. Pays : EU, GB, US. Registre de veille : geopolitique. Score de priorité 71/100 (rang 27). Titre d'origine : « ICC seeks Venezuelan military officials over alleged crimes against humanity ». Articles de départ : https://www.euronews.com/2026/12/17/icc-unseals-arrest-warrants-for-venezuelan-officials-over-alleged-crimes-against-humanity | https://www.theguardian.com/world/2026/dec/17/icc-warrants-venezuela | https://www.nytimes.com/2026/12/17/world/americas/icc-arrest-warrants-venezuela.html | https://www.washingtonpost.com/world/2026/12/17/icc-seeks-venezuelan-military-officials-over-alleged-crimes-against-humanity/. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2027-01-02 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-18",
           "publie_le": null,
@@ -17598,7 +17706,7 @@
           "question": "L'amende de 1,91 milliard d'euros infligée à TikTok par la Commission européenne va-t-elle contraindre la plateforme à modifier son algorithme d'ici fin 2027 ?",
           "tag": "Économie & finance",
           "statut": "a_traiter",
-          "validation": "valide",
+          "validation": "a_valider",
           "contexte": "Le 17 décembre 2026, la Commission européenne inflige à TikTok une amende record de 1,91 milliard d'euros pour « conception addictive » nuisant au bien-être des utilisateurs, en particulier des mineurs. TikTok annonce faire appel. Parallèlement, Meta est condamné à 275 millions d'euros d'amende par l'Autorité de la concurrence française pour abus de position dominante.",
           "rationnel": "La question : l'amende de 1,91 milliard d'euros infligée à TikTok par la Commission européenne va-t-elle contraindre la plateforme à modifier son algorithme d'ici fin 2027 ? L'issue est ouverte car TikTok a annoncé faire appel, et la sanction porte sur la « conception addictive » qui est au cœur de son modèle économique. Le scénario favorable verrait TikTok modifier son algorithme pour réduire l'addiction ; le stable verrait un appel long sans changement ; le dégradé verrait TikTok refuser toute modification et accumuler les sanctions. Pour un lecteur français, l'enjeu est la protection des mineurs et la régulation des plateformes.",
           "angle": null,
@@ -17638,7 +17746,7 @@
             }
           ],
           "origine": "veille",
-          "note": "Origine : flux RSS du 2026-12-18 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 23 média(s) : BFM, Challenges, Clubic, Courrier international, Deutsche Welle, Engadget, Euractiv, Euractiv France. Pays : CA, DE, EU, FR, GB, US. Registre de veille : economie. Score de priorité 93/100 (rang 8). Titre d'origine : « Le Tech Flash : Europe, TikTok écope de 1,9 milliard d'euros d'amende par Léa Benaim - 17/12 ». Articles de départ : https://www.lemonde.fr/pixels/article/2026/12/17/la-commission-europeenne-inflige-a-tiktok-une-amende-record-de-1-91-milliard-d-euros_6822530_4408996.html | https://www.liberation.fr/economie/economie-numerique/tiktok-lue-inflige-une-amende-d19-milliard-deuros-a-la-plateforme-pour-atteinte-au-bien-etre-des-utilisateurs-20261217_C3MDQWU4JFHXDJRSIU7ZGFJN3Y/ | https://www.franceinfo.fr/internet/reseaux-sociaux/tiktok/l-union-europeenne-inflige-une-amende-de-pres-de-2-milliards-a-tiktok-pour-atteinte-au-bien-etre-des-utilisateurs_8333604.html#xtor=RSS-3-%5Bmonde%5D | https://www.bfmtv.com/economie/replay-emissions/tech-and-co/video-le-tech-flash-europe-tik-tok-ecope-de-1-9-milliard-d-euros-d-amende-par-lea-benaim-17-12_VN-202612170914.html. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "note": "Origine : flux RSS du 2026-12-18 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 23 média(s) : BFM, Challenges, Clubic, Courrier international, Deutsche Welle, Engadget, Euractiv, Euractiv France. Pays : CA, DE, EU, FR, GB, US. Registre de veille : economie. Score de priorité 93/100 (rang 8). Titre d'origine : « Le Tech Flash : Europe, TikTok écope de 1,9 milliard d'euros d'amende par Léa Benaim - 17/12 ». Articles de départ : https://www.lemonde.fr/pixels/article/2026/12/17/la-commission-europeenne-inflige-a-tiktok-une-amende-record-de-1-91-milliard-d-euros_6822530_4408996.html | https://www.liberation.fr/economie/economie-numerique/tiktok-lue-inflige-une-amende-d19-milliard-deuros-a-la-plateforme-pour-atteinte-au-bien-etre-des-utilisateurs-20261217_C3MDQWU4JFHXDJRSIU7ZGFJN3Y/ | https://www.franceinfo.fr/internet/reseaux-sociaux/tiktok/l-union-europeenne-inflige-une-amende-de-pres-de-2-milliards-a-tiktok-pour-atteinte-au-bien-etre-des-utilisateurs_8333604.html#xtor=RSS-3-%5Bmonde%5D | https://www.bfmtv.com/economie/replay-emissions/tech-and-co/video-le-tech-flash-europe-tik-tok-ecope-de-1-9-milliard-d-euros-d-amende-par-lea-benaim-17-12_VN-202612170914.html. Les faits restent à recouper avant rédaction (champ « à vérifier »). Repassé « à valider » le 2027-01-02 : plus de 14 jours sans être traité, l'actualité d'origine est peut-être dépassée.",
           "donnees": null,
           "ajoute_le": "2026-12-18",
           "publie_le": null,
