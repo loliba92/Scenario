@@ -1,9 +1,9 @@
 {
   "totaux": {
     "clicks": 2,
-    "impressions": 298,
-    "ctr": 0.0067,
-    "position": 16.0
+    "impressions": 285,
+    "ctr": 0.007,
+    "position": 16.3
   },
   "requetes": [
     {
@@ -165,7 +165,7 @@
       "clicks": 0,
       "impressions": 5,
       "ctr": 0,
-      "position": 32.8
+      "position": 28.6
     },
     {
       "requete": "scénarios email",
@@ -275,13 +275,6 @@
       "position": 5
     },
     {
-      "page": "https://lesscenarios.fr/archives/2026-11-01.html",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 8
-    },
-    {
       "page": "https://lesscenarios.fr/archives/2026-11-04.html",
       "clicks": 0,
       "impressions": 4,
@@ -338,6 +331,13 @@
       "position": 35.9
     },
     {
+      "page": "https://lesscenarios.fr/decryptages/2026-12-26-missile-russe-abattu-lotan-muscle-sa-defense.html",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
       "page": "https://lesscenarios.fr/dossiers/espace-et-astronomie.html",
       "clicks": 0,
       "impressions": 2,
@@ -361,9 +361,9 @@
     {
       "page": "https://lesscenarios.fr/dossiers/mouvement-lyceen.html",
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 2,
       "ctr": 0,
-      "position": 59
+      "position": 31
     },
     {
       "page": "https://lesscenarios.fr/dossiers/musique.html",
@@ -389,9 +389,9 @@
     {
       "page": "https://lesscenarios.fr/en/archives/2026-08-08.html",
       "clicks": 0,
-      "impressions": 17,
+      "impressions": 15,
       "ctr": 0,
-      "position": 6.6
+      "position": 6.5
     },
     {
       "page": "https://lesscenarios.fr/en/archives/2026-08-20.html",
@@ -410,9 +410,9 @@
     {
       "page": "https://lesscenarios.fr/en/archives/2026-08-30.html",
       "clicks": 0,
-      "impressions": 14,
+      "impressions": 11,
       "ctr": 0,
-      "position": 9.1
+      "position": 9.9
     },
     {
       "page": "https://lesscenarios.fr/en/archives/2026-09-01.html",
@@ -508,7 +508,7 @@
     {
       "page": "https://lesscenarios.fr/en/archives/2026-09-30.html",
       "clicks": 0,
-      "impressions": 5,
+      "impressions": 4,
       "ctr": 0,
       "position": 10
     },
@@ -583,13 +583,6 @@
       "position": 3.7
     },
     {
-      "page": "https://lesscenarios.fr/en/archives/2026-10-22.html",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 1
-    },
-    {
       "page": "https://lesscenarios.fr/en/archives/2026-10-27.html",
       "clicks": 0,
       "impressions": 5,
@@ -641,9 +634,9 @@
     {
       "page": "https://lesscenarios.fr/en/archives/2026-11-08.html",
       "clicks": 0,
-      "impressions": 4,
+      "impressions": 3,
       "ctr": 0,
-      "position": 4.8
+      "position": 3.7
     },
     {
       "page": "https://lesscenarios.fr/en/archives/2026-11-09.html",
@@ -674,13 +667,6 @@
       "position": 5
     },
     {
-      "page": "https://lesscenarios.fr/en/archives/2026-11-21.html",
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 2
-    },
-    {
       "page": "https://lesscenarios.fr/en/archives/2026-11-22.html",
       "clicks": 0,
       "impressions": 2,
@@ -704,9 +690,9 @@
     {
       "page": "https://lesscenarios.fr/en/archives/2026-12-02.html",
       "clicks": 0,
-      "impressions": 5,
+      "impressions": 2,
       "ctr": 0,
-      "position": 5.6
+      "position": 5.5
     },
     {
       "page": "https://lesscenarios.fr/en/archives/2026-12-05.html",
@@ -732,9 +718,9 @@
     {
       "page": "https://lesscenarios.fr/le-projet.html",
       "clicks": 0,
-      "impressions": 43,
+      "impressions": 42,
       "ctr": 0,
-      "position": 18.1
+      "position": 17.9
     },
     {
       "page": "https://lesscenarios.fr/mentions-legales.html",
@@ -753,9 +739,9 @@
     {
       "page": "https://lesscenarios.fr/sources.html",
       "clicks": 0,
-      "impressions": 4,
+      "impressions": 3,
       "ctr": 0,
-      "position": 17.5
+      "position": 10
     },
     {
       "page": "https://lesscenarios.fr/themes/culture-divertissement.html",
@@ -781,8 +767,8 @@
   ],
   "site": "sc-domain:lesscenarios.fr",
   "periode": {
-    "debut": "2026-12-02",
-    "fin": "2026-12-29"
+    "debut": "2026-12-03",
+    "fin": "2026-12-30"
   },
-  "mis_a_jour": "2027-01-01"
+  "mis_a_jour": "2027-01-02"
 }

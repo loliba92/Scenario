@@ -1,19 +1,19 @@
 # Rapport Search Console
 
-Site `sc-domain:lesscenarios.fr` · données Google du 2026-12-02 au 2026-12-29 · synchronisé le 2027-01-01 (les chiffres de Google ont ~3 jours de retard).
+Site `sc-domain:lesscenarios.fr` · données Google du 2026-12-03 au 2026-12-30 · synchronisé le 2027-01-02 (les chiffres de Google ont ~3 jours de retard).
 
-**Verdict : CRITIQUE** — 1 édition de plus de 7 jours est inconnue de Google (sur 60 pages inspectées). Demander l'indexation dans Search Console, vérifier un lien interne depuis une page déjà indexée, patienter si la page a moins de 7 jours.
+**Verdict : CRITIQUE** — 2 éditions de plus de 7 jours sont inconnues de Google (sur 60 pages inspectées). Demander l'indexation dans Search Console, vérifier un lien interne depuis une page déjà indexée, patienter si la page a moins de 7 jours.
 
 ## Chiffres (28 jours)
 
-- 2 clics, 298 impressions, taux de clic 0,7 %, position moyenne 16,0.
-- Pages indexées : 54 sur 60 inspectées ; éditions inconnues de Google : 6 (dont 1 de plus de 7 jours).
+- 2 clics, 285 impressions, taux de clic 0,7 %, position moyenne 16,3.
+- Pages indexées : 55 sur 60 inspectées ; éditions inconnues de Google : 5 (dont 2 de plus de 7 jours).
 - Requêtes : 24 (dont 8 avec le nom du site).
-- Tendance (14 jours, jusqu'au 2026-12-29) : impressions 177 contre 121, clics 1 contre 1.
+- Tendance (14 jours, jusqu'au 2026-12-30) : impressions 173 contre 112, clics 1 contre 1.
 
 ## À résoudre — critique
 
-- 1 édition de plus de 7 jours est inconnue de Google (sur 60 pages inspectées). **Action** : Demander l'indexation dans Search Console, vérifier un lien interne depuis une page déjà indexée, patienter si la page a moins de 7 jours. **Agent à envoyer** : seo-technical + seo-sitemap. **Mission** : Diagnostiquer pourquoi ces éditions restent inconnues de Google : profondeur de clics depuis l'accueil, liens internes vers les éditions récentes, structure et dates du plan du site, robots.txt, vitesse. Rendre un plan correctif chiffré, classé par impact.
+- 2 éditions de plus de 7 jours sont inconnues de Google (sur 60 pages inspectées). **Action** : Demander l'indexation dans Search Console, vérifier un lien interne depuis une page déjà indexée, patienter si la page a moins de 7 jours. **Agent à envoyer** : seo-technical + seo-sitemap. **Mission** : Diagnostiquer pourquoi ces éditions restent inconnues de Google : profondeur de clics depuis l'accueil, liens internes vers les éditions récentes, structure et dates du plan du site, robots.txt, vitesse. Rendre un plan correctif chiffré, classé par impact.
 
 ## À résoudre — important
 
@@ -25,16 +25,16 @@ Site `sc-domain:lesscenarios.fr` · données Google du 2026-12-02 au 2026-12-29 
 
 ## Ce qui fonctionne
 
-- Visibilité en hausse : 177 impressions sur les 14 derniers jours contre 121 avant.
-- 39 pages principales indexées : `/`, `/archives.html`, `/actualite.html`, `/climat.html`, `/guide-pedagogique.html`, `/le-projet.html`.
+- Visibilité en hausse : 173 impressions sur les 14 derniers jours contre 112 avant.
+- 40 pages principales indexées : `/`, `/archives.html`, `/actualite.html`, `/climat.html`, `/guide-pedagogique.html`, `/le-projet.html`.
 - 15 éditions indexées par Google.
 - Plan du site `/sitemap.xml` lu par Google sans erreur (243 adresses envoyées).
-- Plan du site `/sitemap-news.xml` lu par Google sans erreur (6 adresses envoyées).
+- Plan du site `/sitemap-news.xml` lu par Google sans erreur (5 adresses envoyées).
 
 ## Ce qui ne fonctionne pas
 
 - Presque aucune visite venue de Google : 2 clics en 28 jours.
-- Découverte trop lente : 1 édition publiée depuis plus d’une semaine n’est pas connue de Google.
+- Découverte trop lente : 2 éditions publiées depuis plus d’une semaine ne sont pas connues de Google.
 
 ## Ce que seul le propriétaire peut faire
 
@@ -113,18 +113,18 @@ Prochain contrôle : 2026-12-28.
 - « percées ia ml cette semaine » : 0 clic(s), 6 impression(s), position 11
 - « scenarii » : 0 clic(s), 6 impression(s), position 94,8
 - « des scénarios » : 0 clic(s), 5 impression(s), position 26,8
-- « scénarios » : 0 clic(s), 5 impression(s), position 32,8
+- « scénarios » : 0 clic(s), 5 impression(s), position 28,6
 - « scenqrio » : 0 clic(s), 3 impression(s), position 90
 - « 3 scenarios » : 0 clic(s), 2 impression(s), position 5
 - « droite et centre 2027 » : 0 clic(s), 2 impression(s), position 87
 
 ## Pages les plus vues
 
-- `/le-projet.html` : 43 impressions, 0 clic(s), position 18,1
-- `/en/archives/2026-08-08.html` : 17 impressions, 0 clic(s), position 6,6
+- `/le-projet.html` : 42 impressions, 0 clic(s), position 17,9
 - `/` : 15 impressions, 0 clic(s), position 59,6
-- `/en/archives/2026-08-30.html` : 14 impressions, 0 clic(s), position 9,1
+- `/en/archives/2026-08-08.html` : 15 impressions, 0 clic(s), position 6,5
 - `/archives/2026-09-10.html` : 13 impressions, 0 clic(s), position 6,8
+- `/en/archives/2026-08-30.html` : 11 impressions, 0 clic(s), position 9,9
 - `/en/archives/2026-09-15.html` : 9 impressions, 0 clic(s), position 9,8
 - `/en/archives/2026-09-24.html` : 8 impressions, 0 clic(s), position 3,6
 - `/contact.html` : 7 impressions, 0 clic(s), position 35,9
@@ -139,28 +139,28 @@ Prochain contrôle : 2026-12-28.
 - `/le-projet.html` : ok
 - `/culture.html` : ok
 - `/glossaire.html` : ok
-- `/archives/2026-12-31.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 1 j
-- `/archives/2026-12-30.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 2 j
-- `/archives/2026-12-29.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 3 j
-- `/archives/2026-12-28.html` : ok, publiée il y a 4 j
-- `/archives/2026-12-27.html` : ok, publiée il y a 5 j
-- `/archives/2026-12-26.html` : ok, publiée il y a 6 j
-- `/archives/2026-12-25.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 7 j
-- `/archives/2026-12-24.html` : ok, publiée il y a 8 j
-- `/archives/2026-12-23.html` : ok, publiée il y a 9 j
-- `/archives/2026-12-22.html` : ok, publiée il y a 10 j
-- `/archives/2026-12-21.html` : ok, publiée il y a 11 j
-- `/archives/2026-12-20.html` : ok, publiée il y a 12 j
-- `/archives/2026-12-19.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 13 j
-- `/archives/2026-12-18.html` : ok, publiée il y a 14 j
-- `/archives/2026-12-17.html` : ok, publiée il y a 15 j
-- `/archives/2026-12-16.html` : ok, publiée il y a 16 j
-- `/archives/2026-12-15.html` : ok, publiée il y a 17 j
-- `/archives/2026-12-14.html` : ok, publiée il y a 18 j
-- `/archives/2026-12-13.html` : ok, publiée il y a 19 j
-- `/archives/2026-12-12.html` : ok, publiée il y a 20 j
+- `/archives/2026-12-31.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 2 j
+- `/archives/2026-12-30.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 3 j
+- `/archives/2026-12-29.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 4 j
+- `/archives/2026-12-28.html` : ok, publiée il y a 5 j
+- `/archives/2026-12-27.html` : ok, publiée il y a 6 j
+- `/archives/2026-12-26.html` : ok, publiée il y a 7 j
+- `/archives/2026-12-25.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 8 j
+- `/archives/2026-12-24.html` : ok, publiée il y a 9 j
+- `/archives/2026-12-23.html` : ok, publiée il y a 10 j
+- `/archives/2026-12-22.html` : ok, publiée il y a 11 j
+- `/archives/2026-12-21.html` : ok, publiée il y a 12 j
+- `/archives/2026-12-20.html` : ok, publiée il y a 13 j
+- `/archives/2026-12-19.html` : inconnue (Google ne reconnaît pas cette URL), publiée il y a 14 j
+- `/archives/2026-12-18.html` : ok, publiée il y a 15 j
+- `/archives/2026-12-17.html` : ok, publiée il y a 16 j
+- `/archives/2026-12-16.html` : ok, publiée il y a 17 j
+- `/archives/2026-12-15.html` : ok, publiée il y a 18 j
+- `/archives/2026-12-14.html` : ok, publiée il y a 19 j
+- `/archives/2026-12-13.html` : ok, publiée il y a 20 j
+- `/archives/2026-12-12.html` : ok, publiée il y a 21 j
 - `/decryptages/` : ok
-- `/decryptages/2027-01-01-budget-2027-plus-dimpot-pour-des-retraites-et-des-licencies.html` : inconnue (Google ne reconnaît pas cette URL)
+- `/decryptages/2027-01-01-budget-2027-plus-dimpot-pour-des-retraites-et-des-licencies.html` : ok
 - `/decryptages/2026-12-31-voitures-chinoises-washington-les-bannit-jusquen-2042.html` : ok
 - `/decryptages/2026-12-31-enfants-et-reseaux-sociaux-quels-pays-les-interdisent-deja.html` : ok
 - `/decryptages/2026-12-30-cinema-dou-viennent-30-millions-dentrees-de-plus.html` : ok
