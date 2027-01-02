@@ -51,6 +51,13 @@ class PodcastTest(unittest.TestCase):
         self.assertTrue(tn.controle_reponse("Tout reste ouvert.", ed["reponse"]))
         self.assertEqual(tn.controle_reponse("Tout reste ouvert.", None), [])
 
+    def test_une_probabilite_redite_ne_fait_plus_perdre_l_episode(self):
+        import texte_narration as tn
+        self.assertEqual(tn.sans_probabilite("Avec 80 % de probabilité cumulée que les combats se poursuivent, les prix restent instables."), "Si les combats se poursuivent, les prix restent instables.")
+        self.assertEqual(tn.sans_probabilite("Avec quatre chances sur cinq qu'ils continuent, tout reste instable."), "S'ils continuent, tout reste instable.")
+        texte = "Troisième scénario : une chance sur quatre. Une frappe.\n\nPour la France, rien. Il reste une chance sur deux. Fin."
+        self.assertEqual(tn.probabilites_redites(texte), ["Il reste une chance sur deux."])
+
     def test_conclusion_lue_en_un_seul_bloc(self):
         """La dernière phrase et la fermeture sont lues d'un seul appel de voix (retour du 22 octobre 2026 : plusieurs voix, plusieurs tons)."""
         import texte_narration as tn
