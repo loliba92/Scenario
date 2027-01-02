@@ -298,4 +298,32 @@ Google News — science|https://news.google.com/rss/headlines/section/topic/SCIE
 Google News — monde|https://news.google.com/rss/headlines/section/topic/WORLD?hl=fr&gl=FR&ceid=FR:fr|actu|G|fr|FR
 Google News — France|https://news.google.com/rss/headlines/section/topic/NATION?hl=fr&gl=FR&ceid=FR:fr|actu|F|fr|FR
 Google News — technologie|https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=fr&gl=FR&ceid=FR:fr|actu|SU|fr|FR
+# Flux proposés par le propriétaire le 2 janvier 2027 : ce qui répond et peut intéresser un lecteur francophone.
+France Inter|https://www.radiofrance.fr/franceinter/rss|actu|T|fr|FR
+L'Humanité|https://www.humanite.fr/rss/actu.rss|actu|T|fr|FR
+TV5 Monde|https://information.tv5monde.com/rss.xml|actu|TG|fr|FR
+RFI — monde|https://www.rfi.fr/fr/monde/rss|actu|G|fr|FR
+RFI — culture|https://www.rfi.fr/fr/culture/rss|actu|C|fr|FR
+Télérama — cinéma|https://www.telerama.fr/rss/cinema.xml|actu|C|fr|FR
+Le Nouvel Obs — culture|https://www.nouvelobs.com/culture/rss.xml|actu|C|fr|FR
+Konbini|https://www.konbini.com/fr/feed/|actu|C|fr|FR
+La Presse — arts|https://www.lapresse.ca/arts/rss|actu|C|fr|CA
+L'Express — idées|https://www.lexpress.fr/rss/idees-et-debats.xml|fond|UF|fr|FR
+Le Figaro — tribunes|https://www.lefigaro.fr/rss/figaro_vox.xml|fond|UF|fr|FR
+Le Nouvel Obs — idées|https://www.nouvelobs.com/idees/rss.xml|fond|UF|fr|FR
+Libération — idées|https://www.liberation.fr/arc/outboundfeeds/rss/category/idees-et-debats/|fond|UF|fr|FR
+AOC|https://aoc.media/feed/|fond|UFC|fr|FR
+LVSL|https://lvsl.fr/feed/|fond|UFE|fr|FR
+Contretemps|https://www.contretemps.eu/feed/|fond|UF|fr|FR
+En attendant Nadeau|https://www.en-attendant-nadeau.fr/feed/|fond|C|fr|FR
+Diacritik|https://diacritik.com/feed/|fond|C|fr|FR
+L'ADN|https://www.ladn.eu/feed/|fond|SU|fr|FR
+Madmoizelle|https://www.madmoizelle.com/feed|fond|F|fr|FR
+Global Voices|https://fr.globalvoices.org/feed/|fond|G|fr|INT
+BBC — culture|https://www.bbc.com/culture/feed.rss|actu|C|en|GB
+The Guardian — culture|https://www.theguardian.com/culture/rss|actu|C|en|GB
+Atlas Obscura|https://www.atlasobscura.com/feeds/latest|actu|C|en|US
+Smithsonian — histoire|https://www.smithsonianmag.com/rss/history/|actu|C|en|US
+Smithsonian — arts et culture|https://www.smithsonianmag.com/rss/arts-culture/|actu|C|en|US
+Artforum|https://www.artforum.com/feed/|actu|C|en|US
 '''

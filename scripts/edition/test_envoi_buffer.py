@@ -128,6 +128,15 @@ class EnvoiTest(unittest.TestCase):
         self.assertEqual(b.envoyer(etat, liste, faux, treize, fiches), 0)            # une seule fois
         self.assertFalse(b.vitrine({}, liste, fiches, seize) and "11h15" in b.vitrine({}, liste, fiches, seize)[0]["guid"])      # trop tard : on n'insiste pas
 
+    def test_la_pepite_de_midi_prend_la_nouvelle_de_17_h_30(self):
+        liste = [self.entree("reseaux-a", self.MATIN), {**self.entree("reseaux-p", self.MATIN), "titre": "La taxe lapin annulée"}]
+        fiches = {"a": {"rang": 0, "rang_une": 1}, "p": {"id": "pepite-x", "creneau": "midi"}}
+        choix = lambda h: [e["guid"] for e in b.vitrine({}, liste, fiches, self.MATIN.replace(hour=h))]
+        self.assertEqual(choix(8), ["reseaux-a#2026-12-24-11h15"])                   # jamais le matin
+        self.assertEqual(choix(14), ["reseaux-p#2026-12-24-17h30"])
+        fiches["p"]["creneau"] = "soir"
+        self.assertNotIn("reseaux-p#2026-12-24-17h30", choix(14))                    # celle du soir reste sur Threads
+
     def test_une_nouvelle_sur_deux_parle_de_la_france(self):
         """1er janvier 2027 : en cinq jours, quatre nouvelles françaises sur dix-sept ; la grève du Samu et l'alerte au cadastre n'étaient allées que sur Threads."""
         titres = {"a": "Trump menace l'Iran de nouvelles frappes", "b": "Séisme majeur au Chili", "c": "Les urgentistes du Samu en grève le 4 janvier"}

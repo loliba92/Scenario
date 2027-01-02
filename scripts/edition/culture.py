@@ -40,6 +40,7 @@ Pose-toi une question : cette nouvelle fait-elle découvrir ce que des peuples o
 - 3 : nouvelle plus modeste ou plus légère sur la culture ou la vie d'une société : ses rites, ses fêtes, ses institutions, ses usages (un chiot accueilli par le pape au Vatican, le débat sur le vrai pain au levain)
 - disparition d'une personnalité (artiste, écrivain, sportif, scientifique, dirigeant, figure de la télévision, doyenne des Français…) : 5 si elle est connue dans le monde entier ou de presque tous les Français, 4 si elle a marqué son domaine ou son pays, 3 sinon ; `theme` : « Disparition ». La victime d'un accident, d'un crime ou d'une guerre n'en est pas une, et un anniversaire de mort non plus : 0
 - 0 : tout le reste, même si c'est curieux ou touchant. Notamment : fait divers et accident, même avec un animal ; animaux, fossiles et évolution sans rapport avec les hommes ; portrait ou anecdote d'une personne ; politique, discours, guerre, justice ; vie des villes, transports, universités ; économie, classements et chiffres d'audience ; santé ; sport ; télévision, sortie de film, de série ou d'album ; polémique. Dans le doute, 0.
+Le lecteur vit en France ou parle français : une petite histoire locale d'un autre pays vaut 0.
 `lieu` : le nom du pays, sans sigle (« Mongolie », « République démocratique du Congo »), ou « Monde ». `theme` : un seul mot simple (« Religion », « Patrimoine », « Musique »…).
 
 Réponds par un JSON, un élément par nouvelle, l'id recopié : {"items": [{"id": "...", "interet": 0, "lieu": "...", "theme": "..."}]}
@@ -68,6 +69,7 @@ Vaut aussi 0 : ce qui raconte la même chose qu'une nouvelle déjà publiée :
 FINALE = """Choisis les six plus belles nouvelles pour la page culture d'un site français grand public, de la meilleure à la moins bonne. Chacune doit :
 - annoncer un fait arrivé ces jours-ci et déjà clair dans le titre (découverte, ouverture, retour d'une œuvre, première, fête, disparition d'une personne connue) ; ni émission, ni vidéo, ni portrait, ni explication d'une œuvre ou d'une époque ;
 - étonner ou émouvoir quelqu'un qui ne connaît rien au sujet ;
+- intéresser un lecteur en France ou francophone, jamais une affaire locale d'un autre pays ;
 - parler d'un autre pays et d'un autre domaine que les précédentes (musique, patrimoine, religion, archéologie, livres, société…), sans jamais reprendre une nouvelle déjà publiée.
 S'il n'y en a pas six, donnes-en moins. Réponds par un JSON : {"items": [{"id": "..."}]}
 
