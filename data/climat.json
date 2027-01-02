@@ -1049,9 +1049,9 @@
    "variation": 4
   },
   "2027-01-01": {
-   "score": 40,
+   "score": 38,
    "etiquette": "Inquiétant",
-   "nb": 59,
+   "nb": 58,
    "cote": "off",
    "facteurs": [
     {
@@ -1089,36 +1089,36 @@
     ]
    },
    "sur": 10,
-   "inquietent": 25,
+   "inquietent": 26,
    "rassurent": 7,
    "temps": [
     5,
-    20,
-    27,
+    21,
+    25,
     7,
     0
    ],
-   "variation": 1
+   "variation": -1
   },
   "2027-01-02": {
-   "score": 32,
+   "score": 28,
    "etiquette": "Inquiétant",
-   "nb": 58,
+   "nb": 60,
    "cote": "off",
    "facteurs": [
     {
-     "id": "us-israel-strike-iran-trump-cites-five-reasons-as-conflict-r",
-     "titre": "Iran : le site nucléaire de Natanz visé par de nouvelles frappes",
-     "sens": "off",
-     "facteur": "avis du modèle",
-     "part": 6
-    },
-    {
-     "id": "gaza-au-moins-18-morts-dont-quatre-enfants-dans-des-frappes-",
-     "titre": "Gaza : 20 Palestiniens tués lors de frappes israéliennes",
+     "id": "us-and-israel-launch-strikes-against-iran-as-war-resumes-acr",
+     "titre": "Frappes en Iran : l'armée américaine a largué sa bombe géante",
      "sens": "off",
      "facteur": "avis du modèle",
      "part": 5
+    },
+    {
+     "id": "apres-avoir-attaque-cuba-trump-abandonne-t-il-ta-wan-a-xi-ji",
+     "titre": "Frappes sur Cuba : Taïwan craint que la Chine s'en serve contre elle",
+     "sens": "off",
+     "facteur": "avis du modèle",
+     "part": 4
     },
     {
      "id": "au-royaume-uni-une-loi-interdisant-a-vie-la-vente-de-cigaret",
@@ -1130,27 +1130,27 @@
    ],
    "cotes": {
     "off": [
-     "Iran : le site nucléaire de Natanz visé par de nouvelles frappes",
-     "Gaza : 20 Palestiniens tués lors de frappes israéliennes",
-     "Frappes sur Cuba : Taïwan craint que la Chine s'en serve contre elle"
+     "Frappes en Iran : l'armée américaine a largué sa bombe géante",
+     "Frappes sur Cuba : Taïwan craint que la Chine s'en serve contre elle",
+     "Cachemire indien : au moins 72 morts dans des avalanches"
     ],
     "on": [
      "Londres interdit le tabac à vie aux personnes nées dès 2009",
      "Les Casques bleus commencent leur retrait du Liban",
-     "L'Union européenne interdit le gaz liquéfié venu de Russie"
+     "Le trafic du RER B reprend samedi au sud de Paris"
     ]
    },
    "sur": 10,
-   "inquietent": 32,
-   "rassurent": 9,
+   "inquietent": 41,
+   "rassurent": 7,
    "temps": [
-    9,
-    23,
-    17,
-    9,
+    13,
+    28,
+    12,
+    7,
     0
    ],
-   "variation": -8
+   "variation": -10
   }
  }
 }

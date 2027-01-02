@@ -1,7 +1,7 @@
 {
   "version": 2,
   "meta": {
-    "md_sha256": "70c4eb5eacc91ec8065e358e056f5b2cb56677099a68955287998536205a693d"
+    "md_sha256": "ec1d6c6bfb65904612d2a9eaad871d7af77a9b17cfc3232c25760e93f594f88c"
   },
   "preambule": "# Sujets prioritaires — Scénario\n\nCe fichier pilote le choix des sujets. **Avant l'auto-sélection**, la routine lit ce fichier :\nelle prend le **premier sujet non coché** de la section qui correspond au **registre du jour**,\nle traite (en gardant le format et les restrictions habituelles), puis **coche la case**.\nSi la section du jour est vide ou tout est coché → elle repasse en **auto-sélection normale**.\n\n**Comment l'utiliser :**\n- L'ordre = l'ordre de priorité (le sujet le plus haut est traité en premier).\n- `- [ ]` = à traiter · `- [x]` = déjà publié (la routine coche toute seule).\n- Ajoute / réordonne / supprime des lignes quand tu veux.\n- Une ligne dans « 🔥 Priorité absolue » passe **avant tout**, quel que soit le jour.\n\n> **Règle d'or — ne jamais l'oublier.** Chaque sujet est une **problématique à issue ouverte**, avec **3 scénarios derrière** (favorable / stable / dégradé). L'accroche peut être courte et percutante pour attraper le lecteur, mais la question posée doit **toujours pouvoir se trancher en trois scénarios chiffrés** — sinon, ce n'est pas un sujet pour Scénario.\n\n**Chaque sujet est un DOSSIER** (depuis le 1er octobre 2026) : sous sa ligne, des commentaires étiquetés donnent son\n`id`, son `contexte` (ce qui se passe, à vérifier), son `rationnel` (pourquoi ce sujet, pourquoi l'issue est ouverte),\nses `mots-clés` (de quoi chercher les articles), ses scénarios en brouillon, ses pistes de sources. Quand tu retiens un\nsujet : recopie son `id` exact dans `sujet.origine_id` du brief, lance tes recherches avec ses mots-clés, et vérifie ses\nfaits (jamais recopiés sans confirmation). `python scripts/edition/sujets.py prochain` affiche le dossier du sujet du jour.\n\n---",
   "sections": [
@@ -17012,6 +17012,49 @@
         {
           "type": "commentaire",
           "texte": "Faire tourner les sous-thèmes : marchés financiers, monnaies (dollar, or, bitcoin), dette et taux d'intérêt, matières premières (pétrole, énergie), entreprises et secteurs à l'échelle mondiale, inégalités, démographie économique, luxe et consommation… Nouveau registre créé le 12 août (retour utilisateur), scindé de l'ancien slot \"Géopolitique / international — lundi\" qui mélangeait géopolitique dure et économie mondiale — voir la note dans la section Géopolitique — lundi pour la règle de classement des sujets à cheval sur les deux."
+        },
+        {
+          "type": "sujet",
+          "id": "economie-l-arabie-saoudite-subit-son-plus-grave-recul",
+          "titre": "L'Arabie saoudite subit son plus grave recul économique depuis cinq ans : le pétrole peut-il encore financer le plan Vision 2030 ?",
+          "question": "L'Arabie saoudite pourra-t-elle maintenir le rythme de ses investissements dans le plan Vision 2030 si le PIB continue de baisser en 2027 ?",
+          "tag": "Économie & finance",
+          "statut": "a_traiter",
+          "validation": "valide",
+          "contexte": "Le 2 janvier 2027, El País rapporte que l'Arabie saoudite subit son plus grave recul économique depuis cinq ans, en raison des attaques des Houthis et de la fermeture du détroit d'Ormuz. Le PIB devrait baisser significativement en 2027, selon l'article. Le plan Vision 2030, qui vise à diversifier l'économie, voit ses grands projets (Neom, Red Sea) menacés de réduction ou d'abandon. Le royaume dépend à 70 % des revenus pétroliers, et les prix du brut sont sous pression.",
+          "rationnel": "La question : L'Arabie saoudite pourra-t-elle maintenir le rythme de ses investissements dans le plan Vision 2030 si le PIB continue de baisser en 2027 ? L'issue est ouverte car le royaume dépend à 70 % de ses revenus pétroliers, mais les attaques des Houthis et le blocage du détroit d'Ormuz réduisent ses exportations et ses recettes. D'un côté, le Fonds d'investissement public (PIF) dispose de réserves et peut emprunter ; de l'autre, les grands projets (Neom, Red Sea) risquent d'être reportés ou réduits si les prix du pétrole restent sous les 80 dollars. Pour un lecteur français, l'enjeu est que l'Arabie saoudite est le troisième fournisseur de pétrole de l'Europe : une récession saoudienne pourrait faire monter les prix à la pompe et ralentir la transition énergétique mondiale.",
+          "angle": null,
+          "a_verifier": "Chiffre exact de la baisse du PIB saoudien en 2027 ; montant des réserves du PIF ; prix du pétrole Brent au 2 janvier 2027.",
+          "mots_cles": [
+            "Arabie saoudite PIB 2027",
+            "Vision 2030 investissements",
+            "prix du pétrole 2027",
+            "attaques Houthis Ormuz",
+            "Fonds d'investissement public PIF"
+          ],
+          "scenarios": {
+            "favorable": "Le PIB saoudien se redresse au second semestre 2027 grâce à une hausse des prix du pétrole au-dessus de 90 dollars, et le PIF maintient ses investissements dans Neom et les projets de diversification.",
+            "stable": "Le PIB stagne autour de 0 % de croissance en 2027, les grands projets sont ralentis mais pas annulés, et le royaume emprunte sur les marchés pour financer son déficit.",
+            "degrade": "Le PIB recule de plus de 3 % en 2027, les prix du pétrole chutent sous 70 dollars, et plusieurs projets de Vision 2030 sont suspendus, provoquant une crise de confiance des investisseurs étrangers."
+          },
+          "echeance": null,
+          "sources": [
+            {
+              "titre": "El País (Espagne, en anglais) — Saudi Arabia suffers biggest economic setback in five years due to the Strait of Hormuz and Houthi attacks",
+              "url": "https://english.elpais.com/economy-and-business/2027-01-02/saudi-arabia-suffers-biggest-economic-setback-in-five-years-due-to-the-strait-of-hormuz-and-houthi-attacks.html"
+            },
+            {
+              "titre": "Jacobin — Mamdani’s Pro-Worker Economic Development Strategy at Year One",
+              "url": "https://jacobin.com/2027/01/mamdani-nyc-pro-worker-economic-development"
+            }
+          ],
+          "origine": "veille",
+          "note": "Origine : flux RSS du 2027-01-02 (aucune recherche web), ajouté automatiquement par scripts/edition/alimenter_depuis_flux.py. 2 média(s) : El País, Jacobin. Pays : ES, US. Registre de veille : economie. Score de priorité 61/100 (rang 52). Titre d'origine : « Saudi Arabia suffers biggest economic setback in five years due to the Strait of Hormuz and Houthi attacks ». Articles de départ : https://english.elpais.com/economy-and-business/2027-01-02/saudi-arabia-suffers-biggest-economic-setback-in-five-years-due-to-the-strait-of-hormuz-and-houthi-attacks.html | https://jacobin.com/2027/01/mamdani-nyc-pro-worker-economic-development. Les faits restent à recouper avant rédaction (champ « à vérifier »).",
+          "donnees": null,
+          "ajoute_le": "2027-01-02",
+          "publie_le": null,
+          "edition": null,
+          "enrichi_le": null
         },
         {
           "type": "sujet",
