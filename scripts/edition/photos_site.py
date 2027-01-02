@@ -10,7 +10,9 @@ la même ni couper une tête ; sinon par la photo d'un autre article du sujet, r
 du pays dans la photothèque, sauf pour des morts ; sinon rien. Jamais bloquant.
 
 Notre photothèque passe d'abord, quand elle convient sans aucun doute ; au moindre doute, la photo du journal reste (choix du propriétaire,
-30 décembre 2026, « graduel ») : seulement les nouvelles du jour, quelques-unes par passage (`phototheque_dabord`)."""
+30 décembre 2026, « graduel ») : seulement les nouvelles du jour, quelques-unes par passage (`phototheque_dabord`).
+
+Une nouvelle mineure (note 1 ou 2) s'affiche sans photo, et la sienne n'est pas regardée (sa décision, 2 janvier 2027 : 26 regards sur 63 en un jour)."""
 from __future__ import annotations
 
 import json
@@ -30,6 +32,7 @@ SITE = "https://lesscenarios.fr/"
 MAX_REGARDS = 60          # garde-fou de coût : au plus 60 photos regardées par passage (environ 0,10 $)
 DEJA_VUES = 15            # dont au plus 15 photos déjà regardées pour le texte, à comparer à leur titre
 AUTRES_ARTICLES = 3
+NOTE_MINEURE = 2          # une nouvelle notée 1 ou 2 n'a pas de photo, sauf si elle est mise en avant quelque part
 ARCHIVES_PAR_PASSAGE = 6  # notre photothèque d'abord : au plus 6 nouvelles du jour essayées par passage, pour avancer pas à pas
 
 
@@ -105,6 +108,20 @@ def phototheque_dabord(fiches: list[dict], jour: str, archives: dict, choisir=ba
     return mises
 
 
+def taire_les_mineures(donnees: dict, etat: dict, en_vue: set[str]) -> int:
+    """Marque (`photo_tue`) les nouvelles mineures dont la photo n'a jamais été acceptée : elle ne s'affiche pas. Refait à chaque passage : une nouvelle
+    qui prend de l'importance retrouve sa photo, regardée à ce moment-là."""
+    n = 0
+    for it in (it for l in donnees["jours"].values() for it in l):
+        it.pop("photo_tue", None)
+        image = (it.get("image") or "").strip()
+        if (it.get("note") or 9) <= NOTE_MINEURE and it["id"] not in en_vue and not it.get("choisie") and not image.startswith(SITE) \
+                and not (etat["choix"].get(it["id"]) or {}).get("image") and etat["accord"].get(f'{it["id"]} {image}') is not True:
+            it["photo_tue"] = True
+            n += 1
+    return n
+
+
 def controler(donnees: dict, voir=regarder, lire=None, chemin: Path = ETAT, choisir=banque_photos.choisir, journal=print, sure=juger_archive) -> int:
     """Remplace ou retire les photos refusées des nouvelles affichées. Renvoie le nombre de fiches changées."""
     if lire is None:
@@ -139,7 +156,10 @@ def controler(donnees: dict, voir=regarder, lire=None, chemin: Path = ETAT, choi
         return accord.get(marque(it, url)) is True and texte.get(url) is False
 
     import culture
-    affichees = {it["id"]: it for it in a.fiches_affichees(donnees) + culture.a_regarder(donnees)}
+    import une
+    de_culture = culture.a_regarder(donnees)
+    journal(f"Nouvelles mineures affichées sans photo : {taire_les_mineures(donnees, etat, {it['id'] for it in de_culture + une.la_une(donnees)} | une.envoyees(donnees))}")
+    affichees = {it["id"]: it for it in a.fiches_affichees(donnees) + de_culture if not it.get("photo_tue")}
     fiches = sorted(affichees.values(), key=a.date_de, reverse=True)      # les plus récentes d'abord, si le plafond est atteint
     archives = etat["archives"]
     changees = phototheque_dabord(fiches, donnees.get("genere_le") or "", archives, choisir, sure, journal)

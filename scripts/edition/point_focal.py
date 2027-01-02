@@ -175,8 +175,8 @@ PROMPT_PHOTOTHEQUE = ("Un site d'actualité hésite entre deux photos pour cette
 _TEXTES: dict[str, dict] = {}       # une même photo n'est regardée qu'une fois par passage
 
 
-def _interroger(chemin, consigne: str, cle: str | None) -> dict | None:
-    """La réponse JSON du modèle de vision sur une photo ; None sans clé ou sans réponse (jamais bloquant)."""
+def _interroger(chemin, consigne: str, cle: str | None, bref: bool = False) -> dict | None:
+    """La réponse JSON du modèle de vision sur une photo ; None sans clé ou sans réponse (jamais bloquant). `bref` : réflexion au minimum."""
     cle = cle or os.environ.get("OPENROUTER_API_KEY")
     if not cle:
         return None
@@ -188,7 +188,8 @@ def _interroger(chemin, consigne: str, cle: str | None) -> dict | None:
         corps = {"model": MODELE, "temperature": 0, "max_tokens": 1200, "response_format": {"type": "json_object"},
                  "messages": [{"role": "user", "content": [
                      {"type": "text", "text": consigne},
-                     {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()}}]}]}
+                     {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()}}]}],
+                 **({"reasoning": {"effort": "minimal"}} if bref else {})}
         req = urllib.request.Request(URL_API, data=json.dumps(corps).encode(),
                                      headers={"Content-Type": "application/json", "Authorization": f"Bearer {cle}"})
         with openrouter.ouvrir(req) as r:
@@ -358,7 +359,8 @@ def personne_absente(rep: dict) -> str:
 
 def accord_photo(chemin, titre: str, resume: str = "", cle: str | None = None) -> dict:
     """La photo va-t-elle avec la nouvelle, et porte-t-elle du texte ajouté ? Un seul regard pour les deux (30 décembre 2026 : Donald Trump
-    illustrait une nouvelle du Bangladesh, prise à une émission de radio qui parlait des deux). Vide sans réponse."""
+    illustrait une nouvelle du Bangladesh, prise à une émission de radio qui parlait des deux). Vide sans réponse.
+    Réflexion au minimum (2 janvier 2027) : 22 % de moins, 23 réponses identiques sur 26 ; les réseaux gardent leur contrôle complet."""
     question = PROMPT_ACCORD.format(titre=titre, resume=resume) + PROMPT_TEXTE.split(" Seconde question")[0] + PERSONNE + \
         "« x », « y » : le centre du visage de la personne principale, à défaut le centre du sujet, en pourcentage de la largeur et de la hauteur (0 à 100)." + ' Réponds uniquement en JSON : {"vu": "…", "lien": "…", "accord": true ou false, "personne": "…", "visage": true ou false, "texte": true ou false, "x": nombre, "y": nombre}.'
-    return _interroger(chemin, question, cle) or {}
+    return _interroger(chemin, question, cle, bref=True) or {}

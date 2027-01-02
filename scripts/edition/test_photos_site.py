@@ -36,6 +36,17 @@ class PhotosSiteTest(unittest.TestCase):
         self.passer(f, mock.Mock(side_effect=AssertionError), mock.Mock(side_effect=AssertionError), etat=etat)
         self.assertEqual(f[0]["image"], a.PHOTOTHEQUE + "cuba-1.jpg")
 
+    def test_une_nouvelle_mineure_n_a_pas_de_photo_et_ne_coute_rien(self):
+        f = [fiche("a", "https://m.fr/a.jpg", note=2), fiche("b", "https://m.fr/b.jpg", note=3), fiche("c", "https://m.fr/c.jpg", note=1, choisie=True), fiche("d", "https://m.fr/d.jpg", note=2)]
+        vues = []
+        self.passer(f, lambda u: vues.append(u) or False, etat={"texte": {"https://m.fr/d.jpg": False}, "accord": {"d https://m.fr/d.jpg": True}})
+        self.assertEqual(sorted(vues), ["https://m.fr/b.jpg", "https://m.fr/c.jpg"])
+        self.assertEqual([bool(x.get("photo_tue")) for x in f], [True, False, False, False])        # une photo déjà acceptée reste
+        f[0]["note"] = 4                                                                            # elle prend de l'importance
+        self.passer(f, lambda u: vues.append(u) or False)
+        self.assertIn("https://m.fr/a.jpg", vues)
+        self.assertNotIn("photo_tue", f[0])
+
     def test_sinon_la_photo_d_un_autre_article_sinon_rien(self):
         f = [fiche("a", "https://m.fr/bandeau.jpg"), fiche("b", "https://m.fr/bandeau2.jpg")]
         self.passer(f, lambda u: "bandeau" in u, lire=lambda u: "https://autre.fr/nette.jpg" if u.endswith("a") else "https://autre.fr/bandeau3.jpg")
