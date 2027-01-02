@@ -32,6 +32,7 @@ import reseaux  # noqa: E402
 import une  # noqa: E402
 from typo_fr import fr  # noqa: E402
 
+MISE_AU_POINT = 2                  # la troisième nouvelle arrive par une mise au point, du flou au net ; les autres par les bandes noires
 CARTES = 4                         # propriétaire, 31 décembre 2026 : quatre nouvelles qu'on a le temps de lire, plutôt que cinq
 
 
@@ -166,6 +167,13 @@ def ombre(texte: int) -> np.ndarray:
     return cv2.merge([np.repeat((ligne * 255).astype(np.uint8)[:, None], film.L, 1)] * 3)
 
 
+def flouter(im: np.ndarray, force: float) -> np.ndarray:
+    """Un flou d'objectif ; un grand flou se calcule sur une image réduite, sans différence à l'œil."""
+    k = 4 if force > 10 else 2 if force > 5 else 1
+    petit = cv2.resize(im, None, fx=1 / k, fy=1 / k, interpolation=cv2.INTER_AREA) if k > 1 else im
+    return cv2.resize(cv2.GaussianBlur(petit, (0, 0), force / k + .01), im.shape[1::-1], interpolation=cv2.INTER_LINEAR)
+
+
 def musique_du(jour: dt.date) -> dict:
     """Une autre musique chaque soir : toute la liste, mélangée une fois pour toutes, passe avant que l'une revienne (propriétaire, 2 janvier 2027)."""
     return film.DECOR["musiques_reel"][jour.toordinal() % len(film.DECOR["musiques_reel"])]
@@ -173,7 +181,8 @@ def musique_du(jour: dt.date) -> dict:
 
 def monter(c: dict, cartes: list, items: dict, sortie: Path, musique: dict) -> list[float]:
     """Comme un film. Après la signature commune (film.encoder), la musique du soir et la photo de la nouvelle la plus forte sortent ensemble du noir, entre deux bandes ;
-    son titre paraît aussitôt, à sa place définitive ; les bandes noires s'ouvrent derrière lui quand l'orchestre part. Ensuite, des fondus brefs posés sur les temps forts.
+    son titre paraît aussitôt, à sa place définitive. Quand l'orchestre part, les bandes s'ouvrent derrière lui et l'image, en noir et blanc, prend ses couleurs. Chaque photo est
+    filmée par une caméra qui se déplace (film.Camera). D'une nouvelle à l'autre, sur un temps fort : les bandes noires se ferment et se rouvrent, ou, une seule fois, une mise au point.
     Les temps sont comptés depuis le départ de la musique, sans la signature."""
     n, doux = len(cartes), film.doux
     elan, t_ = musique["ouverture"], [0, *musique["coupes"], musique["fin"]]          # le départ de l'orchestre, puis le début de chaque écran et la fin
@@ -189,6 +198,9 @@ def monter(c: dict, cartes: list, items: dict, sortie: Path, musique: dict) -> l
         crane, menton = (foyers[0][j] / 100 * vues[0].shape[0] * k - y for j in (2, 3))
         if crane - 24 < fente[0] or menton + 30 > fente[1]:
             fente, s_ouvre = (0, film.PHOTO), (0, .5)
+    cameras = [film.Camera(v, f, i) for i, (v, f) in enumerate(zip(vues, foyers))]
+    debuts = [t - .3 * (i == MISE_AU_POINT) for i, t in enumerate(t_[:-1])]          # la mise au point commence sur un fondu entre les deux images
+    deuil = [reseaux.est_hommage(items[t["id"]]) for _, t in cartes]
     moments = []
     for i in range(n):          # jamais deux textes l'un sur l'autre pendant un fondu
         moments += [(f"n{i}", t_[i] + .3 if i else .25, t_[i + 1] - .5, .45), (f"r{i}", t_[i] + .7 if i else 1.1, t_[i + 1] - .5, .45)]
@@ -207,21 +219,29 @@ def monter(c: dict, cartes: list, items: dict, sortie: Path, musique: dict) -> l
         if i == n:          # les lanternes, dans la nuit
             brut = decor.stdout.read(im.size)
             if len(brut) == im.size:
-                vue[0] = cv2.convertScaleAbs(np.frombuffer(brut, np.uint8).reshape(im.shape), alpha=.5)
+                vue[0] = cv2.convertScaleAbs(np.frombuffer(brut, np.uint8).reshape(im.shape), alpha=.5 * doux((t - t_[n]) / .6))
             return vue[0].copy()
-        im[:film.PHOTO] = cv2.multiply(film.cadrer(vues[i], foyers[i], (t - t_[i] + .5) / (t_[i + 1] - t_[i] + 1), 0), lumiere(i, t), scale=1 / 255)
+        photo, ecart = cameras[i]((t - t_[i] + .5) / (t_[i + 1] - t_[i] + 1)), t - t_[MISE_AU_POINT]
+        if (gris := 1 if deuil[i] else 0 if i else 1 - doux((t - elan + .1) / 1.5)) > 0:          # les couleurs arrivent avec l'élan ; un décès reste en noir et blanc
+            photo = cv2.addWeighted(photo, 1 - gris, cv2.cvtColor(cv2.cvtColor(photo, cv2.COLOR_RGB2GRAY), cv2.COLOR_GRAY2RGB), gris, 0)
+        if (flou := 26 * (doux(1 + ecart / .5) if ecart < 0 else 1 - doux(ecart / .9))) > .5:
+            photo = flouter(photo, flou)
+        im[:film.PHOTO] = cv2.multiply(photo, lumiere(i, t), scale=1 / 255)
         if not i and t < elan + 1.2:
             o = doux((t - s_ouvre[0]) / s_ouvre[1])
             im = cv2.convertScaleAbs(im, alpha=doux(t / .7))          # la photo sort du noir avec la musique, entre deux bandes noires
             im[:int(fente[0] * (1 - o))] = im[int(fente[1] + (film.PHOTO - fente[1]) * o):] = 0
+        ouvre = min([1.] + [doux(abs(t - t_[j]) / .42) for j in (i, i + 1) if j and j != MISE_AU_POINT])          # les bandes se ferment juste avant le temps fort et se rouvrent dessus
+        if ouvre < 1:
+            im[:int(film.PHOTO * .4 * (1 - ouvre))] = im[int(film.PHOTO * (.4 + .6 * ouvre)):] = 0
         return im
 
     video = film.encoder(musique, t_[-1], sortie / "reel.mp4", niveau=-17)
     for k in range(int(t_[-1] * film.FPS)):
         t = k / film.FPS
-        i = min(sum(t >= x - .3 for x in t_[:-1]) - 1, n)
+        i = min(sum(t >= x for x in debuts) - 1, n)
         im = plan_de(i, t)
-        if i and t < t_[i] + .3:          # un fondu bref, centré sur le temps fort ; les deux photos continuent d'avancer
+        if i == MISE_AU_POINT and t < t_[i] + .3:          # les deux photos, floues, se fondent
             o = doux((t - t_[i] + .3) / .6)
             im = cv2.addWeighted(im, o, plan_de(i - 1, t), 1 - o, 0)
         if (ferme := doux((t - t_[-1] + 1.5) / 1.2)) > 0:          # la fin : les bandes se referment avec la musique
