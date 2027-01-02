@@ -38,7 +38,7 @@ def main(dossier: Path) -> int:
     ff = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(source)]
     subprocess.run(ff + ["-vf", "scale=600:-2,fps=30", "-c:v", "libx264", "-preset", "slow", "-crf", "29", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k",
                          "-movflags", "+faststart", str(DOSSIER / f"{nom}.mp4")], check=True)
-    subprocess.run(ff + ["-ss", "8.7" if film else "1", "-frames:v", "1", "-vf", "scale=600:-2", "-q:v", "5", str(DOSSIER / f"{nom}.jpg")], check=True)
+    subprocess.run(ff + ["-ss", "11.4" if film else "8", "-frames:v", "1", "-vf", "scale=600:-2", "-q:v", "5", str(DOSSIER / f"{nom}.jpg")], check=True)
     credits = re.search(r"^Photos\s*: (.+)$", fiche["texte"], re.M)
     note = {"jour": fiche["jour"], "duree": round(duree), "credits": credits[1] if credits else ""}
     if film:

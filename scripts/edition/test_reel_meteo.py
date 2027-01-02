@@ -21,6 +21,10 @@ class ReelTest(unittest.TestCase):
         n = len(r.film.DECOR["musiques_reel"])
         self.assertEqual(len({r.musique_du(r.dt.date(2027, 1, 2) + r.dt.timedelta(i))["fichier"] for i in range(n)}), n)
 
+    def test_la_signature_commune_a_toutes_les_videos(self):
+        self.assertTrue((r.film.FILMS / "jingle.mp3").is_file())
+        self.assertLessEqual(r.film.SIGNATURE, 3)          # le premier titre ne doit pas arriver plus tard
+
     def test_plans_du_film(self):
         self.assertEqual([p for k in ("debut", "titre", "fin", "gestes") for p in r.film.DECOR[k] if k != "fin" and "y" not in p], [])
 

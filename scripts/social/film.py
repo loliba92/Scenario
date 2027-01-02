@@ -19,6 +19,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
@@ -35,6 +36,7 @@ from _chromium import chromium_launch_kwargs  # noqa: E402
 
 FILMS = ROOT / "assets" / "social" / "films"
 L, H, FPS, PHOTO = 1080, 1920, 30, 1260          # la photo occupe le haut de l'écran, sur PHOTO pixels ; le titre est écrit dedans (propriétaire, 1er janvier 2027)
+SIGNATURE = 2.7          # secondes : « Scénario présente », le début de toutes nos vidéos (`encoder`)
 FENTE = (560, 1120)          # l'ouverture du film : l'image large d'un cinéma, entre deux bandes noires
 MINIMUM, MAXIMUM, LEGENDE_MAX = 5, 6, 105
 NOMBRES = {5: "cinq", 6: "six"}
@@ -43,9 +45,9 @@ GESTES = {v.lower(): n for n, g in enumerate(DECOR["gestes"]) for v in g["verbes
 STYLE = """*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;background:transparent;color:#fff;font-family:Archivo}
 .mid{position:absolute;inset:0;padding:0 70px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-shadow:0 2px 40px rgba(0,0,0,.6)}
 .logo{font-family:Fraunces;font-weight:700;font-size:176px;letter-spacing:.01em;line-height:1}.logo em{font-style:normal;color:#e0a040}
-i{display:block;width:150px;height:3px;background:#C27C1D;margin:44px 0 40px}.pres{font-stretch:112%;font-size:60px;letter-spacing:.4em;padding-left:.4em}
+i{display:block;width:150px;height:3px;background:#C27C1D;margin:44px 0 40px}.pres{font-stretch:112%;font-size:56px;letter-spacing:.4em;padding-left:.4em;margin-top:34px}
 .s1{font-size:82px;font-weight:700;font-stretch:88%}.s2{font-size:82px;font-weight:500;font-stretch:88%;margin-top:26px;line-height:1.12}.adr{font-size:44px;font-weight:500;margin-top:34px}
-.haut{inset:1190px 0 auto;justify-content:flex-start}.haut i{margin:26px 0 24px}.titre{position:absolute;left:0;right:0;top:1190px;text-align:center;font-weight:800;font-stretch:80%;font-size:128px;line-height:1.02;text-shadow:0 3px 34px rgba(0,0,0,.5)}.titre small{display:block;font-size:54px;color:#e0a040;margin-bottom:18px}
+.titre{position:absolute;left:0;right:0;top:1190px;text-align:center;font-weight:800;font-stretch:80%;font-size:128px;line-height:1.02;text-shadow:0 3px 34px rgba(0,0,0,.5)}.titre small{display:block;font-size:54px;color:#e0a040;margin-bottom:18px}
 .v{position:absolute;left:72px;right:72px;top:985px}.v small{display:block;font-size:48px;font-weight:700;color:#f0b557}
 .v b{display:block;width:max-content;font-size:190px;font-weight:800;font-stretch:78%;letter-spacing:-.02em;line-height:.98;margin:10px 0 62px}.v small,.v b{text-shadow:0 2px 26px rgba(0,0,0,.45)}.g{text-shadow:0 3px 34px rgba(0,0,0,.55),0 0 6px rgba(0,0,0,.35)}.v p{font-size:59px;font-weight:500;line-height:1.24;text-wrap:balance}"""
 LOGO = '<strong class="logo">Scéna<em>rio</em></strong>'
@@ -339,17 +341,27 @@ def ouvrir(video: Path, c: dict, nombre: int) -> subprocess.Popen:
 
 
 def fente(t: float, elan: float) -> tuple[int, int]:
-    """L'ouverture : dès la première image, une fente de cinéma qui s'élargit ; puis, sur l'élan de la musique, les bandes noires s'ouvrent jusqu'au plein écran."""
+    """L'ouverture, juste après la signature : une fente de cinéma qui s'élargit ; puis, sur l'élan de la musique, les bandes noires s'ouvrent jusqu'au plein écran."""
     entre, o = 150 * (1 - doux(t / 1.6)), doux((t - elan) / 1.3)
     return int((FENTE[0] + entre) * (1 - o)), int((FENTE[1] - entre) + (H - FENTE[1]) * o)
 
 
 def encoder(musique: dict, fin: float, sortie: Path, niveau: float = -15) -> subprocess.Popen:
-    """Le fichier vidéo, qui attend ses images une par une ; la musique s'éteint avec la dernière image."""
-    son = FILMS / musique["fichier"]
-    return subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{L}x{H}", "-r", str(FPS), "-i", "-", "-i", str(son),
-                             "-t", f"{fin:.3f}", "-af", f"afade=t=in:d=0.3,{DOUCEUR},volume={volume(son, niveau):.1f}dB,alimiter=limit=0.84:level=0,afade=t=out:st={fin - 3.2:.3f}:d=3.2",
-                             "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(sortie)], stdin=subprocess.PIPE)
+    """Le fichier vidéo, qui attend ses images une par une. Toutes nos vidéos s'ouvrent sur la même signature : « Scénario », « présente », sur fond noir,
+    avec notre jingle (propriétaire, 2 janvier 2027) ; puis la musique du jour arrive en fondu, et s'éteint avec la dernière image."""
+    son, retard = FILMS / musique["fichier"], f"adelay={SIGNATURE * 1000:.0f}:all=1"
+    mixage = (f"[1:a]aresample=48000,volume=-2dB[j];[2:a]aresample=48000,afade=t=in:d=0.9,{DOUCEUR},volume={volume(son, niveau):.1f}dB,{retard}[m];"
+              f"[j][m]amix=2:duration=longest:normalize=0,alimiter=limit=0.84:level=0,afade=t=out:st={SIGNATURE + fin - 3.2:.3f}:d=3.2[s]")
+    video = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{L}x{H}", "-r", str(FPS), "-i", "-", "-i", str(FILMS / "jingle.mp3"), "-i", str(son),
+                              "-filter_complex", mixage, "-map", "0:v", "-map", "[s]", "-t", f"{SIGNATURE + fin:.3f}", "-ar", "48000", "-c:a", "aac", "-b:a", "192k",
+                              "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(sortie)], stdin=subprocess.PIPE)
+    page = '<div class="mid"><div style="visibility:{}">' + LOGO + '</div><span class="pres" style="visibility:{}">présente</span></div>'
+    with tempfile.TemporaryDirectory() as d:
+        images = photographier({"nom": page.format("visible", "hidden"), "pres": page.format("hidden", "visible")}, Path(d))
+    noir = np.zeros((H, L, 3), np.uint8)
+    for k in range(round(SIGNATURE * FPS)):          # le nom sur le choc grave du jingle, « présente » sur la note de piano
+        video.stdin.write(ecrire_sur(noir, [("nom", .55, 2.4, .35), ("pres", 1.15, 2.4, .35)], images, k / FPS).tobytes())
+    return video
 
 
 def ecrire_sur(im: np.ndarray, moments: list[tuple], images: dict, t: float) -> np.ndarray:
@@ -358,7 +370,7 @@ def ecrire_sur(im: np.ndarray, moments: list[tuple], images: dict, t: float) -> 
         if a <= t < z:
             part = int(256 * doux(min((t - a) / fondu, (z - t) / fondu)))
             y0, y1, couleur, alpha = images[nom]
-            if nom in ("ouv", "titre"):          # le titre du film avance à peine vers nous, comme un vrai générique
+            if nom == "titre":          # le titre du film avance à peine vers nous, comme un vrai générique
                 k = 1 + .045 * (t - a) / (z - a)
                 m = np.float32([[k, 0, L / 2 * (1 - k)], [0, k, (y1 - y0) / 2 * (1 - k) + 14]])
                 couleur, alpha = (cv2.warpAffine(x.astype(np.uint8), m, (L, y1 - y0 + 28), flags=cv2.INTER_LINEAR).reshape(y1 - y0 + 28, L, -1).astype(np.uint16) for x in (couleur * (alpha > 0), alpha))
@@ -380,8 +392,7 @@ def monter(fiche: dict, sortie: Path) -> list[tuple]:
     gestes, photos_a, fin = reperes[:-1:2], reperes[1::2], reperes[-1] + 7
     suites = gestes[1:] + reperes[-1:]
     fiche["musique"] = musique["credit"]
-    textes = {"ouv": f'<div class="mid haut">{LOGO}<i></i><span class="pres">présente</span></div>',
-              "titre": f'<div class="titre"><small>Monde &amp; Culture</small>La semaine<br>en {NOMBRES[n]} verbes</div>',
+    textes = {"titre": f'<div class="titre"><small>Monde &amp; Culture</small>La semaine<br>en {NOMBRES[n]} verbes</div>',
               **{f"fin{k}": f'<div class="mid">{"".join(x if j == k else x.replace(">", " style=\'visibility:hidden\'>", 1) for j, x in enumerate(FIN))}</div>' for k in range(3)}}
     ech = lambda s: fr(s).replace("'", "’").replace("&", "&amp;").replace("<", "&lt;")
     ecran = lambda s, vu, cache: f'<div class="v"><small style="{vu}">{ech(s["lieu"])}</small><b style="{cache}">{ech(s["verbe"])}</b><p style="{vu}">{ech(s["legende"])}</p></div>'
@@ -389,7 +400,7 @@ def monter(fiche: dict, sortie: Path) -> list[tuple]:
         textes |= {f"g{i}": ecran(s, "visibility:hidden", "").replace('"v"', '"v g"'), f"v{i}": ecran(s, "", "visibility:hidden")}
     images = photographier(textes, travail)
     ouverture, coupe = musique["ouverture"], [0, 2.4, 3.3, 4.2]          # la fente de cinéma, puis les bandes s'ouvrent sur l'élan de la musique
-    moments = [("ouv", .15, 2.35, .3), ("titre", 4.4, gestes[0] - .1, .5)] + [(f"g{i}", gestes[i], suites[i] - .02, .01) for i in range(n)]
+    moments = [("titre", 4.4, gestes[0] - .1, .5)] + [(f"g{i}", gestes[i], suites[i] - .02, .01) for i in range(n)]
     moments += [(f"v{i}", photos_a[i] + .1, suites[i] - .02, .3) for i in range(n)] + [(f"fin{k}", suites[-1] + d, fin, .6) for k, d in enumerate((.5, 1.7, 3))]
     photos = [np.asarray(Image.open(sortie / s["photo"]).convert("RGB")) for s in sujets]
     geste = lambda i: DECOR["gestes"][GESTES[sujets[i]["verbe"].lower()]]
@@ -424,6 +435,8 @@ def monter(fiche: dict, sortie: Path) -> list[tuple]:
                     raise SystemExit(f"Décor illisible : {videos[j].name}")
                 haut, bas = bandes(j, t)
                 im = fenetre(dernieres[j], clips[j][0].get("y", 50), haut, bas, 1 + .05 * (t - a) / (z - a))
+                if t < .8:          # la première image sort du noir avec la musique
+                    im = cv2.convertScaleAbs(im, alpha=doux(t / .8))
                 if 3 <= j < 4 + n:          # une ombre en bas, pour lire le titre ou le verbe sur l'image
                     ombrer(im, int(images["titre" if j == 3 else f"v{j - 4}"][0]), .45)
         for i in range(n):
@@ -436,7 +449,7 @@ def monter(fiche: dict, sortie: Path) -> list[tuple]:
     film.stdin.close()
     if film.wait():
         raise SystemExit("Le montage a échoué.")
-    return [(photos_a[i] + .5, suites[i] - .5) for i in range(n)]
+    return [(SIGNATURE + photos_a[i] + .5, SIGNATURE + suites[i] - .5) for i in range(n)]
 
 
 # ---------------------------------------------------------------- le contrôle du film fini
@@ -463,11 +476,11 @@ def mesurer(film: Path) -> str:
     infos = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(film), "-af", "volumedetect", "-vf", "blackdetect=d=1.5:pix_th=0.06", "-f", "null", "-"], capture_output=True, text=True).stderr
     h, m, s = map(float, re.search(r"Duration: (\d+):(\d+):([\d.]+)", infos).groups())
     volume, noir = float(re.search(r"mean_volume: (-?[\d.]+)", infos)[1]), [float(x) for x in re.findall(r"black_start:([\d.]+)", infos)]
-    if not 35 <= h * 3600 + m * 60 + s <= 62:
+    if not 35 <= h * 3600 + m * 60 + s <= 65:
         return "durée anormale"
     if not -26 <= volume <= -10:
         return f"son anormal ({volume} dB)"
-    return "écran noir au milieu du film" if any(4 < x < h * 3600 + m * 60 + s - 3 for x in noir) else ""
+    return "écran noir au milieu du film" if any(6 < x < h * 3600 + m * 60 + s - 3 for x in noir) else ""
 
 
 def fiche_reseaux(fiche: dict) -> dict:
