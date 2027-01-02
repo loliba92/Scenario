@@ -315,7 +315,7 @@ def photographier(textes: dict, dossier: Path, style: str = "") -> dict:
         vue = nav.new_page(viewport={"width": L, "height": H})
         for nom, contenu in textes.items():
             vue.set_content(f"<style>{charte.polices()}{STYLE}{style}</style>{contenu}")
-            vue.evaluate("document.fonts.ready.then(()=>{const b=document.querySelector('.v b');if(b&&b.offsetWidth>930)b.style.fontSize=190*930/b.offsetWidth+'px';const v=document.querySelector('.n'),h=document.querySelector('.n h3');if(v)for(let x=parseFloat(getComputedStyle(h).fontSize);v.offsetHeight>470&&x>70;)h.style.fontSize=--x+'px'})")
+            vue.evaluate("document.fonts.ready.then(()=>{const b=document.querySelector('.v b');if(b&&b.offsetWidth>930)b.style.fontSize=190*930/b.offsetWidth+'px';const v=document.querySelector('.n'),h=document.querySelector('.n h3');if(v)for(let x=parseFloat(getComputedStyle(h).fontSize);v.offsetHeight>470&&x>70;)h.style.fontSize=--x+'px';const r=document.querySelector('.r');if(r)for(let x=57;r.getBoundingClientRect().bottom>innerHeight-200&&x>54;)r.style.fontSize=--x+'px'})")
             vue.screenshot(path=str(dossier / f"{nom}.png"), omit_background=True)
             k = np.asarray(Image.open(dossier / f"{nom}.png").convert("RGBA")).astype(np.uint16)
             lignes, colonnes = np.where(k[..., 3].any(1))[0], np.where(k[..., 3].any(0))[0]
