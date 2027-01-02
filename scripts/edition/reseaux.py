@@ -6,7 +6,7 @@
 - Photo de l'article (grande version quand le média la propose) ; sans photo exploitable, l'image est quand même
   produite (fond sombre, même mise en page) : une entrée du flux a toujours une image.
 - Trois créneaux par jour alimentent le flux : le matin (passage de 7 h), le midi (passage de 13 h) et le soir (passage de 18 h). À chacun, les
-  NB_PAR_CRENEAU actualités (2 le matin, 2 à midi, 1 l'après-midi, 2 le soir) les plus importantes (voir `importante`) qui n'ont encore jamais été diffusées,
+  NB_PAR_CRENEAU actualités (3 le matin, 3 à midi, 2 l'après-midi, 4 le soir) les plus importantes (voir `importante`) qui n'ont encore jamais été diffusées,
   ni sous le même identifiant ni avec les mêmes articles sources (la page renomme parfois ses actualités), ni sur un sujet déjà publié
   dans les 3 derniers jours sous un autre titre (JOURS_MEMOIRE). Soit 8 par jour au plus depuis le 24 décembre 2026, plus l'édition.
   Le flux ne contient que les entrées du jour (heure de Paris) : rien de la veille ni d'avant n'est relu par Make, publié ou non.
@@ -49,7 +49,7 @@ FLUX = ROOT / "feed-reseaux.xml"
 FLUX_URL = "https://lesscenarios.fr/feed-reseaux.xml"
 ETAT = ROOT / "data" / "reseaux.json"
 DOSSIER = ROOT / "assets" / "social" / "actualite"
-NB_PAR_CRENEAU = {"matin": 2, "midi": 2, "apres-midi": 1, "soir": 2}    # nouvelles ajoutées à chaque créneau : avec le scénario, le décryptage et la météo, dix publications par jour sur Threads (propriétaire, 1er janvier 2027 ; quatorze nouvelles avant)
+NB_PAR_CRENEAU = {"matin": 3, "midi": 3, "apres-midi": 2, "soir": 4}    # nouvelles ajoutées à chaque créneau : avec le scénario, le décryptage et la météo, quinze publications par jour sur Threads (propriétaire, 2 janvier 2027 ; dix la veille)
 CRENEAUX = {"matin": range(7, 11), "midi": range(12, 15), "apres-midi": range(15, 17), "soir": range(17, 21)}    # heures de Paris des passages ; l'après-midi est facultatif (cron-job.org)
 PARIS = ZoneInfo("Europe/Paris")
 NB_FLUX = 20
