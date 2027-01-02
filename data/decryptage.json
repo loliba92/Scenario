@@ -1,20 +1,20 @@
 {
  "actif": true,
- "dernier_essai": "2027-01-01",
+ "dernier_essai": "2027-01-02",
  "bilan": [
-  "refusé (contrôle non passé après trois rédactions et retrait des phrases contestées) : Trump taxe le cuivre raffiné importé à 15 % dès le 1er janvier",
-  "publié : decryptages/2027-01-01-budget-2027-plus-dimpot-pour-des-retraites-et-des-licencies.html"
+  "refusé (2 faits confirmés seulement (minimum 6)) : L'Ukraine passe le Nouvel An dans le noir après des frappes russes",
+  "refusé (pas assez de repères pour expliquer le sujet simplement) : Trains annulés, routes coupées : la tempête Éric a frappé la France"
  ],
  "erreurs": [],
- "cout": 0.1432,
+ "cout": 0.0544,
  "tentes": [
   {
-   "id": "donald-trump-annonce-des-nouveaux-droits-de-douane-de-15-sur",
-   "titre": "Trump taxe le cuivre raffiné importé à 15 % dès le 1er janvier"
+   "id": "ukrainians-to-enter-new-year-with-power-outages-and-threat-o",
+   "titre": "L'Ukraine passe le Nouvel An dans le noir après des frappes russes"
   },
   {
-   "id": "clap-de-fin-du-marathon-budgetaire-la-france-termine-l-annee",
-   "titre": "La France a un budget au 1er janvier : une première depuis 2023"
+   "id": "trains-supprimes-des-vents-jusqu-a-130-km-h-56-departements-",
+   "titre": "Trains annulés, routes coupées : la tempête Éric a frappé la France"
   }
  ],
  "retire_le": "2026-12-29"
