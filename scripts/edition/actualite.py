@@ -613,7 +613,7 @@ def sources_photos(donnees: dict) -> list[str]:
     out = []
     for items in donnees["jours"].values():
         for it in items:
-            if image_valable(it.get("image") or ""):
+            if image_valable(it.get("image") or "") and not it.get("photo_tue"):
                 out.append(it["image"].strip())
             d = (it.get("couverture") or {}).get("date")
             if d and not it.get("image") and (ROOT / "assets/social/topic-images" / f"{d}.jpg").exists():
@@ -2364,7 +2364,7 @@ def attr_focal(src: str) -> str:
 def photo(item: dict, c: dict, alt: str = "") -> str:
     """Photo de la carte : celle du média (lien direct, crédit visible), sinon celle de l'édition Scénario du sujet
     (publiée récemment, ou ancienne quand la carte renvoie vers elle : « Nouveau développement »)."""
-    src, credit = item.get("image") or "", item.get("image_source") or ""
+    src, credit = "" if item.get("photo_tue") else item.get("image") or "", item.get("image_source") or ""      # nouvelle mineure : photo jamais regardée
     if not image_valable(src):
         src = ""
         if c["etat"] in ("traite", "ancien") and c.get("date") and (ROOT / "assets/social/topic-images" / f"{c['date']}.jpg").exists():
