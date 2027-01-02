@@ -171,6 +171,17 @@ class Enrichir(unittest.TestCase):
         self.assertEqual(x.themes_a_servir(manquants, banque, nouveaux, {}), ["Prison"])
         self.assertEqual(x.themes_a_servir(manquants, banque, nouveaux, {"thème Prison": "2999-01-01"}), [])      # cherché en vain : une semaine de pause
 
+    def test_chaque_theme_a_sa_part_des_regards(self):
+        themes = {n: {"mots": [n], "recherches": [n]} for n in ("Prisons", "Emploi", "Camions")}
+        fiche = lambda f: {"nom": f, "origine": f, "licence": "CC0", "auteur": "A", "largeur": 2000, "date": "2024", "image": f}      # noqa: E731
+        from PIL import Image
+        vus, tampon = [], io.BytesIO()
+        Image.new("RGB", (1500, 1000)).save(tampon, "JPEG")
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(x, "photos_de_theme", side_effect=lambda q, _: [[f"{q[0]} {i}.jpg" for i in range(9)]]), \
+                mock.patch.object(x, "fiches", side_effect=lambda noms, _: [fiche(f) for f in noms]), mock.patch.object(x, "deja_vue", return_value=False):
+            x.enrichir_themes({}, {}, [], themes, Path(d), None, lambda u: tampon.getvalue(), lambda im, nom: bool(vus.append(nom)), choisis=list(themes), regards=12)
+        self.assertEqual([vus.count(n) for n in themes], [4, 4, 4])
+
     def test_les_themes_du_depot_sont_bien_formes(self):
         for nom, t in x.b._lire(x.THEMES).items():
             self.assertTrue(t["mots"] and t["recherches"], nom)
