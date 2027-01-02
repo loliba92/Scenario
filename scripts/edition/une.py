@@ -83,7 +83,7 @@ def la_une(donnees: dict) -> list[dict]:
     """Les nouvelles de la une, dans l'ordre. Une fiche regroupée depuis laisse la place à celle qui la remplace."""
     par_id = {it["id"]: it for j in sorted(donnees.get("jours") or {}) for it in donnees["jours"][j]}
     ids = [(par_id.get(i) or {}).get("doublon_de") or i for i in donnees.get("la_une") or []]
-    return [par_id[i] for i in dict.fromkeys(ids) if i in par_id and not par_id[i].get("doublon_de") and not par_id[i].get("incoherent")]
+    return [par_id[i] for i in dict.fromkeys(ids) if i in par_id and not any(par_id[i].get(c) for c in ("doublon_de", "incoherent", "depassee"))]
 
 
 def _publiees() -> list[dict]:
